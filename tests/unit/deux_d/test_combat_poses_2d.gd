@@ -88,10 +88,11 @@ func test_without_combat_sheet_nothing_is_played() -> void:
 
 
 ## Largeur peinte (pixels opaques) d'une case de la rangée droite d'une planche de combat.
-func _painted_width(image: Image, columns: int, column: int) -> int:
+func _painted_width(image: Image, columns: int, column: int, lines: int = 1) -> int:
 	var cell_w := image.get_width() / columns
-	var cell_h := image.get_height() / 2
-	var used := image.get_region(Rect2i(cell_w * column, 0, cell_w, cell_h)).get_used_rect()
+	var cell_h := image.get_height() / (2 * lines)
+	var used := image.get_region(Rect2i(cell_w * (column % columns),
+		cell_h * (column / columns), cell_w, cell_h)).get_used_rect()
 	return used.size.x
 
 
@@ -102,8 +103,8 @@ func test_spear_guard_keeps_his_spear_when_hit() -> void:
 	if image.is_compressed():
 		image.decompress()
 	var columns := int(sheet["colonnes"])
-	var guard := _painted_width(image, columns, int(sheet["gestes"]["garde"]))
-	var hit := _painted_width(image, columns, int(sheet["gestes"]["touche"]))
+	var guard := _painted_width(image, columns, int(sheet["gestes"]["garde"]), CombatPoses2D.lines(sheet))
+	var hit := _painted_width(image, columns, int(sheet["gestes"]["touche"]), CombatPoses2D.lines(sheet))
 	assert_gt(float(hit), 0.8 * guard, "la lance dépasse du corps quand il est touché")
 
 

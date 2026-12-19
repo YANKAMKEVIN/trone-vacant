@@ -21,11 +21,11 @@ Les images sources (pose T, pour Mixamo) et les portraits sont dans les fichiers
 | Abena | Collines de fer, forgeronne, marteau | femme robuste, foulard rouille, tablier de forge rivé de laiton, brassards épais |
 | Sœur Ahou | Maison des soins, maîtresse du bâton ferré | soigneuse d'âge mûr, voile blanc, robe et tablier blancs à bordure indigo, ceinture indigo nouée, bandes aux avant-bras |
 | Coumba | pays des lacs | jeune femme, pagne rayé turquoise et blanc, tresses nouées d'un tissu turquoise, perche ferrée (planche peinte) |
-| Nanga | [D] | femme d'âge mûr, foulard indigo, colliers de perles bleues, haut indigo, étole brune nouée, pagne bleu à vagues blanches |
+| Nanga | [D] | homme âgé (le récit en fait un homme), barbe blanche, calot brodé, tunique ocre brodée d'or aux manches mi-longues, pantalon clair ; sans le sceptre de la 2D (le boubou ample et le sceptre gênent le squelette) |
 | Tchakounté | [D] | homme âgé à barbe blanche, calotte brune, tablier de forge de cuir brûlé, bottes |
 | Kalla | [D] | homme d'âge mûr, bandeau jaune, gilet de cuir ouvert, ceinture jaune, genouillères, bandes aux poignets |
 | Ndèye (19 ans) | | tunique écrue bordée de bleu, bandeau bleu, sacoche et rouleau, guêtres lacées |
-| Tano (19 ans) | [D] | jeune homme massif, crâne ras, tunique écrue bordée de bleu, ceinture indigo nouée, bandes aux bras (fait un peu plus vieux que 19 ans) |
+| Tano (19 ans) | [D] | jeune homme massif, crâne ras, tunique écrue bordée de bleu, ceinture indigo nouée, bandes aux bras ; visage rajeuni le 15 décembre (Kevin : « il fait plus vieux que 19 ans ») |
 
 Lot suivant : Ekwalla, Pa Eboa, Tamo, Yandé, Sœur Néné ; puis Ndèye
 et Tano enfants (chapitre 3) par `data/personnages/ages.json`.

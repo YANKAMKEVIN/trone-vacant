@@ -1,0 +1,256 @@
+{
+	"actions": [
+		{
+			"acteur": "kame",
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts_s": [
+				1.36666666666666
+			],
+			"debut_s": 8.26666666666665,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 79,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"deplacement": "bond_retrait",
+			"derive_racine_m": 0.0,
+			"fin_s": 11.4,
+			"technique": "frapper_lance",
+			"trajet": [
+				{
+					"distance_depart_m": 0.776338517665863,
+					"phase": "avance_1",
+					"progression": 0.402298867702484
+				},
+				{
+					"distance_depart_m": 2.3935604095459,
+					"phase": "avance_2",
+					"progression": 0.804597735404968
+				},
+				{
+					"distance_depart_m": 1.6273832321167,
+					"phase": "retrait_1",
+					"progression": 0.402298867702484
+				},
+				{
+					"distance_depart_m": 0.0025785977486521,
+					"phase": "retrait_2",
+					"progression": 0.804597735404968
+				}
+			]
+		},
+		{
+			"acteur": "garde_essomba#1",
+			"consequences": [
+				"action",
+				"degats",
+				"energie"
+			],
+			"contacts_s": [
+				1.4
+			],
+			"debut_s": 12.4,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 58,
+					"resiste": false,
+					"source": "garde_essomba#1",
+					"type": "degats",
+					"uid": "kame"
+				}
+			],
+			"deplacement": "bond_retrait",
+			"derive_racine_m": 0.0,
+			"fin_s": 14.7,
+			"technique": "frapper_garde",
+			"trajet": [
+				{
+					"distance_depart_m": 0.657273232936859,
+					"phase": "avance_1",
+					"progression": 0.402298867702484
+				},
+				{
+					"distance_depart_m": 2.0018208026886,
+					"phase": "avance_2",
+					"progression": 0.804597735404968
+				},
+				{
+					"distance_depart_m": 2.24887657165527,
+					"phase": "retrait_1",
+					"progression": 1.0
+				},
+				{
+					"distance_depart_m": 2.24887657165527,
+					"phase": "retrait_2",
+					"progression": 1.0
+				}
+			]
+		},
+		{
+			"acteur": "kame",
+			"consequences": [
+				"action",
+				"degats",
+				"tombe",
+				"energie",
+				"fin"
+			],
+			"contacts_s": [
+				1.36666666666672
+			],
+			"debut_s": 15.7,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 82,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"deplacement": "bond_retrait",
+			"derive_racine_m": 0.0,
+			"fin_s": 18.8433333333334,
+			"technique": "frapper_lance",
+			"trajet": [
+				{
+					"distance_depart_m": 0.776338517665863,
+					"phase": "avance_1",
+					"progression": 0.402298867702484
+				},
+				{
+					"distance_depart_m": 2.3935604095459,
+					"phase": "avance_2",
+					"progression": 0.804597735404968
+				},
+				{
+					"distance_depart_m": 1.6273832321167,
+					"phase": "retrait_1",
+					"progression": 0.402298867702484
+				},
+				{
+					"distance_depart_m": 0.0025785977486521,
+					"phase": "retrait_2",
+					"progression": 0.804597735404968
+				}
+			]
+		}
+	],
+	"banc": "duel isolé de présentation, pas un parcours de campagne",
+	"camera": "jeu, sans remplacement dans le banc",
+	"corps_id": "368410889053",
+	"duree_s": 22.0433333333336,
+	"excursion_buste_m": 0.017236677929759,
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "garde_000",
+			"temps_s": 0.3
+		},
+		{
+			"nom": "garde_024",
+			"temps_s": 1.1
+		},
+		{
+			"nom": "garde_096",
+			"temps_s": 3.5
+		},
+		{
+			"nom": "garde_192",
+			"temps_s": 6.69999999999999
+		},
+		{
+			"nom": "garde_239",
+			"temps_s": 8.26666666666665
+		},
+		{
+			"nom": "estoc_1_contact",
+			"temps_s": 9.63333333333331
+		},
+		{
+			"nom": "estoc_1_recul",
+			"temps_s": 9.73333333333331
+		},
+		{
+			"nom": "estoc_1_retour",
+			"temps_s": 11.4
+		},
+		{
+			"nom": "riposte_contact",
+			"temps_s": 13.8
+		},
+		{
+			"nom": "riposte_recul",
+			"temps_s": 13.9
+		},
+		{
+			"nom": "riposte_retour",
+			"temps_s": 14.7
+		},
+		{
+			"nom": "estoc_2_contact",
+			"temps_s": 17.0666666666667
+		},
+		{
+			"nom": "estoc_2_recul",
+			"temps_s": 17.0966666666667
+		},
+		{
+			"nom": "estoc_2_retour",
+			"temps_s": 18.8433333333334
+		},
+		{
+			"nom": "garde_finale",
+			"temps_s": 22.0433333333336
+		}
+	],
+	"issue": "victoire",
+	"meme_corps": true,
+	"reactions": [
+		{
+			"angle_rad": 0.2094806432724,
+			"chute": false,
+			"nom": "estoc_1"
+		},
+		{
+			"angle_rad": 0.2094806432724,
+			"chute": false,
+			"nom": "riposte"
+		},
+		{
+			"angle_rad": 0.0,
+			"chute": true,
+			"nom": "estoc_2"
+		}
+	],
+	"rendu": true,
+	"resolution": [
+		1280,
+		720
+	],
+	"visibilite": {
+		"images_evaluees": 669,
+		"images_masquees": 0
+	},
+	"vitesse": 1.0
+}

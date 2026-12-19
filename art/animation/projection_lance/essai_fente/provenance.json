@@ -1,0 +1,9 @@
+{
+  "source": "6e0d19b4521f091c7b3f0cc61a34165b3eb08c58",
+  "run": 50316240570,
+  "artifact": 17234898158,
+  "sha256": "6056eaa7eb4499c217eb3555ba7cb9b7f38bd7a2d68a618d218a60aff0afa24c",
+  "statut": "Essai fonctionnel à reprendre : garde trop étirée et capture du menu pendant son fondu.",
+  "revue": "Six PNG et film3,87s sans audio relus ; aperçu entier3images/s. Le projectile existe, arrive sur la cible sans approche, un seul contact et coût35. Le menu photographié est trop transparent, pas une preuve UI acceptable.",
+  "suite": "Attendre la vraie fin du fondu du panneau ; conserver un témoin alpha et refuser alpha<0,99. Garde redressée et prises adaptées en travail."
+}

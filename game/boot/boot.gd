@@ -222,7 +222,7 @@ func _fade(alpha: float) -> void:
 		veil.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		layer.add_child(veil)
 	veil.size = get_viewport().get_visible_rect().size
-	var tween := create_tween()
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(veil, "color:a", alpha, UiTokens.duration("fondu_voyage"))
 	await tween.finished
 

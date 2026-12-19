@@ -20,7 +20,8 @@ func commands(c: Combatant) -> Array[Dictionary]:
 	var paths := c.techniques.any(func(t: String) -> bool: return catalog.technique(t).has("voie"))
 	var out: Array[Dictionary] = [
 		{"id": "frapper", "label": I18n.t("Frapper"), "hint": _weapon_hint(c),
-			"enabled": _battle.rules.technique_reason(c, c.strike_technique()).is_empty()},
+			"enabled": _battle.rules.technique_reason(c, c.strike_technique()).is_empty(),
+			"weapon": c.weapon if not c.weapon.is_empty() else String(strike.get("arme", ""))},
 		{"id": "techniques", "label": I18n.t("Voies") if paths else I18n.t("Techniques"),
 			"hint": _imprint_hint(c, paths), "enabled": not entries(c, "techniques").is_empty()},
 	]

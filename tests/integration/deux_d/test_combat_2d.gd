@@ -338,17 +338,16 @@ func test_held_thumb_does_not_drag_the_fight_backdrop() -> void:
 	assert_eq(place.stick.vector, Vector2.ZERO, "le joystick est relâché")
 
 
-func test_action_column_sits_between_the_fighters() -> void:
-	# Retour du 14/12 : la colonne FRAPPER / TECHNIQUES / POSTURE / OBJETS, à droite, cachait le second
-	# ennemi et sa barre de vie : en 2D elle se pose au centre, entre les combattants.
+func test_action_column_stays_on_the_right() -> void:
+	# Direction du 17/12 : garder les commandes à droite et réserver leur place dans le cadre.
 	var place := await _place()
 	var field := _field(place)
 	field.autoplay = false
 	field.engage(field.group("soldats_porte"), "normal")
 	await wait_physics_frames(6)
 	var actions: ActionPanel = field.battle_scene.hud.actions
-	assert_eq(actions.anchor_left, 0.5)
-	assert_eq(actions.anchor_right, 0.5)
+	assert_eq(actions.anchor_left, actions.anchor_right)
+	assert_eq(actions.anchor_left, 1.0, "à droite aussi dans le jeu 2D")
 	var docked := ActionPanel.new()
 	autofree(docked)
 	docked.dock(1.0, 16.0)
@@ -365,13 +364,16 @@ func test_every_fighter_stands_inside_the_screen() -> void:
 		add_child_autofree(stage)
 		var battle := Battle.create(BattleCatalog.shared(), id, 1)
 		stage.build(battle)
+		# Écart jugé à l'écran : un rang serré est sur deux profondeurs (lisibilité, M5).
+		var metre := stage.camera.unproject_position(Vector3.RIGHT).x - stage.camera.unproject_position(Vector3.ZERO).x
 		var seen: Array[float] = []
 		for c in battle.fighters:
 			var x := stage.figure(c.uid).position.x
 			assert_lte(absf(x), stage.view_half_width() - BattleStage2D.EDGE + 0.01, "%s : %s dans l'écran" % [id, c.uid])
+			var at := stage.camera.unproject_position(stage.figure(c.uid).global_position).x
 			for other in seen:
-				assert_gt(absf(other - x), 0.35, "%s : %s caché par un autre" % [id, c.uid])
-			seen.append(x)
+				assert_gt(absf(other - at), 0.35 * metre, "%s : %s caché par un autre" % [id, c.uid])
+			seen.append(at)
 		gut.p("%s %s" % [id, seen])
 
 
@@ -391,3 +393,4 @@ func test_hero_fights_with_his_grown_up_body_after_the_leap() -> void:
 		assert_almost_eq(float(body.get_meta("taille")), 1.78 if grown else 1.35, 0.2)
 		scene.free()
 	HeroNames.flags = before
+

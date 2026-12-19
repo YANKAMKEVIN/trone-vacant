@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="56" >
+  <testsuite name="tests/integration/test_ekondo_courtyard.gd" tests="17" failures="0" skipped="0" time="0.895868" >
+      <testcase name="test_court_builds_real_architecture_and_reuses_registered_materials" assertions="9" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.098267" >
+      </testcase>
+      <testcase name="test_east_exit_and_central_duel_keep_their_clearance" assertions="81" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.059945" >
+      </testcase>
+      <testcase name="test_architecture_is_batched_and_fits_medium_geometry_budget" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.062126" >
+      </testcase>
+      <testcase name="test_authored_materials_have_relief_and_details_stay_off_the_duel" assertions="15" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.058729" >
+      </testcase>
+      <testcase name="test_vertical_wheel_spokes_keep_their_length_and_finite_basis" assertions="3" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000339" >
+      </testcase>
+      <testcase name="test_new_canopies_are_fine_grained_above_the_fighters" assertions="33611" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.170479" >
+      </testcase>
+      <testcase name="test_folded_door_leaves_preserve_the_clear_opening" assertions="48" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.068731" >
+      </testcase>
+      <testcase name="test_courtyard_foliage_uses_pbr_without_nearly_black_vertex_tints" assertions="8" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.006835" >
+      </testcase>
+      <testcase name="test_new_masonry_leaves_all_story_and_battle_positions_clear" assertions="624" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.073626" >
+      </testcase>
+      <testcase name="test_low_walls_stop_the_player_before_the_invisible_map_boundary" assertions="5" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.063776" >
+      </testcase>
+      <testcase name="test_courtyard_light_can_face_the_gate_without_changing_other_places" assertions="2" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000462" >
+      </testcase>
+      <testcase name="test_understory_stays_outside_walkways_and_uses_one_batch" assertions="15" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.056162" >
+      </testcase>
+      <testcase name="test_court_morning_keeps_readable_cool_shadows_and_warm_key" assertions="4" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000286" >
+      </testcase>
+      <testcase name="test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate" assertions="13" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.05606" >
+      </testcase>
+      <testcase name="test_local_mist_calibration_keeps_weather_rules_and_other_places_unchanged" assertions="6" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.000712" >
+      </testcase>
+      <testcase name="test_distant_woodland_and_ridges_do_not_cast_shadows_on_the_duel" assertions="694" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.058158" >
+      </testcase>
+      <testcase name="test_west_canopy_shadow_is_offset_from_the_centre_of_the_duel" assertions="1" status="pass" classname="tests/integration/test_ekondo_courtyard.gd" time="0.061175" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_ekondo_forms.gd" tests="3" failures="0" skipped="0" time="0.003907" >
+      <testcase name="test_bevelled_concave_portal_is_closed_and_clockwise" assertions="422" status="pass" classname="tests/unit/test_ekondo_forms.gd" time="0.003455" >
+      </testcase>
+      <testcase name="test_curved_timber_keeps_finite_faces_without_twisted_frame" assertions="242" status="pass" classname="tests/unit/test_ekondo_forms.gd" time="0.000375" >
+      </testcase>
+      <testcase name="test_leaves_have_small_folded_opaque_geometry" assertions="8" status="pass" classname="tests/unit/test_ekondo_forms.gd" time="0.000077" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_chapitre1.gd" tests="9" failures="0" skipped="0" time="40.840145" >
+      <testcase name="test_climb_starts_at_night_in_the_mountains" assertions="3" status="pass" classname="tests/integration/test_chapitre1.gd" time="0.60079" >
+      </testcase>
+      <testcase name="test_hearth_heals_the_party_and_is_offered_by_the_fire" assertions="6" status="pass" classname="tests/integration/test_chapitre1.gd" time="0.158128" >
+      </testcase>
+      <testcase name="test_story_fights_close_what_the_story_has_not_opened" assertions="4" status="pass" classname="tests/integration/test_chapitre1.gd" time="14.27104" >
+      </testcase>
+      <testcase name="test_training_loss_does_not_reload" assertions="5" status="pass" classname="tests/integration/test_chapitre1.gd" time="15.424127" >
+      </testcase>
+      <testcase name="test_seven_years_card_ends_the_chapter" assertions="4" status="pass" classname="tests/integration/test_chapitre1.gd" time="5.071019" >
+      </testcase>
+      <testcase name="test_every_place_is_painted" assertions="24" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.455456" >
+      </testcase>
+      <testcase name="test_nothing_solid_on_a_passage_point" assertions="2897" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.406179" >
+      </testcase>
+      <testcase name="test_battle_slots_are_clear" assertions="1800" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.306258" >
+      </testcase>
+      <testcase name="test_places_fit_every_tier_budget" assertions="18" status="pass" classname="tests/integration/test_chapitre1.gd" time="1.147148" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_duel_decor_visibility.gd" tests="1" failures="0" skipped="0" time="0.4618" >
+      <testcase name="test_legacy_post_is_detected_and_both_fighters_get_a_clear_angle" assertions="5" status="pass" classname="tests/integration/test_duel_decor_visibility.gd" time="0.4618" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_capture_court.gd" tests="1" failures="0" skipped="0" time="0.187252" >
+      <testcase name="test_court_capture_hides_every_world_overlay_and_uses_morning" assertions="11" status="pass" classname="tests/integration/test_capture_court.gd" time="0.187252" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_surface_material.gd" tests="9" failures="0" skipped="0" time="0.009505" >
+      <testcase name="test_square_texture_repeats_once_per_tile" assertions="1" status="pass" classname="tests/unit/test_surface_material.gd" time="0.000129" >
+      </testcase>
+      <testcase name="test_wide_texture_keeps_its_proportions" assertions="2" status="pass" classname="tests/unit/test_surface_material.gd" time="0.00006" >
+      </testcase>
+      <testcase name="test_tile_size_has_a_default_and_a_floor" assertions="2" status="pass" classname="tests/unit/test_surface_material.gd" time="0.000052" >
+      </testcase>
+      <testcase name="test_textured_surface_is_world_triplanar" assertions="5" status="pass" classname="tests/unit/test_surface_material.gd" time="0.005645" >
+      </testcase>
+      <testcase name="test_missing_texture_falls_back_to_color" assertions="3" status="pass" classname="tests/unit/test_surface_material.gd" time="0.000146" >
+      </testcase>
+      <testcase name="test_offset_is_read" assertions="1" status="pass" classname="tests/unit/test_surface_material.gd" time="0.000927" >
+      </testcase>
+      <testcase name="test_painted_surface_gets_its_relief_maps" assertions="4" status="pass" classname="tests/unit/test_surface_material.gd" time="0.000766" >
+      </testcase>
+      <testcase name="test_relief_depth_is_read_and_zero_turns_it_off" assertions="4" status="pass" classname="tests/unit/test_surface_material.gd" time="0.000656" >
+      </testcase>
+      <testcase name="test_texture_without_relief_maps_stays_smooth" assertions="2" status="pass" classname="tests/unit/test_surface_material.gd" time="0.001124" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_mountain_pieces.gd" tests="2" failures="0" skipped="0" time="0.006513" >
+      <testcase name="test_each_piece_keeps_its_size_and_stays_cheap" assertions="8" status="pass" classname="tests/unit/test_mountain_pieces.gd" time="0.006079" >
+      </testcase>
+      <testcase name="test_weapons_yard_uses_native_ring_and_keeps_the_duel_clear" assertions="4" status="pass" classname="tests/unit/test_mountain_pieces.gd" time="0.000434" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_combat_cadre_2d.gd" tests="3" failures="0" skipped="0" time="0.659272" >
+      <testcase name="test_shake_keeps_the_command_column_framing" assertions="1" status="pass" classname="tests/integration/deux_d/test_combat_cadre_2d.gd" time="0.332885" >
+      </testcase>
+      <testcase name="test_long_list_scrolls_inside_its_room" assertions="2" status="pass" classname="tests/integration/deux_d/test_combat_cadre_2d.gd" time="0.049569" >
+      </testcase>
+      <testcase name="test_practice_bar_is_one_low_band" assertions="3" status="pass" classname="tests/integration/deux_d/test_combat_cadre_2d.gd" time="0.276818" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_sky_profile.gd" tests="11" failures="0" skipped="0" time="0.003013" >
+      <testcase name="test_every_weather_of_every_region_has_a_rendering" assertions="27" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000587" >
+      </testcase>
+      <testcase name="test_every_graphics_tier_has_its_weather_settings" assertions="3" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000073" >
+      </testcase>
+      <testcase name="test_rain_thins_out_with_the_tier_but_never_disappears" assertions="4" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000196" >
+      </testcase>
+      <testcase name="test_mist_keeps_its_fog_on_the_low_tier" assertions="6" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000135" >
+      </testcase>
+      <testcase name="test_mist_thickens_the_fog_and_dims_the_sun" assertions="2" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000091" >
+      </testcase>
+      <testcase name="test_sun_follows_the_moment" assertions="4" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.00015" >
+      </testcase>
+      <testcase name="test_darkest_night_stays_readable" assertions="42" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000866" >
+      </testcase>
+      <testcase name="test_indoor_has_no_weather" assertions="1" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000079" >
+      </testcase>
+      <testcase name="test_unknown_tier_falls_back_to_medium" assertions="1" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000098" >
+      </testcase>
+      <testcase name="test_same_conditions_same_sky" assertions="1" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.000648" >
+      </testcase>
+      <testcase name="test_lightning_is_a_fixed_rhythm" assertions="4" status="pass" classname="tests/unit/test_sky_profile.gd" time="0.00009" >
+      </testcase>
+  </testsuite>
+</testsuites>

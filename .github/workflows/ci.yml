@@ -6,12 +6,97 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      diagnostic_trone:
+        description: Comparer uniquement les huit protocoles de capture du roi
+        type: boolean
+        default: false
+      premieres_minutes:
+        description: Premières minutes du prologue 2D, images natives comparables (Xvfb, sans son)
+        type: boolean
+        default: false
+      captures_seules:
+        description: Revue native du combat, de la lance et des consignes uniquement
+        type: boolean
+        default: false
+      duel_2d_seul:
+        description: Avec captures_seules, filmer uniquement le duel peint 2D
+        type: boolean
+        default: false
+      conduit_seul:
+        description: Avec captures_seules et duel_2d_seul, filmer seulement le Porte-conduit
+        type: boolean
+        default: false
+      duel_seul:
+        description: Avec captures_seules, filmer uniquement le duel vivant de Kamé
+        type: boolean
+        default: false
+      cour_apercu:
+        description: Avec captures_seules et duel_seul, cour et sous-menus FR/EN avec le HUD réel
+        type: boolean
+        default: false
+      signature_percee:
+        description: Avec captures_seules et duel_seul, filmer le pilote Percée/Foudre uniquement
+        type: boolean
+        default: false
+      serment_du_ciel:
+        description: Avec captures_seules et duel_seul, filmer le prototype ultime de Kamé
+        type: boolean
+        default: false
+      projection_lance:
+        description: Avec captures_seules et duel_seul, filmer Trait du père à distance
+        type: boolean
+        default: false
+      cercle_lance:
+        description: Avec captures_seules et duel_seul, Cercle de lance vers quatre adversaires
+        type: boolean
+        default: false
+      garde_lointaine:
+        description: Avec captures_seules et duel_seul, front royal vers quatre adversaires
+        type: boolean
+        default: false
+      masse_effets:
+        description: Avec captures_seules et duel_seul, filmer les trois gestes de masse avec leurs effets
+        type: boolean
+        default: false
+      duel_masse:
+        description: Avec captures_seules et duel_seul, trois gestes lourds adultes sans particules
+        type: boolean
+        default: false
+      duel_sabre:
+        description: Avec captures_seules et duel_seul, deux coupes adultes sans particules
+        type: boolean
+        default: false
+      duel_adulte:
+        description: Avec captures_seules et duel_seul, filmer le duel adulte
+        type: choice
+        options: [non, reference, complet]
+        default: non
+      audit_qualite:
+        description: Audit natif 2D et 3D du lot sélectionné
+        type: boolean
+        default: false
+      audit_dimension:
+        description: Version à capturer (les deux par défaut)
+        type: choice
+        options: [les_deux, 2d, 3d]
+        default: les_deux
+      audit_fps:
+        description: Cadence fixe du banc (pas une mesure de fluidité)
+        type: choice
+        options: ['60', '30', '15']
+        default: '60'
+      audit_lot:
+        description: Début, gué, chapitre 7 complet, Fourneau depuis le soir du choix, ou trois fins
+        type: choice
+        options: [debut, gue, fourneau, fourneau_soir, palais]
+        default: debut
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.diagnostic_trone && 'roi' || github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}-{1}-{2}', inputs.audit_lot || 'debut', inputs.audit_dimension || 'les_deux', inputs.audit_fps || '60') || inputs.captures_seules && 'captures' || 'standard' }}
   cancel-in-progress: true
 
 env:
@@ -20,6 +105,7 @@ env:
 
 jobs:
   controles:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Contrôles (taille, données, budget, version)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -27,6 +113,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/check_size.py
       - run: python3 tools/check_data.py
+      - run: python3 -m unittest discover tools/assets -p test_fiche_cadre.py
       - run: python3 tools/check_budget.py
       - run: python3 tools/check_characters.py
       # Versions détaillées `<id>_haut.glb` des personnages (niveau haut, S23 à S25).
@@ -52,6 +139,7 @@ jobs:
       - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Tests GUT
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -72,7 +160,7 @@ jobs:
       - name: Import du projet (aucune erreur de script tolérée)
         run: |
           set -euo pipefail
-          godot --headless --path . --import 2>&1 | tee import.log
+          godot --headless --audio-driver Dummy --path . --import 2>&1 | tee import.log
           # GUT cherche sa dernière version en ligne : un refus de GitHub (403) n'est pas une erreur du jeu.
           if grep -vF '[GUT] Could not get version info' import.log | grep -E '(^ERROR:|SCRIPT ERROR:|Parse Error:|Failed to load script)'; then exit 1; fi
       - run: tools/test.sh
@@ -85,6 +173,7 @@ jobs:
             build/junit.xml
 
   bot:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -144,7 +233,32 @@ jobs:
       - run: tools/bot.sh salle_du_trone --manette
       - run: tools/bot_combat.sh essai_gardes manette
 
+  bot_2d_ch12_14:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    name: Bot 2D (chapitres 12 à 14)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      # Rallier, la chambre scellée, puis tout le chapitre 14 (conseil, siège, palais, duel) et les trois fins.
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre12
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre13
+      - run: BOT_TIMEOUT=1200 tools/bot2d.sh chapitre14
+      - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_couronnement
+      - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_exil
+
   bot_chapitre5:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -166,6 +280,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre5_pardon --depart=chapitre5_pardon
 
   bot_chapitre7:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 7)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -187,6 +302,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre7_fourneau --depart=chapitre7_fourneau
 
   bot_chapitre6:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 6)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -208,6 +324,7 @@ jobs:
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre6_jour --depart=chapitre6_jour
 
   bot_chapitre9:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 9)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -229,6 +346,7 @@ jobs:
       - run: BOT_TIMEOUT=1000 tools/bot.sh chapitre9_racheter --depart=chapitre9_racheter
 
   bot_chapitre10:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 10, l'Hospitalité)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -249,6 +367,7 @@ jobs:
       - run: BOT_TIMEOUT=1700 tools/bot.sh chapitre10 --depart=chapitre10_hospitalite
 
   bot_chapitre10_renvoi:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 10, le Renvoi)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -269,6 +388,7 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre10_renvoi --depart=chapitre10_renvoi
 
   bot_chapitre8:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 8)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -290,6 +410,7 @@ jobs:
       - run: BOT_TIMEOUT=1300 tools/bot.sh chapitre8_paix --depart=chapitre8_paix
 
   bot_chapitre11:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 11)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -313,6 +434,7 @@ jobs:
       - run: BOT_TIMEOUT=600 tools/bot.sh chapitre13 --depart=chapitre13
 
   bot_chapitre14_palais:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 14, palais et fins)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -335,6 +457,7 @@ jobs:
       - run: BOT_TIMEOUT=1500 tools/bot.sh chapitre14_palais_exil --depart=chapitre14_palais_exil
 
   bot_chapitre14:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot (chapitre 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -357,6 +480,7 @@ jobs:
       - run: BOT_TIMEOUT=900 tools/bot.sh chapitre14_exil --depart=chapitre14_exil
 
   planche_peaux:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Planche des peaux
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -386,6 +510,7 @@ jobs:
 
 
   animations_3d:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Animations 3D (catalogue et film muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -434,7 +559,212 @@ jobs:
             build/qualite_catalogue.json
           retention-days: 30
 
+  reference_2d:
+    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes }}
+    name: Combat 2D de référence (comparatif muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - name: Import silencieux
+        run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 tools/test_capture_reference_2d.py
+      - run: python3 tools/test_capture_story_banners.py
+      - name: Avant et après, attaque, riposte, parade et vitesse double
+        if: ${{ !inputs.duel_2d_seul }}
+        run: tools/capture_reference_2d.sh
+      - name: Consigne de la torche entière en français et anglais
+        if: ${{ !inputs.duel_2d_seul }}
+        run: tools/capture_story_banners.sh
+      - run: python3 -m unittest discover tools/capture -p test_check_duel_peint.py
+      - run: python3 -m unittest discover tools/capture -p test_check_guard_suite.py
+      - run: python3 -m unittest discover tools/capture -p test_check_kame_reception.py
+      - run: python3 -m unittest discover tools/capture -p test_check_contact_height.py
+      - name: Duel peint, trois techniques sur le même corps
+        if: ${{ !inputs.conduit_seul }}
+        run: tools/capture_duel_peint.sh --intermediaires --reactions --suite-garde --reception-kame
+      - run: python3 -m unittest discover tools/capture -p test_check_conduit.py
+      - name: Porte-conduit, charge verrouillée et purge
+        run: tools/capture_conduit.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: porte-conduit-peint
+          path: build/captures/conduit/
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duel-peint-kame-garde
+          path: build/captures/duel_peint/
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: combat-2d-reference
+          path: build/captures/reference_2d/
+          retention-days: 30
+
+
+  premieres_minutes_2d:
+    if: github.event_name == 'workflow_dispatch' && inputs.premieres_minutes
+    name: Premières minutes 2D (images natives muettes)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - name: Import silencieux
+        run: godot --headless --audio-driver Dummy --path . --import
+      - name: Exploration, dialogue, combat et retour
+        run: tools/capture_premieres_minutes_2d.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: premieres-minutes-2d
+          path: build/captures/premieres_minutes/
+          retention-days: 30
+
+  diagnostic_trone:
+    if: github.event_name == 'workflow_dispatch' && inputs.diagnostic_trone
+    name: Diagnostic des poses du roi (muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 tools/test_capture_throne_frames.py
+      - run: tools/capture_throne_frames.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-trone
+          path: build/captures/diagnostic_trone/
+          retention-days: 30
+
+  lance_originale:
+    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes }}
+    name: Lance Blender de Kamé (film natif muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
+      - run: python3 -m unittest discover tools/capture -p test_check_duel_vivant.py
+      - run: python3 -m unittest discover tools/capture -p test_check_cour_preview.py
+      - if: ${{ inputs.signature_percee }}
+        run: python3 -m unittest discover tools/capture -p test_check_signature_percee.py
+      - run: godot --headless --audio-driver Dummy --path . -s tools/capture/check_mouvements_script.gd
+      - if: ${{ !inputs.duel_seul }}
+        run: tools/capture_lance_originale.sh
+      - if: ${{ inputs.cour_apercu }}
+        run: tools/capture_duel_vivant.sh --apercu-cour
+      - if: ${{ !inputs.cour_apercu && !inputs.projection_lance && !inputs.cercle_lance && !inputs.garde_lointaine && !inputs.duel_sabre && !inputs.duel_masse && !inputs.masse_effets && !inputs.signature_percee && !inputs.serment_du_ciel && (!inputs.duel_adulte || inputs.duel_adulte == 'non') }}
+        run: tools/capture_duel_vivant.sh
+      - if: ${{ inputs.signature_percee }}
+        run: tools/capture_signature_percee.sh
+      - if: ${{ inputs.serment_du_ciel }}
+        run: python3 -m unittest discover tools/capture -p test_check_serment.py
+      - if: ${{ inputs.serment_du_ciel }}
+        run: tools/capture_serment.sh
+      - if: ${{ inputs.duel_adulte && inputs.duel_adulte != 'non' }}
+        run: python3 -m unittest discover tools/capture -p test_check_duel_adulte.py
+      - if: ${{ inputs.duel_adulte && inputs.duel_adulte != 'non' }}
+        run: tools/capture_duel_adulte.sh ${{ inputs.duel_adulte == 'complet' && '--complet' || '' }}
+      - if: ${{ inputs.duel_sabre }}
+        run: python3 -m unittest discover tools/capture -p test_check_duel_adulte.py
+      - if: ${{ inputs.duel_sabre }}
+        run: tools/capture_duel_adulte.sh --sabre
+      - if: ${{ inputs.duel_masse || inputs.masse_effets }}
+        run: python3 -m unittest discover tools/capture -p test_check_duel_masse.py
+      - if: ${{ inputs.duel_masse || inputs.masse_effets }}
+        run: tools/capture_duel_adulte.sh --masse ${{ inputs.masse_effets && '--effets' || '' }}
+      - if: ${{ inputs.projection_lance }}
+        run: python3 -m unittest discover tools/capture -p test_check_projection_lance.py
+      - if: ${{ inputs.projection_lance }}
+        run: tools/capture_projection_lance.sh
+      - if: ${{ inputs.cercle_lance }}
+        run: python3 -m unittest discover tools/capture -p test_check_projection_lance.py
+      - if: ${{ inputs.cercle_lance }}
+        run: tools/capture_projection_lance.sh --cercle
+      - if: ${{ inputs.garde_lointaine }}
+        run: python3 -m unittest discover tools/capture -p test_check_projection_lance.py
+      - if: ${{ inputs.garde_lointaine }}
+        run: tools/capture_projection_lance.sh --garde
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ (inputs.duel_masse || inputs.masse_effets) && 'duel-masse' || inputs.duel_sabre && 'duel-sabre' || inputs.garde_lointaine && 'garde-lointaine' || inputs.cercle_lance && 'cercle-lance' || inputs.projection_lance && 'projection-lance' || inputs.duel_adulte && inputs.duel_adulte != 'non' && 'duel-adulte' || inputs.serment_du_ciel && 'serment-du-ciel' || inputs.signature_percee && 'signature-percee-foudre' || 'duel-vivant-kame-garde' }}
+          path: ${{ (inputs.duel_masse || inputs.masse_effets) && 'build/captures/duel_masse/' || inputs.duel_sabre && 'build/captures/duel_sabre/' || inputs.garde_lointaine && 'build/captures/garde_lointaine/' || inputs.cercle_lance && 'build/captures/cercle_lance/' || inputs.projection_lance && 'build/captures/projection_lance/' || inputs.duel_adulte && inputs.duel_adulte != 'non' && 'build/captures/duel_adulte/' || inputs.serment_du_ciel && 'build/captures/serment_du_ciel/' || inputs.signature_percee && 'build/captures/signature_percee/' || 'build/captures/duel_vivant/' }}
+          retention-days: 30
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 tools/test_capture_dialogue_frames.py
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 -m unittest discover tools/capture -p test_check_dialogue_frames.py
+      - name: Neuf cadrages de dialogue 3D, visages devant la caméra
+        if: ${{ !inputs.duel_seul }}
+        run: tools/capture_dialogue_frames.sh
+      - if: ${{ !inputs.duel_seul }}
+        run: python3 tools/capture/check_dialogue_frames.py
+      - if: ${{ always() && !inputs.duel_seul }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadrages-dialogue-3d
+          path: build/captures/dialogue_frames/
+          retention-days: 30
+      - if: ${{ always() && !inputs.duel_seul }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lance-blender-kame
+          path: build/captures/lance_originaux/
+          retention-days: 30
+
   android:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: APK Android
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -471,4 +801,42 @@ jobs:
         with:
           name: ${{ steps.version.outputs.name }}
           path: build/trone-vacant-debug.apk
+          retention-days: 30
+
+
+  audit_qualite:
+    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        dimension: ${{ fromJSON(inputs.audit_dimension == '2d' && '["2d"]' || inputs.audit_dimension == '3d' && '["3d"]' || '["2d", "3d"]') }}
+        route: ${{ fromJSON(inputs.audit_lot == 'gue' && '["chapitre11"]' || inputs.audit_lot == 'fourneau' && '["chapitre7"]' || inputs.audit_lot == 'fourneau_soir' && '["chapitre7_fourneau"]' || inputs.audit_lot == 'palais' && '["chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil"]' || '["prologue", "chapitre1"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb python3-pil
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - run: python3 tools/qa/test_reference_audit.py
+      - name: Parcours natif, dialogues lisibles et progression vérifiée
+        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }} --fps=${{ inputs.audit_fps || '60' }} --timeout=1500
+      - if: always()
+        run: python3 tools/qa/planche.py build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ matrix.dimension }}-${{ matrix.route }}
+          path: build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}/
           retention-days: 30

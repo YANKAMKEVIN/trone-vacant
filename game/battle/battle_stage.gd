@@ -14,8 +14,8 @@ var _figures: Dictionary = {}
 var _rings: Dictionary = {}
 var _home: Dictionary = {}
 var _shake: Tween
-## Réglages de caméra propres au lieu (salle étroite : recul plus court), sur ceux de
-## `presentation.json`.
+var rest_offset: float = 0.0  ## cadrage latéral, gardé après une secousse
+## Réglages de caméra du lieu (salle étroite…), sur ceux de `presentation.json`.
 var camera_override: Dictionary = {}
 
 
@@ -58,8 +58,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	add_child(fx)
 	fx.prewarm()
 	BattleMotionWarm.prepare(battle, _figures)
-
-
+	AuthoredDuel3D.initial(self, battle)
 ## Effets du combat (le 2D a les siens).
 func _new_fx() -> BattleFx:
 	return BattleFx.new()
@@ -119,7 +118,7 @@ func base_frame(battle: Battle) -> Transform3D:
 			(allies if c.is_ally() else enemies).append(_body(c.uid))
 	if allies.is_empty():
 		return camera.transform
-	var xf := BattleFraming.base(allies[0], allies.slice(1, 2), enemies, camera_spec(), aspect())
+	var xf := BattleFraming.base(allies[0], allies.slice(1, 2), enemies, AuthoredDuel3D.framing(self, battle, camera_spec()), aspect())
 	return clear_of_walls(xf, (allies[0]["pieds"] as Vector3) + Vector3.UP * float(allies[0]["taille"]))
 
 
@@ -130,7 +129,7 @@ func turn_frame(uid: String, battle: Battle) -> Transform3D:
 		if _figures.has(c.uid) and (_figures[c.uid] as Node3D).visible:
 			enemies.append(_body(c.uid))
 	var me := _body(uid)
-	var xf := BattleFraming.turn(me, enemies, camera_spec(), aspect())
+	var xf := BattleFraming.turn(me, enemies, AuthoredDuel3D.framing(self, battle, camera_spec()), aspect())
 	return clear_of_walls(xf, (me["pieds"] as Vector3) + Vector3.UP * float(me["taille"]))
 
 
@@ -182,9 +181,9 @@ func shake(strength: float) -> void:
 	_shake = create_tween()
 	for i in 4:
 		var k := strength * (1.0 - i / 4.0)
-		_shake.tween_property(camera, "h_offset", k * (1 - 2 * (i % 2)), length / 5.0)
+		_shake.tween_property(camera, "h_offset", rest_offset + k * (1 - 2 * (i % 2)), length / 5.0)
 		_shake.parallel().tween_property(camera, "v_offset", k * 0.5 * (2 * (i % 2) - 1), length / 5.0)
-	_shake.tween_property(camera, "h_offset", 0.0, length / 5.0)
+	_shake.tween_property(camera, "h_offset", rest_offset, length / 5.0)
 	_shake.parallel().tween_property(camera, "v_offset", 0.0, length / 5.0)
 
 
@@ -206,8 +205,8 @@ func _exit_tree() -> void:
 func flare(uid: String) -> void:
 	var f := figure(uid)
 	if f != null:
-		_flash(f, float((BattleSettings.presentation().get("entree", {}) as Dictionary).get(
-			"eclat", 0.25)))
+		var seconds := float((BattleSettings.presentation().get("entree", {}) as Dictionary).get("eclat", 0.25))
+		if not BattleWeaponTell3D.flare(self, uid, seconds): _flash(f, seconds)
 
 
 func figure(uid: String) -> Node3D:
@@ -254,7 +253,6 @@ func pick(screen: Vector2) -> String:
 			best = uid
 	return best
 
-
 ## Joue sur [param uid] le geste de combat [param usage] ([CombatClips] : « frappe_lance »,
 ## « coup_recu »…) ; rend le temps (s, vitesse ×1) jusqu'à son impact, -1 si son modèle ne l'a
 ## pas.
@@ -265,13 +263,13 @@ func play_clip(uid: String, usage: String) -> float:
 	if usage in ["chute", "victoire"]:
 		BattleFootwork.stop(f)
 		BattleHitReaction.stop(f, true)
+		AdultSpearReactions3D.cancel(f,true)
 	BattleEquipment.update(f, usage)
 	for child in f.get_children():
 		if child.has_method("play_combat") and float(child.call("play_combat", usage, speed)) > 0.0:
 			return float(child.call("combat_impact", usage)) if child.has_method("combat_impact") \
 				else CombatClips.impact_of(usage)
 	return -1.0
-
 
 ## Instant d'impact (s, ×1) du geste [param usage] si le modèle de [param uid] l'a, sinon -1.
 func clip_impact(uid: String, usage: String) -> float:
@@ -290,12 +288,13 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 		return
 	var reaction := BattleHitReaction.of(f) if not self is BattleStage2D else null
 	if reaction != null:
+		AdultSpearReactions3D.receive(self, uid)
 		var source := figure(source_uid)
 		reaction.play(source.global_position if source != null else Vector3.INF,
 			strong, speed, reduced_motion)
 	else:
 		BattleHitReaction.legacy(self, uid, f, strong)
-	_flash(f, 0.09)
+		_flash(f, 0.09)
 
 
 func play_fall(uid: String) -> void:

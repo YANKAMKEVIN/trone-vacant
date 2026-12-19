@@ -1,0 +1,632 @@
+{
+  "_doc": "Combat 2D : repères en pixels de case, orientation droite ; gauche réfléchie. Garde repeint et calibré le 17/12/2026.",
+  "reprise_s": 0.08,
+  "marge_portee": 0.96,
+  "porteurs": {
+    "kame": {
+      "planche": "res://assets/deux_d/figures/kame_lance.webp",
+      "appuis": {
+        "garde": [
+          207,
+          415
+        ],
+        "elan": [
+          227,
+          415
+        ],
+        "frappe": [
+          30,
+          415
+        ],
+        "parade": [
+          207,
+          415
+        ],
+        "touche": [
+          418,
+          415
+        ],
+        "victoire": [
+          231,
+          415
+        ],
+        "percee": [
+          68.522,
+          410.674
+        ],
+        "balayage_elan": [
+          216.359,
+          412.078
+        ],
+        "balayage_frappe": [
+          52.589,
+          410.805
+        ],
+        "frapper_extension": [
+          177.774,
+          414.66
+        ],
+        "frapper_retour": [
+          113.738,
+          414.66
+        ],
+        "percee_extension": [
+          113.042,
+          414.32
+        ],
+        "percee_retour": [
+          98.844,
+          414.65
+        ],
+        "balayage_extension": [
+          90.781,
+          414.68
+        ],
+        "balayage_retour": [
+          129.398,
+          414.319
+        ],
+        "reception_absorbe": [
+          139.157,
+          414.6
+        ],
+        "reception_reprise": [
+          136.796,
+          414.605
+        ],
+        "reception_rassemble": [
+          169.438,
+          414.26
+        ]
+      },
+      "pointe": [
+        517,
+        180
+      ],
+      "main": [
+        245,
+        185
+      ],
+      "cible": [
+        235,
+        245
+      ],
+      "bloc": [
+        360,
+        110
+      ],
+      "reperes": {
+        "percee": {
+          "main": [
+            345.745,
+            148.977
+          ],
+          "pointe": [
+            527.2,
+            132.395
+          ]
+        },
+        "balayage_elan": {
+          "main": [
+            327.1,
+            313.797
+          ],
+          "pointe": [
+            116.799,
+            283.516
+          ]
+        },
+        "balayage_frappe": {
+          "main": [
+            356.31,
+            345.487
+          ],
+          "pointe": [
+            542.501,
+            382.041
+          ]
+        },
+        "frapper_extension": {
+          "main": [
+            280.0,
+            198.857
+          ],
+          "pointe": [
+            474.943,
+            194.779
+          ]
+        },
+        "frapper_retour": {
+          "main": [
+            188.948,
+            221.633
+          ],
+          "pointe": [
+            482.298,
+            158.084
+          ]
+        },
+        "percee_extension": {
+          "main": [
+            351.406,
+            195.743
+          ],
+          "pointe": [
+            482.32,
+            189.284
+          ]
+        },
+        "percee_retour": {
+          "main": [
+            346.936,
+            160.825
+          ],
+          "pointe": [
+            501.6,
+            109.01
+          ]
+        },
+        "balayage_extension": {
+          "main": [
+            365.091,
+            317.826
+          ],
+          "pointe": [
+            506.721,
+            352.988
+          ]
+        },
+        "balayage_retour": {
+          "main": [
+            345.274,
+            245.878
+          ],
+          "pointe": [
+            468.68,
+            212.87
+          ]
+        }
+      },
+      "cible_haute": [
+        235,
+        140
+      ],
+      "cible_basse": [
+        235,
+        280
+      ]
+    },
+    "garde_essomba": {
+      "planche": "res://assets/deux_d/figures/garde_lance.webp",
+      "appuis": {
+        "garde": [
+          185.702,
+          496.322
+        ],
+        "elan": [
+          123.98,
+          494.394
+        ],
+        "frappe": [
+          53.386,
+          494.959
+        ],
+        "parade": [
+          170.687,
+          493.575
+        ],
+        "touche": [
+          473.888,
+          494.823
+        ],
+        "victoire": [
+          281.051,
+          495.383
+        ],
+        "impact_frapper": [
+          224.2,
+          497.2
+        ],
+        "impact_percee": [
+          176.904,
+          496.638
+        ],
+        "impact_balayage": [
+          150.582,
+          498.798
+        ],
+        "reprise_frapper": [
+          200.5,
+          627.0
+        ],
+        "reprise_percee": [
+          180.222,
+          626.56
+        ],
+        "reprise_balayage": [
+          119.581,
+          625.701
+        ],
+        "taille_elan": [
+          216.477,
+          615.044
+        ],
+        "taille_frappe": [
+          70.383,
+          625.902
+        ],
+        "taille_descente": [
+          73.018,
+          625.297
+        ],
+        "estoc_compact": [
+          108.392,
+          620.2
+        ],
+        "taille_compacte": [
+          107.403,
+          619.677
+        ]
+      },
+      "pointe": [
+        650.28,
+        295.853
+      ],
+      "main": [
+        488.734,
+        297.653
+      ],
+      "cible": [
+        296.079,
+        204.828
+      ],
+      "bloc": [
+        334.826,
+        218.717
+      ],
+      "reperes": {
+        "taille_frappe": {
+          "main": [
+            452.367,
+            458.515
+          ],
+          "pointe": [
+            634.963,
+            483.686
+          ]
+        },
+        "estoc_compact": {
+          "main": [
+            371.228,
+            376.84
+          ],
+          "pointe": [
+            602.836,
+            436.64
+          ],
+          "pied_avant": [
+            353.012,
+            620.2
+          ]
+        },
+        "taille_compacte": {
+          "main": [
+            411.017,
+            356.269
+          ],
+          "pointe": [
+            599.551,
+            432.158
+          ],
+          "pied_avant": [
+            428.156,
+            619.677
+          ]
+        }
+      }
+    },
+    "porte_conduit": {
+      "planche": "res://assets/deux_d/figures/porte_conduit_combat.webp",
+      "appuis": {
+        "garde": [
+          137.712,
+          495.702
+        ],
+        "elan": [
+          98.618,
+          495.202
+        ],
+        "parade": [
+          125.725,
+          486.198
+        ],
+        "touche": [
+          111.805,
+          492.184
+        ],
+        "victoire": [
+          249.634,
+          497.831
+        ],
+        "charge": [
+          170.127,
+          494.544
+        ],
+        "pression_frappe": [
+          273.239,
+          495.411
+        ],
+        "pointe_seche": [
+          215.542,
+          495.767
+        ],
+        "frappe": [
+          215.542,
+          495.767
+        ]
+      },
+      "main": [
+        614.932,
+        266.712
+      ],
+      "pointe": [
+        840.47,
+        313.746
+      ],
+      "cible": [
+        350,
+        220
+      ],
+      "bloc": [
+        390,
+        180
+      ],
+      "reperes": {
+        "garde": {},
+        "elan": {},
+        "parade": {},
+        "touche": {},
+        "victoire": {},
+        "charge": {},
+        "pression_frappe": {
+          "main": [
+            482.401,
+            260.881
+          ],
+          "pointe": [
+            814.0,
+            342.457
+          ]
+        },
+        "pointe_seche": {
+          "main": [
+            614.932,
+            266.712
+          ],
+          "pointe": [
+            840.47,
+            313.746
+          ]
+        }
+      }
+    }
+  },
+  "impact": {
+    "nombre": 6,
+    "taille_m": 0.09,
+    "vitesse_m_s": 0.65,
+    "duree_s": 0.18,
+    "couleur": "c9a45c"
+  },
+  "marge_corps_menu": 0.25,
+  "techniques": {
+    "frapper_lance": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.28,
+      "frappe": "frappe",
+      "tenue_s": 0.12,
+      "rearme": "parade",
+      "reprise_s": 0.28,
+      "transition_aller": {
+        "pose": "frapper_extension",
+        "avance_s": 0.2
+      },
+      "transition_retour": {
+        "pose": "frapper_retour",
+        "part": 0.5
+      }
+    },
+    "percee": {
+      "depart": "garde",
+      "elan": "parade",
+      "preparation": 0.16,
+      "frappe": "percee",
+      "tenue_s": 0.18,
+      "rearme": "parade",
+      "reprise_s": 0.3,
+      "transition_aller": {
+        "pose": "percee_extension",
+        "avance_s": 0.2
+      },
+      "transition_retour": {
+        "pose": "percee_retour",
+        "part": 0.5
+      }
+    },
+    "balayage": {
+      "depart": "garde",
+      "elan": "balayage_elan",
+      "preparation": 0.2,
+      "frappe": "balayage_frappe",
+      "tenue_s": 0.1,
+      "rearme": "parade",
+      "reprise_s": 0.36,
+      "transition_aller": {
+        "pose": "balayage_extension",
+        "avance_s": 0.2
+      },
+      "transition_retour": {
+        "pose": "balayage_retour",
+        "part": 0.5
+      }
+    }
+  },
+  "reactions_garde": {
+    "frapper_lance": {
+      "pose": "impact_frapper",
+      "tenue_s": 0.16,
+      "reprise_s": 0.12,
+      "retour": "reprise_frapper"
+    },
+    "percee": {
+      "pose": "impact_percee",
+      "tenue_s": 0.26,
+      "reprise_s": 0.18,
+      "retour": "reprise_percee"
+    },
+    "balayage": {
+      "pose": "impact_balayage",
+      "tenue_s": 0.3,
+      "reprise_s": 0.22,
+      "retour": "reprise_balayage"
+    }
+  },
+  "attaques_garde": {
+    "frapper_garde": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.15,
+      "frappe": "estoc_compact",
+      "tenue_s": 0.1,
+      "rearme": "parade",
+      "reprise_s": 0.2
+    },
+    "taillade": {
+      "depart": "taille_elan",
+      "elan": "taille_elan",
+      "preparation": 0.1,
+      "frappe": "taille_compacte",
+      "impact_s": 0.95,
+      "tenue_s": 0.16,
+      "rearme": "parade",
+      "reprise_s": 0.3,
+      "transition_aller": {
+        "pose": "taille_descente",
+        "avance_s": 0.2
+      }
+    }
+  },
+  "reception_kame": {
+    "absorption": "reception_absorbe",
+    "reprise": "reception_reprise",
+    "rassemble": "reception_rassemble",
+    "tenue_s": 0.12,
+    "reprise_s": 0.1,
+    "rassemble_s": 0.08,
+    "pieds": {
+      "reception_absorbe": {
+        "arriere": [
+          139.157,
+          414.6
+        ],
+        "avant": [
+          310.977,
+          408.196
+        ]
+      },
+      "reception_reprise": {
+        "arriere": [
+          136.796,
+          414.605
+        ],
+        "avant": [
+          310.518,
+          410.257
+        ]
+      },
+      "reception_rassemble": {
+        "arriere": [
+          169.438,
+          414.26
+        ],
+        "avant": [
+          324.978,
+          411.302
+        ]
+      }
+    }
+  },
+  "impacts_techniques": {
+    "frapper_lance": {
+      "nombre": 6,
+      "duree_s": 0.14,
+      "vitesse_m_s": 0.65,
+      "taille_m": 0.055,
+      "dispersion": 65.0
+    },
+    "percee": {
+      "nombre": 11,
+      "duree_s": 0.2,
+      "vitesse_m_s": 1.1,
+      "taille_m": 0.06,
+      "dispersion": 18.0
+    },
+    "balayage": {
+      "nombre": 10,
+      "duree_s": 0.22,
+      "vitesse_m_s": 0.7,
+      "taille_m": 0.045,
+      "dispersion": 150.0
+    },
+    "parade": {
+      "nombre": 12,
+      "duree_s": 0.16,
+      "vitesse_m_s": 0.85,
+      "taille_m": 0.05,
+      "dispersion": 120.0
+    }
+  },
+  "attaques_conduit": {
+    "conduit_pointe": {
+      "depart": "garde",
+      "elan": "elan",
+      "preparation": 0.2,
+      "frappe": "pointe_seche",
+      "impact_s": 0.6,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    },
+    "conduit_charge": {
+      "depart": "garde",
+      "elan": "charge",
+      "preparation": 0.2,
+      "frappe": "charge",
+      "impact_s": 0.5,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    },
+    "conduit_frappe": {
+      "depart": "charge",
+      "elan": "elan",
+      "preparation": 0.2,
+      "frappe": "pression_frappe",
+      "impact_s": 0.95,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    },
+    "conduit_purge": {
+      "depart": "charge",
+      "elan": "victoire",
+      "preparation": 0.2,
+      "frappe": "victoire",
+      "impact_s": 0.6,
+      "tenue_s": 0.18,
+      "rearme": "garde",
+      "reprise_s": 0.25
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "outil": "ImageGen intégré",
+  "mode": "édition",
+  "date": "2026-12-17",
+  "references": [
+    "art/deux_d/garde_lance/planche.jpg",
+    "art/deux_d/garde_lance/reactions/planche.jpg"
+  ],
+  "sources_sha256": {
+    "reprise_balayage.png": "9851a2201816412a4e3660a9a2bda5ba31e93dcc714defb34c654ae395b86b5c",
+    "reprise_frapper.png": "41dd77a9d5d5f87b06f7a74043b7443fb1578191e05d26b3d184678eb050f349",
+    "reprise_percee.png": "568aa240e36471c15682bbf1a3df30953e1f0b6d98dd5537261d5d74a16ce587",
+    "taille_elan.png": "fd0ad350101a0ec9be19d218d02a2421a747239588f4b7b710f81a2bef883ca2",
+    "taille_frappe.png": "96fe17a83d50ac958bba65c28903d9e191d3333c957be6f292764b680649e5a0",
+    "taille_descente.png": "5d3b541847f6a6c15d571f09b987d750b9489d9ccad6d7e00eb2acbbebf83a7b"
+  }
+}

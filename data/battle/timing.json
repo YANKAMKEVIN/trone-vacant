@@ -11,7 +11,7 @@
     "parfait": 1.25
   },
   "coups_max": 3,
-  "feedback_s": 0.26,
+  "feedback_s": 0.7,
   "textes": {
     "action": "FRAPPER AU BON MOMENT",
     "aide": "Touchez quand les deux cercles se rejoignent",
@@ -20,8 +20,12 @@
     "bien": "BIEN !",
     "rate": "Trop tôt / trop tard",
     "combo": "COUP {actuel} / {total}",
-    "defense": "DÉFENDEZ-VOUS",
-    "sol": "SAUTEZ !",
-    "chaine": "ENCHAÎNEMENT {actuel} / {total}"
+    "defense": "PAREZ : touchez quand le cercle se pose sur vous",
+    "sol": "SAUTEZ : touchez SAUTER quand le coup arrive !",
+    "chaine": "ENCHAÎNEMENT {actuel} / {total}",
+    "defense_courte": "PAREZ À L’IMPACT",
+    "sol_court": "SAUTEZ À L’IMPACT",
+    "action_3d": "FRAPPEZ À L’IMPACT",
+    "aide_3d": "Quand les cercles se rejoignent"
   }
 }

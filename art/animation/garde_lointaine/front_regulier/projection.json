@@ -1,0 +1,291 @@
+{
+	"cibles": [
+		"garde_essomba#1",
+		"garde_essomba#2",
+		"garde_essomba#3",
+		"garde_essomba#4"
+	],
+	"contacts_s": [
+		2.56666666666667
+	],
+	"derive_max_m": 0.0,
+	"duree_s": 4.39999999999999,
+	"energie": 60,
+	"events": [
+		{
+			"categorie": "technique",
+			"cibles": [
+				"garde_essomba#1",
+				"garde_essomba#2",
+				"garde_essomba#3",
+				"garde_essomba#4"
+			],
+			"nom": "Garde lointaine",
+			"technique": "garde_lointaine",
+			"type": "action",
+			"uid": "kame"
+		},
+		{
+			"absorbe": 0,
+			"critique": false,
+			"element": "",
+			"faiblesse": false,
+			"montant": 48,
+			"resiste": false,
+			"source": "kame",
+			"type": "degats",
+			"uid": "garde_essomba#1"
+		},
+		{
+			"type": "recul",
+			"uid": "garde_essomba#1"
+		},
+		{
+			"absorbe": 0,
+			"critique": false,
+			"element": "",
+			"faiblesse": false,
+			"montant": 51,
+			"resiste": false,
+			"source": "kame",
+			"type": "degats",
+			"uid": "garde_essomba#2"
+		},
+		{
+			"type": "recul",
+			"uid": "garde_essomba#2"
+		},
+		{
+			"absorbe": 0,
+			"critique": false,
+			"element": "",
+			"faiblesse": false,
+			"montant": 49,
+			"resiste": false,
+			"source": "kame",
+			"type": "degats",
+			"uid": "garde_essomba#3"
+		},
+		{
+			"type": "recul",
+			"uid": "garde_essomba#3"
+		},
+		{
+			"absorbe": 0,
+			"critique": false,
+			"element": "",
+			"faiblesse": false,
+			"montant": 48,
+			"resiste": false,
+			"source": "kame",
+			"type": "degats",
+			"uid": "garde_essomba#4"
+		},
+		{
+			"type": "recul",
+			"uid": "garde_essomba#4"
+		}
+	],
+	"graphismes": "haut",
+	"images": [
+		{
+			"alpha_menu": 1.0,
+			"nom": "menu",
+			"posture": {
+				"bassin_y_m": 0.679672658443451,
+				"ecart_pieds_m": 0.548354089260101,
+				"prise_main_m": 0.0000000663305854686769,
+				"taille_m": 1.78,
+				"tete_y_m": 1.4064644575119
+			},
+			"temps_s": 1.36666666666667
+		},
+		{
+			"nom": "preparation",
+			"temps_s": 1.76666666666667
+		},
+		{
+			"front_version": 2,
+			"fronts": 1,
+			"nom": "projection",
+			"points_ecran": [
+				[
+					0.278547763824463,
+					0.491699606180191,
+					false
+				],
+				[
+					0.543415904045105,
+					0.441641956567764,
+					false
+				]
+			],
+			"progression": 0.416666686534882,
+			"projectiles": [
+				{
+					"cible": "garde_essomba#2",
+					"cible_m": [
+						2.40000009536743,
+						1.05000007152557,
+						0.0
+					],
+					"couvert": true,
+					"points_ecran": [
+						[
+							0.278547763824463,
+							0.491699606180191,
+							false
+						],
+						[
+							0.543415904045105,
+							0.441641956567764,
+							false
+						]
+					],
+					"progression": 0.416666686534882,
+					"source_m": [
+						-1.62089097499847,
+						1.16916167736053,
+						-0.29098916053772
+					]
+				},
+				{
+					"cible": "garde_essomba#3",
+					"cible_m": [
+						3.70000004768372,
+						1.05000007152557,
+						-0.150000005960464
+					],
+					"couvert": true,
+					"points_ecran": [
+						[
+							0.278547763824463,
+							0.491699606180191,
+							false
+						],
+						[
+							0.574695467948914,
+							0.427056670188904,
+							false
+						]
+					],
+					"progression": 0.416666686534882,
+					"source_m": [
+						-1.62089097499847,
+						1.16916167736053,
+						-0.29098916053772
+					]
+				},
+				{
+					"cible": "garde_essomba#4",
+					"cible_m": [
+						4.0,
+						1.05000007152557,
+						-1.54999995231628
+					],
+					"couvert": true,
+					"points_ecran": [
+						[
+							0.278547763824463,
+							0.491699606180191,
+							false
+						],
+						[
+							0.507474422454834,
+							0.417253226041794,
+							false
+						]
+					],
+					"progression": 0.416666686534882,
+					"source_m": [
+						-1.62089097499847,
+						1.16916167736053,
+						-0.29098916053772
+					]
+				},
+				{
+					"cible": "garde_essomba#1",
+					"cible_m": [
+						2.09999990463257,
+						1.05000007152557,
+						1.39999997615814
+					],
+					"couvert": true,
+					"points_ecran": [
+						[
+							0.278547763824463,
+							0.491699606180191,
+							false
+						],
+						[
+							0.635826349258423,
+							0.457762479782104,
+							false
+						]
+					],
+					"progression": 0.416666686534882,
+					"source_m": [
+						-1.62089097499847,
+						1.16916167736053,
+						-0.29098916053772
+					]
+				}
+			],
+			"temps_s": 2.4,
+			"zone_front": {
+				"angle_max_rad": 0.346559378398131,
+				"angle_min_rad": -0.460346485477588,
+				"avant": [
+					0.998932600021362,
+					0.0,
+					0.0461921729147434
+				],
+				"centre_y_m": 1.05000007152557,
+				"cote": [
+					0.0461921729147434,
+					0.0,
+					-0.998932600021362
+				],
+				"hauteur_m": 0.7,
+				"rayon_max_m": 6.06016712188721,
+				"rayon_min_m": 3.73140687942505
+			}
+		},
+		{
+			"nom": "impact",
+			"temps_s": 2.56666666666667
+		},
+		{
+			"nom": "recuperation",
+			"temps_s": 2.83333333333333
+		},
+		{
+			"alpha_menu": 1.0,
+			"nom": "garde_fin",
+			"posture": {
+				"bassin_y_m": 0.679672658443451,
+				"ecart_pieds_m": 0.548354089260101,
+				"prise_main_m": 0.000000185818251452474,
+				"taille_m": 1.78,
+				"tete_y_m": 1.40625989437103
+			},
+			"temps_s": 4.39999999999999
+		}
+	],
+	"limites": "Pilote adulte 3D, déblocage réservé au banc ; pas une campagne ni mesure FPS.",
+	"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+	"reactions_m": {
+		"garde_essomba#1": 0.240000084042549,
+		"garde_essomba#2": 0.240000009536743,
+		"garde_essomba#3": 0.239999949932098,
+		"garde_essomba#4": 0.239999875426292
+	},
+	"rendu": true,
+	"retours_cibles_m": {
+		"garde_essomba#1": 0.0,
+		"garde_essomba#2": 0.0,
+		"garde_essomba#3": 0.0,
+		"garde_essomba#4": 0.0
+	},
+	"technique": "garde_lointaine"
+}

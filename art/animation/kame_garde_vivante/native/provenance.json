@@ -1,0 +1,21 @@
+{
+  "revision_capture": "3942dc601d9166e7250a9eb0d48b80bf68b7adf2",
+  "run": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/49959887135",
+  "artifact_id": 17074411364,
+  "artifact_sha256": "871a92edefab3653086d3429598213913e5ea1b71fa95006ad8f4065c1b0eb62",
+  "film_sha256": "aac52fc717fa88da5fe18daf0a7bed7a0d0e77be23d5269b44cb3b059924c00b",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "duree_s": 36.6,
+  "audio": false,
+  "images_relues": 30,
+  "revue": "30 PNG sur cinq planches, vues natives de contrôle ; film échantillonné sur toute sa durée puis approche, retrait et trois contacts",
+  "visibilite": {
+    "images_evaluees": 1096,
+    "images_masquees": 0
+  },
+  "issue": "victoire",
+  "meme_corps": true
+}

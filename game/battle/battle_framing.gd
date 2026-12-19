@@ -64,7 +64,7 @@ static func fits(xf: Transform3D, fov: float, aspect: float, lead: Dictionary, o
 			else enemies[i - 1 - others.size()])
 		var right := float(frame.get("droite_ennemis", 0.76)) if i > others.size() \
 			else float(frame.get("droite", 0.97))
-		for k: float in [0.55, 1.0]:
+		for k: float in ([0.0, 0.55, 1.0] if spec.get("pieds_dans_cadre", false) else [0.55, 1.0]):
 			var p := on_screen(xf, fov, aspect, (b["pieds"] as Vector3) + Vector3.UP * float(b["taille"]) * k)
 			if p.x < left or p.x > right or p.y < top or p.y > bottom:
 				return false

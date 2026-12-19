@@ -1,0 +1,104 @@
+{
+	"contacts_s": [
+		2.46666666666667
+	],
+	"derive_max_m": 0.0,
+	"duree_s": 4.19999999999999,
+	"energie": 65,
+	"events": [
+		{
+			"categorie": "technique",
+			"cibles": [
+				"garde_essomba#1"
+			],
+			"nom": "Trait du père",
+			"technique": "trait_du_pere",
+			"type": "action",
+			"uid": "kame"
+		},
+		{
+			"absorbe": 0,
+			"critique": false,
+			"element": "",
+			"faiblesse": false,
+			"montant": 150,
+			"resiste": false,
+			"source": "kame",
+			"type": "degats",
+			"uid": "garde_essomba#1"
+		}
+	],
+	"graphismes": "haut",
+	"images": [
+		{
+			"alpha_menu": 1.0,
+			"nom": "menu",
+			"posture": {
+				"bassin_y_m": 0.679672658443451,
+				"ecart_pieds_m": 0.548354089260101,
+				"prise_main_m": 0.0000000663305854686769,
+				"taille_m": 1.78,
+				"tete_y_m": 1.4064644575119
+			},
+			"temps_s": 1.36666666666667
+		},
+		{
+			"nom": "preparation",
+			"temps_s": 1.76666666666667
+		},
+		{
+			"nom": "projection",
+			"points_ecran": [
+				[
+					0.48824018239975,
+					0.438129395246506,
+					false
+				],
+				[
+					0.585758328437805,
+					0.439529269933701,
+					false
+				]
+			],
+			"progression": 0.416666686534882,
+			"temps_s": 2.3
+		},
+		{
+			"nom": "impact",
+			"points_ecran": [
+				[
+					0.48824018239975,
+					0.438129395246506,
+					false
+				],
+				[
+					0.585758328437805,
+					0.439529269933701,
+					false
+				]
+			],
+			"progression": 1.0,
+			"temps_s": 2.46666666666667
+		},
+		{
+			"nom": "recuperation",
+			"temps_s": 2.6
+		},
+		{
+			"alpha_menu": 1.0,
+			"nom": "garde_fin",
+			"posture": {
+				"bassin_y_m": 0.679672658443451,
+				"ecart_pieds_m": 0.548354089260101,
+				"prise_main_m": 0.000000185818251452474,
+				"taille_m": 1.78,
+				"tete_y_m": 1.40625989437103
+			},
+			"temps_s": 4.19999999999999
+		}
+	],
+	"limites": "Pilote adulte 3D, déblocage réservé au banc ; pas une campagne ni mesure FPS.",
+	"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+	"rendu": true,
+	"technique": "trait_du_pere"
+}

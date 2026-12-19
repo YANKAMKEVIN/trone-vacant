@@ -8,14 +8,16 @@
     },
     {
       "dit": "kame",
-      "texte": "Une lumière…"
+      "texte": "Une lumière…",
+      "humeur": "tristesse"
     },
     {
       "attendre": 1.2
     },
     {
       "dit": "kame",
-      "texte": "(Ses jambes lâchent. La porte s'ouvre sur une silhouette et un feu.)"
+      "texte": "(Ses jambes lâchent. La porte s'ouvre sur une silhouette et un feu.)",
+      "humeur": "tristesse"
     },
     {
       "attendre": 1.0
@@ -27,6 +29,9 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "objectif": "Parler à Sékou, près du foyer"
     },
     {
       "lieu": "refuge_maitres",

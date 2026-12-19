@@ -17,6 +17,8 @@ extends RefCounted
 const PATH: String = "res://data/recit/mise_en_scene.json"
 const KINDS: Array[String] = ["large", "epaule", "rapproche", "gros_plan"]
 const TIGHT: Array[String] = ["rapproche", "gros_plan"]
+## Plan d'insert : gros plan sur un objet du lieu (réplique avec « objet »), voix hors champ.
+const INSERT: String = "insert"
 const NEUTRAL: String = "neutre"
 
 static var _shared: Dictionary = {}
@@ -85,6 +87,8 @@ func choice(hero: String, partner: bool) -> Dictionary:
 
 
 func _pick(speaker: String, mood: String, partner: bool, forced: String) -> String:
+	if forced == INSERT:
+		return INSERT
 	if forced in KINDS:
 		if forced in ["large", "epaule"] and not partner:
 			return "rapproche"
@@ -111,6 +115,8 @@ func _move(speaker: String, kind: String) -> Dictionary:
 		return {"coupe": false, "duree": float(times.get("entree", 0.7)), "garde": false}
 	if speaker == previous_speaker and kind == previous_kind:
 		return {"coupe": false, "duree": 0.0, "garde": true}
+	if kind == INSERT or previous_kind == INSERT:
+		return {"coupe": true, "duree": 0.0, "garde": false}
 	if speaker != previous_speaker:
 		return {"coupe": true, "duree": 0.0, "garde": false}
 	var key := "large" if kind == "large" else "rapprochement"

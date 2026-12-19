@@ -5,7 +5,7 @@
  "contexte": "Le Grand Fleuve",
  "climat": {
   "region": "grand_fleuve",
-  "lieu": "",
+  "lieu": "salle_peage",
   "moment": "nuit",
   "chapitre": 9
  },

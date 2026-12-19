@@ -1,0 +1,35 @@
+{
+	"camera": "jeu, sans remplacement",
+	"decalage_controle_m": 2.0,
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "cour_menu",
+			"temps_s": 1.76666666666667
+		},
+		{
+			"nom": "cour_menu_suite",
+			"temps_s": 2.26666666666667
+		}
+	],
+	"raccords": [
+		{
+			"nom": "raccord_gauche",
+			"temps_s": 2.53333333333333
+		},
+		{
+			"nom": "raccord_droite",
+			"temps_s": 2.8
+		}
+	],
+	"rendu": true,
+	"resolution": [
+		1920,
+		1080
+	],
+	"statistiques": {
+		"draw_calls": 152,
+		"shadow_lights": 1,
+		"triangles": 260765
+	}
+}

@@ -1,0 +1,64 @@
+{
+ "_doc": "Vie du lieu toits_ekondo (chapitres 12 et 13) : positions en px de la peinture (2048 × 1529), valeurs [D] d'essai à juger à l'œil. Générée par tools/art/ambiances1213.py.",
+ "flammes": [
+  {
+   "position": [
+    600,
+    790
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    12,
+    28
+   ]
+  },
+  {
+   "position": [
+    1458,
+    790
+   ],
+   "rayon": 110,
+   "couleur": "ffb347",
+   "intensite": 0.8,
+   "braises": true,
+   "feu": [
+    12,
+    28
+   ]
+  }
+ ],
+ "brumes": [
+  {
+   "id": "fumees_ville",
+   "zone": [
+    0,
+    260,
+    2048,
+    380
+   ],
+   "couleur": "8a7aa8",
+   "densite": 0.07,
+   "vent": [
+    8,
+    0
+   ]
+  }
+ ],
+ "lucioles": [
+  {
+   "id": "braises",
+   "zone": [
+    400,
+    500,
+    1300,
+    600
+   ],
+   "nombre": 18,
+   "taille": 7,
+   "couleur": "ffc46a"
+  }
+ ]
+}

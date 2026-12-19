@@ -212,6 +212,18 @@ static func ensure_rig(camera: Camera3D) -> void:
 		camera.add_child(fill)
 
 
+## Élargit le remplissage de [param camera] pour le combat (`remplissage.combat`) : les
+## combattants du fond de scène sont loin de la caméra et restaient des silhouettes noires.
+static func widen_fill_for_combat(camera: Camera3D) -> void:
+	ensure_rig(camera)
+	var fill := camera.get_node_or_null(FILL_NAME) as OmniLight3D
+	var wide: Dictionary = data().get("lumieres", {}).get("remplissage", {}).get("combat", {})
+	if fill == null or wide.is_empty():
+		return
+	fill.light_energy = maxf(fill.light_energy, float(wide.get("energy", fill.light_energy)))
+	fill.omni_range = maxf(fill.omni_range, float(wide.get("range", fill.omni_range)))
+
+
 static func _make_rim(rim_data: Dictionary, layer: int) -> DirectionalLight3D:
 	var rim := DirectionalLight3D.new()
 	rim.name = RIM_NAME

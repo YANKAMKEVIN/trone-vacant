@@ -1,0 +1,43 @@
+{
+  "cellule": [
+    680,
+    512
+  ],
+  "sol": 500,
+  "seuil_bruit_alpha": 30,
+  "poses": [
+    {
+      "pose": "impact_frapper",
+      "technique": "frapper_lance",
+      "scale": 0.4,
+      "appui_gauche": [
+        870,
+        1170
+      ],
+      "tenue_s": 0.16,
+      "reprise_s": 0.12
+    },
+    {
+      "pose": "impact_percee",
+      "technique": "percee",
+      "scale": 0.48,
+      "appui_gauche": [
+        1020,
+        968
+      ],
+      "tenue_s": 0.26,
+      "reprise_s": 0.18
+    },
+    {
+      "pose": "impact_balayage",
+      "technique": "balayage",
+      "scale": 0.4,
+      "appui_gauche": [
+        1140,
+        940
+      ],
+      "tenue_s": 0.3,
+      "reprise_s": 0.22
+    }
+  ]
+}

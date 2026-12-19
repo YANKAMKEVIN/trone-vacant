@@ -30,3 +30,9 @@ func test_figures_without_model_really_have_none() -> void:
 	for id: String in _identity().sans_modele:
 		assert_false(DirAccess.dir_exists_absolute("res://assets/personnages/" + id),
 			"%s : un modèle 3D existe, la planche doit lui être comparée" % id)
+
+
+func test_conduit_pilot_is_declared_without_a_3d_model() -> void:
+	assert_true("porte_conduit" in _identity().sans_modele)
+	assert_false("porte_conduit" in _identity().conforme,
+		"le pilote peint ne prétend pas avoir été comparé à un modèle inexistant")

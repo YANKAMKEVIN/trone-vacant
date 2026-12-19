@@ -58,6 +58,9 @@
     "couleuvre",
     "silure",
     "grand_calao",
+    "anguille_vase",
+    "serpent_racines",
+    "heron_epreuve",
     "belier",
     "lycaon",
     "chacal",
@@ -109,6 +112,7 @@
     "enfant",
     "gardien",
     "femme_grenier",
-    "passeur"
+    "passeur",
+    "porte_conduit"
   ]
 }

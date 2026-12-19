@@ -8,16 +8,26 @@
     },
     {
       "dit": "kame",
-      "texte": "(Sous la poussière, des glyphes éteints. Un seul trait pulse, turquoise, sous sa main.)"
+      "texte": "(Il balaie la poussière du cercle, dalle après dalle, jusqu'au centre.)",
+      "humeur": "tristesse"
     },
     {
       "dit": "kame",
-      "texte": "Il est chaud. Comme s'il respirait."
+      "texte": "(Sous la poussière, des glyphes éteints. Un seul trait pulse, turquoise, sous sa main.)",
+      "humeur": "surprise"
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est chaud. Comme s'il respirait.",
+      "humeur": "surprise"
     },
     {
       "pose": {
         "ch1.veine": true
       }
+    },
+    {
+      "objectif": "Chercher l'inscription au pied d'une pierre levée"
     },
     {
       "cinematique": false

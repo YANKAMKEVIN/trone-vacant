@@ -1,0 +1,9 @@
+{
+  "source": "d62295ee288613b6a009c9ea86981503107abda1",
+  "run": 50298325291,
+  "artifact": 17229285002,
+  "sha256": "06c9b6daa3f7f56c86b76417be0eb3d7b3e4c3fed70a04211a96a36cc2aeaccd",
+  "statut": "rejeté pour retour caméra anticipé",
+  "image_extraite_s": 14.1666667,
+  "motif": "Analyse de toutes les images entre13,7 et14,3s : le plan se resserre alors que le geste défensif n’est pas terminé, pied arrière brièvement masqué par la fiche. Le plan large attend désormais le geste entier ; observateur natif contrôle les pieds sur chaque image active."
+}

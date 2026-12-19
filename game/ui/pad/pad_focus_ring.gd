@@ -18,18 +18,20 @@ var _line_box: StyleBoxFlat = _box(int(maxf(3.0, UiTokens.size("filet") * 2.0)))
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	visible = false
 
 
 ## Suit [param control] (null : plus rien à montrer).
 func track(control: Control) -> void:
-	if control == null or not is_instance_valid(control):
-		if _target != null:
-			_target = null
-			queue_redraw()
+	if not is_instance_valid(control) or not control.is_visible_in_tree():
+		_target = null
+		# Masquer efface aussi le dessin conservé quand l'ancienne cible a été libérée.
+		visible = false
 		return
+	visible = true
 	var goal := PadNavigator.rect_of(control).grow(PAD)
-	if control != _target or _rect == Rect2():
-		_rect = goal if _target == null else _rect
+	if not is_instance_valid(_target) or control != _target or _rect == Rect2():
+		_rect = goal if not is_instance_valid(_target) else _rect
 		_target = control
 	var dt := get_process_delta_time()
 	var k := 1.0 if Settings.values.switch("mouvements_reduits") else clampf(dt / GLIDE, 0.0, 1.0)
@@ -44,7 +46,7 @@ func flash() -> void:
 
 
 func _draw() -> void:
-	if _target == null:
+	if not is_instance_valid(_target) or not _target.is_visible_in_tree():
 		return
 	var glow := UiTokens.color("LUEUR")
 	glow.a = 0.25 + 0.2 * (0.5 + 0.5 * sin(_time * TAU / maxf(0.2, UiTokens.duration("pulsation")))) + 0.4 * _flash

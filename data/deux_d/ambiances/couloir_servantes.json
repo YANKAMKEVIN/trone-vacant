@@ -1,5 +1,5 @@
 {
- "_doc": "Vie du couloir des servantes : trois torches dansent, la quatrième (peinte couchée) luit, la poussière flotte dans leur lumière. Positions en px de la peinture. [D] : valeurs à juger à l'œil.",
+ "_doc": "Vie du couloir des servantes (repeint plus net le 17/12) : quatre torches dansent et le brasero sur sa caisse (milieu du mur est) vacille ; les rideaux des alcôves respirent ; la poussière flotte dans la lumière. Positions en px de la peinture (1143 × 2048). [D] : valeurs d'essai, à juger à l'œil.",
  "flammes": [
   {
    "position": [
@@ -52,6 +52,20 @@
     24,
     58
    ]
+  },
+  {
+   "position": [
+    796,
+    1022
+   ],
+   "rayon": 90,
+   "couleur": "ff9a3c",
+   "intensite": 0.3,
+   "braises": true,
+   "feu": [
+    20,
+    42
+   ]
   }
  ],
  "lucioles": [
@@ -66,6 +80,48 @@
    "nombre": 14,
    "couleur": "ffcf8a",
    "taille": 6
+  }
+ ],
+ "souffles": [
+  {
+   "zone": [
+    140,
+    700,
+    210,
+    380
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    790,
+    460,
+    160,
+    380
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    800,
+    1220,
+    290,
+    500
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
+  },
+  {
+   "zone": [
+    130,
+    1810,
+    230,
+    220
+   ],
+   "ampleur": 3.0,
+   "plis": 0.16
   }
  ]
 }

@@ -15,6 +15,10 @@ var _lift: float = 0.08
 var _lunge: bool = false
 var _fade: Tween
 var _frame: Node3D
+var _guarded: bool = false
+var _lead: int = 0
+var _burst: bool = false
+var _height_scale: float = 1.0
 
 
 static func of(figure: Node3D) -> BattleFootwork:
@@ -54,6 +58,9 @@ static func stop(figure: Node3D) -> void:
 
 
 func begin(delta: Vector3, height: float, lunge: bool = false) -> void:
+	_guarded = false
+	_burst = false
+	_height_scale = height / 1.7
 	if _fade != null and _fade.is_valid():
 		_fade.kill()
 	var sk := get_skeleton()
@@ -81,9 +88,31 @@ func begin(delta: Vector3, height: float, lunge: bool = false) -> void:
 	active = true
 
 
+## Pas chassés : le pied du côté du déplacement part, l'autre rassemble sans le dépasser.
+func begin_guarded(delta: Vector3, height: float) -> void:
+	begin(delta, height)
+	_guarded = true
+	var data: Dictionary = BattleMotions.data().appuis.garde
+	_steps = maxi(1, int(ceil(delta.length() / (float(data.pas_m) * height / 1.7)))) * 2
+	_lift = float(data.levee_m) * height / 1.7
+	_lead = 0 if (_start[0].origin as Vector3).dot(_delta) >= (_start[1].origin as Vector3).dot(_delta) else 1
+
+
+func begin_burst(delta: Vector3, height: float) -> void:
+	begin(delta, height)
+	_burst = true
+
+
+## La progression du bassin est lissée : sa pente maximale vaut 1,5, cadence comprise.
+func travel_seconds(distance: float, pace: float) -> float:
+	var seconds := 1.5 * distance / pace
+	return maxf(seconds, 1.5 * _steps / float(BattleMotions.data().appuis.garde.cadence_max)) \
+		if _guarded else seconds
+
+
 func release(speed: float) -> void:
 	_fade = create_tween()
-	if not _lunge and progress >= 1.0:
+	if not _lunge and not _guarded and not _burst and progress >= 1.0:
 		_fade.tween_property(self, "progress", 1.0 + 1.0 / _steps,
 			float(BattleMotions.data().appuis.rassembler_s) / speed)
 	_fade.tween_property(self, "influence", 0.0,
@@ -97,6 +126,14 @@ func wait_idle() -> void:
 
 
 func target(side: int) -> Vector3:
+	if _burst:
+		var phase := BattleBurstTravel.phases(clampf(progress, 0.0, 1.0))
+		var spec := BattleBurstTravel.data()
+		var split := _delta.normalized() * float(spec.ecart_pieds_m) * (1 if side == 0 else -1)
+		return _start[side].origin + _delta * float(phase.avance) \
+			+ (Vector3.UP * float(spec.levee_m) + split) * float(phase.vol) * _height_scale
+	if _guarded:
+		return _guard_target(side)
 	var k := clampf(progress, 0.0, 1.0 if _lunge else 1.0 + 1.0 / _steps)
 	if _lunge:
 		# Le pied arrière pousse ; le pied avant se pose avant l'instant du contact.
@@ -116,6 +153,21 @@ func target(side: int) -> Vector3:
 	var swing := clampf(phase - step_index, 0.0, 1.0)
 	return _start[side].origin + _delta * lerpf(before, after, smoothstep(0, 1, swing)) \
 		+ Vector3.UP * _lift * sin(PI * swing)
+
+
+func _guard_target(side: int) -> Vector3:
+	var phase := clampf(progress, 0.0, 1.0) * _steps
+	step_index = mini(_steps, int(phase))
+	var swing_side := (step_index + _lead) % 2
+	support = 1 - swing_side
+	var offset := 0 if side == _lead else 1
+	var completed := floorf(float(step_index + 1 - offset) / 2.0)
+	var part := completed / float(_steps / 2)
+	var swing := 0.0
+	if side == swing_side and step_index < _steps:
+		swing = phase - step_index
+		part += smoothstep(0.0, 1.0, swing) / float(_steps / 2)
+	return _start[side].origin + _delta * part + Vector3.UP * _lift * sin(PI * swing)
 
 
 func gait_phase() -> float:

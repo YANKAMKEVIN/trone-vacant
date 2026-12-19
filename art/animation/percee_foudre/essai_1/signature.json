@@ -1,0 +1,310 @@
+{
+	"actions": [
+		{
+			"adulte": false,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts_s": [
+				1.36666666666666
+			],
+			"corps_id": "368863873887",
+			"debut_s": 2.1,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 79,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"derive_m": 0.0,
+			"energie": 100,
+			"fin_s": 5.23333333333332,
+			"modele": "res://assets/personnages/kame/kame.glb",
+			"moments": [],
+			"nettoye": true,
+			"nom": "ordinaire",
+			"phases": [],
+			"technique": "frapper_lance",
+			"vitesse": 1.0
+		},
+		{
+			"adulte": false,
+			"consequences": [
+				"action",
+				"faiblesse",
+				"degats"
+			],
+			"contacts_s": [
+				2.16666666666666
+			],
+			"corps_id": "368863873887",
+			"debut_s": 6.43333333333332,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "foudre",
+					"faiblesse": true,
+					"montant": 170,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"derive_m": 0.0,
+			"energie": 75,
+			"fin_s": 10.6666666666666,
+			"modele": "res://assets/personnages/kame/kame.glb",
+			"moments": [
+				{
+					"phase": "preparation",
+					"t": 6.86666666666665
+				},
+				{
+					"phase": "execution",
+					"t": 7.49999999999998
+				},
+				{
+					"phase": "recuperation",
+					"t": 8.63333333333331
+				}
+			],
+			"nettoye": true,
+			"nom": "foudre_enfant",
+			"phases": [
+				"preparation",
+				"execution",
+				"contact",
+				"recuperation",
+				"garde"
+			],
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"adulte": true,
+			"consequences": [
+				"action",
+				"faiblesse",
+				"degats"
+			],
+			"contacts_s": [
+				2.19999999999999
+			],
+			"corps_id": "493048827085",
+			"debut_s": 13.4333333333333,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "foudre",
+					"faiblesse": true,
+					"montant": 159,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"derive_m": 0.0,
+			"energie": 75,
+			"fin_s": 17.6666666666667,
+			"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+			"moments": [
+				{
+					"phase": "preparation",
+					"t": 13.8666666666666
+				},
+				{
+					"phase": "execution",
+					"t": 14.5333333333333
+				},
+				{
+					"phase": "recuperation",
+					"t": 15.6666666666666
+				}
+			],
+			"nettoye": true,
+			"nom": "foudre_adulte",
+			"phases": [
+				"preparation",
+				"execution",
+				"contact",
+				"recuperation",
+				"garde"
+			],
+			"technique": "percee",
+			"vitesse": 1.0
+		},
+		{
+			"adulte": true,
+			"consequences": [
+				"action",
+				"degats"
+			],
+			"contacts_s": [
+				1.10000000000005
+			],
+			"corps_id": "493048827085",
+			"debut_s": 18.8666666666668,
+			"degats": [
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "foudre",
+					"faiblesse": true,
+					"montant": 165,
+					"resiste": false,
+					"source": "kame",
+					"type": "degats",
+					"uid": "garde_essomba#1"
+				}
+			],
+			"derive_m": 0.0,
+			"energie": 75,
+			"fin_s": 21.0666666666669,
+			"modele": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+			"moments": [
+				{
+					"phase": "preparation",
+					"t": 19.1333333333334
+				},
+				{
+					"phase": "execution",
+					"t": 19.4666666666668
+				},
+				{
+					"phase": "recuperation",
+					"t": 20.0000000000002
+				}
+			],
+			"nettoye": true,
+			"nom": "foudre_adulte_x2",
+			"phases": [
+				"preparation",
+				"execution",
+				"contact",
+				"recuperation",
+				"garde"
+			],
+			"technique": "percee",
+			"vitesse": 2.0
+		}
+	],
+	"banc": "présentation isolée, cible à 900 PV pour lire les réactions ; aucun déblocage de campagne",
+	"camera": "jeu, sans remplacement",
+	"duree_s": 21.7333333333336,
+	"graphismes": "haut",
+	"images": [
+		{
+			"nom": "ordinaire_menu",
+			"temps_s": 2.1
+		},
+		{
+			"nom": "ordinaire_contact",
+			"temps_s": 3.46666666666666
+		},
+		{
+			"nom": "ordinaire_recul",
+			"temps_s": 3.56666666666666
+		},
+		{
+			"nom": "ordinaire_garde",
+			"temps_s": 5.23333333333332
+		},
+		{
+			"nom": "foudre_enfant_menu",
+			"temps_s": 6.43333333333332
+		},
+		{
+			"nom": "foudre_enfant_preparation",
+			"temps_s": 6.86666666666665
+		},
+		{
+			"nom": "foudre_enfant_execution",
+			"temps_s": 7.49999999999998
+		},
+		{
+			"nom": "foudre_enfant_contact",
+			"temps_s": 8.59999999999998
+		},
+		{
+			"nom": "foudre_enfant_recuperation",
+			"temps_s": 8.63333333333331
+		},
+		{
+			"nom": "foudre_enfant_recul",
+			"temps_s": 8.69999999999998
+		},
+		{
+			"nom": "foudre_enfant_garde",
+			"temps_s": 10.6666666666666
+		},
+		{
+			"nom": "foudre_adulte_menu",
+			"temps_s": 13.4333333333333
+		},
+		{
+			"nom": "foudre_adulte_preparation",
+			"temps_s": 13.8666666666666
+		},
+		{
+			"nom": "foudre_adulte_execution",
+			"temps_s": 14.5333333333333
+		},
+		{
+			"nom": "foudre_adulte_contact",
+			"temps_s": 15.6333333333333
+		},
+		{
+			"nom": "foudre_adulte_recuperation",
+			"temps_s": 15.6666666666666
+		},
+		{
+			"nom": "foudre_adulte_recul",
+			"temps_s": 15.7333333333333
+		},
+		{
+			"nom": "foudre_adulte_garde",
+			"temps_s": 17.6666666666667
+		},
+		{
+			"nom": "foudre_adulte_x2_menu",
+			"temps_s": 18.8666666666668
+		},
+		{
+			"nom": "foudre_adulte_x2_preparation",
+			"temps_s": 19.1333333333334
+		},
+		{
+			"nom": "foudre_adulte_x2_execution",
+			"temps_s": 19.4666666666668
+		},
+		{
+			"nom": "foudre_adulte_x2_contact",
+			"temps_s": 19.9666666666668
+		},
+		{
+			"nom": "foudre_adulte_x2_recuperation",
+			"temps_s": 20.0000000000002
+		},
+		{
+			"nom": "foudre_adulte_x2_recul",
+			"temps_s": 20.0666666666668
+		},
+		{
+			"nom": "foudre_adulte_x2_garde",
+			"temps_s": 21.0666666666669
+		}
+	],
+	"rendu": true
+}

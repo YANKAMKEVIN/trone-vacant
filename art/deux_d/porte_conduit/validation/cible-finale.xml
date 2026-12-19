@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="98" >
+  <testsuite name="tests/integration/deux_d/test_kame_reception_2d.gd" tests="7" failures="0" skipped="0" time="12.192652" >
+      <testcase name="test_three_phases_return_to_guard_without_moving_or_tinting_the_body" assertions="34" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="0.725282" >
+      </testcase>
+      <testcase name="test_both_real_guard_attacks_start_absorption_at_each_contact" assertions="14" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="8.34884" >
+      </testcase>
+      <testcase name="test_parry_and_new_attack_cancel_pending_reception_frames" assertions="3" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="0.871872" >
+      </testcase>
+      <testcase name="test_second_hit_invalidates_the_first_recovery_timer" assertions="2" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="0.788761" >
+      </testcase>
+      <testcase name="test_fatal_hit_cannot_return_to_guard_and_rise_allows_new_hits" assertions="5" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="0.891564" >
+      </testcase>
+      <testcase name="test_both_sandals_shadow_and_label_stay_anchored_in_both_orientations" assertions="36" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="0.401158" >
+      </testcase>
+      <testcase name="test_other_weapons_keep_their_own_reception" assertions="2" status="pass" classname="tests/integration/deux_d/test_kame_reception_2d.gd" time="0.165175" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_guard_duel_motion_2d.gd" tests="6" failures="0" skipped="0" time="12.846778" >
+      <testcase name="test_prediction_matches_playback_and_heavy_is_slower" assertions="3" status="pass" classname="tests/integration/deux_d/test_guard_duel_motion_2d.gd" time="0.144697" >
+      </testcase>
+      <testcase name="test_two_defendable_attacks_stay_grounded_and_keep_both_heavy_beats" assertions="38" status="pass" classname="tests/integration/deux_d/test_guard_duel_motion_2d.gd" time="8.103081" >
+      </testcase>
+      <testcase name="test_all_three_reactions_show_a_drawn_recovery_at_both_speeds" assertions="12" status="pass" classname="tests/integration/deux_d/test_guard_duel_motion_2d.gd" time="2.023977" >
+      </testcase>
+      <testcase name="test_new_intention_cancels_the_recovery_drawing" assertions="1" status="pass" classname="tests/integration/deux_d/test_guard_duel_motion_2d.gd" time="0.629694" >
+      </testcase>
+      <testcase name="test_six_new_drawings_keep_support_shadow_and_label_in_both_directions" assertions="60" status="pass" classname="tests/integration/deux_d/test_guard_duel_motion_2d.gd" time="0.496328" >
+      </testcase>
+      <testcase name="test_heavy_descent_is_visible_and_a_parry_cancels_its_followup" assertions="2" status="pass" classname="tests/integration/deux_d/test_guard_duel_motion_2d.gd" time="1.449001" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_guard_reactions_2d.gd" tests="5" failures="0" skipped="0" time="7.27458" >
+      <testcase name="test_real_contacts_select_three_different_reactions_at_both_speeds" assertions="38" status="pass" classname="tests/integration/deux_d/test_guard_reactions_2d.gd" time="5.864338" >
+      </testcase>
+      <testcase name="test_context_is_consumed_and_cannot_leak_to_another_hit" assertions="4" status="pass" classname="tests/integration/deux_d/test_guard_reactions_2d.gd" time="0.144392" >
+      </testcase>
+      <testcase name="test_parry_cancels_the_pending_reaction" assertions="2" status="pass" classname="tests/integration/deux_d/test_guard_reactions_2d.gd" time="0.122262" >
+      </testcase>
+      <testcase name="test_fatal_sweep_keeps_the_low_reaction_and_never_stands_back_up" assertions="4" status="pass" classname="tests/integration/deux_d/test_guard_reactions_2d.gd" time="0.805799" >
+      </testcase>
+      <testcase name="test_each_painted_reaction_keeps_its_foot_shadow_and_label_in_both_directions" assertions="30" status="pass" classname="tests/integration/deux_d/test_guard_reactions_2d.gd" time="0.337789" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_lance_intermediaires_2d.gd" tests="3" failures="0" skipped="0" time="7.769935" >
+      <testcase name="test_all_six_drawings_are_visible_in_actual_actions_at_both_speeds" assertions="210" status="pass" classname="tests/integration/deux_d/test_lance_intermediaires_2d.gd" time="6.061638" >
+      </testcase>
+      <testcase name="test_intermediate_atlases_keep_their_support_shadow_and_name_in_both_directions" assertions="144" status="pass" classname="tests/integration/deux_d/test_lance_intermediaires_2d.gd" time="0.578498" >
+      </testcase>
+      <testcase name="test_a_hit_during_extension_cancels_the_recovery_drawing" assertions="2" status="pass" classname="tests/integration/deux_d/test_lance_intermediaires_2d.gd" time="1.129799" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_painted_lance_motion_2d.gd" tests="6" failures="0" skipped="0" time="8.357636" >
+      <testcase name="test_three_techniques_keep_their_own_contact_pose_at_both_speeds" assertions="33" status="pass" classname="tests/integration/deux_d/test_painted_lance_motion_2d.gd" time="5.535154" >
+      </testcase>
+      <testcase name="test_new_poses_keep_support_and_shadow_in_both_orientations" assertions="40" status="pass" classname="tests/integration/deux_d/test_painted_lance_motion_2d.gd" time="0.426016" >
+      </testcase>
+      <testcase name="test_hit_and_fall_cancel_pending_technique_frames" assertions="2" status="pass" classname="tests/integration/deux_d/test_painted_lance_motion_2d.gd" time="1.299497" >
+      </testcase>
+      <testcase name="test_all_three_lance_contacts_keep_the_painting_visible" assertions="3" status="pass" classname="tests/integration/deux_d/test_painted_lance_motion_2d.gd" time="0.144388" >
+      </testcase>
+      <testcase name="test_reference_hit_preserves_the_painted_palette" assertions="4" status="pass" classname="tests/integration/deux_d/test_painted_lance_motion_2d.gd" time="0.152715" >
+      </testcase>
+      <testcase name="test_sweep_holds_through_the_real_contact_and_next_frame_at_thirty_fps" assertions="4" status="pass" classname="tests/integration/deux_d/test_painted_lance_motion_2d.gd" time="0.799866" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_spear_reference_2d.gd" tests="9" failures="0" skipped="0" time="6.710942" >
+      <testcase name="test_each_painted_support_stays_on_the_origin_and_its_shadow" assertions="24" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.245499" >
+      </testcase>
+      <testcase name="test_guard_thrust_drives_forward_from_his_rear_foot" assertions="13" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.234468" >
+      </testcase>
+      <testcase name="test_the_spear_segment_crosses_the_target_at_the_announced_contact" assertions="10" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="2.354528" >
+      </testcase>
+      <testcase name="test_being_hit_does_not_start_a_root_shake_or_restore_the_wrong_frame" assertions="2" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.946641" >
+      </testcase>
+      <testcase name="test_a_parry_uses_the_painted_stance_without_pulling_the_foot_away" assertions="2" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.341606" >
+      </testcase>
+      <testcase name="test_actions_leave_the_reference_fighters_and_the_party_card_visible" assertions="18" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.326408" >
+      </testcase>
+      <testcase name="test_ordinary_spear_contact_uses_a_small_painted_mix_instead_of_a_white_halo" assertions="5" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.216053" >
+      </testcase>
+      <testcase name="test_a_blocked_lance_rearms_instead_of_staying_through_the_defender" assertions="3" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="1.794313" >
+      </testcase>
+      <testcase name="test_compact_guard_contacts_reach_without_the_old_long_lunge" assertions="8" status="pass" classname="tests/integration/deux_d/test_spear_reference_2d.gd" time="0.251426" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/deux_d/test_combat_poses_2d.gd" tests="12" failures="0" skipped="0" time="1.779263" >
+      <testcase name="test_wear_starts_in_guard_on_its_row" assertions="4" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.023338" >
+      </testcase>
+      <testcase name="test_gestures_on_two_lines_keep_their_frame" assertions="12" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.022576" >
+      </testcase>
+      <testcase name="test_unknown_pose_falls_back_to_guard" assertions="1" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.022954" >
+      </testcase>
+      <testcase name="test_strike_winds_up_then_hits_at_the_impact_then_guards" assertions="4" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.83479" >
+      </testcase>
+      <testcase name="test_hit_and_parry_return_to_guard" assertions="4" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.809155" >
+      </testcase>
+      <testcase name="test_victory_holds_and_fall_is_left_to_the_stage" assertions="3" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.031816" >
+      </testcase>
+      <testcase name="test_without_combat_sheet_nothing_is_played" assertions="2" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.0002" >
+      </testcase>
+      <testcase name="test_spear_guard_keeps_his_spear_when_hit" assertions="1" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.028532" >
+      </testcase>
+      <testcase name="test_forest_beasts_are_painted_with_their_six_gestures" assertions="6" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.000449" >
+      </testcase>
+      <testcase name="test_training_post_is_slender_like_the_painted_posts" assertions="2" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.004838" >
+      </testcase>
+      <testcase name="test_kame_torch_is_painted_with_six_gestures" assertions="3" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.000133" >
+      </testcase>
+      <testcase name="test_a_sabre_thrust_keeps_the_sabre" assertions="6" status="pass" classname="tests/unit/deux_d/test_combat_poses_2d.gd" time="0.000482" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_attack_menu.gd" tests="6" failures="0" skipped="0" time="0.340869" >
+      <testcase name="test_bilingual_commands_keep_touch_targets_without_the_tall_column" assertions="60" status="pass" classname="tests/integration/test_attack_menu.gd" time="0.183653" >
+      </testcase>
+      <testcase name="test_weapon_icon_follows_equipment_without_reading_the_translated_hint" assertions="6" status="pass" classname="tests/integration/test_attack_menu.gd" time="0.011035" >
+      </testcase>
+      <testcase name="test_defend_finishes_the_secondary_grid_and_keeps_its_own_action" assertions="7" status="pass" classname="tests/integration/test_attack_menu.gd" time="0.030318" >
+      </testcase>
+      <testcase name="test_pad_focus_reveals_detail_without_moving_targets_and_touch_clears_it" assertions="8" status="pass" classname="tests/integration/test_attack_menu.gd" time="0.106051" >
+      </testcase>
+      <testcase name="test_rebuilding_before_the_next_frame_does_not_duplicate_actions_or_signals" assertions="4" status="pass" classname="tests/integration/test_attack_menu.gd" time="0.007119" >
+      </testcase>
+      <testcase name="test_reduced_motion_opens_without_a_stagger_or_delayed_invisible_buttons" assertions="2" status="pass" classname="tests/integration/test_attack_menu.gd" time="0.002693" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/deux_d/test_painted_readback_2d.gd" tests="2" failures="0" skipped="0" time="0.001481" >
+      <testcase name="test_missing_cpu_image_keeps_a_logical_height_without_caching_a_fake_alpha_top" assertions="3" status="pass" classname="tests/unit/deux_d/test_painted_readback_2d.gd" time="0.000587" >
+      </testcase>
+      <testcase name="test_available_alpha_still_places_the_label_at_the_painted_top" assertions="1" status="pass" classname="tests/unit/deux_d/test_painted_readback_2d.gd" time="0.000894" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/deux_d/test_figures_painted_2d.gd" tests="5" failures="0" skipped="0" time="0.01511" >
+      <testcase name="test_painted_characters_have_a_sheet" assertions="118" status="pass" classname="tests/unit/deux_d/test_figures_painted_2d.gd" time="0.003294" >
+      </testcase>
+      <testcase name="test_remaining_blue_blocks_are_listed" assertions="1" status="pass" classname="tests/unit/deux_d/test_figures_painted_2d.gd" time="0.000132" >
+      </testcase>
+      <testcase name="test_low_long_beasts_are_enlarged_in_2d_combat" assertions="2" status="pass" classname="tests/unit/deux_d/test_figures_painted_2d.gd" time="0.000159" >
+      </testcase>
+      <testcase name="test_winged_beasts_fly_above_their_shadow_in_2d_combat" assertions="2" status="pass" classname="tests/unit/deux_d/test_figures_painted_2d.gd" time="0.000151" >
+      </testcase>
+      <testcase name="test_ch12_to_ch14_actors_are_painted_or_masked" assertions="35" status="pass" classname="tests/unit/deux_d/test_figures_painted_2d.gd" time="0.011374" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_battle_partitions.gd" tests="6" failures="0" skipped="0" time="0.382682" >
+      <testcase name="test_partitions_name_real_techniques_and_known_beats" assertions="106" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.116045" >
+      </testcase>
+      <testcase name="test_each_beat_lands_its_share_without_defense" assertions="2" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.211489" >
+      </testcase>
+      <testcase name="test_each_beat_is_defended_on_its_own" assertions="3" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.006983" >
+      </testcase>
+      <testcase name="test_ground_beat_only_yields_to_a_jump" assertions="7" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.027129" >
+      </testcase>
+      <testcase name="test_counter_needs_a_perfect_defense_of_every_beat" assertions="3" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.015561" >
+      </testcase>
+      <testcase name="test_the_journal_replays_beat_by_beat" assertions="1" status="pass" classname="tests/unit/test_battle_partitions.gd" time="0.005475" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_practice_catalog.gd" tests="3" failures="0" skipped="0" time="0.212884" >
+      <testcase name="test_all_drills_are_isolated_and_have_expected_real_attacks" assertions="69" status="pass" classname="tests/unit/test_practice_catalog.gd" time="0.181327" >
+      </testcase>
+      <testcase name="test_three_opponents_have_distinct_real_patterns" assertions="4" status="pass" classname="tests/unit/test_practice_catalog.gd" time="0.023163" >
+      </testcase>
+      <testcase name="test_lance_drill_keeps_the_three_real_techniques_and_neighbours" assertions="11" status="pass" classname="tests/unit/test_practice_catalog.gd" time="0.008394" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_practice_screen.gd" tests="8" failures="0" skipped="0" time="7.065057" >
+      <testcase name="test_practice_runs_under_paused_settings_and_retry_replaces_world" assertions="13" status="pass" classname="tests/integration/test_practice_screen.gd" time="1.115732" >
+      </testcase>
+      <testcase name="test_defensive_drills_receive_real_player_inputs" assertions="10" status="pass" classname="tests/integration/test_practice_screen.gd" time="3.833307" >
+      </testcase>
+      <testcase name="test_session_progress_offers_next_drill_without_touching_the_save" assertions="6" status="pass" classname="tests/integration/test_practice_screen.gd" time="0.183256" >
+      </testcase>
+      <testcase name="test_acquired_drill_controls_fit_all_four_buttons_in_both_languages" assertions="52" status="pass" classname="tests/integration/test_practice_screen.gd" time="0.656238" >
+      </testcase>
+      <testcase name="test_formation_keeps_main_defense_cues_clear_and_training_momentum_enabled" assertions="10" status="pass" classname="tests/integration/test_practice_screen.gd" time="0.485668" >
+      </testcase>
+      <testcase name="test_2d_practice_uses_painted_stage_without_touching_the_party" assertions="9" status="pass" classname="tests/integration/test_practice_screen.gd" time="0.400201" >
+      </testcase>
+      <testcase name="test_exercise_menu_scrolls_instead_of_cutting_off_the_leave_button" assertions="5" status="pass" classname="tests/integration/test_practice_screen.gd" time="0.064419" >
+      </testcase>
+      <testcase name="test_lance_exercise_does_not_stack_the_captain_on_kame" assertions="3" status="pass" classname="tests/integration/test_practice_screen.gd" time="0.326236" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_conduit_cycle.gd" tests="9" failures="0" skipped="0" time="0.087555" >
+      <testcase name="test_charge_locks_target_and_waits_for_an_ally_action" assertions="13" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.009015" >
+      </testcase>
+      <testcase name="test_dead_target_is_never_replaced" assertions="4" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.006948" >
+      </testcase>
+      <testcase name="test_ordinary_hit_keeps_charge_but_breaking_hit_cancels" assertions="7" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.00806" >
+      </testcase>
+      <testcase name="test_pilot_catalog_is_isolated_and_not_inserted_in_the_story" assertions="4" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.00721" >
+      </testcase>
+      <testcase name="test_hidden_target_cancels_without_retargeting" assertions="4" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.006869" >
+      </testcase>
+      <testcase name="test_paralysis_cancels_charge_and_purge_does_not_hurt_anyone" assertions="5" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.007684" >
+      </testcase>
+      <testcase name="test_pilot_staging_uses_its_catalog_and_shared_staging_stays_unchanged" assertions="3" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.027951" >
+      </testcase>
+      <testcase name="test_turn_start_cancels_paralysis_before_the_status_is_removed" assertions="4" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.007072" >
+      </testcase>
+      <testcase name="test_fast_bearer_cannot_restart_before_an_ally_exploits_recovery" assertions="8" status="pass" classname="tests/unit/test_conduit_cycle.gd" time="0.006746" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_formation_readability.gd" tests="4" failures="0" skipped="0" time="0.029575" >
+      <testcase name="test_preview_redirects_loss_without_consuming_randomness_or_health" assertions="7" status="pass" classname="tests/unit/test_formation_readability.gd" time="0.006283" >
+      </testcase>
+      <testcase name="test_roles_and_preparation_use_the_encounter_catalog" assertions="6" status="pass" classname="tests/unit/test_formation_readability.gd" time="0.007892" >
+      </testcase>
+      <testcase name="test_formation_shooter_has_a_dedicated_visible_position" assertions="3" status="pass" classname="tests/unit/test_formation_readability.gd" time="0.007079" >
+      </testcase>
+      <testcase name="test_long_interception_hint_does_not_widen_the_plate_content" assertions="2" status="pass" classname="tests/unit/test_formation_readability.gd" time="0.008321" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_conduit_visual_2d.gd" tests="2" failures="0" skipped="0" time="0.26418" >
+      <testcase name="test_charge_stays_visible_until_consumed_without_moving_the_support" assertions="5" status="pass" classname="tests/integration/deux_d/test_conduit_visual_2d.gd" time="0.137739" >
+      </testcase>
+      <testcase name="test_both_pilot_attacks_reach_the_same_target_from_fixed_roots" assertions="3" status="pass" classname="tests/integration/deux_d/test_conduit_visual_2d.gd" time="0.126441" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/deux_d/test_lance_contact_height_2d.gd" tests="1" failures="0" skipped="0" time="0.337438" >
+      <testcase name="test_guard_and_conduit_contacts_stay_below_the_head_and_above_the_hips" assertions="8" status="pass" classname="tests/integration/deux_d/test_lance_contact_height_2d.gd" time="0.337438" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/deux_d/test_figures_identite_2d.gd" tests="4" failures="0" skipped="0" time="0.004081" >
+      <testcase name="test_every_painted_figure_was_compared_to_its_model" assertions="324" status="pass" classname="tests/unit/deux_d/test_figures_identite_2d.gd" time="0.001926" >
+      </testcase>
+      <testcase name="test_the_adult_hero_matches_his_model" assertions="1" status="pass" classname="tests/unit/deux_d/test_figures_identite_2d.gd" time="0.000125" >
+      </testcase>
+      <testcase name="test_figures_without_model_really_have_none" assertions="39" status="pass" classname="tests/unit/deux_d/test_figures_identite_2d.gd" time="0.001802" >
+      </testcase>
+      <testcase name="test_conduit_pilot_is_declared_without_a_3d_model" assertions="2" status="pass" classname="tests/unit/deux_d/test_figures_identite_2d.gd" time="0.000228" >
+      </testcase>
+  </testsuite>
+</testsuites>

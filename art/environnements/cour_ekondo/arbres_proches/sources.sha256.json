@@ -1,0 +1,20 @@
+{
+  "rameau": {
+    "source_sha256": "2fccafb8ef88b28cf5034793dcb4e7fafef355b59b1bf3e3481effe082dfa0d6",
+    "asset": "assets/decor/ekondo/rameau_feuillu.png",
+    "sha256": "eddaf60bf4534ada724a674a8b6b5ed2b7a2ff20394d52a5ece54b22ad8d75bb",
+    "taille": [
+      683,
+      1024
+    ]
+  },
+  "ecorce": {
+    "source_sha256": "5d750c1e82b8871c6c669c4d8326197fb6b097d1003b99e33dd369a36639586d",
+    "asset": "assets/decor/ekondo/ecorce.jpg",
+    "sha256": "0bd298f165f24a8b6ee51eee6f5bfced8bdccd441ff28795c3c2f50e501182eb",
+    "taille": [
+      1024,
+      1024
+    ]
+  }
+}

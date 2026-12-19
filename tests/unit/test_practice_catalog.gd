@@ -9,7 +9,7 @@ func test_all_drills_are_isolated_and_have_expected_real_attacks() -> void:
 		var catalog := PracticeCatalog.make(id)
 		var b := Battle.create(catalog, "pratique", 33)
 		assert_true(b.moments.training)
-		assert_eq(b.side_of(Combatant.ENEMY).size(), 3 if id == "formation" else 1)
+		assert_eq(b.side_of(Combatant.ENEMY).size(), 3 if id in ["formation", "lance"] else 1)
 		assert_eq(b.side_of(Combatant.ALLY).size(), 2)
 		var enemy := b.side_of(Combatant.ENEMY)[0]
 		assert_eq(enemy.inert, id == "attaque")
@@ -39,3 +39,19 @@ func test_three_opponents_have_distinct_real_patterns() -> void:
 	var plan := BattleStaging.shared().plan_for(c.strike_technique(),
 		ranged.catalog.technique(c.strike_technique()))
 	assert_false(String(plan.trajet).is_empty())
+
+
+func test_lance_drill_keeps_the_three_real_techniques_and_neighbours() -> void:
+	var catalog := PracticeCatalog.make("lance")
+	var b := Battle.create(catalog, "pratique", 33)
+	var kame := b.side_of(Combatant.ALLY)[0]
+	var enemies := b.side_of(Combatant.ENEMY)
+	assert_eq(enemies.size(), 3)
+	for id in ["frapper_lance", "percee", "balayage"]:
+		assert_eq(catalog.technique(id), BattleCatalog.shared().technique(id))
+		assert_eq(b.rules.technique_reason(kame, id), "")
+	var targets := b.targeting.resolve(kame, catalog.technique("balayage"), [enemies[1].uid])
+	assert_eq(targets.size(), 2)
+	assert_gt(catalog.technique("percee").ignore_defense, 0.0)
+	assert_eq(catalog.technique("frapper_lance").cout, 0)
+	assert_true(b.moments.training)

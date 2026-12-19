@@ -107,8 +107,7 @@ func _ready() -> void:
 	_arrive.call_deferred()
 
 
-## À l'arrivée : plan de découverte à la première venue, nom du lieu (bible UI/UX), puis la
-## scène d'arrivée s'il y en a une.
+## À l'arrivée : plan de découverte, nom du lieu (bible UI/UX, gardé pendant la scène), scène d'arrivée.
 func _arrive() -> void:
 	if host == null:
 		return
@@ -131,6 +130,7 @@ func _arrive() -> void:
 	for trigger in triggers:
 		if trigger.get("arrivee", false) and available(trigger):
 			play(str(trigger.recit))
+			title.keep_until(scene_finished)
 			return
 
 
@@ -173,7 +173,7 @@ func _resume_later() -> void:
 
 
 func _next() -> void:
-	if runner != null and runner.current_kind() != "choix":
+	if runner != null and not _waiting_event and runner.current_kind() != "choix":
 		_present(runner.advance())
 
 

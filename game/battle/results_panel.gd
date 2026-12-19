@@ -11,6 +11,8 @@ const WIDTH: float = 760.0
 
 var results: Dictionary
 var button: Button
+var scroll: ScrollContainer
+var rows: VBoxContainer
 
 
 static func create(results_: Dictionary, catalog: BattleCatalog, enemies: Array) -> ResultsPanel:
@@ -38,20 +40,36 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(box)
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
+	box.add_child(outer)
+	scroll = ScrollContainer.new()
+	scroll.name = "Defilement"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
-	box.add_child(col)
+	rows = col
 	var drill := bool(results.get("entrainement", false))
-	var title := UiStyle.label(I18n.t("VICTOIRE") if won else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
+	var held := won and bool(results.get("objectif_tenu", false))
+	var heading := I18n.t("OBJECTIF TENU") if held else I18n.t("VICTOIRE")
+	var title := UiStyle.label(heading if won else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
 		"titre_ecran")
 	if not won:
 		title.add_theme_color_override("font_color", UiTokens.color("BRAISE"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(title)
+	outer.add_child(title)
 	var turns := int(results.get("tours", 0))
 	var sub := UiStyle.label(I18n.t("En %d tour%s") % [turns, "s" if turns > 1 else ""], "legende")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(sub)
+	outer.add_child(sub)
+	if held and not str(results.get("objectif_nom", "")).is_empty():
+		var goal := UiStyle.label(str(results["objectif_nom"]), "legende")
+		goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		outer.add_child(goal)
+	scroll.add_child(col)
+	outer.add_child(scroll)
 	for member: Dictionary in results.get("equipe", []):
 		var name_ := String(catalog.fighters.get(member["id"], {}).get("nom", member["id"]))
 		col.add_child(_row(name_, I18n.t("%d / %d PV") % [int(member["pv"]), int(member["pv_max"])],
@@ -81,9 +99,18 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 		UiStyle.tint_button(button, accent if won else UiTokens.color("BRAISE"))
 		button.add_theme_color_override("font_color", UiSkin.color(UiStyle.skin, "texte_choisi"))
 		title.add_theme_color_override("font_color", accent if won else UiTokens.color("BRAISE"))
-	col.add_child(button)
+	# Le bouton reste hors du défilement : il ne sort jamais de l'écran, quelle que soit la longueur du bilan.
+	outer.add_child(button)
+	_fit_scroll.call_deferred()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, UiTokens.duration("panneau_max"))
+
+
+## Hauteur du défilement : le contenu, borné à 55 % de l'écran (le bouton Continuer reste visible).
+func _fit_scroll() -> void:
+	if scroll == null or not is_inside_tree():
+		return
+	scroll.custom_minimum_size.y = minf(rows.get_combined_minimum_size().y, get_viewport_rect().size.y * 0.55)
 
 
 ## Expérience gagnée par un compagnon, et sa montée de niveau (gains de caractéristiques).

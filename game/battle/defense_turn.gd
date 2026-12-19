@@ -38,9 +38,17 @@ func play(action: BattleAction) -> bool:
 	view.window_scale = float(m.get("echelle", 1.0)) * BattleDifficulty.window_scale(_scene.battle.difficulty)
 	var stage := _scene.stage
 	var director := _scene.director
+	var previous_provider:=view.anchor_provider
 	var state := {"resultats": [] as Array[String], "events": [] as Array[Dictionary]}
 	var allies: Array = (intent["cibles"] as Array).filter(
 		func(uid: String) -> bool: return _scene.battle.find(uid).is_ally())
+	if AdultSpearDuel3D.matches(stage,_scene.battle):
+		view.anchor_provider=func() -> Array[Vector2]:
+			var positions: Array[Vector2]=[]
+			for uid: String in allies:
+				if is_instance_valid(stage) and stage.figure(uid)!=null:
+					positions.append(AdultSpearDuel3D.defense_anchor(stage,uid))
+			return positions
 	var part := PartitionPlay.new(director, action.id)
 	var on_ahead := func(_a: String, _t: Array, seconds: float) -> void:
 		var anchors: Array[Vector2] = []
@@ -73,6 +81,7 @@ func play(action: BattleAction) -> bool:
 		state["events"] = events
 		_scene.show_impact(events, false))
 	_scene.hud.reaction(false)
+	view.anchor_provider=previous_provider
 	director.impact_gate = Callable()
 	director.impact_targets = []
 	director.partition = null
@@ -119,6 +128,8 @@ static func show_defense(scene: BattleScene, type: String, uid: String,
 
 ## Retour sur la scène 3D d'une esquive (pas de côté) ou d'une parade (léger recul, éclat).
 static func animate(stage: BattleStage, type: String, uid: String) -> void:
+	if SpearDuel2D.defend(stage, type, uid) or AdultSpearDefense3D.defend(stage, type, uid):
+		return
 	var f := stage.figure(uid)
 	if f == null:
 		return

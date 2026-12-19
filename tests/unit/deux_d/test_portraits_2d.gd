@@ -84,7 +84,7 @@ func test_a_bust_stands_in_its_corner_behind_the_text_box() -> void:
 	var bust := portrait._bust._bust
 	assert_true(portrait.visible)
 	assert_false(portrait._frame.visible, "un buste remplace le visage carré")
-	assert_lt(bust.position.x, 0.0, "Kamé : le buste déborde à gauche")
+	assert_gte(bust.position.x, 0.0, "Kamé : le buste n'est pas coupé à gauche")
 	assert_lt(bust.position.x + bust.size.x, screen.x / 2.0)
 	var capped := is_equal_approx(bust.size.x, screen.x * DialogueBust.MAX_WIDTH)  # écran étroit : buste borné
 	assert_true(capped or bust.position.y + bust.size.y > panel.box.position.y, "le pied passe derrière la boîte")
@@ -94,7 +94,7 @@ func test_a_bust_stands_in_its_corner_behind_the_text_box() -> void:
 	portrait.present({"dit": "alma", "texte": "Viens.", "humeur": "tristesse"})
 	await wait_seconds(0.4)
 	assert_gt(bust.position.x, screen.x / 2.0, "Alma : le buste est à droite")
-	assert_gt(bust.position.x + bust.size.x, screen.x, "et déborde à droite")
+	assert_lte(bust.position.x + bust.size.x, screen.x, "et n'est pas coupé à droite")
 
 
 func test_a_strong_line_switches_to_the_cinema_close_up() -> void:
@@ -245,3 +245,46 @@ func _voices(node: Variant) -> Array[String]:
 		for value: Variant in node:
 			out.append_array(_voices(value))
 	return out
+
+
+func test_nale_bust_faces_the_centre_on_both_sides() -> void:
+	# Retour de Kevin : à gauche, Nalé regardait vers le bord de l'écran. Son visage peint regarde à
+	# gauche : retourné quand elle est à gauche, tel quel quand elle est à droite.
+	assert_true(PortraitData2D.mirrored("nale", true), "à gauche : retournée, elle regarde vers la droite")
+	assert_false(PortraitData2D.mirrored("nale", false), "à droite : telle quelle, elle regarde vers la gauche")
+
+
+func test_listener_is_the_other_voice_of_the_scene_not_kame() -> void:
+	# Retour de Kevin : Ndoumbé parlait à Essomba devant le visage de Kamé.
+	var talk := Conversation2D.new()
+	talk.set_cast(["ndoumbe", "essomba", "kame"])
+	assert_eq(talk.hear("ndoumbe"), "essomba", "le premier auditeur est l'autre voix de la scène")
+	assert_eq(talk.hear("essomba"), "ndoumbe", "puis chacun écoute le précédent")
+	var alone := Conversation2D.new()
+	assert_eq(alone.hear("alma"), "kame", "sans scène connue : Kamé, comme avant")
+
+
+func test_king_and_essomba_look_toward_the_centre() -> void:
+	for who in ["ndoumbe", "essomba"]:
+		assert_true(PortraitData2D.mirrored(who, true), "%s à gauche : retourné" % who)
+		assert_false(PortraitData2D.mirrored(who, false), "%s à droite : tel quel" % who)
+
+
+func test_sika_has_her_painted_bust() -> void:
+	# QA 2D (M1) : la voix la plus bavarde n'avait aucun visage.
+	var busts: Dictionary = PortraitData2D.data()["bustes"]
+	assert_true(ResourceLoader.exists(str((busts.personnages as Dictionary).get("sika", ""))))
+	assert_true((busts.feminins as Array).has("sika"))
+
+
+func test_ndeye_has_her_painted_bust() -> void:
+	var busts: Dictionary = PortraitData2D.data()["bustes"]
+	assert_true(ResourceLoader.exists(str((busts.personnages as Dictionary).get("ndeye", ""))))
+	assert_true((busts.feminins as Array).has("ndeye"))
+
+
+func test_the_team_women_have_their_painted_busts() -> void:
+	var busts: Dictionary = PortraitData2D.data()["bustes"]
+	for who: String in ["nafi", "coumba", "abena"]:
+		assert_true(ResourceLoader.exists(str((busts.personnages as Dictionary).get(who, ""))), who)
+		assert_true((busts.feminins as Array).has(who), who)

@@ -1,0 +1,14 @@
+{
+  "outil": "ImageGen intégré",
+  "mode": "édition depuis les peintures canoniques",
+  "date": "2026-12-17",
+  "reference": "art/deux_d/kame_lance_duel/planche.png",
+  "sources_sha256": {
+    "frapper_retour.png": "669cb505f84f9d11d31e3a38f66098aeb7234c7b0818cd0fe1b719e75ad7b574",
+    "balayage_retour.png": "c9804996d869260211a1ce6d776f20d423929e573f4522050812d4b793596819",
+    "balayage_extension.png": "54881305481847099dc9aa9b6f4015e3fa3b8753a3003c8a4ed4448d784287c4",
+    "frapper_extension.png": "7b890203d0f8327befd9b70f7c1aed8dc94c58d602cc30bf7fea8072f5e8a1d0",
+    "percee_extension.png": "c91cbd0732249cfd65ab38efbdb47ec582fb02fd95589d7a4bf16f9f7360dea3",
+    "percee_retour.png": "190d098da75f57bc3bdf11cbde825127b876d40a8ae34634b6270614b32886b1"
+  }
+}

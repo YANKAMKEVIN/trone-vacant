@@ -5,6 +5,7 @@
   2048,
   1536
  ],
+ "taille_figures": 1.16,
  "plan": {
   "origine": [
    1024,
@@ -983,6 +984,18 @@
    "position": [
     1024,
     1105
+   ]
+  },
+  "q_fauve_geste": {
+   "position": [
+    1025,
+    1005
+   ]
+  },
+  "q_fauve_carte": {
+   "position": [
+    1025,
+    1115
    ]
   }
  },

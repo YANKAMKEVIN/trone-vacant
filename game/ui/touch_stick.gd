@@ -22,6 +22,11 @@ var _camera_finger: int = -1
 var blockers: Array[Control] = []
 ## Rotation de caméra donnée au pouce depuis le début, en radians (premières minutes : [CoachLayer]).
 var camera_turned: float = 0.0
+## Vue 2D (pas de caméra tournante) : déplacement du pouce droit depuis sa pose, en pixels d'écran,
+## pour regarder plus loin ; revient à zéro au relâchement ([Place2D]).
+var look_offset: Vector2 = Vector2.ZERO
+const LOOK_MAX: float = 220.0
+var _look_origin: Vector2 = Vector2.ZERO
 
 
 ## Rayon de l'anneau, en pixels de la référence 1080 p.
@@ -65,6 +70,7 @@ func set_enabled(on: bool) -> void:
 		_stick_finger = -1
 		_camera_finger = -1
 		vector = Vector2.ZERO
+		look_offset = Vector2.ZERO
 	queue_redraw()
 
 
@@ -85,11 +91,13 @@ func _input(event: InputEvent) -> void:
 			_knob = touch.position
 		elif touch.pressed and touch.position.x >= size.x / 2 and _camera_finger == -1:
 			_camera_finger = touch.index
+			_look_origin = touch.position
 		elif not touch.pressed and touch.index == _stick_finger:
 			_stick_finger = -1
 			vector = Vector2.ZERO
 		elif not touch.pressed and touch.index == _camera_finger:
 			_camera_finger = -1
+			look_offset = Vector2.ZERO
 		queue_redraw()
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
@@ -98,6 +106,9 @@ func _input(event: InputEvent) -> void:
 			_knob = _origin + offset
 			vector = Vector2(offset.x, -offset.y) / radius
 			queue_redraw()
+		elif drag.index == _camera_finger and camera == null:
+			look_offset = (drag.position - _look_origin).limit_length(LOOK_MAX)
+			camera_turned += drag.relative.length() * CAMERA_SPEED
 		elif drag.index == _camera_finger and camera != null:
 			camera.rotate_by(-drag.relative.x * CAMERA_SPEED)
 			camera_turned += absf(drag.relative.x * CAMERA_SPEED)
@@ -117,6 +128,7 @@ func release_all() -> void:
 	_stick_finger = -1
 	_camera_finger = -1
 	vector = Vector2.ZERO
+	look_offset = Vector2.ZERO
 	queue_redraw()
 
 
@@ -130,10 +142,10 @@ func _draw() -> void:
 		return
 	if _stick_finger == -1:
 		var ghost := UiTokens.color("LAITON")
-		ghost.a = 0.35
+		ghost.a = 0.55
 		draw_arc(rest_center(), radius, 0.0, TAU, 64, ghost, UiTokens.size("filet") * 2.0, true)
 		var knob := UiTokens.color("LUEUR")
-		knob.a = 0.35
+		knob.a = 0.55
 		draw_circle(rest_center(), UiTokens.size("joystick_pastille") / 2.0, knob)
 		return
 	draw_arc(_origin, radius, 0.0, TAU, 64, UiTokens.color("LAITON"), UiTokens.size("filet") * 2.0, true)

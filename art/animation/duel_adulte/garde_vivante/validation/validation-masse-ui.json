@@ -1,0 +1,10 @@
+{
+  "scripts": 5,
+  "tests": 17,
+  "assertions": 7325,
+  "secondes": 48.692,
+  "failures": 0,
+  "audio": "Dummy",
+  "fenetre": false,
+  "limites": "4ObjectDB et1ressource retenus à la fermeture. Nouvelles silhouettes/caméras/états encore à relire en natif."
+}

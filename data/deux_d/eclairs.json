@@ -1,0 +1,8 @@
+{
+  "_doc": "Éclairs qui partent d'une personne hors de l'équipe pendant un moment écrit d'un combat 2D (clé : identifiant du moment dans rencontres.json → script). « source » : figure de data/deux_d/figures.json ; [StrayBolt2D] la pose derrière les alliés et fait jaillir l'éclair de ses mains jusqu'à la cible du moment (« cibles » : « tous » frappe chaque ennemi encore là). Décision de Kevin du 16 décembre : au prologue, l'éclair d'Alma est involontaire (ni incantation ni visée).",
+  "etincelle_alma": {
+    "source": "alma",
+    "cibles": "tous",
+    "son": "foudre"
+  }
+}

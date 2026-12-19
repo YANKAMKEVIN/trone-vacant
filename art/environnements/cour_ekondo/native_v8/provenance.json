@@ -1,0 +1,60 @@
+{
+  "source_sha": "4e110684df5ecb1e08d62442f760fe7a8e4c046d",
+  "run": 50175904930,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50175904930",
+  "artifact_id": 17172832694,
+  "artifact_sha256": "12aa0e4c0568792b9a2977911c7f4d84c3b06091821a11491e61e189f21ccc21",
+  "capture": {
+    "display": "Xvfb distant",
+    "audio_driver": "Dummy",
+    "graphismes": "haut",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera_principale": "jeu, sans remplacement",
+    "raccords": "deux vues diagnostiques statiques de la caméra décalée de ±2 m ; ce ne sont pas de nouveaux cadrages de combat",
+    "png_retouches": false
+  },
+  "verdict": {
+    "massif": "Couverture forestière continue visible derrière la porte et la galerie.",
+    "profondeur": "Strates plus froides et masses superposées, intégration validée sur les cadrages contrôlés.",
+    "raccords": "Bord vertical du premier essai corrigé ; relu sur deux vues principales et deux contrôles latéraux.",
+    "duel": "Lumière, ombres, corps, lances et menu préservés dans les vues principales. Les vues diagnostiques ne valident pas le cadrage des acteurs."
+  },
+  "limites": [
+    "Pas de parcours complet de caméra d’exploration.",
+    "Pas de capture nocturne ni de mesure FPS ou téléphone.",
+    "Habillage peint réservé au lointain ; arbres proches et cohérence globale encore perfectibles."
+  ],
+  "statistiques": {
+    "draw_calls": 152,
+    "shadow_lights": 1,
+    "triangles": 260765
+  },
+  "tests": {
+    "tests_uniques": 57,
+    "assertions_uniques": 39824,
+    "python": 12
+  },
+  "asset": {
+    "path": "assets/decor/ekondo/foret_massif.png",
+    "mode": "ImageGen intégré OpenAI ; aucun CLI/API de repli",
+    "source": "art/environnements/cour_ekondo/massif/source.png",
+    "prompt": "art/environnements/cour_ekondo/massif/prompt.json"
+  },
+  "images": {
+    "cour_menu.png": "cd3e5c086db493a706d09d6651cd01f935d6407ecf0df4a354b1b244b3c3c56c",
+    "cour_menu_suite.png": "c362e2edd0b19ec5ffce6d0699318b7a11f991790c029ec3e3918ed1e65c7f17",
+    "raccord_gauche.png": "6140ec39a9281c8df6ba1b7f8ddda12dbdfe6f6226336d31d703624ea581d799",
+    "raccord_droite.png": "db97235e32365f3241d518de7945217794360504d4d9258d54cf2b2386c76d55"
+  },
+  "comparaison": "Deux rendus haut/1080p à caméra identique, seulement redimensionnés et légendés ; aucune retouche de couleur.",
+  "rendu_ecarte": {
+    "run": 50174154998,
+    "source_sha": "6659bce981fc2940728c14787110013ce5282d67",
+    "artifact_id": 17172152091,
+    "artifact_sha256": "0c484fa3a0cb8b50e6e4873973a12caf302f8ffb4ccb6b48b6f54401af929926",
+    "motif": "Forêt continue mais bord de panneau visible à gauche ; couverture latérale et raccords corrigés, contrôles décalés ajoutés."
+  }
+}

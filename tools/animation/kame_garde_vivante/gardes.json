@@ -1,0 +1,200 @@
+{
+ "_doc": "Gardes vivantes et transferts de pas de Kamé enfant. Chaque clip part de la clé t=0 de son attaque (source), ajoute des décalages par canal (courbes.py). Angles en degrés, distances en mètres, repère Blender (Kamé regarde -Y, +X = sa gauche, +Z en haut). Valeurs [D] : réglages artistiques de départ.",
+ "fps": 60,
+ "signaux": {
+  "souffle": {
+   "_doc": "inspiration plus rapide que l'expiration : crête vers 0,7 s, creux vers 2,5 s sur 3,2 s",
+   "harmoniques": [
+    [
+     1,
+     1.0,
+     0
+    ],
+    [
+     2,
+     0.25,
+     0
+    ]
+   ]
+  },
+  "poids": {
+   "_doc": "transfert vers le pied avant, installé vers 1,6 s, retour au raccord",
+   "harmoniques": [
+    [
+     1,
+     1.0,
+     -90
+    ],
+    [
+     2,
+     0.14,
+     0
+    ]
+   ]
+  },
+  "reprise": {
+   "_doc": "petite reprise d'équilibre irrégulière (évite le métronome)",
+   "harmoniques": [
+    [
+     3,
+     1.0,
+     30
+    ],
+    [
+     5,
+     0.35,
+     0
+    ]
+   ]
+  }
+ },
+ "clips": {
+  "kame_garde_frapper": {
+   "lot": "A",
+   "source": "kame_lance_estoc",
+   "technique": "frapper_lance",
+   "prise": "poing",
+   "duree": 3.2,
+   "usage": "attente armée",
+   "intentions": {
+    "0.0": "préparation neutre (pose t=0 de l'estoc)",
+    "0.8": "inspiration discrète",
+    "1.6": "poids installé sur le pied avant",
+    "2.4": "expiration",
+    "3.2": "raccord"
+   },
+   "lance_suit": {
+    "os": "Spine2",
+    "facteur": 0.75,
+    "retard": 0.08
+   },
+   "canaux": {
+    "bassin.loc.0": [
+     {
+      "signal": "poids",
+      "amp": 0.006
+     }
+    ],
+    "bassin.loc.1": [
+     {
+      "signal": "poids",
+      "amp": -0.018
+     }
+    ],
+    "bassin.loc.2": [
+     {
+      "signal": "poids",
+      "amp": -0.005
+     },
+     {
+      "signal": "souffle",
+      "amp": 0.001,
+      "retard": 0.1
+     }
+    ],
+    "bassin.tourne": [
+     {
+      "signal": "poids",
+      "amp": 4.2
+     },
+     {
+      "signal": "reprise",
+      "amp": 0.45
+     }
+    ],
+    "bassin.penche": [
+     {
+      "signal": "poids",
+      "amp": 1.4
+     }
+    ],
+    "bassin.incline": [
+     {
+      "signal": "poids",
+      "amp": -2.6
+     }
+    ],
+    "buste.penche": [
+     {
+      "signal": "souffle",
+      "amp": -1.1,
+      "retard": 0.12
+     },
+     {
+      "signal": "poids",
+      "amp": -1.6,
+      "retard": 0.25
+     }
+    ],
+    "buste.incline": [
+     {
+      "signal": "poids",
+      "amp": 3.0,
+      "retard": 0.22
+     }
+    ],
+    "buste.tourne": [
+     {
+      "signal": "poids",
+      "amp": -3.4,
+      "retard": 0.32
+     },
+     {
+      "signal": "reprise",
+      "amp": 0.6,
+      "retard": 0.1
+     }
+    ],
+    "epaule_D.monte": [
+     {
+      "signal": "souffle",
+      "amp": 1.1,
+      "retard": 0.2
+     }
+    ],
+    "epaule_G.monte": [
+     {
+      "signal": "souffle",
+      "amp": 1.1,
+      "retard": 0.24
+     }
+    ],
+    "epaule_G.avance": [
+     {
+      "signal": "poids",
+      "amp": 0.5,
+      "retard": 0.3
+     }
+    ],
+    "regard.penche": [
+     {
+      "signal": "souffle",
+      "amp": -0.9,
+      "retard": 0.3
+     }
+    ],
+    "regard.tourne": [
+     {
+      "signal": "reprise",
+      "amp": 0.7,
+      "retard": 0.2
+     }
+    ],
+    "lance.tangage": [
+     {
+      "signal": "souffle",
+      "amp": 0.25,
+      "retard": 0.25
+     }
+    ],
+    "lance.lacet": [
+     {
+      "signal": "poids",
+      "amp": -0.3,
+      "retard": 0.3
+     }
+    ]
+   }
+  }
+ }
+}

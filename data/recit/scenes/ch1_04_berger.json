@@ -8,23 +8,28 @@
     },
     {
       "dit": "berger",
-      "texte": "Maître Sékou ! Des hommes armés dans la forêt, en bas. Des lances, des écharpes rouges."
+      "texte": "Maître Sékou ! Des hommes armés dans la forêt, en bas. Des lances, des écharpes rouges.",
+      "humeur": "peur"
     },
     {
       "dit": "sekou",
-      "texte": "Combien ?"
+      "texte": "Combien ?",
+      "humeur": "solennel"
     },
     {
       "dit": "berger",
-      "texte": "Trois, quatre… peut-être plus. Ils fouillent les ravines."
+      "texte": "Trois, quatre… peut-être plus. Ils fouillent les ravines.",
+      "humeur": "peur"
     },
     {
       "dit": "kame",
-      "texte": "Ce sont eux. Les hommes d'Essomba. Ils me cherchent."
+      "texte": "Ce sont eux. Les hommes d'Essomba. Ils me cherchent.",
+      "humeur": "colere"
     },
     {
       "dit": "sekou",
-      "texte": "Personne ne descend. Kamé, tu m'entends ? Personne."
+      "texte": "Personne ne descend. Kamé, tu m'entends ? Personne.",
+      "humeur": "colere"
     },
     {
       "pose": {
@@ -35,7 +40,7 @@
       "cinematique": false
     },
     {
-      "objectif": "Sékou a interdit la Forêt des brumes"
+      "objectif": "Descendre au sentier de la Forêt, malgré l'interdit"
     }
   ]
 }

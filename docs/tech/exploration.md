@@ -208,3 +208,32 @@ douce, reflet) ; l'eau reste un plan uni.
 
 Tests : `test_swim` (eau du banc, surface dessinée, traversée et sortie par le quai, retour par la
 berge, eau peu profonde marchée, tête hors de l'eau).
+
+
+## Caméra de passage (étude d'Expedition 33)
+
+Pendant un franchissement (SAUTER, DESCENDRE, PLANER), la caméra plonge et recule pour montrer
+le vide (0,35 s) ; à l'arrivée, un plan large est tenu 0,7 s puis rendu au cadrage du joueur
+(0,8 s). Les petits gestes (enjamber, se glisser, grimper) ne la bougent pas. Aucun changement
+si une scène de récit est en cours ou si « mouvements réduits » est activé.
+
+- Réglages [D] : section `passage` de `data/player/camera.json` ; logique pure
+  [PassageShot] (`core/movement/passage_shot.gd`) ; [FollowCamera] `begin_passage` /
+  `end_passage`, branchés sur les signaux `gesture_began` / `gesture_ended` du héros.
+- Tests : `test_passage_shot` (unitaire), `test_gestures` (plongée, plan large, retour).
+- Planche avant/après : `godot --path . -s tools/capture/capture_passage.gd -- --depart=banc_gestes`.
+
+## Accroche de type grappin (étude d'Expedition 33)
+
+Geste `accrocher` (verbe S'ACCROCHER, sens unique, sans équipe requise) : un **signal lumineux**
+(anneau turquoise qui se resserre et lueur sur le héros, 0,5 s, aucun mouvement) précède
+l'action, puis une **corde** file vers un anneau d'ancrage posé 2,4 m au-dessus de l'arrivée et
+Kamé s'y balance (arc 1,3 m, 8 m/s, penché en avant). La caméra de passage s'y applique.
+
+- Données : `accrocher` dans `gestes.json` (`accroche`, `signal_s`, `ancre_m`, valeurs [D]) ;
+  un passage `{"geste": "accrocher", "a", "b"}` dans un lieu suffit (anneau posé par
+  [GestureLayer]). Effets : [GrappleFx] (`game/player/grapple_fx.gd`), volumes simples sans ombre.
+- Banc : une corniche à l'est (`--depart=banc_gestes`, passage « accroche »).
+- Tests : `test_gestures` (signal, corde, arrivée), `test_passage_shot` (données).
+- Planche : `godot --path . -s tools/capture/capture_accroche.gd -- --depart=banc_gestes`.
+- Premier lieu réel [D] : Forge du sommet, raccourci de la cour de la forge (8, −22) à la pointe du belvédère (15,8, −29,6), sens unique. Les toits d'Ekondo et les Collines de fer n'ont pas encore de relief qui le justifie (voie C).

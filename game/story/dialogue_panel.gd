@@ -161,6 +161,9 @@ func _apply_look() -> void:
 
 ## Montre la réplique [param text] de [param speaker] (nom affiché, vide = sans locuteur).
 func show_line(speaker: String, text: String) -> void:
+	# Une didascalie n'est dite par personne : ni nom, ni visage.
+	if StageDirection.covers(text):
+		speaker = ""
 	speaker_raw = speaker
 	speaker_label.text = speaker.to_upper()
 	speaker_label.get_parent().visible = not speaker.is_empty() and not scene_look
@@ -180,7 +183,7 @@ func _show_page(page: int) -> void:
 	_page = page
 	text_label.text = _pages[page]
 	text_label.visible_characters = 0
-	writer.restart(text_label.text.length())
+	writer.restart(text_label.text.length(), text_label.text)
 
 
 ## Page en cours finie et prête à avancer (pour le bot et les tests).

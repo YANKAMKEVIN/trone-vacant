@@ -86,6 +86,13 @@
   "plaine_siege": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
   "breche_sud": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "soir"}},
   "porte_fleuve": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
-  "antichambre_trone": {"pas": "pas_marbre"}
+  "antichambre_trone": {"pas": "pas_marbre"},
+  "camp_aube": {"pas": "pas_terre", "climat": {"region": "gue_et_camp", "moment": "matin"}},
+  "faubourg_teinturiers": {"pas": "pas_terre", "climat": {"region": "capitale", "moment": "jour"}},
+  "toits_ekondo": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "geoles_palais": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "appartements_ngono": {"pas": "pas_bois", "climat": {"region": "capitale", "moment": "nuit"}},
+  "couloir_sans_lune": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}},
+  "chambre_scellee": {"pas": "pas_marbre", "climat": {"region": "capitale", "moment": "nuit"}}
  }
 }

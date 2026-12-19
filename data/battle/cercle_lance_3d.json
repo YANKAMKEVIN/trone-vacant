@@ -1,0 +1,240 @@
+{
+  "_doc": "Présentation adulte de Cercle de lance [D] : préparation verticale et éventail projeté, coût40/cibles/effets canoniques inchangés. Aucun déblocage ajouté.",
+  "technique": "cercle_de_lance",
+  "plan": {
+    "geste": "incantation",
+    "trajet": "arc_ancestral",
+    "camera": "projection_cercle",
+    "couleur": "6de0d0",
+    "anticipation": 0.0,
+    "lancer": [],
+    "impact": [],
+    "zone": []
+  },
+  "geste": {
+    "duree_s": 1.85,
+    "contact_s": 0.9,
+    "poses": [
+      {
+        "t": 0,
+        "main": [
+          -0.13,
+          1.12,
+          0.02
+        ],
+        "axe": [
+          0.08,
+          0.12,
+          1
+        ],
+        "torse": [
+          0,
+          0,
+          0
+        ],
+        "bassin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 0.35,
+        "main": [
+          -0.2,
+          1.25,
+          0.24
+        ],
+        "axe": [
+          0,
+          1,
+          0.05
+        ],
+        "torse": [
+          0,
+          -10,
+          0
+        ],
+        "bassin": [
+          0,
+          -0.045,
+          0
+        ]
+      },
+      {
+        "t": 0.65,
+        "main": [
+          -0.16,
+          1.04,
+          0.22
+        ],
+        "axe": [
+          -0.45,
+          0.1,
+          0.89
+        ],
+        "torse": [
+          4,
+          -24,
+          -3
+        ],
+        "bassin": [
+          -0.06,
+          -0.07,
+          0
+        ]
+      },
+      {
+        "t": 0.9,
+        "main": [
+          0,
+          1.08,
+          0.38
+        ],
+        "axe": [
+          0.85,
+          0.04,
+          0.5
+        ],
+        "torse": [
+          8,
+          25,
+          2
+        ],
+        "bassin": [
+          0.04,
+          -0.055,
+          0.035
+        ]
+      },
+      {
+        "t": 1.05,
+        "main": [
+          0.1,
+          1.12,
+          0.25
+        ],
+        "axe": [
+          1,
+          0.06,
+          0.02
+        ],
+        "torse": [
+          4,
+          32,
+          1
+        ],
+        "bassin": [
+          0.03,
+          -0.04,
+          0.02
+        ]
+      },
+      {
+        "t": 1.5,
+        "main": [
+          -0.1,
+          1.1,
+          0.07
+        ],
+        "axe": [
+          0.25,
+          0.12,
+          0.97
+        ],
+        "torse": [
+          0,
+          4,
+          0
+        ],
+        "bassin": [
+          0,
+          -0.01,
+          0.01
+        ]
+      },
+      {
+        "t": 1.85,
+        "main": [
+          -0.13,
+          1.12,
+          0.02
+        ],
+        "axe": [
+          0.08,
+          0.12,
+          1
+        ],
+        "torse": [
+          0,
+          0,
+          0
+        ],
+        "bassin": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "recuperation_s": 1.5
+  },
+  "concentration": {
+    "debut_s": 0.15,
+    "filaments": 2,
+    "segments": 16,
+    "longueur_m": 0.65,
+    "rayon_m": 0.12,
+    "largeur_m": 0.016,
+    "tours": 0.4,
+    "couleur": "6de0d0",
+    "coeur": "fff0c8",
+    "intensite": 1.8,
+    "alpha": 0.85,
+    "alpha_reduit": 0.3,
+    "lumiere": 0.6,
+    "portee_m": 1.4
+  },
+  "choc": {
+    "duree_s": 0.36,
+    "fragments": 4,
+    "fragments_bas": 2,
+    "rayon_m": 0.2,
+    "expansion_m": 0.4,
+    "longueur_m": 0.18,
+    "largeur_m": 0.035,
+    "coeur": "fff0c8",
+    "couleur": "6de0d0",
+    "alpha": 0.9,
+    "alpha_reduit": 0.3,
+    "intensite": 1.7,
+    "lumiere": 0.65,
+    "portee_m": 1.6
+  },
+  "reaction": {
+    "flexion_deg": 14,
+    "torsion_fixe_deg": 7,
+    "roulis_deg": 0,
+    "recul_m": 0.04,
+    "cote_m": 0.1,
+    "absorption_s": 0.055,
+    "retenue_s": 0.12,
+    "reprise_s": 0.44
+  },
+  "groupe": true,
+  "arc": {
+    "rayon_m": 0.58,
+    "largeur_m": 0.045,
+    "halo_rayon_m": 0.61,
+    "halo_largeur_m": 0.018,
+    "angle_debut_deg": -75,
+    "angle_total_deg": 150,
+    "coeur": "fff0c8",
+    "couleur": "6de0d0",
+    "alpha": 0.88,
+    "alpha_reduit": 0.3,
+    "halo_alpha": 0.4,
+    "taille_depart": 0.18,
+    "taille_fin": 1.0
+  }
+}

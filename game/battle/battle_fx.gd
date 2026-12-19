@@ -25,12 +25,12 @@ var load: Dictionary = {"particules": 1.0, "lumieres": true, "detail": true}
 var camera: Camera3D
 var _rng := RandomNumberGenerator.new()
 
-
 ## Joue l'effet [param kind] au point [param at] (pieds du combattant) ; [param height] : sa
 ## taille ; [param toward] : d'où vient le coup (lanceur), pour orienter lames et traits.
 func spawn(kind: String, at: Vector3, color: Color, height: float = 1.6,
 		toward: Vector3 = Vector3.ZERO, strength: float = 1.0) -> void:
 	var chest := at + Vector3.UP * height * 0.6
+	if FxMasseImpact.dispatch(self,kind,chest,toward,color): return
 	if FxParticles.BURSTS.has(kind):
 		var base := at if kind in GROUND else chest
 		if kind == "flammes_main":
@@ -82,6 +82,9 @@ static func travel_duration(kind: String, seconds: float) -> float:
 
 ## Projectile du lanceur à la cible ; rend la main à l'arrivée.
 func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: float = 0.3) -> void:
+	if kind in SpearProjection3D.TRAVEL:
+		await SpearProjection3D.travel(self, kind, from, to, color, seconds)
+		return
 	if kind == "regard":
 		_bolt(from, to, color, 0.0, 0.3, 0.05)
 		await _wait(travel_duration(kind, seconds))
@@ -110,6 +113,7 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 		orb.material_override = null
 		orb.look_at_from_position(from, to, Vector3.UP)
 		orb.rotate_object_local(Vector3.RIGHT, -PI / 2)
+	_finish_orb(orb)
 	if kind not in ["fleche", "pierre", "harpon"]:
 		trail = _burst({"boule_de_feu": "flammes_main", "fauve": "flammes", "goutte": "eclaboussure"}.get(kind, "motes"), from, color, true)
 	var duration := travel_duration(kind, seconds)
@@ -126,6 +130,11 @@ func travel(kind: String, from: Vector3, to: Vector3, color: Color, seconds: flo
 	if trail != null:
 		trail.emitting = false
 		_free_later(trail, 1.0)
+
+
+## Dernière retouche du projectile habillé ([BattleFx2D] : sans lumière).
+func _finish_orb(_orb_node: MeshInstance3D) -> void:
+	pass
 
 
 ## Corps d'un projectile : une bille de lumière (le 2D le peint, [BattleFx2D]).

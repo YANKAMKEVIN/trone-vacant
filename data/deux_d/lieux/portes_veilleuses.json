@@ -1,5 +1,5 @@
 {
- "_doc": "Les portes des Veilleuses (fin du prologue, chapitres 4 et 12), en 2D, d'après la peinture assets/deux_d/lieux/portes_veilleuses/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px, vue de biais : esplanade pavée, porte sculptée et cascade dans la falaise en haut à droite, parapet à gauche, mur et bannières en bas à droite. Plan [D] : 90 px par mètre de côté, 50 en profondeur ; la porte est replacée en px devant les marches.",
+ "_doc": "Les portes des Veilleuses (fin du prologue, chapitres 4 et 12), en 2D, d'après la peinture assets/deux_d/lieux/portes_veilleuses/fond.webp (Higgsfield illimité, 0 crédit). Carte 2400 × 1792 px, vue de biais : esplanade pavée, porte sculptée et cascade dans la falaise en haut à droite, parapet à gauche, mur et bannières en bas à droite. Plan [D] : 90 px par mètre de côté, 50 en profondeur ; la porte est replacée en px devant les marches. figure_heros : pendant le prologue, on joue Alma jusqu'aux portes (planche d'Alma à la place de celle de Kamé).",
  "id": "portes_veilleuses",
  "taille": [
   2400,
@@ -251,6 +251,48 @@
     1280,
     880
    ]
+  },
+  "tombeau_ch12": {
+   "position": [
+    1325,
+    1305
+   ]
+  },
+  "carte": {
+   "position": [
+    1005,
+    1475
+   ]
+  },
+  "ndeye_ch12": {
+   "position": [
+    685,
+    1305
+   ]
   }
+ },
+ "acteurs": {
+  "ndeye_ch12": {
+   "position": [
+    685,
+    1305
+   ]
+  },
+  "aya_portes": {
+   "position": [
+    915,
+    1315
+   ]
+  },
+  "fatou_portes": {
+   "position": [
+    905,
+    1385
+   ]
+  }
+ },
+ "figure_heros": {
+  "figure": "alma",
+  "si": "!prologue.fini"
  }
 }

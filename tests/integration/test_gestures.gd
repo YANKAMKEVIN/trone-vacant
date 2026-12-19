@@ -27,7 +27,7 @@ func _do(place: Place) -> void:
 func test_bench_has_its_passages() -> void:
 	var place: Place = await _place()
 	assert_not_null(place.gestures)
-	assert_eq(place.gestures.offers.size(), 11, "cinq passages à double sens, le plané à sens unique")
+	assert_eq(place.gestures.offers.size(), 12, "cinq passages à double sens, le plané et l'accroche à sens unique")
 
 
 func test_climb_then_jump_then_climb_down() -> void:
@@ -117,3 +117,62 @@ func test_no_glide_without_alma() -> void:
 	place.state.party.active = ["kame"] as Array[String]
 	place.player.global_position = Vector3(-9, 3.0, -8.4)
 	assert_eq(await _stand(place, Vector2(-9, -8.2), Vector2(-9, 4)), "", "Kamé seul : pas de souffle")
+
+
+func test_passage_camera_dives_then_widens_then_returns() -> void:
+	var place: Place = await _place()
+	var rig := place.camera_rig
+	var base := rig.arm.spring_length
+	place.player.gesture_began.emit("sauter")  # le geste lui-même est joué plus bas
+	await wait_seconds(0.5)
+	assert_true(rig.in_passage)
+	assert_almost_eq(rig.arm.spring_length, 7.5, 0.2, "plongée : la caméra recule")
+	rig.end_passage()
+	await wait_seconds(0.8)
+	assert_almost_eq(rig.arm.spring_length, 9.5, 0.3, "plan large à l'arrivée")
+	await wait_seconds(2.0)
+	assert_false(rig.in_passage)
+	assert_almost_eq(rig.arm.spring_length, base, 0.1, "le cadrage du joueur est rendu")
+	assert_almost_eq(rig.arm.rotation.x, rig.pitch, 0.02)
+
+
+func test_a_small_gesture_leaves_the_camera_alone() -> void:
+	var place: Place = await _place()
+	place.camera_rig.begin_passage("enjamber")
+	assert_false(place.camera_rig.in_passage)
+
+
+func test_grapple_signals_first_then_swings_on_a_rope() -> void:
+	var place: Place = await _place()
+	var hero := place.player
+	assert_eq(await _stand(place, Vector2(9, 0.2), Vector2(9, -7.6)), "geste_accroche")
+	var from := hero.global_position
+	assert_not_null(place.get_node_or_null("PointAccroche"), "l'anneau d'ancrage est posé")
+	assert_true(place.story.act())
+	await wait_seconds(0.25)
+	var glow: GrappleFx = hero.get_node("Accroche")
+	assert_almost_eq(hero.global_position.z, from.z, 0.01, "le signal précède le mouvement")
+	assert_gt(glow._glow.light_energy, 0.0, "le signal est allumé sur le héros")
+	assert_false(glow._rope.visible, "pas encore de corde")
+	await wait_seconds(0.55)
+	assert_true(glow._rope.visible, "la corde est tendue pendant le balancier")
+	assert_lt(hero.global_position.z, from.z - 0.3, "le héros est parti")
+	await wait_seconds(2.5)
+	assert_true(hero.gesture.is_empty())
+	assert_almost_eq(hero.global_position.z, -7.6, 0.05, "arrivé sur la corniche")
+	assert_false(glow._rope.visible, "la corde est rangée")
+	assert_eq(glow._glow.light_energy, 0.0)
+
+
+func test_forge_summit_has_its_grapple_shortcut_to_the_viewpoint() -> void:
+	var state := GameState.from_dict({"place": "forge_sommet", "position": [8.0, 2.0, -21.2],
+		"yaw": 0.0, "flags": {"prologue.fini": true}, "party": {"actifs": ["kame"]}})
+	ChapterCards.mark_seen(state.flags)
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	assert_not_null(place.gestures, "le lieu a ses passages")
+	assert_true(place.gestures.offers.has("geste_raccourci_belvedere"))
+	assert_not_null(place.get_node_or_null("PointAccroche"), "anneau d'ancrage posé")
+	var tip := Vector2(15.8, -29.6)
+	assert_almost_eq(place.gestures.floor_at(tip), 3.0, 0.35, "l'arrivée est sur le belvédère")

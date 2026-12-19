@@ -6,7 +6,11 @@
   "BIEN !": "GOOD!",
   "Trop tôt / trop tard": "Too early / too late",
   "COUP {actuel} / {total}": "HIT {actuel} / {total}",
-  "DÉFENDEZ-VOUS": "DEFEND YOURSELF",
-  "SAUTEZ !": "JUMP!",
-  "ENCHAÎNEMENT {actuel} / {total}": "COMBO {actuel} / {total}"
+  "ENCHAÎNEMENT {actuel} / {total}": "COMBO {actuel} / {total}",
+  "PAREZ : touchez quand le cercle se pose sur vous": "PARRY: tap when the ring lands on you",
+  "SAUTEZ : touchez SAUTER quand le coup arrive !": "JUMP: tap JUMP when the blow lands!",
+  "PAREZ À L’IMPACT": "PARRY AT IMPACT",
+  "SAUTEZ À L’IMPACT": "JUMP AT IMPACT",
+  "FRAPPEZ À L’IMPACT": "STRIKE AT IMPACT",
+  "Quand les cercles se rejoignent": "When the rings meet"
 }

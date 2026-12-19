@@ -31,6 +31,11 @@ func test_humans_react_away_from_each_source_without_moving_their_root() -> void
 		stage.position = Vector3(2, 0.3, -1)
 		var figure := stage.figure("kame")
 		var reaction := BattleHitReaction.of(figure)
+		var body := AuthoredCombat3D.body(figure)
+		if body != null:
+			# Mesurer le sens du choc sur une pose commune, sans le mouvement de respiration.
+			# La boucle vivante est contrôlée séparément sur plusieurs cycles.
+			body.tree.set("parameters/guard_rate/scale", 0.0)
 		var home := figure.transform
 		for direction in [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
 			BattleHitReaction.stop(figure)
@@ -116,3 +121,13 @@ func test_active_contact_transmits_its_attacker_to_the_real_guard() -> void:
 	assert_true(reaction.active)
 	var push := ImpactResponse.away(target.global_position, actor.global_position, target.global_basis)
 	assert_gt(reaction._goal.dot(Vector3.UP.cross(push)), 0.0)
+
+
+func test_humanoid_impact_keeps_the_paint_and_skin_visible_instead_of_a_solid_white_body() -> void:
+	var stage := _stage()
+	for uid in ["kame", "garde_essomba#1"]:
+		var figure := stage.figure(uid)
+		stage.play_hit(uid, false, "garde_essomba#1" if uid == "kame" else "kame")
+		assert_true(BattleHitReaction.of(figure).active)
+		for mesh: MeshInstance3D in figure.find_children("*", "MeshInstance3D", true, false):
+			assert_null(mesh.material_overlay, "le modelé reste visible pendant le recul")

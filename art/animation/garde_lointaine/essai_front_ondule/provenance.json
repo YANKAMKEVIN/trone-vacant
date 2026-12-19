@@ -1,0 +1,10 @@
+{
+  "source_code": "49e2adb9b372e3a99496091620f3fd35a30833cf",
+  "run": 50341029178,
+  "artifact": 17245778581,
+  "sha256_zip": "4f12c36e86394b087fa3bd3d372526bbf1dab3cca04f57353eb2ed073782956b",
+  "relecture": "6PNG sur planche entière, projection à1280×720. Film4,47s sans audio reçu mais pas revendiqué relu.",
+  "rejete": "L’interpolation lisse les tangentes mais relier les quatre poitrines sur deux rangs donne encore une ligne en accordéon. Le front manque d’unité et de présence.",
+  "correction": "Front en secteur courbe, borné par distance/angle des vraies cibles ; bords intérieur/extérieur encadrent les deux rangs. Ce n’est plus un trait obligé de passer par chaque poitrine. Zone, progression et couverture contrôlées indépendamment dans le reçu ; aucun changement de règle.",
+  "audio": false
+}

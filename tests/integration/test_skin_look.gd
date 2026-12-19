@@ -134,3 +134,15 @@ func test_metal_and_leather_come_from_the_chart() -> void:
 	assert_almost_eq(float(material.get_shader_parameter("metal_force")), float(common.metal_force), 0.001)
 	assert_lt(float(material.get_shader_parameter("metal_rugosite")), float(common.tissu_rugosite),
 		"le métal est plus lisse que le tissu")
+
+
+## QA 3D du 16 décembre : en combat, les alliés du fond de scène (loin de la caméra) restaient des
+## silhouettes noires à contre-jour ; le remplissage de la caméra de combat porte plus loin.
+func test_combat_fill_reaches_farther_than_the_exploration_fill() -> void:
+	var camera := Camera3D.new()
+	add_child_autofree(camera)
+	SkinLook.widen_fill_for_combat(camera)
+	var fill: OmniLight3D = camera.get_node(SkinLook.FILL_NAME)
+	assert_gte(fill.omni_range, 18.0)
+	assert_gte(fill.light_energy, 0.55)
+	assert_eq(camera.get_children().filter(func(n: Node) -> bool: return n is OmniLight3D).size(), 1)

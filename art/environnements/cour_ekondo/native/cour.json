@@ -1,0 +1,19 @@
+{
+	"camera": "jeu, sans remplacement",
+	"images": [
+		{
+			"nom": "cour_menu",
+			"temps_s": 1.76666666666667
+		},
+		{
+			"nom": "cour_menu_suite",
+			"temps_s": 2.26666666666667
+		}
+	],
+	"rendu": true,
+	"statistiques": {
+		"draw_calls": 101,
+		"shadow_lights": 1,
+		"triangles": 118571
+	}
+}

@@ -1,0 +1,74 @@
+{
+  "outil": "OpenAI image_gen intégré à Codex",
+  "date": "2026-12-17",
+  "cellule": [
+    680,
+    512
+  ],
+  "colonnes": 3,
+  "lignes": 2,
+  "sol": 500,
+  "seuil_bruit_alpha": 30,
+  "poses": [
+    {
+      "pose": "garde",
+      "source": "garde.webp",
+      "generation": "f853cb08-1f4d-4928-8f40-b48d188c0f39",
+      "scale": 0.46,
+      "appui_gauche": [
+        1030,
+        984
+      ]
+    },
+    {
+      "pose": "elan",
+      "source": "elan.webp",
+      "generation": "fd913043-9ac3-4533-a0b3-9551765b863e",
+      "scale": 0.4,
+      "appui_gauche": [
+        1320,
+        986
+      ]
+    },
+    {
+      "pose": "frappe",
+      "source": "frappe.webp",
+      "generation": "115c074c-954b-4e60-ad06-f3c216f226e3",
+      "scale": 0.36,
+      "appui_gauche": [
+        1675,
+        853
+      ]
+    },
+    {
+      "pose": "parade",
+      "source": "parade.webp",
+      "generation": "df0b4ebe-4086-4638-b710-202f0e9af9d9",
+      "scale": 0.357,
+      "appui_gauche": [
+        1080,
+        1220
+      ]
+    },
+    {
+      "pose": "touche",
+      "source": "touche.webp",
+      "generation": "e242a9b6-6f59-4c95-9171-1588fffda781",
+      "scale": 0.37,
+      "appui_gauche": [
+        250,
+        1258
+      ]
+    },
+    {
+      "pose": "victoire",
+      "source": "victoire.webp",
+      "generation": "2e1bf51a-131e-4f07-980f-67e42466fc97",
+      "scale": 0.33,
+      "appui_gauche": [
+        680,
+        1445
+      ]
+    }
+  ]
+}

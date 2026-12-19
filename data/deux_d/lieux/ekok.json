@@ -5,6 +5,7 @@
   2048,
   1536
  ],
+ "taille_figures": 1.16,
  "plan": {
   "origine": [
    1024,
@@ -1022,8 +1023,8 @@
    318
   ],
   "ravin_rouge": [
-   230,
-   770
+   245,
+   785
   ]
  },
  "declencheurs": {
@@ -1116,6 +1117,30 @@
     1024,
     201
    ]
+  },
+  "carte_ch12": {
+   "position": [
+    1025,
+    1235
+   ]
+  },
+  "seconde_foret": {
+   "position": [
+    1395,
+    555
+   ]
+  },
+  "peur_foret": {
+   "position": [
+    1135,
+    1025
+   ]
+  },
+  "yande_ch12": {
+   "position": [
+    855,
+    925
+   ]
   }
  },
  "acteurs": {
@@ -1153,6 +1178,12 @@
    "position": [
     1153,
     449
+   ]
+  },
+  "yande_ch12": {
+   "position": [
+    855,
+    925
    ]
   }
  }

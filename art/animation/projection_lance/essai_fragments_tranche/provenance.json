@@ -1,0 +1,10 @@
+{
+  "source_code": "e1812367b246fea00ee247922927c7fb86c75860",
+  "run": 50326661367,
+  "artifact": 17239324113,
+  "sha256_zip": "3f6dc76a959cf0d61cd3a9400ee4a4ea0be5db583df72aaac4ebe31b740c8f92",
+  "relecture": "6PNG, fenêtre2,3–3,1s10images/s (8images). Film entier de cette source non revendiqué relu.",
+  "rejet": "Franges du choc orientées presque sur leur tranche depuis la caméra : effet trop peu visible malgré son existence dans les tests.",
+  "correctif": "Plan des fragments orienté par rapport à la vraie caméra ; régression sur leur normale visible. Nouveau rendu demandé.",
+  "audio": false
+}

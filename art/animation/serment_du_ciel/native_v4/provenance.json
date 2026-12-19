@@ -1,0 +1,30 @@
+{
+  "source": "0db27fdb9fe81928e84a6c62282984294367c5ee",
+  "run": 50279733381,
+  "artifact": 17218962250,
+  "sha256": "c6b7bad395362fdf18d79a6253a56b5d98dfdbebab6fe8e4814b924aec30349d",
+  "accepte_comme": "prototype visuel de mise en scène, pas animation finale ni déblocage de campagne",
+  "format": {
+    "duree_s": 11.266666666666667,
+    "attaque_s": 8.73333333333331,
+    "width": 1280,
+    "height": 720,
+    "fps_impose": 30,
+    "audio": false,
+    "png": 13
+  },
+  "execution": "Godot natif, Xvfb distant, audio Dummy ; aucune fenêtre locale",
+  "tests": {
+    "gut": 111,
+    "assertions": 22251,
+    "python": 31,
+    "junit": "junit.xml",
+    "source": "0db27fdb9fe81928e84a6c62282984294367c5ee"
+  },
+  "revue": {
+    "apercu": "13 PNG sur planche et vues brutes ; film entier échantillonné à 0,8 image/s",
+    "detail": "ascension 4–5,1 s à 4 images/s ; plongée/choc/réception 7–8,6 s à 6 images/s ; retour 9–10,9 s à 3 images/s",
+    "constats": "Lance réellement levée puis au sol ; camera rapprochée pendant la plongée, dégâts uniques 159, retour exact et menu restauré. Film final et contrat natif réussis.",
+    "limites": "Gestes procéduraux, pose aérienne tenue, couronne facettée et sombre, filaments géométriques ; animation et effets encore à affiner artistiquement. Lointain clair en haut à gauche hérité du décor. Pas de FPS, nuit, téléphone ou campagne complète mesurés."
+  }
+}

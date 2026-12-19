@@ -8,22 +8,26 @@
     },
     {
       "dit": "kame",
-      "texte": "Il a dit personne."
+      "texte": "Il a dit personne.",
+      "humeur": "colere"
     },
     {
       "attendre": 0.8
     },
     {
       "dit": "kame",
-      "texte": "Il n'a pas vu ce qu'ils ont fait."
+      "texte": "Il n'a pas vu ce qu'ils ont fait.",
+      "humeur": "colere"
     },
     {
       "dit": "tidiane",
-      "texte": "Kamé ! Reviens !"
+      "texte": "Kamé ! Reviens !",
+      "humeur": "peur"
     },
     {
       "dit": "tidiane",
-      "texte": "… Bon. Si tu y vas, j'y vais aussi. Quelqu'un doit te ramener entier."
+      "texte": "… Bon. Si tu y vas, j'y vais aussi. Quelqu'un doit te ramener entier.",
+      "humeur": "doute"
     },
     {
       "pose": {
@@ -41,6 +45,9 @@
     },
     {
       "cinematique": false
+    },
+    {
+      "objectif": "Descendre dans la Forêt des brumes avec Tidiane"
     },
     {
       "lieu": "foret_brumes",

@@ -47,6 +47,7 @@ func _init(stage_: BattleStage, battle_: Battle, staging_: BattleStaging = null)
 	fx = stage.fx
 	speed = stage.speed
 	cam = BattleCamera.new(stage.camera, staging)
+	cam.clear = stage.clear_of_walls
 	cam.speed = speed
 	cam.reduced_motion = stage.reduced_motion
 
@@ -56,8 +57,14 @@ func plan_of(e: Dictionary) -> Dictionary:
 	var actor := battle.find(String(e["uid"]))
 	var id := String(e.get("technique", ""))
 	var tech := battle.catalog.technique(id)
-	return staging.plan_for(id, tech, actor.weapon if actor != null else "",
+	var plan := staging.plan_for(id, tech, actor.weapon if actor != null else "",
 		actor.imprint if actor != null else "")
+	if id == "frapper_sabre" and AdultSabreDuel3D.matches(stage, battle, String(e["uid"])):
+		plan.camera = "sabre_croise"
+		plan.impact = ["contact_lance"]
+		plan.zone = []
+	plan = AdultMasseDuel3D.plan(self, String(e["uid"]), id, plan)
+	return SpearProjection3D.plan(self, String(e["uid"]), id, plan)
 
 
 ## Joue l'action [param e] ; [param group] : ses conséquences ; [param show] les affiche.
@@ -79,6 +86,7 @@ func play(e: Dictionary, group: Array[Dictionary], show: Callable) -> void:
 		await _cinematic(plan, actor, _partner(group), targets, show)
 	else:
 		await _action(plan, actor, targets, show)
+	await AdultSpearDuel3D.settle_defense_camera(self, actor)
 	cam.back()
 
 
@@ -87,14 +95,20 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	await BattleApproach.warmed(stage)
 	_motion_id = String(plan.get("technique", ""))
 	_motion_beat = 0
+	plan = AuthoredDuel3D.plan(self, plan, actor)
+	plan = plan.duplicate(true)
+	var storm := SpearStorm3D.create(self, plan, actor, targets)
 	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
 	var close_in := gesture in ["melee", "estoc", "charge_longue", "bond"] and first != actor
+	if storm != null:
+		await storm.charge()
 	await BattleApproach.close(self, actor, first, gesture)
 	if not close_in:
-		cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
+		cam.aim(String(plan["camera"]), SpearProjection3D.focus(self, actor, targets,
+			_focus(gesture, actor, first)), _feet(actor))
 	_sound(String(plan["son_lancer"]))
 	for kind: String in plan["lancer"]:
 		if kind == "flammes_main" and stage is BattleStage2D and (stage as BattleStage2D).has_flame(actor):
@@ -125,7 +139,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 			approach -= _wound
 		if partition != null and not battle.find(actor).is_ally():
 			# Tour ennemi défendable : la caméra se met derrière les défenseurs, face à l'attaquant.
-			cam.turn_to(stage.turn_frame(first, battle))
+			cam.turn_to(AdultSpearDuel3D.defense_frame(stage, battle, first))
 		else:
 			cam.aim(String(plan["camera"]), _focus(gesture, actor, first), _feet(actor))
 	impact_retimed.emit((approach + travel_s) / speed)
@@ -153,8 +167,17 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	else:
 		await BattleContact.play(self, plan, actor, targets, show)
 	await _wait(float(BattleSettings.presentation().get("arret_impact", 0.07)))
+	if not await AuthoredDuel3D.finish(self, actor):
+		if storm != null: storm.queue_free()
+		return
+	if storm != null:
+		if not battle.find(actor).is_up():
+			storm.queue_free()
+			return
+		await storm.recover()
 	_return(actor)
 	await BattleApproach.wait_return(self, actor)
+	if storm != null: storm.finish()
 
 
 ## Le plan garde le porteur et sa cible dans la lecture de l’action.
@@ -235,11 +258,14 @@ func _read_lead(actor: String = "") -> float:
 
 ## L'attaquant recule et brille pendant [param lead] secondes réelles : le coup se lit.
 func _readable_windup(actor: String, target: String, lead: float) -> void:
+	if PaintedLanceMotion2D.tell(stage, actor, _motion_id):
+		await PartitionPlay.wait_span(stage, lead)
+		return
 	var f := stage.figure(actor)
 	var home := stage.home_of(actor).origin
 	var goal := stage.home_of(target).origin if stage.figure(target) != null and not stage.rooted(actor) else home
 	if not battle.find(actor).is_ally():
-		stage.flare(actor)
+		if not BattleWeaponTell3D.show(stage, actor, lead): stage.flare(actor)
 	var feet := BattleFootwork.of(f) if not stage is BattleStage2D else null
 	var from := f.position if feet != null else home
 	var reach := float(BattleMotions.data().appuis.retrait_annonce_m) if feet != null else 0.35
@@ -258,7 +284,7 @@ func _return(uid: String) -> void:
 	var f := stage.figure(uid)
 	if f == null or not f.is_inside_tree():
 		return
-	if BattleMotionTravel.retreat(self, uid):
+	if SpearDuel2D.retreat(self, uid) or BattleMotionTravel.retreat(self, uid):
 		return
 	var tw := f.create_tween()
 	f.set_meta("retour_combat", tw)
@@ -300,6 +326,14 @@ func _motion_clip(uid: String, gesture: String, play: bool) -> float:
 	var actor := battle.find(uid)
 	if _motion_id.is_empty() or actor == null:
 		return -1.0
+	if AdultMasseDuel3D.applies(self, uid):
+		return AdultMasseDuel3D.play(self, uid) if play else AdultMasseDuel3D.marker(_motion_id)
+	if AdultSabreDuel3D.applies(self, uid):
+		return AdultSabreDuel3D.play(self, uid) if play else AdultSabreDuel3D.marker(_motion_beat)
+	if SpearProjection3D.applies(self, uid, _motion_id):
+		return SpearProjection3D.play(self, uid) if play else SpearProjection3D.marker(_motion_id)
+	if AdultSpearDuel3D.attacks(self, uid, gesture):
+		return AdultSpearDuel3D.play(self, uid) if play else AdultSpearAttacks3D.marker(_motion_id)
 	var usage := BattleMotions.usage(_motion_id, actor.weapon, gesture, _motion_beat)
 	return stage.play_clip(uid, usage) if play else stage.clip_impact(uid, usage)
 

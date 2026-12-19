@@ -10,6 +10,14 @@ static func applies(d: BattleDirector, uid: String, gesture: String) -> bool:
 
 
 static func play(d: BattleDirector, uid: String, gesture: String, target: String) -> float:
+	if AdultMasseDuel3D.applies(d, uid):
+		return AdultMasseDuel3D.contact(d, uid)
+	if AdultSabreDuel3D.applies(d, uid):
+		return AdultSabreDuel3D.contact(d, uid)
+	if AdultSpearDuel3D.attacks(d, uid, gesture):
+		return AdultSpearDuel3D.contact(d, uid)
+	if not AuthoredCombat3D.spec(d, uid, gesture).is_empty():
+		return AuthoredCombat3D.play(d, uid)
 	var f := d.stage.figure(uid)
 	var old := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if old != null and old.is_valid():
@@ -49,7 +57,8 @@ static func destination(d: BattleDirector, uid: String, target: String,
 		return from
 	var goal := d.stage.figure(target).position
 	var direction := (goal - from).normalized()
-	var reach := float(space.get("portee", 0.85)) * d._height(uid) / 1.7
+	var reach := float(space.get("portee_reelle_m",
+		float(space.get("portee", 0.85)) * d._height(uid) / 1.7))
 	if BattleEquipment.skeleton_of(d.stage.figure(uid)) == null:
 		reach = _native_reach(d.stage.figure(uid), direction)
 	return goal - direction * minf(reach, from.distance_to(goal))
@@ -71,6 +80,11 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 		if feet != null and feet.active:
 			feet.release(d.speed)
 		return false
+	if BattleBurstTravel.applies(d, uid):
+		var burst := BattleBurstTravel.start(d, uid, to, true)
+		f.set_meta("retour_combat", burst)
+		burst.tween_property(f, "rotation", d.stage.home_of(uid).basis.get_euler(), 0.1 / d.speed)
+		return true
 	var usage := BattleMotions.usage(d._motion_id,
 		d.battle.find(uid).weapon, d._motion_gesture, d._motion_beat)
 	var spec := BattleMotions.recipe(usage)
@@ -79,17 +93,33 @@ static func retreat(d: BattleDirector, uid: String) -> bool:
 	f.set_meta("retour_combat", tw)
 	var seconds := float(space.get("retour_s", 0.38))
 	if feet != null:
-		feet.begin(to - f.position, d._height(uid))
-		seconds = maxf(seconds, 1.5 * f.position.distance_to(to) \
-			/ float(BattleMotions.data().appuis.retrait_m_s))
+		var model := AuthoredCombat3D.body(f)
+		if (model != null and model.battle_guard) or GuardLivingDuel3D.active(f):
+			feet.begin_guarded(to - f.position, d._height(uid))
+		else:
+			feet.begin(to - f.position, d._height(uid))
+		seconds = maxf(seconds, feet.travel_seconds(f.position.distance_to(to),
+			float(BattleMotions.data().appuis.retrait_m_s)))
 	var guard := usage + ":retour" if spec.has("retour") else \
 		String(BattleMotions.data().appuis.retour_usage) if feet != null else "esquive"
-	d.stage.play_clip(uid, guard)
-	if feet != null:
+	guard = AdultSpearDuel3D.guard_usage(d, uid, guard)
+	guard = AdultSabreDuel3D.guard_usage(d, uid, guard)
+	guard = AdultMasseDuel3D.guard_usage(d, uid, guard)
+	var living := AuthoredCombat3D.body(f)
+	var guard_body := GuardLivingDuel3D.body(f) if GuardLivingDuel3D.active(f) else null
+	var continuous := (living != null and living.living_guard(guard)) or guard_body != null
+	if continuous:
+		if living != null: living.set_battle_guard(guard)
+		else: guard_body.play("idle")
+	else:
+		d.stage.play_clip(uid, guard)
+	if feet != null and not continuous:
 		for body in f.get_children():
 			if body is KameModel or body is CharacterModel:
 				var player: AnimationPlayer = body.player
-				var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(guard)
+				var clip := AuthoredCombatClips.name_of(guard, player)
+				if clip.is_empty():
+					clip = CombatClips.LIBRARY + "/" + CombatClips.clip_of(guard)
 				if player.has_animation(clip):
 					var end := seconds + float(BattleMotions.data().appuis.rassembler_s) \
 						+ float(BattleMotions.data().appuis.fondu_s)

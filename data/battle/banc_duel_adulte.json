@@ -1,0 +1,62 @@
+{
+  "_doc": "Banc de présentation adulte [D], sans attribution de campagne. Référence sans FX, puis mêmes quatre actions après correction ; parcours complet séparé. Les dégâts sont ceux du vrai Battle.perform.",
+  "graine": 17,
+  "pv_reference": 900,
+  "pv_complet": 260,
+  "attente_images": 30,
+  "actions": [
+    [
+      "kame",
+      "frapper_lance",
+      "frapper"
+    ],
+    [
+      "garde_essomba#1",
+      "frapper_garde",
+      "riposte"
+    ],
+    [
+      "kame",
+      "percee",
+      "percee"
+    ],
+    [
+      "kame",
+      "balayage",
+      "balayage"
+    ]
+  ],
+  "actions_complet": [
+    [
+      "kame",
+      "frapper_lance",
+      "frapper"
+    ],
+    [
+      "garde_essomba#1",
+      "frapper_garde",
+      "riposte"
+    ],
+    [
+      "kame",
+      "percee",
+      "percee"
+    ],
+    [
+      "garde_essomba#1",
+      "frapper_garde",
+      "esquive",
+      true
+    ],
+    [
+      "kame",
+      "balayage",
+      "balayage"
+    ],
+    [
+      "kame",
+      "frapper_lance",
+      "final"
+    ]
+  ]
+}

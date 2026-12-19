@@ -2,9 +2,11 @@
   "_doc": "Personnages peints du Trône vacant 2D (DA « peint HD », choix de Kevin du 12 décembre). Une planche par personnage : 4 lignes (bas, gauche, droite, haut) × 4 colonnes (passage, pas gauche, passage, pas droit), pieds sur la même ligne, fond transparent (recette Pokemake). « hauteur_m » : taille réelle du personnage, qui fixe sa taille à l'écran par l'échelle de la carte. Les identifiants sont ceux du récit et de data/personnages/ages.json (kame / kame_adulte). Sans planche, le jeu pose une silhouette neutre : jamais montrée à Kevin pour juger le rendu (règle 10).",
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
+  "masquees": ["ebongue", "ngono", "issa", "fille_sage_femme"],
   "figures": {
     "colosse_fer": {"planche": "res://assets/deux_d/figures/colosse_fer.webp", "hauteur_m": 3.2, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/colosse_fer_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.949}}},
     "treuil": {"planche": "res://assets/deux_d/figures/treuil.webp", "hauteur_m": 1.4, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/treuil_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.918}}},
+    "porte_conduit": {"planche": "res://assets/deux_d/figures/porte_conduit_combat.webp", "hauteur_m": 1.75, "colonnes": 3, "combat": {"*": {"planche": "res://assets/deux_d/figures/porte_conduit_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "parade": 2, "touche": 3, "victoire": 4, "charge": 5}, "part_corps": 0.83984375, "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/porte_conduit_contacts.webp", "colonnes": 2, "lignes": 1, "gestes": {"pression_frappe": 0, "pointe_seche": 1}}]}}},
     "grand_aigle_epreuve": {"planche": "res://assets/deux_d/figures/grand_aigle_epreuve.webp", "hauteur_m": 1.2, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/grand_aigle_epreuve_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.933}}},
     "nanga": {"planche": "res://assets/deux_d/figures/nanga.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "tchakounte": {"planche": "res://assets/deux_d/figures/tchakounte.webp", "hauteur_m": 1.72, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
@@ -15,6 +17,9 @@
     "couleuvre": {"planche": "res://assets/deux_d/figures/couleuvre.webp", "hauteur_m": 0.5, "echelle_combat": 2.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/couleuvre_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.956}}},
     "silure": {"planche": "res://assets/deux_d/figures/silure.webp", "hauteur_m": 0.45, "echelle_combat": 2.2, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/silure_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.915}}},
     "grand_calao": {"planche": "res://assets/deux_d/figures/grand_calao.webp", "hauteur_m": 1.34, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/grand_calao_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.854}}},
+    "anguille_vase": {"planche": "res://assets/deux_d/figures/anguille_vase.webp", "hauteur_m": 0.15, "echelle_combat": 4.5, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/anguille_vase_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.958}}},
+    "serpent_racines": {"planche": "res://assets/deux_d/figures/serpent_racines.webp", "hauteur_m": 0.05, "echelle_combat": 8.0, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/serpent_racines_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.954}}},
+    "heron_epreuve": {"planche": "res://assets/deux_d/figures/heron_epreuve.webp", "hauteur_m": 1.45, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/heron_epreuve_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.898}}},
     "varan": {"planche": "res://assets/deux_d/figures/varan.webp", "hauteur_m": 0.45, "echelle_combat": 1.6, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/varan_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.889}}},
     "hyene": {"planche": "res://assets/deux_d/figures/hyene.webp", "hauteur_m": 0.85, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/hyene_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.939}}},
     "aigle_noir": {"planche": "res://assets/deux_d/figures/aigle_noir.webp", "hauteur_m": 1.16, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/aigle_noir_combat.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.782}}},
@@ -200,6 +205,8 @@
           "colonnes": 3,
           "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
+          "poses_complementaires": {"planche": "res://assets/deux_d/figures/kame_lance_duel.webp", "colonnes": 3, "lignes": 1, "gestes": {"percee": 0, "balayage_elan": 1, "balayage_frappe": 2}},
+          "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/kame_lance_frapper_intermediaires.webp", "colonnes": 2, "lignes": 1, "gestes": {"frapper_extension": 0, "frapper_retour": 1}}, {"planche": "res://assets/deux_d/figures/kame_lance_percee_intermediaires.webp", "colonnes": 2, "lignes": 1, "gestes": {"percee_extension": 0, "percee_retour": 1}}, {"planche": "res://assets/deux_d/figures/kame_lance_balayage_intermediaires.webp", "colonnes": 2, "lignes": 1, "gestes": {"balayage_extension": 0, "balayage_retour": 1}}, {"planche": "res://assets/deux_d/figures/kame_lance_reception.webp", "colonnes": 3, "lignes": 1, "gestes": {"reception_absorbe": 0, "reception_reprise": 1, "reception_rassemble": 2}}],
           "part_corps": 0.924
         },
         "torche": {
@@ -251,9 +258,13 @@
       "combat": {
         "*": {
           "planche": "res://assets/deux_d/figures/garde_lance.webp",
-          "colonnes": 6,
+          "repos": "victoire",
+          "colonnes": 3,
+          "lignes": 2,
           "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5},
-          "part_corps": 0.776
+          "poses_complementaires": {"planche": "res://assets/deux_d/figures/garde_lance_reactions.webp", "colonnes": 3, "lignes": 1, "gestes": {"impact_frapper": 0, "impact_percee": 1, "impact_balayage": 2}},
+          "poses_intermediaires": [{"planche": "res://assets/deux_d/figures/garde_lance_reprises.webp", "colonnes": 3, "lignes": 1, "gestes": {"reprise_frapper": 0, "reprise_percee": 1, "reprise_balayage": 2}}, {"planche": "res://assets/deux_d/figures/garde_lance_taille.webp", "colonnes": 3, "lignes": 1, "gestes": {"taille_elan": 0, "taille_frappe": 1, "taille_descente": 2}}, {"planche": "res://assets/deux_d/figures/garde_lance_contacts.webp", "colonnes": 2, "lignes": 1, "gestes": {"estoc_compact": 0, "taille_compacte": 1}}],
+          "part_corps": 0.878574
         }
       }
     },
@@ -488,39 +499,39 @@
       "hauteur_m": 1.72
     },
     "nale": {
-      "planche": "res://assets/deux_d/figures/nale.webp",
+      "planche": "res://assets/deux_d/figures/nale.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.6
     },
     "seydou": {
-      "planche": "res://assets/deux_d/figures/seydou.webp",
+      "planche": "res://assets/deux_d/figures/seydou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.75
     },
-    "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "hauteur_m": 1.65},
-    "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "hauteur_m": 1.65},
-    "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
-    "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
+    "nafi": {"planche": "res://assets/deux_d/figures/nafi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.65},
+    "abena": {"planche": "res://assets/deux_d/figures/abena.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.65},
+    "alma_adulte": {"planche": "res://assets/deux_d/figures/alma_adulte.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.68, "combat": {"baton": {"planche": "res://assets/deux_d/figures/alma_adulte_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.886}}},
+    "ahou": {"planche": "res://assets/deux_d/figures/ahou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "hauteur_m": 1.7, "combat": {"*": {"planche": "res://assets/deux_d/figures/ahou_baton.webp", "colonnes": 3, "lignes": 2, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.896}}},
     "akissi": {
-      "planche": "res://assets/deux_d/figures/akissi.webp",
+      "planche": "res://assets/deux_d/figures/akissi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65
     },
     "mariam": {
-      "planche": "res://assets/deux_d/figures/mariam.webp",
+      "planche": "res://assets/deux_d/figures/mariam.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.6
     },
     "modou": {
-      "planche": "res://assets/deux_d/figures/modou.webp",
+      "planche": "res://assets/deux_d/figures/modou.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.72
     },
     "marchand": {
-      "planche": "res://assets/deux_d/figures/marchand.webp",
+      "planche": "res://assets/deux_d/figures/marchand.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65
     },
     "berger": {
-      "planche": "res://assets/deux_d/figures/berger.webp",
+      "planche": "res://assets/deux_d/figures/berger.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65
     },
     "bakary": {
-      "planche": "res://assets/deux_d/figures/bakary.webp",
+      "planche": "res://assets/deux_d/figures/bakary.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.7
     },
     "ramata": {

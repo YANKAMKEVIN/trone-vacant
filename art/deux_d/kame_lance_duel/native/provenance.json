@@ -1,0 +1,24 @@
+{
+  "source_commit": "5b2cfde8faed535505a56690d17af4f07362cb0d",
+  "run": 50042138310,
+  "url": "https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/50042138310",
+  "environment": "Godot 4.7.2, Xvfb distant, audio Dummy ; ffmpeg -an",
+  "sha256": {
+    "apres_menu.png": "e836af391a31f100f3aacf6a1b2135f5e388549c38d8bb85192e5fa997b1ec96",
+    "rapide_balayage_contact.png": "82e6a5cd12b04fab0c06933b7549437377c4148e4ed07be6aa2a215374f2b821",
+    "duel.json": "3839e63c2d005ed0ea8ce43779eeb0dd8fdc3af8fcc776f237914e0c84ad834f",
+    "apercu.jpg": "c3fbfaf473e5107840a14240f70b393267526f53b598ccb72b0c35bff88b0d76",
+    "duel.mp4": "11ff813e8d1a635430fd8cf5482d76c80d50d0289c6cff3a2752036b6b9ab0ff",
+    "apres_victoire.png": "dd455637424e348edc1a7340d261167a07ed75b3cfa5a92e620e3bfa70760dc7"
+  },
+  "montage": "apercu.jpg : recadrages comparatifs de PNG natifs, pas de retouche artistique.",
+  "artifact_id": 17109522105,
+  "artifact_digest": "sha256:7721a820826589c9e5c940a6e9a088b373392f41179da062e6cb533474697322",
+  "revue": {
+    "png": 61,
+    "film_s": 23.666666666666668,
+    "survol": "0–23,67 s, 0,4 image/s",
+    "detail": "17,56–17,76 s, 30 images/s : frappe basse conservée avant réarmement",
+    "audio": false
+  }
+}

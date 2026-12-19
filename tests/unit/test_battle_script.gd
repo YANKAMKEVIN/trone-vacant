@@ -60,3 +60,38 @@ func test_ordinary_fight_still_loses() -> void:
 func test_unlosable_fight_is_always_won_by_the_average_team() -> void:
 	var result := BattleSim.win_rate(BattleCatalog.shared(), "essai_imperdable", 50)
 	assert_eq(float(result["victoires"]), 1.0)
+
+
+## Prologue (décision de Kevin du 16 décembre) : Kamé et Fatou vont perdre, puis l'éclair
+## involontaire d'Alma met les soldats K.O. et le combat est gagné.
+func test_prologue_spark_knocks_out_the_soldiers_when_the_team_falls() -> void:
+	var b := _battle("prologue_jardins")
+	b.next_turn()
+	for c in b.side_of(Combatant.ALLY):
+		c.hp = 0
+	var events: Array[Dictionary] = []
+	b._check_end(events)
+	assert_eq(b.outcome, "victoire", "l'éclair termine le combat gagné")
+	assert_eq(_of_type(events, "scripte").size(), 1)
+	assert_eq(_of_type(events, "tombe").size(), 2, "les deux soldats tombent")
+	assert_true(b.side_of(Combatant.ENEMY).all(func(c: Combatant) -> bool: return not c.is_up()))
+
+
+## Kevin : Kamé et Fatou vont perdre juste avant l'éclair ; les soldats ne tombent pas avant.
+func test_prologue_spark_waits_for_a_nearly_beaten_team() -> void:
+	var b := _battle("prologue_jardins")
+	b.next_turn()
+	var events: Array[Dictionary] = []
+	b._check_end(events)
+	assert_eq(_of_type(events, "scripte").size(), 0, "équipe en forme : pas d'éclair")
+	for c in b.side_of(Combatant.ALLY):
+		c.hp = maxi(1, roundi(c.max_hp * 0.2))
+	b._check_end(events)
+	assert_eq(_of_type(events, "scripte").size(), 1, "équipe presque vaincue : l'éclair jaillit")
+	assert_eq(b.outcome, "victoire")
+
+
+func test_prologue_soldiers_cannot_fall_before_the_spark() -> void:
+	var b := _battle("prologue_jardins")
+	for c in b.side_of(Combatant.ENEMY):
+		assert_gt(c.min_hp, 0, "%s ne tombe pas avant l'éclair" % c.uid)

@@ -1,0 +1,272 @@
+{
+	"actions": [
+		{
+			"cibles": [
+				"kame"
+			],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "pointe_seche"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"kame"
+					],
+					"nom": "Pointe sèche",
+					"technique": "conduit_pointe",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 52,
+					"resiste": false,
+					"source": "pilote_porte_conduit",
+					"type": "degats",
+					"uid": "kame"
+				},
+				{
+					"montant": 15,
+					"type": "energie",
+					"uid": "pilote_porte_conduit"
+				}
+			],
+			"nom": "pointe",
+			"phase_apres": "preparation",
+			"phase_avant": "pointe",
+			"technique": "conduit_pointe"
+		},
+		{
+			"cibles": [],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "charge"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "ennemi",
+					"cibles": [
+						"pilote_porte_conduit"
+					],
+					"nom": "Mettre sous pression",
+					"technique": "conduit_charge",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				}
+			],
+			"nom": "charge",
+			"phase_apres": "charge",
+			"phase_avant": "preparation",
+			"technique": "conduit_charge"
+		},
+		{
+			"cibles": [
+				"kame"
+			],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "pression_frappe"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "ennemi",
+					"cibles": [
+						"kame"
+					],
+					"nom": "Lance sous pression",
+					"technique": "conduit_frappe",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 80,
+					"resiste": false,
+					"source": "pilote_porte_conduit",
+					"type": "degats",
+					"uid": "kame"
+				}
+			],
+			"nom": "pression",
+			"phase_apres": "purge",
+			"phase_avant": "charge",
+			"technique": "conduit_frappe"
+		},
+		{
+			"cibles": [],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "victoire"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "ennemi",
+					"cibles": [
+						"pilote_porte_conduit"
+					],
+					"nom": "Purger",
+					"technique": "conduit_purge",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				}
+			],
+			"nom": "purge",
+			"phase_apres": "pointe",
+			"phase_avant": "purge",
+			"technique": "conduit_purge"
+		},
+		{
+			"cibles": [
+				"kame"
+			],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "pointe_seche"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "frapper",
+					"cibles": [
+						"kame"
+					],
+					"nom": "Pointe sèche",
+					"technique": "conduit_pointe",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				},
+				{
+					"absorbe": 0,
+					"critique": false,
+					"element": "",
+					"faiblesse": false,
+					"montant": 50,
+					"resiste": false,
+					"source": "pilote_porte_conduit",
+					"type": "degats",
+					"uid": "kame"
+				},
+				{
+					"montant": 15,
+					"type": "energie",
+					"uid": "pilote_porte_conduit"
+				}
+			],
+			"nom": "pointe_2",
+			"phase_apres": "preparation",
+			"phase_avant": "pointe",
+			"technique": "conduit_pointe"
+		},
+		{
+			"cibles": [],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "charge"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "ennemi",
+					"cibles": [
+						"pilote_porte_conduit"
+					],
+					"nom": "Mettre sous pression",
+					"technique": "conduit_charge",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				}
+			],
+			"nom": "charge_2",
+			"phase_apres": "charge",
+			"phase_avant": "preparation",
+			"technique": "conduit_charge"
+		},
+		{
+			"cibles": [],
+			"contacts": [
+				{
+					"derive_m": 0.0,
+					"hauteur_valide": true,
+					"portee": true,
+					"pose": "victoire"
+				}
+			],
+			"evenements": [
+				{
+					"categorie": "ennemi",
+					"cibles": [
+						"pilote_porte_conduit"
+					],
+					"nom": "Purger",
+					"technique": "conduit_purge",
+					"type": "action",
+					"uid": "pilote_porte_conduit"
+				}
+			],
+			"nom": "purge_apres_interruption",
+			"phase_apres": "pointe",
+			"phase_avant": "purge",
+			"technique": "conduit_purge"
+		}
+	],
+	"images": [
+		"exercices",
+		"exercices_quitter",
+		"exercice_lance",
+		"menu",
+		"pointe_garde",
+		"pointe_elan",
+		"pointe_pointe_seche",
+		"charge_garde",
+		"charge_charge",
+		"cible_verrouillee",
+		"pression_charge",
+		"pression_elan",
+		"pression_pression_frappe",
+		"pression_garde",
+		"purge_garde",
+		"purge_charge",
+		"purge_victoire",
+		"pointe_2_garde",
+		"pointe_2_elan",
+		"pointe_2_pointe_seche",
+		"charge_2_garde",
+		"charge_2_charge",
+		"charge_interrompue",
+		"purge_apres_interruption_charge",
+		"purge_apres_interruption_victoire",
+		"purge_apres_interruption_garde"
+	],
+	"interruption": true,
+	"rendu": false
+}

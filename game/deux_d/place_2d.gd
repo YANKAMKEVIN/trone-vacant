@@ -20,6 +20,10 @@ var camera: Camera2D
 ## Cadrage des scènes et de l'arrivée.
 var scenes: SceneCamera2D
 var stick: TouchStick
+## Décalage de vue donné par le pouce droit, en px de la peinture (regarder plus loin en marchant).
+var peek: Vector2 = Vector2.ZERO
+const PEEK_GAIN: float = 1.6 # [D]
+const PEEK_EASE: float = 7.0 # [D]
 var story: StoryDirector
 var host: Place2DStoryHost
 ## Monde trié en profondeur (héros et personnages).
@@ -34,6 +38,8 @@ var coach: CoachLayer2D
 var camp: CampLayer2D
 ## Conseil de guerre et bataille de la plaine (chapitre 14) : les écrans de la 3D.
 var army: ArmyLayer
+## Table de la carte du camp de l'Aube (chapitre 12).
+var journey: JourneyLayer2D
 var pickups: Pickups2D
 
 
@@ -77,7 +83,7 @@ func _ready() -> void:
 	if layout.blocked(start):
 		start = layout.spawn
 	hero.position = start
-	hero.figure = Figure2D.create(CharacterAge.figure_of(state.party.chief, state.flags), layout.scale.x, layout.figure_size)
+	hero.figure = Figure2D.create(hero_figure(), layout.scale.x, layout.figure_size)
 	hero.add_child(hero.figure)
 	world.add_child(hero)
 	hero.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
@@ -100,6 +106,7 @@ func _ready() -> void:
 	story.setup_host(host, layout.place_triggers(StoryCatalog.triggers(layout.id)))
 	add_child(story)
 	DialoguePortrait.attach(story)
+	story.banner.covers_body = body_under
 	_build_cast()
 	if not EncounterField.files(layout.id).is_empty():
 		EncounterField2D.attach(self)
@@ -108,6 +115,7 @@ func _ready() -> void:
 		add_child(stealth)
 	camp = CampLayer2D.attach_2d(self)
 	army = ArmyLayer.attach(self)
+	journey = JourneyLayer2D.attach_2d(self)
 	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
 	Reactions2D.attach(self)
@@ -119,12 +127,23 @@ func _ready() -> void:
 	scenes = SceneCamera2D.attach(self)
 
 
+## Planche du héros : celle de l'équipe, ou celle que le lieu impose (Alma aux portes, prologue).
+func hero_figure() -> String:
+	var forced: Variant = layout.data.get("figure_heros")
+	if forced is Dictionary and StoryScene.holds(str(forced.get("si", "")), state.flags) \
+			and Figure2D.has_art(str(forced.get("figure", ""))):
+		return str(forced.figure)
+	return CharacterAge.figure_of(state.party.chief, state.flags)
+
+
 func _physics_process(delta: float) -> void:
 	state.play_time += delta
 
 
 func _process(delta: float) -> void:
 	scenes.step(delta)
+	var want := stick.look_offset * PEEK_GAIN / camera.zoom.x if stick != null and scenes.shot == "marche" else Vector2.ZERO
+	peek = peek.lerp(want, minf(1.0, PEEK_EASE * delta))
 	var follow := CAMERA_FOLLOW if scenes.shot == "marche" else SceneCamera2D.EASE
 	camera.position = camera.position.lerp(camera_target(), minf(1.0, follow * delta))
 	camera.position = _inside(camera.position)
@@ -157,7 +176,7 @@ func camera_target() -> Vector2:
 	var view := get_viewport_rect().size / camera.zoom.x
 	var out := Vector2.ZERO
 	var frame := layout.frame
-	var center := scenes.center(view) if scenes != null else hero.position
+	var center := (scenes.center(view) if scenes != null else hero.position) + peek
 	for axis in 2:
 		if frame.size[axis] <= view[axis]:
 			out[axis] = frame.position[axis] + frame.size[axis] / 2.0
@@ -240,6 +259,18 @@ func _add_member(id: String, who: String, data: Dictionary) -> void:
 func refresh_cast() -> void:
 	for member in cast:
 		(member.figure as Figure2D).visible = StoryScene.holds(str(member.si), state.flags)
+
+
+## Vrai si un personnage montré se tient sous [param on_screen] (rectangle de l'écran).
+func body_under(on_screen: Rect2) -> bool:
+	for body: Figure2D in get_tree().get_nodes_in_group(Figure2D.GROUP):
+		if not body.is_visible_in_tree() or not is_ancestor_of(body):
+			continue
+		var at := body.get_global_transform_with_canvas()
+		var tall := body.height_px * at.get_scale().y
+		if on_screen.intersects(Rect2(at.origin - Vector2(tall * 0.22, tall), Vector2(tall * 0.44, tall))):
+			return true
+	return false
 
 
 ## Personnage posé sous [param id] (null s'il n'y en a pas).

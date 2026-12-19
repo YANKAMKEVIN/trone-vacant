@@ -138,7 +138,10 @@ func _post(entry: Dictionary) -> Dictionary:
 
 
 func _physics_process(delta: float) -> void:
-	if busy or place.player == null:
+	# Kamé figé (voile des shaders, plan d'arrivée) : engagé là, le combat se faisait voler sa
+	# caméra à la fin de l'attente et se jouait vu de l'exploration.
+	if busy or place.player == null or not place.player.is_physics_processing() \
+			or (place.shots != null and place.shots.playing):
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
 	for g in guards:
@@ -167,6 +170,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	if autoplay and not battle_scene.battle.moments.training:
 		battle_scene.bot_defense = bot_defense
 	battle_scene.own_world = false
+	battle_scene.teach = true
+	battle_scene.teach_flags = place.state.flags
 	battle_scene.battle.momentum.configure(place.state.flags)
 	battle_scene.battle.locked = Unlocks.locked(place.state.flags)
 	# Faiblesses déjà révélées (bestiaire de la partie) : connues dès le début du combat.
@@ -242,7 +247,42 @@ func _set_exploring(on: bool) -> void:
 	player.visible = on
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(on)
+	_set_story_texts(on)
+	_set_combat_fog(on)
 	if place.stick != null and place.stick.get_parent() is CanvasLayer:
 		(place.stick.get_parent() as CanvasLayer).visible = on
 	if on and place.camera_rig != null and place.camera_rig.camera != null:
 		place.camera_rig.camera.current = true
+
+
+## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent
+## l'écran pendant le combat, comme en 2D (QA 3D : ils restaient collés sur le combat).
+func _set_story_texts(on: bool) -> void:
+	var story := place.story
+	if story == null or story.banner == null:
+		return
+	story.banner.set_fighting(not on)
+	if not on:
+		story.subtitle.hide_now()
+		story.title.hide_now()
+		story.button.offer("")
+
+
+## Part du brouillard gardée pendant un combat sur place [D] : dans les Lacs de Brume, la brume
+## effaçait l'équipe et les ennemis (QA 3D, chapitre 3).
+const COMBAT_FOG_SHARE: float = 0.4
+
+
+## Allège le brouillard du lieu pour la durée du combat, puis le rend tel qu'il était.
+func _set_combat_fog(exploring: bool) -> void:
+	for node: Node in place.find_children("*", "WorldEnvironment", true, false):
+		var environment := (node as WorldEnvironment).environment
+		if environment == null:
+			continue
+		if not exploring and not environment.has_meta("fog_avant_combat"):
+			environment.set_meta("fog_avant_combat", environment.fog_density)
+			environment.fog_density *= COMBAT_FOG_SHARE
+		elif exploring and environment.has_meta("fog_avant_combat"):
+			environment.fog_density = float(environment.get_meta("fog_avant_combat"))
+			environment.remove_meta("fog_avant_combat")
+

@@ -1,0 +1,83 @@
+{
+  "_doc": "Témoin de la cour avant refonte Ekondo : reproduit le poteau masquant le garde à 65 degrés. Uniquement dans les tests, jamais construit par le jeu.",
+  "props": [
+    {
+      "id": "frappe_0",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        2.81,
+        0,
+        4.01
+      ],
+      "yaw_deg": 35,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_1",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        4.9,
+        0,
+        0.0
+      ],
+      "yaw_deg": 90,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_2",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        2.81,
+        0,
+        -4.01
+      ],
+      "yaw_deg": 145,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_3",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        -2.81,
+        0,
+        -4.01
+      ],
+      "yaw_deg": 215,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_4",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        -4.9,
+        0,
+        -0.0
+      ],
+      "yaw_deg": 270,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    },
+    {
+      "id": "frappe_5",
+      "model": "res://assets/decor/montagne/poteau_frappe.glb",
+      "position": [
+        -2.81,
+        0,
+        4.01
+      ],
+      "yaw_deg": 325,
+      "height": 1.8,
+      "collider": "cylinder",
+      "collider_scale": 0.7
+    }
+  ]
+}

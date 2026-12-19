@@ -1,0 +1,121 @@
+{
+  "cellule": [
+    578,
+    420
+  ],
+  "sol": 415,
+  "seuil_bruit_alpha": 30,
+  "techniques": [
+    {
+      "id": "frapper",
+      "poses": [
+        {
+          "pose": "frapper_extension",
+          "scale": 0.34,
+          "appui": [
+            391,
+            977
+          ],
+          "main": [
+            692,
+            342
+          ],
+          "pointe": [
+            1266,
+            330
+          ]
+        },
+        {
+          "pose": "frapper_retour",
+          "scale": 0.34,
+          "appui": [
+            312,
+            1001
+          ],
+          "main": [
+            533,
+            433
+          ],
+          "pointe": [
+            1395,
+            246
+          ]
+        }
+      ]
+    },
+    {
+      "id": "percee",
+      "poses": [
+        {
+          "pose": "percee_extension",
+          "scale": 0.34,
+          "appui": [
+            270,
+            973
+          ],
+          "main": [
+            971,
+            330
+          ],
+          "pointe": [
+            1356,
+            311
+          ]
+        },
+        {
+          "pose": "percee_retour",
+          "scale": 0.35,
+          "appui": [
+            280,
+            998
+          ],
+          "main": [
+            989,
+            273
+          ],
+          "pointe": [
+            1431,
+            125
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balayage",
+      "poses": [
+        {
+          "pose": "balayage_extension",
+          "scale": 0.32,
+          "appui": [
+            287,
+            861
+          ],
+          "main": [
+            1145,
+            558
+          ],
+          "pointe": [
+            1588,
+            668
+          ]
+        },
+        {
+          "pose": "balayage_retour",
+          "scale": 0.34,
+          "appui": [
+            329,
+            979
+          ],
+          "main": [
+            964,
+            484
+          ],
+          "pointe": [
+            1327,
+            387
+          ]
+        }
+      ]
+    }
+  ]
+}

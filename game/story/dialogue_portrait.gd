@@ -37,7 +37,12 @@ static func attach(director: StoryDirector) -> DialoguePortrait:
 	layer.move_child(portrait, director.panel.get_index())
 	director.panel.width_share = float(PortraitData2D.data().get("bustes", {}).get("largeur_boite", 0.0))
 	director.panel.scene_look = true
+	director.choices.scene_look = true
 	director.line_presented.connect(portrait.present)
+	director.line_presented.connect(func(_step: Dictionary) -> void:
+		if director.title != null and director.title.is_showing():
+			director.title.set_centered(portrait.shows_bust()))
+	director.scene_started.connect(portrait._on_scene.bind(director))
 	return portrait
 
 
@@ -89,9 +94,21 @@ func _ready() -> void:
 	_frame.add_child(rim)
 
 
+## Les voix de la scène qui commence, pour savoir qui écoute qui.
+func _on_scene(scene_id: String, director: StoryDirector) -> void:
+	var voices: Array[String] = []
+	for step: Dictionary in director.catalog.scene(scene_id).steps:
+		var voice := PortraitData2D.figure_of(str(step.get("dit", "")))
+		if not voice.is_empty() and not voices.has(voice):
+			voices.append(voice)
+	_talk.set_cast(voices)
+
+
 ## Montre le visage de la réplique [param step] ; le cache sans visage peint.
 func present(step: Dictionary) -> void:
 	var who := PortraitData2D.figure_of(str(step.get("dit", "")))
+	if StageDirection.covers(str(step.get("texte", ""))):
+		who = ""
 	_voice = who
 	_mood = DialogueCut.mood_of(step) if not who.is_empty() else ""
 	_plate_key = ""
@@ -118,6 +135,10 @@ func present(step: Dictionary) -> void:
 	if who != _who or not visible:
 		_enter(PortraitData2D.is_left(who))
 	_who = who
+
+
+func shows_bust() -> bool:
+	return _bust != null and _bust.visible
 
 
 ## Visage de l'humeur dans une planche, ou l'image entière.

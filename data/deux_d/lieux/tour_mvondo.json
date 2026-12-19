@@ -1,10 +1,12 @@
 {
  "_doc": "La tour de Mvondo en 2D, d'après la peinture assets/deux_d/lieux/tour_mvondo/fond.webp (Codex, 0 crédit). Carte 2048 × 1529 px ; murs reconnus à la couleur du sol par tools/art/nouveau_lieu.py (réglages tools/art/lieux89/tour_mvondo.json) ; plan [D] 43 × 27 px/m, zoom 2.0.",
+ "interieur": true,
  "id": "tour_mvondo",
  "taille": [
   2048,
   1529
  ],
+ "taille_figures": 1.16,
  "plan": {
   "origine": [
    1024,
