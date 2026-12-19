@@ -237,7 +237,7 @@ jobs:
     if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
     name: Bot 2D (chapitres 12 à 14)
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -256,6 +256,9 @@ jobs:
       - run: BOT_TIMEOUT=1200 tools/bot2d.sh chapitre14
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_couronnement
       - run: BOT_TIMEOUT=600 tools/bot2d.sh chapitre14_palais_exil
+      # Variantes du chapitre 7 (Fourneau éteint) et palais du chapitre 14 sans passer par le conseil.
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre7_fourneau
+      - run: BOT_TIMEOUT=900 tools/bot2d.sh chapitre14_palais
 
   bot_chapitre5:
     if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
