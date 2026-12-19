@@ -32,6 +32,8 @@ contacts (angle trois quarts) ; réserves : lame presque invisible au coup 1, br
 Masse sans particules : garde non masqué aux trois contacts, mais **poids visuel insuffisant** (tête petite et pâle, manche fin,
 contacts Frapper/Fracas très voisins) : à reprendre avant les effets. Six PNG relus pour la masse, trois pour le sabre ; films entiers non relus.
 Archives `art/animation/duel_sabre/native_trois_quarts/` et `duel_masse/native_sans_particules/`.
+Masse, reprise [D] (`9ad547f0`, run 50545219921) : tête en fer forgé sombre (`fer_noir`), trois bagues de laiton : lisible comme
+une pièce forgée, mais encore clair sous la lumière de la cour ; Frapper/Fracas toujours voisins. Archive `duel_masse/native_fer_sombre/`.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
 Suite commune source`888d8cf5` :**226tests /17 552assertions**,44scripts,317,86s.
 94tests Python de preuves passent au dernier lot ;1319fichiers≤400lignes,1874données valides,

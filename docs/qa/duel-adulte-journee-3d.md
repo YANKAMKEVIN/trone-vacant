@@ -264,3 +264,5 @@ contacts. Réserves : lame presque invisible (coup 1), bras gauche tronqué (cou
 Masse source `08e11e81`, run `50540421130` : six PNG relus (approche et contact des trois gestes), film 17,00 s muet.
 Garde non masqué ; rejet artistique du poids (tête petite et pâle, manche fin) et contacts Frapper/Fracas voisins.
 Archive `duel_masse/native_sans_particules/`. Aucun film relu en entier.
+
+Masse, fer sombre source `9ad547f0`, run `50545219921` : deux contacts relus ; tête plus lisible (bagues de laiton), poids encore moyen, Frapper/Fracas voisins. Archive `duel_masse/native_fer_sombre/`.
