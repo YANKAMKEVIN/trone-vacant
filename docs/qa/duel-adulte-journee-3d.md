@@ -266,3 +266,5 @@ Garde non masqué ; rejet artistique du poids (tête petite et pâle, manche fin
 Archive `duel_masse/native_sans_particules/`. Aucun film relu en entier.
 
 Masse, fer sombre source `9ad547f0`, run `50545219921` : deux contacts relus ; tête plus lisible (bagues de laiton), poids encore moyen, Frapper/Fracas voisins. Archive `duel_masse/native_fer_sombre/`.
+
+Masse, Frapper latéral, run `50553975137` : deux contacts relus ; Frapper et Fracas distincts, Frapper raide et tête à demi masquée. Archive `duel_masse/native_frapper_lateral/`.
