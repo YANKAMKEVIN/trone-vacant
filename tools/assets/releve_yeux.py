@@ -7,15 +7,17 @@ import json, sys, os
 import numpy as np
 from PIL import Image, ImageDraw
 # (y sous le haut de la tête, demi-écartement) : relevé à l'œil sur la planche, en px de la case
-GUIDE = {"abena": (49, 13), "akwa": (67, 17), "ancien": (46, 13), "coumba": (54, 13), "ekwalla": (39, 11), "enfant_ekok": (50, 17),
+GUIDE = {"ebongue": (47, 12), "ngono": (65, 10), "abena": (49, 13), "akwa": (67, 17), "ancien": (46, 13), "coumba": (54, 13), "ekwalla": (39, 11), "enfant_ekok": (50, 17),
  "etonde": (66, 14), "gardien_racines": (44, 11), "guerisseuse": (55, 13), "jeune_rebelle": (52, 14), "kassoum": (42, 11),
  "ma_ekobo": (50, 14), "mere_akwa": (52, 12), "mere_ekok": (55, 13), "nafi": (47, 12), "ndeye": (57, 13), "ndjock": (40, 13),
  "pa_eboa": (47, 12), "pecheur": (40, 13), "piroguier": (38, 12), "sahko": (42, 13), "sika": (55, 13), "villageois": (41, 12),
  "yande": (52, 14), "zoa": (37, 12),
  "tamo": (34, 9), "ayissi": (36, 9), "mvondo": (36, 9), "bilong": (32, 9), "veuve": (40, 9), "frere_tamo": (32, 10),
- "collecteur_clan": (32, 10), "ngambi": (32, 9), "capitaine_essomba": (30, 10)}
+ "collecteur_clan": (32, 10), "ngambi": (32, 9), "capitaine_essomba": (30, 10),
+ "fille_sage_femme": (47, 12), "issa": (50, 12)}
 DX = {"ndeye": -9}   # l'arc dépasse : décalage du centre du visage
-PROFIL = {"zoa": 6, "ekwalla": 3}   # œil plus loin du bord du nez
+PROFIL = {"zoa": 6, "ekwalla": 3}
+PROFIL_Y = {"fille_sage_femme": -10, "issa": -5}   # œil de profil plus haut sous le haut de la tête   # œil plus loin du bord du nez
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 prev = None
 if "--apercu" in sys.argv:
@@ -55,7 +57,7 @@ for who in args:
             sgn = -1 if name == "gauche" else 1
             xs = np.where(op[top + 8:top + 60].any(axis=0))[0]
             edge = xs[0] if sgn < 0 else xs[-1]   # le nez / le front du côté regardé
-            res = [best_box(L, cell, edge - sgn * (14 + PROFIL.get(who, 0)), ey, 6, 5, rw, rh)]
+            res = [best_box(L, cell, edge - sgn * (14 + PROFIL.get(who, 0)), ey + PROFIL_Y.get(who, 0), 6, 5, rw, rh)]
         out[name] = [[float(r[1]), float(r[2]), rw, rh] for r in res]
         if min(r[0] for r in res) <= 0.16: print("faible contraste", who, name, [round(r[0], 2) for r in res])
     data["yeux"][who] = out
