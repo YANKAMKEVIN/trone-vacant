@@ -84,13 +84,20 @@ teinte la scène (CanvasModulate) [D].
 - `tools/bot2d.sh <parcours>` (`data/deux_d/bot/`, défaut `prologue`) : le bot va de lui-même au
   déclencheur disponible le plus proche (chemin de [WalkGrid]), agit une fois par visite, lit,
   prend le premier choix ; il réussit quand le drapeau but est posé, puis relit la sauvegarde.
+  **Reprise à chaque étape clé** : après *chaque* sauvegarde réussie (drapeau, voyage, trouvaille), il
+  relit le disque et exige l'état identique ([SaveCheck], avant et après reconstruction) ; le compte
+  figure dans `BOT RÉUSSI` (« n sauvegardes relues »).
   Un lieu peut demander un passage écrit (`lieux.<id>` : `points` avec `attendre` et `agir`,
   `course`, `choix`), pour les passages discrets. En CI (job Bot).
 - Passage discret : [StealthField2D] reprend la logique [Stealth] du 3D (`data/recit/discretion/`,
   en mètres) sur la carte peinte : gardes, regard au sol, SE CACHER, vu = repris, sortie.
 - `tests/unit/deux_d/` : cartes (lecture, plan, replacements, murs, chemins) et, pour chaque carte,
   peinture présente, départ libre, déclencheurs atteignables, acteurs hors des murs.
-- `tests/integration/deux_d/` : scène d'arrivée partagée, bouton contextuel, sauvegarde, voyage.
+- `tests/integration/deux_d/` : scène d'arrivée partagée, bouton contextuel, sauvegarde, voyage ;
+  `test_reprise_2d.gd` : arrière-plan puis retour (ou arrêt de l'appli) au milieu d'un dialogue et
+  d'un combat, rencontre ou lieu absent des données = message clair, partie intacte.
+- `tests/unit/test_save_migration_chain.gd` : chaque témoin `tests/fixtures/save/vN.json` monte à la
+  version courante, se réécrit et se relit à l'identique, contenu abîmé ou mal typé toléré.
 - Capture au ratio S24 : `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution
   2340x1080 -s tools/capture/capture_2d.gd -- --depart=prologue [--lieu=grande_cour
   --drapeaux=recit.prologue_02 --heros=x,y]`.
