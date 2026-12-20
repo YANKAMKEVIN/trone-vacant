@@ -2,104 +2,6 @@
  "_doc": "Sons qui manquent aux lieux 2D des chapitres 12 à 14 (audit du 19/12, docs/tech/son_2d.md). NI GÉNÉRÉS NI PAYÉS : règle 12, le prix est annoncé à Kevin avant toute génération. `invite` : prompt anglais prêt à l'emploi (même style que data/climat/sons.json). Musiques : KH Music Pro, sans crédit. Chaque son généré entre avec sa ligne au registre des droits, sa mesure (tools/audio/mesure_niveaux.py) et son entrée dans data/audio/audio.json ou data/climat/sons.json, puis retire sa ligne d'ici.",
  "manquants": [
   {
-   "id": "musique_siege",
-   "genre": "musique",
-   "famille_mixage": "musique",
-   "usage": "Bataille d'armée et brèche : la région « capitale » joue une musique de paix pendant le siège.",
-   "invite": "Tense martial march, low war drums, brass pedal, rising ostinato, hopeful dawn motif held back; loopable, day section and darker night section",
-   "duree_s": 90,
-   "boucle": true,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "plaine_siege",
-    "breche_sud",
-    "porte_fleuve"
-   ]
-  },
-  {
-   "id": "musique_infiltration",
-   "genre": "musique",
-   "famille_mixage": "musique",
-   "usage": "Chapitre 13 : infiltration à rebours dans le palais de nuit.",
-   "invite": "Hushed stealth underscore, sparse kora and low drone, held breath, distant turquoise bell hints of ancient technology; loopable",
-   "duree_s": 90,
-   "boucle": true,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "couloir_sans_lune",
-    "chambre_scellee",
-    "geoles_palais"
-   ]
-  },
-  {
-   "id": "musique_duel_essomba",
-   "genre": "musique",
-   "famille_mixage": "musique_combat",
-   "usage": "Duel en trois phases contre Essomba (aujourd'hui la musique de combat commune).",
-   "invite": "Duel theme in three escalating layers, solo war horn, taiko, tragic strings, final layer opens to full ensemble; loopable per phase",
-   "duree_s": 75,
-   "boucle": true,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "salle_du_trone"
-   ]
-  },
-  {
-   "id": "musique_boss_siege",
-   "genre": "musique",
-   "famille_mixage": "musique_combat",
-   "usage": "Kouassi, Bakary, Modou (combats de boss du siège).",
-   "invite": "Heavy ritual combat music, ironwork percussion, brass stabs, chant, relentless; loopable",
-   "duree_s": 75,
-   "boucle": true,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "plaine_siege",
-    "breche_sud",
-    "porte_fleuve"
-   ]
-  },
-  {
-   "id": "musique_fin_couronnement",
-   "genre": "musique",
-   "famille_mixage": "musique",
-   "usage": "Épilogue du couronnement (cour à l'aube).",
-   "invite": "Dawn coronation theme, warm choir and kora, slow swelling brass, resolved; non-looping 60 seconds",
-   "duree_s": 60,
-   "boucle": false,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "grande_cour",
-    "salle_du_trone"
-   ]
-  },
-  {
-   "id": "musique_fin_prix_fort",
-   "genre": "musique",
-   "famille_mixage": "musique",
-   "usage": "Épilogue du prix fort.",
-   "invite": "Bittersweet requiem, solo flute over low strings, fading; non-looping 60 seconds",
-   "duree_s": 60,
-   "boucle": false,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "salle_du_trone"
-   ]
-  },
-  {
-   "id": "musique_fin_exil",
-   "genre": "musique",
-   "famille_mixage": "musique",
-   "usage": "Épilogue de l'exil.",
-   "invite": "Lonely travelling theme, solo guitar-like kora, wind, long road; non-looping 60 seconds",
-   "duree_s": 60,
-   "boucle": false,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
-   "lieux": [
-    "grande_cour"
-   ]
-  },
-  {
    "id": "amb_foule_bataille",
    "genre": "ambiance",
    "famille_mixage": "monde_boucle",
@@ -275,17 +177,6 @@
    "duree_s": 1.8,
    "boucle": false,
    "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "jingle_chapitre",
-   "genre": "musique",
-   "famille_mixage": "musique",
-   "usage": "Fin de chapitre / carton de chapitre (aujourd'hui sans son propre).",
-   "invite": "Short 6 second orchestral sting with kora and low brass, resolved ending",
-   "duree_s": 6,
-   "boucle": false,
-   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
    "lieux": []
   }
  ]

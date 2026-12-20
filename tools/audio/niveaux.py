@@ -94,9 +94,9 @@ def inventory(sources: dict[str, dict] | None = None) -> list[dict]:
         out.append({"id": ident, "famille": famille, "source": source, "chemin": chemin,
                     "fichiers": fichiers, "volume_db": float(volume)})
 
-    battle = audio.get("combat", {}).get("musique", "")
+    battle = {audio.get("combat", {}).get("musique", ""), *audio.get("combat", {}).get("musiques_de_combat", [])}
     for key, e in audio.get("musiques", {}).items():
-        add("musique/" + key, "musique_combat" if key == battle else "musique", SOURCES[0], ["musiques", key], [e["fichier"]],
+        add("musique/" + key, "musique_combat" if key in battle else "musique", SOURCES[0], ["musiques", key], [e["fichier"]],
             e.get("volume_db", 0.0))
     for key, e in audio.get("sons", {}).items():
         files = e.get("fichiers", [])
