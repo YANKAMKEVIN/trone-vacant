@@ -168,50 +168,6 @@
    ]
   },
   {
-   "id": "porte_bois_ouvrir",
-   "genre": "bruitage",
-   "famille_mixage": "ponctuel",
-   "usage": "Portes des maisons, cabanes, appartements (aucune porte n'a de son aujourd'hui).",
-   "invite": "Heavy wooden door opening with creak and latch click, close perspective",
-   "duree_s": 1.5,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "porte_bois_fermer",
-   "genre": "bruitage",
-   "famille_mixage": "ponctuel",
-   "usage": "Fermeture d'une porte de bois.",
-   "invite": "Wooden door closing with soft thud and latch, close perspective",
-   "duree_s": 1.2,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "porte_pierre_grande",
-   "genre": "bruitage",
-   "famille_mixage": "ponctuel",
-   "usage": "Grande porte du palais, de la salle du trône, de la chambre scellée.",
-   "invite": "Massive stone and bronze palace door sliding open, deep rumble, dust, reverb",
-   "duree_s": 3.0,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "scelle_ouvre",
-   "genre": "bruitage",
-   "famille_mixage": "ponctuel",
-   "usage": "Chambre scellée : la clé réunie ouvre la porte (turquoise et or).",
-   "invite": "Ancient mechanism awakening, interlocking stone rings turning, crystalline chime resolving into a deep thud, magical resonance",
-   "duree_s": 3.5,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
    "id": "pont_levis",
    "genre": "bruitage",
    "famille_mixage": "ponctuel",
@@ -229,17 +185,6 @@
    "usage": "Camp de l'Aube : on plante une bannière.",
    "invite": "Banner pole driven into earth, cloth flapping once, short",
    "duree_s": 1.5,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "cloche_alerte",
-   "genre": "bruitage",
-   "famille_mixage": "ponctuel",
-   "usage": "Alerte du siège, cloches de la capitale.",
-   "invite": "Single bronze alarm bell tolling three times, outdoors, slight echo",
-   "duree_s": 5.0,
    "boucle": false,
    "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
    "lieux": []
@@ -295,28 +240,6 @@
    "usage": "Salines, rives.",
    "invite": "Footstep on dry sand and salt crust, four variations, one step each",
    "duree_s": 0.5,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "coup_masse",
-   "genre": "bruitage",
-   "famille_mixage": "combat",
-   "usage": "Combat : la masse sonne comme les autres coups (variantes coup_1 à 3 communes).",
-   "invite": "Heavy mace smashing into armor, deep thud with metallic crunch, short",
-   "duree_s": 1.0,
-   "boucle": false,
-   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
-   "lieux": []
-  },
-  {
-   "id": "coup_lance",
-   "genre": "bruitage",
-   "famille_mixage": "combat",
-   "usage": "Combat : estoc et percée de la lance.",
-   "invite": "Spear thrust piercing shield and leather, quick whoosh then impact, short",
-   "duree_s": 0.8,
    "boucle": false,
    "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
    "lieux": []

@@ -104,6 +104,8 @@ def inventory(sources: dict[str, dict] | None = None) -> list[dict]:
             fam = "interface"
         elif any("/combat/" in f for f in files):
             fam = "combat"
+        elif any("/objets/" in f for f in files):
+            fam = "objets"
         elif e.get("boucle"):
             fam = "monde_boucle"
         else:
