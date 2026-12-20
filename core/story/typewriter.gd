@@ -9,6 +9,8 @@ const PAUSE_STOP: float = 0.2
 const PAUSE_COMMA: float = 0.08
 
 var speed: float = 45.0
+## Vitesse choisie à 0 (« Instantanée », Réglages → Texte) : tout le texte paraît d'un coup.
+var instant: bool = false
 var total: int = 0
 var _elapsed: float = 0.0
 var _done: bool = false
@@ -17,6 +19,12 @@ var _reveal: PackedFloat32Array = PackedFloat32Array()
 
 
 func _init(chars_per_second: float = 45.0) -> void:
+	set_speed(chars_per_second)
+
+
+## Change la vitesse (caractères par seconde) ; 0 ou moins = instantané. Vaut dès le prochain [method restart].
+func set_speed(chars_per_second: float) -> void:
+	instant = chars_per_second <= 0.0
 	speed = maxf(1.0, chars_per_second)
 
 
@@ -24,7 +32,7 @@ func _init(chars_per_second: float = 45.0) -> void:
 func restart(character_count: int, text: String = "") -> void:
 	total = maxi(0, character_count)
 	_elapsed = 0.0
-	_done = total == 0
+	_done = total == 0 or instant
 	_reveal = PackedFloat32Array()
 	if text.length() == total and total > 0:
 		_reveal = reveal_times(text, speed)

@@ -25,6 +25,7 @@ func open(path: String, file_system: SaveFileSystem = null) -> void:
 	values = PlayerSettings.from_dict(_file.read() if _file.has_save() else {})
 	I18n.set_language(values.language if not values.language.is_empty() else first_language())
 	apply_audio()
+	apply_ui()
 
 
 ## Langue d'un premier lancement : celle du téléphone [D] ; en headless (tests, bot, CI) le
@@ -57,12 +58,14 @@ func set_volume(id: String, value: float) -> void:
 
 func set_choice(group: String, id: String) -> void:
 	if values.set_choice(group, id):
+		apply_ui()
 		save()
 		changed.emit(group)
 
 
 func set_switch(id: String, on: bool) -> void:
 	if values.set_switch(id, on):
+		apply_ui()
 		save()
 		changed.emit(id)
 
@@ -72,6 +75,12 @@ func set_graphics_tier(id: String) -> void:
 	values.graphics_tier = id
 	save()
 	changed.emit(PlayerSettings.GRAPHICS_KEY)
+
+
+## Taille du texte et palettes d'accessibilité posées sur les jetons de l'interface ([UiTokens]).
+func apply_ui() -> void:
+	UiTokens.text_scale = values.text_scale()
+	UiTokens.set_palettes(values.palettes())
 
 
 ## Volumes recopiés sur les bus audio qui existent (`default_bus_layout.tres`).

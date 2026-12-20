@@ -23,7 +23,7 @@ func _ready() -> void:
 	line_label.scroll_active = false
 	line_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line_label.add_theme_font_override("normal_font", UiStyle.font(UiStyle.TEXT_FONT))
-	line_label.add_theme_font_size_override("normal_font_size", UiTokens.font_size("dialogue"))
+	line_label.add_theme_font_size_override("normal_font_size", UiTokens.reading_size("dialogue"))
 	line_label.add_theme_color_override("default_color", UiTokens.color("IVOIRE"))
 	line_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.75))
 	line_label.add_theme_constant_override("shadow_offset_y", 2)
@@ -43,6 +43,9 @@ func _layout() -> void:
 
 ## Montre [param text] dit par [param speaker] (nom affiché) pendant [param seconds].
 func say(speaker: String, text: String, seconds: float) -> void:
+	# Sous-titres coupés (Réglages → Accessibilité) : la réplique reste dans l'historique.
+	if not Settings.values.switch("sous_titres"):
+		return
 	var gold := UiTokens.color("OR").to_html(false)
 	line_label.text = "[center][color=#%s]%s[/color]  %s[/center]" % [gold, speaker, text]
 	if _tween != null:

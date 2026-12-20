@@ -18,6 +18,8 @@ var text_size: String = ""
 var defense: String = ""
 ## Difficulté du combat (`difficulte` : histoire, normale ; [BattleDifficulty]).
 var difficulty: String = ""
+## Vision des couleurs (`daltonisme` : aucun, rouge_vert, bleu_jaune ; palettes de [UiTokens]).
+var colorblind: String = ""
 ## Interrupteurs : id → booléen (vibrations, mouvements_reduits, gaucher…).
 var switches: Dictionary = {}
 ## Niveau graphique choisi par le joueur ; vide = celui du téléphone.
@@ -40,6 +42,7 @@ static func defaults() -> PlayerSettings:
 	s.text_size = data().get("taille_texte", {}).get("defaut", "")
 	s.defense = data().get("defense", {}).get("defaut", "")
 	s.difficulty = data().get("difficulte", {}).get("defaut", "")
+	s.colorblind = data().get("daltonisme", {}).get("defaut", "")
 	for sw: Dictionary in data().get("interrupteurs", []):
 		s.switches[sw.id] = bool(sw.get("defaut", false))
 	return s
@@ -62,6 +65,8 @@ static func from_dict(raw: Dictionary) -> PlayerSettings:
 		s.defense = raw.defense
 	if raw.get("difficulte") is String and has_option("difficulte", raw.difficulte):
 		s.difficulty = raw.difficulte
+	if raw.get("daltonisme") is String and has_option("daltonisme", raw.daltonisme):
+		s.colorblind = raw.daltonisme
 	var raw_switches: Variant = raw.get("interrupteurs")
 	if raw_switches is Dictionary:
 		for id: String in s.switches:
@@ -81,6 +86,7 @@ func to_dict() -> Dictionary:
 		"taille_texte": text_size,
 		"defense": defense,
 		"difficulte": difficulty,
+		"daltonisme": colorblind,
 		"interrupteurs": switches.duplicate(),
 		GRAPHICS_KEY: graphics_tier,
 		"langue": language,
@@ -127,6 +133,8 @@ func set_choice(group: String, id: String) -> bool:
 			defense = id
 		"difficulte":
 			difficulty = id
+		"daltonisme":
+			colorblind = id
 		_:
 			return false
 	return true
@@ -150,6 +158,16 @@ func characters_per_second() -> float:
 
 func text_scale() -> float:
 	return float(option("taille_texte", text_size).get("echelle", 1.0))
+
+
+## Palettes de couleurs à poser sur [UiTokens] : le mode daltonien, puis le contraste renforcé.
+func palettes() -> Array[String]:
+	var ids: Array[String] = []
+	if colorblind != "" and colorblind != "aucun":
+		ids.append(colorblind)
+	if switch("contraste_fort"):
+		ids.append("contraste_fort")
+	return ids
 
 
 ## Volume en décibels pour un bus (0 → silence).

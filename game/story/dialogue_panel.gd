@@ -16,7 +16,7 @@ const SCENE_WIDTH: float = 0.97
 signal advanced
 signal history_requested
 
-var writer: Typewriter = Typewriter.new(UiTokens.duration("dialogue_cps"))
+var writer: Typewriter = Typewriter.new(reading_speed())
 var box: PanelContainer
 ## Largeur de la boîte en part de l'écran ; 0 = celle de la bible UI (« dialogue_largeur »).
 var width_share: float = 0.0
@@ -45,6 +45,14 @@ var _holding: bool = false
 var _long_fired: bool = false
 
 
+## Caractères par seconde choisis par le joueur (Réglages → Texte → Vitesse ; 0 = instantané),
+## ceux de la bible (`dialogue_cps`) sans réglages.
+static func reading_speed() -> float:
+	if Settings != null and Settings.values != null:
+		return Settings.values.characters_per_second()
+	return UiTokens.duration("dialogue_cps")
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	box = PanelContainer.new()
@@ -68,6 +76,7 @@ func _ready() -> void:
 	head.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	column.add_child(head)
 	speaker_label = UiStyle.label("", "titre")
+	speaker_label.add_theme_font_size_override("font_size", UiTokens.reading_size("locuteur"))
 	head.add_child(speaker_label)
 	var chevron := Chevron.new()
 	chevron.custom_minimum_size = Vector2(28, 30)
@@ -97,8 +106,8 @@ func _fit() -> void:
 		_fit_scene()
 		return
 	var width := size.x * (width_share if width_share > 0.0 else UiTokens.size("dialogue_largeur"))
-	var line := UiTokens.font_size("dialogue") * 1.3
-	var height := UiTokens.font_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
+	var line := UiTokens.reading_size("dialogue") * 1.3
+	var height := UiTokens.reading_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
 		+ UiTokens.size("marge_interne") * 2.0 + UiTokens.size("espacement")
 	box.size = Vector2(width, height)
 	box.position = Vector2((size.x - width) / 2.0, size.y - height - UiTokens.size("marge_ecran"))
@@ -111,7 +120,7 @@ func _fit() -> void:
 ## Boîte des maquettes : presque toute la largeur, collée au bas de l'écran.
 func _fit_scene() -> void:
 	var width := size.x * (width_share if width_share > 0.0 else SCENE_WIDTH)
-	var line := UiTokens.font_size("dialogue_scene") * 1.3
+	var line := UiTokens.reading_size("dialogue_scene") * 1.3
 	var height := line * UiTokens.size("dialogue_lignes") + SCENE_MARGIN_Y * 2.0
 	box.size = Vector2(width, height)
 	box.position = Vector2((size.x - width) / 2.0, size.y - height - size.y * 0.014)
@@ -141,7 +150,7 @@ func _apply_look() -> void:
 		style.content_margin_top = SCENE_MARGIN_Y
 		style.content_margin_bottom = SCENE_MARGIN_Y
 		text_label.add_theme_font_override("font", UiStyle.font(UiStyle.TITLE_FONT))
-		text_label.add_theme_font_size_override("font_size", UiTokens.font_size("dialogue_scene"))
+		text_label.add_theme_font_size_override("font_size", UiTokens.reading_size("dialogue_scene"))
 		text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if cinema_look else HORIZONTAL_ALIGNMENT_LEFT
 		text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -151,6 +160,7 @@ func _apply_look() -> void:
 		style.content_margin_top = UiTokens.size("marge_interne")
 		style.content_margin_bottom = UiTokens.size("marge_interne")
 		UiStyle.style_label(text_label, "texte")
+		text_label.add_theme_font_size_override("font_size", UiTokens.reading_size("dialogue"))
 		text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		text_label.size_flags_vertical = Control.SIZE_FILL
@@ -165,6 +175,7 @@ func show_line(speaker: String, text: String) -> void:
 	if StageDirection.covers(text):
 		speaker = ""
 	speaker_raw = speaker
+	writer.set_speed(reading_speed())
 	speaker_label.text = speaker.to_upper()
 	speaker_label.get_parent().visible = not speaker.is_empty() and not scene_look
 	var font := text_label.get_theme_font("font")
