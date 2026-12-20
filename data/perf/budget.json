@@ -34,14 +34,14 @@
     "assets_haut_max_mb": 250,
     "assets_2d_max_mb": 200
   },
-  "_doc_2d": "Budget des lieux 2D au niveau moyen, mesuré en CI sans écran par tests/integration/deux_d/test_perf_lieux_2d.gd [D]. noeuds_max : nœuds d'un lieu construit ; texture_mo_max : mémoire vidéo estimée des textures d'un lieu (largeur × hauteur × 4 octets, sans doublon) ; chargement_ms_max : construction d'un lieu sur l'hébergeur de CI (grand plafond : le temps réel se juge sur téléphone) ; fuite_noeuds_max et fuite_objets_max : croissance tolérée après 60 changements de lieu d'affilée. Les chiffres réels sont dans build/perf_2d.json (artefact de la CI) ; plafonds à resserrer à 1,5 fois le pire lieu mesuré.",
+  "_doc_2d": "Budget des lieux 2D au niveau moyen, mesuré en CI sans écran par tests/integration/deux_d/test_perf_lieux_2d.gd [D]. noeuds_max : nœuds d'un lieu construit ; texture_mo_max : mémoire vidéo estimée des textures d'un lieu (largeur × hauteur × 4 octets, sans doublon) ; chargement_ms_max : construction d'un lieu sur l'hébergeur de CI (grand plafond : le temps réel se juge sur téléphone) ; fuite_noeuds_max et fuite_objets_max : croissance tolérée après 60 changements de lieu d'affilée. Les chiffres réels sont dans build/perf_2d.json (artefact de la CI) ; Plafonds resserrés le 20/12 [D] sur la mesure CI (186 lieux/moments) : pire lieu 319 nœuds, 130,7 Mo, 337 ms, fuite 0 nœud / 7 objets / 0 orphelin ; plafond = 1,5 × le pire (arrondi), sauf temps (3 ×, l'hébergeur varie) et fuites (marge minimale). Valeurs relues dans les annotations `perf_2d` du job Tests GUT.",
   "deux_d": {
     "tier": "moyen",
-    "noeuds_max": 20000,
-    "texture_mo_max": 600,
-    "chargement_ms_max": 20000,
-    "fuite_noeuds_max": 200,
-    "fuite_objets_max": 2000,
+    "noeuds_max": 500,
+    "texture_mo_max": 200,
+    "chargement_ms_max": 1000,
+    "fuite_noeuds_max": 20,
+    "fuite_objets_max": 50,
     "changements_de_lieu": 60
   }
 }

@@ -35,8 +35,9 @@ couverture de lignes) ; `tools/ci/bot_journal.sh` : chaque bot garde son journal
 écrit `RAPPORT.md` (cause, plantage du moteur, erreurs, fin du journal) publié en artefact si un job bot échoue ;
 `check_data.py` coupé (climat → `check_data_climat.py`), `test_combat_2d.gd` coupé (armes → `_armes`),
 `check_size.py --proches` liste les fichiers à moins de 15 lignes de la limite.
-**Reste** : plafonds `deux_d` [D] larges au départ, à resserrer à 1,5 × le pire lieu après le premier run
-de CI ; fichiers de plus de 389 lignes tous découpés (lots 1 à 3 : `StoryEventRouter`, `DialogueLens`, `KameTree`, `GlideWind`, `BattleFxShapes`, `BattleStrikes`, `BattleHudLayout`, `BattleRoster`, `BattleArena`, `BattleEventView`) ;
+**Plafonds `deux_d` resserrés [D]** sur la CI (186 lieux/moments, annotations `perf_2d` du job Tests GUT via
+`tools/ci/annoter_perf_2d.py`) : pire lieu 319 nœuds (salines), 130,7 Mo (grande_cour), 337 ms (kelenga) ; fuite 0 nœud / 7 objets / 0 orphelin →
+plafonds 500 nœuds, 200 Mo, 1000 ms, fuite 20 / 50. **Reste** : fichiers de plus de 389 lignes tous découpés (lots 1 à 3 : `StoryEventRouter`, `DialogueLens`, `KameTree`, `GlideWind`, `BattleFxShapes`, `BattleStrikes`, `BattleHudLayout`, `BattleRoster`, `BattleArena`, `BattleEventView`) ;
 le temps d'image réel se mesure toujours sur téléphone (`tools/mesure_2d.sh`).
 
 ## Robustesse de la sauvegarde 2D — branche `claude/2d-sauvegarde-robustesse` (19/12)
