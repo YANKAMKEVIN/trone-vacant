@@ -36,7 +36,7 @@ couverture de lignes) ; `tools/ci/bot_journal.sh` : chaque bot garde son journal
 `check_data.py` coupé (climat → `check_data_climat.py`), `test_combat_2d.gd` coupé (armes → `_armes`),
 `check_size.py --proches` liste les fichiers à moins de 15 lignes de la limite.
 **Reste** : plafonds `deux_d` [D] larges au départ, à resserrer à 1,5 × le pire lieu après le premier run
-de CI ; les 10 fichiers de `game/` et `core/battle/battle.gd` à 389-400 lignes à découper avec Godot sous la main ;
+de CI ; les 6 fichiers de combat (`battle_hud`, `battle_fx`, `battle_director`, `battle.gd`, `battle_stage`, `battle_scene`) à 389-400 lignes à découper (fait : `story_director` → `StoryEventRouter`, `dialogue_staging` → `DialogueLens`, `kame_model` → `KameTree` + `GlideWind`) ;
 le temps d'image réel se mesure toujours sur téléphone (`tools/mesure_2d.sh`).
 
 ## Robustesse de la sauvegarde 2D — branche `claude/2d-sauvegarde-robustesse` (19/12)
