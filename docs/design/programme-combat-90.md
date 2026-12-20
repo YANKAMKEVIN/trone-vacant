@@ -79,7 +79,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 ## Caméra
 
 - [ ] 21. Cadrage par phase du geste.
-- [ ] 22. Signatures par famille d'attaque.
+- [ ] 22. Signatures par famille d'attaque. _(neuf plans de pilotes tous distincts, verrouillés par `test_camera_signatures.gd` ; reste la revue visuelle des autres familles)_
 - [ ] 23. Contre-plongées pour élévations/pouvoirs célestes.
 - [ ] 24. Plongées pour chutes/zones.
 - [ ] 25. Attaquant et cible lisibles au contact.
