@@ -43,7 +43,7 @@ de progression, coûts et conséquences narratives restent explicites dans les d
 | Cercle de lance | Éventail, quatre vrais trajets, un coût/contact, film relu | Autres groupes et configurations |
 | Garde lointaine | Corps/poussées, deux rangs couverts, front géométriquement régulier | Front au contact et extinction relus ; autres contextes/progression à décliner |
 | Sabre, Frapper | Deux coupes/timings réels, UI aérée relue | Masquage corrigé (film 19/12) ; lame du coup 1 et bras gauche du coup 2 à reprendre |
-| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Film sans particules relu : poids visuel insuffisant, à reprendre puis effets |
+| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Fer sombre et mat (20/12), poids lisible hors éclat de réussite ; reste Frapper raide, puis effets |
 | Serment du ciel | Prototype isolé, phases complètes et raccords de garde relus | Intégration de campagne et progression non décidées |
 
 Les armes jouables du lot actuel sont **lance, sabre et masse**. La hache citée au point04
@@ -79,7 +79,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 ## Caméra
 
 - [ ] 21. Cadrage par phase du geste.
-- [ ] 22. Signatures par famille d'attaque.
+- [ ] 22. Signatures par famille d'attaque. _(neuf plans de pilotes tous distincts, verrouillés par `test_camera_signatures.gd` ; reste la revue visuelle des autres familles)_
 - [ ] 23. Contre-plongées pour élévations/pouvoirs célestes.
 - [ ] 24. Plongées pour chutes/zones.
 - [ ] 25. Attaquant et cible lisibles au contact.
