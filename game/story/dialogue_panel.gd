@@ -15,6 +15,8 @@ const SCENE_WIDTH: float = 0.97
 
 signal advanced
 signal history_requested
+## « Passer » : saute les répliques d'une scène déjà vue jusqu'au prochain choix ou événement.
+signal skip_requested
 
 var writer: Typewriter = Typewriter.new(reading_speed())
 var box: PanelContainer
@@ -43,6 +45,14 @@ var _press_time: float = -1.0
 var _pulse: float = 0.0
 var _holding: bool = false
 var _long_fired: bool = false
+## Scène déjà vue : le bouton PASSER est offert (posé par [DialogueAids]).
+var skippable: bool = false:
+	set(value):
+		skippable = value
+		if skip_button != null:
+			skip_button.visible = value
+var history_button: Button
+var skip_button: Button
 
 
 ## Caractères par seconde choisis par le joueur (Réglages → Texte → Vitesse ; 0 = instantané),
@@ -90,8 +100,36 @@ func _ready() -> void:
 	indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	indicator.draw.connect(_draw_indicator)
 	add_child(indicator)
+	history_button = _aid_button("Historique", "Historique", history_requested)
+	skip_button = _aid_button("Passer", "Passer", skip_requested)
+	skip_button.visible = skippable
 	_apply_look()
 	get_viewport().size_changed.connect(_fit)
+
+
+## Bouton d'aide à la lecture au bord de la boîte : cible de 128 px (bible), texte lisible.
+func _aid_button(node_name: String, text: String, target: Signal) -> Button:
+	var b := UiStyle.button(I18n.t(text), Vector2(0, UiTokens.size("cible_min")))
+	b.name = node_name
+	b.focus_mode = Control.FOCUS_NONE
+	b.modulate.a = 0.8
+	b.pressed.connect(target.emit)
+	add_child(b)
+	return b
+
+
+## Les boutons d'aide se posent au-dessus du coin droit de la boîte, côte à côte.
+func _fit_aids() -> void:
+	if history_button == null:
+		return
+	var gap := UiTokens.size("espacement")
+	var x := box.position.x + box.size.x
+	for b: Button in [history_button, skip_button]:
+		b.reset_size()
+		b.size.y = UiTokens.size("cible_min")
+		x -= b.size.x
+		b.position = Vector2(x, box.position.y - b.size.y - gap * 0.5)
+		x -= gap
 
 
 ## Reprend la place de la boîte (après un changement de largeur).
@@ -115,6 +153,7 @@ func _fit() -> void:
 	var inset := UiTokens.size("marge_interne")
 	indicator.position = box.position + box.size - indicator.size - Vector2(inset, inset)
 	rim.visible = false
+	_fit_aids()
 
 
 ## Boîte des maquettes : presque toute la largeur, collée au bas de l'écran.
@@ -132,6 +171,7 @@ func _fit_scene() -> void:
 	rim.cut = 16.0
 	rim.visible = not cinema_look
 	rim.queue_redraw()
+	_fit_aids()
 
 
 func _apply_look() -> void:
@@ -221,6 +261,9 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	writer.step(delta)
+	var choosing := _choices_shown()
+	history_button.visible = not choosing
+	skip_button.visible = skippable and not choosing
 	text_label.visible_characters = -1 if writer.is_done() else writer.visible()
 	_pulse = fmod(_pulse + delta / maxf(0.01, UiTokens.duration("pulsation")), 1.0)
 	indicator.queue_redraw()
@@ -243,6 +286,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("historique"):
 		get_viewport().set_input_as_handled()
 		history_requested.emit()
+	elif skippable and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		skip_requested.emit()
 
 
 func _choices_shown() -> bool:

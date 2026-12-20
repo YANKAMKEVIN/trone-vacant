@@ -44,6 +44,7 @@ var _ring_from_us: int = 0
 
 
 func _ready() -> void:
+	add_to_group(PauseRules.WINDOW_GROUP)
 	var host := get_parent()
 	while host != null:
 		if host is BattleScene:

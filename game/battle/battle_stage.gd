@@ -193,7 +193,7 @@ func slow_motion(scale: float, seconds: float) -> void:
 	if reduced_motion or seconds <= 0.0 or not is_inside_tree():
 		return
 	Engine.time_scale = clampf(scale, 0.05, 1.0)
-	get_tree().create_timer(seconds / speed, true, false, true).timeout.connect(
+	get_tree().create_timer(seconds / speed, false, false, true).timeout.connect(
 		Engine.set_time_scale.bind(1.0))
 
 
@@ -320,7 +320,7 @@ func set_present(uid: String, present: bool) -> void:
 
 
 func _pause(seconds: float) -> void:
-	await get_tree().create_timer(seconds / speed).timeout
+	await get_tree().create_timer(seconds / speed, false).timeout
 
 
 func _flash(f: Node3D, seconds: float) -> void:
@@ -333,7 +333,7 @@ func _flash(f: Node3D, seconds: float) -> void:
 		mat.emission = UiTokens.color("BRAISE")
 		mesh.material_overlay = mat
 		# Méthode du maillage, pas une lambda : la connexion meurt avec lui si le combat s'arrête.
-		get_tree().create_timer(seconds / speed).timeout.connect(
+		get_tree().create_timer(seconds / speed, false).timeout.connect(
 			mesh.set.bind("material_overlay", null))
 
 

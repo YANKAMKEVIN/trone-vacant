@@ -374,11 +374,11 @@ func _rolled(angle: float, node: Node3D) -> void:
 
 
 func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds / speed).timeout
+	await get_tree().create_timer(seconds / speed, false).timeout
 
 
 func _free_later(node: Node, seconds: float) -> void:
-	get_tree().create_timer(seconds / speed).timeout.connect(node.queue_free)
+	get_tree().create_timer(seconds / speed, false).timeout.connect(node.queue_free)
 
 
 func _shape(color: Color, alpha: float, form: String = "") -> StandardMaterial3D:

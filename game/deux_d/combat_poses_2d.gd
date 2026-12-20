@@ -168,7 +168,7 @@ static func _later(tree: SceneTree, seconds: float, sprite: Sprite3D, pose: Stri
 		show(sprite, pose, token)
 		return
 	var id := sprite.get_instance_id()
-	tree.create_timer(seconds).timeout.connect(func() -> void:
+	tree.create_timer(seconds, false).timeout.connect(func() -> void:
 		var alive := instance_from_id(id) as Sprite3D
 		if alive != null:
 			show(alive, pose, token))

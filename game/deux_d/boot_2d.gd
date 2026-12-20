@@ -73,7 +73,7 @@ func show_title() -> void:
 		place_name = str(saved.place_data().get("nom", ""))
 		place_name = saved.id if place_name.is_empty() else place_name
 	title = TitleScreen.create(TitleModel.build(Saves.open_status, Saves.state, place_name))
-	title.continue_requested.connect(start_place)
+	title.continue_requested.connect(continue_game)
 	title.new_game_requested.connect(func() -> void:
 		Saves.reset(Boot.new_game_state())
 		play_intro())
@@ -93,6 +93,13 @@ func play_intro() -> void:
 	cinematic = MotionPlayer.create(MotionReel.load_reel(id))
 	cinematic.finished.connect(start_place, CONNECT_ONE_SHOT)
 	title_layer.add_child(cinematic)
+
+
+## « Continuer » : le lieu de la partie, avec le rappel de l'endroit où l'on en est.
+func continue_game() -> void:
+	start_place()
+	if menu_layer != null:
+		menu_layer.show_recap()
 
 
 ## Pose le lieu de la partie, le menu du royaume et (avec --bot) le bot du parcours.

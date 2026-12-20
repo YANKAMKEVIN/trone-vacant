@@ -2,6 +2,20 @@
 
 _Mis à jour le 2026-12-18._
 
+## Confort de l'interface 2D — branche `claude/2d-interface-confort` (20/12, points 34 et 37 à 44)
+
+Audit : menus, manette, tailles de cible et réglages existaient déjà. Trouvés et corrigés : la **vitesse et la taille
+du texte étaient gardées mais jamais lues** par le dialogue (maintenant appliquées, `UiTokens.reading_size`, poids
+par jeton [D]) ; pas de mode daltonien (palettes Okabe-Ito `rouge_vert` / `bleu_jaune`, contraste renforcé, sous-titres
+coupables : Réglages → Accessibilité) ; **aucun menu de pause en combat, dialogue ou cinématique** (Start, Échap ou
+retour du téléphone ouvrent `PauseOverlay` ; refusé pendant une fenêtre de frappe ou de défense, dont le chronomètre est
+réel ; les minuteries de combat respectent désormais la pause) ; historique du dialogue sans bouton (appui long
+seulement) : boutons HISTORIQUE et PASSER (scène déjà vue : saute les répliques jusqu'au prochain choix ou événement),
+historique de 20 répliques qui défile ; carte « Où en êtes-vous ? » à la reprise (Continuer, après une minute de jeu).
+[D] : pas de bouton de pause à l'écran (bible : un seul bouton permanent), recap 7 s, tailles de texte des menus et des
+choix inchangées. Non fait : aides contextuelles des mécaniques d'après le prologue (le coach ne couvre que les premières
+minutes) ; contrôle de lisibilité à 130 % sur appareil. Validation par la CI seulement (Godot absent du poste).
+
 ## Campagne QA des bots 2D — 19/12
 
 Tous les parcours de `data/deux_d/bot/` tournent en CI sur main (dernier run complet vert, 08e11e81) ;

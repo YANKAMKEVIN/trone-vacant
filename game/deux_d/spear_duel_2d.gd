@@ -216,7 +216,7 @@ static func _spark(stage: BattleStage, at: Vector3, rate: float, usage: String =
 	spark.position = at
 	stage.fx.add_child(spark)
 	spark.emitting = true
-	stage.get_tree().create_timer(float(spec.duree_s) / rate + 0.1).timeout.connect(spark.queue_free)
+	stage.get_tree().create_timer(float(spec.duree_s) / rate + 0.1, false).timeout.connect(spark.queue_free)
 
 
 static func _strike_poses(body: Sprite3D) -> Array[String]:

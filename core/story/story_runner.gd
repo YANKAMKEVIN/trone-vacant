@@ -70,6 +70,16 @@ func advance() -> Dictionary:
 	return _settle(index + 1)
 
 
+## Saute les répliques (« dit ») à partir de l'étape en cours, en les gardant dans l'historique ;
+## rend la première étape qui n'en est pas une (choix, événement, objectif, voyage…) ou {} si la
+## scène se termine. Offert pour une scène déjà vue ([DialogueAids]).
+func skip_lines() -> Dictionary:
+	var step := current()
+	while not finished and StoryScene.kind_of(step) == "dit":
+		step = advance()
+	return step
+
+
 ## Choisit l'option [param option] de l'étape de choix en cours.
 func choose(option: int) -> Dictionary:
 	var step := current()

@@ -49,7 +49,7 @@ func count() -> int:
 ## ne suivrait pas le mouvement calculé par le shader).
 func flash(seconds: float) -> void:
 	material.set_shader_parameter("flash", 1.0)
-	get_tree().create_timer(seconds).timeout.connect(material.set_shader_parameter.bind("flash", 0.0))
+	get_tree().create_timer(seconds, false).timeout.connect(material.set_shader_parameter.bind("flash", 0.0))
 
 
 func _build() -> void:
