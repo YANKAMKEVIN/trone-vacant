@@ -94,7 +94,7 @@ static func create(catalog_: BattleCatalog, id: String, seed_: int, opening_: St
 	# Une rencontre peut imposer son ouverture (l'embuscade de Modou, dossier 09).
 	if data.has("ouverture"):
 		b.opening = String(data["ouverture"])
-	b._spawn(data)
+	BattleRoster.spawn(b, data)
 	b.tactics = BattleTactics.new(b, data.get("tactique", {}))
 	b.moments = BattleScript.new(b, data)
 	b.queue = TurnQueue.new(catalog_, b.fighters, b.speed_of)
@@ -302,56 +302,12 @@ func results() -> Dictionary:
 
 ## Ennemis qui se sont rendus (déserteurs) : identifiants de profil, sans doublon.
 func surrendered() -> Array[String]:
-	var out: Array[String] = []
-	for c in side_of(Combatant.ENEMY, true):
-		if c.surrendered and not out.has(c.base_id):
-			out.append(c.base_id)
-	return out
+	return BattleReport.surrendered(self)
 
 
-## Expérience du combat : celle de chaque ennemi venu sur le terrain (`xp` de son profil, un
-## renfort jamais appelé ne compte pas), seulement en victoire.
+## Expérience du combat : celle de chaque ennemi venu sur le terrain, seulement en victoire.
 func experience() -> int:
-	if outcome != "victoire" or objective.escaped:
-		return 0
-	var total := 0
-	for c in side_of(Combatant.ENEMY):
-		total += int((catalog.fighters.get(c.base_id, {}) as Dictionary).get("xp", 0))
-	return total
-
-
-func _spawn(data: Dictionary) -> void:
-	var counts := {}
-	for entry: Dictionary in data.get("ennemis", []):
-		counts[entry["id"]] = int(counts.get(entry["id"], 0)) + 1
-	var seen := {}
-	var slot := 0
-	for entry: Dictionary in data.get("equipe", []):
-		var level := int(levels.get(entry["id"], entry.get("niveau", data.get("niveau_equipe", 0))))
-		var c := Combatant.from_profile(entry["id"], catalog.fighters.get(entry["id"], {}),
-			Combatant.ALLY, slot, level)
-		c.active = slot < 4
-		c.weapon = String(entry.get("arme", c.weapon))
-		if not c.weapon.is_empty() and not c.weapon in c.weapons:
-			c.weapons.append(c.weapon)  # arme prêtée pour ce combat (la torche de l'épreuve)
-		c.posture = String(entry.get("posture", c.postures[0] if not c.postures.is_empty() else ""))
-		c.imprint = String(entry.get("impregnation", ""))
-		_add(c)
-		slot += 1
-	slot = 0
-	for entry: Dictionary in data.get("ennemis", []):
-		var id: String = entry["id"]
-		var c := Combatant.from_profile(id, catalog.fighters.get(id, {}), Combatant.ENEMY, slot)
-		c.row = String(entry.get("rang", "avant"))
-		if bool(entry.get("inabattable", false)):
-			c.min_hp = maxi(c.min_hp, 1)
-		c.active = not bool(entry.get("renfort", false))
-		if int(counts[id]) > 1:
-			seen[id] = int(seen.get(id, 0)) + 1
-			c.uid = "%s#%d" % [id, seen[id]]
-			c.display_name += " " + "ABCD"[int(seen[id]) - 1]
-		_add(c)
-		slot += 1
+	return BattleReport.experience(self)
 
 
 ## Applique la maîtrise de l'équipe ([method Mastery.team_effects]) aux alliés, avant
@@ -362,11 +318,6 @@ func apply_mastery(effects_: Dictionary) -> void:
 	for c in fighters:
 		if c.is_ally() and mastery.has(c.base_id):
 			c.apply_mastery(mastery[c.base_id])
-
-
-func _add(c: Combatant) -> void:
-	c.energy = int(catalog.rule("energie.depart", 40))
-	fighters.append(c)
 
 
 func _speeds() -> Dictionary:

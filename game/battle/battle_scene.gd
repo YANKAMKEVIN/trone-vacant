@@ -305,84 +305,9 @@ func show_impact(events: Array[Dictionary], animate_hits: bool = true) -> void:
 		_show(events.slice(1, first_group_end(events)), animate_hits)
 
 
-## Conséquences visibles d'une action : coups, chiffres, chutes, effets, entrées.
+## Conséquences visibles d'une action : coups, chiffres, chutes, effets, entrées ([BattleEventView]).
 func _show(group: Array[Dictionary], animate_hits: bool = true) -> void:
-	for e in group:
-		var uid := String(e.get("uid", ""))
-		var who := battle.find(uid) if not uid.is_empty() else null
-		if animate_hits or e["type"] != "degats":
-			Audio.on_battle_event(e, who != null and who.is_ally())
-		match String(e["type"]):
-			"degats":
-				var crit := bool(e.get("critique", false))
-				if animate_hits:
-					stage.play_hit(uid, crit, String(e.get("source", "")))
-				if int(e["montant"]) > 0:
-					stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
-				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
-				hud.float_text(uid, str(e["montant"]) if int(e["montant"]) > 0 else I18n.t("Bloqué"), kind)
-				if battle.find(uid).is_ally():
-					UiStyle.vibrate("critique_recu" if crit else "coup_recu")
-			"soin":
-				hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
-			"esquive", "parade", "parade_parfaite", "saut":
-				DefenseTurn.show_defense(self, String(e["type"]), uid, false)
-			"tombe":
-				stage.play_fall(uid)
-				if not battle.find(uid).is_ally():
-					var slow := _feel("ralenti_decisif")
-					stage.slow_motion(float(slow.get("echelle", 1.0)), float(slow.get("duree", 0.0)))
-			"releve":
-				stage.play_rise(uid)
-			"effet":
-				hud.float_text(uid, String(e["nom"]), "mot")
-			"faiblesse":
-				hud.float_text(uid, I18n.t("Faiblesse !"), "faiblesse")
-			"revele":
-				if e.has("prochaine"):
-					var turns := int(e.get("dans", 1))
-					hud.float_text(uid, I18n.t("Prépare : %s (%s)") % [e["prochaine"],
-						I18n.t("son prochain tour") if turns <= 1 else I18n.t("dans %d tours") % turns], "mot")
-			"reddition":
-				hud.float_text(uid, I18n.t("Se rend"), "mot")
-			"renfort":
-				stage.set_present(uid, true)
-				hud.float_text(uid, I18n.t("Renfort !"), "mot")
-			"avance":
-				hud.float_text(uid, I18n.t("Avance"), "mot")
-			"avancee":
-				hud.banner(I18n.t("L'ÉQUIPE AVANCE · %d / %d") % [int(e["cases"]), int(e["sur"])], "TURQUOISE", 0.6)
-			"desequilibre", "ouverture":
-				hud.float_text(uid, BattleMomentum.text(String(e["type"])), "faiblesse")
-			"intervention", "appui_lie":
-				hud.banner(BattleMomentum.text("intervention" if e["type"] == "intervention"
-					else "appui").replace("{nom}", String(e["nom"])), "TURQUOISE")
-				stage.flare(uid)
-			"tactique_interrompue":
-				hud.float_text(uid, String(e["nom"]), "faiblesse")
-			"phase":
-				hud.banner(String(e["nom"]).to_upper(), "BRAISE", 0.8)
-				stage.flare(uid)
-			"premier":
-				hud.float_text(uid, I18n.t("Frappe le premier"), "mot")
-			"protege_crue":
-				hud.float_text(uid, I18n.t("Remous"), "mot")
-			"rafale":
-				hud.banner(String(e["nom"]).to_upper(), "TURQUOISE", 0.6)
-				hud.float_text(uid, I18n.t("Repoussé"), "mot")
-			"feu_de_berger":
-				hud.banner(I18n.t("FEU DE BERGER · %d TOURS") % int(e["tours"]), "OR", 0.6)
-			"lien_vital":
-				hud.float_text(uid, I18n.t("Lien vital"), "mot")
-			"changement":
-				stage.set_present(String(e["sort"]), false)
-				stage.set_present(String(e["entre"]), true)
-	ConduitVisual2D.sync(stage, battle)
-	hud.refresh()
-
-
-func _feel(key: String) -> Dictionary:
-	return BattleSettings.presentation().get(key, {})
+	BattleEventView.show_group(self, group, animate_hits)
 
 
 func _wait(seconds: float) -> void:

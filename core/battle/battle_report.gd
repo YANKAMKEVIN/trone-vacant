@@ -39,3 +39,23 @@ static func enemies(battle: Battle) -> Array[Dictionary]:
 	for c in battle.side_of(Combatant.ENEMY):
 		out.append({"id": c.base_id, "vaincu": not c.is_up() or c.surrendered or held})
 	return out
+
+
+## Ennemis qui se sont rendus (déserteurs) : identifiants de profil, sans doublon.
+static func surrendered(battle: Battle) -> Array[String]:
+	var out: Array[String] = []
+	for c in battle.side_of(Combatant.ENEMY, true):
+		if c.surrendered and not out.has(c.base_id):
+			out.append(c.base_id)
+	return out
+
+
+## Expérience du combat : celle de chaque ennemi venu sur le terrain (`xp` de son profil, un
+## renfort jamais appelé ne compte pas), seulement en victoire.
+static func experience(battle: Battle) -> int:
+	if battle.outcome != "victoire" or battle.objective.escaped:
+		return 0
+	var total := 0
+	for c in battle.side_of(Combatant.ENEMY):
+		total += int((battle.catalog.fighters.get(c.base_id, {}) as Dictionary).get("xp", 0))
+	return total
