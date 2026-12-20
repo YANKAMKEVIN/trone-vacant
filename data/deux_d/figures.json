@@ -2,7 +2,7 @@
   "_doc": "Personnages peints du Trône vacant 2D (DA « peint HD », choix de Kevin du 12 décembre). Une planche par personnage : 4 lignes (bas, gauche, droite, haut) × 4 colonnes (passage, pas gauche, passage, pas droit), pieds sur la même ligne, fond transparent (recette Pokemake). « hauteur_m » : taille réelle du personnage, qui fixe sa taille à l'écran par l'échelle de la carte. Les identifiants sont ceux du récit et de data/personnages/ages.json (kame / kame_adulte). Sans planche, le jeu pose une silhouette neutre : jamais montrée à Kevin pour juger le rendu (règle 10).",
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
-  "masquees": [],
+  "masquees": ["soldat_lance"],
   "figures": {
     "colosse_fer": {"planche": "res://assets/deux_d/figures/colosse_fer.webp", "hauteur_m": 3.2, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/colosse_fer_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.949}}},
     "treuil": {"planche": "res://assets/deux_d/figures/treuil.webp", "hauteur_m": 1.4, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/treuil_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.918}}},
@@ -514,6 +514,19 @@
     "issa": {"planche": "res://assets/deux_d/figures/issa.webp", "hauteur_m": 1.25, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "ebongue": {"planche": "res://assets/deux_d/figures/ebongue.webp", "hauteur_m": 1.75, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "ngono": {"planche": "res://assets/deux_d/figures/ngono.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "assiatou": {"planche": "res://assets/deux_d/figures/assiatou.webp", "hauteur_m": 1.65, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "bile": {"planche": "res://assets/deux_d/figures/bile.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "cheffe_kossa": {"planche": "res://assets/deux_d/figures/cheffe_kossa.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "enfant_kelenga": {"planche": "res://assets/deux_d/figures/enfant_kelenga.webp", "hauteur_m": 1.2, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "femme_puits": {"planche": "res://assets/deux_d/figures/femme_puits.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "kadi": {"planche": "res://assets/deux_d/figures/kadi.webp", "hauteur_m": 1.5, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "lamine": {"planche": "res://assets/deux_d/figures/lamine.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "massamba": {"planche": "res://assets/deux_d/figures/massamba.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "nene": {"planche": "res://assets/deux_d/figures/nene.webp", "hauteur_m": 1.6, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "owona": {"planche": "res://assets/deux_d/figures/owona.webp", "hauteur_m": 1.75, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "pelerin": {"planche": "res://assets/deux_d/figures/pelerin.webp", "hauteur_m": 1.7, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "tiemoko": {"planche": "res://assets/deux_d/figures/tiemoko.webp", "hauteur_m": 1.55, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "veilleuse": {"planche": "res://assets/deux_d/figures/veilleuse.webp", "hauteur_m": 1.62, "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "akissi": {
       "planche": "res://assets/deux_d/figures/akissi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0},
       "hauteur_m": 1.65

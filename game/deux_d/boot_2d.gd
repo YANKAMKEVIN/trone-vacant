@@ -99,7 +99,7 @@ func play_intro() -> void:
 func start_place() -> void:
 	_clear()
 	if not _enter_place():
-		push_error("Lieu 2D absent : %s" % Saves.state.place)
+		_missing_place()
 		return
 	menu_layer = MenuLayer.create(place)
 	menu_layer.title_requested.connect(show_title)
@@ -111,6 +111,28 @@ func start_place() -> void:
 		bot.name = "Bot2D"
 		bot.setup(options.bot, self)
 		add_child(bot)
+
+
+## La partie renvoie à un lieu sans carte 2D (partie d'une autre édition, donnée absente) : un
+## message clair sur l'écran titre au lieu d'un écran noir ; la partie n'est ni modifiée ni écrasée.
+func _missing_place() -> void:
+	var missing := Saves.state.place
+	push_warning("Lieu 2D absent : %s" % missing)
+	show_title()
+	var note := Label.new()
+	note.name = "LieuIntrouvable"
+	note.text = I18n.t("Cette partie est à un endroit que cette version ne connaît pas : « %s ». Elle est gardée intacte.") % missing
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	note.offset_top = -120.0
+	note.offset_bottom = -40.0
+	note.add_theme_font_size_override("font_size", 28)
+	note.add_theme_color_override("font_color", Color(1.0, 0.85, 0.6))
+	note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	note.add_theme_constant_override("outline_size", 8)
+	title_layer.add_child(note)
+	Saves.capture = Callable()
 
 
 ## Langue changée dans les réglages : la partie est gardée, le titre revient dans la langue.

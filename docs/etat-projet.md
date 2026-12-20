@@ -11,6 +11,17 @@ sans boucle d'eau corrigés ; ambiance, feux et eaux du lieu quitté s'éteignen
 dans `tools/audio/a_generer.json` (prix à annoncer à Kevin avant toute génération). Rien écouté.
 Reporté : voyage 3D qui coupe encore l'ambiance net ; fiches de référence `fiches_2d/` sans ligne de droits.
 
+
+## Robustesse de la sauvegarde 2D — branche `claude/2d-sauvegarde-robustesse` (19/12)
+
+Points 25-27 et 35 de la liste de Kevin. (25) le bot 2D relit le disque après **chaque** sauvegarde de
+tous les chapitres (`SaveCheck`, « n sauvegardes relues » dans `BOT RÉUSSI`). (26) `test_save_migration_chain.gd` :
+chaque témoin v1-v8 monte, se réécrit, se relit à l'identique ; contenu mal typé, clés inconnues, somme fausse.
+(27) `test_reprise_2d.gd` : arrière-plan puis retour, ou appli tuée pendant l'absence, au milieu d'un dialogue
+et d'un combat. (35) deux trous corrigés : « Continuer » sur un lieu sans carte 2D donnait un écran noir (désormais
+retour au titre avec message, partie intacte) ; une rencontre absente des données lançait un combat vide
+(désormais message, exploration continue). Rien n'a pu être joué en local (pas de Godot) : validé par la CI.
+
 ## Campagne QA des bots 2D — 19/12
 
 Tous les parcours de `data/deux_d/bot/` tournent en CI sur main (dernier run complet vert, 08e11e81) ;
@@ -63,6 +74,7 @@ contacts Frapper/Fracas très voisins) : à reprendre avant les effets. Six PNG 
 Archives `art/animation/duel_sabre/native_trois_quarts/` et `duel_masse/native_sans_particules/`.
 Masse, reprise [D] (`9ad547f0`, run 50545219921) : tête en fer forgé sombre (`fer_noir`), trois bagues de laiton : lisible comme
 une pièce forgée, mais encore clair sous la lumière de la cour ; Frapper/Fracas toujours voisins. Archive `duel_masse/native_fer_sombre/`.
+Masse, Frapper/Fracas [D] (run 50553975137) : contact de Frapper en balayage latéral (main 0,2/1,2/0,5 m, axe 0,4/-0,1/0,9), Fracas vertical : distincts au cadre ; Frapper raide, tête à moitié masquée. Archive `duel_masse/native_frapper_lateral/`. Sabre : bras gauche (coup 2) et lame (coup 1) non résolus, branche `claude/sabre-lame-bras` non fusionnée.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
 Suite commune source`888d8cf5` :**226tests /17 552assertions**,44scripts,317,86s.
 94tests Python de preuves passent au dernier lot ;1319fichiers≤400lignes,1874données valides,
@@ -828,7 +840,7 @@ Pas de fusion (demande de Kevin).
 
 ## Chapitres 12, 13 et fin du 14 jouables en 2D (16 décembre, PR de ce fil)
 
-Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa et la fille de la sage-femme sont peints** (planches de marche 5×3 faites avec Kling `gemini-3-pro-image` en image-à-image sur le gabarit de Nafi, 20 crédits l'image ; recettes `tools/assets/planches_2d/`, yeux de clignement relevés ; `masquees` de `figures.json` reste en garde-fou, vide, test `test_ch12_to_ch14_actors_are_painted_or_masked`). Aspect à valider par Kevin [D] ; toujours pas de grands bustes de dialogue pour eux. Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
+Les bots 2D **ont été joués pour de vrai** (Godot local, captures relues) : `chapitre12` (112 s), `chapitre13` (110 s), `chapitre14` complet du conseil à la fin du prix fort (293 s : camp de l'Aube, plaine, brèche, porte du fleuve, jonction, antichambre, duel en trois combats, aube, épilogue) et les trois fins du palais (`chapitre14_palais`, `_couronnement`, `_exil`, ≈ 90 s chacun). Tous en CI (job « Bot 2D (chapitres 12 à 14) »). Bug trouvé en jouant : la carte du camp (chapitre 12) reprenait la scène au lieu d'attendre le choix du joueur. **Ebongué, Ngono, Issa, la fille de la sage-femme et 13 acteurs des chapitres 3 à 6 (Assiatou, Bilé, cheffe de Kossa, enfant de Kélenga, femme du puits, Kadi, Lamine, Massamba, Néné, Owona, pèlerin, Tiémoko, Veilleuse) sont peints** (planches de marche 5×3 faites avec Kling `gemini-3-pro-image` en image-à-image sur le gabarit de Nafi, 20 crédits l'image ; recettes `tools/assets/planches_2d/`, yeux de clignement relevés ; `masquees` de `figures.json` reste en garde-fou, vide, test `test_ch12_to_ch14_actors_are_painted_or_masked`). Aspect à valider par Kevin [D] ; toujours pas de grands bustes de dialogue pour eux. Reste visible : disque noir sur la fronde de Nafi en combat (QA M13), pas de visage de dialogue pour ces rôles.
 **QA 2D, défauts visibles (16 décembre)** : consigne longue à la ligne (`StoryBanner`) ; choix 2D plus grands (1100 px, 48/36 px [D]) ; marchand triste (`tools/art/expressions_marchand.gd`, 0 crédit) ; vide bleu du Cœur du Fourneau : faux défaut (rideau de combat). À juger sur le S24.
 
 **Sombe et camp de l'Aube (16 décembre)** : à Sombe `taille_figures` 1,19 → 1,0 [D] pour que les héros restent sous les portes des cases ; les carrés pâles du camp venaient des zones de souffle du décor, dont les bords couvraient la zone voisine (bords désormais transparents, lueurs posées après). Captures `docs/qa/captures/`.

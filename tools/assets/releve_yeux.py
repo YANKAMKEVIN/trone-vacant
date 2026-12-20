@@ -7,7 +7,7 @@ import json, sys, os
 import numpy as np
 from PIL import Image, ImageDraw
 # (y sous le haut de la tête, demi-écartement) : relevé à l'œil sur la planche, en px de la case
-GUIDE = {"ebongue": (47, 12), "ngono": (65, 10), "abena": (49, 13), "akwa": (67, 17), "ancien": (46, 13), "coumba": (54, 13), "ekwalla": (39, 11), "enfant_ekok": (50, 17),
+GUIDE = {"assiatou": (58, 12), "bile": (50, 12), "cheffe_kossa": (48, 12), "enfant_kelenga": (50, 13), "femme_puits": (51, 12), "kadi": (37, 12), "lamine": (44, 12), "massamba": (44, 12), "nene": (41, 12), "owona": (42, 12), "pelerin": (44, 12), "tiemoko": (37, 12), "veilleuse": (39, 12), "ebongue": (47, 12), "ngono": (65, 10), "abena": (49, 13), "akwa": (67, 17), "ancien": (46, 13), "coumba": (54, 13), "ekwalla": (39, 11), "enfant_ekok": (50, 17),
  "etonde": (66, 14), "gardien_racines": (44, 11), "guerisseuse": (55, 13), "jeune_rebelle": (52, 14), "kassoum": (42, 11),
  "ma_ekobo": (50, 14), "mere_akwa": (52, 12), "mere_ekok": (55, 13), "nafi": (47, 12), "ndeye": (57, 13), "ndjock": (40, 13),
  "pa_eboa": (47, 12), "pecheur": (40, 13), "piroguier": (38, 12), "sahko": (42, 13), "sika": (55, 13), "villageois": (41, 12),
