@@ -20,15 +20,17 @@ for ARG in "${@:2}"; do
 	esac
 done
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
-LOG="$(mktemp)"
-trap 'rm -f "$LOG"' EXIT
+source tools/ci/bot_journal.sh
+journal_init "combat-$ENCOUNTER$(printf '%s' "${*:2}" | tr -c 'A-Za-z0-9' '_')"
 set +e
 timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat ${DEFENSE[@]+"${DEFENSE[@]}"} 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
+JOURNAL_CODE=$CODE
 set -e
 if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script|refusée" "$LOG"; then
+	journal_cause "erreur de script ou action refusée"
 	echo "Erreur pendant le combat" >&2
 	exit 1
 fi
-grep -qE "^Combat $ENCOUNTER : (victoire|defaite)" "$LOG" || { echo "Le combat n'a pas fini ($CODE)" >&2; exit 1; }
+grep -qE "^Combat $ENCOUNTER : (victoire|defaite)" "$LOG" || { journal_cause "combat non fini"; echo "Le combat n'a pas fini ($CODE)" >&2; exit 1; }
 exit "$CODE"

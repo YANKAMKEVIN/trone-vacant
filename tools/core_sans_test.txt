@@ -1,0 +1,15 @@
+# Classes de core/ qu'aucun test ne nomme (testées à travers Battle). Cette liste ne fait que raccourcir.
+OathsModel
+FaunaSpots
+BattleTargeting
+BattleStatus
+TurnQueue
+HighlandRules
+BattleObjective
+ForestFire
+BattleTricks
+BattleResolver
+BattleReport
+BattleTactics
+BattleBoss
+ConduitCycle
