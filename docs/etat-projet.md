@@ -106,6 +106,7 @@ cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à
 
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
+Point 06, préparations [D] (20/12) : planches `art/animation/preparations_20_12/` extraites des films CI. Masse : trois silhouettes distinctes (épaule / au-dessus de la tête / basse) ; sabre : lame levée lisible, plan large trop petit au début. Aucun code modifié.
 
 **Reprise du 19/12 (branche `claude/project-thread-i363ms-2`, source `08e11e81`)** : films natifs muets refaits en CI
 (sabre run 50541924772, masse run 50540421130). Sabre/Frapper : le masquage du torse du garde est **corrigé** aux deux
