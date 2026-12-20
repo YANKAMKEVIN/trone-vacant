@@ -184,6 +184,7 @@ func travel(step: Dictionary) -> void:
 	var state := Saves.state
 	place.capture(state)
 	var at: Array = step.get("position", [0.0, 0.0])
+	var from_place := state.place
 	state.place = str(step["lieu"])
 	state.position = Vector3(float(at[0]), 0.0, float(at[1]))
 	state.yaw = float(step.get("orientation", 0.0))
@@ -202,6 +203,7 @@ func travel(step: Dictionary) -> void:
 	place.get_node("Rencontres").set_physics_process(false)
 	# Seuil : on regarde là où l'on va avant le fondu (voie C, lot C3).
 	await place.shots.play_threshold(str(step["lieu"]))
+	SoundCues.play_door(from_place, state.place, "ouvrir")
 	await _fade(1.0)
 	var old := place
 	remove_child(old)
@@ -211,6 +213,7 @@ func travel(step: Dictionary) -> void:
 		return
 	Saves.save_now()
 	await _fade(0.0)
+	SoundCues.play_door(from_place, state.place, "fermer")
 	traveling = false
 	menu_layer.visible = true
 	if not _queued_travel.is_empty():

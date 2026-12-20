@@ -15,8 +15,11 @@ et lisibilité.
 Détail : `docs/tech/son_2d.md`. Audit automatisé des lieux 2D (`tools/audit_son_2d.py`, CI) ; six lieux à eau
 sans boucle d'eau corrigés ; ambiance, feux et eaux du lieu quitté s'éteignent sous le voile du voyage
 (ils se coupaient net) ; `tools/check_droits.py` (CI) refuse un fichier de `assets/` sans ligne au registre
-(2 018 couverts) ; `docs/boutique.md` (FR/EN). **Rien généré** : 30 sons et musiques à produire, avec prompts,
-dans `tools/audio/a_generer.json` (prix à annoncer à Kevin avant toute génération). Rien écouté.
+(2 018 couverts) ; `docs/boutique.md` (FR/EN). **Sons (20/12, accord de Kevin)** : 7 bruitages générés (Higgsfield, 3,5 crédits ; il en reste 0,85) et
+posés dans `audio.json` (famille de mixage `objets` ; portes, cloche, sceau, masse, lance) et **branchés par la
+donnée** (`data/audio/declencheurs.json`, `SoundCues`, branche `claude/2d-sons-branches` : portes au voyage, cloche des
+gardes et du siège, sceau de la chambre scellée, masse et lance en combat ; `test_sound_cues.gd`), validés par la CI seulement, pas écoutés. Il reste 23 sons et musiques à produire (`tools/audio/a_generer.json`,
+~8 crédits à recharger pour les bruitages et ambiances ; musiques dans KH Music Pro).
 Reporté : voyage 3D qui coupe encore l'ambiance net ; fiches de référence `fiches_2d/` sans ligne de droits.
 
 

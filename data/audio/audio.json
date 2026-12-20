@@ -67,6 +67,13 @@
     "pas_herbe": {"fichiers": ["res://assets/audio/sons/monde/pas_herbe_1.ogg", "res://assets/audio/sons/monde/pas_herbe_2.ogg", "res://assets/audio/sons/monde/pas_herbe_3.ogg", "res://assets/audio/sons/monde/pas_herbe_4.ogg"], "bus": "effets", "volume_db": -7.0, "hauteur": 0.06},
     "pas_bois": {"fichiers": ["res://assets/audio/sons/monde/pas_bois_1.ogg", "res://assets/audio/sons/monde/pas_bois_2.ogg", "res://assets/audio/sons/monde/pas_bois_3.ogg", "res://assets/audio/sons/monde/pas_bois_4.ogg"], "bus": "effets", "volume_db": -4.0, "hauteur": 0.06},
     "pas_marbre": {"fichiers": ["res://assets/audio/sons/monde/pas_marbre_1.ogg", "res://assets/audio/sons/monde/pas_marbre_2.ogg", "res://assets/audio/sons/monde/pas_marbre_3.ogg", "res://assets/audio/sons/monde/pas_marbre_4.ogg", "res://assets/audio/sons/monde/pas_marbre_5.ogg", "res://assets/audio/sons/monde/pas_marbre_6.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
+    "coup_masse": {"fichiers": ["res://assets/audio/sons/combat/coup_masse.ogg"], "bus": "effets", "volume_db": -0.5, "hauteur": 0.05},
+    "coup_lance": {"fichiers": ["res://assets/audio/sons/combat/coup_lance.ogg"], "bus": "effets", "volume_db": 1.0, "hauteur": 0.05},
+    "porte_bois_ouvrir": {"fichiers": ["res://assets/audio/sons/objets/porte_bois_ouvrir.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.05},
+    "porte_bois_fermer": {"fichiers": ["res://assets/audio/sons/objets/porte_bois_fermer.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
+    "porte_pierre_grande": {"fichiers": ["res://assets/audio/sons/objets/porte_pierre_grande.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.03},
+    "cloche_alerte": {"fichiers": ["res://assets/audio/sons/objets/cloche_alerte.ogg"], "bus": "effets", "volume_db": -5.0},
+    "scelle_ouvre": {"fichiers": ["res://assets/audio/sons/objets/scelle_ouvre.ogg"], "bus": "effets", "volume_db": -1.5},
     "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": 3.0, "boucle": true, "portee_m": 9.0}
   },
   "lieux": {

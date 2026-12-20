@@ -55,6 +55,8 @@
     "res://assets/audio/sons/combat/coup_2.ogg": {"crete_dbtp": -6.9, "duree_s": 0.4, "lufs_i": -21.8, "lufs_m_max": -21.7, "sha1": "6193c251d26d320dca7c95820cc49e80c855a3ec"},
     "res://assets/audio/sons/combat/coup_3.ogg": {"crete_dbtp": -6.5, "duree_s": 0.42, "lufs_i": -21.3, "lufs_m_max": -20.5, "sha1": "a8f627435e86d17a0457548ebdc96d52288b5de5"},
     "res://assets/audio/sons/combat/coup_critique.ogg": {"crete_dbtp": -4.2, "duree_s": 0.7, "lufs_i": -19.6, "lufs_m_max": -16.0, "sha1": "c1ee2172a1ad4f34668f422286f31bc6b06910dd"},
+    "res://assets/audio/sons/combat/coup_lance.ogg": {"crete_dbtp": -3.6, "duree_s": 0.8, "lufs_i": -20.3, "lufs_m_max": -18.8, "sha1": "d85b47232fb3142f1dc7ea52fe1296c3a9c83730"},
+    "res://assets/audio/sons/combat/coup_masse.ogg": {"crete_dbtp": -3.6, "duree_s": 1.0, "lufs_i": -21.0, "lufs_m_max": -17.4, "sha1": "9d3a5bd84978027db5876896e0ff2ee3718600de"},
     "res://assets/audio/sons/combat/eau.ogg": {"crete_dbtp": -5.6, "duree_s": 0.5, "lufs_i": -22.8, "lufs_m_max": -19.3, "sha1": "647fdb5397740a265b9c0172d75326ad6b9cb5f0"},
     "res://assets/audio/sons/combat/elan_1.ogg": {"crete_dbtp": -7.5, "duree_s": 0.32, "lufs_i": -23.0, "lufs_m_max": -20.9, "sha1": "43118c01fd658ace88883366a848a5a854ed6855"},
     "res://assets/audio/sons/combat/elan_2.ogg": {"crete_dbtp": -6.9, "duree_s": 0.3, "lufs_i": -27.4, "lufs_m_max": -27.4, "sha1": "8668ab0ff5cdf4878ae38566331769e6f20ce933"},
@@ -104,6 +106,11 @@
     "res://assets/audio/sons/monde/pas_terre_1.ogg": {"crete_dbtp": -3.6, "duree_s": 0.45, "lufs_i": -26.0, "lufs_m_max": -23.3, "sha1": "b17e14c34586154e624cc451713a2b47c813e05f"},
     "res://assets/audio/sons/monde/pas_terre_2.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.0, "lufs_m_max": -22.4, "sha1": "7ffa0951003634bab444376d723ca1b0df791c6b"},
     "res://assets/audio/sons/monde/pas_terre_3.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.6, "lufs_m_max": -23.1, "sha1": "763c7d55a75095865418468b576932a8113cb4c5"},
-    "res://assets/audio/sons/monde/pas_terre_4.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.5, "lufs_m_max": -22.8, "sha1": "16abc8c455378e4675622e90b1c43819626f90e7"}
+    "res://assets/audio/sons/monde/pas_terre_4.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.5, "lufs_m_max": -22.8, "sha1": "16abc8c455378e4675622e90b1c43819626f90e7"},
+    "res://assets/audio/sons/objets/cloche_alerte.ogg": {"crete_dbtp": -6.1, "duree_s": 5.0, "lufs_i": -20.1, "lufs_m_max": -17.2, "sha1": "53e7a43dd60e7088e7ff7d2a14b25cd8730dcde6"},
+    "res://assets/audio/sons/objets/porte_bois_fermer.ogg": {"crete_dbtp": -2.0, "duree_s": 1.2, "lufs_i": -24.4, "lufs_m_max": -20.8, "sha1": "4a6627db223297320bddb7cc762f7dc8b0afd6e8"},
+    "res://assets/audio/sons/objets/porte_bois_ouvrir.ogg": {"crete_dbtp": -2.3, "duree_s": 1.5, "lufs_i": -20.0, "lufs_m_max": -17.2, "sha1": "bac9958a6b25d14052bfafb82dcc04d1e276d046"},
+    "res://assets/audio/sons/objets/porte_pierre_grande.ogg": {"crete_dbtp": -3.5, "duree_s": 3.0, "lufs_i": -20.4, "lufs_m_max": -16.9, "sha1": "b3efd8c8f1b282d727b0cc0835f7b5ab70e25c6b"},
+    "res://assets/audio/sons/objets/scelle_ouvre.ogg": {"crete_dbtp": -1.3, "duree_s": 3.5, "lufs_i": -29.3, "lufs_m_max": -20.5, "sha1": "6af9af0ed6a000f9aa6bfb19679021442a425f0d"}
   }
 }

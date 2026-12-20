@@ -2,9 +2,9 @@
   "_doc": "Mise en scène de chaque technique en combat (geste, caméra, effets, sons, vibration) : docs/tech/combat_rendu.md. Une technique prend la famille de sa ligne dans « techniques », sinon la première règle qui lui va. Les familles complètent « base ». Durées en secondes à la vitesse ×1. Valeurs [D] à juger sur le S24.",
   "base": {"geste": "melee", "couleur": "f4eedd", "anticipation": 0.0, "lancer": [], "trajet": "", "impact": ["eclat"], "zone": [], "coups": 1, "camera": "large", "son_lancer": "elan", "son_impact": "", "vibration": "", "lumiere": 1.0},
   "familles": {
-    "lance": {"geste": "estoc", "impact": ["estoc", "eclat"], "camera": "epaule", "son_impact": "lame"},
+    "lance": {"geste": "estoc", "impact": ["estoc", "eclat"], "camera": "epaule", "son_impact": "coup_lance"},
     "sabre": {"geste": "melee", "impact": ["trainee", "eclat"], "camera": "epaule", "son_impact": "lame"},
-    "masse": {"geste": "melee", "impact": ["onde", "eclat_lourd", "poussiere"], "couleur": "e2c27a", "camera": "cible", "son_impact": "terre", "vibration": "impact_lourd"},
+    "masse": {"geste": "melee", "impact": ["onde", "eclat_lourd", "poussiere"], "couleur": "e2c27a", "camera": "cible", "son_impact": "coup_masse", "vibration": "impact_lourd"},
     "coup": {"geste": "melee", "impact": ["trainee", "eclat"]},
     "tir": {"geste": "tir", "trajet": "fleche", "impact": ["eclat"], "camera": "large", "son_lancer": "tir"},
     "griffes": {"geste": "melee", "impact": ["griffes", "eclat"], "couleur": "e0563b", "son_impact": "griffe"},

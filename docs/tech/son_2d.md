@@ -100,3 +100,15 @@ chapitre 1, emblème de l'écran titre). Un nouvel asset sans ligne fait échoue
 Limite : le contrôle vérifie la **présence** de la ligne, pas son exactitude ; il ne couvre pas
 `docs/design/reference/fiches_2d/` (46 fiches) ni `dialogues_codex/`, hors du jeu livré, dont la provenance
 n'est pas au registre : à renseigner par Kevin (outil et compte).
+
+## Bruitages branchés (déclencheurs par la donnée)
+
+`data/audio/declencheurs.json` + `SoundCues` (`core/audio/sound_cues.gd`) : **portes** (au voyage entre deux lieux, `boot_2d.gd`
+et `boot.gd` : « ouvrir » au début du fondu, « fermer » à l'arrivée ; lieux rangés en familles `bois` — maisons, chambres,
+appartements — ou `pierre` — grande cour, salle du trône, antichambre, chambre scellée, geôles ; la pierre l'emporte, aucun
+son entre deux lieux de plein air) ; **cloche** des gardes qui repèrent Kamé (`GuardPosts2D.alert`, lieux listés dans
+`alerte.garde`) et au début de la bataille du siège (étape `ch14_02_plaine`) ; **sceau** (`scelle_ouvre`, étape de
+`ch13_04_ouvrir`) ; **`coup_masse` / `coup_lance`** : `son_impact` des familles `masse` et `lance` de
+`data/battle/mises_en_scene.json` (le sabre garde `lame`). Nouvelle étape de récit `{"evenement": "son", "id": "…"}`.
+Un son absent du catalogue ne joue rien. Test : `tests/unit/test_sound_cues.gd`. [D] familles de lieux et portée de la cloche,
+à juger à l'oreille.

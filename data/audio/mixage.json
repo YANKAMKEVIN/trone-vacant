@@ -6,6 +6,7 @@
     "musique_combat": {"mesure": "integre", "cible_lufs": -20.0, "tolerance_lu": 1.0, "garder_ecarts": false, "_doc": "musique de combat, 2 LU sous les autres pour laisser passer les coups (le compresseur du bus Musique la creuse en plus sous chaque coup)"},
     "combat": {"mesure": "crete_momentanee", "cible_lufs": -18.0, "tolerance_lu": 4.0, "garder_ecarts": true, "_doc": "coups, parades, techniques : au-dessus de la musique de combat"},
     "interface": {"mesure": "crete_momentanee", "cible_lufs": -24.0, "tolerance_lu": 3.0, "garder_ecarts": true, "_doc": "boutons et menus : discrets"},
+    "objets": {"mesure": "crete_momentanee", "cible_lufs": -22.0, "tolerance_lu": 4.0, "garder_ecarts": false, "_doc": "portes, cloches, mécanismes du décor 2D : plus discrets que les coups, plus présents que les pas"},
     "pas": {"mesure": "crete_momentanee", "cible_lufs": -26.0, "tolerance_lu": 2.0, "garder_ecarts": false, "_doc": "pas du héros"},
     "monde_boucle": {"mesure": "integre", "cible_lufs": -26.0, "tolerance_lu": 3.0, "garder_ecarts": false, "_doc": "boucles 3D posées dans un lieu (brasero), à la source"},
     "ambiance": {"mesure": "integre", "cible_lufs": -32.0, "tolerance_lu": 3.0, "garder_ecarts": true, "_doc": "couches d'ambiance du climat (jusqu'à quatre ensemble, environ −27 LUFS à quatre)"},

@@ -220,11 +220,10 @@ func _present(step: Dictionary) -> void:
 
 
 ## Étape « evenement » : « titre » (titre du jeu), « combat » ([StoryBattle]), « carton »
-## ([StoryCard]), « motion » (data/cinematiques/, [CinematicGate]), « foyer » (PV rendus, récolte
-## revenue : [Hearth]), « reve » ([StoryDream]), « niveau » (le saut de 7 ans) ; « rejoint »,
-## « quitte », « experience » ([PartyEvents]) ; « acte », « indice », « serment », « choix_frere »
-## ([ProvinceEvents]) ; les autres vont à qui s'y branche (« feu », « forge » : [CampLayer]).
-## Sans personne pour la prendre, la scène reprend aussitôt.
+## ([StoryCard]), « motion » (data/cinematiques/, [CinematicGate]), « foyer » (PV rendus : [Hearth]),
+## « reve » ([StoryDream]), « niveau » (le saut de 7 ans) ; « rejoint », « quitte », « experience »
+## ([PartyEvents]) ; « acte », « indice », « serment », « choix_frere » ([ProvinceEvents]) ; « son »
+## ([SoundCues]) ; les autres vont à qui s'y branche (« feu », « forge »), sinon la scène reprend.
 func _on_event(event: String, step: Dictionary) -> void:
 	if event == "titre":
 		title.show_place(I18n.t(GAME_TITLE), "")
@@ -232,6 +231,10 @@ func _on_event(event: String, step: Dictionary) -> void:
 		return
 	if event == "combat":
 		combat.start(step)
+		return
+	if event == "son":
+		SoundCues.play(str(step.get("id", "")))
+		_resume_later()
 		return
 	if event == "carton":
 		await card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)))

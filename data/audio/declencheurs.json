@@ -1,0 +1,27 @@
+{
+  "_doc": "Quand le jeu fait entendre un bruitage de data/audio/audio.json, par la donnée (SoundCues). « portes » : un lieu intérieur est rangé dans une famille de porte (« bois » : maisons, chambres, appartements ; « pierre » : palais, salle du trône, chambre scellée) ; au voyage entre deux lieux, la famille de pierre l'emporte sur celle de bois, « ouvrir » sonne au départ (début du fondu), « fermer » à l'arrivée (« » : aucun). Un voyage entre deux lieux en plein air ne claque aucune porte. « alerte » : lieux dont les gardes qui repèrent Kamé sonnent la cloche. L'étape de récit {\"evenement\": \"son\", \"id\": \"…\"} joue un son à un moment précis (sceau de la chambre scellée, cloche du siège). Valeurs [D], à juger à l'oreille.",
+  "portes": {
+    "familles": {
+      "bois": {"ouvrir": "porte_bois_ouvrir", "fermer": "porte_bois_fermer"},
+      "pierre": {"ouvrir": "porte_pierre_grande", "fermer": ""}
+    },
+    "lieux": {
+      "appartements_aube": "bois",
+      "appartements_ngono": "bois",
+      "chambre_aya": "bois",
+      "maison_soins": "bois",
+      "tour_mvondo": "bois",
+      "salle_peage": "bois",
+      "grand_grenier": "bois",
+      "refuge_maitres": "bois",
+      "grande_cour": "pierre",
+      "salle_du_trone": "pierre",
+      "antichambre_trone": "pierre",
+      "chambre_scellee": "pierre",
+      "geoles_palais": "pierre"
+    }
+  },
+  "alerte": {
+    "garde": {"geoles_palais": "cloche_alerte", "faubourg_teinturiers": "cloche_alerte"}
+  }
+}

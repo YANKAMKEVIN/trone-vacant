@@ -11,6 +11,10 @@
       "texte": "(Elle sort les deux moitiés de la clé.) Ensemble."
     },
     {
+      "evenement": "son",
+      "id": "scelle_ouvre"
+    },
+    {
       "cinematique": false
     },
     {
