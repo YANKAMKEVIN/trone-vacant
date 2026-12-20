@@ -1,0 +1,84 @@
+# Fiche boutique — Le Trône vacant / The Empty Throne
+
+_Texte de la fiche Google Play, FR et EN (19/12/2026). Brouillon à valider par Kevin ; pas de bande-annonce ici. Tout ce qui est écrit vient de `docs/design/vision.md` et des docs `docs/tech/` : rien n'est promis qui ne soit dans le jeu. Longueurs aux limites du Play Store (titre 30, courte description 80, description 4000)._
+
+À arrêter avant la publication [D] : le prix (vision : essai gratuit puis achat unique, 9,99 € [D]), la classification (visée PEGI 12 [D], à confirmer par le questionnaire de la boutique), la liste exacte des chapitres de la version publiée, les captures (S24, paysage) et l'icône (`assets/icone/`).
+
+## Français
+
+**Titre (≤ 30)** : Le Trône vacant
+
+**Courte description (≤ 80)** : Deux enfants, sept ans, une guerre. Ce que tu sauves te suivra.
+
+**Description complète**
+
+Une nuit, le roi d'Ekondo meurt et son trône reste vide. Kamé et Alma, deux enfants jumeaux, fuient le palais. Sept ans plus tard, ils reviennent pour le reprendre : non par la peur, comme Essomba qui tient le royaume, mais par la confiance de ceux qu'ils ont aidés.
+
+Le Trône vacant est un RPG d'aventure narratif, original de bout en bout, pensé pour le téléphone et le jeu au pouce, en paysage.
+
+**Ce que tu sauves te suivra**
+Chaque village aidé, chaque promesse tenue, chaque frère convaincu revient à la fin, dans l'armée du siège ou contre toi. L'Allégeance, notre système signature, mesure la loyauté des provinces, des compagnons et des frères neutres : elle bouge avec tes actes, elle se lit dans le monde, et elle décide de la bataille finale et de la fin.
+
+**Deux héros, un seul cœur**
+Joue Kamé et Alma, chacun avec ses pouvoirs, ses amis et son ton, à travers les provinces du royaume : des Monts voilés aux Hautes Terres, du Grand Fleuve à la forêt des Racines.
+
+**Des combats lisibles, joués au toucher**
+Des combats d'équipe où l'on comprend toujours qui agit, sur qui et pourquoi. Tu attaques au bon moment, tu pares, tu esquives les coups annoncés ; les grandes batailles de la dernière partie mettent ton armée en jeu.
+
+**Un monde peint, vivant**
+Des lieux peints à la main dans une même direction artistique, de la lumière, du vent, des flammes, de la brume, des bêtes qui réagissent à ton passage. Musique originale et ambiances propres à chaque région, de jour comme de nuit.
+
+**Pensé pour le mobile**
+- Se joue au pouce, en paysage ; manette reconnue, jamais exigée.
+- Séances de 10 à 20 minutes qui ont un sens ; sauvegarde automatique.
+- Trois niveaux de graphismes pour s'adapter à ton téléphone.
+- Textes et dialogues en français et en anglais.
+- Mode photo pour garder tes plus beaux moments.
+
+**Notre promesse**
+Essai gratuit du prologue et de la première partie (environ 6 heures), puis un achat unique pour la suite (30 à 40 heures en tout). Aucune publicité. Aucun achat qui donne de la puissance.
+
+Une histoire grave et épique : la violence se montre par l'ombre et la chute, jamais par le sang.
+
+## English
+
+**Title (≤ 30)**: The Empty Throne
+
+**Short description (≤ 80)**: Two children, seven years, one war. What you save will follow you.
+
+**Full description**
+
+One night, the king of Ekondo dies and his throne stands empty. Kamé and Alma, twin children, flee the palace. Seven years later they return to take it back: not through fear, as Essomba holds the kingdom, but through the trust of the people they helped.
+
+The Empty Throne is an original narrative adventure RPG, made from start to finish for phones and thumb play, in landscape.
+
+**What you save will follow you**
+Every village you help, every promise you keep, every brother you win over comes back at the end, in the army at the siege or against you. Allegiance, our signature system, tracks the loyalty of provinces, companions and neutral brothers: it moves with your actions, shows in the world, and decides the final battle and the ending.
+
+**Two heroes, one heart**
+Play Kamé and Alma, each with their own powers, friends and tone, across the provinces of the kingdom: from the Veiled Mountains to the Highlands, from the Great River to the Root Forest.
+
+**Readable battles, played by touch**
+Team battles where you always know who acts, on whom, and why. Strike at the right moment, parry, dodge telegraphed blows; the large battles of the final part put your army on the line.
+
+**A painted, living world**
+Places painted by hand in one art direction, with light, wind, flames, mist and animals that react as you pass. Original music and ambiences for each region, by day and by night.
+
+**Built for mobile**
+- Played with your thumbs, in landscape; controllers supported, never required.
+- Sessions of 10 to 20 minutes that make sense; automatic saving.
+- Three graphics levels to fit your phone.
+- Text and dialogue in French and English.
+- Photo mode to keep your best moments.
+
+**Our promise**
+A free trial of the prologue and the first part (about 6 hours), then a single purchase for the rest (30 to 40 hours in all). No ads. No purchase that gives power.
+
+A grave, epic story: violence is shown through shadow and falling, never through blood.
+
+## Points à vérifier avant publication
+
+- « Aucune publicité » : conforme à la vision (achat unique), à garder vrai.
+- « Trois niveaux de graphismes », « mode photo », « manette » : présents dans `docs/tech/` ; à revalider sur la version publiée.
+- Noms de régions en anglais : Monts voilés = Veiled Mountains, Hautes Terres = Highlands, Grand Fleuve = Great River, forêt des Racines = Root Forest (glossaire de `data/i18n/en/` à suivre si la boutique doit citer les mêmes noms que le jeu).
+- Le 2D (seconde appli) n'est pas mentionné : c'est une version à part, hors de cette fiche.

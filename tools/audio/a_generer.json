@@ -1,0 +1,369 @@
+{
+ "_doc": "Sons qui manquent aux lieux 2D des chapitres 12 à 14 (audit du 19/12, docs/tech/son_2d.md). NI GÉNÉRÉS NI PAYÉS : règle 12, le prix est annoncé à Kevin avant toute génération. `invite` : prompt anglais prêt à l'emploi (même style que data/climat/sons.json). Musiques : KH Music Pro, sans crédit. Chaque son généré entre avec sa ligne au registre des droits, sa mesure (tools/audio/mesure_niveaux.py) et son entrée dans data/audio/audio.json ou data/climat/sons.json, puis retire sa ligne d'ici.",
+ "manquants": [
+  {
+   "id": "musique_siege",
+   "genre": "musique",
+   "famille_mixage": "musique",
+   "usage": "Bataille d'armée et brèche : la région « capitale » joue une musique de paix pendant le siège.",
+   "invite": "Tense martial march, low war drums, brass pedal, rising ostinato, hopeful dawn motif held back; loopable, day section and darker night section",
+   "duree_s": 90,
+   "boucle": true,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "plaine_siege",
+    "breche_sud",
+    "porte_fleuve"
+   ]
+  },
+  {
+   "id": "musique_infiltration",
+   "genre": "musique",
+   "famille_mixage": "musique",
+   "usage": "Chapitre 13 : infiltration à rebours dans le palais de nuit.",
+   "invite": "Hushed stealth underscore, sparse kora and low drone, held breath, distant turquoise bell hints of ancient technology; loopable",
+   "duree_s": 90,
+   "boucle": true,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "couloir_sans_lune",
+    "chambre_scellee",
+    "geoles_palais"
+   ]
+  },
+  {
+   "id": "musique_duel_essomba",
+   "genre": "musique",
+   "famille_mixage": "musique_combat",
+   "usage": "Duel en trois phases contre Essomba (aujourd'hui la musique de combat commune).",
+   "invite": "Duel theme in three escalating layers, solo war horn, taiko, tragic strings, final layer opens to full ensemble; loopable per phase",
+   "duree_s": 75,
+   "boucle": true,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "salle_du_trone"
+   ]
+  },
+  {
+   "id": "musique_boss_siege",
+   "genre": "musique",
+   "famille_mixage": "musique_combat",
+   "usage": "Kouassi, Bakary, Modou (combats de boss du siège).",
+   "invite": "Heavy ritual combat music, ironwork percussion, brass stabs, chant, relentless; loopable",
+   "duree_s": 75,
+   "boucle": true,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "plaine_siege",
+    "breche_sud",
+    "porte_fleuve"
+   ]
+  },
+  {
+   "id": "musique_fin_couronnement",
+   "genre": "musique",
+   "famille_mixage": "musique",
+   "usage": "Épilogue du couronnement (cour à l'aube).",
+   "invite": "Dawn coronation theme, warm choir and kora, slow swelling brass, resolved; non-looping 60 seconds",
+   "duree_s": 60,
+   "boucle": false,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "grande_cour",
+    "salle_du_trone"
+   ]
+  },
+  {
+   "id": "musique_fin_prix_fort",
+   "genre": "musique",
+   "famille_mixage": "musique",
+   "usage": "Épilogue du prix fort.",
+   "invite": "Bittersweet requiem, solo flute over low strings, fading; non-looping 60 seconds",
+   "duree_s": 60,
+   "boucle": false,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "salle_du_trone"
+   ]
+  },
+  {
+   "id": "musique_fin_exil",
+   "genre": "musique",
+   "famille_mixage": "musique",
+   "usage": "Épilogue de l'exil.",
+   "invite": "Lonely travelling theme, solo guitar-like kora, wind, long road; non-looping 60 seconds",
+   "duree_s": 60,
+   "boucle": false,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": [
+    "grande_cour"
+   ]
+  },
+  {
+   "id": "amb_foule_bataille",
+   "genre": "ambiance",
+   "famille_mixage": "monde_boucle",
+   "usage": "Plaine du siège : cris, fers, tambours lointains sous la musique.",
+   "invite": "Distant medieval battlefield ambience, muffled shouts, clashing metal far away, war drums, wind, seamless loop",
+   "duree_s": 30,
+   "boucle": true,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": [
+    "plaine_siege",
+    "breche_sud"
+   ]
+  },
+  {
+   "id": "amb_cachot",
+   "genre": "ambiance",
+   "famille_mixage": "monde_boucle",
+   "usage": "Geôles du palais : goutte, chaînes, écho.",
+   "invite": "Stone dungeon room tone, slow water drips, faint chain clink, deep echoing silence, seamless loop",
+   "duree_s": 30,
+   "boucle": true,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": [
+    "geoles_palais"
+   ]
+  },
+  {
+   "id": "amb_nuit_palais",
+   "genre": "ambiance",
+   "famille_mixage": "monde_boucle",
+   "usage": "Couloir sans lune, chambre scellée : palais endormi.",
+   "invite": "Sleeping stone palace at night, very quiet air, distant guard footsteps once in a while, faint hum of ancient technology, seamless loop",
+   "duree_s": 30,
+   "boucle": true,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": [
+    "couloir_sans_lune",
+    "chambre_scellee"
+   ]
+  },
+  {
+   "id": "amb_hum_ancien",
+   "genre": "ambiance",
+   "famille_mixage": "monde_boucle",
+   "usage": "Chambre scellée : la technologie ancienne qui se rallume.",
+   "invite": "Low resonant crystalline hum, slowly pulsing, subtle shimmering overtones, seamless loop",
+   "duree_s": 20,
+   "boucle": true,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": [
+    "chambre_scellee"
+   ]
+  },
+  {
+   "id": "amb_chaine_treuil",
+   "genre": "ambiance",
+   "famille_mixage": "monde_boucle",
+   "usage": "Porte du fleuve : treuil et chaîne tendue.",
+   "invite": "Heavy iron chain creaking under tension over flowing river, slow winch ratchet, seamless loop",
+   "duree_s": 20,
+   "boucle": true,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": [
+    "porte_fleuve",
+    "tour_chaine"
+   ]
+  },
+  {
+   "id": "porte_bois_ouvrir",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Portes des maisons, cabanes, appartements (aucune porte n'a de son aujourd'hui).",
+   "invite": "Heavy wooden door opening with creak and latch click, close perspective",
+   "duree_s": 1.5,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "porte_bois_fermer",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Fermeture d'une porte de bois.",
+   "invite": "Wooden door closing with soft thud and latch, close perspective",
+   "duree_s": 1.2,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "porte_pierre_grande",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Grande porte du palais, de la salle du trône, de la chambre scellée.",
+   "invite": "Massive stone and bronze palace door sliding open, deep rumble, dust, reverb",
+   "duree_s": 3.0,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "scelle_ouvre",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Chambre scellée : la clé réunie ouvre la porte (turquoise et or).",
+   "invite": "Ancient mechanism awakening, interlocking stone rings turning, crystalline chime resolving into a deep thud, magical resonance",
+   "duree_s": 3.5,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "pont_levis",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Pont-levis de la plaine du siège (duel de Modou).",
+   "invite": "Drawbridge lowering on iron chains, heavy creaking wood, final impact boom",
+   "duree_s": 4.0,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "banniere_plantee",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Camp de l'Aube : on plante une bannière.",
+   "invite": "Banner pole driven into earth, cloth flapping once, short",
+   "duree_s": 1.5,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "cloche_alerte",
+   "genre": "bruitage",
+   "famille_mixage": "ponctuel",
+   "usage": "Alerte du siège, cloches de la capitale.",
+   "invite": "Single bronze alarm bell tolling three times, outdoors, slight echo",
+   "duree_s": 5.0,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "pas_eau",
+   "genre": "bruitage",
+   "famille_mixage": "pas",
+   "usage": "Gués (gue_deux_rives, gue_hippopotames), chenal, porte du fleuve : pas dans l'eau peu profonde.",
+   "invite": "Footsteps wading in shallow river water, splashes, four variations, one step each",
+   "duree_s": 0.6,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "pas_pierre",
+   "genre": "bruitage",
+   "famille_mixage": "pas",
+   "usage": "Geôles, couloirs de pierre, crêtes (aujourd'hui marbre ou terre).",
+   "invite": "Leather boot footstep on rough stone slab, four variations, one step each",
+   "duree_s": 0.5,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "pas_metal",
+   "genre": "bruitage",
+   "famille_mixage": "pas",
+   "usage": "Forge, grand fourneau, mines (aujourd'hui terre).",
+   "invite": "Boot footstep on iron grating and scoria, four variations, one step each",
+   "duree_s": 0.5,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "pas_boue",
+   "genre": "bruitage",
+   "famille_mixage": "pas",
+   "usage": "Rizières, digue de Kossa, piste du limon.",
+   "invite": "Boot footstep in wet mud, squelch, four variations, one step each",
+   "duree_s": 0.6,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "pas_sable",
+   "genre": "bruitage",
+   "famille_mixage": "pas",
+   "usage": "Salines, rives.",
+   "invite": "Footstep on dry sand and salt crust, four variations, one step each",
+   "duree_s": 0.5,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "coup_masse",
+   "genre": "bruitage",
+   "famille_mixage": "combat",
+   "usage": "Combat : la masse sonne comme les autres coups (variantes coup_1 à 3 communes).",
+   "invite": "Heavy mace smashing into armor, deep thud with metallic crunch, short",
+   "duree_s": 1.0,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "coup_lance",
+   "genre": "bruitage",
+   "famille_mixage": "combat",
+   "usage": "Combat : estoc et percée de la lance.",
+   "invite": "Spear thrust piercing shield and leather, quick whoosh then impact, short",
+   "duree_s": 0.8,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "coup_bouclier",
+   "genre": "bruitage",
+   "famille_mixage": "combat",
+   "usage": "Combat : choc de bouclier (porte-boucliers du siège).",
+   "invite": "Wooden shield bash, solid thud with rattling iron boss, short",
+   "duree_s": 0.8,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "fleche_passe",
+   "genre": "bruitage",
+   "famille_mixage": "combat",
+   "usage": "Combat : flèche qui frôle (archers du siège).",
+   "invite": "Arrow whizzing past close then thudding into wood, short",
+   "duree_s": 0.8,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "sort_glace_ou_sceau",
+   "genre": "bruitage",
+   "famille_mixage": "combat",
+   "usage": "Sorts de la voie du sceau (chapitre 13) : turquoise et or.",
+   "invite": "Ancient turquoise magic seal activating, glassy shimmer, rising chime and soft burst",
+   "duree_s": 1.8,
+   "boucle": false,
+   "outil": "Higgsfield (mirelo_text_to_audio, comme data/climat/sons.json)",
+   "lieux": []
+  },
+  {
+   "id": "jingle_chapitre",
+   "genre": "musique",
+   "famille_mixage": "musique",
+   "usage": "Fin de chapitre / carton de chapitre (aujourd'hui sans son propre).",
+   "invite": "Short 6 second orchestral sting with kora and low brass, resolved ending",
+   "duree_s": 6,
+   "boucle": false,
+   "outil": "KH Music Pro (logiciel de Kevin, aucun crédit) : projet dans art/audio/khm/",
+   "lieux": []
+  }
+ ]
+}

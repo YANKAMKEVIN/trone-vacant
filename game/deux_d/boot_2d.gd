@@ -182,6 +182,9 @@ func travel(step: Dictionary) -> void:
 	Saves.capture = func(_target: GameState) -> void: pass
 	Saves.save_now()
 	place.story.set_physics_process(false)
+	var leaving := place.get_node_or_null("Sons") as PlaceSound2D
+	if leaving != null:
+		leaving.fade_out(UiTokens.duration("fondu_voyage"))
 	await _fade(1.0)
 	place.queue_free()
 	remove_child(place)

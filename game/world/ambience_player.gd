@@ -49,6 +49,17 @@ func set_conditions(conditions: Dictionary) -> void:
 	mix = next
 
 
+## Départ du lieu : toutes les couches s'éteignent en [param seconds] et plus aucun ponctuel ne
+## part (le lieu est libéré juste après ; sans cela l'ambiance se coupait net sous le voile).
+func fade_out(seconds: float) -> void:
+	set_process(false)
+	var tween: Tween = null
+	for p: AudioStreamPlayer in _players.values():
+		if p.playing:
+			tween = tween if tween != null else create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+			tween.tween_property(p, "volume_db", SILENT_DB, seconds)
+
+
 func _process(delta: float) -> void:
 	var shots: Array = mix.get("ponctuels", [])
 	if not carried.is_empty():

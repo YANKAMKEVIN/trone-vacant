@@ -1,6 +1,15 @@
 # État du projet
 
-_Mis à jour le 2026-12-18._
+_Mis à jour le 2026-12-20._
+
+## Finition du son 2D (chapitres 12 à 14) — branche `claude/2d-son-finition`
+
+Détail : `docs/tech/son_2d.md`. Audit automatisé des lieux 2D (`tools/audit_son_2d.py`, CI) ; six lieux à eau
+sans boucle d'eau corrigés ; ambiance, feux et eaux du lieu quitté s'éteignent sous le voile du voyage
+(ils se coupaient net) ; `tools/check_droits.py` (CI) refuse un fichier de `assets/` sans ligne au registre
+(2 018 couverts) ; `docs/boutique.md` (FR/EN). **Rien généré** : 30 sons et musiques à produire, avec prompts,
+dans `tools/audio/a_generer.json` (prix à annoncer à Kevin avant toute génération). Rien écouté.
+Reporté : voyage 3D qui coupe encore l'ambiance net ; fiches de référence `fiches_2d/` sans ligne de droits.
 
 ## Campagne QA des bots 2D — 19/12
 
