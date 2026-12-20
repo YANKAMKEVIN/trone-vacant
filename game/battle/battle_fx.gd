@@ -24,6 +24,7 @@ var reduced_motion: bool = false
 var load: Dictionary = {"particules": 1.0, "lumieres": true, "detail": true}
 var camera: Camera3D
 var _rng := RandomNumberGenerator.new()
+var _shapes := BattleFxShapes.new(self)
 
 ## Joue l'effet [param kind] au point [param at] (pieds du combattant) ; [param height] : sa
 ## taille ; [param toward] : d'où vient le coup (lanceur), pour orienter lames et traits.
@@ -39,29 +40,29 @@ func spawn(kind: String, at: Vector3, color: Color, height: float = 1.6,
 		return
 	match kind:
 		"trainee":
-			_slash(FxMeshes.arc(0.85, 0.22), chest, color, _rng.randf_range(-40, 40), 0.26)
+			_shapes.slash(FxMeshes.arc(0.85, 0.22), chest, color, _rng.randf_range(-40, 40), 0.26)
 		"griffes":
 			for i in 3:
-				_slash(FxMeshes.arc(0.6, 0.07, -60, 120), chest + Vector3(0, (i - 1) * 0.16, 0), color, -50.0, 0.22, 0.03 * i)
+				_shapes.slash(FxMeshes.arc(0.6, 0.07, -60, 120), chest + Vector3(0, (i - 1) * 0.16, 0), color, -50.0, 0.22, 0.03 * i)
 		"estoc":
-			_thrust(chest, toward, color)
+			_shapes.thrust(chest, toward, color)
 		"tourbillon":
-			_whirl(chest, color)
+			_shapes.whirl(chest, color)
 		"onde", "onde_large":
-			_wave(at, color, 1.6 if kind == "onde" else 3.6, 0.45 if kind == "onde" else 0.7)
+			_shapes.wave(at, color, 1.6 if kind == "onde" else 3.6, 0.45 if kind == "onde" else 0.7)
 		"colonne":
-			_column(at, color)
+			_shapes.column(at, color)
 		"dome":
-			_dome(at, color, height)
+			_shapes.dome(at, color, height)
 		"runes":
-			_seal(at, color)
+			_shapes.seal(at, color)
 		"revelation":
-			_reveal(chest, color)
+			_shapes.reveal(chest, color)
 		"anneaux":
-			_coils(at, color, height)
+			_shapes.coils(at, color, height)
 		"eclair_ciel":
 			_bolt(at + Vector3(_rng.randf_range(-0.8, 0.8), 7.5, -0.5), chest, color)
-			_wave(at, color, 1.2, 0.35)
+			_shapes.wave(at, color, 1.2, 0.35)
 	if kind in ["eclat_lourd", "eclair_ciel", "onde_large", "colonne", "dome"] or strength > 1.0:
 		_light(chest, color, strength)
 
@@ -205,112 +206,6 @@ func _burst(kind: String, at: Vector3, color: Color, continuous: bool = false) -
 	return p
 
 
-func _slash(mesh: Mesh, at: Vector3, color: Color, roll: float, seconds: float, delay: float = 0.0) -> void:
-	var node := _shape_node(mesh, color, at)
-	_face_camera(node, roll)
-	node.scale = Vector3.ONE * 0.75
-	node.visible = delay <= 0.0
-	var tw := create_tween()
-	if delay > 0.0:
-		tw.tween_interval(delay / speed)
-		tw.tween_callback(node.show)
-	tw.tween_property(node, "scale", Vector3.ONE * 1.15, seconds / speed).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tw.parallel().tween_method(_rolled.bind(node), 0.0, deg_to_rad(55.0), seconds / speed)
-	tw.parallel().tween_property(node.material_override, "albedo_color:a", 0.0, seconds / speed).set_ease(Tween.EASE_IN)
-	tw.tween_callback(node.queue_free)
-
-
-func _thrust(at: Vector3, toward: Vector3, color: Color) -> void:
-	var node := _shape_node(FxMeshes.thrust(), color, at)
-	var dir := at - toward if toward != Vector3.ZERO else Vector3.RIGHT
-	var roll := 0.0
-	if camera != null:
-		var basis_ := global_basis.inverse() * camera.global_basis
-		roll = rad_to_deg(atan2(dir.dot(basis_.y), dir.dot(basis_.x)))
-	_face_camera(node, roll)
-	node.scale = Vector3(0.2, 1, 1)
-	var tw := create_tween()
-	tw.tween_property(node, "scale", Vector3(1.25, 1, 1), 0.12 / speed).set_ease(Tween.EASE_OUT)
-	tw.tween_property(node.material_override, "albedo_color:a", 0.0, 0.16 / speed)
-	tw.tween_callback(node.queue_free)
-
-
-func _whirl(at: Vector3, color: Color) -> void:
-	for i in 2:
-		var node := _shape_node(FxMeshes.arc(0.7, 0.12, 0, 200), color, at + Vector3.UP * (i * 0.35 - 0.25))
-		node.rotation = Vector3(PI / 2, i * PI, 0)
-		var tw := create_tween()
-		tw.tween_property(node, "rotation:y", node.rotation.y + TAU * 0.8, 0.4 / speed)
-		tw.parallel().tween_property(node, "position:y", node.position.y + 0.5, 0.4 / speed)
-		tw.parallel().tween_property(node.material_override, "albedo_color:a", 0.0, 0.4 / speed).set_ease(Tween.EASE_IN)
-		tw.tween_callback(node.queue_free)
-
-
-func _wave(at: Vector3, color: Color, radius: float, seconds: float) -> void:
-	var node := _shape_node(FxMeshes.ring(0.72, 0.9, 1.0), color, at + Vector3.UP * 0.04)
-	node.scale = Vector3.ONE * 0.2
-	var tw := create_tween()
-	tw.tween_property(node, "scale", Vector3.ONE * radius, seconds / speed).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tw.parallel().tween_property(node.material_override, "albedo_color:a", 0.0, seconds / speed).set_ease(Tween.EASE_IN)
-	tw.tween_callback(node.queue_free)
-
-
-func _column(at: Vector3, color: Color) -> void:
-	var node := _shape_node(FxMeshes.column(), color, at)
-	node.scale = Vector3(1, 0.05, 1)
-	var tw := create_tween()
-	tw.tween_property(node, "scale", Vector3(1, 1, 1), 0.2 / speed).set_ease(Tween.EASE_OUT)
-	tw.tween_property(node, "scale", Vector3(0.3, 1.2, 0.3), 0.45 / speed)
-	tw.parallel().tween_property(node.material_override, "albedo_color:a", 0.0, 0.45 / speed)
-	tw.tween_callback(node.queue_free)
-
-
-func _dome(at: Vector3, color: Color, height: float) -> void:
-	var node := _shape_node(FxMeshes.dome(maxf(0.8, height * 0.7)), color, at)
-	node.scale = Vector3.ONE * 0.3
-	var tw := create_tween()
-	tw.tween_property(node, "scale", Vector3.ONE * 1.08, 0.18 / speed).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-	tw.tween_property(node, "scale", Vector3.ONE, 0.1 / speed)
-	tw.tween_interval(0.35 / speed)
-	tw.tween_property(node.material_override, "albedo_color:a", 0.0, 0.3 / speed)
-	tw.tween_callback(node.queue_free)
-	_wave(at, color, 1.3, 0.35)
-
-
-func _seal(at: Vector3, color: Color) -> void:
-	var painted := FxPainted.shape_material("sceau") != null
-	var node := _shape_node(FxMeshes.disc() if painted else FxMeshes.seal(), color, at + Vector3.UP * 0.05)
-	node.material_override.albedo_color.a = 0.0
-	var tw := create_tween()
-	tw.tween_property(node.material_override, "albedo_color:a", color.a, 0.12 / speed)
-	tw.parallel().tween_property(node, "rotation:y", PI * 0.5, 0.9 / speed)
-	tw.tween_property(node.material_override, "albedo_color:a", 0.0, 0.3 / speed)
-	tw.tween_callback(node.queue_free)
-
-
-func _reveal(at: Vector3, color: Color) -> void:
-	for i in 2:
-		var node := _shape_node(FxMeshes.ring(0.75, 0.9, 1.0, true), color, at)
-		_face_camera(node, 0.0)
-		node.scale = Vector3.ONE * 0.15
-		var tw := create_tween()
-		tw.tween_interval(i * 0.12 / speed)
-		tw.tween_property(node, "scale", Vector3.ONE * (1.1 + 0.4 * i), 0.4 / speed).set_ease(Tween.EASE_OUT)
-		tw.parallel().tween_property(node.material_override, "albedo_color:a", 0.0, 0.4 / speed).set_ease(Tween.EASE_IN)
-		tw.tween_callback(node.queue_free)
-
-
-func _coils(at: Vector3, color: Color, height: float) -> void:
-	for i in 3:
-		var node := _shape_node(FxMeshes.ring(0.82, 0.92, 1.0), color, at + Vector3.UP * height * (0.25 + 0.22 * i))
-		node.scale = Vector3.ONE * 1.4
-		var tw := create_tween()
-		tw.tween_property(node, "scale", Vector3.ONE * 0.45, 0.3 / speed).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
-		tw.tween_interval(0.2 / speed)
-		tw.tween_property(node.material_override, "albedo_color:a", 0.0, 0.25 / speed)
-		tw.tween_callback(node.queue_free)
-
-
 ## Éclair (ou trait droit si [param jitter] est nul) de [param a] à [param b] : un cœur blanc
 ## et un halo de [param color], qui clignote puis s'éteint.
 func _bolt(a: Vector3, b: Vector3, color: Color, jitter: float = 0.45, seconds: float = 0.3,
@@ -321,8 +216,8 @@ func _bolt(a: Vector3, b: Vector3, color: Color, jitter: float = 0.45, seconds: 
 	add_child(root)
 	for flicker in 2 if jitter > 0.0 else 1:
 		var pts := FxMeshes.bolt_points(a, b, segments, jitter * a.distance_to(b) * 0.08, _rng)
-		var core := _shape_node(FxMeshes.ribbon(pts, width, eye), Color(1, 1, 1, 0.95), Vector3.ZERO, root)
-		var glow := _shape_node(FxMeshes.ribbon(pts, width * 5.0, eye), Color(color, 0.45), Vector3.ZERO, root)
+		var core := shape_node(FxMeshes.ribbon(pts, width, eye), Color(1, 1, 1, 0.95), Vector3.ZERO, root)
+		var glow := shape_node(FxMeshes.ribbon(pts, width * 5.0, eye), Color(color, 0.45), Vector3.ZERO, root)
 		if flicker == 1:
 			core.hide()
 			glow.hide()
@@ -352,7 +247,7 @@ func _light(at: Vector3, color: Color, strength: float) -> void:
 	tw.tween_callback(light.queue_free)
 
 
-func _shape_node(mesh: Mesh, color: Color, at: Vector3, parent: Node = self) -> MeshInstance3D:
+func shape_node(mesh: Mesh, color: Color, at: Vector3, parent: Node = self) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -362,15 +257,10 @@ func _shape_node(mesh: Mesh, color: Color, at: Vector3, parent: Node = self) -> 
 	return node
 
 
-func _face_camera(node: Node3D, roll_deg: float) -> void:
+func face_camera(node: Node3D, roll_deg: float) -> void:
 	if camera != null:
 		node.global_basis = camera.global_basis
 	node.rotate_object_local(Vector3.FORWARD, deg_to_rad(roll_deg))
-
-
-func _rolled(angle: float, node: Node3D) -> void:
-	if is_instance_valid(node):
-		node.rotate_object_local(Vector3.FORWARD, angle * 0.04)
 
 
 func _wait(seconds: float) -> void:

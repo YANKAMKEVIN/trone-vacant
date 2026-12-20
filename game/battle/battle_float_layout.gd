@@ -189,3 +189,17 @@ static func style_3d(label: Label, kind: String, stage: BattleStage) -> void:
 	label.add_theme_font_override("font", UiStyle.font(UiStyle.TEXT_FONT))
 	label.add_theme_font_size_override("font_size", UiTokens.font_size("combat_etat"))
 	label.add_theme_color_override("font_color", UiTokens.color("COMBAT_FLOTTANT_SECONDAIRE"))
+
+
+## Étiquette d'un chiffre de combat : couleur selon [param kind] (IVOIRE, OR plus grand si critique,
+## PV_HAUT pour un soin, IVOIRE_DOUX pour un mot), contour de nuit.
+static func make_label(text: String, kind: String) -> Label:
+	var l := UiStyle.label(text, "titre", "combat_chiffre")
+	var colors := {"degats": "IVOIRE", "critique": "OR", "soin": "PV_HAUT", "mot": "IVOIRE_DOUX",
+		"faiblesse": "OR"}
+	l.add_theme_color_override("font_color", UiTokens.color(colors.get(kind, "IVOIRE")))
+	l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
+	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
+	if kind == "critique":
+		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
+	return l
