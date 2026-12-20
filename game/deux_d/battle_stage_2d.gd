@@ -268,7 +268,7 @@ func play_clip(uid: String, usage: String) -> float:
 		sprite.frame = int(Figure2D.ROWS["bas"]) * cols + Figure2D.rest_column(who, "bas")
 	elif usage.begins_with("frappe") or usage == "tir" or usage == "incantation":
 		sprite.frame = row * cols + Figure2D.stride_column(who)
-		get_tree().create_timer(STRIDE_SECONDS / speed).timeout.connect(sprite.set.bind("frame", rest))
+		get_tree().create_timer(STRIDE_SECONDS / speed, false).timeout.connect(sprite.set.bind("frame", rest))
 	return -1.0
 
 
@@ -368,7 +368,7 @@ func _flash(f: Node3D, seconds: float) -> void:
 	if sprite == null:
 		return
 	sprite.modulate = UiTokens.color("BRAISE").lerp(light, 0.35)
-	get_tree().create_timer(seconds / speed).timeout.connect(sprite.set.bind("modulate", light))
+	get_tree().create_timer(seconds / speed, false).timeout.connect(sprite.set.bind("modulate", light))
 
 
 ## La secousse emporte aussi le fond peint.

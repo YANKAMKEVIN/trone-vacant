@@ -1,0 +1,9 @@
+{
+  "_doc": "Récapitulatif « où en suis-je » à la reprise d'une partie (bouton Continuer) : une carte qui reste quelques secondes (jeton `recap_reprise`), sans arrêter le jeu ni bloquer le toucher. Rien n'est montré avant une minute de jeu [D] : le tout début n'a rien à rappeler.",
+  "minimum_s": 60,
+  "titre": "Où en êtes-vous ?",
+  "chapitre": "Chapitre",
+  "lieu": "Lieu",
+  "objectif": "Objectif",
+  "duree": "Temps de jeu"
+}

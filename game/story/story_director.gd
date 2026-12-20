@@ -91,11 +91,11 @@ func _ready() -> void:
 	panel = _add(DialoguePanel.new(), "Dialogue")
 	panel.visible = false
 	panel.advanced.connect(_next)
-	panel.history_requested.connect(_open_history)
 	choices = _add(ChoiceCards.new(), "Choix")
 	choices.visible = false
 	choices.chosen.connect(_on_chosen)
 	history = _add(StoryHistory.new(), "Historique")
+	DialogueAids.attach(self)
 	title = _add(PlaceTitle.new(), "NomDuLieu")
 	card = _add(StoryCard.new(), "Carton")
 	dream = _add(StoryDream.new(), "Reve")
@@ -395,6 +395,3 @@ func offered_id() -> String:
 func _on_button() -> void:
 	act()
 
-
-func _open_history() -> void:
-	history.open(log, catalog.display_name)

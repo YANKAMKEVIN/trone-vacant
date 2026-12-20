@@ -111,6 +111,25 @@
     ],
     "defaut": "normale"
   },
+  "daltonisme": {
+    "nom": "Vision des couleurs",
+    "aide": "barres de vie et alertes : couleurs adaptées, avec toujours un chiffre ou un mot",
+    "options": [
+      {
+        "id": "aucun",
+        "nom": "Normale"
+      },
+      {
+        "id": "rouge_vert",
+        "nom": "Rouge-vert"
+      },
+      {
+        "id": "bleu_jaune",
+        "nom": "Bleu-jaune"
+      }
+    ],
+    "defaut": "aucun"
+  },
   "interrupteurs": [
     {
       "id": "vibrations",
@@ -128,6 +147,18 @@
       "id": "gaucher",
       "nom": "Gaucher",
       "aide": "inverse joystick et boutons",
+      "defaut": false
+    },
+    {
+      "id": "sous_titres",
+      "nom": "Sous-titres",
+      "aide": "répliques dites en marchant",
+      "defaut": true
+    },
+    {
+      "id": "contraste_fort",
+      "nom": "Contraste renforcé",
+      "aide": "panneaux plus sombres, textes plus clairs",
       "defaut": false
     },
     {

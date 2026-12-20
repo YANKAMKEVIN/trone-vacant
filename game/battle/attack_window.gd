@@ -20,6 +20,7 @@ var _until_us: int = 0
 
 
 func _ready() -> void:
+	add_to_group(PauseRules.WINDOW_GROUP)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false

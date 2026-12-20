@@ -228,4 +228,4 @@ func _halo(at: Vector3, size: float, color: Color) -> Sprite3D:
 
 func _wait(seconds: float) -> void:
 	if is_inside_tree():
-		await get_tree().create_timer(seconds / stage.speed).timeout
+		await get_tree().create_timer(seconds / stage.speed, false).timeout

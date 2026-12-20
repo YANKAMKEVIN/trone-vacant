@@ -23,6 +23,10 @@ var menu: KingdomMenu
 ## Mode photo ouvert depuis le menu (lieux 3D seulement), ou null.
 var photo: PhotoMode
 var _photo_wanted: bool = false
+## Carte « Où en êtes-vous ? » de la reprise, ou null.
+var recap: RecapCard
+## Pause d'un lieu occupé (combat, dialogue, cinématique), ou null.
+var pause: PauseOverlay
 
 
 static func create(target: Node) -> MenuLayer:
@@ -90,6 +94,8 @@ func open() -> void:
 		return
 	var model := KingdomMenuModel.build(Saves.state, place_name(), save_info(), {},
 		[] if photo_available() else ["photo"])
+	if recap != null:
+		recap.dismiss()
 	menu = KingdomMenu.create(model)
 	menu.closed.connect(_on_closed)
 	menu.photo_requested.connect(func() -> void: _photo_wanted = true)
@@ -169,10 +175,53 @@ func _unhandled_input(event: InputEvent) -> void:
 	if menu == null and photo == null and event.is_action_pressed("menu") and button.visible:
 		get_viewport().set_input_as_handled()
 		open()
+	elif pause == null and event.is_action_pressed("menu") and not event.is_echo() and place_busy():
+		get_viewport().set_input_as_handled()
+		open_pause()
+
+
+## Reprise d'une partie (bouton Continuer) : rappelle chapitre, lieu, objectif et temps de jeu.
+## Rien avant une minute de jeu ([ResumeRecap.worth_showing]) ; un menu ouvert la retire.
+func show_recap() -> void:
+	if recap != null or not ResumeRecap.worth_showing(Saves.state):
+		return
+	recap = RecapCard.create(ResumeRecap.build(Saves.state, place_name()))
+	recap.finished.connect(func() -> void: recap = null)
+	add_child(recap)
+
+
+## Retour du téléphone : la pause, quand le lieu est occupé et qu'aucun menu n'est ouvert.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and pause == null and place_busy():
+		open_pause()
+
+
+## Pause d'un lieu occupé ([PauseRules]) : fige le jeu, REPRENDRE le relance.
+func open_pause() -> void:
+	if not PauseRules.can_open(place_busy(), PauseRules.any_window_open(get_tree()),
+			menu != null or photo != null or pause != null):
+		return
+	pause = PauseOverlay.create()
+	pause.resumed.connect(close_pause)
+	pause.title_requested.connect(func() -> void:
+		close_pause()
+		title_requested.emit())
+	add_child(pause)
+	Audio.play_sound("ui_menu_ouvrir")
+	get_tree().paused = true
+
+
+func close_pause() -> void:
+	if pause == null:
+		return
+	pause.queue_free()
+	pause = null
+	Audio.play_sound("ui_menu_fermer")
+	get_tree().paused = false
 
 
 func _exit_tree() -> void:
 	if photo != null:
 		photo.queue_free()
-	if menu != null or photo != null:
+	if menu != null or photo != null or pause != null:
 		get_tree().paused = false

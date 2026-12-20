@@ -52,7 +52,7 @@ func _moment(id: String) -> void:
 	var portrait := panel.get_parent().get_node_or_null("Portrait") as DialoguePortrait
 	if portrait != null:
 		portrait.present(line)
-	await get_tree().create_timer(LINE_SECONDS).timeout
+	await get_tree().create_timer(LINE_SECONDS, false).timeout
 	panel.visible = false
 	if is_instance_valid(hud):
 		hud.show_team(true)

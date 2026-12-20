@@ -56,6 +56,8 @@ const CACHES: Array[String] = [
 	"res://game/ui/ui_skin.gd:_data",
 	"res://game/characters/character_model.gd:_entries",
 	"res://game/story/verb_labels.gd:_data",
+	"res://core/menu/pause_rules.gd:_data",
+	"res://core/menu/resume_recap.gd:_data",
 ]
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
@@ -89,7 +91,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/characters/exploration_clips.gd:_data",
 	"res://game/characters/exploration_clips.gd:_source",
 	"res://game/characters/exploration_clips.gd:_built",
-	"res://core/ui_tokens.gd:_data",
+	"res://core/ui_tokens.gd:_data", "res://core/ui_tokens.gd:text_scale", "res://core/ui_tokens.gd:_overrides",
 	"res://core/story/story_text.gd:_pattern",
 	"res://core/party/party_state.gd:_start",
 	"res://core/party/hero_names.gd:flags",

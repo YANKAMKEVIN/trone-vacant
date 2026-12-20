@@ -1,0 +1,8 @@
+{
+  "_doc": "Menu de pause d'un lieu occupé (combat, dialogue, cinématique) : le menu du royaume est fermé alors, donc Start, Échap ou le retour du téléphone ouvrent ce menu court [D]. Il fige le jeu ; REPRENDRE rend la main. Pas de bouton permanent à l'écran (bible UI/UX).",
+  "titre": "Pause",
+  "reprendre": "Reprendre",
+  "reglages": "Réglages",
+  "ecran_titre": "Écran titre",
+  "ecran_titre_aide": "la partie est sauvegardée avant"
+}

@@ -36,8 +36,7 @@ func _ready() -> void:
 	label = UiStyle.label("", "texte")
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.x = BUBBLE_WIDTH
-	label.add_theme_font_size_override("font_size",
-		int(UiTokens.font_size("dialogue") * Settings.values.text_scale()))
+	label.add_theme_font_size_override("font_size", UiTokens.reading_size("dialogue"))
 	bubble.add_child(label)
 	modulate.a = 0.0
 	visible = false

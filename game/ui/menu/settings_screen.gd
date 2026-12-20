@@ -145,6 +145,11 @@ func _build() -> void:
 	_rows.add_child(SettingsWidgets.row(str(parry.get("nom", "")), str(parry.get("aide", "")), parry_choice))
 	_use_tab("accessibilite")
 	_rows.add_child(SettingsWidgets.section(sections.get("confort", "")))
+	var colors: Dictionary = d.get("daltonisme", {})
+	var colors_choice := SettingsWidgets.segments(colors.get("options", []), values.colorblind,
+		func(id: String) -> void: Settings.set_choice("daltonisme", id))
+	controls["daltonisme"] = colors_choice
+	_rows.add_child(SettingsWidgets.row(str(colors.get("nom", "")), str(colors.get("aide", "")), colors_choice))
 	for sw: Dictionary in d.get("interrupteurs", []):
 		var id: String = sw.id
 		var toggle := SettingsWidgets.segments([{"id": "non", "nom": I18n.t("Non")}, {"id": "oui", "nom": I18n.t("Oui")}],

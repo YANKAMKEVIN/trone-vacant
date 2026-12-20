@@ -15,8 +15,10 @@ const SCENE_WIDTH: float = 0.97
 
 signal advanced
 signal history_requested
+## « Passer » : saute les répliques d'une scène déjà vue jusqu'au prochain choix ou événement.
+signal skip_requested
 
-var writer: Typewriter = Typewriter.new(UiTokens.duration("dialogue_cps"))
+var writer: Typewriter = Typewriter.new(reading_speed())
 var box: PanelContainer
 ## Largeur de la boîte en part de l'écran ; 0 = celle de la bible UI (« dialogue_largeur »).
 var width_share: float = 0.0
@@ -43,6 +45,22 @@ var _press_time: float = -1.0
 var _pulse: float = 0.0
 var _holding: bool = false
 var _long_fired: bool = false
+## Scène déjà vue : le bouton PASSER est offert (posé par [DialogueAids]).
+var skippable: bool = false:
+	set(value):
+		skippable = value
+		if skip_button != null:
+			skip_button.visible = value
+var history_button: Button
+var skip_button: Button
+
+
+## Caractères par seconde choisis par le joueur (Réglages → Texte → Vitesse ; 0 = instantané),
+## ceux de la bible (`dialogue_cps`) sans réglages.
+static func reading_speed() -> float:
+	if Settings != null and Settings.values != null:
+		return Settings.values.characters_per_second()
+	return UiTokens.duration("dialogue_cps")
 
 
 func _ready() -> void:
@@ -68,6 +86,7 @@ func _ready() -> void:
 	head.add_theme_constant_override("separation", int(UiTokens.size("espacement")))
 	column.add_child(head)
 	speaker_label = UiStyle.label("", "titre")
+	speaker_label.add_theme_font_size_override("font_size", UiTokens.reading_size("locuteur"))
 	head.add_child(speaker_label)
 	var chevron := Chevron.new()
 	chevron.custom_minimum_size = Vector2(28, 30)
@@ -81,8 +100,36 @@ func _ready() -> void:
 	indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	indicator.draw.connect(_draw_indicator)
 	add_child(indicator)
+	history_button = _aid_button("Historique", "Historique", history_requested)
+	skip_button = _aid_button("Passer", "Passer", skip_requested)
+	skip_button.visible = skippable
 	_apply_look()
 	get_viewport().size_changed.connect(_fit)
+
+
+## Bouton d'aide à la lecture au bord de la boîte : cible de 128 px (bible), texte lisible.
+func _aid_button(node_name: String, text: String, target: Signal) -> Button:
+	var b := UiStyle.button(I18n.t(text), Vector2(0, UiTokens.size("cible_min")))
+	b.name = node_name
+	b.focus_mode = Control.FOCUS_NONE
+	b.modulate.a = 0.8
+	b.pressed.connect(target.emit)
+	add_child(b)
+	return b
+
+
+## Les boutons d'aide se posent au-dessus du coin droit de la boîte, côte à côte.
+func _fit_aids() -> void:
+	if history_button == null:
+		return
+	var gap := UiTokens.size("espacement")
+	var x := box.position.x + box.size.x
+	for b: Button in [history_button, skip_button]:
+		b.reset_size()
+		b.size.y = UiTokens.size("cible_min")
+		x -= b.size.x
+		b.position = Vector2(x, box.position.y - b.size.y - gap * 0.5)
+		x -= gap
 
 
 ## Reprend la place de la boîte (après un changement de largeur).
@@ -97,8 +144,8 @@ func _fit() -> void:
 		_fit_scene()
 		return
 	var width := size.x * (width_share if width_share > 0.0 else UiTokens.size("dialogue_largeur"))
-	var line := UiTokens.font_size("dialogue") * 1.3
-	var height := UiTokens.font_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
+	var line := UiTokens.reading_size("dialogue") * 1.3
+	var height := UiTokens.reading_size("locuteur") * 1.4 + line * UiTokens.size("dialogue_lignes") \
 		+ UiTokens.size("marge_interne") * 2.0 + UiTokens.size("espacement")
 	box.size = Vector2(width, height)
 	box.position = Vector2((size.x - width) / 2.0, size.y - height - UiTokens.size("marge_ecran"))
@@ -106,12 +153,13 @@ func _fit() -> void:
 	var inset := UiTokens.size("marge_interne")
 	indicator.position = box.position + box.size - indicator.size - Vector2(inset, inset)
 	rim.visible = false
+	_fit_aids()
 
 
 ## Boîte des maquettes : presque toute la largeur, collée au bas de l'écran.
 func _fit_scene() -> void:
 	var width := size.x * (width_share if width_share > 0.0 else SCENE_WIDTH)
-	var line := UiTokens.font_size("dialogue_scene") * 1.3
+	var line := UiTokens.reading_size("dialogue_scene") * 1.3
 	var height := line * UiTokens.size("dialogue_lignes") + SCENE_MARGIN_Y * 2.0
 	box.size = Vector2(width, height)
 	box.position = Vector2((size.x - width) / 2.0, size.y - height - size.y * 0.014)
@@ -123,6 +171,7 @@ func _fit_scene() -> void:
 	rim.cut = 16.0
 	rim.visible = not cinema_look
 	rim.queue_redraw()
+	_fit_aids()
 
 
 func _apply_look() -> void:
@@ -141,7 +190,7 @@ func _apply_look() -> void:
 		style.content_margin_top = SCENE_MARGIN_Y
 		style.content_margin_bottom = SCENE_MARGIN_Y
 		text_label.add_theme_font_override("font", UiStyle.font(UiStyle.TITLE_FONT))
-		text_label.add_theme_font_size_override("font_size", UiTokens.font_size("dialogue_scene"))
+		text_label.add_theme_font_size_override("font_size", UiTokens.reading_size("dialogue_scene"))
 		text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if cinema_look else HORIZONTAL_ALIGNMENT_LEFT
 		text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -151,6 +200,7 @@ func _apply_look() -> void:
 		style.content_margin_top = UiTokens.size("marge_interne")
 		style.content_margin_bottom = UiTokens.size("marge_interne")
 		UiStyle.style_label(text_label, "texte")
+		text_label.add_theme_font_size_override("font_size", UiTokens.reading_size("dialogue"))
 		text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		text_label.size_flags_vertical = Control.SIZE_FILL
@@ -165,6 +215,7 @@ func show_line(speaker: String, text: String) -> void:
 	if StageDirection.covers(text):
 		speaker = ""
 	speaker_raw = speaker
+	writer.set_speed(reading_speed())
 	speaker_label.text = speaker.to_upper()
 	speaker_label.get_parent().visible = not speaker.is_empty() and not scene_look
 	var font := text_label.get_theme_font("font")
@@ -210,6 +261,9 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	writer.step(delta)
+	var choosing := _choices_shown()
+	history_button.visible = not choosing
+	skip_button.visible = skippable and not choosing
 	text_label.visible_characters = -1 if writer.is_done() else writer.visible()
 	_pulse = fmod(_pulse + delta / maxf(0.01, UiTokens.duration("pulsation")), 1.0)
 	indicator.queue_redraw()
@@ -232,6 +286,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("historique"):
 		get_viewport().set_input_as_handled()
 		history_requested.emit()
+	elif skippable and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		skip_requested.emit()
 
 
 func _choices_shown() -> bool:
