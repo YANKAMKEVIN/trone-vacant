@@ -217,7 +217,12 @@ func _present(step: Dictionary) -> void:
 			_wait = float(step["attendre"])
 		"evenement":
 			_waiting_event = true
-			StoryEventRouter.route(self, str(step["evenement"]), step)
+			_on_event(str(step["evenement"]), step)
+
+
+## Étape « evenement » : aiguillée vers son spécialiste ([StoryEventRouter]).
+func _on_event(event: String, step: Dictionary) -> void:
+	StoryEventRouter.route(self, event, step)
 
 
 func _end(save: bool = true) -> void:
