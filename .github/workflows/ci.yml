@@ -123,6 +123,7 @@ jobs:
       - run: python3 -m unittest discover tools -p "test_check_core_tests.py"
       # Rapport de plantage des bots (journal par parcours, résumé des échecs).
       - run: python3 -m unittest discover tools -p "test_bot_journal.py"
+      - run: python3 -m unittest discover tools -p "test_check_data_chaine.py"
       - run: python3 tools/check_characters.py
       # Versions détaillées `<id>_haut.glb` des personnages (niveau haut, S23 à S25).
       - run: python3 -m unittest discover tools -p "test_check_characters.py"
