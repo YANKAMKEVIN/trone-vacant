@@ -52,9 +52,9 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 
 ## Attaques et pouvoirs
 
-- [ ] 01. Déplacement choisi par technique : sur place, projection ou contact.
+- [ ] 01. Déplacement choisi par technique : sur place, projection ou contact. _(classement de 223 techniques verrouillé par `test_presentation_distances.gd` : exceptions documentées `remous`, `semer_pieges` ; reste la revue visuelle de chaque famille)_
 - [ ] 02. Prolongements surnaturels de la lance.
-- [ ] 03. Bonds réservés aux attaques de contact appropriées.
+- [ ] 03. Bonds réservés aux attaques de contact appropriées. _(test : tout bond est de contact ; reste à relire visuellement)_
 - [ ] 04. Langage distinct pour lance, hache et épée.
 - [ ] 05. Projectile, vague, frappe verticale, explosion, invocation et aérien.
 - [ ] 06. Préparations identifiables par leur silhouette.
