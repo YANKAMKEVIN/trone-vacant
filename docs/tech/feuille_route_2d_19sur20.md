@@ -5,7 +5,7 @@ Liste établie le 2026-12-19 après la fusion des chapitres 12 à 14 (PR 316, 33
 ## Personnages et art
 1. **[fait, visages carrés]** Visages (`personnages`) peints pour les 4, découpés des planches ; restent les grands bustes à expressions. Grands bustes de dialogue pour Ebongué, Ngono, Issa et la fille de la sage-femme.
 2. Planches de marche pour Essomba, Awa, Koffi et Yao (encore fixes).
-2b. **[trouvé au point 16]** 13 acteurs des chapitres 3 à 6 n'avaient aucune planche (silhouette bleue) : assiatou, bile, cheffe_kossa, enfant_kelenga, femme_puits, kadi, lamine, massamba, nene, owona, pelerin, tiemoko, veilleuse (+ soldat_lance). Masqués en attendant (`masquees`) ; à peindre. Test `test_every_story_actor_is_painted_or_masked` sur tous les chapitres.
+2b. **[fait]** Peints avec Kling (PR suivante) ; **[trouvé au point 16]** 13 acteurs des chapitres 3 à 6 n'avaient aucune planche (silhouette bleue) : assiatou, bile, cheffe_kossa, enfant_kelenga, femme_puits, kadi, lamine, massamba, nene, owona, pelerin, tiemoko, veilleuse (+ soldat_lance, masqué : modèle de garde à choisir). Les 13 sont peints. Test `test_every_story_actor_is_painted_or_masked` sur tous les chapitres.
 3. Passe de cohérence de style sur les 4 planches Kling (proportions, lumière, liseré).
 4. Poses de combat et de coups reçus pour les personnages récents.
 5. Clignement et expressions (colère, peur, joie) pour les bustes.
@@ -61,4 +61,4 @@ Liste établie le 2026-12-19 après la fusion des chapitres 12 à 14 (PR 316, 33
 47. Passe de mixage mesurée sur les nouveaux sons (`check_audio`).
 48. Transitions et fondus homogènes entre lieux, combats et cinématiques.
 49. Trailer et captures de boutique tirés du jeu, description en deux langues.
-50. Registre des droits à jour pour chaque nouvel asset (dont les images Kling) avant toute version vendue.
+50. **[fait pour les 17 planches Kling]** Registre des droits à jour pour chaque nouvel asset (dont les images Kling) avant toute version vendue.

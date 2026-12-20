@@ -19,6 +19,8 @@ const CEILINGS := {
 	"alma_adulte_baton": 0.09,
 	"lycaon": 0.04, "lycaon_combat": 0.045,  # bout de queue blanc et pelage clair (3,0 et 3,4 %)
 	"tamo_baton": 0.06, "ngambi_sabre": 0.04, "tano": 0.05,  # manteau de laine crème (5,0 %), linge crème (3,0 et 4,0 %)
+	"tiemoko": 0.04,  # calotte et barbe blanches (3,5 %) ; halo réel nul
+	"veilleuse": 0.03,  # ceinture d'argent (2,2 %) ; halo réel nul
 	"issa": 0.045,  # tunique de lin crème (4,0 %) ; halo réel nul
 	"tamo": 0.04,  # manteau de laine crème (3,0 %)
 	"mvondo": 0.04,  # cheveux et barbe blancs (3,0 %)
