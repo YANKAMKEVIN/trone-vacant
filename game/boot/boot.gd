@@ -204,6 +204,7 @@ func travel(step: Dictionary) -> void:
 	# Seuil : on regarde là où l'on va avant le fondu (voie C, lot C3).
 	await place.shots.play_threshold(str(step["lieu"]))
 	SoundCues.play_door(from_place, state.place, "ouvrir")
+	place.fade_out_sounds(UiTokens.duration("fondu_voyage"))
 	await _fade(1.0)
 	var old := place
 	remove_child(old)

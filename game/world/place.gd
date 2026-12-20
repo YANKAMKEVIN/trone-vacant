@@ -32,6 +32,9 @@ var far: FarScenery
 var ground: ClimateGround
 ## Ambiance sonore du climat ([AmbiencePlayer]) ; null sans climat ou en intérieur.
 var ambience: AmbiencePlayer
+
+## Feux des braseros (sons 3D) du lieu, éteints en fondu au départ ([method fade_out_sounds]).
+var _fires: Array[AudioStreamPlayer3D] = []
 ## Foyer, forge et récolte du lieu ([CampLayer]).
 var camp: CampLayer
 ## Table de la carte : voyage par destinations ([JourneyLayer], chapitre 12).
@@ -211,6 +214,15 @@ func _build_sounds() -> void:
 		fire.name = "FeuBrasero%d" % get_child_count()
 		fire.position = Vector3(at[0], at[1], at[2])
 		add_child(fire)
+		_fires.append(fire)
+
+
+## Départ du lieu (voyage) : ambiance, eaux (couche « milieu ») et feux s'éteignent en
+## [param seconds], la durée du voile ; la musique se fond vers celle du lieu d'arrivée (1,2 s).
+func fade_out_sounds(seconds: float) -> void:
+	if ambience != null:
+		ambience.fade_out(seconds)
+	SoundFade.fade(_fires, seconds)
 
 
 func _play_steps() -> void:

@@ -161,6 +161,16 @@ def check_transitions() -> list[str]:
         match = re.search(r"const FADE_S: float = ([0-9.]+)", fh.read())
     if not match or abs(float(match.group(1)) - music) > 1e-6:
         errors.append("transitions : PlaceSound2D.FADE_S doit valoir le fondu de la musique (audio.json, fondu_s)")
+    # Voyage 3D : le lieu quitté s'éteint pendant le voile, pas plus court (même jeton de durée).
+    with open(os.path.join(ROOT, "game", "boot", "boot.gd"), encoding="utf-8") as fh:
+        boot = fh.read()
+    if 'place.fade_out_sounds(UiTokens.duration("fondu_voyage"))' not in boot:
+        errors.append("transitions : le voyage 3D (boot.gd) doit éteindre les sons du lieu quitté sur la durée « fondu_voyage »")
+    if 'tween_property(veil, "color:a", alpha, UiTokens.duration("fondu_voyage"))' not in boot:
+        errors.append("transitions : le voile du voyage 3D n'utilise plus « fondu_voyage »")
+    with open(os.path.join(ROOT, "game", "deux_d", "boot_2d.gd"), encoding="utf-8") as fh:
+        if 'leaving.fade_out(UiTokens.duration("fondu_voyage"))' not in fh.read():
+            errors.append("transitions : le voyage 2D doit éteindre le lieu quitté sur « fondu_voyage »")
     return errors
 
 
