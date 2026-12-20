@@ -30,7 +30,9 @@ Lieux des chapitres 12 à 14 (11 lieux ; le chapitre vient du climat de la fiche
 ajoutés à `data/deux_d/sons.json` (boucle et portée [D], posés au centre du plus grand plan d'eau).
 Le contrôle refuse désormais un lieu à eaux sans boucle.
 
-**Ce qui manque encore (musique et ambiances)** — prompts dans `tools/audio/a_generer.json` :
+**Musiques faites le 20/12** (KH Music Pro, `tools/audio/chapitres.py`, `composer_chapitres.py`, `test_chapitres.py`) : siège (jour pour la plaine, nuit pour brèche et porte du fleuve [D]) et infiltration sont branchés ; duel (trois phases), boss, fins et jingle sont dans `audio.json` mais **sans appel dans le code** (le combat joue `combat.musique`) : prochain lot de code. Rendu : `node tools/audio/rendre_sections.cjs <kh-music-pro> <sortie> art/audio/khm/chapitres/<x>.khm` (boucles) ou `rendre_khm.cjs` (fins, jingle), puis `importer.py --section` / `--jingle`.
+
+**Ce qui manquait (musique : fait ; reste les ambiances)** — prompts dans `tools/audio/a_generer.json` :
 
 - **Musique** : les chapitres 12 à 14 jouent presque tous la musique de la région « capitale », même au
   siège (plaine, brèche, porte du fleuve), dans le palais la nuit (chapitre 13) et aux épilogues.

@@ -146,7 +146,7 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "") 
 	var other := _face(partner) if not partner.is_empty() else DialogueFrame.ahead_of(face, _yaw_of(who))
 	var kind := str(move.plan)
 	var side := DialogueFrame.side_of(face, other, _current_eye())
-	var pose := _insert_pose(object, face) if kind == DialogueCut.INSERT else {}
+	var pose := DialogueLens.insert_pose(place, settings, object, face) if kind == DialogueCut.INSERT else {}
 	if pose.is_empty():
 		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
 		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
@@ -178,7 +178,7 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "") 
 		_glide_t = 0.0
 		if entering:
 			_apply(_from)
-	_set_focus(kind, face)
+	DialogueLens.set_focus(self, camera, settings, kind, face)
 	_set_key(kind, face, shot.oeil as Vector3, side)
 	camera.make_current()
 
@@ -190,19 +190,7 @@ func _unblocked(pose: Dictionary, face: Vector3, kind: String, other: Vector3, s
 
 
 func _ray(from: Vector3, to: Vector3) -> Dictionary:
-	var space := place.get_world_3d().direct_space_state if place.is_inside_tree() else null
-	if space == null:
-		return {}
-	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
-	var skip: Array[RID] = [place.player.get_rid()]
-	var ignored: Array[Node3D] = [place.player]
-	for id: String in bodies:
-		ignored.append((bodies[id] as Dictionary).frame)
-		var body: Variant = (bodies[id] as Dictionary).get("body")
-		if body is CollisionObject3D:
-			skip.append((body as CollisionObject3D).get_rid())
-	query.exclude = skip
-	return _sight.hit(place, from, to, space.intersect_ray(query), ignored)
+	return DialogueLens.ray(place, bodies, _sight, from, to)
 
 
 func _on_finished(_scene_id: String) -> void:
@@ -247,7 +235,7 @@ func _process(delta: float) -> void:
 	if _leaving:
 		_glide_t += delta
 		var k := clampf(_glide_t / maxf(_glide, 0.01), 0.0, 1.0)
-		_apply(_blend(_from, _follow_pose(), k))
+		_apply(DialogueLens.blend(_from, _follow_pose(), k))
 		if k >= 1.0:
 			_end_camera()
 		return
@@ -260,26 +248,11 @@ func _process(delta: float) -> void:
 	if _glide > 0.0:
 		_glide_t += delta
 		var k := clampf(_glide_t / _glide, 0.0, 1.0)
-		_apply(_blend(_from, _to, k), shift * k)
+		_apply(DialogueLens.blend(_from, _to, k), shift * k)
 		if k >= 1.0:
 			_glide = 0.0
 		return
-	_apply(shot, _breath() + shift)
-
-
-func _breath() -> Vector3:
-	if reduced_motion:
-		return Vector3.ZERO
-	var data: Dictionary = settings.get("respiration", {})
-	var amp := float(data.get("amplitude", 0.0))
-	var w := TAU / maxf(float(data.get("periode", 6.0)), 0.1)
-	return Vector3(cos(_time * w * 0.7) * amp, sin(_time * w) * amp, 0.0)
-
-
-static func _blend(a: Dictionary, b: Dictionary, k: float) -> Dictionary:
-	var at := ShotPlan.pose(a.oeil, a.vise, b.oeil, b.vise, k)
-	at["fov"] = lerpf(float(a.fov), float(b.fov), smoothstep(0.0, 1.0, k))
-	return at
+	_apply(shot, DialogueLens.breath(settings, _time, reduced_motion) + shift)
 
 
 func _apply(pose: Dictionary, offset: Vector3 = Vector3.ZERO) -> void:
@@ -311,22 +284,6 @@ func _end_camera() -> void:
 		camera = null
 
 
-## Flou d'arrière-plan des plans serrés, aux niveaux listés dans `flou` (le haut : S24).
-func _set_focus(kind: String, face: Vector3) -> void:
-	var data: Dictionary = settings.get("flou", {})
-	var graphics := get_node_or_null("/root/Graphics")
-	var tier := str(graphics.get("tier")) if graphics != null else ""
-	if not kind in DialogueCut.TIGHT or not tier in (data.get("niveaux", []) as Array):
-		camera.attributes = null
-		return
-	var attrs := CameraAttributesPractical.new()
-	attrs.dof_blur_far_enabled = true
-	attrs.dof_blur_far_distance = camera.global_position.distance_to(face) + float(data.get("derriere", 1.2))
-	attrs.dof_blur_far_transition = float(data.get("fondu", 3.0))
-	attrs.dof_blur_amount = float(data.get("force", 0.06))
-	camera.attributes = attrs
-
-
 ## Lumière latérale des plans serrés (voir [DialogueKey]), aux niveaux listés dans `lumiere`.
 func _set_key(kind: String, face: Vector3, eye: Vector3, side: float) -> void:
 	var data: Dictionary = settings.get("lumiere", {})
@@ -335,17 +292,6 @@ func _set_key(kind: String, face: Vector3, eye: Vector3, side: float) -> void:
 	var graphics := get_node_or_null("/root/Graphics")
 	var tier := str(graphics.get("tier")) if graphics != null else ""
 	_key.show_shot(kind, face, eye, side, tier, reduced_motion)
-
-
-## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
-## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
-func _insert_pose(id: String, face: Vector3) -> Dictionary:
-	var focus := DialogueInsert.focus(place.layout.data.get("props", []), id)
-	if focus.is_empty():
-		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])
-		return {}
-	return DialogueInsert.pose(focus.centre, float(focus.hauteur), face,
-		(settings.get("plans", {}) as Dictionary).get("insert", {}))
 
 
 func _camera_pose() -> Dictionary:
