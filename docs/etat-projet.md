@@ -112,6 +112,7 @@ pour 0,25 m max), main libre avancée au coup 2 (même moignon à l'épaule, run
 (run 50594937059 : seul le pommeau se voit, la lame reste derrière l'avant-bras du garde). Piste restante : changer la caméra
 `sabre_croise` du coup 1 (plus de profil) ou l'angle du garde, et inspecter le bras gauche dans Godot avec fenêtre. Branches d'essai
 `claude/sabre-lame-bras` et `claude/sabre-main-haute`, non fusionnées.
+Sabre, caméra `sabre_croise` de profil [D] (recul 0,9 / côté 3,2, run 50671287126) : lame bien visible au coup 2, figures plus grandes ; coup 1 encore un éclat court ; bras gauche toujours tronqué malgré la main libre déplacée (run 50672526527, essai annulé). Archive `duel_sabre/camera_profil/`.
 
 **Reprise du 19/12 (branche `claude/project-thread-i363ms-2`, source `08e11e81`)** : films natifs muets refaits en CI
 (sabre run 50541924772, masse run 50540421130). Sabre/Frapper : le masquage du torse du garde est **corrigé** aux deux
