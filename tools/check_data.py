@@ -11,6 +11,7 @@ import sys
 
 from check_data_allegeance import check_allegiance
 from check_data_artisanat import check_craft
+from check_data_chaine import check_chain
 from check_data_climat import CLIMATE_MOMENTS, check_climate
 from check_data_json import read_json
 from check_data_maitrise import check_mastery
@@ -320,6 +321,7 @@ def main() -> int:
     check_craft(errors, load, DATA)
     check_world_map(errors, load, DATA)
     check_allegiance(errors, load, DATA)
+    check_chain(errors, load, DATA)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
