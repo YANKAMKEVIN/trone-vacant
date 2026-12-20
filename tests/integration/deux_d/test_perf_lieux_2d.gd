@@ -6,6 +6,7 @@ extends GutTest
 ## tools/mesure_2d.sh). Le détail de chaque lieu est écrit dans build/perf_2d.json.
 
 const REPORT: String = "res://build/perf_2d.json"
+const REPORT_LEAK: String = "res://build/perf_2d_fuite.json"
 
 var _budget: Dictionary = {}
 var _previous_tier: String = ""
@@ -115,6 +116,8 @@ func test_many_place_changes_do_not_leak() -> void:
 	var orphans_after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	gut.p("Après %d changements de lieu : nœuds %d → %d, objets %d → %d, orphelins %d → %d" % [
 		changes, nodes_before, nodes_after, objects_before, objects_after, orphans_before, orphans_after])
+	_write_leak({"changements": changes, "noeuds": nodes_after - nodes_before,
+		"objets": objects_after - objects_before, "orphelins": orphans_after - orphans_before})
 	assert_lte(nodes_after - nodes_before, int(_budget.fuite_noeuds_max), "nœuds laissés par les lieux quittés")
 	assert_lte(objects_after - objects_before, int(_budget.fuite_objets_max), "objets laissés par les lieux quittés")
 	assert_lte(orphans_after - orphans_before, int(_budget.fuite_noeuds_max), "nœuds orphelins")
@@ -133,3 +136,10 @@ func _write(rows: Array[Dictionary]) -> void:
 	if file == null:
 		return
 	file.store_string(JSON.stringify({"niveau": Graphics.tier, "lieux": rows}, "\t"))
+
+
+func _write_leak(data: Dictionary) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://build"))
+	var file := FileAccess.open(REPORT_LEAK, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(data, "\t"))
