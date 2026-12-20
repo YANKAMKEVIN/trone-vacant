@@ -159,14 +159,7 @@ func reaction(active: bool) -> void:
 
 
 func float_text(uid: String, text: String, kind: String = "degats") -> void:
-	var l := UiStyle.label(text, "titre", "combat_chiffre")
-	var colors := {"degats": "IVOIRE", "critique": "OR", "soin": "PV_HAUT", "mot": "IVOIRE_DOUX",
-		"faiblesse": "OR"}
-	l.add_theme_color_override("font_color", UiTokens.color(colors.get(kind, "IVOIRE")))
-	l.add_theme_color_override("font_outline_color", UiTokens.color("NUIT_FORTE"))
-	l.add_theme_constant_override("outline_size", int(UiTokens.size("combat_titre_contour")))
-	if kind == "critique":
-		l.add_theme_font_size_override("font_size", int(UiTokens.font_size("combat_chiffre") * 1.4))
+	var l := BattleFloatLayout.make_label(text, kind)
 	BattleFloatLayout.style_3d(l, kind, stage)
 	_float_layer.add_child(l)
 	var at := float_anchor(stage.head_on_screen(uid, 0.6), l.get_combined_minimum_size(),
@@ -355,46 +348,11 @@ func _plate_top() -> float:
 	return maxf(top, DefenseWindow.cue_bottom()) if _reacting else top
 
 
-## Rectangles de l'interface à l'écran (critère du lot A1 : moins d'un quart de l'écran) : la
-## file, le bandeau, les actions visibles ; le cadre doré du palais n'en est pas (décor).
+## Rectangles de l'interface à l'écran ([BattleHudLayout.footprint]) : la file, le bandeau, les
+## actions visibles ; le cadre doré du palais n'en est pas (décor).
 func footprint() -> Array[Rect2]:
-	var out: Array[Rect2] = [order_bar.get_global_rect(), _card_column.get_global_rect()]
-	if actions.visible:
-		for b: Control in actions.command_buttons() + [actions._defend]:
-			if b.visible and not b.is_queued_for_deletion():
-				out.append(b.get_global_rect())
-	if _speed != null:
-		out.append(_speed.get_global_rect())
-	return out
+	return BattleHudLayout.footprint(self)
 
 
 func _layout() -> void:
-	var m := UiTokens.size("marge_ecran")
-	var band := _card_column.get_combined_minimum_size().y
-	_card_column.position = Vector2(m, size.y - m * 0.5 - band)
-	actions.dock(float(stage.get("actions_anchor")) if "actions_anchor" in stage else 1.0, m)
-	SpearMenu2D.place(self, band, m)
-	CombatUi.reserve_team_strip(self, band, m)
-	# La liste s'arrête sous la barre du haut (vitesse, ou bandeau d'entraînement).
-	var top := UiTokens.size("pratique_bandeau") if practice else m * 0.4 + UiTokens.size("cible_min")
-	actions.list_room = size.y + actions.offset_bottom - top - UiTokens.size("espacement")
-	# À droite des fiches, en bas : au-dessus d'elles, il couvrait les pieds du second combattant.
-	_back.position = Vector2(_card_column.position.x + _card_column.get_combined_minimum_size().x
-		+ UiTokens.size("espacement"), size.y - m - _back.custom_minimum_size.y)
-	order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	order_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	order_bar.offset_top = m * 0.4
-	order_bar.offset_left = 0
-	order_bar.offset_right = 0
-	if order_bar.airy:
-		order_bar.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		order_bar.grow_horizontal = Control.GROW_DIRECTION_END
-		order_bar.position = Vector2(m * 0.5, m * 0.4)
-	prompt.size = Vector2(size.x, 60)
-	prompt.position = Vector2(0, m * 0.4 + UiTokens.size("combat_medaillon_actif") + 12)
-	if _hold != null:
-		_hold.place_at(size.x, prompt.position.y + 56)
-	if _speed != null:
-		_speed.position = Vector2(size.x - m - _speed.custom_minimum_size.x, m * 0.4)
-	_banner.size = Vector2(size.x, 120)
-	_banner.position = Vector2(0, size.y * 0.38)
+	BattleHudLayout.apply(self)
