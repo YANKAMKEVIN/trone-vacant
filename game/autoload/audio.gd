@@ -279,3 +279,25 @@ func _stream(path: String, looping: bool) -> AudioStream:
 			(stream as AudioStreamOggVorbis).loop = looping
 		_streams[key] = stream
 	return _streams[key]
+
+
+## Lecteur d'une couche de boucle du catalogue [param id] (tension de la discrétion), non joué,
+## sur le bus du son, à son volume de catalogue ; null si le son est absent. À l'appelant de
+## le lancer, d'en régler le volume (le volume du catalogue est [method layer_db]) et de le libérer.
+func make_layer(id: String) -> AudioStreamPlayer:
+	var entry := catalog.sound(id)
+	var stream := _stream(catalog.pick_file(id, rng), true)
+	if stream == null:
+		return null
+	var player := AudioStreamPlayer.new()
+	player.name = "Couche_" + id
+	player.stream = stream
+	player.bus = _bus(String(entry.get("bus", "musique")))
+	player.volume_db = -60.0
+	add_child(player)
+	return player
+
+
+## Volume (dB) du son [param id] dans le catalogue.
+func layer_db(id: String) -> float:
+	return float(catalog.sound(id).get("volume_db", 0.0))

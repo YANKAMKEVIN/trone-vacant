@@ -1,7 +1,7 @@
 class_name SoundCues
 extends RefCounted
 ## Quand jouer quel bruitage (`data/audio/declencheurs.json`) : portes des lieux intérieurs, cloche
-## des gardes, sons d'étape de récit. Logique pure : le lecteur est [member sink] (l'autoload `Audio`
+## des gardes, sons d'étape de récit ; un son qui a une légende ([SoundCaptions]) la montre en même temps. Logique pure : le lecteur est [member sink] (l'autoload `Audio`
 ## par défaut ; les tests le remplacent). Un son absent de `audio.json` ne joue rien, sans erreur.
 
 const PATH: String = "res://data/audio/declencheurs.json"
@@ -42,6 +42,7 @@ static func play(id: String, catalog: AudioCatalog = null) -> bool:
 	if id.is_empty():
 		return false
 	if sink.is_valid():
+		SoundCaptions.announce_sound(id)
 		sink.call(id)
 		return true
 	var tree := Engine.get_main_loop() as SceneTree
@@ -52,6 +53,8 @@ static func play(id: String, catalog: AudioCatalog = null) -> bool:
 		catalog = audio.catalog
 	if catalog == null or catalog.sound(id).is_empty():
 		return false
+	# Le sous-titre part avec le son (réglage « Sous-titres », `data/audio/legendes.json`).
+	SoundCaptions.announce_sound(id)
 	audio.play_sound(id)
 	return true
 

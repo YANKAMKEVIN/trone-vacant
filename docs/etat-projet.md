@@ -2,6 +2,15 @@
 
 _Mis à jour le 2026-12-20._
 
+## Tension de discrétion et sous-titres des sons — branche `claude/son-tension-soustitres` (20/12)
+
+**Fait** (détail et [D] dans `docs/tech/son_2d.md`) : couche de tension synthétisée (0 crédit) qui monte par-dessus la
+musique du lieu quand des gardes approchent ou cherchent Kamé (`TensionMix`, `TensionLayer2D`,
+`data/audio/tension.json`), pas des gardes en ronde entendus ; sous-titres des sons importants (cloche, pas de garde,
+porte, sceau, pont-levis, bannière : `data/audio/legendes.json`, FR + EN, `SoundCaptionBar`, réglage « Sous-titres »).
+Tests GUT sans son réel ; validé par la CI seulement (Godot absent), **rien écouté** : à juger sur S24 (montée,
+retombée, volume de la couche, lisibilité des mentions). **Reporté** : barre de sous-titres des sons en 3D.
+
 ## Chaîne des chapitres (20/12, branche `claude/chaine-chapitres`)
 
 `tools/check_data_chaine.py` (dans `check_data.py`, test en CI) : les départs directs des bots forment une histoire continue (dès le chapitre 7, tous les `chapitreK.fini` précédents ; jamais le `.fini` de son propre chapitre ; chaque `chapitreN.fini` est posé par `chapitres.json` ; chaque bot 2D part d'un départ qui existe). Un bot d'un seul tenant reste à faire (reprise d'état entre chapitres). **Bustes manquants** (610 répliques sur 1 469 : Yandé, Mère Aya, Tamo, Bakary, Ekwalla, Tchakounté, Assiatou…) : en attente de l'accord de Kevin pour la dépense Kling (Higgsfield : 0,34 crédit).

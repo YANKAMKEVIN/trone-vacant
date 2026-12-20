@@ -132,6 +132,7 @@ jobs:
       - run: python3 tools/check_audio.py
       - run: python3 -m unittest discover tools/audio -p "test_niveaux.py"
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && python3 -m pip install --quiet --user --break-system-packages numpy && python3 -m unittest discover tools/audio -p "test_synth_manquants.py"
+      - run: python3 -m unittest discover tools/audio -p "test_tension.py"
       # Son des lieux 2D complet, fondus homogènes, liste des sons à générer (docs/tech/son_2d.md).
       - run: python3 tools/audit_son_2d.py
       - run: python3 -m unittest discover tools -p "test_audit_son_2d.py"

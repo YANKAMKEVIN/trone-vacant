@@ -35,6 +35,8 @@ func _ready() -> void:
 	if not options.language.is_empty():
 		I18n.set_language(options.language)
 	Settings.language_changed.connect(_on_language_changed)
+	# Sous-titres des sons importants : ils survivent au changement de lieu (porte du voyage).
+	SoundCaptionBar.attach(self)
 	if options.bot.is_empty() and options.debug_start.is_empty():
 		show_title()
 		return
@@ -214,6 +216,9 @@ func travel(step: Dictionary) -> void:
 	var leaving := place.get_node_or_null("Sons") as PlaceSound2D
 	if leaving != null:
 		leaving.fade_out(UiTokens.duration("fondu_voyage"))
+	var tension := place.get_node_or_null("Tension") as TensionLayer2D
+	if tension != null:
+		tension.fade_out(UiTokens.duration("fondu_voyage"))
 	SoundCues.play_door(from, target, "ouvrir")
 	await _fade(1.0)
 	place.queue_free()

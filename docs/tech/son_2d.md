@@ -135,3 +135,40 @@ son entre deux lieux de plein air) ; **cloche** des gardes qui repèrent Kamé (
 `data/battle/mises_en_scene.json` (le sabre garde `lame`). Nouvelle étape de récit `{"evenement": "son", "id": "…"}`.
 Un son absent du catalogue ne joue rien. Test : `tests/unit/test_sound_cues.gd`. [D] familles de lieux et portée de la cloche,
 à juger à l'oreille.
+
+## Musique de tension en discrétion (20/12, `claude/son-tension-soustitres`)
+
+Quand des gardes approchent ou cherchent Kamé, une couche grave monte **par-dessus** la musique du lieu,
+puis redescend quand ils s'éloignent. **Couche** : `tension_discretion` (`assets/audio/sons/monde/`, 22 s,
+boucle sans couture), synthétisée sans crédit (`tools/audio/synth_tension.py`, rendue par
+`synthese_tension.py`, numpy) : bourdon dissonant (seconde mineure sur la tonique), cœur à 24 battements
+par boucle, cristal aigu qui bat, frottements de métal. Au catalogue (`audio.json`, bus Musique : le réglage
+du joueur la commande), famille de mixage `monde_boucle` (−26 LUFS, `volume_db` −2 posé par
+`mesure_niveaux.py --corriger`), ligne au registre des droits, contrôlée par l'analyse
+(`tools/audio/test_tension.py`, en CI : durée, bouclage, grave dominant, cœur à la période d'un battement).
+**Logique** : `TensionMix` (`core/audio/`, pure) et `TensionLayer2D` (nœud « Tension » de chaque lieu 2D).
+Chaque garde pèse de 0 à `debut_x_vue` × sa portée de vue à 1 à `plein_x_vue` × sa portée (smoothstep) ;
+Kamé dans son regard = 1 ; un poste qui a perdu Kamé (répit) garde `plancher_recherche` ; la couche suit le
+garde le plus pressant, monte en `montee_s`, retombe en `descente_s`, volume = niveau^`courbe`, arrêtée sous
+`seuil_silence` ; Kamé caché ou voilé ×`cache_facteur`. Gardes lus : ronde du passage discret
+(`StealthField2D`) et postes visibles (`GuardPosts2D`) ; la couche se tait pendant un combat et un récit.
+Au voyage, elle s'éteint pendant le voile (`boot_2d.gd`, comme `PlaceSound2D`). Tous les réglages sont
+dans `data/audio/tension.json` [D]. Tests : `test_tension_mix.gd`, `test_tension_2d.gd` (aucun son réel).
+**Pas des gardes** : un garde en ronde qui marche à moins de `pas_garde_m` de Kamé fait entendre le pas du
+sol du lieu à la cadence `pas_intervalle_s`, d'autant plus fort qu'il est proche (jusqu'à `pas_gain_db` plus
+bas à la limite), et déclenche la légende « pas_garde ». Les postes (immobiles) n'en font pas.
+
+## Sous-titres des sons importants (20/12)
+
+Réglage « Sous-titres » existant (désormais « répliques en marchant et sons importants ») : une courte
+mention `(La cloche d'alerte sonne)` en haut au centre, panneau NUIT à filet LAITON, texte 24 px (bible
+UI/UX), fondu de 0,2 s (aucun fondu avec « mouvements réduits »), jamais de toucher, deux mentions au plus à
+la fois. **Données** : `data/audio/legendes.json` (légendes : texte, durée, délai de grâce ; `sons` : son du
+catalogue → légende), textes FR + EN (`data/i18n/en/audio/legendes.json`). `SoundCues.play` annonce la
+légende en même temps que le son (cloche d'alerte, porte qui s'ouvre ou se referme au voyage, sceau,
+pont-levis, bannière plantée) ; `pas_garde` vient de `TensionLayer2D`. `SoundCaptionBar` (`game/ui/`) est
+attachée à `Boot2D` (elle survit au changement de lieu, sous le voile) ; la 3D n'a pas encore sa barre
+(la donnée est prête, `SoundCaptions.sink` vide : rien ne s'affiche). Tests : `test_sound_captions.gd`,
+`test_tension_2d.gd`.
+Rien de tout cela n'a été écouté ni joué sur téléphone (Godot absent) : validé par la CI seulement ; niveaux,
+seuils et durées [D] à juger sur le S24.

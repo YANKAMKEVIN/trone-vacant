@@ -1,0 +1,24 @@
+{
+  "_doc": "Sous-titres des sons importants (accessibilité ; réglage « Sous-titres » des Réglages, comme les répliques en marchant) : une courte mention à l'écran, en haut au centre, quand un son qui compte pour comprendre la scène se joue et qu'on pourrait ne pas l'entendre. « sons » : bruitage du catalogue (audio.json) → légende ; SoundCues.play l'annonce au moment où il sonne. « legendes » : texte, durée d'affichage (s) et délai de grâce (s) avant de pouvoir répéter la même légende ; « pas_garde » est annoncée par la discrétion (TensionLayer2D), pas par un son du catalogue. « max » : légendes à l'écran en même temps. Valeurs [D].",
+  "max": 2,
+  "fondu_s": 0.2,
+  "legendes": {
+    "alerte": {"texte": "La cloche d'alerte sonne", "duree": 3.0, "grace": 3.0},
+    "pas_garde": {"texte": "Des pas de garde se rapprochent", "duree": 2.4, "grace": 6.0},
+    "porte_ouvre": {"texte": "Une porte s'ouvre", "duree": 2.2, "grace": 1.5},
+    "porte_ferme": {"texte": "Une porte se referme", "duree": 2.0, "grace": 1.5},
+    "sceau": {"texte": "Le sceau s'ouvre dans un éclat", "duree": 3.0, "grace": 2.0},
+    "pont_levis": {"texte": "Le pont-levis s'abat", "duree": 3.0, "grace": 2.0},
+    "banniere": {"texte": "Une bannière est plantée", "duree": 2.4, "grace": 2.0}
+  },
+  "sons": {
+    "cloche_alerte": "alerte",
+    "porte_bois_ouvrir": "porte_ouvre",
+    "porte_pierre_grande": "porte_ouvre",
+    "porte_bois_fermer": "porte_ferme",
+    "scelle_ouvre": "sceau",
+    "sort_glace_ou_sceau": "sceau",
+    "pont_levis": "pont_levis",
+    "banniere_plantee": "banniere"
+  }
+}

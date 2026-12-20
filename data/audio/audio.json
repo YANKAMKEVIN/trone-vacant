@@ -95,7 +95,8 @@
     "coup_bouclier": {"fichiers": ["res://assets/audio/sons/combat/coup_bouclier.ogg"], "bus": "effets", "volume_db": 0.5, "hauteur": 0.05},
     "fleche_passe": {"fichiers": ["res://assets/audio/sons/combat/fleche_passe.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
     "sort_glace_ou_sceau": {"fichiers": ["res://assets/audio/sons/combat/sort_glace_ou_sceau.ogg"], "bus": "effets", "volume_db": -6.5, "hauteur": 0.03},
-    "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": 3.0, "boucle": true, "portee_m": 9.0}
+    "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": 3.0, "boucle": true, "portee_m": 9.0},
+    "tension_discretion": {"fichiers": ["res://assets/audio/sons/monde/tension_discretion.ogg"], "bus": "musique", "volume_db": -2.0, "boucle": true}
   },
   "lieux": {
     "salle_du_trone": {"musique": "salle_du_trone", "pas": "pas_marbre"},
