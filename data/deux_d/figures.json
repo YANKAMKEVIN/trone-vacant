@@ -2,7 +2,7 @@
   "_doc": "Personnages peints du Trône vacant 2D (DA « peint HD », choix de Kevin du 12 décembre). Une planche par personnage : 4 lignes (bas, gauche, droite, haut) × 4 colonnes (passage, pas gauche, passage, pas droit), pieds sur la même ligne, fond transparent (recette Pokemake). « hauteur_m » : taille réelle du personnage, qui fixe sa taille à l'écran par l'échelle de la carte. Les identifiants sont ceux du récit et de data/personnages/ages.json (kame / kame_adulte). Sans planche, le jeu pose une silhouette neutre : jamais montrée à Kevin pour juger le rendu (règle 10).",
   "voix": {"soldat_lance": "garde_essomba"},
   "images_par_seconde": 8,
-  "masquees": ["soldat_lance"],
+  "masquees": [],
   "figures": {
     "colosse_fer": {"planche": "res://assets/deux_d/figures/colosse_fer.webp", "hauteur_m": 3.2, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/colosse_fer_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.949}}},
     "treuil": {"planche": "res://assets/deux_d/figures/treuil.webp", "hauteur_m": 1.4, "colonnes": 1, "combat": {"*": {"planche": "res://assets/deux_d/figures/treuil_combat.webp", "colonnes": 6, "gestes": {"garde": 0, "elan": 1, "frappe": 2, "parade": 3, "touche": 4, "victoire": 5}, "part_corps": 0.918}}},
@@ -251,6 +251,7 @@
         }
       }
     },
+    "soldat_lance": {"planche": "res://assets/deux_d/figures/garde_essomba.webp", "hauteur_m": 1.75, "arret": {"gauche": 2, "droite": 2}},
     "garde_essomba": {
       "planche": "res://assets/deux_d/figures/garde_essomba.webp",
       "hauteur_m": 1.75,
@@ -310,21 +311,13 @@
         }
       }
     },
-    "essomba": {
-      "planche": "res://assets/deux_d/figures/essomba.webp"
-    },
+    "essomba": {"planche": "res://assets/deux_d/figures/essomba.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "ndoumbe": {
       "planche": "res://assets/deux_d/figures/ndoumbe.webp"
     },
-    "awa": {
-      "planche": "res://assets/deux_d/figures/awa.webp"
-    },
-    "yao": {
-      "planche": "res://assets/deux_d/figures/yao.webp"
-    },
-    "koffi": {
-      "planche": "res://assets/deux_d/figures/koffi.webp"
-    },
+    "awa": {"planche": "res://assets/deux_d/figures/awa.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "yao": {"planche": "res://assets/deux_d/figures/yao.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
+    "koffi": {"planche": "res://assets/deux_d/figures/koffi.webp", "colonnes": 5, "marche": [1, 2, 3, 4], "arret": {"bas": 0, "gauche": 0, "droite": 0, "haut": 0}, "grand_pas": 1},
     "kouassi": {
       "planche": "res://assets/deux_d/figures/kouassi.webp"
     },
