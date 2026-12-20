@@ -78,3 +78,24 @@ func test_mace_and_spear_have_their_own_sound() -> void:
 		assert_false(catalog.sound(pair[1]).is_empty())
 	var sabre := staging.plan_for("frapper_sabre", battle.technique("frapper_sabre"))
 	assert_eq(str(sabre["son_impact"]), "lame", "le sabre garde la lame")
+
+
+## Sons faits par synthèse (20/12) : chaque déclencheur direct existe dans les données, le son est au catalogue.
+func test_synthesised_cues_are_wired_and_in_the_catalog() -> void:
+	var catalog := AudioCatalog.load_default()
+	for pair: Array in [["ch14_02_plaine", "pont_levis"], ["ch12_01_camp", "banniere_plantee"],
+			["ch13_04_chambre", "sort_glace_ou_sceau"]]:
+		var steps: Array = DataFile.load_dict("res://data/recit/scenes/%s.json" % pair[0]).get("etapes", [])
+		assert_true(steps.has({"evenement": "son", "id": pair[1]}), "%s joue %s" % pair)
+		assert_false(catalog.sound(pair[1]).is_empty(), pair[1])
+
+
+func test_siege_arrows_and_shields_have_their_own_sound() -> void:
+	var catalog := AudioCatalog.load_default()
+	var staging := BattleStaging.shared()
+	var battle := BattleCatalog.shared()
+	for pair: Array in [["fleche_fleuve", "fleche_passe"], ["volee_fleuve", "fleche_passe"],
+			["lever_bouclier", "coup_bouclier"], ["bouclier_allie", "coup_bouclier"]]:
+		var plan := staging.plan_for(pair[0], battle.technique(pair[0]))
+		assert_eq(str(plan["son_impact"]), pair[1], pair[0])
+		assert_false(catalog.sound(pair[1]).is_empty(), pair[1])
