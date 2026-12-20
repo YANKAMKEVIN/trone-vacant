@@ -42,6 +42,10 @@
       "cinematique": false
     },
     {
+      "evenement": "son",
+      "id": "cloche_alerte"
+    },
+    {
       "evenement": "bataille",
       "jusqu_a": 40.0
     },

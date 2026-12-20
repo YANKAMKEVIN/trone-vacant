@@ -214,6 +214,7 @@ func travel(step: Dictionary) -> void:
 	var leaving := place.get_node_or_null("Sons") as PlaceSound2D
 	if leaving != null:
 		leaving.fade_out(UiTokens.duration("fondu_voyage"))
+	SoundCues.play_door(from, target, "ouvrir")
 	await _fade(1.0)
 	place.queue_free()
 	remove_child(place)
@@ -222,6 +223,7 @@ func travel(step: Dictionary) -> void:
 		menu_layer.set_place(place)
 	Saves.save_now()
 	await _reveal()
+	SoundCues.play_door(from, target, "fermer")
 	traveling = false
 
 

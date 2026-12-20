@@ -143,6 +143,7 @@ func alert(id: String) -> void:
 	if g.is_empty() or not visible:
 		return
 	var calm := Settings.values.switch("mouvements_reduits")
+	SoundCues.play(SoundCues.guard_alert(place.layout.id))
 	for body: Figure2D in g["figures"]:
 		AlertMark2D.over(body, calm)
 	VisionFan2D.paint(g["cone"] as Polygon2D, ALERT_ALPHA)
