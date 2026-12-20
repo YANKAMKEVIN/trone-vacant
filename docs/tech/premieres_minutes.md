@@ -92,3 +92,27 @@ Gestes SAUTER/GRIMPER et nage, aide « appui long = historique » sur le panneau
 mode histoire et manette attendent l'avis de Kevin.
 **À valider sur le S24** avec le prochain lot joué : lisibles, bien placées, jamais gênantes,
 disparaissent au bon moment.
+
+## Aides des mécaniques d'après le prologue (20 décembre 2026, point 40)
+
+Même coach, mêmes règles (une seule fois, à la première occasion, jamais bloquante, coupée par
+« Aides à l'écran ») ; l'acquis reste `aide.<id>` dans les drapeaux de la partie : **aucun champ de
+sauvegarde neuf**, une ancienne partie voit simplement l'aide une fois. Conditions, délais et
+textes [D], dans `data/tutoriel/aides.json` (anglais dans `data/i18n/en/tutoriel/`).
+
+| Aide | Moment (`si`, `quand`) | Acquise quand |
+|---|---|---|
+| `carte` | `voyage.carte` (camp de l'Aube), 4 s ; ancre : menu | écran Carte ouvert |
+| `partir` | bouton PARTIR (table de la carte) | PARTIR pris |
+| `bannieres` | `ch12.etape=rallier`, 6 s | lue (9 s) |
+| `voile` | bouton VOILE (`deblocage.voie.voile`) | VOILE pris |
+| `conseil` | bouton OUVRIR de la tente (`chapitre13.fini & !ch14.etape`) | conseil ouvert |
+| `bataille` | `ch14.etape=plaine`, 3 s | lue |
+| `bestiaire` | `chapitre1.fini`, 30 s ; ancre : menu | Bestiaire ouvert |
+| `chroniques` | `prologue.fini`, 60 s ; ancre : menu | Chroniques ouvertes |
+| `photo` | `chapitre3.fini`, 30 s ; ancre : menu | Photo ouverte |
+
+Les écrans du menu s'apprennent en les ouvrant (`TutorialCoach.SCREENS`, `entry_opened`). Non couvertes
+(déjà annoncées ailleurs) : déblocages de combat (notification « progres » + entraînement), terrains
+de combat (crue, Nuit glacée, Feu de berger : bannières de combat), artisanat/foyer/forge/Serments (lot 2).
+Test : `tests/unit/test_coach_mecaniques.gd` (une aide = un test : paraît, acquise, ne revient pas, relance).

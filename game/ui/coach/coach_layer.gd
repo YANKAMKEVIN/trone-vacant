@@ -70,10 +70,11 @@ func _on_menu_opened() -> void:
 	_apply(coach.step(0.0, {"occupe": true}))
 
 
-## Un écran du menu s'ouvre : les Serments apprennent l'Allégeance.
+## Un écran du menu s'ouvre : les Serments apprennent l'Allégeance, la Carte, le Bestiaire, les
+## Chroniques et la Photo leur propre aide.
 func _on_entry_opened(id: String) -> void:
-	if id == "serments":
-		coach.observe("serments")
+	if TutorialCoach.SCREENS.has(id):
+		coach.observe(id)
 
 
 func _process(delta: float) -> void:
