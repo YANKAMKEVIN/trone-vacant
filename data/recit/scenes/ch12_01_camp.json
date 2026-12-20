@@ -23,6 +23,10 @@
       "texte": "Qu'il vienne. Il trouvera des bannières."
     },
     {
+      "evenement": "son",
+      "id": "banniere_plantee"
+    },
+    {
       "dit": "sika",
       "texte": "Avant les bannières, il y a des gens. Mère Aya, d'abord. Je lui dois une conversation."
     },

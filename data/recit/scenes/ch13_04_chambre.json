@@ -11,6 +11,10 @@
       "texte": "(Les deux moitiés de la clé s'emboîtent dans la porte. Les glyphes s'allument l'un après l'autre, turquoise et or, jusqu'au plafond.)"
     },
     {
+      "evenement": "son",
+      "id": "sort_glace_ou_sceau"
+    },
+    {
       "dit": "awa",
       "texte": "Tout le palais vient de se réveiller. Il faudra faire vite."
     },

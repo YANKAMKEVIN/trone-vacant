@@ -66,6 +66,18 @@ func test_every_painted_place_is_heard() -> void:
 			assert_true((AmbienceMix.data().boucles as Dictionary).has(str(point.boucle)), "%s : %s" % [id, point.boucle])
 
 
+## Pas et ambiances faits par synthèse (20/12) : chaque sol a ses quatre variantes, chaque lieu cité les entend.
+func test_synthesised_grounds_and_loops_are_heard() -> void:
+	for sol in ["pas_eau", "pas_pierre", "pas_metal", "pas_boue", "pas_sable"]:
+		assert_eq((Audio.catalog.sound(sol).get("fichiers", []) as Array).size(), 4, sol)
+	for pair: Array in [["gue_deux_rives", "pas_eau"], ["geoles_palais", "pas_pierre"], ["grand_fourneau", "pas_metal"],
+			["digue_kossa", "pas_boue"], ["salines", "pas_sable"]]:
+		assert_eq(PlaceSound2D.entry(pair[0]).get("pas"), pair[1], pair[0])
+	for pair: Array in [["plaine_siege", 1], ["geoles_palais", 1], ["chambre_scellee", 2], ["porte_fleuve", 2]]:
+		var loops := _sounds(_place(pair[0])).find_children("Eau_*", "AudioStreamPlayer2D", false, false)
+		assert_eq(loops.size(), pair[1], "boucles posées dans %s" % pair[0])
+
+
 ## Enregistrement du 14/12 : les coups, la musique et les ambiances ajoutés saturaient la sortie.
 func test_master_output_is_limited() -> void:
 	var limiter := AudioServer.get_bus_effect(0, 0) as AudioEffectHardLimiter

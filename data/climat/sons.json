@@ -33,6 +33,36 @@
       "volume_db": -6.5,
       "invite": "Wide river flowing steadily, deep water current, seamless loop"
     },
+    "amb_foule_bataille": {
+      "fichier": "res://assets/audio/ambiance/amb_foule_bataille.ogg",
+      "volume_db": -8.0,
+      "synthese": true,
+      "invite": "Distant battlefield ambience (synthèse maison) : vent, murmure de foule, cris étouffés, fers qui s'entrechoquent au loin, tambours de guerre à 72 pulsations ; boucle sans couture"
+    },
+    "amb_cachot": {
+      "fichier": "res://assets/audio/ambiance/amb_cachot.ogg",
+      "volume_db": -8.0,
+      "synthese": true,
+      "invite": "Stone dungeon room tone (synthèse maison) : grondement sourd, gouttes lentes dans l'écho, chaîne qui bouge au loin ; boucle sans couture"
+    },
+    "amb_nuit_palais": {
+      "fichier": "res://assets/audio/ambiance/amb_nuit_palais.ogg",
+      "volume_db": -8.0,
+      "synthese": true,
+      "invite": "Sleeping palace at night (synthèse maison) : air très calme, ronflement grave de la technologie ancienne, une garde qui passe au loin ; boucle sans couture"
+    },
+    "amb_hum_ancien": {
+      "fichier": "res://assets/audio/ambiance/amb_hum_ancien.ogg",
+      "volume_db": -8.0,
+      "synthese": true,
+      "invite": "Ancient crystalline hum (synthèse maison) : fondamentale grave, partiels qui pulsent, étincelles de cristal qui battent ; boucle sans couture"
+    },
+    "amb_chaine_treuil": {
+      "fichier": "res://assets/audio/ambiance/amb_chaine_treuil.ogg",
+      "volume_db": -8.0,
+      "synthese": true,
+      "invite": "Chain and winch over a river (synthèse maison) : fleuve, treuil à cliquet (un cran par demi-seconde), chaîne qui grince sous la tension ; boucle sans couture"
+    },
     "source": {
       "fichier": "res://assets/audio/ambiance/source.ogg",
       "volume_db": -8.0,
