@@ -167,7 +167,8 @@ func resume() -> void:
 		_next()
 
 
-func _resume_later() -> void:
+## Reprend la scène à la prochaine image, après un point de reprise (utilisé par [StoryEventRouter]).
+func resume_later() -> void:
 	runner.checkpoint_after_event()
 	resume.call_deferred()
 
@@ -216,73 +217,7 @@ func _present(step: Dictionary) -> void:
 			_wait = float(step["attendre"])
 		"evenement":
 			_waiting_event = true
-			_on_event(str(step["evenement"]), step)
-
-
-## Étape « evenement » : « titre » (titre du jeu), « combat » ([StoryBattle]), « carton »
-## ([StoryCard]), « motion » (data/cinematiques/, [CinematicGate]), « foyer » (PV rendus : [Hearth]),
-## « reve » ([StoryDream]), « niveau » (le saut de 7 ans) ; « rejoint », « quitte », « experience »
-## ([PartyEvents]) ; « acte », « indice », « serment », « choix_frere » ([ProvinceEvents]) ; « son »
-## ([SoundCues]) ; les autres vont à qui s'y branche (« feu », « forge »), sinon la scène reprend.
-func _on_event(event: String, step: Dictionary) -> void:
-	if event == "titre":
-		title.show_place(I18n.t(GAME_TITLE), "")
-		resume()
-		return
-	if event == "combat":
-		combat.start(step)
-		return
-	if event == "son":
-		SoundCues.play(str(step.get("id", "")))
-		_resume_later()
-		return
-	if event == "carton":
-		await card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)))
-		resume()
-		return
-	if event == "motion":
-		await CinematicGate.play(self, MotionReel.load_reel(str(step.get("id", ""))))
-		resume()
-		return
-	if event == "foyer":
-		Hearth.rest(host.state)
-		_resume_later()
-		return
-	if event == "reve":
-		_dream(step)
-		return
-	if event == "niveau":
-		PartyProgress.new().raise_to(host.state.party, int(step.get("niveau", 1)))
-		_resume_later()
-		return
-	if ProvinceEvents.handles(event):
-		ProvinceEvents.apply(host.state.flags, event, step)
-		_resume_later()
-		return
-	if ArmyEvents.handles(event):
-		ArmyEvents.apply(host.state, event, step)
-		_resume_later()
-		return
-	if PartyEvents.handles(event):
-		PartyEvents.apply(host.state.party, event, step)
-		_resume_later()
-		return
-	if story_event.get_connections().is_empty():
-		push_warning("Événement « %s » sans mise en scène : la scène reprend." % event)
-		_resume_later()
-		return
-	story_event.emit(event, step)
-
-
-## Rêve partagé ou fragment de mémoire ([StoryDream]) ; un fragment pose `fragment.<n>`.
-func _dream(step: Dictionary) -> void:
-	var voice := str(step.get("voix", ""))
-	if not voice.is_empty():
-		voice = str((catalog.characters.get(voice, {}) as Dictionary).get("nom", voice))
-	await dream.play(step.get("lignes", []), voice)
-	if step.has("fragment"):
-		host.state.flags["fragment.%d" % int(step["fragment"])] = true
-	resume()
+			StoryEventRouter.route(self, str(step["evenement"]), step)
 
 
 func _end(save: bool = true) -> void:
