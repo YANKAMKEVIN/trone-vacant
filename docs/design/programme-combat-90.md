@@ -43,7 +43,7 @@ de progression, coûts et conséquences narratives restent explicites dans les d
 | Cercle de lance | Éventail, quatre vrais trajets, un coût/contact, film relu | Autres groupes et configurations |
 | Garde lointaine | Corps/poussées, deux rangs couverts, front géométriquement régulier | Front au contact et extinction relus ; autres contextes/progression à décliner |
 | Sabre, Frapper | Deux coupes/timings réels, UI aérée relue | Masquage corrigé (film 19/12) ; lame du coup 1 et bras gauche du coup 2 à reprendre |
-| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Fer sombre et mat (20/12), poids lisible hors éclat de réussite ; reste Frapper raide, puis effets |
+| Masse, trois gestes | Prises120Hz, contacts, coûts, six actions×1/×2, cadrages | Fer sombre et mat (20/12), poids lisible hors éclat de réussite ; Frapper penché dans le coup (gain modeste, bras encore tendu), puis effets |
 | Serment du ciel | Prototype isolé, phases complètes et raccords de garde relus | Intégration de campagne et progression non décidées |
 
 Les armes jouables du lot actuel sont **lance, sabre et masse**. La hache citée au point04
