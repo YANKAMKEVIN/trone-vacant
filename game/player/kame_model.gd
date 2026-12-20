@@ -72,7 +72,7 @@ func _ready() -> void:
 	player.set_meta("figure_originale", look_id)
 	tissues = SecondaryMotion.attach(skeleton, model, look_id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, look_id) > 0
-	tree = _build_tree()
+	tree = KameTree.build(player, loco)
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).
 	player.get_parent().add_child(tree)
@@ -212,48 +212,13 @@ func crouch(amount: float) -> void:
 ## clair l'entoure) ; [param lean] : penché en avant (pose de remplacement, sans clip).
 func glide(amount: float, lean: bool = true) -> void:
 	if amount > 0.0 and _wind == null:
-		_wind = _make_wind()
+		_wind = GlideWind.make()
 		add_child(_wind)
 	if _wind != null:
 		_wind.emitting = amount > 0.3
 	if not lean or (amount <= 0.0 and _pivot.rotation.x == pitch):
 		return
 	_pivot.rotation.x = pitch - amount * 0.6
-
-
-## Voile de vent : 24 traits clairs qui filent autour du corps (particules CPU, sans ombre).
-func _make_wind() -> CPUParticles3D:
-	var wind := CPUParticles3D.new()
-	wind.name = "SouffleAlma"
-	wind.amount = 24
-	wind.lifetime = 0.6
-	wind.emitting = false
-	wind.position = Vector3(0, 0.75, 0)
-	wind.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	wind.emission_sphere_radius = 0.6
-	wind.direction = Vector3(0, 0.2, 1)  # vers l'arrière du corps (il regarde vers −z)
-	wind.spread = 12.0
-	wind.gravity = Vector3.ZERO
-	wind.initial_velocity_min = 2.5
-	wind.initial_velocity_max = 4.0
-	wind.local_coords = false
-	var streak := QuadMesh.new()
-	streak.size = Vector2(0.025, 0.35)
-	var look := StandardMaterial3D.new()
-	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	look.albedo_color = Color(0.9, 0.97, 1.0, 0.45)
-	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	look.vertex_color_use_as_albedo = true
-	streak.material = look
-	wind.mesh = streak
-	var fade := Gradient.new()
-	fade.set_color(0, Color(1, 1, 1, 0.0))
-	fade.add_point(0.3, Color(1, 1, 1, 1.0))
-	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0.0))
-	wind.color_ramp = fade
-	wind.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return wind
 
 
 ## Joue une fois le geste de combat [param usage] (« frappe_lance »…) ; rend sa durée en
@@ -306,73 +271,6 @@ func set_battle_guard(usage: String) -> void:
 func living_guard(usage: String) -> bool:
 	var clip := BattleGuardPose.prepare(usage, player, skeleton)
 	return not clip.is_empty() and bool(player.get_animation(clip).get_meta("garde_vivante", false))
-
-
-func _build_tree() -> AnimationTree:
-	# Repos, marche et course bouclent, comme dans CharacterModel : sans import réglé à la main
-	# (Sika, les adultes), le repos s'arrêtait figé au bout d'un cycle.
-	for clip: String in [loco.clips.idle, loco.clips.walk, loco.clips.run]:
-		if player.has_animation(clip):
-			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-	var root := AnimationNodeBlendTree.new()
-	var nodes := {
-		"idle": _clip(loco.clips.idle), "walk": _clip(loco.clips.walk),
-		"run_clip": _clip(loco.clips.run), "seek_walk": AnimationNodeTimeSeek.new(),
-		"seek_run": AnimationNodeTimeSeek.new(), "run": AnimationNodeBlend2.new(),
-		"move": AnimationNodeBlend2.new(), "gest_clip": _clip(""),
-		"seek_gest": AnimationNodeTimeSeek.new(), "gest": AnimationNodeBlend2.new(),
-		"swim_clip": _clip(""), "seek_swim": AnimationNodeTimeSeek.new(),
-		"tread_clip": _clip(""), "seek_tread": AnimationNodeTimeSeek.new(),
-		"swim_mix": AnimationNodeBlend2.new(), "water": AnimationNodeBlend2.new(),
-	}
-	for key: String in nodes:
-		root.add_node(key, nodes[key])
-	root.connect_node("seek_walk", 0, "walk")
-	root.connect_node("seek_run", 0, "run_clip")
-	root.connect_node("run", 0, "seek_walk")
-	root.connect_node("run", 1, "seek_run")
-	root.connect_node("move", 0, "idle")
-	root.connect_node("move", 1, "run")
-	# Clip d'exploration (geste, arrêt, demi-tour) mêlé au déplacement ([ExplorationClips]).
-	root.connect_node("seek_gest", 0, "gest_clip")
-	root.connect_node("gest", 0, "move")
-	root.connect_node("gest", 1, "seek_gest")
-	# Nage : sur place ↔ nage selon l'élan, par-dessus le reste ([method swim]).
-	root.connect_node("seek_swim", 0, "swim_clip")
-	root.connect_node("seek_tread", 0, "tread_clip")
-	root.connect_node("swim_mix", 0, "seek_tread")
-	root.connect_node("swim_mix", 1, "seek_swim")
-	root.connect_node("water", 0, "gest")
-	root.connect_node("water", 1, "swim_mix")
-	root.add_node("guard_clip", _clip(""))
-	root.add_node("guard_seek", AnimationNodeTimeSeek.new())
-	root.add_node("guard_rate", AnimationNodeTimeScale.new())
-	root.connect_node("guard_seek", 0, "guard_clip")
-	root.connect_node("guard_rate", 0, "guard_seek")
-	root.add_node("guard", AnimationNodeBlend2.new())
-	root.connect_node("guard", 0, "water")
-	root.connect_node("guard", 1, "guard_rate")
-	# Geste de combat joué une fois par-dessus (lot A2, [CombatClips]).
-	root.add_node("combat_clip", _clip(""))
-	root.add_node("combat_rate", AnimationNodeTimeScale.new())
-	root.connect_node("combat_rate", 0, "combat_clip")
-	var shot := AnimationNodeOneShot.new()
-	shot.fadein_time = 0.08
-	shot.fadeout_time = 0.18
-	root.add_node("combat", shot)
-	root.connect_node("combat", 0, "guard")
-	root.connect_node("combat", 1, "combat_rate")
-	root.connect_node("output", 0, "combat")
-	var result := AnimationTree.new()
-	result.name = "Animations"
-	result.tree_root = root
-	return result
-
-
-func _clip(clip_name: String) -> AnimationNodeAnimation:
-	var node := AnimationNodeAnimation.new()
-	node.animation = clip_name
-	return node
 
 
 func combat_impact(usage: String) -> float:

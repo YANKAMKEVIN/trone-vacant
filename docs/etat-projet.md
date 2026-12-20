@@ -18,8 +18,7 @@ sans boucle d'eau corrigés ; ambiance, feux et eaux du lieu quitté s'éteignen
 (2 018 couverts) ; `docs/boutique.md` (FR/EN). **Sons (20/12, accord de Kevin)** : 7 bruitages générés (Higgsfield, 3,5 crédits ; il en reste 0,85) et
 posés dans `audio.json` (famille de mixage `objets` ; portes, cloche, sceau, masse, lance) et **branchés par la
 donnée** (`data/audio/declencheurs.json`, `SoundCues`, branche `claude/2d-sons-branches` : portes au voyage, cloche des
-gardes et du siège, sceau de la chambre scellée, masse et lance en combat ; `test_sound_cues.gd`), validés par la CI seulement, pas écoutés. Il reste 23 sons et musiques à produire (`tools/audio/a_generer.json`,
-~8 crédits à recharger pour les bruitages et ambiances ; musiques dans KH Music Pro).
+gardes et du siège, sceau de la chambre scellée, masse et lance en combat ; `test_sound_cues.gd`), validés par la CI seulement, pas écoutés. **Musiques des chapitres 12 à 14 (20/12, KH Music Pro, 0 crédit)** : siège jour/nuit, infiltration, duel d'Essomba (3 phases), boss du siège, trois fins, jingle de chapitre ; projets `art/audio/khm/chapitres/`, rendus sans écran, mesurés (`check_audio` vert), pas écoutés. Branchés par `audio.json` : siège (plaine = jour, brèche et porte du fleuve = nuit [D]) et infiltration (couloir, chambre, geôles). **Pas encore câblés** (code) : duel/boss (`combat.musiques_de_combat`, le combat joue encore `combat`), fins et jingle. Il reste 15 bruitages et ambiances (`tools/audio/a_generer.json`, ~8 crédits à recharger).
 Reporté : voyage 3D qui coupe encore l'ambiance net ; fiches de référence `fiches_2d/` sans ligne de droits.
 
 
@@ -37,7 +36,7 @@ couverture de lignes) ; `tools/ci/bot_journal.sh` : chaque bot garde son journal
 `check_data.py` coupé (climat → `check_data_climat.py`), `test_combat_2d.gd` coupé (armes → `_armes`),
 `check_size.py --proches` liste les fichiers à moins de 15 lignes de la limite.
 **Reste** : plafonds `deux_d` [D] larges au départ, à resserrer à 1,5 × le pire lieu après le premier run
-de CI ; les 6 fichiers de combat restants (`battle_stage`, `battle_scene`, `battle.gd`…) à 389-400 lignes à découper (fait : `battle_fx` → `BattleFxShapes`, `battle_director` → `BattleStrikes`, `battle_hud` → `BattleHudLayout`) ;
+de CI ; fichiers découpés : `story_director` → `StoryEventRouter`, `dialogue_staging` → `DialogueLens`, `kame_model` → `KameTree` + `GlideWind`, `battle_fx` → `BattleFxShapes`, `battle_director` → `BattleStrikes`, `battle_hud` → `BattleHudLayout` ; restent `battle_stage`, `battle_scene`, `battle.gd` (lot 3) ;
 le temps d'image réel se mesure toujours sur téléphone (`tools/mesure_2d.sh`).
 
 ## Robustesse de la sauvegarde 2D — branche `claude/2d-sauvegarde-robustesse` (19/12)

@@ -4,7 +4,7 @@ Liste établie le 2026-12-19 après la fusion des chapitres 12 à 14 (PR 316, 33
 
 ## Personnages et art
 1. **[fait, visages carrés]** Visages (`personnages`) peints pour les 4, découpés des planches ; restent les grands bustes à expressions. Grands bustes de dialogue pour Ebongué, Ngono, Issa et la fille de la sage-femme.
-2. Planches de marche pour Essomba, Awa, Koffi et Yao (encore fixes).
+2. **[fait]** Planches de marche d'Essomba, Awa, Koffi et Yao (Kling, identité gardée depuis leurs anciennes planches). Soldat à lance de Kossa : modèle de garde.
 2b. **[fait]** Peints avec Kling (PR suivante) ; **[trouvé au point 16]** 13 acteurs des chapitres 3 à 6 n'avaient aucune planche (silhouette bleue) : assiatou, bile, cheffe_kossa, enfant_kelenga, femme_puits, kadi, lamine, massamba, nene, owona, pelerin, tiemoko, veilleuse (+ soldat_lance, masqué : modèle de garde à choisir). Les 13 sont peints. Test `test_every_story_actor_is_painted_or_masked` sur tous les chapitres.
 3. Passe de cohérence de style sur les 4 planches Kling (proportions, lumière, liseré).
 4. Poses de combat et de coups reçus pour les personnages récents.
@@ -18,7 +18,7 @@ Liste établie le 2026-12-19 après la fusion des chapitres 12 à 14 (PR 316, 33
 12. Audit des icônes d'objets, techniques et états de combat (manquantes ou provisoires).
 
 ## Parcours et contenu
-13. Bot 2D qui joue toute l'histoire d'un seul tenant, en CI de nuit.
+13. **[couvert par segments]** La CI joue chaque chapitre (prologue à 14) avec un bot ; un enchaînement d'un seul tenant demanderait un moteur de reprise d'état entre chapitres.
 14. Bots pour toutes les voies des chapitres 5, 7, 9 et 10.
 15. Test de chaque quête secondaire jusqu'à sa récompense.
 16. Chaque PNJ nommé dans les textes existe dans un lieu.
