@@ -9,10 +9,10 @@ func _battle(id: String) -> Battle:
 
 func test_team_is_posed_before_the_enemies() -> void:
 	var b := _battle("ch1_loups")
-	var sides: Array[int] = []
-	for c in b.fighters:
-		sides.append(c.side)
-	assert_eq(sides, [Combatant.ALLY, Combatant.ENEMY, Combatant.ENEMY])
+	assert_eq(b.fighters.size(), 3)
+	assert_eq(b.fighters[0].side, Combatant.ALLY)
+	assert_eq(b.fighters[1].side, Combatant.ENEMY)
+	assert_eq(b.fighters[2].side, Combatant.ENEMY)
 	assert_eq(b.fighters[0].base_id, "kame")
 	assert_true(b.fighters[0].active)
 
