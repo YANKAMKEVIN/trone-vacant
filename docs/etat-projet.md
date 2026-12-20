@@ -106,6 +106,11 @@ cour avec la PR 340, gestes du duel, murs des appartements) ; vague 4 (récit à
 
 Kevin autorise la poursuite jusqu’à demande d’arrêt. Même branche `codex/cour-ekondo-3d`,
 commits distincts, sans fusion ; tests sans fenêtre ni son, pas de validation téléphone.
+Sabre, essais du 20/12 non retenus (aucun ne dégage la lame au coup 1) : axe de lame plus latéral (rejeté par le test de portée, 0,32–0,37 m
+pour 0,25 m max), main libre avancée au coup 2 (même moignon à l'épaule, run 50550755995), main du coup 1 relevée à 1,25 m
+(run 50594937059 : seul le pommeau se voit, la lame reste derrière l'avant-bras du garde). Piste restante : changer la caméra
+`sabre_croise` du coup 1 (plus de profil) ou l'angle du garde, et inspecter le bras gauche dans Godot avec fenêtre. Branches d'essai
+`claude/sabre-lame-bras` et `claude/sabre-main-haute`, non fusionnées.
 
 **Reprise du 19/12 (branche `claude/project-thread-i363ms-2`, source `08e11e81`)** : films natifs muets refaits en CI
 (sabre run 50541924772, masse run 50540421130). Sabre/Frapper : le masquage du torse du garde est **corrigé** aux deux
