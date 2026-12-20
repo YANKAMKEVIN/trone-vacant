@@ -9,6 +9,8 @@ const SILENT_DB: float = -60.0
 
 var mix: Dictionary = {}
 var _players: Dictionary = {}
+## Fondu en cours de chaque couche (un seul à la fois : un départ ou un changement reprend la main).
+var _fades: Dictionary = {}
 var _shot: AudioStreamPlayer
 var _until_shot: float = 0.0
 ## Fichiers des ponctuels portés par une bête visible du lieu ([FaunaVoices]) : plus joués ici.
@@ -47,6 +49,19 @@ func set_conditions(conditions: Dictionary) -> void:
 	var next := AmbienceMix.build(conditions)
 	_apply(mix, next)
 	mix = next
+
+
+## Départ du lieu : toutes les couches s'éteignent en [param seconds] et plus aucun ponctuel ne
+## part (le lieu est libéré juste après ; sans cela l'ambiance se coupait net sous le voile).
+func fade_out(seconds: float) -> void:
+	set_process(false)
+	for layer: String in _players:
+		var p: AudioStreamPlayer = _players[layer]
+		if p.playing:
+			_stop_fade(layer)
+			var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+			tween.tween_property(p, "volume_db", SILENT_DB, seconds)
+			_fades[layer] = tween
 
 
 func _process(delta: float) -> void:
@@ -91,13 +106,21 @@ func _apply(before: Dictionary, after: Dictionary) -> void:
 			_swap(p, stream)
 			if stream == null:
 				continue
+		_stop_fade(layer)
 		var tween := create_tween()
+		_fades[layer] = tween
 		if crossfade:
 			# Une boucle en remplace une autre : elle s'efface, puis la nouvelle monte.
 			tween.tween_property(p, "volume_db", SILENT_DB, fade / 2.0)
 			tween.tween_callback(_swap.bind(p, stream))
 		if stream != null:
 			tween.tween_property(p, "volume_db", target, fade / 2.0 if crossfade else fade)
+
+
+func _stop_fade(layer: String) -> void:
+	var old: Tween = _fades.get(layer)
+	if old != null and old.is_valid():
+		old.kill()
 
 
 func _swap(p: AudioStreamPlayer, stream: AudioStream) -> void:

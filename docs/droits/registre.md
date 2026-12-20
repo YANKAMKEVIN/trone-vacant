@@ -48,7 +48,7 @@ Sources (consultées le 9 décembre 2026) :
 
 ## 3. Assets
 
-Un asset entre dans `assets/` seulement avec sa ligne ici. Statut : **vert** (droit vérifié,
+Un asset entre dans `assets/` seulement avec sa ligne ici (contrôle automatique : `tools/check_droits.py`, en CI : un fichier de `assets/` sans chemin ici fait échouer le contrôle ; écrire les chemins entre apostrophes inverses, `*`, `**`, `{a,b}` et `<…>` permis). Statut : **vert** (droit vérifié,
 peut être vendu), **orange** (droit à confirmer, ne part pas dans une version vendue), **rouge**
 (sans droit commercial, interdit dans la version vendue).
 

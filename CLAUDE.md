@@ -50,6 +50,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/tech/climat.md` — climat de chaque région (« Climats et milieux » v1, validé) : données, états de terrain en combat.
 - `docs/droits/registre.md` — droits commerciaux de chaque outil et de chaque asset.
 - `docs/droits/banques_libres.md` — banques d'objets 3D libres (CC0) : verdict par banque, sélection par région, chaîne `nature_quaternius.py`.
+- `docs/tech/son_2d.md` — audit du son des lieux 2D (chapitres 12 à 14), sons à générer, fondus, contrôle des droits (`tools/check_droits.py`) ; fiche boutique : `docs/boutique.md`.
 - `docs/tech/mixage.md` — passe de mixage mesurée : niveaux LUFS et crêtes, cibles par famille (`data/audio/mixage.json`), contrôle `tools/check_audio.py`.
 - `docs/tech/traduction.md` — le jeu en français et en anglais : tables de traduction, règle, glossaire.
 - Plan de production : https://claude.ai/artifact/4WoouoGjB6Djb9ap9ieSdG

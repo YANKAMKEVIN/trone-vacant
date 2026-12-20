@@ -77,3 +77,15 @@ func test_every_sound_file_is_imported() -> void:
 		for id: String in sounds[group]:
 			var path := String(sounds[group][id].fichier)
 			assert_true(ResourceLoader.exists(path), "%s : %s" % [id, path])
+
+
+func test_leaving_a_place_fades_its_ambience_out_instead_of_cutting_it() -> void:
+	var player := AmbiencePlayer.create(ClimateResolver.resolve(cat, "capitale", "", "jour", 1))
+	add_child_autofree(player)
+	await wait_physics_frames(2)
+	player.fade_out(0.1)
+	assert_false(player.is_processing(), "plus de ponctuel pendant le départ")
+	await get_tree().create_timer(0.4, true).timeout
+	for layer in AmbienceMix.LAYERS:
+		var p := player.get_node("Couche_" + layer) as AudioStreamPlayer
+		assert_true(not p.playing or p.volume_db <= AmbiencePlayer.SILENT_DB + 0.5, layer)

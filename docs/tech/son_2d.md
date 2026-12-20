@@ -1,0 +1,102 @@
+# Son des lieux 2D — audit des chapitres 12 à 14 (19/12/2026)
+
+Lot « finition du son » (points 45 à 50 de la liste de Kevin). Rien n'a été généré ni payé (règle 12) :
+les sons qui manquent sont listés avec leur prompt dans `tools/audio/a_generer.json`. Rien n'a été
+écouté (aucun haut-parleur) : tout ce qui suit est lu dans les données et le code.
+
+## 45 — Audit des lieux (`tools/audit_son_2d.py --rapport`, en CI)
+
+Pour chaque lieu 2D : un climat ou une musique nommée, un bruitage de pas, une ambiance peinte
+(et celle du fond de combat), une boucle d'eau si l'ambiance peinte a des `eaux` ou `cascades`.
+
+Lieux des chapitres 12 à 14 (11 lieux ; le chapitre vient du climat de la fiche 3D ou de son `_doc`) :
+
+| Lieu | Ch. | Musique entendue | Pas | Eau | Feu | Fond de combat |
+|---|---|---|---|---|---|---|
+| camp_aube | 12 | gué et camp (jour/nuit) | terre | — | oui | oui |
+| geoles_palais | 12 | capitale | marbre | — | oui | oui |
+| appartements_ngono | 12 | capitale | bois | — | oui | — |
+| faubourg_teinturiers | 12 | capitale | terre | source (**ajoutée**) | — | oui |
+| toits_ekondo | 12 | capitale | marbre | — | oui | oui |
+| couloir_sans_lune | 13 | capitale | marbre | — | oui | oui |
+| chambre_scellee | 13 | capitale | marbre | — | oui | — |
+| plaine_siege | 14 | capitale | terre | — | oui | oui |
+| breche_sud | 14 | capitale | terre | — | oui | oui |
+| porte_fleuve | 14 | capitale | marbre | rivière (**ajoutée**) | oui | oui |
+| antichambre_trone | 14 | capitale | marbre | — | oui | — |
+
+**Corrigé dans ce lot** : six lieux avaient de l'eau peinte et aucune boucle d'eau (`porte_fleuve`,
+`faubourg_teinturiers`, `kossa`, `digue_kossa`, `mbanda`, `piste_termitieres`) : leurs `points` sont
+ajoutés à `data/deux_d/sons.json` (boucle et portée [D], posés au centre du plus grand plan d'eau).
+Le contrôle refuse désormais un lieu à eaux sans boucle.
+
+**Ce qui manque encore (musique et ambiances)** — prompts dans `tools/audio/a_generer.json` :
+
+- **Musique** : les chapitres 12 à 14 jouent presque tous la musique de la région « capitale », même au
+  siège (plaine, brèche, porte du fleuve), dans le palais la nuit (chapitre 13) et aux épilogues.
+  Il manque : musique de siège, d'infiltration, de duel d'Essomba, de boss du siège, trois fins
+  (couronnement, prix fort, exil) et un jingle de fin de chapitre. À faire dans KH Music Pro (aucun crédit).
+- **Ambiances** : foule de bataille (plaine, brèche), cachot (geôles), nuit du palais, bourdonnement de
+  la technologie ancienne (chambre scellée), treuil et chaîne (porte du fleuve).
+
+## 46 — Bruitages manquants
+
+Existent : pas sur terre, herbe, bois, marbre ; interface ; coups, garde, parades, esquive, sorts
+(feu, vent, eau, terre, foudre, magie, soin, vision, voile, lien, bouclier, charge, tir, griffe, lame, tambour).
+Manquent (aucun son dans le code ni les données aujourd'hui) :
+
+| Famille | Manque | Où |
+|---|---|---|
+| Sols | pas dans l'eau, sur pierre, métal et scories, boue, sable | gués, chenal, porte du fleuve ; geôles ; forge, fourneau, mines ; rizières, digue ; salines |
+| Portes | porte de bois (ouvrir, fermer), grande porte de pierre | appartements, maisons, palais, antichambre |
+| Mécanismes | sceau qui s'ouvre, pont-levis, bannière plantée, cloche d'alerte | chambre scellée, plaine, camp de l'Aube, siège |
+| Coups | masse, lance (estoc), choc de bouclier, flèche qui passe | combats : tous les coups jouent aujourd'hui `coup_1..3` |
+| Sorts | sceau turquoise et or | voie du sceau (chapitre 13) |
+
+Tous ces sons sont dans `tools/audio/a_generer.json` avec : famille de mixage, usage, durée, prompt
+anglais, outil (Higgsfield `mirelo_text_to_audio` comme `data/climat/sons.json` ; musiques : KH Music Pro).
+**Prix à annoncer à Kevin avant de lancer** (règle 12). Les pas par sol passent aussi par la synthèse
+maison (`tools/audio/pas_sols.py`, sans crédit) : pierre, métal, boue et sable peuvent s'y faire.
+Chaque son livré : ligne au registre des droits, `mesure_niveaux.py`, entrée au catalogue, et sa ligne
+retirée de la liste (le contrôle refuse un son déjà au catalogue resté dans la liste).
+
+## 47 — Mixage
+
+Aucun son nouveau n'est entré : `tools/check_audio.py` reste vert (96 sons, aucune crête au-dessus de
+−1 dBTP). Les sons à venir ont déjà leur famille de mixage (`a_generer.json`, contrôlée) : à l'arrivée,
+`python3 tools/audio/mesure_niveaux.py` puis `--corriger` (`docs/tech/mixage.md`). Cibles par famille
+inchangées. L'écoute sur le S24 reste à faire.
+
+## 48 — Transitions et fondus
+
+| Transition | Avant | Maintenant |
+|---|---|---|
+| Voyage entre lieux 2D : voile | 0,5 s (`fondu_voyage`) | inchangé |
+| Voyage : ambiance, feux et eaux du lieu quitté | **coupés net** à la libération du lieu, sous le voile | **s'éteignent pendant le voile** (`PlaceSound2D.fade_out`, 0,5 s) |
+| Musique d'un lieu à l'autre | fondu enchaîné 1,2 s (`fondu_s`) ; même morceau d'une région : continue | inchangé |
+| Feux et eaux du lieu d'arrivée | montent en 1,2 s (`PlaceSound2D.FADE_S`) | inchangé, désormais contrôlé égal à `fondu_s` |
+| Ambiance d'arrivée | monte en 3 s (`climat/sons.json`, `fondu_s`) | inchangé : lente exprès [D] |
+| Entrée en combat | musique de combat en fondu 1,2 s ; ambiance du lieu continue sous le fond de combat | inchangé |
+| Fin de combat | musique coupée en 1,2 s, jingle tout de suite ; musique du lieu reprise en 3 s | inchangé (reprise la plus lente, exprès) |
+| Cinématique | musique de la bobine en fondu 1,2 s | inchangé |
+
+Règles contrôlées par `tools/audit_son_2d.py` (CI) : le fondu de la musique n'est pas plus court que le
+voile d'un voyage, la reprise après combat n'est pas plus rapide que le fondu ordinaire, `FADE_S` = `fondu_s`.
+Test GUT : `test_ambience_mix.gd` (l'ambiance s'éteint, plus de ponctuel). Le voyage 3D (`Boot`) coupe encore
+net : hors du périmètre 2D de ce lot, noté dans `docs/etat-projet.md` « Reportés » si Kevin le veut.
+
+## 49 — Fiche boutique
+
+`docs/boutique.md` : titre, courte et longue description, FR et EN, avec les points à valider (prix, classement, captures).
+Pas de bande-annonce.
+
+## 50 — Droits
+
+`tools/check_droits.py` (CI, test `tools/test_check_droits.py`) : chaque fichier de `assets/` (hors `.import`
+et `.uid`) doit être couvert par un chemin entre apostrophes inverses de `docs/droits/registre.md`
+(`*`, `**`, `{a,b}`, `<…>`, dossier). État au 19/12 : les 2 018 fichiers sont couverts (313 motifs), images
+Kling comprises (cartes cibles du prologue et des chapitres 1 et 2, portraits des ennemis, textures du
+chapitre 1, emblème de l'écran titre). Un nouvel asset sans ligne fait échouer la CI.
+Limite : le contrôle vérifie la **présence** de la ligne, pas son exactitude ; il ne couvre pas
+`docs/design/reference/fiches_2d/` (46 fiches) ni `dialogues_codex/`, hors du jeu livré, dont la provenance
+n'est pas au registre : à renseigner par Kevin (outil et compte).

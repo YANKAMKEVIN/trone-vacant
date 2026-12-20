@@ -63,6 +63,19 @@ func _ready() -> void:
 		_put(_loop(point), point.position, painting, "Eau")
 
 
+## Départ du lieu : ambiance, feux et eaux s'éteignent pendant le voile du voyage (même durée),
+## au lieu de se couper net quand le lieu est libéré [D].
+func fade_out(seconds: float) -> void:
+	set_process(false)
+	if ambience != null:
+		ambience.fade_out(seconds)
+	var tween: Tween = null
+	for child in get_children():
+		if child is AudioStreamPlayer2D and (child as AudioStreamPlayer2D).playing:
+			tween = tween if tween != null else create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+			tween.tween_property(child, "volume_db", AmbiencePlayer.SILENT_DB, seconds)
+
+
 func _process(_delta: float) -> void:
 	var figure := place.hero.figure
 	var now := figure.steps_done() if figure != null and figure.walking else 0
