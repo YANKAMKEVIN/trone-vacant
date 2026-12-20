@@ -21,6 +21,8 @@ const GAME_TITLE: String = "Le Trône vacant"
 var place: Place
 ## Le lieu vu par le récit ([StoryHost]) : 3D ([PlaceStoryHost]) ou 2D ([Place2DStoryHost]).
 var host: StoryHost
+## Chapitres déjà achevés au début de la scène (le jingle ne sonne qu'à un nouvel achèvement).
+var _chapters_done: Array = []
 var catalog: StoryCatalog = StoryCatalog.shared()
 var runner: StoryRunner
 var log: StoryLog = StoryLog.new()
@@ -150,6 +152,7 @@ func play(scene_id: String) -> bool:
 		if not catalog.has_scene(scene_id):
 			push_error("Scène inconnue : %s" % scene_id)
 		return false
+	_chapters_done = MusicCues.finished_ids(host.state.flags)
 	runner = StoryRunner.new(catalog.scene(scene_id), host.state.flags, log, true)
 	subtitle.hide_now()
 	_set_exploring(false)
@@ -235,6 +238,8 @@ func _end(save: bool = true) -> void:
 	_set_exploring(true)
 	if save:
 		host.flag_set(runner_flag(finished_id))
+	if not MusicCues.just_finished(_chapters_done, host.state.flags).is_empty():
+		MusicCues.play_jingle()  # un chapitre vient de s'achever dans cette scène
 	scene_finished.emit(finished_id)
 
 

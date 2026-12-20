@@ -106,3 +106,38 @@ func test_battle_ducks_music_under_hits_only_in_battle() -> void:
 	Audio.on_battle_start()
 	Audio.set_battle_mix(false)
 	assert_eq(AudioServer.get_bus_effect_count(bus), Audio._mix_effect(bus) + 1, "un seul compresseur")
+
+
+func test_essomba_duel_music_follows_his_health() -> void:
+	var essomba := Combatant.new()
+	essomba.base_id = "essomba"
+	essomba.max_hp = 1000
+	essomba.hp = 1000
+	Audio.on_battle_start("ch14_essomba_1")
+	assert_eq(Audio.current_music, "duel_essomba_phase1")
+	essomba.hp = 600
+	Audio.on_battle_progress("ch14_essomba_1", [essomba])
+	assert_eq(Audio.current_music, "duel_essomba_phase2")
+	essomba.hp = 300
+	Audio.on_battle_progress("ch14_essomba_1", [essomba])
+	assert_eq(Audio.current_music, "duel_essomba_phase3")
+	essomba.hp = 900
+	Audio.on_battle_progress("ch14_essomba_1", [essomba])
+	assert_eq(Audio.current_music, "duel_essomba_phase3", "pas de retour en arrière")
+	Audio.on_battle_end("victoire")
+
+
+func test_siege_boss_music_then_place_music_comes_back() -> void:
+	Audio.on_place("plaine_siege")
+	var place := Audio.current_music
+	Audio.on_battle_start("ch14_modou")
+	assert_eq(Audio.current_music, "boss_siege")
+	Audio.on_battle_end("victoire")
+	Audio.resume_place()
+	assert_eq(Audio.current_music, place, "la musique du lieu revient")
+
+
+func test_ordinary_battle_start_is_unchanged() -> void:
+	Audio.on_battle_start("ch14_breche")
+	assert_eq(Audio.current_music, "combat")
+	Audio.on_battle_end("victoire")

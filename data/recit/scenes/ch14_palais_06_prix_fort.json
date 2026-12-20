@@ -7,6 +7,10 @@
       "cinematique": true
     },
     {
+      "evenement": "musique",
+      "fin": "prix_fort"
+    },
+    {
       "dit": "kame",
       "texte": "(La couronne est posée sur le trône ; il ne s'y assied pas encore.) On a gagné. Personne ici ne dira le contraire.", "plan": "insert", "objet": "trone"
     },
