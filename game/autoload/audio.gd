@@ -6,6 +6,8 @@ extends Node
 
 const POOL_SIZE: int = 10
 const MIX_EFFECT := "mixage_combat"
+## Baisse de la musique de lieu sous un jingle de fin de chapitre [D].
+const JINGLE_DUCK_DB: float = -14.0
 
 var catalog: AudioCatalog
 var current_music: String = ""
@@ -17,6 +19,8 @@ var _next: int = 0
 var _streams: Dictionary = {}
 ## Musique du lieu en cours, reprise après un combat sur place.
 var place_music: String = ""
+## Phase de musique du combat en cours (0 : première), voir [method on_battle_progress].
+var battle_phase: int = 0
 
 
 func _ready() -> void:
@@ -148,9 +152,52 @@ func resume_place() -> void:
 	play_music(place_music, catalog.resume_fade())
 
 
-func on_battle_start() -> void:
-	play_music(catalog.battle_music())
+## Début d'un combat : la musique de la rencontre [param encounter] (boss, phase 1 d'un duel,
+## `declencheurs.json` → « musique »), sinon la musique de combat ordinaire.
+func on_battle_start(encounter: String = "") -> void:
+	battle_phase = 0
+	var track := MusicCues.battle_track(encounter)
+	play_music(track if not track.is_empty() and not catalog.music(track).is_empty() else catalog.battle_music())
 	set_battle_mix(true)
+
+
+## Les points de vie de [param enemies] ont changé : la musique passe à la phase suivante quand
+## un seuil est franchi (fondu ordinaire), sans jamais revenir en arrière.
+func on_battle_progress(encounter: String, enemies: Array) -> void:
+	if MusicCues.phases(encounter).is_empty():
+		return
+	var phase := MusicCues.phase_for(encounter, MusicCues.target_ratio(encounter, enemies), battle_phase)
+	if phase != battle_phase:
+		battle_phase = phase
+		play_music(MusicCues.battle_track(encounter, phase))
+
+
+## Jingle de fin de chapitre : la musique du lieu baisse dessous puis revient.
+func play_jingle(id: String) -> void:
+	var entry := catalog.music(id)
+	var stream := _stream(String(entry.get("fichier", "")), false)
+	if stream == null:
+		return
+	var player := _pool[_next]
+	_next = (_next + 1) % _pool.size()
+	player.stream = stream
+	player.bus = _bus("musique")
+	player.volume_db = float(entry.get("volume_db", 0.0))
+	player.pitch_scale = 1.0
+	player.play()
+	var tween := create_tween()
+	for m in _music:
+		if m.playing:
+			tween.parallel().tween_property(m, "volume_db", JINGLE_DUCK_DB, catalog.fade())
+	tween.tween_interval(stream.get_length())
+	for m in _music:
+		tween.parallel().tween_callback(_unduck.bind(m))
+
+
+func _unduck(m: AudioStreamPlayer) -> void:
+	if m.playing:
+		var back := float(catalog.music(current_music).get("volume_db", 0.0)) if m == _music[_active] else -60.0
+		create_tween().tween_property(m, "volume_db", back, catalog.resume_fade())
 
 
 ## Mixage du combat : la musique s'efface sous les coups (compresseur du bus Musique, déclenché

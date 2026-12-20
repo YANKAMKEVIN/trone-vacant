@@ -7,6 +7,10 @@
       "cinematique": true
     },
     {
+      "evenement": "musique",
+      "fin": "couronnement"
+    },
+    {
       "dit": "griot",
       "texte": "(Les tambours de la fête reprennent, pour la première fois depuis sept ans.) Ekondo a un roi, et la Source a sa gardienne."
     },

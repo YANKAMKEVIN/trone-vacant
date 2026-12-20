@@ -8,7 +8,7 @@ extends RefCounted
 ## ([StoryCard]), « motion » (data/cinematiques/, [CinematicGate]), « foyer » (PV rendus : [Hearth]),
 ## « reve » ([StoryDream]), « niveau » (le saut de 7 ans) ; « rejoint », « quitte », « experience »
 ## ([PartyEvents]) ; « acte », « indice », « serment », « choix_frere » ([ProvinceEvents]) ; « son »
-## ([SoundCues]) ; les autres vont à qui s'y branche (« feu », « forge »), sinon la scène reprend.
+## ([SoundCues]) ; « musique » (`"fin": "<fin>"` : musique de fin, [MusicCues]) ; les autres vont à qui s'y branche (« feu », « forge »), sinon la scène reprend.
 static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 	if event == "titre":
 		d.title.show_place(I18n.t(StoryDirector.GAME_TITLE), "")
@@ -19,6 +19,10 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		return
 	if event == "son":
 		SoundCues.play(str(step.get("id", "")))
+		d.resume_later()
+		return
+	if event == "musique":
+		MusicCues.play_ending(str(step.get("fin", "")))
 		d.resume_later()
 		return
 	if event == "carton":

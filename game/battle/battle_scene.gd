@@ -133,7 +133,7 @@ func _ready() -> void:
 	if not autoplay:
 		hud.add_speed_toggle(settings)
 	hud.hide_actions()
-	Audio.on_battle_start()
+	Audio.on_battle_start(battle.encounter_id)
 	tree_exiting.connect(Audio.set_battle_mix.bind(false))
 	_run.call_deferred()
 
@@ -281,6 +281,7 @@ func _play(events: Array[Dictionary]) -> void:
 			_:
 				_show([e] as Array[Dictionary] + group)
 		hud.refresh()
+		Audio.on_battle_progress(battle.encounter_id, battle.side_of(Combatant.ENEMY, true))
 		i = j
 	if not events.is_empty():
 		await _wait(0.2)

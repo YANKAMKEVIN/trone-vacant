@@ -7,6 +7,10 @@
       "cinematique": true
     },
     {
+      "evenement": "musique",
+      "fin": "exil"
+    },
+    {
       "dit": "akissi",
       "texte": "(Dans la salle vide, à la lueur des braseros.) Ils sont partis par la porte du fleuve. Ensemble."
     },
