@@ -23,6 +23,8 @@ var elapsed: float = 0.0
 var scenes_played: Array[String] = []
 var places_seen: Array[String] = []
 var done: bool = false
+## Sauvegardes relues et trouvées identiques pendant le parcours.
+var saves_checked: int = 0
 var _grid: WalkGrid
 var _grid_place: Place2D
 var _path: PackedVector2Array = PackedVector2Array()
@@ -54,6 +56,29 @@ static func load_route(id: String) -> Dictionary:
 func setup(id: String, target: Boot2D) -> void:
 	route = load_route(id)
 	boot = target
+	Saves.saved.connect(_check_save)
+
+
+func _exit_tree() -> void:
+	if Saves.saved.is_connected(_check_save):
+		Saves.saved.disconnect(_check_save)
+
+
+## Reprise à chaque étape clé : après chaque sauvegarde réussie (drapeau d'histoire, voyage,
+## trouvaille), la partie est relue du disque comme au prochain lancement et doit être
+## identique à l'état en mémoire, avant et après reconstruction de l'état ([SaveCheck]).
+func _check_save(status: Error) -> void:
+	if done or status != OK:
+		return
+	var live := Saves.state.to_dict()
+	var reread := SaveSystem.new(Saves.slot_path(Saves.slot)).read()
+	var diff := SaveCheck.differences(live, reread)
+	if diff.is_empty():
+		diff = SaveCheck.differences(live, GameState.from_dict(reread).to_dict())
+	saves_checked += 1
+	if not diff.is_empty():
+		_fail("reprise différente après sauvegarde n°%d (%s) : %s" % [saves_checked,
+			Saves.state.place, ", ".join(diff)])
 
 
 func _physics_process(delta: float) -> void:
@@ -279,8 +304,8 @@ func _succeed() -> void:
 	if reread.place != expected or gap > POSITION_TOLERANCE:
 		_fail("sauvegarde relue différente (%s, écart %.3f m)" % [reread.place, gap])
 		return
-	print("BOT RÉUSSI : %s en %.1f s ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
-		elapsed, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
+	print("BOT RÉUSSI : %s en %.1f s ; %d sauvegardes relues ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
+		elapsed, saves_checked, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
 	get_tree().quit(0)
 
 

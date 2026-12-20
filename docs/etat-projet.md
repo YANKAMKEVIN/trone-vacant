@@ -19,6 +19,16 @@ couverture de lignes) ; `tools/ci/bot_journal.sh` : chaque bot garde son journal
 de CI ; les 10 fichiers de `game/` et `core/battle/battle.gd` à 389-400 lignes à découper avec Godot sous la main ;
 le temps d'image réel se mesure toujours sur téléphone (`tools/mesure_2d.sh`).
 
+## Robustesse de la sauvegarde 2D — branche `claude/2d-sauvegarde-robustesse` (19/12)
+
+Points 25-27 et 35 de la liste de Kevin. (25) le bot 2D relit le disque après **chaque** sauvegarde de
+tous les chapitres (`SaveCheck`, « n sauvegardes relues » dans `BOT RÉUSSI`). (26) `test_save_migration_chain.gd` :
+chaque témoin v1-v8 monte, se réécrit, se relit à l'identique ; contenu mal typé, clés inconnues, somme fausse.
+(27) `test_reprise_2d.gd` : arrière-plan puis retour, ou appli tuée pendant l'absence, au milieu d'un dialogue
+et d'un combat. (35) deux trous corrigés : « Continuer » sur un lieu sans carte 2D donnait un écran noir (désormais
+retour au titre avec message, partie intacte) ; une rencontre absente des données lançait un combat vide
+(désormais message, exploration continue). Rien n'a pu être joué en local (pas de Godot) : validé par la CI.
+
 ## Campagne QA des bots 2D — 19/12
 
 Tous les parcours de `data/deux_d/bot/` tournent en CI sur main (dernier run complet vert, 08e11e81) ;

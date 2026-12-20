@@ -22,6 +22,8 @@ const BODY_VEIL: float = 0.45
 var place: Place2D
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
 var autoplay: bool = false
+## Rencontres demandées mais absentes des données (message affiché, rien joué).
+var unknown_skipped: int = 0
 var busy: bool = false
 var battle_scene: BattleScene
 var on_defeat: Callable
@@ -91,6 +93,12 @@ func group(id: String) -> Dictionary:
 ## Lance le combat du groupe [param g] avec [param opening] (avantage, normal, embuscade).
 func engage(g: Dictionary, opening: String) -> void:
 	if busy:
+		return
+	# Rencontre absente des données : message clair, l'exploration continue (jamais un combat vide).
+	if not BattleCatalog.shared().encounters.has(String(g.get("rencontre", ""))):
+		push_warning("Rencontre inconnue : %s" % g.get("rencontre", ""))
+		place.story.banner.notify(I18n.t("Ce combat est introuvable dans cette version."), "perte")
+		unknown_skipped += 1
 		return
 	busy = true
 	if with_curtain:
