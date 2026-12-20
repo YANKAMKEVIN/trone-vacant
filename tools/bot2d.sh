@@ -3,6 +3,8 @@
 # Usage : tools/bot2d.sh [parcours]   (défaut : prologue ; data/deux_d/bot/<parcours>.json)
 # Délai : BOT_TIMEOUT=<secondes> (300 par défaut ; le chapitre 4 entier en demande plus).
 set -euo pipefail
+# macOS n'a pas « timeout » : « gtimeout » (coreutils) sinon, et sans l'un ni l'autre le parcours n'est pas borné.
+LIMITE="$(command -v timeout || command -v gtimeout || true)"
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 ROUTE="${1:-prologue}"
@@ -10,7 +12,7 @@ ROUTE="${1:-prologue}"
 source tools/ci/bot_journal.sh
 journal_init "2d-$ROUTE$(printf '%s' "${*:2}" | tr -c 'A-Za-z0-9' '_')"
 set +e
-timeout "${BOT_TIMEOUT:-300}" "$GODOT" --headless --fixed-fps 60 --path . res://game/deux_d/boot_2d.tscn -- "--bot=$ROUTE" "${@:2}" 2>&1 | tee "$LOG"
+${LIMITE:+"$LIMITE" "${BOT_TIMEOUT:-300}"} "$GODOT" --headless --fixed-fps 60 --path . res://game/deux_d/boot_2d.tscn -- "--bot=$ROUTE" "${@:2}" 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 JOURNAL_CODE=$CODE
 set -e
