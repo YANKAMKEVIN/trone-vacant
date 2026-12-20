@@ -1,0 +1,7 @@
+{
+  "source_code": "claude/sabre-camera-profil, commit de la caméra",
+  "run": 50671287126,
+  "relecture": "Deux PNG de contact relus en plein cadre ; film non relu.",
+  "accepte": "Caméra plus de profil : personnages plus grands au cadre, torse du garde dégagé, lame bien visible au coup 2.",
+  "reserves": "Coup 1 : la lame reste un éclat court derrière la main du garde. Bras gauche de Kamé toujours tronqué au coup 2, même en déplaçant la main libre (run 50672526527) : défaut de pose ou de squelette à inspecter dans Godot avec fenêtre."
+}
