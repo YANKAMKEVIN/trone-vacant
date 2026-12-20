@@ -44,6 +44,9 @@ def check_chain(errors: list[str], load: Callable[[str, list[str]], dict], data_
         if not name.endswith(".json"):
             continue
         bot = load(f"deux_d/bot/{name}", errors)
+        for step in bot.get("chaine", []):
+            if not os.path.exists(os.path.join(bots, step + ".json")):
+                errors.append(f"deux_d/bot/{name} : étape « {step} » introuvable")
         depart = bot.get("depart", "")
         if depart and not os.path.exists(os.path.join(starts, depart + ".json")):
             errors.append(f"deux_d/bot/{name} : départ « {depart} » introuvable dans debug_start")

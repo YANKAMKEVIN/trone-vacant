@@ -4,7 +4,7 @@ _Mis à jour le 2026-12-20._
 
 ## Chaîne des chapitres (20/12, branche `claude/chaine-chapitres`)
 
-`tools/check_data_chaine.py` (dans `check_data.py`, test en CI) : les départs directs des bots forment une histoire continue (dès le chapitre 7, tous les `chapitreK.fini` précédents ; jamais le `.fini` de son propre chapitre ; chaque `chapitreN.fini` est posé par `chapitres.json` ; chaque bot 2D part d'un départ qui existe). Un bot d'un seul tenant reste à faire (reprise d'état entre chapitres). **Bustes manquants** (610 répliques sur 1 469 : Yandé, Mère Aya, Tamo, Bakary, Ekwalla, Tchakounté, Assiatou…) : en attente de l'accord de Kevin pour la dépense Kling (Higgsfield : 0,34 crédit).
+`tools/check_data_chaine.py` (dans `check_data.py`, test en CI) : les départs directs des bots forment une histoire continue (dès le chapitre 7, tous les `chapitreK.fini` précédents ; jamais le `.fini` de son propre chapitre ; chaque `chapitreN.fini` est posé par `chapitres.json` ; chaque bot 2D part d'un départ qui existe). **Bot d'un seul tenant (20/12)** : `Bot2D` sait enchaîner des parcours (`chaine`, `reste`) dans la même partie, sans départ de debug entre deux ; `histoire_debut.json` (prologue, chapitres 1 et 2) et `histoire.json` (tout) ; `BOT_TIMEOUT=1500 tools/bot2d.sh histoire_debut`. **Jamais joué** (Godot absent ici) : à éprouver sur le Mac par tranches avant la CI ; risque connu : l'équipe garde son niveau réel (les départs de debug la montaient). **Bustes manquants** (610 répliques sur 1 469 : Yandé, Mère Aya, Tamo, Bakary, Ekwalla, Tchakounté, Assiatou…) : en attente de l'accord de Kevin pour la dépense Kling (Higgsfield : 0,34 crédit).
 
 ## Aides contextuelles 2D — branche `claude/2d-aides-contextuelles` (20/12, point 40)
 

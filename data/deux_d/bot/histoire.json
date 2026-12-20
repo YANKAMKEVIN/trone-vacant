@@ -1,0 +1,8 @@
+{
+ "_doc": "Bot 2D d'un seul tenant : toute l'histoire, du prologue à la fin du chapitre 14, dans une même partie (chaque étape reprend l'état laissé par la précédente, sans départ de debug entre deux ; voie de Kamé/Sika selon les parcours). Départ et position : ceux du premier parcours. `delai_s` : délai de la chaîne entière (chaque étape garde le sien). Lancer : BOT_TIMEOUT=7200 tools/bot2d.sh histoire. Pas encore en CI : à éprouver par tranches (`histoire_debut`) avant.",
+ "delai_s": 7200,
+ "chaine": [
+  "prologue", "chapitre1", "chapitre2", "chapitre3", "chapitre4", "chapitre5_justice", "chapitre6", "chapitre7",
+  "chapitre8_bois", "chapitre9", "chapitre10", "chapitre11", "chapitre12", "chapitre13", "chapitre14"
+ ]
+}
