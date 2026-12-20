@@ -59,6 +59,17 @@ Tous ces sons sont dans `tools/audio/a_generer.json` avec : famille de mixage, u
 anglais, outil (Higgsfield `mirelo_text_to_audio` comme `data/climat/sons.json` ; musiques : KH Music Pro).
 **Prix à annoncer à Kevin avant de lancer** (règle 12). Les pas par sol passent aussi par la synthèse
 maison (`tools/audio/pas_sols.py`, sans crédit) : pierre, métal, boue et sable peuvent s'y faire.
+**Fait le 20/12 sans crédit** : les 15 sons restants (pas eau/pierre/métal/boue/sable ×4, pont-levis, bannière,
+bouclier, flèche, sceau, cinq ambiances) sont synthétisés (`tools/audio/synthese_manquants.py`, numpy ; briques
+`synth_base.py`, modèles `synth_pas.py`, `synth_objets.py`, `synth_ambiances.py`). Les boucles sont circulaires
+(fréquences multiples de 1/durée, événements posés avec retour au début, réverbération circulaire) : pas de fondu.
+Vérifiés par l'analyse, faute d'écoute : `tools/audio/test_synth_manquants.py` (timbre par sol, quatre variantes
+distinctes, attaque et fin muette, choc du pont-levis à 3,05 s, rythme des tambours à 72 par minute et du cliquet
+à 0,5 s, raies du bourdonnement, bouclage). Sols par lieu : `data/deux_d/sons.json` (eau : gués, chenal, porte du
+fleuve ; pierre : geôles, couloirs, crêtes ; métal : forge, fourneaux, mines, scories ; boue : rizières, digue de
+Kossa, piste du limon ; sable : salines, rives) ; ambiances en `points` au centre du lieu, portée = tout le lieu.
+Déclencheurs : pont-levis (`ch14_02_plaine`), bannière (`ch12_01_camp`), sceau (`ch13_04_chambre`), flèche et
+bouclier (`fleche_fleuve`, `volee_fleuve`, `lever_bouclier`, `bouclier_allie`). Valeurs [D], à juger à l'oreille.
 Chaque son livré : ligne au registre des droits, `mesure_niveaux.py`, entrée au catalogue, et sa ligne
 retirée de la liste (le contrôle refuse un son déjà au catalogue resté dans la liste).
 

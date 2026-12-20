@@ -78,6 +78,11 @@
     "pas_herbe": {"fichiers": ["res://assets/audio/sons/monde/pas_herbe_1.ogg", "res://assets/audio/sons/monde/pas_herbe_2.ogg", "res://assets/audio/sons/monde/pas_herbe_3.ogg", "res://assets/audio/sons/monde/pas_herbe_4.ogg"], "bus": "effets", "volume_db": -7.0, "hauteur": 0.06},
     "pas_bois": {"fichiers": ["res://assets/audio/sons/monde/pas_bois_1.ogg", "res://assets/audio/sons/monde/pas_bois_2.ogg", "res://assets/audio/sons/monde/pas_bois_3.ogg", "res://assets/audio/sons/monde/pas_bois_4.ogg"], "bus": "effets", "volume_db": -4.0, "hauteur": 0.06},
     "pas_marbre": {"fichiers": ["res://assets/audio/sons/monde/pas_marbre_1.ogg", "res://assets/audio/sons/monde/pas_marbre_2.ogg", "res://assets/audio/sons/monde/pas_marbre_3.ogg", "res://assets/audio/sons/monde/pas_marbre_4.ogg", "res://assets/audio/sons/monde/pas_marbre_5.ogg", "res://assets/audio/sons/monde/pas_marbre_6.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
+    "pas_eau": {"fichiers": ["res://assets/audio/sons/monde/pas_eau_1.ogg", "res://assets/audio/sons/monde/pas_eau_2.ogg", "res://assets/audio/sons/monde/pas_eau_3.ogg", "res://assets/audio/sons/monde/pas_eau_4.ogg"], "bus": "effets", "volume_db": -6.5, "hauteur": 0.06},
+    "pas_pierre": {"fichiers": ["res://assets/audio/sons/monde/pas_pierre_1.ogg", "res://assets/audio/sons/monde/pas_pierre_2.ogg", "res://assets/audio/sons/monde/pas_pierre_3.ogg", "res://assets/audio/sons/monde/pas_pierre_4.ogg"], "bus": "effets", "volume_db": -7.0, "hauteur": 0.06},
+    "pas_metal": {"fichiers": ["res://assets/audio/sons/monde/pas_metal_1.ogg", "res://assets/audio/sons/monde/pas_metal_2.ogg", "res://assets/audio/sons/monde/pas_metal_3.ogg", "res://assets/audio/sons/monde/pas_metal_4.ogg"], "bus": "effets", "volume_db": -5.5, "hauteur": 0.06},
+    "pas_boue": {"fichiers": ["res://assets/audio/sons/monde/pas_boue_1.ogg", "res://assets/audio/sons/monde/pas_boue_2.ogg", "res://assets/audio/sons/monde/pas_boue_3.ogg", "res://assets/audio/sons/monde/pas_boue_4.ogg"], "bus": "effets", "volume_db": -9.0, "hauteur": 0.06},
+    "pas_sable": {"fichiers": ["res://assets/audio/sons/monde/pas_sable_1.ogg", "res://assets/audio/sons/monde/pas_sable_2.ogg", "res://assets/audio/sons/monde/pas_sable_3.ogg", "res://assets/audio/sons/monde/pas_sable_4.ogg"], "bus": "effets", "volume_db": -4.5, "hauteur": 0.06},
     "coup_masse": {"fichiers": ["res://assets/audio/sons/combat/coup_masse.ogg"], "bus": "effets", "volume_db": -0.5, "hauteur": 0.05},
     "coup_lance": {"fichiers": ["res://assets/audio/sons/combat/coup_lance.ogg"], "bus": "effets", "volume_db": 1.0, "hauteur": 0.05},
     "porte_bois_ouvrir": {"fichiers": ["res://assets/audio/sons/objets/porte_bois_ouvrir.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.05},
@@ -85,6 +90,11 @@
     "porte_pierre_grande": {"fichiers": ["res://assets/audio/sons/objets/porte_pierre_grande.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.03},
     "cloche_alerte": {"fichiers": ["res://assets/audio/sons/objets/cloche_alerte.ogg"], "bus": "effets", "volume_db": -5.0},
     "scelle_ouvre": {"fichiers": ["res://assets/audio/sons/objets/scelle_ouvre.ogg"], "bus": "effets", "volume_db": -1.5},
+    "pont_levis": {"fichiers": ["res://assets/audio/sons/objets/pont_levis.ogg"], "bus": "effets", "volume_db": -4.5},
+    "banniere_plantee": {"fichiers": ["res://assets/audio/sons/objets/banniere_plantee.ogg"], "bus": "effets", "volume_db": -5.0, "hauteur": 0.04},
+    "coup_bouclier": {"fichiers": ["res://assets/audio/sons/combat/coup_bouclier.ogg"], "bus": "effets", "volume_db": 0.5, "hauteur": 0.05},
+    "fleche_passe": {"fichiers": ["res://assets/audio/sons/combat/fleche_passe.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
+    "sort_glace_ou_sceau": {"fichiers": ["res://assets/audio/sons/combat/sort_glace_ou_sceau.ogg"], "bus": "effets", "volume_db": -6.5, "hauteur": 0.03},
     "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "effets", "volume_db": 3.0, "boucle": true, "portee_m": 9.0}
   },
   "lieux": {
