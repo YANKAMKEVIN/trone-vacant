@@ -39,7 +39,9 @@ def main(argv: list[str]) -> int:
         sounds = json.load(f)
     missing = 0
     for group, loop in (("boucles", True), ("ponctuels", False)):
-        for sid in sounds[group]:
+        for sid, spec in sounds[group].items():
+            if spec.get("synthese"):
+                continue  # faite par synthese_manquants.py, pas par une prise Higgsfield
             src = os.path.join(SRC, sid + ".mp3")
             if not os.path.exists(src):
                 print(f"absent : {src}", file=sys.stderr)
