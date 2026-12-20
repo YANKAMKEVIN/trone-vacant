@@ -33,7 +33,7 @@ import numpy as np
 
 RATE = 44100
 TARGETS = {"boucle": -18.0, "jingle": -17.0, "reperes": -20.0, "section": -18.0}  # LUFS [D]
-SECTION_TARGETS = {"nuit": -20.0}  # sections plus calmes que le jour [D]
+SECTION_TARGETS = {"nuit": -20.0, "combat": -20.0, "phase1": -20.0, "phase2": -20.0, "phase3": -20.0}  # nuit plus calme que le jour ; combats 2 LU sous la musique [D]
 SECTION_QUALITY = 4  # Ogg Vorbis q4 (~128 kbit/s) : la musique d'exploration passe sous les ambiances [D]
 PEAK_MAX_DB = -1.0
 SILENCE_DB = -60.0
