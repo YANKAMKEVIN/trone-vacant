@@ -64,6 +64,7 @@ contacts Frapper/Fracas très voisins) : à reprendre avant les effets. Six PNG 
 Archives `art/animation/duel_sabre/native_trois_quarts/` et `duel_masse/native_sans_particules/`.
 Masse, reprise [D] (`9ad547f0`, run 50545219921) : tête en fer forgé sombre (`fer_noir`), trois bagues de laiton : lisible comme
 une pièce forgée, mais encore clair sous la lumière de la cour ; Frapper/Fracas toujours voisins. Archive `duel_masse/native_fer_sombre/`.
+Masse, Frapper/Fracas [D] (run 50553975137) : contact de Frapper en balayage latéral (main 0,2/1,2/0,5 m, axe 0,4/-0,1/0,9), Fracas vertical : distincts au cadre ; Frapper raide, tête à moitié masquée. Archive `duel_masse/native_frapper_lateral/`. Sabre : bras gauche (coup 2) et lame (coup 1) non résolus, branche `claude/sabre-lame-bras` non fusionnée.
 [Programme et suivi](design/programme-combat-90.md), [preuves et limites](qa/duel-adulte-journee-3d.md).
 Suite commune source`888d8cf5` :**226tests /17 552assertions**,44scripts,317,86s.
 94tests Python de preuves passent au dernier lot ;1319fichiers≤400lignes,1874données valides,
