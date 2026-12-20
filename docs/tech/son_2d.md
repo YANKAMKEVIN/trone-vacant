@@ -85,7 +85,7 @@ inchangées. L'écoute sur le S24 reste à faire.
 | Transition | Avant | Maintenant |
 |---|---|---|
 | Voyage entre lieux 2D : voile | 0,5 s (`fondu_voyage`) | inchangé |
-| Voyage : ambiance, feux et eaux du lieu quitté | **coupés net** à la libération du lieu, sous le voile | **s'éteignent pendant le voile** (`PlaceSound2D.fade_out`, 0,5 s) |
+| Voyage : ambiance, feux et eaux du lieu quitté | **coupés net** à la libération du lieu, sous le voile | **s'éteignent pendant le voile**, 2D (`PlaceSound2D.fade_out`) et 3D (`Place.fade_out_sounds` → `AmbiencePlayer.fade_out` + `SoundFade` pour les braseros), durée `fondu_voyage` (0,5 s) |
 | Musique d'un lieu à l'autre | fondu enchaîné 1,2 s (`fondu_s`) ; même morceau d'une région : continue | inchangé |
 | Feux et eaux du lieu d'arrivée | montent en 1,2 s (`PlaceSound2D.FADE_S`) | inchangé, désormais contrôlé égal à `fondu_s` |
 | Ambiance d'arrivée | monte en 3 s (`climat/sons.json`, `fondu_s`) | inchangé : lente exprès [D] |
@@ -95,8 +95,18 @@ inchangées. L'écoute sur le S24 reste à faire.
 
 Règles contrôlées par `tools/audit_son_2d.py` (CI) : le fondu de la musique n'est pas plus court que le
 voile d'un voyage, la reprise après combat n'est pas plus rapide que le fondu ordinaire, `FADE_S` = `fondu_s`.
-Test GUT : `test_ambience_mix.gd` (l'ambiance s'éteint, plus de ponctuel). Le voyage 3D (`Boot`) coupe encore
-net : hors du périmètre 2D de ce lot, noté dans `docs/etat-projet.md` « Reportés » si Kevin le veut.
+Le contrôle vérifie aussi que `boot.gd` (3D) et `boot_2d.gd` éteignent le lieu quitté sur `fondu_voyage`, la
+durée du voile. Tests GUT : `test_ambience_mix.gd` (l'ambiance s'éteint, plus de ponctuel), `test_sound_fade.gd`
+(feux 3D en fondu, jamais coupés net). En 3D les eaux sont la couche « milieu » de l'ambiance ; la musique n'est
+pas coupée : elle se fond vers celle du lieu d'arrivée (1,2 s, plus longue que le voile) ou continue (même région).
+
+## Sons jamais déclenchés
+
+`tools/check_sons_utilises.py` (CI) : un son de `audio.json` (`sons`, `musiques`) ou de `climat/sons.json`
+(`boucles`, `ponctuels`) doit être nommé par une donnée (hors définitions et `mixage.json`) ou une chaîne de
+`game/`, `core/`. Audit du 20/12 : **les 119 sons du catalogue sont déclenchés, aucun orphelin** (la liste
+d'exceptions `tools/sons_non_declenches.json` est vide, plafond 0 : elle ne peut que raccourcir ; une entrée inutile
+échoue aussi). Limite : le contrôle voit qu'un son est *nommé*, pas qu'il sonne au bon moment.
 
 ## 49 — Fiche boutique
 

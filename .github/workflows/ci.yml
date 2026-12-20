@@ -135,6 +135,9 @@ jobs:
       # Son des lieux 2D complet, fondus homogènes, liste des sons à générer (docs/tech/son_2d.md).
       - run: python3 tools/audit_son_2d.py
       - run: python3 -m unittest discover tools -p "test_audit_son_2d.py"
+      # Chaque son du catalogue est déclenché quelque part ou justifié (tools/sons_non_declenches.json).
+      - run: python3 tools/check_sons_utilises.py
+      - run: python3 -m unittest discover tools -p "test_check_sons_utilises.py"
       # Registre des droits : chaque fichier de assets/ a sa ligne (règle 11).
       - run: python3 tools/check_droits.py
       - run: python3 -m unittest discover tools -p "test_check_droits.py"
