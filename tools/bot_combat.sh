@@ -7,6 +7,8 @@
 #   une personne, avec des événements de manette seulement (docs/tech/manette.md). « histoire » :
 #   le combat se joue en mode histoire (docs/tech/combat.md, difficulté).
 set -euo pipefail
+# macOS n'a pas « timeout » : « gtimeout » (coreutils) sinon, et sans l'un ni l'autre le parcours n'est pas borné.
+LIMITE="$(command -v timeout || command -v gtimeout || true)"
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 ENCOUNTER="${1:-essai_capitaine}"
@@ -23,7 +25,7 @@ done
 source tools/ci/bot_journal.sh
 journal_init "combat-$ENCOUNTER$(printf '%s' "${*:2}" | tr -c 'A-Za-z0-9' '_')"
 set +e
-timeout 300 "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat ${DEFENSE[@]+"${DEFENSE[@]}"} 2>&1 | tee "$LOG"
+${LIMITE:+"$LIMITE" 300} "$GODOT" --headless --fixed-fps 60 --path . -- "--combat=$ENCOUNTER" --bot=combat ${DEFENSE[@]+"${DEFENSE[@]}"} 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 JOURNAL_CODE=$CODE
 set -e
