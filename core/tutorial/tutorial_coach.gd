@@ -14,7 +14,9 @@ const FLAG_PREFIX: String = "aide."
 const ANCHORS: Array[String] = ["joystick", "camera", "action", "menu", "sceau"]
 const GESTURES: Array[String] = ["glisser_haut", "glisser_loin", "glisser_cote", "toucher", "aucun"]
 const LEARNED_BY: Array[String] = ["marche", "course", "camera", "action", "menu", "cache", "serments",
-	"vu"]
+	"vu", "carte", "bestiaire", "chroniques", "photo"]
+## Écrans du menu qui s'apprennent en les ouvrant (id de l'entrée = acquis).
+const SCREENS: Array[String] = ["serments", "carte", "bestiaire", "chroniques", "photo"]
 const MOMENTS: Array[String] = ["", "bouton", "discretion", "sauvegarde"]
 
 ## Aides dans l'ordre des données (le premier a la priorité).

@@ -2,6 +2,14 @@
 
 _Mis à jour le 2026-12-20._
 
+## Aides contextuelles 2D — branche `claude/2d-aides-contextuelles` (20/12, point 40)
+
+Neuf aides d'après le prologue dans `data/tutoriel/aides.json` (carte, partir, bannières, voile, conseil, bataille,
+bestiaire, chroniques, photo) : détail et [D] dans `docs/tech/premieres_minutes.md`. Une fois chacune, mémorisée dans
+`aide.<id>` (pas de champ de sauvegarde neuf), FR + EN, `test_coach_mecaniques.gd`. Plafond de liseré du treuil
+rendu au défaut 2 % (mesuré 1,7 % et 1,5 %). Validation par la CI seulement (Godot absent) ; à juger sur S24 : délais
+et lisibilité.
+
 ## Finition du son 2D (chapitres 12 à 14) — branche `claude/2d-son-finition`
 
 Détail : `docs/tech/son_2d.md`. Audit automatisé des lieux 2D (`tools/audit_son_2d.py`, CI) ; six lieux à eau

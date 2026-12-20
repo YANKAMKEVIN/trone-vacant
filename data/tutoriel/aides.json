@@ -1,5 +1,5 @@
 {
-  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue, puis à la première rencontre du foyer, de la récolte, de la forge et des Serments. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Avec « quand » : bouton, « verbe » (verbe offert) et « offert » (début de l'id du déclencheur offert) précisent ce que le bouton propose. Acquis : marche (m), course (s), camera (radians), action, menu, cache, serments (écran des Serments ouvert), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. « texte_manette » : la phrase montrée quand la manette est l'appareil utilisé en dernier ({action}, {menu} : le nom du bouton) ; à la manette, le bouton est dessiné à côté de la bulle. [D] toutes les valeurs et les textes. Chapitre 1 : courir_ch1 (la course sert après le prologue), discretion_foret (approcher de dos), torches_epreuve (fabriquer avant la nuit) ; [D] textes et délais.",
+  "_doc": "Premières minutes (docs/tech/premieres_minutes.md) : aides courtes posées sur la commande à apprendre, pendant le prologue, puis à la première rencontre du foyer, de la récolte, de la forge et des Serments. Une aide n'apparaît que si le joueur n'a pas déjà fait le geste après « delai » secondes où elle pourrait servir ; elle disparaît dès que le geste est fait (« acquis » atteint « seuil ») et ne revient plus (drapeau aide.<id> de la partie). Sinon elle s'efface après « duree » s et revient au plus « rappels » fois, « rappel » s plus tard. « si » : condition de récit ; « apres » : aide déjà acquise ; « quand » : bouton (le bouton d'action s'offre), discretion (gardes en ronde), sauvegarde (juste après une sauvegarde). Ancres : joystick, camera, action, menu, sceau. Gestes : glisser_haut, glisser_loin, glisser_cote, toucher, aucun. Avec « quand » : bouton, « verbe » (verbe offert) et « offert » (début de l'id du déclencheur offert) précisent ce que le bouton propose. Acquis : marche (m), course (s), camera (radians), action, menu, cache, serments (écran des Serments ouvert), vu (aide lue jusqu'au bout). Coupées par Réglages → Aides à l'écran. « texte_manette » : la phrase montrée quand la manette est l'appareil utilisé en dernier ({action}, {menu} : le nom du bouton) ; à la manette, le bouton est dessiné à côté de la bulle. [D] toutes les valeurs et les textes. Chapitre 1 : courir_ch1 (la course sert après le prologue), discretion_foret (approcher de dos), torches_epreuve (fabriquer avant la nuit) ; [D] textes et délais. Aides des mécaniques d'après le prologue (une fois chacune, à la première occasion) : carte et partir (voyage par la carte, ch. 12), bannieres (camp de l'Aube), voile (discrétion de Sika), conseil et bataille (armée, ch. 14), bestiaire, chroniques, photo (écrans du menu, acquis en les ouvrant : acquis carte, bestiaire, chroniques, photo) ; [D] toutes les conditions, délais et textes.",
   "reglages": {
     "duree": 7.0,
     "rappel": 25.0,
@@ -169,6 +169,115 @@
       "delai": 3.0,
       "duree": 9.0,
       "acquis": "vu",
+      "seuil": 1.0
+    },
+    {
+      "id": "carte",
+      "texte": "La carte du royaume : ouvre le menu, puis Carte, pour voir où aller et qui retrouver.",
+      "texte_manette": "La carte du royaume : {menu}, puis Carte, montre où aller et qui retrouver.",
+      "ancre": "menu",
+      "geste": "toucher",
+      "si": "voyage.carte",
+      "delai": 4.0,
+      "duree": 9.0,
+      "acquis": "carte",
+      "seuil": 1.0
+    },
+    {
+      "id": "partir",
+      "texte": "À la table de la carte, PARTIR te laisse choisir où aller. Une borne turquoise cache une quête.",
+      "texte_manette": "À la table de la carte, {action} : PARTIR te laisse choisir où aller. Une borne turquoise cache une quête.",
+      "ancre": "action",
+      "geste": "toucher",
+      "si": "voyage.carte",
+      "quand": "bouton",
+      "verbe": "PARTIR",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "bannieres",
+      "texte": "Les bannières du camp se lèvent à mesure que tu rallies des gens : reviens les voir.",
+      "ancre": "joystick",
+      "geste": "aucun",
+      "si": "ch12.etape=rallier",
+      "delai": 6.0,
+      "duree": 9.0,
+      "acquis": "vu",
+      "seuil": 1.0
+    },
+    {
+      "id": "voile",
+      "texte": "Touche VOILE : toute l'équipe passe sous le regard des sentinelles quelques secondes.",
+      "texte_manette": "Appuie sur {action} : VOILE fait passer toute l'équipe sous le regard des sentinelles.",
+      "ancre": "action",
+      "geste": "toucher",
+      "si": "deblocage.voie.voile",
+      "quand": "bouton",
+      "verbe": "VOILE",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "conseil",
+      "texte": "Le conseil de guerre montre chaque bannière de ton armée, et pourquoi elle te suit.",
+      "texte_manette": "{action} : le conseil de guerre montre chaque bannière de ton armée, et pourquoi elle te suit.",
+      "ancre": "action",
+      "geste": "toucher",
+      "si": "chapitre13.fini & !ch14.etape",
+      "quand": "bouton",
+      "verbe": "OUVRIR",
+      "delai": 0.6,
+      "acquis": "action",
+      "seuil": 1.0
+    },
+    {
+      "id": "bataille",
+      "texte": "Trois couloirs : l'armée tient là où tu l'as placée, les jumeaux tiennent le centre.",
+      "ancre": "joystick",
+      "geste": "aucun",
+      "si": "ch14.etape=plaine",
+      "delai": 3.0,
+      "duree": 9.0,
+      "acquis": "vu",
+      "seuil": 1.0
+    },
+    {
+      "id": "bestiaire",
+      "texte": "Le Bestiaire du menu garde chaque bête croisée, et ce que tu sais d'elle.",
+      "texte_manette": "Le Bestiaire du menu ({menu}) garde chaque bête croisée, et ce que tu sais d'elle.",
+      "ancre": "menu",
+      "geste": "toucher",
+      "si": "chapitre1.fini",
+      "delai": 30.0,
+      "duree": 9.0,
+      "acquis": "bestiaire",
+      "seuil": 1.0
+    },
+    {
+      "id": "chroniques",
+      "texte": "Les Chroniques du menu gardent tes quêtes, les secrets du roi et le lexique d'Ekondo.",
+      "texte_manette": "Les Chroniques du menu ({menu}) gardent tes quêtes, les secrets du roi et le lexique d'Ekondo.",
+      "ancre": "menu",
+      "geste": "toucher",
+      "si": "prologue.fini",
+      "delai": 60.0,
+      "duree": 9.0,
+      "acquis": "chroniques",
+      "seuil": 1.0
+    },
+    {
+      "id": "photo",
+      "texte": "Le mode Photo du menu fige l'instant : cadre, filtre, et garde le souvenir.",
+      "texte_manette": "Le mode Photo du menu ({menu}) fige l'instant : cadre, filtre, et garde le souvenir.",
+      "ancre": "menu",
+      "geste": "toucher",
+      "si": "chapitre3.fini",
+      "delai": 30.0,
+      "duree": 9.0,
+      "acquis": "photo",
       "seuil": 1.0
     }
   ]

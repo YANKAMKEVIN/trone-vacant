@@ -21,5 +21,21 @@
  "Pour courir, pousse le pouce jusqu'au bord du cercle.": "To run, push your thumb to the edge of the circle.",
  "Pour courir, pousse le stick gauche jusqu'au bout.": "To run, push the left stick all the way.",
  "Contourne les éclaireurs par les hautes herbes : pris de dos, tu auras l'avantage.": "Go around the scouts through the tall grass: caught from behind, you gain the advantage.",
- "Avant l'épreuve de la brume, fabrique des torches au foyer du Refuge.": "Before the mist trial, craft torches at the Refuge hearth."
+ "Avant l'épreuve de la brume, fabrique des torches au foyer du Refuge.": "Before the mist trial, craft torches at the Refuge hearth.",
+ "La carte du royaume : ouvre le menu, puis Carte, pour voir où aller et qui retrouver.": "The kingdom map: open the menu, then Map, to see where to go and who to find.",
+ "La carte du royaume : {menu}, puis Carte, montre où aller et qui retrouver.": "The kingdom map: {menu}, then Map, shows where to go and who to find.",
+ "À la table de la carte, PARTIR te laisse choisir où aller. Une borne turquoise cache une quête.": "At the map table, LEAVE lets you choose where to go. A turquoise marker hides a quest.",
+ "À la table de la carte, {action} : PARTIR te laisse choisir où aller. Une borne turquoise cache une quête.": "At the map table, {action}: LEAVE lets you choose where to go. A turquoise marker hides a quest.",
+ "Les bannières du camp se lèvent à mesure que tu rallies des gens : reviens les voir.": "The camp banners rise as you rally people: come back to see them.",
+ "Touche VOILE : toute l'équipe passe sous le regard des sentinelles quelques secondes.": "Tap VEIL: the whole team slips past the sentries' eyes for a few seconds.",
+ "Appuie sur {action} : VOILE fait passer toute l'équipe sous le regard des sentinelles.": "Press {action}: VEIL slips the whole team past the sentries' eyes.",
+ "Le conseil de guerre montre chaque bannière de ton armée, et pourquoi elle te suit.": "The war council shows each banner of your army, and why it follows you.",
+ "{action} : le conseil de guerre montre chaque bannière de ton armée, et pourquoi elle te suit.": "{action}: the war council shows each banner of your army, and why it follows you.",
+ "Trois couloirs : l'armée tient là où tu l'as placée, les jumeaux tiennent le centre.": "Three lanes: the army holds where you placed it, the twins hold the centre.",
+ "Le Bestiaire du menu garde chaque bête croisée, et ce que tu sais d'elle.": "The Bestiary in the menu keeps every beast you meet, and what you know of it.",
+ "Le Bestiaire du menu ({menu}) garde chaque bête croisée, et ce que tu sais d'elle.": "The Bestiary in the menu ({menu}) keeps every beast you meet, and what you know of it.",
+ "Les Chroniques du menu gardent tes quêtes, les secrets du roi et le lexique d'Ekondo.": "The Chronicles in the menu keep your quests, the king's secrets and the Ekondo lexicon.",
+ "Les Chroniques du menu ({menu}) gardent tes quêtes, les secrets du roi et le lexique d'Ekondo.": "The Chronicles in the menu ({menu}) keep your quests, the king's secrets and the Ekondo lexicon.",
+ "Le mode Photo du menu fige l'instant : cadre, filtre, et garde le souvenir.": "Photo mode in the menu freezes the moment: frame it, filter it, keep the memory.",
+ "Le mode Photo du menu ({menu}) fige l'instant : cadre, filtre, et garde le souvenir.": "Photo mode in the menu ({menu}) freezes the moment: frame it, filter it, keep the memory."
 }
