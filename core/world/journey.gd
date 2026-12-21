@@ -74,6 +74,8 @@ static func map_position(destination: Dictionary) -> Vector2:
 ## Nom d'une région : le nom court de la carte (« nom »), sinon celui du climat.
 static func region_name(region_id: String) -> String:
 	var short := str(((map_data().get("regions", {}) as Dictionary).get(region_id, {}) as Dictionary).get("nom", ""))
+	if short.is_empty():  # un repère (gué, camp, Kossa…) : son nom, jamais son identifiant brut sur la carte du chapitre
+		short = str(((map_data().get("reperes", {}) as Dictionary).get(region_id, {}) as Dictionary).get("nom", ""))
 	if not short.is_empty():
 		return short
 	if _regions.is_empty():

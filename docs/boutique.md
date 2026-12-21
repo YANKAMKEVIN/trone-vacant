@@ -1,6 +1,6 @@
 # Fiche boutique — Le Trône vacant / The Empty Throne
 
-_Texte de la fiche Google Play, FR et EN (19/12/2026). Brouillon à valider par Kevin ; pas de bande-annonce ici. Tout ce qui est écrit vient de `docs/design/vision.md` et des docs `docs/tech/` : rien n'est promis qui ne soit dans le jeu. Longueurs aux limites du Play Store (titre 30, courte description 80, description 4000)._
+_Texte de la fiche Google Play, FR et EN (19/12/2026). Brouillon à valider par Kevin ; bande-annonce : voir la section en fin de fichier. Tout ce qui est écrit vient de `docs/design/vision.md` et des docs `docs/tech/` : rien n'est promis qui ne soit dans le jeu. Longueurs aux limites du Play Store (titre 30, courte description 80, description 4000)._
 
 À arrêter avant la publication [D] : le prix (vision : essai gratuit puis achat unique, 9,99 € [D]), la classification (visée PEGI 12 [D], à confirmer par le questionnaire de la boutique), la liste exacte des chapitres de la version publiée, les captures (S24, paysage) et l'icône (`assets/icone/`).
 
@@ -90,6 +90,10 @@ Tirées du vrai jeu, paysage 1920×1080, JPEG ~q88 < 400 Ko, en CI (Xvfb, son co
 | 6 | `06_carte_voyage` | carte du royaume et voyage | Rallie les provinces | Rally the provinces |
 | 7 | `07_camp_aube` | camp de l'Aube, bannières | Ce que tu sauves te suivra | What you save will follow you |
 | 8 | `08_lieu_cercle_des_rois` | le Cercle des Rois, lieu spectaculaire | Le royaume t'attend | The kingdom awaits |
+
+## Bande-annonce (21/12)
+
+`docs/boutique/bande_annonce/bande_annonce_fr.mp4` et `bande_annonce_en.mp4` : 1920×1080, 30 i/s, H.264 + AAC, ~40 s, < 30 Mo, musique à -16 LUFS intégrés. Tirée du vrai jeu 2D : huit prises de 5 à 6 s (exploration de jour, de nuit, discrétion, dialogue, combat, arrivée au camp de l'Aube, le Cercle des Rois) filmées en CI par Godot Movie Maker sous Xvfb, sans son (pilote Dummy ; la piste du moteur n'est pas gardée), sans aides contextuelles. Cartons titre dans le style de l'interface (Marcellus et Barlow, jetons `data/ui/tokens.json`) : « Le Trône vacant » / « The Empty Throne », accroche de la fiche au début, « Ce que tu sauves te suivra » à la fin. Plans : `data/boutique/bande_annonce.json` ; tournage `tools/boutique_bande_annonce.sh`, montage `tools/boutique_montage.py` ; CI manuelle `bande_annonce` (+ `bande_annonce_publier` pour commiter les vidéos ; sinon seulement les planches de relecture `docs/boutique/bande_annonce/revue/`). **[D]** : musique `capitale_jour` (palais du royaume), cartons de 3,2 s, fondus de 0,5 s, manette tactile visible comme dans le jeu. La carte du royaume n'y est pas : son panneau reste sobre (voir « Reportés »). Musique non écoutée (aucun son ici), niveau mesuré seulement.
 
 ## Points à vérifier avant publication
 

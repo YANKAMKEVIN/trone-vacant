@@ -1,0 +1,19 @@
+{
+  "_doc": "Plans de la bande-annonce Play Store (tools/capture/trailer_2d.gd, tools/boutique_bande_annonce.sh). Un plan = une prise du vrai jeu 2D, 1920x1080, 30 i/s. depart/lieu/heros/combat/carte/sans_recit comme tools/capture/capture_2d.gd ; duree en secondes ; marche = [[x, y, secondes], ...] (x : + vers la droite, y : + vers le haut de l'ecran). Tout [D].",
+  "fps": 30,
+  "plans": [
+    {"id": "01_jour", "depart": "prologue", "lieu": "bassin_source", "sans_recit": true, "duree": 5.0,
+     "marche": [[1, 0, 2.5], [0, 1, 2.5]]},
+    {"id": "02_nuit", "depart": "prologue", "lieu": "jardins_fleuve", "sans_recit": true, "duree": 5.0,
+     "marche": [[1, 0, 2.5], [0, 1, 2.5]]},
+    {"id": "03_discretion", "depart": "prologue", "lieu": "foret_fleuve", "heros": [300, 880], "sans_recit": true, "duree": 5.0,
+     "marche": [[1, 0, 2.5], [1, 0, 2.5]]},
+    {"id": "04_dialogue", "depart": "prologue", "duree": 5.0},
+    {"id": "05_combat", "depart": "prologue", "lieu": "jardins_fleuve", "combat": "soldats_porte", "duree": 6.0},
+    {"id": "06_arrivee_camp", "depart": "chapitre12_camp", "attente": 10, "duree": 5.0},
+    {"id": "07_camp", "depart": "chapitre12_camp", "sans_recit": true, "duree": 5.0,
+     "marche": [[1, 0, 2.5], [0, 1, 2.5]]},
+    {"id": "08_cercle", "depart": "prologue", "lieu": "cercle_rois", "sans_recit": true, "duree": 5.0,
+     "marche": [[1, 0, 2.5], [0, 1, 2.5]]}
+  ]
+}
