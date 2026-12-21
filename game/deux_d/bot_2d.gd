@@ -20,6 +20,8 @@ const POSITION_TOLERANCE: float = 0.01
 var route: Dictionary = {}
 var boot: Boot2D
 var elapsed: float = 0.0
+## Vrai dès la seconde étape d'une chaîne (`hors_chaine` : les `attendus` qui ne valent que depuis un départ de debug).
+var chained: bool = false
 ## Secondes des étapes déjà jouées d'une chaîne.
 var total_elapsed: float = 0.0
 var scenes_played: Array[String] = []
@@ -303,6 +305,9 @@ func _succeed() -> void:
 	boot.place.hero.forced_input = Vector2.ZERO
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
+		# Valeur posée par le départ de debug : dans une chaîne, elle vient du jeu joué, pas du départ.
+		if chained and flag in route.get("hors_chaine", []):
+			continue
 		if not StoryScene.holds(flag, Saves.state.flags):
 			missing.append(flag)
 	if not missing.is_empty():
@@ -332,6 +337,7 @@ func _next_route(rest: Array) -> void:
 	next["reste"] = rest.slice(1)
 	next["delai_chaine_s"] = route.get("delai_chaine_s", 7200.0)
 	route = next
+	chained = true
 	total_elapsed += elapsed
 	elapsed = 0.0
 	done = false
