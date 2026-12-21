@@ -167,8 +167,46 @@ la fois. **Données** : `data/audio/legendes.json` (légendes : texte, durée, d
 catalogue → légende), textes FR + EN (`data/i18n/en/audio/legendes.json`). `SoundCues.play` annonce la
 légende en même temps que le son (cloche d'alerte, porte qui s'ouvre ou se referme au voyage, sceau,
 pont-levis, bannière plantée) ; `pas_garde` vient de `TensionLayer2D`. `SoundCaptionBar` (`game/ui/`) est
-attachée à `Boot2D` (elle survit au changement de lieu, sous le voile) ; la 3D n'a pas encore sa barre
-(la donnée est prête, `SoundCaptions.sink` vide : rien ne s'affiche). Tests : `test_sound_captions.gd`,
-`test_tension_2d.gd`.
+attachée à `Boot2D` **et à `Boot` (3D, 21/12)** (elle survit au changement de lieu, sous le voile). Tests :
+`test_sound_captions.gd`, `test_tension_2d.gd`, `test_tension_3d.gd`.
 Rien de tout cela n'a été écouté ni joué sur téléphone (Godot absent) : validé par la CI seulement ; niveaux,
 seuils et durées [D] à juger sur le S24.
+
+## En 3D (21/12, `claude/son-3d-legendes`)
+
+Mêmes moments, mêmes données, **rien de dupliqué** : `SoundCues`, `MusicCues`, `TensionMix`, `SoundCaptions` sont partagés.
+- **Sous-titres** : `SoundCaptionBar.attach(self)` dans `Boot._ready` (nœud `SousTitresSons`, couche 10 sous le voile 20) ; elle
+  survit à `_clear` et aux voyages ; le réglage « Sous-titres » est lu par `SoundCaptions` (inchangé).
+- **Déjà partagés par le récit** (même `StoryEventRouter`, même `StoryDirector`) : étapes `son` (sceau, cloche du siège, pont-levis,
+  bannière des scènes `ch12`–`ch14`), musiques de fin et jingle ; **portes** au voyage (`Boot.travel`) ; sons de combat
+  (`mises_en_scene.json`, `battle_staging`). Rien à brancher.
+- **Branché ce jour** : `TensionLayer3D` (nœud `Tension` du lieu, posé avec le passage discret `StealthField`) : même calcul que la 2D
+  sur la ronde du soldat du couloir des servantes (seul passage discret 3D) ; pas du garde avec le sol du lieu (pas 3D, sinon ceux de sa fiche
+  2D [D]) et légende `pas_garde` ; s'éteint au voyage (`Place.fade_out_sounds`). `StealthField._on_caught` joue la cloche d'alerte **si**
+  `declencheurs.json › alerte.garde` nomme le lieu (le couloir n'y est pas : silence [D]). Test : `test_tension_3d.gd` (sans son réel).
+- Validé par la CI seulement (Godot absent), rien écouté.
+
+## À écouter sur S24 (session d'écoute de Kevin)
+
+Cochez au fur et à mesure ; « [D] » = valeur par défaut à juger. Réglages : Sous-titres activés pour voir les mentions.
+
+| Son / musique | Où l'entendre | À juger ([D]) |
+|---|---|---|
+| `siege_jour` / `siege_nuit` | plaine du siège (jour) ; brèche sud, porte du fleuve (nuit) | choix jour/nuit par lieu [D] ; boucle sans à-coup |
+| `infiltration` | couloir sans lune, chambre scellée, geôles | tension trop forte ou pas assez |
+| `duel_essomba_phase1/2/3` | duel d'Essomba (ch. 14) | seuils 66 % et 33 % [D] ; fondu 1,2 s |
+| `boss_siege` | combats Modou, Bakary, Kouassi | choix des trois boss [D] |
+| `fin_couronnement` / `fin_prix_fort` / `fin_exil` | début de l'épilogue de chaque fin | durée, pas de reprise de la musique de lieu |
+| `jingle_chapitre` | fin d'un chapitre (sauf le 14) | longueur, musique de lieu baissée dessous |
+| `tension_discretion` (couche) | passage discret : couloir des servantes (3D, prologue), postes de gardes et rondes 2D | montée 1,6 s, retombée 4,5 s, volume, courbe [D] |
+| Pas de garde + « (Des pas de garde se rapprochent) » | à moins de 7 m d'un garde en ronde | cadence 0,6 s, gain −16 dB, une seule mention par 6 s |
+| `cloche_alerte` + « (La cloche d'alerte sonne) » | gardes qui repèrent Kamé (geôles, faubourg des teinturiers), début du siège | portée, répétition (3 s) |
+| `porte_bois_ouvrir/fermer`, `porte_pierre_grande` + « (Une porte s'ouvre / se referme) » | voyage entre un lieu intérieur et l'extérieur (bois : maisons, chambres ; pierre : palais, trône) | familles de lieux [D], pierre l'emporte |
+| `scelle_ouvre` / `sort_glace_ou_sceau` + « (Le sceau s'ouvre dans un éclat) » | chambre scellée (ch. 13) ; glyphes | niveau, synchro avec l'image |
+| `pont_levis` + « (Le pont-levis s'abat) » | duel de Modou | synchro avec l'image |
+| `banniere_plantee` + « (Une bannière est plantée) » | Kamé au camp de l'Aube | |
+| `coup_masse`, `coup_lance`, `coup_bouclier`, `fleche_passe` | combats : masse, lance, techniques du siège (bouclier, flèche) | impact, niveau face aux coups existants |
+| `pas_eau`, `pas_pierre`, `pas_metal`, `pas_boue`, `pas_sable` (4 variantes) | gués et porte du fleuve ; geôles ; forge ; digue ; salines | naturel, répétition audible |
+| `amb_foule_bataille`, `amb_cachot`, `amb_nuit_palais`, `amb_hum_ancien`, `amb_chaine_treuil` | plaine et brèche ; geôles ; couloir sans lune, chambre scellée ; chambre scellée ; tour de la chaîne et porte du fleuve | portée « tout le lieu » [D], boucle sans couture |
+| Fondu du voyage | tout voyage : ambiance, feux et eaux s'éteignent sous le voile (0,5 s) | pas de coupure nette |
+| Sous-titres | toute mention ci-dessus, 2D **et 3D** | lisibilité (24 px), position en haut, réglage coupé = aucune mention |

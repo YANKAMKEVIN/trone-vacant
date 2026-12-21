@@ -30,6 +30,8 @@ func _ready() -> void:
 		I18n.set_language(options.language)
 	BattleScene.forced_difficulty = options.difficulty
 	Settings.language_changed.connect(_on_language_changed)
+	# Sous-titres des sons importants : la barre est au boot, elle survit aux voyages (sous le voile).
+	SoundCaptionBar.attach(self)
 	if not options.combat.is_empty():
 		Saves.open("debug")
 		_start_combat()
