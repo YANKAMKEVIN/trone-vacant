@@ -1,5 +1,5 @@
 extends GutTest
-## Point 24 : chaque défense réussie laisse sa propre trace à l'écran.
+## Point 43 : chaque défense réussie laisse sa propre trace à l'écran.
 var _flags: Dictionary
 
 func before_each() -> void:

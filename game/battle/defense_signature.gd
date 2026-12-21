@@ -1,6 +1,6 @@
 class_name DefenseSignature
 extends RefCounted
-## Point 24 : parade, parade parfaite, esquive et saut ne se ressemblent plus à l'écran. En
+## Point 43 : parade, parade parfaite, esquive et saut ne se ressemblent plus à l'écran. En
 ## plus du mot, du son et du geste, chaque défense réussie laisse sa propre trace : gerbe
 ## d'étincelles dorées sur l'arme pour une parade (plus une onde au sol pour la parfaite),
 ## poussière basse et claire là où le pied a glissé pour une esquive ou un saut. Un coup reçu
