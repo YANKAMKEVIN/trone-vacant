@@ -142,5 +142,12 @@
       "esquive": [{"effet": "poussiere", "couleur": "d8ccb4"}],
       "saut": [{"effet": "poussiere", "couleur": "d8ccb4"}]
     }
+  },
+  "chiffres_flottants": {
+    "_doc": "Point 73, [D] : au plus « par_combattant » chiffres ou mots flottants par combattant et « total » à l'écran ; les plus anciens s'effacent en « effacement » s (vitesse du combat comptée).",
+    "actif": true,
+    "par_combattant": 3,
+    "total": 8,
+    "effacement": 0.12
   }
 }
