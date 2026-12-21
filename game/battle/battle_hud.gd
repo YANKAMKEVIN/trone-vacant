@@ -135,6 +135,10 @@ func ask(c: Combatant) -> void:
 	_back.visible = false
 	prompt.text = ""
 	stage.show_rings([])
+	if c.is_ally():
+		BattleActorMarker.show(stage, c.uid)
+	else:
+		BattleActorMarker.hide(stage)
 	actions.visible = true
 	actions.defend_allowed = not battle.is_locked("defendre")
 	actions.show_commands(menu.commands(c))
@@ -145,6 +149,7 @@ func hide_actions() -> void:
 	_back.visible = false
 	prompt.text = ""
 	stage.show_rings([])
+	BattleActorMarker.hide(stage)
 
 
 ## Un chiffre qui monte au-dessus de [param uid] : IVOIRE, OR plus grand si critique, PV_HAUT
