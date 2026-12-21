@@ -1,5 +1,5 @@
 extends GutTest
-## Point 29 : budget du combat 3D. Chaque effet de combat se nettoie seul : après une salve de
+## Budget du combat 3D (perf mobile). Chaque effet de combat se nettoie seul : après une salve de
 ## tous les effets connus (deux fois chacun), la scène revient à son
 ## nombre de nœuds de départ (aucun effet oublié qui s'accumulerait au fil d'un long combat et
 ## ferait chuter la fluidité sur le S21).
