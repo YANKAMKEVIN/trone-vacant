@@ -121,5 +121,16 @@
     "actif": true,
     "fondu": 0.3,
     "decalage": 0.12
+  },
+  "menace_au_sol": {
+    "actif": true,
+    "couleur": "e0533d",
+    "rayon": 0.7,
+    "opacite": 0.75,
+    "apparition": 0.12,
+    "tenue": 0.15,
+    "extinction": 0.25,
+    "pulsation": 0.12,
+    "battement": 0.4
   }
 }
