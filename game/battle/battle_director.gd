@@ -101,6 +101,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	_motion_beat = 0
 	plan = AuthoredDuel3D.plan(self, plan, actor)
 	plan = plan.duplicate(true)
+	plan.camera = staging.group_camera(String(plan.get("camera", "")), targets.size())
 	var storm := SpearStorm3D.create(self, plan, actor, targets)
 	_motion_plan = plan
 	var color := Color(String(plan["couleur"]))
