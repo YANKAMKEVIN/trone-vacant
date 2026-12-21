@@ -148,6 +148,9 @@ func _run() -> void:
 		primer.name = "Primer"
 		_layer.add_child(primer)
 		await primer.closed
+	var settle := BattleOpeningGuard.play(stage, battle)
+	if settle > 0.0:
+		await get_tree().create_timer(settle, false).timeout
 	await _play(battle.start())
 	while battle.outcome.is_empty():
 		await _play(battle.next_turn())

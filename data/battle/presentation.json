@@ -158,5 +158,12 @@
     "opacite": 0.8,
     "respiration": 1.6,
     "amplitude": 0.06
+  },
+  "mise_en_garde": {
+    "_doc": "Point 79, [D] : avant le premier tour, chaque combattant part d'un pas en retrait (« recul » m) et avance à sa place avec ses appuis, en « duree » s, l'un après l'autre (« decalage » s), vitesse du combat comptée. Absent en 2D et avec les mouvements réduits ; les objets plantés ne bougent pas.",
+    "actif": true,
+    "recul": 0.3,
+    "duree": 0.45,
+    "decalage": 0.08
   }
 }

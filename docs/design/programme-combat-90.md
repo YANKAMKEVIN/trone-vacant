@@ -154,7 +154,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 
 - [ ] 77. Entrée en combat propre à Trône vacant.
 - [ ] 78. Apparition progressive de l'interface. _(BattleHudReveal, 21/12 ; à relire en film)_
-- [ ] 79. Préparation des armes et gardes avant le premier tour.
+- [ ] 79. Préparation des armes et gardes avant le premier tour. _(mise en garde en avançant à sa place, BattleOpeningGuard, 21/12 ; à relire en film)_
 - [ ] 80. Réactions/répliques contextuelles.
 - [ ] 81. Raccords combat/récit sans rupture visuelle.
 - [ ] 82. Fins d'action et combat expressives. _(plan de fin victoire/défaite, BattleOutcomeShot, 21/12 ; à relire en film)_
