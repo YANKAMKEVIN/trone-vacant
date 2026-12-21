@@ -70,7 +70,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 13. Poses intermédiaires et trajectoires.
 - [ ] 14. Réceptions avec absorption et stabilisation.
 - [ ] 15. Continuation après contact et mouvements secondaires.
-- [ ] 16. Gardes vivantes propres aux personnages.
+- [ ] 16. Gardes vivantes propres aux personnages. _(duels adultes : quatre gardes respirantes et distinctes, lance, sabre, masse et garde d'Essomba, verrouillées par `test_living_guards.gd` ; les autres personnages attendent leur modèle adulte)_
 - [ ] 17. Regards orientés vers la cible/menace.
 - [ ] 18. Réactions selon direction, hauteur et force.
 - [ ] 19. Réactions adaptées à la nature de l'ennemi.
