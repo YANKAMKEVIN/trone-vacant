@@ -98,6 +98,14 @@
     "vitesse": 4.0,
     "hauteur_visee": 0.9
   },
+  "reaction_betes": {
+    "_doc": "Point 19, [D] : une bête touchée en 3D recule de « recul » m (« recul_fort » sur un coup fort) dans le sens du coup, pour une taille de « taille_reference » m (moins si plus grande, plus si plus petite, entre ×0,4 et ×1,6), se tasse de « tassement », puis revient en « duree » s. Mouvements réduits : moitié du recul, sans tassement.",
+    "recul": 0.12,
+    "recul_fort": 0.24,
+    "taille_reference": 1.6,
+    "tassement": 0.08,
+    "duree": 0.22
+  },
   "residus": {
     "_doc": "Points 37-38, [D] : trace au sol d'un impact lourd, qui tient « tenue » s puis s'éteint en « extinction » s (vitesse du combat comptée). « par_impact » : effet → style ; « teinte » : part de la couleur de la technique ; au plus « max » traces à la fois. Absent en 2D et au niveau bas.",
     "actif": true,

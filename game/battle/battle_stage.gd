@@ -296,7 +296,8 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 		reaction.play(source.global_position if source != null else Vector3.INF,
 			strong, speed, reduced_motion)
 	else:
-		BattleHitReaction.legacy(self, uid, f, strong)
+		var from := figure(source_uid)
+		BattleHitReaction.legacy(self, uid, f, strong, from.global_position if from != null else Vector3.INF)
 		_flash(f, 0.09)
 
 
