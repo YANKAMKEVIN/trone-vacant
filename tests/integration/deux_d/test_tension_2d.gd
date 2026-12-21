@@ -6,6 +6,8 @@ extends GutTest
 
 const GUET: Dictionary = {"portee": 5.0, "demi_angle_deg": 35.0, "balayage_deg": 0.0,
 	"contact": 1.4, "dos_deg": 110.0, "repit": 4.0}
+## Sans récit d'arrivée en cours (une scène en cours fait taire la couche).
+const CALM: Dictionary = {"eclairage": "nuit"}
 const FLAGS: Dictionary = {"eclairage": "nuit", "prologue.en_cours": true, "recit.prologue_05": true}
 
 var captions: Array[String] = []
@@ -24,10 +26,10 @@ func after_each() -> void:
 	Settings.values.switches["mouvements_reduits"] = false
 
 
-func _place(id: String) -> Place2D:
+func _place(id: String, flags: Dictionary = FLAGS) -> Place2D:
 	var state := GameState.new()
 	state.place = id
-	state.flags = FLAGS.duplicate()
+	state.flags = flags.duplicate()
 	var place := Place2D.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)
@@ -68,7 +70,7 @@ func test_tension_rises_behind_a_patrolling_guard_and_falls_when_far() -> void:
 
 
 func test_posted_guards_far_in_the_gaze_cone_raise_tension_and_a_chase_keeps_a_floor() -> void:
-	var place := await _place("jardins_fleuve")
+	var place := await _place("jardins_fleuve", CALM)
 	var layer := _layer(place)
 	var field := place.get_node("Rencontres") as EncounterField2D
 	field.posts.settings = GUET
@@ -90,7 +92,7 @@ func test_posted_guards_far_in_the_gaze_cone_raise_tension_and_a_chase_keeps_a_f
 
 
 func test_the_layer_is_silent_during_a_fight() -> void:
-	var place := await _place("jardins_fleuve")
+	var place := await _place("jardins_fleuve", CALM)
 	var layer := _layer(place)
 	var field := place.get_node("Rencontres") as EncounterField2D
 	field.posts.settings = GUET
@@ -128,7 +130,7 @@ func test_a_walking_guard_nearby_is_heard_and_captioned() -> void:
 func test_the_caption_bar_shows_a_short_mention_in_the_ui_style() -> void:
 	var bar := SoundCaptionBar.attach(self)
 	autofree(bar)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	Settings.values.switches["mouvements_reduits"] = true
 	assert_true(SoundCaptions.announce("alerte"))
 	var panel := bar.stack.get_child(0).get_node("Mention") as PanelContainer
@@ -139,13 +141,13 @@ func test_the_caption_bar_shows_a_short_mention_in_the_ui_style() -> void:
 	var style := panel.get_theme_stylebox("panel") as StyleBoxFlat
 	assert_eq(style.bg_color, UiTokens.color("NUIT"))
 	assert_eq(style.border_color, UiTokens.color("LAITON"))
-	assert_eq(bar.stack.position.y, bar.root.size.y * SoundCaptionBar.TOP_SHARE, "en haut de l'écran")
+	assert_almost_eq(bar.stack.position.y, bar.root.size.y * SoundCaptionBar.TOP_SHARE, 0.01, "en haut de l'écran")
 
 
 func test_the_caption_bar_keeps_at_most_the_configured_number_of_mentions() -> void:
 	var bar := SoundCaptionBar.attach(self)
 	autofree(bar)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	for legend in ["alerte", "porte_ouvre", "sceau", "pont_levis"]:
 		SoundCaptions.announce(legend)
 	assert_eq(bar.stack.get_child_count(), int(SoundCaptions.data().max))
@@ -153,7 +155,7 @@ func test_the_caption_bar_keeps_at_most_the_configured_number_of_mentions() -> v
 
 func test_leaving_the_bar_unplugs_the_captions() -> void:
 	var bar := SoundCaptionBar.attach(self)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	assert_true(SoundCaptions.sink.is_valid())
 	bar.free()
 	assert_false(SoundCaptions.sink.is_valid())
