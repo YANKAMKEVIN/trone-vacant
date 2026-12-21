@@ -57,11 +57,13 @@ static func hide(stage: BattleStage) -> void:
 
 
 static func _stop(node: Node) -> void:
-	var tw: Variant = node.get_meta(&"respiration", null)
+	# get_meta(clé, null) se plaint quand la clé manque : null n'est pas une valeur par défaut.
+	if not node.has_meta(&"respiration"):
+		return
+	var tw: Variant = node.get_meta(&"respiration")
 	if tw is Tween and (tw as Tween).is_valid():
 		(tw as Tween).kill()
-	if node.has_meta(&"respiration"):
-		node.remove_meta(&"respiration")
+	node.remove_meta(&"respiration")
 
 
 static func _node(stage: BattleStage, radius: float, tint: Color) -> MeshInstance3D:
