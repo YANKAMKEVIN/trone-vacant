@@ -99,7 +99,7 @@
     "hauteur_visee": 0.9
   },
   "reaction_betes": {
-    "_doc": "Points 14-15, [D] : une bête touchée en 3D recule de « recul » m (« recul_fort » sur un coup fort) dans le sens du coup, pour une taille de « taille_reference » m (moins si plus grande, plus si plus petite, entre ×0,4 et ×1,6), se tasse de « tassement », puis revient en « duree » s. Mouvements réduits : moitié du recul, sans tassement.",
+    "_doc": "Point 19, [D] : une bête touchée en 3D recule de « recul » m (« recul_fort » sur un coup fort) dans le sens du coup, pour une taille de « taille_reference » m (moins si plus grande, plus si plus petite, entre ×0,4 et ×1,6), se tasse de « tassement », puis revient en « duree » s. Mouvements réduits : moitié du recul, sans tassement.",
     "recul": 0.12,
     "recul_fort": 0.24,
     "taille_reference": 1.6,

@@ -1,5 +1,5 @@
 extends GutTest
-## Points 14-15 : une bête recule dans le sens du coup, à sa mesure, puis revient à sa place.
+## Point 19 : une bête recule dans le sens du coup, à sa mesure, puis revient à sa place.
 
 var _cap: int
 

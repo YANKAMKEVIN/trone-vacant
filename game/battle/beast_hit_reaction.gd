@@ -1,6 +1,6 @@
 class_name BeastHitReaction
 extends RefCounted
-## Points 14-15 : une bête (corps sans squelette humain) touchée en 3D recule dans le sens du
+## Point 19 : une bête (corps sans squelette humain) touchée en 3D recule dans le sens du
 ## coup, se tasse un instant puis revient à sa place, au lieu d'une secousse latérale. Plus
 ## elle est grande (méta « taille »), moins elle bouge : un buffle encaisse, un chacal est
 ## projeté. Les corps immobiles (structures) ne reculent pas. Mouvements réduits : recul de
