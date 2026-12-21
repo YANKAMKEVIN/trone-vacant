@@ -80,6 +80,7 @@ func run(tree: SceneTree) -> void:
 		layer.add_child(JourneyScreen.create(place.state, true))
 		for i in 60:
 			await tree.process_frame
+		await tree.create_timer(2.0).timeout  # l'ouverture de la carte se fait au temps, pas aux images
 	if hide_story:
 		place.story.layer.visible = false
 		# Le cadre d'une scène en cours (levé pour laisser place au panneau, ombre basse) : la caméra

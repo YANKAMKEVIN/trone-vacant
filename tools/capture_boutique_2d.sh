@@ -19,14 +19,14 @@ shot() {  # langue, nom, puis les arguments de tools/capture/capture_2d.gd
 		-s tools/capture/capture_2d.gd -- "--langue=$lang" "$@" "--sortie=res://$out/$name.png" 2>&1 | tee -a "$LOG" || true
 }
 for lang in fr en; do
-	shot "$lang" 01_exploration_jour "${CAMP[@]}" --lieu=bassin_source --sans-recit
+	shot "$lang" 01_exploration_jour --depart=prologue --lieu=bassin_source --sans-recit
 	shot "$lang" 02_exploration_nuit --depart=prologue --lieu=jardins_fleuve --sans-recit
 	shot "$lang" 03_discretion_regard --depart=prologue --lieu=foret_fleuve --heros=300,880 --sans-recit
 	shot "$lang" 04_dialogue_buste --depart=prologue
 	shot "$lang" 05_combat --depart=prologue --lieu=jardins_fleuve --combat=soldats_porte
 	shot "$lang" 06_carte_voyage "${CAMP[@]}" --carte
 	shot "$lang" 07_camp_aube "${CAMP[@]}" --sans-recit
-	shot "$lang" 08_lieu_cercle_des_rois "${CAMP[@]}" --lieu=cercle_rois --sans-recit
+	shot "$lang" 08_lieu_cercle_des_rois --depart=prologue --lieu=cercle_rois --sans-recit
 done
 if grep -qE 'SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script' "$LOG"; then
 	echo "Erreurs de script dans $LOG" >&2
