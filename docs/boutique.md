@@ -78,7 +78,7 @@ A grave, epic story: violence is shown through shadow and falling, never through
 
 ## Captures (Le Trône vacant 2D)
 
-Tirées du vrai jeu, paysage 1920×1080, JPEG ~q88 < 400 Ko, en CI (Xvfb, son coupé) : `tools/capture_boutique_2d.sh` + `tools/boutique_jpeg.py`, lancés par le workflow CI à la main (`boutique_captures`) qui committe les images sur la branche. Dossiers : `docs/boutique/captures/fr/` et `docs/boutique/captures/en/` (mêmes noms). Les stick tactile et aides de début de lieu sont ceux du jeu. Remarque [D] : la carte du royaume (06) montre un panneau sombre, lisible ; son étiquette « La crête des Paratonnerres » touche le bord du cadre (à reprendre dans le jeu, hors lot).
+Tirées du vrai jeu, paysage 1920×1080, JPEG ~q88 < 400 Ko, en CI (Xvfb, son coupé) : `tools/capture_boutique_2d.sh` + `tools/boutique_jpeg.py`, lancés par le workflow CI à la main (`boutique_captures`) qui committe les images sur la branche. Dossiers : `docs/boutique/captures/fr/` et `docs/boutique/captures/en/` (mêmes noms). Les stick tactile et aides de début de lieu sont ceux du jeu. Remarque [D] : en anglais, le bouton « HISTORIQUE » du dialogue (04) reste en français (jeu, à corriger hors lot) ; la carte du royaume (06) montre un panneau sombre, lisible ; son étiquette « La crête des Paratonnerres » touche le bord du cadre (à reprendre dans le jeu, hors lot).
 
 | # | Fichier | Moment | Légende FR | Caption EN |
 |---|---|---|---|---|
