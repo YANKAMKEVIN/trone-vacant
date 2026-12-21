@@ -132,5 +132,15 @@
     "extinction": 0.25,
     "pulsation": 0.12,
     "battement": 0.4
+  },
+  "signature_defense": {
+    "_doc": "Point 43, [D] : trace propre à chaque défense réussie, en plus du mot, du son et du geste. « par_defense » : type → effets de BattleFx (« hauteur » : taille du corps, 1,6 par défaut). Absent en 2D.",
+    "actif": true,
+    "par_defense": {
+      "parade": [{"effet": "etincelles", "couleur": "f2d58a"}],
+      "parade_parfaite": [{"effet": "etincelles", "couleur": "ffe7a3"}, {"effet": "onde", "couleur": "f2d58a"}],
+      "esquive": [{"effet": "poussiere", "couleur": "d8ccb4"}],
+      "saut": [{"effet": "poussiere", "couleur": "d8ccb4"}]
+    }
   }
 }
