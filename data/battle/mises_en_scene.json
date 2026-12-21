@@ -383,6 +383,7 @@
       ]
     }
   },
+  "groupe": {"_doc": "Point 18, [D] : une action sur « cibles_min » cibles ou plus quitte un plan serré (« plans_serres ») pour « camera », qui tient tout le groupe ; les autres plans (profils des duels, contre-plongée) restent.", "cibles_min": 2, "camera": "zone", "plans_serres": ["cible", "epaule"]},
   "cameras": {
     "_doc": "Plans de caméra, dans le repère du terrain. « part » : la part du chemin vers le plan (1 = tout le chemin, moins dans une salle étroite) ; « recul », « hauteur », « cote » en mètres autour du point visé ; « vise » (0,9 par défaut) : hauteur du point regardé, au-dessus de la caméra pour une contre-plongée (« ciel » : pouvoirs célestes ; « chute » : plongée sur le dernier ennemi qui tombe, ou sur l'équipe vaincue ; point 17 [D]) ; « victoire » : les vainqueurs de profil, à hauteur d'homme, comme le plan « sabre_croise » (point 82 [D]).",
     "aller": 0.28,
