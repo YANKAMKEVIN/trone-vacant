@@ -10,7 +10,7 @@
      "marche": [[1, 0, 2.5], [1, 0, 2.5]]},
     {"id": "04_dialogue", "depart": "prologue", "duree": 5.0},
     {"id": "05_combat", "depart": "prologue", "lieu": "jardins_fleuve", "combat": "soldats_porte", "duree": 6.0},
-    {"id": "06_carte", "depart": "chapitre12_camp", "carte": true, "duree": 4.5},
+    {"id": "06_arrivee_camp", "depart": "chapitre12_camp", "attente": 10, "duree": 5.0},
     {"id": "07_camp", "depart": "chapitre12_camp", "sans_recit": true, "duree": 5.0,
      "marche": [[1, 0, 2.5], [0, 1, 2.5]]},
     {"id": "08_cercle", "depart": "prologue", "lieu": "cercle_rois", "sans_recit": true, "duree": 5.0,

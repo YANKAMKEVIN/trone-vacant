@@ -30,7 +30,7 @@ func run(tree: SceneTree) -> void:
 	tree.root.add_child(place)
 	if plan.has("heros"):
 		place.hero.position = Vector2(float(plan["heros"][0]), float(plan["heros"][1]))
-	for i in 120:
+	for i in int(plan.get("attente", 120)):  # « attente » court : la prise commence avec l'arrivée (carton de chapitre)
 		await tree.process_frame
 	if place.coach != null:
 		place.coach.visible = false  # pas d'aide contextuelle dans la bande-annonce
