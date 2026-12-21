@@ -30,14 +30,16 @@ func test_a_hit_pushes_the_beast_away_from_its_source_then_back_home() -> void:
 	var beast: Node3D = made[1]
 	var tw := BeastHitReaction.play(stage, beast, stage.to_global(Vector3(-2, 0, 0)), true)
 	assert_not_null(tw)
-	var farthest := 0.0
-	var squashed := false
+	# Le recul dure 0,07 s : on avance le tween à la main jusqu'au bout du recul, au lieu
+	# d'échantillonner des images (une image de CI lente sautait le sommet).
+	tw.pause()
+	var duration := float(BeastHitReaction.settings().get("duree", 0.2)) / maxf(stage.speed, 0.01)
+	tw.custom_step(duration * 0.3)
+	assert_gt(beast.position.x - 2.0, 0.1, "recul net, du côté opposé au coup")
+	assert_lt(beast.scale.y, 0.99, "elle se tasse")
+	tw.play()
 	while tw.is_running():
 		await wait_process_frames(1)
-		farthest = maxf(farthest, beast.position.x - 2.0)
-		squashed = squashed or beast.scale.y < 0.99
-	assert_gt(farthest, 0.1, "recul net, du côté opposé au coup")
-	assert_true(squashed, "elle se tasse")
 	assert_almost_eq(beast.position.x, 2.0, 0.001, "retour à sa place")
 	assert_almost_eq(beast.scale.y, 1.0, 0.001)
 
