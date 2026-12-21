@@ -24,6 +24,8 @@ static func show_group(scene: BattleScene, group: Array[Dictionary], animate_hit
 				scene.hud.float_text(uid, str(e["montant"]) if int(e["montant"]) > 0 else I18n.t("Bloqué"), kind)
 				if scene.battle.find(uid).is_ally():
 					UiStyle.vibrate("critique_recu" if crit else "coup_recu")
+					if animate_hits and int(e["montant"]) > 0:
+						BattleAllyBrace.play(scene.stage, scene.battle, uid, String(e.get("source", "")))
 			"soin":
 				scene.hud.float_text(uid, "+%d" % int(e["montant"]), "soin")
 			"esquive", "parade", "parade_parfaite", "saut":

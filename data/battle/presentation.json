@@ -171,5 +171,14 @@
     "actif": true,
     "pas": 0.04,
     "max": 0.16
+  },
+  "allies_presents": {
+    "_doc": "Point 48, [D] : quand un allié encaisse un coup, ses voisins à moins de « rayon » m reculent de « recul » m (loin de l'attaquant) après « delai » s, en « aller » s, puis reviennent en « retour » s ; vitesse du combat comptée. Ni en 2D ni en mouvement réduit.",
+    "actif": true,
+    "rayon": 3.5,
+    "recul": 0.07,
+    "delai": 0.06,
+    "aller": 0.12,
+    "retour": 0.28
   }
 }

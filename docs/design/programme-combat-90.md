@@ -111,7 +111,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 45. Invocations/structures changeant les priorités.
 - [ ] 46. Phases et nouvelles configurations des boss.
 - [ ] 47. Anticipation et respiration avant les impacts.
-- [ ] 48. Présence des alliés hors tour.
+- [ ] 48. Présence des alliés hors tour. _(voisins qui resserrent leur garde, BattleAllyBrace, 21/12 ; à relire en film)_
 
 ## Environnements
 
