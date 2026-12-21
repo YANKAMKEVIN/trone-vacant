@@ -306,6 +306,13 @@ static func _is_hideout(trigger: Dictionary) -> bool:
 func _succeed() -> void:
 	done = true
 	boot.place.hero.forced_input = Vector2.ZERO
+	if (route.get("reste", []) as Array).is_empty():
+		var ending: Array[String] = []
+		for key: String in ["fin.issue", "jeu.fin", "ch14.essomba", "ch14.couloir_perdu", "fin.etre_cher"]:
+			if Saves.state.flags.has(key):
+				ending.append("%s=%s" % [key, Saves.state.flags[key]])
+		if not ending.is_empty():
+			print("BOT FIN : %s" % ", ".join(ending))
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
 		# Valeur posée par le départ de debug : dans une chaîne, elle vient du jeu joué, pas du départ.
@@ -328,12 +335,6 @@ func _succeed() -> void:
 	if not rest.is_empty():
 		_next_route(rest)
 		return
-	var ending: Array[String] = []
-	for key: String in ["fin.issue", "jeu.fin", "ch14.essomba", "ch14.couloir_perdu"]:
-		if Saves.state.flags.has(key):
-			ending.append("%s=%s" % [key, Saves.state.flags[key]])
-	if not ending.is_empty():
-		print("BOT FIN : %s" % ", ".join(ending))
 	print("BOT RÉUSSI : %s en %.1f s ; %d sauvegardes relues ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
 		elapsed, saves_checked, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
 	get_tree().quit(0)

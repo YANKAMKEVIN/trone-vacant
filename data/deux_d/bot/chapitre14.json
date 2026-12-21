@@ -67,10 +67,12 @@
   "ch14.essomba=mort",
   "combat.breche",
   "combat.ch14_essomba_prix_fort",
-  "fin.etre_cher=ndeye",
   "fin.issue=prix_fort",
   "jeu.fin=prix_fort",
-  "mort.ndeye",
   "recit.ch14_palais_06_prix_fort"
+ ],
+ "hors_chaine": [
+  "fin.etre_cher=ndeye",
+  "mort.ndeye"
  ]
 }
