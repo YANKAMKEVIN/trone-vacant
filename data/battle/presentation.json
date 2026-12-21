@@ -180,5 +180,11 @@
     "delai": 0.06,
     "aller": 0.12,
     "retour": 0.28
+  },
+  "interface_phases": {
+    "_doc": "Points 69 et 75, [D] : pendant qu'une action se joue, fiches de l'équipe et ordre des tours passent à « attenuation » d'opacité en « fondu » s ; ils reviennent en entier quand le joueur choisit. Plaques ennemies inchangées ; sans fondu avec les mouvements réduits.",
+    "actif": true,
+    "attenuation": 0.6,
+    "fondu": 0.2
   }
 }
