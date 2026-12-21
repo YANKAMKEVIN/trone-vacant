@@ -149,5 +149,14 @@
     "par_combattant": 3,
     "total": 8,
     "effacement": 0.12
+  },
+  "marqueur_tour": {
+    "_doc": "Point 71, [D] : anneau doré au sol sous le héros dont le joueur choisit l'action ; respire en « respiration » s (± « amplitude »), immobile avec les mouvements réduits. Absent en 2D.",
+    "actif": true,
+    "couleur": "e8c66a",
+    "rayon": 0.62,
+    "opacite": 0.8,
+    "respiration": 1.6,
+    "amplitude": 0.06
   }
 }
