@@ -54,6 +54,19 @@ func test_story_triggers_of_each_map_are_all_placed_on_the_painting() -> void:
 			assert_true(Rect2(Vector2.ZERO, map.size).has_point(spot), "%s : %s sur la carte" % [map.id, trigger.id])
 
 
+func test_story_arrivals_are_inside_the_map_and_free() -> void:
+	# La Gorge des échos : le retour du chapitre 3 (« cour_novices@0.5,-24.0 ») posait Sika à l'entrée au lieu du
+	# fond, et la meute du chapitre 4 se sautait.
+	for map in _maps():
+		var told: Dictionary = map.data.get("arrivees_recit", {})
+		for key: String in told:
+			var at := Vector2(float(told[key][0]), float(told[key][1]))
+			assert_false(map.blocked(at), "%s : arrivée du récit %s hors des murs" % [map.id, key])
+	var gorge := MapLayout2D.load_place("gorge_echos")
+	var from_story := gorge.arrival("cour_novices", [0.5, -24.0])
+	assert_ne(from_story, gorge.spawn, "retour du chapitre 3 : le fond de la Gorge, pas l'entrée")
+
+
 func test_arrivals_are_free_and_away_from_doors() -> void:
 	# Bug du bot 2D (École des Monts) : une arrivée posée contre la porte qu'on vient de passer
 	# offrait aussitôt OUVRIR, et le bot faisait l'aller-retour sans fin.

@@ -148,6 +148,13 @@ func place_pickups(kind: String) -> Array[Dictionary]:
 ## Point d'arrivée en px d'un voyage vers ce lieu : l'arrivée nommée par le lieu de départ
 ## (`arrivees.<lieu>`), sinon la position du voyage (mètres du récit), sinon le départ.
 func arrival(from_place: String, step_position: Variant) -> Vector2:
+	# `arrivees_recit` : une arrivée pour un voyage précis du récit (« depuis@x,y » : le lieu de départ et la
+	# position du pas, en mètres, au dixième), quand le même lieu de départ mène ici par deux scènes.
+	if step_position is Array and (step_position as Array).size() >= 2:
+		var key := "%s@%.1f,%.1f" % [from_place, float(step_position[0]), float(step_position[1])]
+		var told: Dictionary = data.get("arrivees_recit", {})
+		if told.has(key):
+			return _vec(told[key], spawn)
 	var arrivals: Dictionary = data.get("arrivees", {})
 	if arrivals.has(from_place):
 		return _vec(arrivals[from_place], spawn)
