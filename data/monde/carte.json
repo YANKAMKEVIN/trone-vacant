@@ -138,28 +138,32 @@
    "position": [
     540,
     232
-   ]
+   ],
+   "nom": "Le gué des Deux Rives"
   },
   "camp_de_l_aube": {
    "region": "gue_et_camp",
    "position": [
     588,
     268
-   ]
+   ],
+   "nom": "Le camp de l'Aube"
   },
   "foret_du_fleuve": {
    "region": "capitale",
    "position": [
     460,
     452
-   ]
+   ],
+   "nom": "La forêt du fleuve"
   },
   "kossa": {
    "region": "source",
    "position": [
     265,
     590
-   ]
+   ],
+   "nom": "Kossa"
   },
   "faubourgs": {
    "region": "capitale",

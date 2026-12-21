@@ -44,6 +44,15 @@ func test_map_positions_come_from_the_kingdom_map() -> void:
 	assert_eq(Journey.region_name("monts_voiles"), "Les Monts Voilés")
 
 
+func test_cards_name_their_landmarks_never_raw_ids() -> void:
+	# Le carton du chapitre 12 affichait « gue_des_deux_rives » et « camp_de_l_aube » (identifiants bruts).
+	for card in ChapterCards.data().get("chapitres", {}).values():
+		for j in (card as Dictionary).get("voyage", []):
+			for key in ["de", "a"]:
+				var id := str(j[key])
+				assert_ne(Journey.region_name(id), id, "nom lisible pour %s" % id)
+
+
 func test_quest_list_follows_the_story() -> void:
 	assert_eq(Journey.quests({}).size(), 0, "rien avant le camp")
 	var list := Journey.quests(_flags())

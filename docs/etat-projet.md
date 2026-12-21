@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-21._
 
+## Bande-annonce Play Store — branche `claude/boutique-bande-annonce` (21/12, fin du point 49)
+
+Vidéos FR et EN (~40 s, 1920×1080, -16 LUFS) tirées du vrai jeu 2D et montées en CI : détail et [D] dans `docs/boutique.md`. Musique et niveau non écoutés. Défaut trouvé au tournage et corrigé : le carton du chapitre 12 affichait les identifiants bruts `gue_des_deux_rives` et `camp_de_l_aube` sur la carte animée (`Journey.region_name` ne connaissait pas les repères ; noms ajoutés à `carte.json`, FR + EN, `test_journey.gd`). La carte statique du menu reste hors de la bande-annonce (panneau sobre). À juger par Kevin : choix des plans et de la musique.
+
 ## Défauts des captures boutique — branche `claude/defauts-captures` (21/12)
 
 Bouton « HISTORIQUE » du dialogue traduit (`I18n.t` littéral + table anglaise ; « PASSER » l'était déjà) ; `tools/i18n.py` refuse désormais un libellé `UiStyle.button/label` ou `.text =` en dur et un `I18n.t(<expression>)` hors liste (balayage des écrans pause, reprise, sous-titres sonores, réglages son : rien d'autre trouvé) ; marge minimale des étiquettes de la carte contre le cadre : 12 px [D]. Tests : `test_i18n_texte_en_dur.py`, `test_i18n.gd`, `test_journey.gd`. CI seulement (Godot absent).
