@@ -31,6 +31,7 @@ var _shapes := BattleFxShapes.new(self)
 func spawn(kind: String, at: Vector3, color: Color, height: float = 1.6,
 		toward: Vector3 = Vector3.ZERO, strength: float = 1.0) -> void:
 	var chest := at + Vector3.UP * height * 0.6
+	FxResidue.spawn(self, kind, at, color)
 	if FxMasseImpact.dispatch(self,kind,chest,toward,color): return
 	if FxParticles.BURSTS.has(kind):
 		var base := at if kind in GROUND else chest
@@ -182,6 +183,7 @@ func prewarm() -> void:
 	probe.scale = Vector3.ONE * 0.05
 	add_child(probe)
 	_free_later(probe, 0.2)
+	FxResidue.prewarm(self, at)
 	# Effets peints : un matériau par image, préparés de même.
 	var painted := FxPainted.painted()
 	for kind: String in painted["particules"]:
