@@ -107,7 +107,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 41. Préparations ennemies identifiables. _(lecture de l'arme + anneau de menace au sol, 21/12 ; à relire en film)_
 - [ ] 42. Enchaînements aux rythmes apprenables.
 - [ ] 43. Parade, esquive et coup reçu distincts. _(trace propre à chaque défense, DefenseSignature, 21/12 ; à relire en film)_
-- [ ] 44. Attaques d'équipe et réactions individuelles.
+- [ ] 44. Attaques d'équipe et réactions individuelles. _(réactions en vague, BattleHitStagger, 21/12 ; à relire en film)_
 - [ ] 45. Invocations/structures changeant les priorités.
 - [ ] 46. Phases et nouvelles configurations des boss.
 - [ ] 47. Anticipation et respiration avant les impacts.

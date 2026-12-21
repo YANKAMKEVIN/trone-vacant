@@ -6,6 +6,7 @@ extends RefCounted
 
 ## Conséquences visibles de [param group] : coups, chiffres, chutes, effets, entrées.
 static func show_group(scene: BattleScene, group: Array[Dictionary], animate_hits: bool = true) -> void:
+	var wave := _hit_wave(scene, group)
 	for e in group:
 		var uid := String(e.get("uid", ""))
 		var who := scene.battle.find(uid) if not uid.is_empty() else null
@@ -15,7 +16,8 @@ static func show_group(scene: BattleScene, group: Array[Dictionary], animate_hit
 			"degats":
 				var crit := bool(e.get("critique", false))
 				if animate_hits:
-					scene.stage.play_hit(uid, crit, String(e.get("source", "")))
+					BattleHitStagger.play_hit(scene.stage, uid, crit, String(e.get("source", "")),
+						float(wave.get(uid, 0.0)))
 				if int(e["montant"]) > 0:
 					scene.stage.shake(float(_feel("secousse").get("critique" if crit else "coup", 0.0)))
 				var kind := "critique" if crit else ("faiblesse" if e.get("faiblesse", false) else "degats")
@@ -93,3 +95,18 @@ static func _decisive_fall(scene: BattleScene, uid: String) -> void:
 		if c.uid != uid and c.is_up():
 			return
 	scene.director.cam.aim("chute", scene.stage.figure(uid).position)
+
+
+## Vague des coups reçus d'un même groupe ([BattleHitStagger]) : uid → délai.
+static func _hit_wave(scene: BattleScene, group: Array[Dictionary]) -> Dictionary:
+	var hit: Array = []
+	var source := ""
+	for e in group:
+		if String(e.get("type", "")) == "degats" and not String(e.get("uid", "")) in hit:
+			hit.append(String(e.get("uid", "")))
+			source = String(e.get("source", source))
+	var wave := BattleHitStagger.delays(scene.stage, source, hit)
+	for e in group:
+		if String(e.get("type", "")) == "tombe":
+			wave.erase(String(e.get("uid", "")))  # qui tombe réagit tout de suite, avant sa chute
+	return wave

@@ -165,5 +165,11 @@
     "recul": 0.3,
     "duree": 0.45,
     "decalage": 0.08
+  },
+  "reactions_groupe": {
+    "_doc": "Point 44, [D] : un coup sur plusieurs cibles fait réagir chacune à son tour, du plus proche de l'attaquant au plus loin, « pas » s l'une après l'autre (« max » s au plus), vitesse du combat comptée ; tous ensemble avec les mouvements réduits.",
+    "actif": true,
+    "pas": 0.04,
+    "max": 0.16
   }
 }
