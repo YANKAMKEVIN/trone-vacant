@@ -114,6 +114,8 @@ const NO_TEXT: Array[String] = [
 	"res://game/battle/turn_order_bar.gd:_mask_material",
 	"res://game/battle/battle_fx.gd:_shape_mat",
 	"res://game/battle/fx_meshes.gd:_cache",
+	"res://game/battle/battle_threat_ring.gd:_texture",
+	"res://game/battle/battle_threat_ring.gd:_material",
 	"res://game/battle/encounter_field.gd:bot_defeats",
 	"res://core/world/far_layout.gd:_cache",
 	"res://game/characters/skin_look.gd:_data",
