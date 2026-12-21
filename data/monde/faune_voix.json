@@ -1,6 +1,6 @@
 {
   "_doc": "Voix de la faune ambiante (lot F3, 14 décembre) : des sons accrochés aux bêtes visibles de data/monde/faune.json, joués en 3D depuis la bête (on entend d'où vient le cri). Seulement des sons déjà dans le jeu (ambiance du climat et bruitages du combat), aucun nouveau fichier. evenements : cri (de loin en loin, intervalle_s en secondes, jamais pour une bête sous l'eau ni pour un petit vol en l'air), fuite (une bête au sol détale), plonge (une bête d'eau s'enfonce), remonte (elle revient en surface), envol (un petit vol s'envole), saut (un poisson retombe dans l'eau). portee_m : au-delà, la bête se tait (et le son s'éteint à cette distance). simultanees : voix de faune jouées en même temps au plus ; ecart_s : silence minimal entre deux voix. Une espèce absente reste muette (bélier, sanglier, varan, calao, chauve-souris, insectes : pas de son juste dans le jeu pour eux). Les sons ponctuels de l'ambiance du lieu dont le fichier est porté par une bête visible ne sont plus joués « de nulle part » (le cri vient de la bête qu'on voit). Tout est [D].",
-  "bus": "effets",
+  "bus": "ambiances",
   "portee_m": 40.0,
   "simultanees": 2,
   "ecart_s": 2.5,

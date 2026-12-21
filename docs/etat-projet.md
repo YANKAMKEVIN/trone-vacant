@@ -1,6 +1,10 @@
 # État du projet
 
-_Mis à jour le 2026-12-20._
+_Mis à jour le 2026-12-21._
+
+## Ducking, volumes par catégorie, pause, arrière-plan — branche `claude/son-ducking-bus` (21/12)
+
+Bus `Ambiances` (eaux, feux, faune, climat) ; curseurs Général / Musique / Effets / Ambiances / Voix / Interface ; musique et ambiances baissent sous les répliques et sous les sons importants (`data/audio/ducking.json`, [D]) ; menu de pause : musique atténuée, effets et ambiances en pause puis repris ; arrière-plan de l'appli : tout se coupe, reprise au retour. Détail et points à écouter : `docs/tech/son_2d.md` (fin). Tests `test_audio_duck.gd`, CI seulement (Godot absent), **rien écouté**.
 
 ## Tension de discrétion et sous-titres des sons — branche `claude/son-tension-soustitres` (20/12)
 
@@ -130,6 +134,7 @@ pour 0,25 m max), main libre avancée au coup 2 (même moignon à l'épaule, run
 Sabre, caméra `sabre_croise` de profil [D] (recul 0,9 / côté 3,2, run 50671287126) : lame bien visible au coup 2, figures plus grandes ; coup 1 encore un éclat court ; bras gauche toujours tronqué malgré la main libre déplacée (run 50672526527, essai annulé). Archive `duel_sabre/camera_profil/`.
 Point 13, regards [D] (21/12, depuis le cloud) : `BattleGaze` (correcteur « RegardCombat », distinct de celui des dialogues) tourne tête et cou des corps humains vers l'acteur pendant une action, vers la menace la plus proche entre deux actions ; l'acteur garde son clip ; personne ne fixe un corps à terre. Règles pures `BattleGazeRules`, réglages `presentation.json` → « regards » (45° / 15°, 4/s). Tests `test_battle_gaze_rules`, `test_battle_gaze` ; pas encore relu en film.
 Points 37-38, traces au sol [D] (21/12, depuis le cloud) : `FxResidue` pose sous un impact lourd (éclat lourd, ondes : poussière ; foudre, flammes : brûlure) un disque qui tient puis s'éteint (0,8 + 2,2 s / 1,4 + 3 s), 6 au plus, matériau préparé au début du combat ; rien en 2D ni au niveau bas. Réglages `presentation.json` → « residus ». Test `test_fx_residue`. Pas encore relu en film.
+Point 82, plan de fin [D] (21/12, depuis le cloud) : `BattleOutcomeShot` vise, à la victoire, les vainqueurs debout de profil à hauteur d'homme (plan « victoire »), à la défaite la plongée « chute » sur l'équipe ; rien en 2D. Tests `test_victory_shot_is_a_low_profile_on_the_winners`, `test_battle_outcome_shot`. Pas encore relu en film.
 Point 17, contre-plongée [D] (21/12, depuis le cloud) : plan « ciel » (caméra à 0,6 m, regard à 2,1 m, `vise` nouveau dans les plans) pour la famille foudre ; test `test_sky_powers_are_framed_from_below`. Plan « chute » (caméra à 3,8 m, regard au sol) sur le dernier ennemi qui tombe, pendant le ralenti décisif ; tests `test_sky_powers_are_framed_from_below`, `test_decisive_fall_is_framed_from_above`. Pas encore relu en film.
 
 **Reprise du 19/12 (branche `claude/project-thread-i363ms-2`, source `08e11e81`)** : films natifs muets refaits en CI

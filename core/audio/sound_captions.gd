@@ -9,6 +9,8 @@ const PATH: String = "res://data/audio/legendes.json"
 
 ## Reçoit (texte, durée en s) ; vide : rien n'est affiché.
 static var sink: Callable = Callable()
+## Reçoit (raison, durée en s) quand une légende `important` part : creux sous le son ([AudioDuck]).
+static var duck_sink: Callable = Callable()
 ## Horloge en secondes (les tests la remplacent).
 static var clock: Callable = Callable()
 ## Réglage « Sous-titres » (les tests le remplacent) ; vide : [member Settings.values].
@@ -45,10 +47,13 @@ static func _on() -> bool:
 	return settings == null or bool(settings.values.switch("sous_titres"))
 
 
-## Annonce la légende [param legend] ; rend vrai si elle part à l'écran (réglage tenu, légende connue,
+## Annonce la légende [param legend] (les légendes `important` creusent aussi la musique, même
+## réglage « Sous-titres » éteint) ; rend vrai si elle part à l'écran (réglage tenu, légende connue,
 ## délai de grâce écoulé, affichage présent).
 static func announce(legend: String) -> bool:
 	var spec: Dictionary = (data().get("legendes", {}) as Dictionary).get(legend, {})
+	if bool(spec.get("important", false)) and duck_sink.is_valid():
+		duck_sink.call("sous_titre", float(data().get("creux_s", 1.5)))
 	if spec.is_empty() or not sink.is_valid() or not _on():
 		return false
 	var now := _now()

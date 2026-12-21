@@ -63,7 +63,7 @@ le monde restant figé. Voir `docs/tech/photo.md`.
 - Réglages appliqués tout de suite et gardés dans `user://reglages.json` (pas la partie ; la clé
   `graphics_tier` du socle est reprise telle quelle). Vibrations coupées = `UiStyle.vibrate` ne
   vibre plus nulle part (le son d'interface reste).
-- Bus audio (`default_bus_layout.tres`) : Musique, Effets, Voix, Interface.
+- Bus audio (`default_bus_layout.tres`) : Musique, Effets, Ambiances, Voix, Interface (curseur Général = Master).
 - Pour le récit : `Settings.values.characters_per_second()` et `text_scale()` donnent la vitesse
   et la taille du texte choisies.
 
