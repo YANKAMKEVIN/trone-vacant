@@ -1,5 +1,5 @@
 extends GutTest
-## Point 23 : anneau rouge au sol sous l'allié visé pendant l'élan ennemi.
+## Points 29 et 41 : anneau rouge au sol sous l'allié visé pendant l'élan ennemi.
 var _flags: Dictionary
 var _battle: Battle
 

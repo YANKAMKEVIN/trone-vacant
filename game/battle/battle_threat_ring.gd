@@ -1,6 +1,6 @@
 class_name BattleThreatRing
 extends RefCounted
-## Point 23 : pendant l'élan lisible d'un ennemi, un anneau rouge s'allume au sol sous chaque
+## Points 29 et 41 : pendant l'élan lisible d'un ennemi, un anneau rouge s'allume au sol sous chaque
 ## allié visé, pour savoir tout de suite qui va prendre le coup (et donc qui doit parer ou
 ## esquiver). Il pulse doucement pendant l'élan puis s'éteint juste après. Absent en 2D (les
 ## plaques s'en chargent) ; gardé à tous les niveaux de graphismes : c'est de la lecture de jeu,
