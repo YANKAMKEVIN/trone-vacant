@@ -560,5 +560,11 @@
   ],
   "champ": 25.0,
   "decalage": 0.5
+ },
+ "arrivees": {
+  "cour_novices": [
+   420,
+   1020
+  ]
  }
 }
