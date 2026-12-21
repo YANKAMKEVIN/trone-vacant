@@ -152,7 +152,7 @@
     {
       "id": "sous_titres",
       "nom": "Sous-titres",
-      "aide": "répliques dites en marchant",
+      "aide": "répliques en marchant et sons importants",
       "defaut": true
     },
     {

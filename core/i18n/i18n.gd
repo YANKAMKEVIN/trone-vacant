@@ -58,6 +58,7 @@ const CACHES: Array[String] = [
 	"res://game/story/verb_labels.gd:_data",
 	"res://core/menu/pause_rules.gd:_data",
 	"res://core/menu/resume_recap.gd:_data",
+	"res://core/audio/sound_captions.gd:_data",
 ]
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
@@ -75,6 +76,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/deux_d/battle_echo_2d.gd:_leaf", "res://game/deux_d/weather_2d.gd:_cloud", "res://game/deux_d/weather_2d.gd:_ring",
 	"res://game/deux_d/body_life_2d.gd:_data", "res://game/deux_d/place_light_2d.gd:_data", "res://game/deux_d/place_light_2d.gd:_clouds", "res://game/deux_d/exposure_2d.gd:_data", "res://core/deux_d/portrait_data_2d.gd:_data",
 	"res://core/audio/sound_cues.gd:_data", "res://core/audio/sound_cues.gd:sink",
+	"res://core/audio/sound_captions.gd:sink", "res://core/audio/sound_captions.gd:clock", "res://core/audio/sound_captions.gd:enabled", "res://core/audio/sound_captions.gd:_last", "res://core/audio/tension_mix.gd:_data",
 	"res://core/audio/music_cues.gd:music_sink", "res://core/audio/music_cues.gd:jingle_sink", "res://game/deux_d/place_sound_2d.gd:_data", "res://game/deux_d/terrain_mark_2d.gd:_data",
 	"res://game/deux_d/fauna_2d.gd:_data",
 	"res://game/deux_d/battle_stage_2d.gd:_silhouette", "res://game/deux_d/painted_2d.gd:_tops", "res://game/deux_d/painted_2d.gd:_shadow",

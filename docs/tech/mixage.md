@@ -127,7 +127,7 @@ aux deux autres ; si elle paraît trop faible, la remonter à part ou la retirer
 | combat | momentanée max | −18 ± 4 | coups, parades, techniques |
 | interface | momentanée max | −24 ± 3 | boutons, menus |
 | pas | momentanée max | −26 ± 2 | pas du héros |
-| monde_boucle | intégrée | −26 ± 3 | brasero (3D, à la source) |
+| monde_boucle | intégrée | −26 ± 3 | brasero (3D, à la source), tension de la discrétion 2D (`tension_discretion`, sous la musique) |
 | ambiance | intégrée | −32 ± 3 | couches du climat (environ −27 à quatre) |
 | ponctuel | momentanée max | −30 ± 3 | cris et bruits lointains |
 | faune | momentanée max | −20 ± 3 | voix des bêtes (3D, à la source ; environ −10 dB à 20 m) |

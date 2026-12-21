@@ -118,6 +118,7 @@ func _ready() -> void:
 	journey = JourneyLayer2D.attach_2d(self)
 	pickups = Pickups2D.attach(self)
 	PlaceSound2D.attach(self)
+	TensionLayer2D.attach(self)
 	Reactions2D.attach(self)
 	PartyFollowers2D.attach(self)
 	Fauna2D.attach(self)
