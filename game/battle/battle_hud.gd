@@ -162,19 +162,23 @@ func reaction(active: bool) -> void:
 func float_text(uid: String, text: String, kind: String = "degats") -> void:
 	var l := BattleFloatLayout.make_label(text, kind)
 	BattleFloatLayout.style_3d(l, kind, stage)
+	for gone: String in BattleFloatCap.trim(_float_layer, uid, stage.speed):
+		_floats[gone] = maxi(0, int(_floats.get(gone, 1)) - 1)
+	l.set_meta(BattleFloatCap.OWNER, uid)
 	_float_layer.add_child(l)
 	var at := float_anchor(stage.head_on_screen(uid, 0.6), l.get_combined_minimum_size(),
 		_plate_rect(uid), int(_floats.get(uid, 0)))
 	_floats[uid] = int(_floats.get(uid, 0)) + 1
 	at.y = maxf(at.y, _plate_top())  # sous la file des tours : « PARFAIT ! » s'y cachait
-	var occupied := _float_layer.get_children().filter(func(n: Node) -> bool: return n != l)
+	var occupied := BattleFloatCap.live(_float_layer).filter(func(n: Node) -> bool: return n != l)
 	at = BattleFloatLayout.separate(at, l.get_combined_minimum_size(), occupied, size.x)
 	BattleFloatLayout.start(l, uid, at, self)
 	at = l.position
 	var t := l.create_tween().set_parallel()
 	BattleFloatLayout.rise(t, l, at, self)
 	t.chain().tween_callback(func() -> void:
-		_floats[uid] = maxi(0, int(_floats.get(uid, 1)) - 1)
+		if not l.get_meta(BattleFloatCap.RETIRED, false):
+			_floats[uid] = maxi(0, int(_floats.get(uid, 1)) - 1)
 		l.queue_free())
 
 
