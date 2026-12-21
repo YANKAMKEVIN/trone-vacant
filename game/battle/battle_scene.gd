@@ -133,6 +133,7 @@ func _ready() -> void:
 	if not autoplay:
 		hud.add_speed_toggle(settings)
 	hud.hide_actions()
+	BattleHudReveal.play(hud)
 	Audio.on_battle_start(battle.encounter_id)
 	tree_exiting.connect(Audio.set_battle_mix.bind(false))
 	_run.call_deferred()
