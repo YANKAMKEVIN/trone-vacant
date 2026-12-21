@@ -82,13 +82,13 @@ func test_posted_guards_far_in_the_gaze_cone_raise_tension_and_a_chase_keeps_a_f
 	# Hors du regard (derrière le poste, à 8 m pour une portée de 5 m) : tension moyenne.
 	var behind := watch.position - EncounterWatch.direction(watch.base_yaw) * 8.0
 	place.hero.position = place.layout.to_px(behind)
-	var level := layer.tick(5.0)
+	# Le niveau se lit sur la cible : un récit d'arrivée peut faire taire `tick` (couvert avec la ronde).
+	var level := layer.mix.target(layer.guards(), place.hero.meters())
 	assert_between(level, 0.05, 0.99, "ni nulle ni pleine à 1,6 fois la portée")
 	# Il a perdu Kamé de vue (fuite) : il cherche, la tension garde un plancher même de loin.
 	field.posts.rest("essai")
 	place.hero.position = place.layout.to_px(watch.position + Vector2(0, 90))
-	layer.tick(60.0)
-	assert_almost_eq(layer.mix.level, float(TensionMix.data().plancher_recherche), 0.001)
+	assert_almost_eq(layer.mix.target(layer.guards(), place.hero.meters()), float(TensionMix.data().plancher_recherche), 0.001)
 
 
 func test_the_layer_is_silent_during_a_fight() -> void:
