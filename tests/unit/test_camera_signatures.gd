@@ -40,7 +40,7 @@ func test_weapon_families_keep_a_recognisable_distance() -> void:
 		assert_gt(float(cameras[id].recul), 5.0, "%s : plan large de projection" % id)
 
 
-## Point 17 : les pouvoirs célestes (foudre) se voient en contre-plongée, d'un plan réel.
+## Point 23 : les pouvoirs célestes (foudre) se voient en contre-plongée, d'un plan réel.
 func test_sky_powers_are_framed_from_below() -> void:
 	var data := DataFile.load_dict(PATH)
 	assert_eq(String(data.familles.foudre.camera), "ciel")
@@ -61,7 +61,7 @@ func test_sky_powers_are_framed_from_below() -> void:
 			assert_lt(forward.y, 0.0, "les autres plans restent en plongée légère")
 
 
-## Point 17, l'autre moitié : la chute décisive se voit en plongée franche.
+## Point 24 : la chute décisive se voit en plongée franche.
 func test_decisive_fall_is_framed_from_above() -> void:
 	var data := DataFile.load_dict(PATH)
 	var camera := Camera3D.new()

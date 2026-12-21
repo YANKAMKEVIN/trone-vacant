@@ -71,23 +71,23 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 14. Réceptions avec absorption et stabilisation.
 - [ ] 15. Continuation après contact et mouvements secondaires.
 - [ ] 16. Gardes vivantes propres aux personnages. _(duels adultes : quatre gardes respirantes et distinctes, lance, sabre, masse et garde d'Essomba, verrouillées par `test_living_guards.gd` ; les autres personnages attendent leur modèle adulte)_
-- [ ] 17. Regards orientés vers la cible/menace.
+- [ ] 17. Regards orientés vers la cible/menace. _(BattleGaze, 21/12 ; à relire en film)_
 - [ ] 18. Réactions selon direction, hauteur et force.
-- [ ] 19. Réactions adaptées à la nature de l'ennemi.
+- [ ] 19. Réactions adaptées à la nature de l'ennemi. _(bêtes : recul à leur mesure, BeastHitReaction, 21/12 ; à relire en film)_
 - [ ] 20. Retours sans glissement ni rupture.
 
 ## Caméra
 
 - [ ] 21. Cadrage par phase du geste.
 - [ ] 22. Signatures par famille d'attaque. _(neuf plans de pilotes tous distincts, verrouillés par `test_camera_signatures.gd` ; reste la revue visuelle des autres familles)_
-- [ ] 23. Contre-plongées pour élévations/pouvoirs célestes.
-- [ ] 24. Plongées pour chutes/zones.
+- [ ] 23. Contre-plongées pour élévations/pouvoirs célestes. _(plan « ciel » pour la foudre, 21/12 ; à relire en film)_
+- [ ] 24. Plongées pour chutes/zones. _(plan « chute » sur le dernier ennemi qui tombe, 21/12 ; à relire en film)_
 - [ ] 25. Attaquant et cible lisibles au contact.
 - [ ] 26. Origine et destination des projections lisibles.
 - [ ] 27. Transitions fluides et coupes choisies.
 - [ ] 28. Secousses/flou/déformations dosés.
-- [ ] 29. Défense cadrée avec appuis et menace visibles.
-- [ ] 30. Cadrages de groupes.
+- [ ] 29. Défense cadrée avec appuis et menace visibles. _(anneau de menace sous l'allié visé, BattleThreatRing, 21/12 ; à relire en film)_
+- [ ] 30. Cadrages de groupes. _(plan « zone » dès deux cibles, 21/12 ; à relire en film)_
 
 ## Effets
 
@@ -97,16 +97,16 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 34. Matière propre à chaque pouvoir.
 - [ ] 35. Palette limitée par technique.
 - [ ] 36. Lumière locale temporaire.
-- [ ] 37. Réaction du sol.
-- [ ] 38. Résidus et extinction progressive.
+- [ ] 37. Réaction du sol. _(traces au sol, FxResidue, 21/12 ; à relire en film)_
+- [ ] 38. Résidus et extinction progressive. _(FxResidue, 21/12 ; à relire en film)_
 - [ ] 39. Silhouettes préservées sous les effets.
 - [ ] 40. Hiérarchie entre technique courante et pouvoir supérieur.
 
 ## Défenses et ennemis
 
-- [ ] 41. Préparations ennemies identifiables.
+- [ ] 41. Préparations ennemies identifiables. _(lecture de l'arme + anneau de menace au sol, 21/12 ; à relire en film)_
 - [ ] 42. Enchaînements aux rythmes apprenables.
-- [ ] 43. Parade, esquive et coup reçu distincts.
+- [ ] 43. Parade, esquive et coup reçu distincts. _(trace propre à chaque défense, DefenseSignature, 21/12 ; à relire en film)_
 - [ ] 44. Attaques d'équipe et réactions individuelles.
 - [ ] 45. Invocations/structures changeant les priorités.
 - [ ] 46. Phases et nouvelles configurations des boss.
@@ -143,9 +143,9 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 68. Menu d'attaque à droite adapté à la composition.
 - [ ] 69. Centre dégagé pendant les animations.
 - [ ] 70. Fiches compactes et ressources lisibles.
-- [ ] 71. Ordre des tours fin et acteur actif identifiable.
+- [ ] 71. Ordre des tours fin et acteur actif identifiable. _(anneau doré sous le héros actif, BattleActorMarker, 21/12 ; à relire en film)_
 - [ ] 72. Explications contextuelles temporaires.
-- [ ] 73. Dégâts et notifications sans accumulation gênante.
+- [ ] 73. Dégâts et notifications sans accumulation gênante. _(BattleFloatCap : 3 par combattant, 8 à l'écran, 21/12 ; à relire en film)_
 - [ ] 74. Timings dans l'esthétique d'Ekondo.
 - [ ] 75. Interface adaptée aux phases.
 - [ ] 76. Lisibilité et cibles de sélection préservées.
@@ -153,11 +153,11 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 ## Transitions narratives
 
 - [ ] 77. Entrée en combat propre à Trône vacant.
-- [ ] 78. Apparition progressive de l'interface.
+- [ ] 78. Apparition progressive de l'interface. _(BattleHudReveal, 21/12 ; à relire en film)_
 - [ ] 79. Préparation des armes et gardes avant le premier tour.
 - [ ] 80. Réactions/répliques contextuelles.
 - [ ] 81. Raccords combat/récit sans rupture visuelle.
-- [ ] 82. Fins d'action et combat expressives.
+- [ ] 82. Fins d'action et combat expressives. _(plan de fin victoire/défaite, BattleOutcomeShot, 21/12 ; à relire en film)_
 
 ## Production et vérification
 

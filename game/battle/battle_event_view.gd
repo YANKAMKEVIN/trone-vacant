@@ -85,7 +85,7 @@ static func _feel(key: String) -> Dictionary:
 	return BattleSettings.presentation().get(key, {})
 
 
-## Point 17 : le dernier ennemi qui tombe se voit d'en haut (plan « chute », plongée [D]).
+## Point 24 : le dernier ennemi qui tombe se voit d'en haut (plan « chute », plongée [D]).
 static func _decisive_fall(scene: BattleScene, uid: String) -> void:
 	if scene.director == null or scene.stage is BattleStage2D or scene.stage.figure(uid) == null:
 		return
