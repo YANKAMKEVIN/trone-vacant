@@ -120,6 +120,7 @@ static func show_defense(scene: BattleScene, type: String, uid: String,
 	if play_audio:
 		Audio.on_battle_event({"type": type}, true)
 	animate(scene.stage, type, uid)
+	DefenseSignature.play(scene.stage, type, uid)
 	scene.hud.float_text(uid, {"esquive": I18n.t("ESQUIVÉ"), "parade": I18n.t("PARÉ"),
 		"parade_parfaite": I18n.t("PARFAIT !"), "saut": I18n.t("SAUTÉ")}[type],
 		"critique" if type == "parade_parfaite" else "faiblesse")
