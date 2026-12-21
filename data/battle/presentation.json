@@ -98,6 +98,16 @@
     "vitesse": 4.0,
     "hauteur_visee": 0.9
   },
+  "residus": {
+    "_doc": "Points 37-38, [D] : trace au sol d'un impact lourd, qui tient « tenue » s puis s'éteint en « extinction » s (vitesse du combat comptée). « par_impact » : effet → style ; « teinte » : part de la couleur de la technique ; au plus « max » traces à la fois. Absent en 2D et au niveau bas.",
+    "actif": true,
+    "max": 6,
+    "par_impact": {"eclat_lourd": "poussiere", "onde": "poussiere", "onde_large": "poussiere", "eclair_ciel": "brulure", "flammes": "brulure"},
+    "styles": {
+      "poussiere": {"couleur": "5a4a3a", "teinte": 0.15, "opacite": 0.32, "rayon": 0.9, "tenue": 0.8, "extinction": 2.2},
+      "brulure": {"couleur": "1c1612", "teinte": 0.1, "opacite": 0.5, "rayon": 0.7, "tenue": 1.4, "extinction": 3.0}
+    }
+  },
   "interface_entree": {
     "_doc": "Point 78, [D] : à l'entrée en combat, ordre des tours, plaques ennemies puis fiches de l'équipe viennent en fondu de « fondu » s, chacun « decalage » s après le précédent (vitesse du combat comptée) ; rien avec les mouvements réduits.",
     "actif": true,
