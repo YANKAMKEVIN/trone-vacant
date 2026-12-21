@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Montage de la bande-annonce Play Store (après tools/boutique_bande_annonce.sh).
 
-Entrée : build/trailer/<lang>/<plan>/f########.png + depart.txt (image où la prise commence).
+Entrée : build/trailer/<lang>/<plan>/f.avi + depart.txt (image où la prise commence).
 Sortie : build/trailer/<lang>/bande_annonce.mp4 (H.264 + AAC, 1920x1080, 30 i/s, -16 LUFS) et des planches de
 relecture (images extraites de la vidéo finie). Cartons titre au style de l'interface (jetons
 `data/ui/tokens.json`, polices Marcellus et Barlow du dépôt). Musique du jeu déjà au dépôt, droits au registre.
@@ -82,11 +82,9 @@ def main() -> None:
         d = WORK / p["id"]
         start = int((d / "depart.txt").read_text())
         n = int(round(p["duree"] * FPS))
-        frames = sorted(d.glob("f*.png"))
-        first = int(frames[0].stem[1:])
         out = WORK / f"{p['id']}.mp4"
-        sh("ffmpeg", "-y", "-framerate", str(FPS), "-start_number", str(max(start, first)), "-i", str(d / "f%08d.png"),
-           "-frames:v", str(n), "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p",
+        sh("ffmpeg", "-y", "-i", str(d / "f.avi"), "-an", "-vf",
+           f"trim=start_frame={start}:end_frame={start + n},setpts=PTS-STARTPTS,fps={FPS},scale=1920:1080:flags=lanczos,format=yuv420p",
            "-c:v", "libx264", "-crf", "12", "-preset", "fast", str(out))
         clips.append((out, p["duree"]))
     clips.append((c_end, CARD))
