@@ -150,6 +150,7 @@ func hide_actions() -> void:
 ## Un chiffre qui monte au-dessus de [param uid] : IVOIRE, OR plus grand si critique, PV_HAUT
 ## pour un soin, IVOIRE_DOUX pour un mot.
 func reaction(active: bool) -> void:
+	BattleHudReveal.settle(self)
 	_reacting = active
 	_plate_layer.modulate.a = UiTokens.size("combat_plaque_dim") if active else 1.0
 	order_bar.visible = (order_bar.airy or not active) and not practice
