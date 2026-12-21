@@ -59,3 +59,17 @@ func test_sky_powers_are_framed_from_below() -> void:
 			assert_gt(forward.y, 0.05, "le plan regarde vers le haut")
 		else:
 			assert_lt(forward.y, 0.0, "les autres plans restent en plongée légère")
+
+
+## Point 17, l'autre moitié : la chute décisive se voit en plongée franche.
+func test_decisive_fall_is_framed_from_above() -> void:
+	var data := DataFile.load_dict(PATH)
+	var camera := Camera3D.new()
+	autofree(camera)
+	camera.transform = Transform3D(Basis(), Vector3(-6, 2.2, -3)).looking_at(Vector3.UP * 0.9)
+	var staging := BattleStaging.new()
+	staging.data = data
+	var cam := BattleCamera.new(camera, staging)
+	var xf := cam.frame(staging.camera_shot("chute"), Vector3(2, 0, 0))
+	assert_gt(xf.origin.y, 3.0, "caméra haute")
+	assert_lt((-xf.basis.z).y, -0.5, "regard nettement vers le sol")
