@@ -36,9 +36,10 @@ static func play_hit(stage: BattleStage, uid: String, strong: bool, source_uid: 
 	if delay <= 0.0 or not stage.is_inside_tree():
 		stage.play_hit(uid, strong, source_uid)
 		return
-	stage.get_tree().create_timer(delay, false).timeout.connect(func() -> void:
-		if is_instance_valid(stage):
-			stage.play_hit(uid, strong, source_uid))
+	# Méthode liée plutôt qu'une lambda : si la scène disparaît avant le délai, la connexion
+	# tombe avec elle (une lambda qui capture la scène libérée lève une erreur).
+	stage.get_tree().create_timer(delay, false).timeout.connect(
+		stage.play_hit.bind(uid, strong, source_uid), CONNECT_ONE_SHOT)
 
 
 static func _distance(stage: BattleStage, uid: String, origin: Vector3) -> float:
