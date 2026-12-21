@@ -38,15 +38,16 @@ var _shoulders: Vector2i = Vector2i(-1, -1)
 
 
 ## Pose le correcteur sous [param skeleton], dans le repère de [param body]. Null sans les os
-## Mixamo du buste, du cou et de la tête (bêtes).
-static func attach(skeleton: Skeleton3D, body: Node3D) -> DialoguePose:
+## Mixamo du buste, du cou et de la tête (bêtes). [param node_name] : un autre nom donne un
+## correcteur distinct (les regards du combat ne prennent pas celui des dialogues).
+static func attach(skeleton: Skeleton3D, body: Node3D, node_name: String = "PostureDialogue") -> DialoguePose:
 	if skeleton == null or body == null:
 		return null
-	var existing := skeleton.get_node_or_null("PostureDialogue")
+	var existing := skeleton.get_node_or_null(node_name)
 	if existing is DialoguePose:
 		return existing
 	var pose := DialoguePose.new()
-	pose.name = "PostureDialogue"
+	pose.name = node_name
 	pose.frame = body
 	if not pose._find_bones(skeleton):
 		pose.free()
