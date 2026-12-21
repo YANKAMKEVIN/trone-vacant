@@ -15,6 +15,10 @@ on:
         description: Premières minutes du prologue 2D, images natives comparables (Xvfb, sans son)
         type: boolean
         default: false
+      boutique_captures:
+        description: Captures de la fiche Play Store 2D (FR et EN), commitées dans docs/boutique/captures/
+        type: boolean
+        default: false
       captures_seules:
         description: Revue native du combat, de la lance et des consignes uniquement
         type: boolean
@@ -105,7 +109,7 @@ env:
 
 jobs:
   controles:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Contrôles (taille, données, budget, version)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -159,7 +163,7 @@ jobs:
       - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Tests GUT
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -198,7 +202,7 @@ jobs:
             build/perf_2d_fuite.json
 
   bot:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -268,7 +272,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_2d_ch12_14:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot 2D (chapitres 12 à 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -304,7 +308,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_histoire:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot 2D (toute l'histoire, d'un seul tenant)
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -333,7 +337,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre5:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -364,7 +368,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre7:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 7)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -395,7 +399,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre6:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 6)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -426,7 +430,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre9:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 9)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -457,7 +461,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre10:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 10, l'Hospitalité)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -487,7 +491,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre10_renvoi:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 10, le Renvoi)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -517,7 +521,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre8:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 8)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -548,7 +552,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre11:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 11)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -581,7 +585,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre14_palais:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 14, palais et fins)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -613,7 +617,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre14:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Bot (chapitre 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -645,7 +649,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   planche_peaux:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Planche des peaux
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -675,7 +679,7 @@ jobs:
 
 
   animations_3d:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Animations 3D (catalogue et film muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -725,7 +729,7 @@ jobs:
           retention-days: 30
 
   reference_2d:
-    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes }}
+    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures }}
     name: Combat 2D de référence (comparatif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -811,6 +815,47 @@ jobs:
           path: build/captures/premieres_minutes/
           retention-days: 30
 
+  boutique_captures_2d:
+    if: github.event_name == 'workflow_dispatch' && inputs.boutique_captures
+    name: Captures de la boutique 2D (FR et EN, muettes)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb python3-pil
+      - name: Import silencieux
+        run: godot --headless --audio-driver Dummy --path . --import
+      - name: Captures 1920×1080, FR puis EN
+        run: tools/capture_boutique_2d.sh
+      - name: JPEG sous 400 Ko
+        run: rm -rf docs/boutique/captures && python3 tools/boutique_jpeg.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boutique-2d-log
+          path: build/boutique.log
+          retention-days: 7
+      - name: Commit des images sur la branche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/boutique/captures
+          git commit -m "chore(boutique): captures de la fiche 2D (FR et EN)" || exit 0
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"
+
   diagnostic_trone:
     if: github.event_name == 'workflow_dispatch' && inputs.diagnostic_trone
     name: Diagnostic des poses du roi (muet)
@@ -840,7 +885,7 @@ jobs:
           retention-days: 30
 
   lance_originale:
-    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes }}
+    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures }}
     name: Lance Blender de Kamé (film natif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -929,7 +974,7 @@ jobs:
           retention-days: 30
 
   android:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: APK Android
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -970,7 +1015,7 @@ jobs:
 
 
   audit_qualite:
-    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes
+    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures
     name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
