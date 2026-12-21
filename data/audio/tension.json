@@ -1,0 +1,14 @@
+{
+  "_doc": "Couche de tension de la discrétion 2D (TensionMix, TensionLayer2D) : une boucle grave (`tension_discretion`, audio.json) se joue PAR-DESSUS la musique du lieu quand des gardes approchent ou cherchent Kamé, puis redescend quand ils s'éloignent. Pour chaque garde, la tension va de 0 (à `debut_x_vue` fois sa portée de vue) à 1 (à `plein_x_vue` fois sa portée) ; être dans son regard donne 1 ; un groupe qui a perdu Kamé de vue (répit après une fuite) garde `plancher_recherche`. La couche suit le garde le plus pressant. `montee_s` / `descente_s` : durée pour passer de 0 à 1 et de 1 à 0 (la tension monte vite, retombe lentement). `courbe` : le volume suit niveau^courbe. `seuil_silence` : sous ce niveau la boucle est arrêtée. `cache_facteur` : Kamé caché ou voilé entend moins monter la tension. Pas des gardes en ronde : un garde qui marche à moins de `pas_garde_m` de Kamé fait entendre le pas du sol toutes les `pas_intervalle_s` secondes, jusqu'à `pas_gain_db` plus bas à la portée maximale (et un sous-titre). Toutes les valeurs sont [D], à juger à l'oreille sur le téléphone.",
+  "debut_x_vue": 2.2,
+  "plein_x_vue": 0.8,
+  "plancher_recherche": 0.55,
+  "montee_s": 1.6,
+  "descente_s": 4.5,
+  "courbe": 1.5,
+  "seuil_silence": 0.02,
+  "cache_facteur": 0.7,
+  "pas_garde_m": 7.0,
+  "pas_intervalle_s": 0.6,
+  "pas_gain_db": -16.0
+}

@@ -11,6 +11,7 @@ func _map() -> MapLayout2D:
 		"depart": {"position": [500, 700], "regard_deg": 90},
 		"declencheurs": {"b": {"position": [300, 300], "rayon": 0.5}, "c": {"absent": true}},
 		"arrivees": {"ailleurs": [900, 700]},
+		"arrivees_recit": {"ailleurs@0.5,-24.0": [400, 600]},
 	})
 
 
@@ -120,3 +121,10 @@ func test_cut_away_room_never_shows_its_black_edges() -> void:
 	assert_gte(room.frame.size.x * z, 2340.0)
 	assert_gte(room.frame.size.y * z, 1080.0)
 	assert_eq(MapLayout2D.load_place("grande_cour").frame.size, MapLayout2D.load_place("grande_cour").size, "sans cadre : toute la carte")
+
+
+func test_story_arrival_beats_place_arrival_only_for_its_own_step() -> void:
+	var map := _map()
+	assert_eq(map.arrival("ailleurs", [0.5, -24.0]), Vector2(400, 600), "le pas précis du récit a son arrivée")
+	assert_eq(map.arrival("ailleurs", [0.5, -23.0]), Vector2(900, 700), "un autre pas garde l'arrivée du lieu")
+	assert_eq(map.arrival("ailleurs", null), Vector2(900, 700))

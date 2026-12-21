@@ -69,7 +69,8 @@ func frame(s: Dictionary, focus: Vector3, side: Vector3 = Vector3.INF) -> Transf
 	var spot := focus + dir * float(s.get("recul", 4.0)) + Vector3.UP * float(s.get("hauteur", 2.0)) \
 		+ right * float(s.get("cote", 0.0))
 	var pos := home.origin.lerp(spot, clampf(float(s.get("part", 1.0)), 0.0, 1.0))
-	var look := Transform3D(Basis(), pos).looking_at(focus + Vector3.UP * 0.9, Vector3.UP)
+	# « vise » : hauteur du point regardé ; au-dessus de la caméra, le plan devient contre-plongée.
+	var look := Transform3D(Basis(), pos).looking_at(focus + Vector3.UP * float(s.get("vise", 0.9)), Vector3.UP)
 	return Transform3D(home.basis.slerp(look.basis, clampf(float(s.get("part", 1.0)) + 0.2, 0.0, 1.0)), pos)
 
 

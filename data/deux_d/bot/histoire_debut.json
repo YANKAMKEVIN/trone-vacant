@@ -1,0 +1,5 @@
+{
+ "_doc": "Première tranche du bot d'un seul tenant (voir histoire.json) : prologue, chapitre 1, chapitre 2. À éprouver avant d'allonger la chaîne : BOT_TIMEOUT=1500 tools/bot2d.sh histoire_debut.",
+ "delai_s": 1500,
+ "chaine": ["prologue", "chapitre1", "chapitre2"]
+}

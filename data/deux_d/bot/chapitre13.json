@@ -101,5 +101,9 @@
     }
    ]
   }
- }
+ },
+ "hors_chaine": [
+  "ch13.koffi=rejoint",
+  "ch13.yao=ecart"
+ ]
 }

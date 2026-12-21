@@ -88,5 +88,14 @@
     },
     "couleur_contact": "e6c58e",
     "couleur_contact_garde": "c4cbd0"
+  },
+  "regards": {
+    "_doc": "Regards du combat 3D (point 13, [D]) : la tête et le cou suivent l'acteur pendant une action, la menace la plus proche entre deux actions ; l'acteur garde le regard de son clip sauf « acteur_regarde_cible ». « tourne_max_deg » / « penche_max_deg » bornent la tête, « vitesse » (1/s) la rapidité du regard, « hauteur_visee » la part de la taille visée sur l'autre corps.",
+    "actif": true,
+    "acteur_regarde_cible": false,
+    "tourne_max_deg": 45.0,
+    "penche_max_deg": 15.0,
+    "vitesse": 4.0,
+    "hauteur_visee": 0.9
   }
 }

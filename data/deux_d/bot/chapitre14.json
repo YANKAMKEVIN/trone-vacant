@@ -61,5 +61,18 @@
     "droite:tenir"
    ]
   }
- }
+ },
+ "hors_tranche": [
+  "ch14.couloir_perdu=0",
+  "ch14.essomba=mort",
+  "combat.breche",
+  "combat.ch14_essomba_prix_fort",
+  "fin.issue=prix_fort",
+  "jeu.fin=prix_fort",
+  "recit.ch14_palais_06_prix_fort"
+ ],
+ "hors_chaine": [
+  "fin.etre_cher=ndeye",
+  "mort.ndeye"
+ ]
 }

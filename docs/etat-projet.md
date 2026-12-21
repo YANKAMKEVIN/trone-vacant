@@ -2,9 +2,18 @@
 
 _Mis à jour le 2026-12-20._
 
+## Tension de discrétion et sous-titres des sons — branche `claude/son-tension-soustitres` (20/12)
+
+**Fait** (détail et [D] dans `docs/tech/son_2d.md`) : couche de tension synthétisée (0 crédit) qui monte par-dessus la
+musique du lieu quand des gardes approchent ou cherchent Kamé (`TensionMix`, `TensionLayer2D`,
+`data/audio/tension.json`), pas des gardes en ronde entendus ; sous-titres des sons importants (cloche, pas de garde,
+porte, sceau, pont-levis, bannière : `data/audio/legendes.json`, FR + EN, `SoundCaptionBar`, réglage « Sous-titres »).
+Tests GUT sans son réel ; validé par la CI seulement (Godot absent), **rien écouté** : à juger sur S24 (montée,
+retombée, volume de la couche, lisibilité des mentions). **Barre de sous-titres 3D et tension 3D (21/12, `claude/son-3d-legendes`)** : `SoundCaptionBar` au boot 3D (survit aux voyages, réglage respecté), `TensionLayer3D` sur le passage discret du couloir des servantes (même `TensionMix`), cloche à la capture si la donnée la prévoit ; le reste (portes, sceau, pont-levis, bannière, musiques) passe déjà par le récit partagé. Tableau « à écouter sur S24 » dans `docs/tech/son_2d.md`. CI seulement.
+
 ## Chaîne des chapitres (20/12, branche `claude/chaine-chapitres`)
 
-`tools/check_data_chaine.py` (dans `check_data.py`, test en CI) : les départs directs des bots forment une histoire continue (dès le chapitre 7, tous les `chapitreK.fini` précédents ; jamais le `.fini` de son propre chapitre ; chaque `chapitreN.fini` est posé par `chapitres.json` ; chaque bot 2D part d'un départ qui existe). Un bot d'un seul tenant reste à faire (reprise d'état entre chapitres). **Bustes manquants** (610 répliques sur 1 469 : Yandé, Mère Aya, Tamo, Bakary, Ekwalla, Tchakounté, Assiatou…) : en attente de l'accord de Kevin pour la dépense Kling (Higgsfield : 0,34 crédit).
+`tools/check_data_chaine.py` (dans `check_data.py`, test en CI) : les départs directs des bots forment une histoire continue (dès le chapitre 7, tous les `chapitreK.fini` précédents ; jamais le `.fini` de son propre chapitre ; chaque `chapitreN.fini` est posé par `chapitres.json` ; chaque bot 2D part d'un départ qui existe). **Bot d'un seul tenant (20/12)** : `Bot2D` sait enchaîner des parcours (`chaine`, `reste`) dans la même partie, sans départ de debug entre deux ; `histoire_debut.json` (prologue, chapitres 1 et 2) et `histoire.json` (tout) ; `BOT_TIMEOUT=1500 tools/bot2d.sh histoire_debut`. **Joué sur le Mac par tranches** (prologue à 2, 6 à 9 et 10 à 14 réussis) ; **trou de jeu trouvé et corrigé** : arrivées manquantes `cour_novices` dans `gorge_echos` (le joueur sautait le combat de la meute `chiens_retour`) et `col_des_vents` (Sika posé loin du départ du chapitre 5). ~~Jamais joué~~ (Godot absent ici) : à éprouver sur le Mac par tranches avant la CI ; risque connu : l'équipe garde son niveau réel (les départs de debug la montaient). **Bustes manquants** (610 répliques sur 1 469 : Yandé, Mère Aya, Tamo, Bakary, Ekwalla, Tchakounté, Assiatou…) : en attente de l'accord de Kevin pour la dépense Kling (Higgsfield : 0,34 crédit).
 
 ## Aides contextuelles 2D — branche `claude/2d-aides-contextuelles` (20/12, point 40)
 
@@ -119,6 +128,8 @@ pour 0,25 m max), main libre avancée au coup 2 (même moignon à l'épaule, run
 `sabre_croise` du coup 1 (plus de profil) ou l'angle du garde, et inspecter le bras gauche dans Godot avec fenêtre. Branches d'essai
 `claude/sabre-lame-bras` et `claude/sabre-main-haute`, non fusionnées.
 Sabre, caméra `sabre_croise` de profil [D] (recul 0,9 / côté 3,2, run 50671287126) : lame bien visible au coup 2, figures plus grandes ; coup 1 encore un éclat court ; bras gauche toujours tronqué malgré la main libre déplacée (run 50672526527, essai annulé). Archive `duel_sabre/camera_profil/`.
+Point 13, regards [D] (21/12, depuis le cloud) : `BattleGaze` (correcteur « RegardCombat », distinct de celui des dialogues) tourne tête et cou des corps humains vers l'acteur pendant une action, vers la menace la plus proche entre deux actions ; l'acteur garde son clip ; personne ne fixe un corps à terre. Règles pures `BattleGazeRules`, réglages `presentation.json` → « regards » (45° / 15°, 4/s). Tests `test_battle_gaze_rules`, `test_battle_gaze` ; pas encore relu en film.
+Point 17, contre-plongée [D] (21/12, depuis le cloud) : plan « ciel » (caméra à 0,6 m, regard à 2,1 m, `vise` nouveau dans les plans) pour la famille foudre ; test `test_sky_powers_are_framed_from_below`. Plan « chute » (caméra à 3,8 m, regard au sol) sur le dernier ennemi qui tombe, pendant le ralenti décisif ; tests `test_sky_powers_are_framed_from_below`, `test_decisive_fall_is_framed_from_above`. Pas encore relu en film.
 
 **Reprise du 19/12 (branche `claude/project-thread-i363ms-2`, source `08e11e81`)** : films natifs muets refaits en CI
 (sabre run 50541924772, masse run 50540421130). Sabre/Frapper : le masquage du torse du garde est **corrigé** aux deux

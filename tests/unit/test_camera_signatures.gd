@@ -38,3 +38,38 @@ func test_weapon_families_keep_a_recognisable_distance() -> void:
 		assert_gt(float(cameras[id].cote), 2.0, "%s : vu de côté" % id)
 	for id in ["projection_garde", "projection_cercle"]:
 		assert_gt(float(cameras[id].recul), 5.0, "%s : plan large de projection" % id)
+
+
+## Point 17 : les pouvoirs célestes (foudre) se voient en contre-plongée, d'un plan réel.
+func test_sky_powers_are_framed_from_below() -> void:
+	var data := DataFile.load_dict(PATH)
+	assert_eq(String(data.familles.foudre.camera), "ciel")
+	var camera := Camera3D.new()
+	autofree(camera)
+	camera.transform = Transform3D(Basis(), Vector3(-6, 2.2, -3)).looking_at(Vector3.UP * 0.9)
+	var staging := BattleStaging.new()
+	staging.data = data
+	var cam := BattleCamera.new(camera, staging)
+	var focus := Vector3(2, 0, 0)
+	for id in ["ciel", "cible"]:
+		var xf := cam.frame(staging.camera_shot(id), focus)
+		var forward := -xf.basis.z
+		if id == "ciel":
+			assert_lt(xf.origin.y, focus.y + float(data.cameras.ciel.vise), "caméra sous le point visé")
+			assert_gt(forward.y, 0.05, "le plan regarde vers le haut")
+		else:
+			assert_lt(forward.y, 0.0, "les autres plans restent en plongée légère")
+
+
+## Point 17, l'autre moitié : la chute décisive se voit en plongée franche.
+func test_decisive_fall_is_framed_from_above() -> void:
+	var data := DataFile.load_dict(PATH)
+	var camera := Camera3D.new()
+	autofree(camera)
+	camera.transform = Transform3D(Basis(), Vector3(-6, 2.2, -3)).looking_at(Vector3.UP * 0.9)
+	var staging := BattleStaging.new()
+	staging.data = data
+	var cam := BattleCamera.new(camera, staging)
+	var xf := cam.frame(staging.camera_shot("chute"), Vector3(2, 0, 0))
+	assert_gt(xf.origin.y, 3.0, "caméra haute")
+	assert_lt((-xf.basis.z).y, -0.5, "regard nettement vers le sol")

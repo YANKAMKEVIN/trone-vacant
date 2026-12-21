@@ -20,6 +20,12 @@ const POSITION_TOLERANCE: float = 0.01
 var route: Dictionary = {}
 var boot: Boot2D
 var elapsed: float = 0.0
+## Vrai dès la seconde étape d'une chaîne (`hors_chaine` : les `attendus` qui ne valent que depuis un départ de debug).
+var chained: bool = false
+## Chaîne qui part du prologue : la loyauté et l'armée sont jouées pour de bon, les attendus `hors_tranche` (la fin du chapitre 14) sont donc vérifiés.
+var full_chain: bool = false
+## Secondes des étapes déjà jouées d'une chaîne.
+var total_elapsed: float = 0.0
 var scenes_played: Array[String] = []
 var places_seen: Array[String] = []
 var done: bool = false
@@ -49,12 +55,23 @@ var _army: Array = []
 var _travelled: int = 0
 
 
+## Un parcours, ou une chaîne : `chaine` liste des parcours joués l'un après l'autre dans la même
+## partie (l'état d'un chapitre sert de départ au suivant, sans départ de debug entre deux). La
+## chaîne rend son premier parcours, avec la suite dans `reste` ; `histoire.json` joue ainsi toute l'histoire.
 static func load_route(id: String) -> Dictionary:
-	return DataFile.load_dict(ROOT + id + ".json")
+	var data := DataFile.load_dict(ROOT + id + ".json")
+	var chain: Array = data.get("chaine", [])
+	if chain.is_empty():
+		return data
+	var first := DataFile.load_dict(ROOT + str(chain[0]) + ".json")
+	first["reste"] = chain.slice(1)
+	first["delai_chaine_s"] = float(data.get("delai_s", 7200.0))
+	return first
 
 
 func setup(id: String, target: Boot2D) -> void:
 	route = load_route(id)
+	full_chain = str(route.get("depart", "")) == "prologue" and route.has("reste")
 	boot = target
 	Saves.saved.connect(_check_save)
 
@@ -289,8 +306,18 @@ static func _is_hideout(trigger: Dictionary) -> bool:
 func _succeed() -> void:
 	done = true
 	boot.place.hero.forced_input = Vector2.ZERO
+	if (route.get("reste", []) as Array).is_empty():
+		var ending: Array[String] = []
+		for key: String in ["fin.issue", "jeu.fin", "ch14.essomba", "ch14.couloir_perdu", "fin.etre_cher"]:
+			if Saves.state.flags.has(key):
+				ending.append("%s=%s" % [key, Saves.state.flags[key]])
+		if not ending.is_empty():
+			print("BOT FIN : %s" % ", ".join(ending))
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
+		# Valeur posée par le départ de debug : dans une chaîne, elle vient du jeu joué, pas du départ.
+		if chained and (flag in route.get("hors_chaine", []) or (not full_chain and flag in route.get("hors_tranche", []))):
+			continue
 		if not StoryScene.holds(flag, Saves.state.flags):
 			missing.append(flag)
 	if not missing.is_empty():
@@ -304,9 +331,33 @@ func _succeed() -> void:
 	if reread.place != expected or gap > POSITION_TOLERANCE:
 		_fail("sauvegarde relue différente (%s, écart %.3f m)" % [reread.place, gap])
 		return
+	var rest: Array = route.get("reste", [])
+	if not rest.is_empty():
+		_next_route(rest)
+		return
 	print("BOT RÉUSSI : %s en %.1f s ; %d sauvegardes relues ; vu %d fois ; lieux : %s ; scènes : %s" % [route.get("but", ""),
 		elapsed, saves_checked, times_caught, ", ".join(places_seen), ", ".join(scenes_played)])
 	get_tree().quit(0)
+
+
+## Étape suivante d'une chaîne : le parcours change, la partie continue (état, sauvegarde, lieu).
+func _next_route(rest: Array) -> void:
+	print("BOT ÉTAPE : %s en %.1f s ; reste %d" % [route.get("but", ""), elapsed, rest.size()])
+	var next := DataFile.load_dict(ROOT + str(rest[0]) + ".json")
+	next["reste"] = rest.slice(1)
+	next["delai_chaine_s"] = route.get("delai_chaine_s", 7200.0)
+	route = next
+	chained = true
+	total_elapsed += elapsed
+	elapsed = 0.0
+	done = false
+	_visit = null
+	_grid_place = null
+	_travelled = 0
+	_point = 0
+	_wait = 0.0
+	_target = -1
+	_path = PackedVector2Array()
 
 
 func _veil_report(place: Place2D) -> String:

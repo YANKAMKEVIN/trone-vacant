@@ -146,6 +146,7 @@
     "res://assets/audio/sons/monde/pas_terre_2.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.0, "lufs_m_max": -22.4, "sha1": "7ffa0951003634bab444376d723ca1b0df791c6b"},
     "res://assets/audio/sons/monde/pas_terre_3.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.6, "lufs_m_max": -23.1, "sha1": "763c7d55a75095865418468b576932a8113cb4c5"},
     "res://assets/audio/sons/monde/pas_terre_4.ogg": {"crete_dbtp": -3.4, "duree_s": 0.45, "lufs_i": -25.5, "lufs_m_max": -22.8, "sha1": "16abc8c455378e4675622e90b1c43819626f90e7"},
+    "res://assets/audio/sons/monde/tension_discretion.ogg": {"crete_dbtp": -9.6, "duree_s": 22.0, "lufs_i": -24.1, "lufs_m_max": -21.5, "sha1": "2fdb648e1c73a7894595bb0a6d3081fab85ae2ca"},
     "res://assets/audio/sons/objets/banniere_plantee.ogg": {"crete_dbtp": -2.9, "duree_s": 1.5, "lufs_i": -21.6, "lufs_m_max": -16.8, "sha1": "a50ae8f8665a7a76fc2362dd226c1eba54f36199"},
     "res://assets/audio/sons/objets/cloche_alerte.ogg": {"crete_dbtp": -6.1, "duree_s": 5.0, "lufs_i": -20.1, "lufs_m_max": -17.2, "sha1": "53e7a43dd60e7088e7ff7d2a14b25cd8730dcde6"},
     "res://assets/audio/sons/objets/pont_levis.ogg": {"crete_dbtp": -3.0, "duree_s": 4.0, "lufs_i": -21.0, "lufs_m_max": -17.4, "sha1": "8f6f9a6d6fb08fc19f372f8d86f23feffef27942"},

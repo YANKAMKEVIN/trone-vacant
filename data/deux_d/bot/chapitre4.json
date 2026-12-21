@@ -141,5 +141,8 @@
   "combat.siege_2",
   "combat.ewane",
   "trace.misericorde"
+ ],
+ "hors_chaine": [
+  "allegeance.ndeye=20"
  ]
 }
