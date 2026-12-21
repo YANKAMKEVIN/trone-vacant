@@ -25,6 +25,7 @@ static func create() -> PauseOverlay:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Audio.set_world_paused(true)
 	var root := Control.new()
 	root.name = "Fond"
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -69,6 +70,10 @@ func _ready() -> void:
 		PadNavigator.target(b)
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+
+
+func _exit_tree() -> void:
+	Audio.set_world_paused(false)
 
 
 func _fit() -> void:

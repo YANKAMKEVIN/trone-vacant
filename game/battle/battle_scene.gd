@@ -159,6 +159,7 @@ func _run() -> void:
 	hud.hide_actions()
 	hud.refresh()
 	Audio.on_battle_end(battle.outcome)
+	BattleOutcomeShot.play(self, battle.outcome)
 	match battle.outcome:
 		"victoire":
 			hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)

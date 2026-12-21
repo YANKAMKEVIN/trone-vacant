@@ -22,7 +22,7 @@
     "voile": {"geste": "incantation", "anticipation": 0.3, "lancer": ["runes"], "impact": ["brume"], "couleur": "8a7bd6", "son_lancer": "magie", "son_impact": "voile"},
     "lien": {"geste": "incantation", "anticipation": 0.3, "lancer": ["runes"], "impact": ["motes"], "zone": ["chaine"], "couleur": "3fd9c8", "camera": "cible", "son_lancer": "magie", "son_impact": "lien"},
     "etreinte": {"geste": "melee", "impact": ["anneaux", "eclat"], "zone": [], "couleur": "8fb36a", "camera": "cible", "son_impact": "lien"},
-    "foudre": {"geste": "incantation", "anticipation": 0.35, "lancer": ["runes", "etincelles"], "impact": ["eclair_ciel", "eclat"], "couleur": "bfe9ff", "camera": "cible", "son_lancer": "magie", "son_impact": "foudre", "vibration": "impact_lourd", "lumiere": 2.2},
+    "foudre": {"geste": "incantation", "anticipation": 0.35, "lancer": ["runes", "etincelles"], "impact": ["eclair_ciel", "eclat"], "couleur": "bfe9ff", "camera": "ciel", "son_lancer": "magie", "son_impact": "foudre", "vibration": "impact_lourd", "lumiere": 2.2},
     "appel": {"geste": "incantation", "anticipation": 0.4, "lancer": ["runes", "aura"], "trajet": "esprit", "impact": ["eclat_lourd", "motes"], "couleur": "3fd9c8", "camera": "zone", "son_lancer": "magie", "son_impact": "vent"},
     "cri": {"geste": "cri", "lancer": ["onde"], "impact": ["aura"], "couleur": "e2c27a", "son_lancer": "tambour"},
     "garde": {"geste": "soi", "lancer": ["aura"], "impact": ["dome"], "couleur": "f4eedd", "son_impact": "bouclier"}
@@ -384,7 +384,7 @@
     }
   },
   "cameras": {
-    "_doc": "Plans de caméra, dans le repère du terrain. « part » : la part du chemin vers le plan (1 = tout le chemin, moins dans une salle étroite) ; « recul », « hauteur », « cote » en mètres autour du point visé.",
+    "_doc": "Plans de caméra, dans le repère du terrain. « part » : la part du chemin vers le plan (1 = tout le chemin, moins dans une salle étroite) ; « recul », « hauteur », « cote » en mètres autour du point visé ; « vise » (0,9 par défaut) : hauteur du point regardé, au-dessus de la caméra pour une contre-plongée (« ciel » : pouvoirs célestes ; « chute » : plongée sur le dernier ennemi qui tombe, ou sur l'équipe vaincue ; point 17 [D]) ; « victoire » : les vainqueurs de profil, à hauteur d'homme, comme le plan « sabre_croise » (point 82 [D]).",
     "aller": 0.28,
     "retour": 0.4,
     "large": {},
@@ -399,6 +399,9 @@
     "duel_balayage": {"part": 0.85, "recul": 3.9, "hauteur": 1.85, "cote": 1.1},
     "epaule": {"part": 0.7, "recul": 3.4, "hauteur": 2.1, "cote": 1.3},
     "cible": {"part": 0.55, "recul": 4.2, "hauteur": 2.0, "cote": 0.9},
+    "ciel": {"part": 0.9, "recul": 3.2, "hauteur": 0.6, "cote": 1.6, "vise": 2.1},
+    "chute": {"part": 0.85, "recul": 2.4, "hauteur": 3.8, "cote": 1.1, "vise": 0.2},
+    "victoire": {"part": 0.9, "recul": 0.6, "hauteur": 1.35, "cote": 3.3, "vise": 1.15},
     "zone": {"part": 0.6, "recul": 7.4, "hauteur": 3.4, "cote": 1.2},
     "duo": {"part": 0.75, "recul": 3.6, "hauteur": 1.6, "cote": -1.4},
     "equipe": {"part": 0.65, "recul": 5.6, "hauteur": 2.6, "cote": -1.6}

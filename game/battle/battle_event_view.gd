@@ -31,6 +31,7 @@ static func show_group(scene: BattleScene, group: Array[Dictionary], animate_hit
 				if not scene.battle.find(uid).is_ally():
 					var slow := _feel("ralenti_decisif")
 					scene.stage.slow_motion(float(slow.get("echelle", 1.0)), float(slow.get("duree", 0.0)))
+					_decisive_fall(scene, uid)
 			"releve":
 				scene.stage.play_rise(uid)
 			"effet":
@@ -82,3 +83,13 @@ static func show_group(scene: BattleScene, group: Array[Dictionary], animate_hit
 
 static func _feel(key: String) -> Dictionary:
 	return BattleSettings.presentation().get(key, {})
+
+
+## Point 17 : le dernier ennemi qui tombe se voit d'en haut (plan « chute », plongée [D]).
+static func _decisive_fall(scene: BattleScene, uid: String) -> void:
+	if scene.director == null or scene.stage is BattleStage2D or scene.stage.figure(uid) == null:
+		return
+	for c in scene.battle.side_of(Combatant.ENEMY):
+		if c.uid != uid and c.is_up():
+			return
+	scene.director.cam.aim("chute", scene.stage.figure(uid).position)

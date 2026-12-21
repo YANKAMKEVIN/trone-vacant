@@ -103,7 +103,7 @@ func _loop(point: Dictionary) -> AudioStreamPlayer2D:
 		return null
 	var player := AudioStreamPlayer2D.new()
 	player.stream = stream
-	player.bus = Audio.catalog.bus("effets")
+	player.bus = Audio.catalog.bus("ambiances")
 	player.volume_db = float(spec.get("volume_db", -8.0))
 	player.max_distance = float(point.get("portee_m", 10.0)) * place.layout.scale.x
 	player.autoplay = true
