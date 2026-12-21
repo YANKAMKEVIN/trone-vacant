@@ -32,6 +32,8 @@ func run(tree: SceneTree) -> void:
 		place.hero.position = Vector2(float(plan["heros"][0]), float(plan["heros"][1]))
 	for i in 120:
 		await tree.process_frame
+	if place.coach != null:
+		place.coach.visible = false  # pas d'aide contextuelle dans la bande-annonce
 	var hide_story := bool(plan.get("sans_recit", false))
 	var fight := str(plan.get("combat", ""))
 	if hide_story or not fight.is_empty():
@@ -63,6 +65,9 @@ func run(tree: SceneTree) -> void:
 		layer.layer = 20
 		place.add_child(layer)
 		layer.add_child(JourneyScreen.create(place.state, true))
+		for i in 60:
+			await tree.process_frame
+		await tree.create_timer(2.0).timeout  # l'ouverture de la carte se fait au temps : la prise commence carte posée
 	# La prise commence ici : l'image de départ est notée pour le montage.
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))
 	var f := FileAccess.open(out, FileAccess.WRITE)
