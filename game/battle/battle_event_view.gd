@@ -8,6 +8,7 @@ extends RefCounted
 static func show_group(scene: BattleScene, group: Array[Dictionary], animate_hits: bool = true) -> void:
 	var wave := _hit_wave(scene, group)
 	for e in group:
+		BattleTips.maybe(scene, String(e.get("type", "")))
 		var uid := String(e.get("uid", ""))
 		var who := scene.battle.find(uid) if not uid.is_empty() else null
 		if animate_hits or e["type"] != "degats":

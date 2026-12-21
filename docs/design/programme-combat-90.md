@@ -144,7 +144,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 69. Centre dégagé pendant les animations.
 - [ ] 70. Fiches compactes et ressources lisibles.
 - [ ] 71. Ordre des tours fin et acteur actif identifiable. _(anneau doré sous le héros actif, BattleActorMarker, 21/12 ; à relire en film)_
-- [ ] 72. Explications contextuelles temporaires.
+- [ ] 72. Explications contextuelles temporaires. _(première faiblesse, esquive, parade : une phrase puis rien, BattleTips, 21/12 ; à relire en film)_
 - [ ] 73. Dégâts et notifications sans accumulation gênante. _(BattleFloatCap : 3 par combattant, 8 à l'écran, 21/12 ; à relire en film)_
 - [ ] 74. Timings dans l'esthétique d'Ekondo.
 - [ ] 75. Interface adaptée aux phases.
