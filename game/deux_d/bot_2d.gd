@@ -22,6 +22,8 @@ var boot: Boot2D
 var elapsed: float = 0.0
 ## Vrai dès la seconde étape d'une chaîne (`hors_chaine` : les `attendus` qui ne valent que depuis un départ de debug).
 var chained: bool = false
+## Chaîne qui part du prologue : tout ce que les départs de debug posaient est joué pour de bon, aucun attendu n'est ignoré.
+var full_chain: bool = false
 ## Secondes des étapes déjà jouées d'une chaîne.
 var total_elapsed: float = 0.0
 var scenes_played: Array[String] = []
@@ -69,6 +71,7 @@ static func load_route(id: String) -> Dictionary:
 
 func setup(id: String, target: Boot2D) -> void:
 	route = load_route(id)
+	full_chain = str(route.get("depart", "")) == "prologue" and route.has("reste")
 	boot = target
 	Saves.saved.connect(_check_save)
 
@@ -306,7 +309,7 @@ func _succeed() -> void:
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
 		# Valeur posée par le départ de debug : dans une chaîne, elle vient du jeu joué, pas du départ.
-		if chained and flag in route.get("hors_chaine", []):
+		if chained and not full_chain and flag in route.get("hors_chaine", []):
 			continue
 		if not StoryScene.holds(flag, Saves.state.flags):
 			missing.append(flag)
