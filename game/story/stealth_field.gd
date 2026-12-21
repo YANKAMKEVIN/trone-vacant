@@ -107,6 +107,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_caught() -> void:
+	# Cloche du lieu si la donnée en prévoit une (`declencheurs.json` › alerte) ; sinon rien.
+	SoundCues.play(SoundCues.guard_alert(place.layout.id))
 	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")
 	place.player.global_position = Vector3(stealth.start.x, place.player.global_position.y, stealth.start.y)
 	place.player.velocity = Vector3.ZERO

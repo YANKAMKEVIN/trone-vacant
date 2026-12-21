@@ -16,6 +16,8 @@ var state: GameState
 var player: Player
 var camera_rig: FollowCamera
 var stick: TouchStick
+## Couche de tension du passage discret (null hors passage).
+var tension: TensionLayer3D
 var _steps_sound: String = ""
 var _step_phase: float = 0.0
 ## Récit du lieu : dialogues, choix, cinématiques, bouton contextuel ([StoryDirector]).
@@ -145,6 +147,7 @@ func _ready() -> void:
 		field.name = "Discretion"
 		field.setup(self)
 		add_child(field)
+		tension = TensionLayer3D.attach(self)
 	_build_interactions()
 	FindSpots.attach(self)
 	gestures = GestureLayer.attach(self)
@@ -222,6 +225,8 @@ func _build_sounds() -> void:
 func fade_out_sounds(seconds: float) -> void:
 	if ambience != null:
 		ambience.fade_out(seconds)
+	if tension != null:
+		tension.fade_out(seconds)
 	SoundFade.fade(_fires, seconds)
 
 

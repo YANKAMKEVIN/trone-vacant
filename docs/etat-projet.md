@@ -9,7 +9,7 @@ musique du lieu quand des gardes approchent ou cherchent Kamé (`TensionMix`, `T
 `data/audio/tension.json`), pas des gardes en ronde entendus ; sous-titres des sons importants (cloche, pas de garde,
 porte, sceau, pont-levis, bannière : `data/audio/legendes.json`, FR + EN, `SoundCaptionBar`, réglage « Sous-titres »).
 Tests GUT sans son réel ; validé par la CI seulement (Godot absent), **rien écouté** : à juger sur S24 (montée,
-retombée, volume de la couche, lisibilité des mentions). **Reporté** : barre de sous-titres des sons en 3D.
+retombée, volume de la couche, lisibilité des mentions). **Barre de sous-titres 3D et tension 3D (21/12, `claude/son-3d-legendes`)** : `SoundCaptionBar` au boot 3D (survit aux voyages, réglage respecté), `TensionLayer3D` sur le passage discret du couloir des servantes (même `TensionMix`), cloche à la capture si la donnée la prévoit ; le reste (portes, sceau, pont-levis, bannière, musiques) passe déjà par le récit partagé. Tableau « à écouter sur S24 » dans `docs/tech/son_2d.md`. CI seulement.
 
 ## Chaîne des chapitres (20/12, branche `claude/chaine-chapitres`)
 
