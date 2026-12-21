@@ -91,3 +91,15 @@ func test_victory_shot_is_a_low_profile_on_the_winners() -> void:
 	var to_home := Vector3(camera.position.x - focus.x, 0, camera.position.z - focus.z).normalized()
 	var to_cam := Vector3(xf.origin.x - focus.x, 0, xf.origin.z - focus.z).normalized()
 	assert_lt(absf(to_home.dot(to_cam)), 0.5, "de côté, pas dans le dos des vainqueurs")
+
+
+## Point 30 : plusieurs cibles font quitter un plan serré pour le plan de groupe.
+func test_group_actions_leave_close_shots_for_the_group_shot() -> void:
+	var staging := BattleStaging.new()
+	staging.data = DataFile.load_dict(PATH)
+	assert_eq(staging.group_camera("cible", 1), "cible", "une cible : plan serré gardé")
+	assert_eq(staging.group_camera("cible", 3), "zone")
+	assert_eq(staging.group_camera("epaule", 2), "zone")
+	assert_eq(staging.group_camera("ciel", 3), "ciel", "la contre-plongée reste")
+	assert_eq(staging.group_camera("sabre_croise", 2), "sabre_croise", "les profils des duels restent")
+	assert_true(staging.data.cameras.has(String(staging.data.groupe.camera)))
