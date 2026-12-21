@@ -105,5 +105,11 @@
     "taille_reference": 1.6,
     "tassement": 0.08,
     "duree": 0.22
+  },
+  "interface_entree": {
+    "_doc": "Point 78, [D] : à l'entrée en combat, ordre des tours, plaques ennemies puis fiches de l'équipe viennent en fondu de « fondu » s, chacun « decalage » s après le précédent (vitesse du combat comptée) ; rien avec les mouvements réduits.",
+    "actif": true,
+    "fondu": 0.3,
+    "decalage": 0.12
   }
 }
