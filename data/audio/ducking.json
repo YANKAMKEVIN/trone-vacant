@@ -1,0 +1,8 @@
+{
+  "_doc": "Baisses de volume en douceur (ducking, DuckMix / AudioDuck) : chaque raison baisse des bus (nom du bus → dB, 0 = intact) ; la plus forte l'emporte par bus. `attaque_s` : durée pour atteindre la baisse ; `retour_s` : durée du retour fondu. Le réglage du joueur reste sur le bus : la baisse passe par un effet « duck » (Amplify) en plus. `dialogue` : tant que la boîte de réplique est visible (2D et 3D, récit partagé) la musique et les ambiances s'effacent derrière la voix du texte. `sous_titre` : bref creux sous un son important sous-titré (`important` dans legendes.json). `pause` : menu de pause (PauseOverlay) : musique atténuée, effets et ambiances coupés (et leurs lecteurs mis en pause). Toutes les valeurs sont [D], à juger à l'oreille sur le téléphone.",
+  "raisons": {
+    "dialogue": {"db": {"Musique": -9.0, "Ambiances": -8.0}, "attaque_s": 0.4, "retour_s": 1.6},
+    "sous_titre": {"db": {"Musique": -5.0, "Ambiances": -4.0}, "attaque_s": 0.15, "retour_s": 1.2},
+    "pause": {"db": {"Musique": -12.0, "Ambiances": -80.0, "Effets": -80.0}, "attaque_s": 0.25, "retour_s": 0.6}
+  }
+}

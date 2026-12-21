@@ -1,6 +1,6 @@
 {
   "_doc": "Ambiances sonores du climat (lot 4, « Climats et milieux » v1, section 8) : quatre couches par région et par moment (fond = l'air, milieu = l'eau, la ville ou la forge, vie = bêtes et insectes, météo = pluie ou grand vent, ajoutée par la météo du moment), plus des sons ponctuels joués de loin en loin (intervalle en secondes). En intérieur, aucune ambiance. Les boucles et sons sont faits avec Higgsfield (Mirelo SFX) ; un fichier absent laisse sa couche muette. Prompts : invites de génération. Valeurs [D].",
-  "bus": "effets",
+  "bus": "ambiances",
   "fondu_s": 3.0,
   "boucles": {
     "vent_doux": {

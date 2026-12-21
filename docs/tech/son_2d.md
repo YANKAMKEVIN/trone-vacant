@@ -209,4 +209,28 @@ Cochez au fur et à mesure ; « [D] » = valeur par défaut à juger. Réglages 
 | `pas_eau`, `pas_pierre`, `pas_metal`, `pas_boue`, `pas_sable` (4 variantes) | gués et porte du fleuve ; geôles ; forge ; digue ; salines | naturel, répétition audible |
 | `amb_foule_bataille`, `amb_cachot`, `amb_nuit_palais`, `amb_hum_ancien`, `amb_chaine_treuil` | plaine et brèche ; geôles ; couloir sans lune, chambre scellée ; chambre scellée ; tour de la chaîne et porte du fleuve | portée « tout le lieu » [D], boucle sans couture |
 | Fondu du voyage | tout voyage : ambiance, feux et eaux s'éteignent sous le voile (0,5 s) | pas de coupure nette |
+| Ducking du dialogue | toute réplique (2D et 3D) : musique −9 dB, ambiances −8 dB tant que la boîte est visible | attaque 0,4 s, retour 1,6 s, profondeurs [D] (`data/audio/ducking.json`) |
+| Creux sous un son important | cloche, sceau, pont-levis, bannière (légendes `important`) : musique −5 dB, ambiances −4 dB pendant 1,5 s | durée, profondeur [D] ; actif même sans sous-titres |
+| Menu de pause (Échap / retour d'un combat, dialogue) | musique −12 dB, effets et ambiances en pause, reprise au même endroit à la fermeture | atténuation, coupure nette ou non [D] |
+| Arrière-plan de l'appli | tout se coupe (Master muet, lecteurs en pause) ; reprise au retour (accueil, écran verrouillé, notifications) | reprise sans à-coup, aucun son qui s'échappe |
+| Réglages › Son | curseurs Général, Musique, Effets, Ambiances, Voix, Interface | l'Ambiances isole bien eaux, feux, faune, climat (nouveau bus) |
 | Sous-titres | toute mention ci-dessus, 2D **et 3D** | lisibilité (24 px), position en haut, réglage coupé = aucune mention |
+
+## Ducking, volumes par catégorie, pause et arrière-plan (21/12, `claude/son-ducking-bus`)
+
+- **État avant** : un seul ducking existait (musique −14 dB sous le jingle de fin de chapitre, compresseur du bus Musique
+  sous les coups en combat) ; volumes Musique/Effets/Voix/Interface seulement ; ambiances, eaux, feux et faune sur le
+  bus Effets ; rien en pause ni en arrière-plan (la pause gelait l'arbre : les sons du lieu s'arrêtaient, la musique
+  continuait à plein volume).
+- **Bus `Ambiances`** (nouveau, `default_bus_layout.tres`) : ambiances du climat, faune, boucles d'eau et feux 2D, brasero 3D.
+  Curseur **Général** (bus Master) et **Ambiances** dans Réglages › Son ; sauvegardés dans `reglages.json` (un ancien
+  fichier reprend les défauts : général 1,0, ambiances 0,9 [D]).
+- **Ducking** (`DuckMix`, `data/audio/ducking.json`, `AudioDuck`) : un effet Amplify « duck » par bus, piloté par raisons
+  (`dialogue`, `sous_titre`, `pause`) ; la plus forte l'emporte par bus ; attaque et retour fondu en dB/s, sans toucher
+  au réglage du joueur. `dialogue` : suit la visibilité de la boîte de réplique du récit partagé (2D, 3D, combats
+  racontés). `sous_titre` : légendes marquées `important` (`legendes.json`), même sous-titres coupés.
+- **Pause** (`PauseOverlay`) : raison `pause` ; les lecteurs d'Effets et d'Ambiances en cours sont mis en pause puis
+  repris ([AudioSuspend], jamais un lecteur déjà en pause) ; la musique continue, atténuée. Libéré à la sortie du nœud :
+  reprendre, écran titre, tout chemin.
+- **Arrière-plan** : `NOTIFICATION_APPLICATION_PAUSED/FOCUS_OUT` → Master muet + tous les lecteurs en pause ;
+  `RESUMED/FOCUS_IN` → reprise. Tests GUT sans son réel : `tests/unit/test_audio_duck.gd`. CI seulement, **rien écouté**.

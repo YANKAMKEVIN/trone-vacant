@@ -2,6 +2,12 @@
   "_doc": "Réglages du joueur (bible UI/UX : son, texte, niveau graphique, vibrations, accessibilité ; chaque réglage s'applique tout de suite, sans bouton « Appliquer »). Gardés dans user://reglages.json, qui n'est pas la partie. « defaut » : valeur d'un premier lancement [D]. Volumes de 0 à 1 par bus audio (« bus » : nom du bus Godot).",
   "volumes": [
     {
+      "id": "general",
+      "nom": "Général",
+      "bus": "Master",
+      "defaut": 1.0
+    },
+    {
       "id": "musique",
       "nom": "Musique",
       "bus": "Musique",
@@ -11,6 +17,12 @@
       "id": "effets",
       "nom": "Effets",
       "bus": "Effets",
+      "defaut": 0.9
+    },
+    {
+      "id": "ambiances",
+      "nom": "Ambiances",
+      "bus": "Ambiances",
       "defaut": 0.9
     },
     {

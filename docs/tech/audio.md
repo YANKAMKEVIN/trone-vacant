@@ -17,8 +17,8 @@ _Lot audio de la tranche jouable, 9 décembre 2026._
 Tout est en données : `data/audio/audio.json` (fichiers, bus, volumes, événements → sons, phases
 des pas). Logique pure : `core/audio/audio_catalog.gd`. Lecteur : autoload `Audio`
 (`game/autoload/audio.gd`) : musique en fondu enchaîné sur deux lecteurs, réserve de dix lecteurs
-pour les bruitages, sons 3D pour le monde. Bus : `Musique`, `Effets`, `Interface` (créés par l'écran
-des réglages ; un bus absent retombe sur `Master`). Le volume du joueur se règle sur les bus.
+pour les bruitages, sons 3D pour le monde. Bus : `Musique`, `Effets`, `Ambiances`, `Voix`, `Interface` (`default_bus_layout.tres` ; un bus absent retombe sur
+`Master`) ; ducking, pause et arrière-plan : voir `son_2d.md` (fin). Le volume du joueur se règle sur les bus.
 
 ## Musiques de région (10 décembre, KH Music Pro 0.38)
 

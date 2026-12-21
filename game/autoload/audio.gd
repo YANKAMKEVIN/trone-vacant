@@ -10,6 +10,8 @@ const MIX_EFFECT := "mixage_combat"
 const JINGLE_DUCK_DB: float = -14.0
 
 var catalog: AudioCatalog
+## Baisses en douceur, pause et arrière-plan ([AudioDuck]).
+var duck: AudioDuck
 var current_music: String = ""
 var rng := RandomNumberGenerator.new()
 var _music: Array[AudioStreamPlayer] = []
@@ -38,6 +40,20 @@ func _ready() -> void:
 		player.name = "Son%d" % i
 		add_child(player)
 		_pool.append(player)
+	duck = AudioDuck.new()
+	duck.name = "Duck"
+	add_child(duck)
+
+
+## Baisse (ou rend) la musique et les ambiances pour la raison [param reason] (`ducking.json` :
+## dialogue, sous_titre, pause), en douceur.
+func set_duck(reason: String, on: bool) -> void:
+	duck.set_duck(reason, on)
+
+
+## Menu de pause : musique atténuée, effets et ambiances en pause ; faux : reprise propre.
+func set_world_paused(on: bool) -> void:
+	duck.set_world_paused(on)
 
 
 ## Joue la musique [param id] en fondu ([param fade] secondes, celui du catalogue par défaut) ;
