@@ -93,6 +93,7 @@ func _ready() -> void:
 	panel = _add(DialoguePanel.new(), "Dialogue")
 	panel.visible = false
 	panel.advanced.connect(_next)
+	panel.visibility_changed.connect(_duck_for_dialogue)
 	choices = _add(ChoiceCards.new(), "Choix")
 	choices.visible = false
 	choices.chosen.connect(_on_chosen)
@@ -107,6 +108,16 @@ func _ready() -> void:
 		staging = DialogueStaging.attach(self)
 	combat = StoryBattle.attach(self)
 	_arrive.call_deferred()
+
+
+## La musique et les ambiances s'effacent tant que la boîte de réplique est visible (`ducking.json`).
+func _duck_for_dialogue() -> void:
+	Audio.set_duck("dialogue", panel.is_visible_in_tree())
+
+
+func _exit_tree() -> void:
+	if Audio != null and Audio.duck != null:
+		Audio.set_duck("dialogue", false)
 
 
 ## À l'arrivée : plan de découverte, nom du lieu (bible UI/UX, gardé pendant la scène), scène d'arrivée.

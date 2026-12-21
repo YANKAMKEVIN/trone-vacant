@@ -1,6 +1,10 @@
 # État du projet
 
-_Mis à jour le 2026-12-20._
+_Mis à jour le 2026-12-21._
+
+## Ducking, volumes par catégorie, pause, arrière-plan — branche `claude/son-ducking-bus` (21/12)
+
+Bus `Ambiances` (eaux, feux, faune, climat) ; curseurs Général / Musique / Effets / Ambiances / Voix / Interface ; musique et ambiances baissent sous les répliques et sous les sons importants (`data/audio/ducking.json`, [D]) ; menu de pause : musique atténuée, effets et ambiances en pause puis repris ; arrière-plan de l'appli : tout se coupe, reprise au retour. Détail et points à écouter : `docs/tech/son_2d.md` (fin). Tests `test_audio_duck.gd`, CI seulement (Godot absent), **rien écouté**.
 
 ## Tension de discrétion et sous-titres des sons — branche `claude/son-tension-soustitres` (20/12)
 

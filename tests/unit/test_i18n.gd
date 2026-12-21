@@ -19,7 +19,10 @@ func test_data_and_code_in_english() -> void:
 	assert_eq(I18n.t("Texte sans traduction"), "Texte sans traduction", "un texte inconnu reste tel quel")
 	var d := DataFile.load_dict("res://data/ui/reglages.json")
 	assert_eq(str(d.langue.nom), "Language")
-	var music: Dictionary = d.volumes[0]
+	var music: Dictionary = {}
+	for v: Dictionary in d.volumes:
+		if v.id == "musique":
+			music = v
 	assert_eq(str(music.nom), "Music", "le nom affiché se traduit")
 	assert_eq(str(music.bus), "Musique", "le bus audio est un identifiant : jamais traduit")
 	assert_eq(str(music.id), "musique")
