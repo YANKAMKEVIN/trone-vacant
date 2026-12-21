@@ -17,7 +17,7 @@ func test_chain_returns_first_route_with_rest() -> void:
 
 
 func test_every_chain_step_exists_with_a_goal() -> void:
-	for id in ["histoire", "histoire_debut"]:
+	for id in ["histoire", "histoire_debut", "histoire_ch3_5", "histoire_ch6_9", "histoire_ch10_14"]:
 		var chain: Array = DataFile.load_dict(Bot2D.ROOT + id + ".json").get("chaine", [])
 		assert_gt(chain.size(), 1, id)
 		for step in chain:

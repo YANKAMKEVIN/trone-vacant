@@ -1,0 +1,11 @@
+{
+ "_doc": "Tranche du bot d'un seul tenant (voir histoire.json) : chapitres 10 à 14, dans une même partie, depuis le départ du premier parcours. BOT_TIMEOUT=6000 tools/bot2d.sh histoire_ch10_14.",
+ "delai_s": 6000,
+ "chaine": [
+  "chapitre10",
+  "chapitre11",
+  "chapitre12",
+  "chapitre13",
+  "chapitre14"
+ ]
+}
