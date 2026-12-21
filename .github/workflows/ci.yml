@@ -135,7 +135,7 @@ jobs:
       # crête jouée au-dessus de -1 dBTP, mesures à jour (sans ffmpeg).
       - run: python3 tools/check_audio.py
       - run: python3 -m unittest discover tools/audio -p "test_niveaux.py"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && python3 -m pip install --quiet --user --break-system-packages numpy && python3 -m unittest discover tools/audio -p "test_synth_manquants.py"
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && python3 -m pip install --quiet --user --break-system-packages numpy && python3 -m unittest discover tools/audio -p "test_synth_manquants.py"
       - run: python3 -m unittest discover tools/audio -p "test_tension.py"
       # Son des lieux 2D complet, fondus homogènes, liste des sons à générer (docs/tech/son_2d.md).
       - run: python3 tools/audit_son_2d.py
@@ -668,7 +668,7 @@ jobs:
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
       - name: Rendu logiciel (Vulkan lavapipe, Xvfb)
-        run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb
       - run: tools/planche_peaux.sh
       - if: always()
         uses: actions/upload-artifact@v4
@@ -695,7 +695,7 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg python3-pil
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg python3-pil
       - name: Catalogue entier sous écran virtuel, audio Dummy
         run: tools/capture_catalogue.sh --images
       - run: python3 tools/capture/planche_catalogue.py
@@ -745,7 +745,7 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - name: Import silencieux
         run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 tools/test_capture_reference_2d.py
@@ -803,7 +803,7 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - name: Import silencieux
         run: godot --headless --audio-driver Dummy --path . --import
       - name: Exploration, dialogue, combat et retour
@@ -873,7 +873,7 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 tools/test_capture_throne_frames.py
       - run: tools/capture_throne_frames.sh
@@ -901,7 +901,7 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 -m unittest discover tools/capture -p test_check_lance_originale.py
       - run: python3 -m unittest discover tools/capture -p test_check_duel_vivant.py
@@ -1037,7 +1037,7 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
       - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
-      - run: sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb python3-pil
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb python3-pil
       - run: godot --headless --audio-driver Dummy --path . --import
       - run: python3 tools/qa/test_reference_audit.py
       - name: Parcours natif, dialogues lisibles et progression vérifiée
