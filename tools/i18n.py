@@ -27,6 +27,11 @@ CODE_DIRS = ("core", "game")
 CODE_TABLE = "_code.json"
 SHOWN_TABLE = "_affichage.json"
 CALL = re.compile(r'I18n\.t\(\s*"((?:[^"\\]|\\.)*)"')
+# Contrôle des textes en dur : un libellé de bouton ou d'étiquette doit passer par I18n.t("…")
+# (littéral, que l'outil lit) ; un I18n.t(<expression>) échappe à l'outil, sauf ceux de la liste.
+HARD = re.compile(r'(?:UiStyle\.(?:button|label)|\.text\s*=)\s*\(?\s*"([^"\\]*[A-Za-zÀ-ÿ]{2}[^"\\]*)"')
+DYNAMIC = re.compile(r"I18n\.t\(\s*([^\")\s][^\n]*)")
+DYNAMIC_OK = ("PauseRules.text(", "StoryDirector.GAME_TITLE")  # textes de data/ (traduits) ou déjà en table
 TOKENS = re.compile(r"\{[^{}]*\}|%[-+0-9.]*[sdif%]")
 
 
@@ -111,6 +116,34 @@ def code_sources() -> list[str]:
     return unique(texts)
 
 
+def code_files():
+    for d in CODE_DIRS:
+        for folder, dirs, files in os.walk(os.path.join(ROOT, d)):
+            dirs.sort()
+            for name in sorted(files):
+                if name.endswith(".gd"):
+                    yield os.path.join(folder, name)
+
+
+def hardcoded(files=None) -> list[str]:
+    """Libellés affichés en dur (sans I18n.t) et I18n.t à argument non littéral hors liste."""
+    out: list[str] = []
+    for path in (files if files is not None else code_files()):
+        rel = os.path.relpath(path, ROOT)
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        for n, line in enumerate(lines, 1):
+            code = line.split("#", 1)[0]
+            for m in HARD.finditer(code):
+                if "I18n" not in code[:m.start()] and not m.group(1).startswith("["):
+                    out.append(f"{rel}:{n} : texte en dur « {m.group(1)[:50]} » (passer par I18n.t)")
+            for m in DYNAMIC.finditer(code):
+                if not m.group(1).startswith(DYNAMIC_OK):
+                    out.append(f"{rel}:{n} : I18n.t(<expression>) : l'outil ne voit pas le texte "
+                               "(écrire I18n.t(\"…\") à l'appel)")
+    return out
+
+
 def sources(r: Rules) -> dict[str, list[str]]:
     shown: list[str] = []
     out = data_sources(r, shown)
@@ -147,7 +180,7 @@ def tokens(text: str) -> Counter:
 
 def check(r: Rules) -> int:
     src = sources(r)
-    errors: list[str] = []
+    errors: list[str] = hardcoded()
     for lang in r.langs:
         for rel, texts in src.items():
             table = load_table(lang, rel)

@@ -125,3 +125,16 @@ func test_team_card_names_the_weapon_in_the_language() -> void:
 	add_child_autofree(card)
 	assert_string_contains(card._detail.text, "Spear", "l'arme se traduit (jamais l'identifiant « Lance »)")
 	assert_false(card._detail.text.contains("Lance"))
+
+
+## Défaut des captures boutique : « HISTORIQUE » restait en français en anglais.
+func test_dialogue_aid_buttons_follow_the_language() -> void:
+	I18n.set_language("en")
+	var panel := DialoguePanel.new()
+	add_child_autofree(panel)
+	assert_eq(panel.history_button.text, "HISTORY")
+	assert_eq(panel.skip_button.text, "SKIP")
+	I18n.set_language("fr")
+	var fr_panel := DialoguePanel.new()
+	add_child_autofree(fr_panel)
+	assert_eq(fr_panel.history_button.text, "HISTORIQUE")
