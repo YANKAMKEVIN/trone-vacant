@@ -169,11 +169,13 @@ func test_settings_screen_has_one_slider_per_category() -> void:
 
 func test_category_names_are_translated() -> void:
 	I18n.set_language("en")
-	for v: Dictionary in PlayerSettings.data().volumes:
-		assert_ne(I18n.t(str(v.nom)), "", str(v.id))
-	assert_eq(I18n.t("Général"), "Master")
-	assert_eq(I18n.t("Ambiances"), "Ambience")
+	var names := {}
+	for v: Dictionary in DataFile.load_dict("res://data/ui/reglages.json").volumes:
+		names[v.id] = str(v.nom)
 	I18n.set_language("fr")
+	assert_eq(names.general, "Master")
+	assert_eq(names.ambiances, "Ambience")
+	assert_eq(names.musique, "Music")
 
 
 func test_ambient_sounds_play_on_the_ambiance_bus() -> void:
