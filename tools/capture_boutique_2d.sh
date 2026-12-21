@@ -18,6 +18,17 @@ shot() {  # langue, nom, puis les arguments de tools/capture/capture_2d.gd
 	"$XVFB" -a -s "-screen 0 1920x1080x24" "$GODOT" --audio-driver Dummy --path . --resolution 1920x1080 \
 		-s tools/capture/capture_2d.gd -- "--langue=$lang" "$@" "--sortie=res://$out/$name.png" 2>&1 | tee -a "$LOG" || true
 }
+if [ -n "${CANDIDATS:-}" ]; then  # essais de lieux et de moments (FR seulement), à relire avant de figer la liste
+	for lieu in jardins_fleuve foret_fleuve; do
+		for m in jour nuit; do
+			shot fr "c_${lieu}_$m" --depart=prologue --lieu=$lieu --moment=$m --sans-recit
+		done
+	done
+	for lieu in foret_brumes rizieres_terrasses iles_basses rive_est gue_deux_rives bassin_source gorge_echos cercle_rois grand_puits tour_feu_signal toit_tour pierre_serment; do
+		shot fr "c_$lieu" "${CAMP[@]}" --lieu=$lieu --sans-recit
+	done
+	exit 0
+fi
 for lang in fr en; do
 	shot "$lang" 01_exploration_jour --depart=prologue --lieu=grande_cour --moment=jour --sans-recit
 	shot "$lang" 02_exploration_nuit --depart=prologue --lieu=jardins_fleuve --sans-recit
