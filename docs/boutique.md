@@ -76,6 +76,21 @@ A free trial of the prologue and the first part (about 6 hours), then a single p
 
 A grave, epic story: violence is shown through shadow and falling, never through blood.
 
+## Captures (Le Trône vacant 2D)
+
+Tirées du vrai jeu, paysage 1920×1080, JPEG ~q88 < 400 Ko, en CI (Xvfb, son coupé) : `tools/capture_boutique_2d.sh` + `tools/boutique_jpeg.py`, lancés par le workflow CI à la main (`boutique_captures`) qui committe les images sur la branche. Dossiers : `docs/boutique/captures/fr/` et `docs/boutique/captures/en/` (mêmes noms). Les stick tactile et aides de début de lieu sont ceux du jeu. Remarque [D] : en anglais, le bouton « HISTORIQUE » du dialogue (04) reste en français (jeu, à corriger hors lot) ; la carte du royaume (06) montre un panneau sombre, lisible ; son étiquette « La crête des Paratonnerres » touche le bord du cadre (à reprendre dans le jeu, hors lot).
+
+| # | Fichier | Moment | Légende FR | Caption EN |
+|---|---|---|---|---|
+| 1 | `01_exploration_jour` | exploration de jour, bassin de la Source | Un monde peint, vivant | A painted, living world |
+| 2 | `02_exploration_nuit` | exploration de nuit, jardins du fleuve | Le palais, la nuit | The palace by night |
+| 3 | `03_discretion_regard` | discrétion, cônes de regard des gardes | Glisse-toi hors de leur regard | Slip out of their sight |
+| 4 | `04_dialogue_buste` | dialogue avec bustes (Alma, appartements) | Deux enfants, une promesse | Two children, one promise |
+| 5 | `05_combat` | combat d'équipe avec interface | Des combats lisibles, joués au toucher | Readable battles, played by touch |
+| 6 | `06_carte_voyage` | carte du royaume et voyage | Rallie les provinces | Rally the provinces |
+| 7 | `07_camp_aube` | camp de l'Aube, bannières | Ce que tu sauves te suivra | What you save will follow you |
+| 8 | `08_lieu_cercle_des_rois` | le Cercle des Rois, lieu spectaculaire | Le royaume t'attend | The kingdom awaits |
+
 ## Points à vérifier avant publication
 
 - « Aucune publicité » : conforme à la vision (achat unique), à garder vrai.
