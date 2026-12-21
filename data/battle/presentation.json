@@ -107,6 +107,7 @@
       "poussiere": {"couleur": "5a4a3a", "teinte": 0.15, "opacite": 0.32, "rayon": 0.9, "tenue": 0.8, "extinction": 2.2},
       "brulure": {"couleur": "1c1612", "teinte": 0.1, "opacite": 0.5, "rayon": 0.7, "tenue": 1.4, "extinction": 3.0}
     }
+  },
   "interface_entree": {
     "_doc": "Point 78, [D] : à l'entrée en combat, ordre des tours, plaques ennemies puis fiches de l'équipe viennent en fondu de « fondu » s, chacun « decalage » s après le précédent (vitesse du combat comptée) ; rien avec les mouvements réduits.",
     "actif": true,
