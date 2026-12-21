@@ -9,6 +9,8 @@ extends Node
 
 ## Images dessinées sous le noir avant de montrer un lieu [D].
 const SETTLE_FRAMES: int = 4
+## Images du lieu d'arrivée attendues au plus pendant le noir du voyage (puis on construit quand même).
+const PRELOAD_MAX_FRAMES: int = 180
 const SLOT: String = "partie_2d"
 ## Réglages de rendu propres à la 2D (60 images/s dès le niveau moyen, corps toujours nets).
 const GRAPHICS: String = "res://data/deux_d/graphismes.json"
@@ -202,6 +204,7 @@ func travel(step: Dictionary) -> void:
 	var from := place.layout.id
 	place.capture(state)
 	var map := MapLayout2D.load_place(target)
+	var early := PlacePreload2D.start(map)  # les peintures du lieu se chargent pendant le fondu
 	var at := map.to_m(map.arrival(from, step.get("position")))
 	state.place = target
 	state.position = Vector3(at.x, 0.0, at.y)
@@ -221,6 +224,10 @@ func travel(step: Dictionary) -> void:
 		tension.fade_out(UiTokens.duration("fondu_voyage"))
 	SoundCues.play_door(from, target, "ouvrir")
 	await _fade(1.0)
+	var waited := 0
+	while not early.poll() and waited < PRELOAD_MAX_FRAMES:
+		waited += 1
+		await get_tree().process_frame
 	place.queue_free()
 	remove_child(place)
 	_enter_place()
