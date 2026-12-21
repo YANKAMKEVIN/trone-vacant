@@ -42,7 +42,7 @@ func _init(data_: Dictionary = {}) -> void:
 ## l'arme du combattant, pour un « Frapper » qui n'en nomme pas ; [param imprint] : son
 ## imprégnation (le feu, le vent… de Kamé teintent ses coups). Toujours complet : chaque clé de
 ## `base` y est.
-## Point 18 : une action sur plusieurs cibles quitte un plan serré pour le plan de groupe
+## Point 30 : une action sur plusieurs cibles quitte un plan serré pour le plan de groupe
 ## (`mises_en_scene.json` → « groupe », [D]) ; les autres plans restent les siens.
 func group_camera(camera: String, targets: int) -> String:
 	var rule: Dictionary = data.get("groupe", {})

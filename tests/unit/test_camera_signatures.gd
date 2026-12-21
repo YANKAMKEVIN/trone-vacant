@@ -93,7 +93,7 @@ func test_victory_shot_is_a_low_profile_on_the_winners() -> void:
 	assert_lt(absf(to_home.dot(to_cam)), 0.5, "de côté, pas dans le dos des vainqueurs")
 
 
-## Point 18 : plusieurs cibles font quitter un plan serré pour le plan de groupe.
+## Point 30 : plusieurs cibles font quitter un plan serré pour le plan de groupe.
 func test_group_actions_leave_close_shots_for_the_group_shot() -> void:
 	var staging := BattleStaging.new()
 	staging.data = DataFile.load_dict(PATH)
