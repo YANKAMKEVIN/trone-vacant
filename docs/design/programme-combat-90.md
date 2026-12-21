@@ -57,7 +57,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 03. Bonds réservés aux attaques de contact appropriées. _(test : tout bond est de contact ; reste à relire visuellement)_
 - [ ] 04. Langage distinct pour lance, hache et épée.
 - [ ] 05. Projectile, vague, frappe verticale, explosion, invocation et aérien.
-- [ ] 06. Préparations identifiables par leur silhouette. _(masse : Frapper latéral, Fracas au-dessus de la tête, Tambour bas, lues le 20/12 ; sabre : lame levée lisible ; lance déjà relue ; reste le plan large du sabre et les autres familles)_
+- [ ] 06. Préparations identifiables par leur silhouette. _(masse : Frapper latéral, Fracas au-dessus de la tête, Tambour bas, lues le 20/12 ; sabre : lame levée lisible ; lance relue le 21/12 : distincte seulement au dernier instant en plan large, préparations presque identiques avant ; reste le plan large du sabre, les projections et incantations)_
 - [ ] 07. Évolution visuelle des techniques avec le niveau.
 - [ ] 08. Ultimes en phases complètes.
 - [ ] 09. Origines et symboles des pouvoirs cohérents avec Ekondo.
