@@ -19,10 +19,6 @@ on:
         description: Captures de la fiche Play Store 2D (FR et EN), commitées dans docs/boutique/captures/
         type: boolean
         default: false
-      boutique_candidats:
-        description: Avec boutique_captures, ne tirer que les lieux candidats (FR)
-        type: boolean
-        default: false
       captures_seules:
         description: Revue native du combat, de la lance et des consignes uniquement
         type: boolean
@@ -843,10 +839,8 @@ jobs:
         run: godot --headless --audio-driver Dummy --path . --import
       - name: Captures 1920×1080, FR puis EN
         run: tools/capture_boutique_2d.sh
-        env:
-          CANDIDATS: ${{ inputs.boutique_candidats && '1' || '' }}
       - name: JPEG sous 400 Ko
-        run: python3 tools/boutique_jpeg.py
+        run: rm -rf docs/boutique/captures && python3 tools/boutique_jpeg.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
