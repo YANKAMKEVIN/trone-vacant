@@ -12,6 +12,7 @@ func run(tree: SceneTree) -> void:
 	var fight := ""
 	var alert := ""
 	var moment := ""
+	var show_map := false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--depart="):
 			start = arg.get_slice("=", 1)
@@ -32,6 +33,10 @@ func run(tree: SceneTree) -> void:
 			fight = arg.get_slice("=", 1)
 		elif arg.begins_with("--alerte="):
 			alert = arg.get_slice("=", 1)
+		elif arg.begins_with("--langue="):
+			I18n.set_language(arg.get_slice("=", 1))
+		elif arg == "--carte":
+			show_map = true  # la carte du royaume (voyage), posée sur le lieu
 		elif arg == "--sans-recit":
 			hide_story = true
 	var state: GameState = Boot.debug_state(start)
@@ -65,6 +70,15 @@ func run(tree: SceneTree) -> void:
 		field.engage(g, "normal")
 		field.battle_scene.stage.speed = 1.0
 		for i in 25:
+			await tree.process_frame
+	if show_map:
+		place.story.layer.visible = false
+		place.scenes.release()
+		var layer := CanvasLayer.new()
+		layer.layer = 20
+		place.add_child(layer)
+		layer.add_child(JourneyScreen.create(place.state, true))
+		for i in 60:
 			await tree.process_frame
 	if hide_story:
 		place.story.layer.visible = false
