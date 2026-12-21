@@ -41,8 +41,11 @@ func test_a_defense_reaction_takes_over_the_opacities() -> void:
 	add_child_autofree(scene)
 	await wait_process_frames(1)
 	BattleHudReveal.play(scene.hud)
+	var tweens: Array = scene.hud.get_meta(BattleHudReveal.META)
 	scene.hud.reaction(true)
-	await wait_seconds(0.8)
+	assert_false(scene.hud.has_meta(BattleHudReveal.META), "apparition terminée")
+	for t: Tween in tweens:
+		assert_false(t.is_valid(), "aucun fondu ne repassera derrière la réaction")
 	assert_almost_eq(scene.hud._plate_layer.modulate.a, UiTokens.size("combat_plaque_dim"), 0.01,
-		"la plaque reste atténuée pendant la réaction")
+		"la plaque prend l'atténuation de la réaction")
 	scene.hud.reaction(false)
