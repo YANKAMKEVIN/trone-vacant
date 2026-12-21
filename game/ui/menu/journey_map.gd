@@ -10,11 +10,16 @@ const MAP_SIZE: Vector2 = Vector2(1000.0, 680.0)
 const MARK_RADIUS: float = 22.0
 ## Distance (unités de la carte) sous laquelle le nom d'une région cède la place à une destination.
 const LABEL_CLEARANCE: float = 70.0
+## Marge minimale [D] (px écran) entre une étiquette et le cadre de la carte (« La crête des
+## Paratonnerres » touchait le bord).
+const LABEL_MARGIN: float = 12.0
 
 var destinations: Array[Dictionary] = []
 var chosen: String = ""
 ## Bornes : id → bouton invisible posé sur la borne (cible tactile, tests).
 var marks: Dictionary = {}
+## Cadre de la carte à l'écran (rempli à chaque dessin) : les étiquettes y restent à [constant LABEL_MARGIN].
+var _frame: Rect2 = Rect2()
 
 
 func set_destinations(found: Array[Dictionary], selected: String) -> void:
@@ -66,7 +71,8 @@ func _draw() -> void:
 	var map := Journey.map_data()
 	var fit := _fit()
 	var scale_k := fit.get_scale().x
-	draw_rect(Rect2(fit.origin, MAP_SIZE * scale_k), UiTokens.color("NUIT_FORTE"))
+	_frame = Rect2(fit.origin, MAP_SIZE * scale_k)
+	draw_rect(_frame, UiTokens.color("NUIT_FORTE"))
 	var regions: Dictionary = map.get("regions", {})
 	for route: Dictionary in map.get("routes", []):
 		var a: Dictionary = regions.get(str(route.get("de", "")), {})
@@ -108,7 +114,22 @@ func _near_destination(spot: Vector2) -> bool:
 
 func _centered(font: Font, at: Vector2, text: String, font_size: int, color: Color) -> void:
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	draw_string(font, at - Vector2(width * 0.5, 0.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	var left := label_left(at.x, width, _frame.position.x, _frame.end.x)
+	draw_string(font, Vector2(left, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+
+
+## Bord gauche d'une étiquette de [param width] centrée sur [param center_x], ramenée à
+## [constant LABEL_MARGIN] au moins des bords [param frame_left] et [param frame_right] (cadre sans
+## taille : pas de bornes). Pure, testée sans écran.
+static func label_left(center_x: float, width: float, frame_left: float, frame_right: float) -> float:
+	var left := center_x - width * 0.5
+	if frame_right <= frame_left:
+		return left
+	var lo := frame_left + LABEL_MARGIN
+	var hi := frame_right - LABEL_MARGIN - width
+	if hi < lo:
+		return (frame_left + frame_right - width) * 0.5
+	return clampf(left, lo, hi)
 
 
 func _mark(d: Dictionary, at: Vector2, font: Font, font_size: int) -> void:

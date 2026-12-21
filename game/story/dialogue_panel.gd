@@ -100,16 +100,17 @@ func _ready() -> void:
 	indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	indicator.draw.connect(_draw_indicator)
 	add_child(indicator)
-	history_button = _aid_button("Historique", "Historique", history_requested)
-	skip_button = _aid_button("Passer", "Passer", skip_requested)
+	history_button = _aid_button("Historique", I18n.t("Historique"), history_requested)
+	skip_button = _aid_button("Passer", I18n.t("Passer"), skip_requested)
 	skip_button.visible = skippable
 	_apply_look()
 	get_viewport().size_changed.connect(_fit)
 
 
-## Bouton d'aide à la lecture au bord de la boîte : cible de 128 px (bible), texte lisible.
+## Bouton d'aide à la lecture au bord de la boîte : cible de 128 px (bible), texte lisible
+## ([param text] déjà traduit : le texte source passe par I18n.t à l'appel, que lit tools/i18n.py).
 func _aid_button(node_name: String, text: String, target: Signal) -> Button:
-	var b := UiStyle.button(I18n.t(text), Vector2(0, UiTokens.size("cible_min")))
+	var b := UiStyle.button(text, Vector2(0, UiTokens.size("cible_min")))
 	b.name = node_name
 	b.focus_mode = Control.FOCUS_NONE
 	b.modulate.a = 0.8

@@ -147,6 +147,7 @@ jobs:
       - run: python3 tools/check_droits.py
       - run: python3 -m unittest discover tools -p "test_check_droits.py"
       # Traductions : aucun texte sans sa traduction anglaise (docs/tech/traduction.md).
+      - run: python3 -m unittest discover tools -p "test_i18n_texte_en_dur.py"
       - run: python3 tools/i18n.py
       - run: python3 tools/version.py check
       - run: python3 -m unittest discover tools -p "test_build_android.py"

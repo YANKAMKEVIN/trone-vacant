@@ -69,3 +69,29 @@ func test_travel_step_is_a_scene_travel() -> void:
 	assert_eq(step.moment, "matin")
 	assert_true(step.has("position") and step.has("orientation"))
 	assert_eq(Journey.travel_step("nulle_part"), {})
+
+
+## Une étiquette de la carte ne touche jamais le cadre (« La crête des Paratonnerres », défaut des
+## captures boutique) : marge minimale JourneyMap.LABEL_MARGIN [D].
+func test_label_keeps_its_margin_from_the_frame() -> void:
+	var m := JourneyMap.LABEL_MARGIN
+	assert_eq(JourneyMap.label_left(500.0, 100.0, 0.0, 1000.0), 450.0, "au milieu : centrée")
+	assert_eq(JourneyMap.label_left(990.0, 200.0, 0.0, 1000.0), 1000.0 - m - 200.0, "à droite : ramenée")
+	assert_eq(JourneyMap.label_left(5.0, 200.0, 0.0, 1000.0), m, "à gauche : ramenée")
+	assert_eq(JourneyMap.label_left(300.0, 2000.0, 0.0, 1000.0), -500.0, "trop large : centrée sur le cadre")
+	assert_eq(JourneyMap.label_left(10.0, 50.0, 0.0, 0.0), -15.0, "cadre inconnu : pas de bornes")
+
+
+func test_every_destination_label_fits_the_frame_in_both_languages() -> void:
+	var font := UiStyle.font(UiStyle.TEXT_FONT)
+	var size := int(UiTokens.font_size("legende"))
+	var k := 0.6  # échelle de la carte à l'écran (Pixel 7 paysage)
+	for language: String in ["fr", "en"]:
+		I18n.set_language(language)
+		for d in Journey.destinations({"ch12.etape": "rallier", "voyage.carte": true}, "camp_aube"):
+			var width := font.get_string_size(str(d.nom), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+			var left := JourneyMap.label_left(float(d.carte.x) * k, width, 0.0, JourneyMap.MAP_SIZE.x * k)
+			assert_true(left >= JourneyMap.LABEL_MARGIN - 0.01, "%s (%s) : marge à gauche" % [d.id, language])
+			assert_true(left + width <= JourneyMap.MAP_SIZE.x * k - JourneyMap.LABEL_MARGIN + 0.01,
+				"%s (%s) : marge à droite" % [d.id, language])
+	I18n.set_language("fr")

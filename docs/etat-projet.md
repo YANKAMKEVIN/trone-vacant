@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-21._
 
+## Défauts des captures boutique — branche `claude/defauts-captures` (21/12)
+
+Bouton « HISTORIQUE » du dialogue traduit (`I18n.t` littéral + table anglaise ; « PASSER » l'était déjà) ; `tools/i18n.py` refuse désormais un libellé `UiStyle.button/label` ou `.text =` en dur et un `I18n.t(<expression>)` hors liste (balayage des écrans pause, reprise, sous-titres sonores, réglages son : rien d'autre trouvé) ; marge minimale des étiquettes de la carte contre le cadre : 12 px [D]. Tests : `test_i18n_texte_en_dur.py`, `test_i18n.gd`, `test_journey.gd`. CI seulement (Godot absent).
+
 ## Ducking, volumes par catégorie, pause, arrière-plan — branche `claude/son-ducking-bus` (21/12)
 
 Bus `Ambiances` (eaux, feux, faune, climat) ; curseurs Général / Musique / Effets / Ambiances / Voix / Interface ; musique et ambiances baissent sous les répliques et sous les sons importants (`data/audio/ducking.json`, [D]) ; menu de pause : musique atténuée, effets et ambiances en pause puis repris ; arrière-plan de l'appli : tout se coupe, reprise au retour. Détail et points à écouter : `docs/tech/son_2d.md` (fin). Tests `test_audio_duck.gd`, CI seulement (Godot absent), **rien écouté**.
