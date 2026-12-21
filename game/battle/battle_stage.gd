@@ -17,6 +17,8 @@ var _shake: Tween
 var rest_offset: float = 0.0  ## cadrage latéral, gardé après une secousse
 ## Réglages de caméra du lieu (salle étroite…), sur ceux de `presentation.json`.
 var camera_override: Dictionary = {}
+## Regards des combattants humains (null en 2D) : [BattleGaze].
+var gaze: BattleGaze
 
 
 ## Pose les combattants de [param battle] et la caméra, dans le repère du nœud : les alliés à
@@ -57,6 +59,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	fx.load = BattleStaging.shared().load_for(Graphics.tier)
 	add_child(fx)
 	fx.prewarm()
+	gaze = BattleGaze.create(self, battle)
 	BattleMotionWarm.prepare(battle, _figures)
 	AuthoredDuel3D.initial(self, battle)
 ## Effets du combat (le 2D a les siens).
