@@ -186,5 +186,13 @@
     "actif": true,
     "attenuation": 0.6,
     "fondu": 0.2
+  },
+  "bandes_cinema": {
+    "_doc": "Point 40, [D] : une attaque liée (cinématique en plusieurs temps) s'ouvre sur deux bandes noires de « hauteur » de l'écran chacune, qui glissent en « entree » s et repartent en « sortie » s (vitesse du combat comptée) ; fondu sans glissement avec les mouvements réduits ; sous l'interface ; absent en 2D.",
+    "actif": true,
+    "couleur": "05040a",
+    "hauteur": 0.1,
+    "entree": 0.25,
+    "sortie": 0.3
   }
 }

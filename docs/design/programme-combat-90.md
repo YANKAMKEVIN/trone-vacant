@@ -100,7 +100,7 @@ Les preuves et leurs sources exactes sont dans [le journal QA](../qa/duel-adulte
 - [ ] 37. Réaction du sol. _(traces au sol, FxResidue, 21/12 ; à relire en film)_
 - [ ] 38. Résidus et extinction progressive. _(FxResidue, 21/12 ; à relire en film)_
 - [ ] 39. Silhouettes préservées sous les effets.
-- [ ] 40. Hiérarchie entre technique courante et pouvoir supérieur.
+- [ ] 40. Hiérarchie entre technique courante et pouvoir supérieur. _(bandes de cinéma sur les attaques liées, BattleLetterbox, 21/12 ; à relire en film)_
 
 ## Défenses et ennemis
 
