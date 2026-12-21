@@ -22,7 +22,7 @@ var boot: Boot2D
 var elapsed: float = 0.0
 ## Vrai dès la seconde étape d'une chaîne (`hors_chaine` : les `attendus` qui ne valent que depuis un départ de debug).
 var chained: bool = false
-## Chaîne qui part du prologue : tout ce que les départs de debug posaient est joué pour de bon, aucun attendu n'est ignoré.
+## Chaîne qui part du prologue : la loyauté et l'armée sont jouées pour de bon, les attendus `hors_tranche` (la fin du chapitre 14) sont donc vérifiés.
 var full_chain: bool = false
 ## Secondes des étapes déjà jouées d'une chaîne.
 var total_elapsed: float = 0.0
@@ -309,7 +309,7 @@ func _succeed() -> void:
 	var missing: Array[String] = []
 	for flag: String in route.get("attendus", []):
 		# Valeur posée par le départ de debug : dans une chaîne, elle vient du jeu joué, pas du départ.
-		if chained and not full_chain and flag in route.get("hors_chaine", []):
+		if chained and (flag in route.get("hors_chaine", []) or (not full_chain and flag in route.get("hors_tranche", []))):
 			continue
 		if not StoryScene.holds(flag, Saves.state.flags):
 			missing.append(flag)
