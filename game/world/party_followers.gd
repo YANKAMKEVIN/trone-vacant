@@ -150,7 +150,7 @@ func _turn_to(f: Dictionary, target_yaw: float, delta: float) -> void:
 ## pente), ses pas dès que le héros était plus haut (rebord, saut : il refait le geste).
 func _grounded(at: Vector3, path_y: float) -> Vector3:
 	at.y = path_y
-	if place.layout.trail != null:
+	if place.layout.has_relief():
 		var ground := place.layout.ground_y(at.x, at.z)
 		var swim := place.player.swim.rules
 		var surface := swim.surface_at(Vector2(at.x, at.z))
@@ -163,7 +163,7 @@ func _grounded(at: Vector3, path_y: float) -> Vector3:
 
 ## Vrai si le compagnon [param f] est dans l'eau profonde (il nage).
 func _in_water(f: Dictionary) -> bool:
-	if place.layout.trail == null:
+	if not place.layout.has_relief():
 		return false
 	var at := (f.body as Node3D).global_position
 	var swim := place.player.swim.rules

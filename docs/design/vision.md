@@ -92,6 +92,8 @@ Trois critères pour toute décision visuelle : **majestueux au premier regard, 
 - **La science des habitants** : vent, eau, feu, aimant et cristaux taillés dans la région, une science par région, visible dans chaque village et au plus haut dans la capitale. Une forme familière qui fait une chose impossible (toit-fleur, grenier flottant), toujours utile à quelqu'un. Le Tribut d'Essomba emporte les cristaux : les machines s'arrêtent, et repartent quand la province est libérée, sauf quand un choix du récit veut qu'on éteigne (Grand Fourneau, chapitre 7).
 - **La science des rois** : c'est la « technologie ancienne » ci-dessus. Ses trois règles ne changent pas ; seule la clé la réveille.
 
+Les deux luisent en turquoise (décision de Kevin du 22 décembre). On les distingue par la force : petite lumière fixe et pâle dans les cristaux des habitants ; grands glyphes turquoise et or qui palpitent, courent dans le sol vers le héros, avec un son grave et une vibration, pour celle des rois.
+
 Rien de Wakanda (aucun nom, matériau, costume ni bâtiment).
 
 **Personnages** : modèles 3D tirés des illustrations validées, texturés dans la même main que le décor, sur un squelette humanoïde commun ; proportions légèrement stylisées, environ 6 têtes pour un adulte et 5 pour un enfant de 12 ans. Chaque maison a sa couleur (tableau du cahier de l'art), visible au moins sur une écharpe ou une bannière. Les deux moitiés de la clé sont toujours visibles au cou des jumeaux.

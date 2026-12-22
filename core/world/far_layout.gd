@@ -46,6 +46,8 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 		"origine": _vec2(spec.get("origine", [0, 0])),
 		"altitude": float(spec.get("altitude", 0.0)),
 		"cap": deg_to_rad(float(spec.get("cap_deg", 0.0))),
+		# Une région continue bâtit ses propres repères (le Grand Grenier) : pas de double au loin.
+		"reperes": bool(spec.get("reperes", true)),
 		"rayon_lieu": inner_radius(float(size.get("width", 20.0)), float(size.get("depth", 20.0))),
 	}
 

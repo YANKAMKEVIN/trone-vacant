@@ -1,0 +1,85 @@
+{
+  "_doc": "Région des Savanes en volumes gris : un combat par direction, sur un palier plat, tous évitables. Hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {
+      "id": "reg_hyenes",
+      "rencontre": "ch5_hyenes_col",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          27.0,
+          82.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    },
+    {
+      "id": "reg_lanciers",
+      "rencontre": "ch5_falaises",
+      "regard_deg": 90.0,
+      "terrain": {
+        "centre": [
+          -97.0,
+          4.0
+        ],
+        "yaw_deg": 90.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    },
+    {
+      "id": "reg_borgne",
+      "rencontre": "ch5_la_borgne",
+      "regard_deg": 0.0,
+      "terrain": {
+        "centre": [
+          75.0,
+          40.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    },
+    {
+      "id": "reg_camp",
+      "rencontre": "ch5_camp",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          100.0,
+          -52.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    },
+    {
+      "id": "reg_abords",
+      "rencontre": "ch5_abords",
+      "regard_deg": 180.0,
+      "terrain": {
+        "centre": [
+          0.0,
+          -93.0
+        ],
+        "yaw_deg": 0.0,
+        "camera": {
+          "recul": 6.8,
+          "hauteur": 4.0
+        }
+      }
+    }
+  ]
+}

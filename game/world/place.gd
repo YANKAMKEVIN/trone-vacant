@@ -87,7 +87,7 @@ func _ready() -> void:
 	BakedLight.attach(layout, self, str(climate.get("moment", "")))
 	RoomReflections.attach(layout, self, outdoor)
 	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.
-	if layout.trail == null:
+	if not layout.has_relief():
 		ZonePatches.build(layout.data.get("zones_climat", []), self)
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
@@ -104,12 +104,12 @@ func _ready() -> void:
 	player.hero = state.party.chief
 	var start := state.position if state.position != Vector3.ZERO else layout.spawn
 	# Lieu tracé : Kamé arrive posé sur le sol (une scène donne seulement x et z).
-	if layout.trail != null:
+	if layout.has_relief():
 		start.y = layout.ground_y(start.x, start.z) + 0.02
 	player.position = start
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	player.swim.rules.set_zones(layout.data.get("zones", []),
-		layout.ground_y if layout.trail != null else Callable())
+		layout.ground_y if layout.has_relief() else Callable())
 	add_child(player)
 	if sky != null:
 		sky.follow(player)

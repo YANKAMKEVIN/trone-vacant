@@ -81,7 +81,7 @@ func do(id: String) -> bool:
 
 ## Hauteur du sol en (x, z) : relief du lieu tracé, sinon un rayon vers le bas (rebord, marche).
 func floor_at(at: Vector2) -> float:
-	if place.layout.trail != null:
+	if place.layout.has_relief():
 		return place.layout.ground_y(at.x, at.y) + 0.02
 	var space := place.get_world_3d().direct_space_state
 	var top := place.player.global_position.y + PROBE_UP

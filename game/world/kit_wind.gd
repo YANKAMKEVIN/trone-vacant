@@ -25,6 +25,9 @@ const SHAPES := {
 	"lampe_vent": {"largeur": 0.3, "rayon": 0.14, "hauteur": 1.5},
 }
 
+## Au-delà, les anneaux et les lampes ne font plus qu'un point à l'écran : on ne les dessine pas (m) [D].
+const DETAIL_REACH: float = 75.0
+
 static var _material: ShaderMaterial
 
 
@@ -40,6 +43,9 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		var straw := str(mesh.name).ends_with("paille")
 		if str(mesh.get_parent().name).begins_with("tourne_") and kind != "tour_voiles":
 			mesh.add_to_group(TrailDressing.DENSE_GROUP)
+			mesh.visibility_range_end = DETAIL_REACH
+		if kind == "lampe_vent":
+			mesh.visibility_range_end = DETAIL_REACH
 		mesh.material_override = straw_material(m.chaume) if straw else material()
 	var motion := WindMotion.new()
 	motion.name = "Vent"

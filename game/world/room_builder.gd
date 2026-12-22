@@ -25,7 +25,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var h := layout.size.y
 	var d := layout.size.z
 	# Lieu tracé : un terrain qui suit les voies (talus, ravins, montées) à la place du sol plat.
-	if layout.trail != null:
+	if layout.region != null:
+		RegionBuilder.build(layout.region, root, layout.data.get("blocs", []))
+	elif layout.trail != null:
 		TrailBuilder.build(layout, root, floor_material, surfaces)
 	else:
 		_box(root, "Sol", Vector3(w, 0.2, d), Vector3(0, -0.1, 0), floor_material, true)
@@ -54,8 +56,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	if not architecture.is_empty():
 		EkondoCourtyard.build(DataFile.load_dict(architecture), surfaces, root)
 	WallHangings.build(layout.data.get("hangings", []), root)
-	if layout.trail != null:
+	if layout.has_relief():
 		TrailBuilder.settle(layout, root)
+	if layout.trail != null:
 		TrailDressing.build(layout, root, surfaces)
 	SceneryScatter.build(layout, root)
 	Waterfalls.build(layout.data.get("cascades", []), root)

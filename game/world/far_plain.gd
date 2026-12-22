@@ -48,6 +48,8 @@ static func tree_spots(far: Dictionary, spec: Dictionary) -> PackedVector4Array:
 			break
 		var away := lerpf(float(reach[0]), float(reach[1]), pow(rng.randf(), 1.6))
 		var at := Vector2.UP.rotated(rng.randf() * TAU) * away
+		if away < float(far.get("rayon_lieu", 0.0)):
+			continue  # dans le lieu lui-même (région continue)
 		var size := rng.randf_range(float(tall[0]), float(tall[1]))
 		if FarLayout._value_noise(FarLayout.to_region(far, at) / 60.0, 91) < rng.randf_range(-0.6, 0.5):
 			continue

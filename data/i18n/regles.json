@@ -12,6 +12,7 @@
   "fichiers_exclus": [
     "i18n/*",
     "bot/*",
+    "regions/*",
     "deux_d/bot/*",
     "debug_start/*",
     "input/*",

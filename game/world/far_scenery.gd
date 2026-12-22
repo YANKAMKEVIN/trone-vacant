@@ -97,8 +97,9 @@ func _build() -> void:
 	if plain == null:
 		sea = _sea_mesh()
 	panorama = _panorama_mesh()
-	landmarks = FarLandmarks.create(self)
-	add_child(landmarks)
+	if bool(far.get("reperes", true)):
+		landmarks = FarLandmarks.create(self)
+		add_child(landmarks)
 
 
 ## Rideau d'un anneau : pour chaque échantillon, le haut (couleur de l'anneau voilée, neige

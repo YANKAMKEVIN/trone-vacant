@@ -1,0 +1,81 @@
+extends GutTest
+## Région continue des Hautes Savanes en volumes gris (tools/region/savanes.py) : relief lu d'avance,
+## chemins praticables, combats sur du plat, pont à hauteur, budget. Le parcours entier est joué par
+## le bot (`tools/bot.sh savanes_region --depart=savanes_region`).
+
+const PLACE: String = "savanes_region"
+## Au-delà, le corps du héros glisse (45°) ; on garde une marge.
+const MAX_SLOPE: float = 0.8
+
+
+func after_each() -> void:
+	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
+
+
+func _layout() -> RoomLayout:
+	return RoomLayout.load_place(PLACE)
+
+
+func test_map_is_read_and_rejects_a_broken_file() -> void:
+	var layout := _layout()
+	assert_not_null(layout.region)
+	assert_true(layout.has_relief())
+	assert_almost_eq(layout.region.half() * 2.0, layout.size.x, 0.01)
+	assert_almost_eq(layout.ground_y(0.0, 141.0), 24.0, 0.3, "le haut du col")
+	assert_null(RegionMap.from_data({"id": "vide", "cote": 3, "hauteurs": "", "matieres": ""}))
+	assert_push_error("Région illisible")
+
+
+func test_bot_path_is_never_too_steep() -> void:
+	var layout := _layout()
+	var route := BotRoute.load_route(PLACE)
+	for i in range(1, route.waypoints.size()):
+		var a := route.waypoints[i - 1]
+		var b := route.waypoints[i]
+		var count := maxi(1, ceili(a.distance_to(b)))
+		for k in count:
+			var p := a.lerp(b, float(k) / count)
+			var q := a.lerp(b, float(k + 1) / count)
+			# Le pont franchit le ravin : son tablier est contrôlé plus bas.
+			if absf(p.x - 75.5) < 12.0 and absf(p.y) < 3.0:
+				continue
+			var rise := absf(layout.ground_y(q.x, q.y) - layout.ground_y(p.x, p.y))
+			assert_lt(rise / maxf(p.distance_to(q), 0.01), MAX_SLOPE, "pente en %s" % p)
+
+
+func test_fights_stand_on_level_ground() -> void:
+	var layout := _layout()
+	for entry: Dictionary in DataFile.load_dict(EncounterField.PATH % PLACE).rencontres:
+		var at := Vector2(entry.terrain.centre[0], entry.terrain.centre[1])
+		for i in 12:
+			var edge := at + Vector2.RIGHT.rotated(TAU * i / 12.0) * 5.0
+			assert_almost_eq(layout.ground_y(edge.x, edge.y), layout.ground_y(at.x, at.y), 0.25, str(entry.id))
+
+
+## Trouvé par le bot : le tablier s'était posé au fond du ravin, puis un rebord arrêtait le héros.
+func test_bridge_spans_the_ravine_level_with_its_banks() -> void:
+	var layout := _layout()
+	var deck: Dictionary = layout.data.blocs.filter(func(b: Dictionary) -> bool: return b.id == "pont")[0]
+	var top := float(deck.position[1]) + float(deck.taille[2])
+	assert_true(bool(deck.absolu))
+	assert_lt(layout.ground_y(75.0, 0.0), top - 3.0, "le vide est dessous")
+	for x: float in [64.5, 86.5]:
+		assert_almost_eq(layout.ground_y(x, 0.0), top, 0.08, "berge en x = %s" % x)
+
+
+func test_region_keeps_its_budget() -> void:
+	var budget := PerfBudget.load_default()
+	for tier: String in ["moyen", "haut"]:
+		Graphics.apply(tier)
+		var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/savanes_region.json"))
+		var place := Place.create(state)
+		add_child_autofree(place)
+		await wait_physics_frames(6)
+		Graphics.apply_to_scene(place)
+		# Vue depuis cinq endroits : le col, la place, le pont, le sommet du Vent, le Grand Grenier.
+		for spot: Vector2 in [Vector2(0, 141), Vector2(0, 10), Vector2(75, 0), Vector2(-131, -12), Vector2(0, -93)]:
+			var eye := Vector3(spot.x, place.layout.ground_y(spot.x, spot.y) + 3.0, spot.y)
+			var stats := SceneStats.collect(place, eye)
+			gut.p("%s %s : %s" % [tier, spot, stats])
+			assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s %s" % [tier, spot])
+		place.free()
