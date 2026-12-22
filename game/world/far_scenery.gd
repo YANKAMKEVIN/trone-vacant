@@ -24,12 +24,16 @@ const SEA_SECTORS: int = 48
 var far: Dictionary = {}
 var haze: Color = Color(0.7, 0.75, 0.8)
 var light: Color = Color.WHITE
+## Densité du brouillard du moment : la plaine se voile comme le lieu à son pied.
+var haze_density: float = 0.004
 var moment: String = "jour"
 var rings: Array[MeshInstance3D] = []
 var sea: MeshInstance3D
 ## Support du panorama : suit la caméra ; le cylindre y est décalé en hauteur.
 var panorama: Node3D
 var landmarks: FarLandmarks
+## Plaine en relief ([FarPlain]) d'une région sans mer de nuages ; null sinon.
+var plain: Node3D
 
 
 ## Lointain du lieu [param place_data] sous le ciel [param profile] ; null sans lointain.
@@ -49,6 +53,7 @@ static func create(place_data: Dictionary, profile: Dictionary) -> FarScenery:
 func apply_profile(profile: Dictionary) -> void:
 	var spec: Dictionary = far.region.get("lumiere", {})
 	haze = profile.get("brouillard_couleur", haze)
+	haze_density = float(profile.get("brouillard_densite", haze_density))
 	moment = String(profile.get("moment", "jour"))
 	var ambient: Color = profile.get("ambiance", Color.GRAY)
 	var sun: Color = profile.get("soleil_couleur", Color.WHITE)
@@ -87,7 +92,10 @@ func _process(_delta: float) -> void:
 func _build() -> void:
 	for ring: Dictionary in far.region.get("anneaux", []):
 		rings.append(_ring_mesh(ring))
-	sea = _sea_mesh()
+	# Une région de plaine montre son sol jusqu'à l'horizon à la place de la mer de nuages.
+	plain = FarPlain.build(self)
+	if plain == null:
+		sea = _sea_mesh()
 	panorama = _panorama_mesh()
 	landmarks = FarLandmarks.create(self)
 	add_child(landmarks)

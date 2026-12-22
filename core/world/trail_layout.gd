@@ -43,6 +43,8 @@ var bornes: bool = true
 var nages: Array[Dictionary] = []
 ## Hautes herbes : {id, centre: Vector2, rayon}.
 var herbes: Array[Dictionary] = []
+## Passes qui adoucissent le sol entre les paliers de hauteurs différentes (0 : aucune).
+var lissage: int = 0
 var data: Dictionary = {}
 
 
@@ -75,6 +77,7 @@ static func from_data(source: Dictionary) -> TrailLayout:
 		trail.talus[key] = float(slope.get(key, trail.talus[key]))
 	trail.marge = float(source.get("marge", trail.marge))
 	trail.bornes = bool(source.get("bornes", true))
+	trail.lissage = int(source.get("lissage", 0))
 	return trail
 
 

@@ -1,6 +1,10 @@
 # État du projet
 
-_Mis à jour le 2026-12-21._
+_Mis à jour le 2026-12-22._
+
+## Vitrine 3D Kélenga — branche `claude/kelenga-vitrine` (22/12)
+
+Une scène 3D au plus haut niveau avant de décider de la suite de la 3D : plan, [D] et limites dans `docs/tech/vitrine_kelenga.md`. **Étape 1 faite** (relief, terre battue, prairie, plaine et tables rocheuses, Grand Grenier au loin). Lumière cuite de Kélenga retirée jusqu'à l'étape 3. Fluidité non mesurée. **À juger par Kevin** avant l'étape 2 ; pas de fusion d'ici là.
 
 ## Bande-annonce Play Store — branche `claude/boutique-bande-annonce` (21/12, fin du point 49)
 

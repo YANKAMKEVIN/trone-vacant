@@ -74,8 +74,18 @@ static func relief(region: Dictionary, p: Vector2) -> float:
 	var h := float(spec.get("fond", 0.0)) + float(spec.get("bosses", 0.0)) * bumps
 	for massif: Dictionary in spec.get("massifs", []):
 		var d := p.distance_to(_vec2(massif.centre)) / maxf(float(massif.rayon), 1.0)
-		h += float(massif.hauteur) * exp(-d * d)
+		if String(massif.get("forme", "")) == "table":
+			h += float(massif.hauteur) * _table(d, p, seed)
+		else:
+			h += float(massif.hauteur) * exp(-d * d)
 	return h
+
+
+## Table rocheuse (« forme » : « table ») : sommet plat, falaise, puis un éboulis en pente douce.
+## [param d] : distance au centre en rayons ; le bord ondule pour ne pas faire un cylindre.
+static func _table(d: float, p: Vector2, seed: int) -> float:
+	var edge := d + 0.16 * _value_noise(p / 45.0, seed + 53)
+	return 0.72 * (1.0 - smoothstep(0.78, 0.98, edge)) + 0.28 * (1.0 - smoothstep(0.7, 1.7, edge))
 
 
 ## Brume de distance du lointain, entre 0 (net) et 1 (couleur du brouillard).
@@ -174,7 +184,8 @@ static func distant_buildings(far: Dictionary) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for group: Dictionary in far.region.get("reperes_lieux", []):
 		var local := to_local(far, _vec2(group.centre))
-		if far.get("lieu", "") == group.get("surfaces_de", ""):
+		# « distinct » : le groupe emprunte les matières du lieu, mais n'est pas le lieu.
+		if far.get("lieu", "") == group.get("surfaces_de", "") and not bool(group.get("distinct", false)):
 			continue
 		if local.length() < float(far.rayon_lieu) + float(group.get("distance_min", 10.0)):
 			continue

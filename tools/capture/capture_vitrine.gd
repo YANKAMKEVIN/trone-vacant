@@ -1,0 +1,56 @@
+extends SceneTree
+## Vues fixes d'un lieu vitrine, reprises à chaque étape du lot pour comparer avant et après.
+## Usage : godot --path . -s tools/capture/capture_vitrine.gd -- <lieu> <étiquette> [moment] [vue…]
+## Résultat : build/captures/vitrine_<lieu>_<vue>_<étiquette>.png. Interface masquée.
+
+## Par lieu et par vue : œil puis cible, [x, hauteur au-dessus du sol, z].
+const VIEWS: Dictionary = {
+	"kelenga": {
+		"arrivee": [[1.4, 2.7, 22.6], [-0.8, 2.2, 0.0]],
+		"place": [[9.5, 2.0, 9.0], [-3.0, 2.2, -6.0]],
+		"ruelle": [[-7.0, 1.9, 13.5], [-14.0, 1.6, -4.0]],
+		"belvedere": [[24.0, 11.0, 25.0], [-5.0, 0.0, -8.0]],
+	},
+}
+
+
+func _init() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	DirAccess.make_dir_recursive_absolute("res://build/captures")
+	var args := OS.get_cmdline_user_args()
+	var place_id := args[0]
+	var label := args[1]
+	var state := GameState.new()
+	state.place = place_id
+	state.moment = args[2] if args.size() > 2 else "soir"
+	state.flags = {"prologue.fini": true}
+	var graphics: Node = root.get_node("Graphics")
+	graphics.apply("haut")
+	var place: Node = load("res://game/world/place.gd").create(state)
+	root.add_child(place)
+	graphics.apply_to_scene(place)
+	for i in 20:
+		await process_frame
+	for layer in place.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
+	var camera := Camera3D.new()
+	camera.fov = 50.0
+	place.add_child(camera)
+	var views: Dictionary = VIEWS[place_id]
+	for view: String in views:
+		if args.size() > 3 and not view in args.slice(3):
+			continue
+		var eye: Array = views[view][0]
+		var aim: Array = views[view][1]
+		camera.global_position = Vector3(eye[0], eye[1] + place.layout.ground_y(eye[0], eye[2]), eye[2])
+		camera.look_at(Vector3(aim[0], aim[1] + place.layout.ground_y(aim[0], aim[2]), aim[2]))
+		camera.make_current()
+		for i in 6:
+			await process_frame
+		var path := "res://build/captures/vitrine_%s_%s_%s.png" % [place_id, view, label]
+		root.get_viewport().get_texture().get_image().save_png(path)
+		print("Capture : ", path)
+	quit()

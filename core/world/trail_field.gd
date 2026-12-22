@@ -40,6 +40,7 @@ static func build(trail: TrailLayout, size: Vector2) -> TrailField:
 	field._noise.frequency = 0.09
 	field._rasterize()
 	field._fill_far()
+	field._blend_levels()
 	field._mark_swim()
 	field._shape()
 	field._open_swim()
@@ -172,6 +173,19 @@ func _fill_far() -> void:
 				f[n] = maxf(f[k], REACH)
 				_base[n] = _base[k]
 				queue.append(n)
+
+
+## Entre des paliers de hauteurs différentes, le sol passe de l'un à l'autre en pente douce au lieu
+## d'une marche à mi-chemin : les cases praticables sont fixes, les autres prennent la moyenne de
+## leurs voisines ([member TrailLayout.lissage] fois).
+func _blend_levels() -> void:
+	for turn in trail.lissage:
+		for row in range(1, rows - 1):
+			for column in range(1, columns - 1):
+				var k := index(column, row)
+				if f[k] > 0.0:
+					_base[k] = (_base[k - 1] + _base[k + 1] + _base[k - columns]
+						+ _base[k + columns]) * 0.25
 
 
 ## Hauteurs : la voie dedans ; dehors, le talus monte avec la distance et ondule ; les ravins

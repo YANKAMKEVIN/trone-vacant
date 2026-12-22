@@ -1,0 +1,321 @@
+{
+  "_doc": "Le lointain des Hautes Savanes (lot vitrine Kélenga, étape 1). Même format que monts_voiles.json, avec une « plaine » à la place de la mer de nuages : relief de la région dessiné en vrai jusqu'à l'horizon (game/world/far_plain.gd), couleurs herbe, terre, verdure (taches) et roche (falaises), texture de grain près du lieu, arbres (acacias parasols : nombre, rayon [min, max] autour du lieu, taille). Un massif de forme « table » est une table rocheuse à falaises. mer_nuages : niveau caché sous la plaine où plonge le bord du lieu. Altitude 0 = seuil de Kélenga. Valeurs [D]. voile.fond : couleur de la brume au loin, par moment.",
+  "region": "hautes_savanes",
+  "relief": {
+    "fond": -8.5,
+    "bosses": 3.2,
+    "echelle_bosses": 95.0,
+    "graine": 23,
+    "massifs": [
+      {
+        "id": "butte_grenier",
+        "centre": [
+          -62,
+          -150
+        ],
+        "rayon": 46,
+        "hauteur": 17,
+        "forme": "table"
+      },
+      {
+        "id": "table_nord_ouest",
+        "centre": [
+          -430,
+          -700
+        ],
+        "rayon": 170,
+        "hauteur": 88,
+        "forme": "table"
+      },
+      {
+        "id": "table_nord",
+        "centre": [
+          170,
+          -900
+        ],
+        "rayon": 150,
+        "hauteur": 84,
+        "forme": "table"
+      },
+      {
+        "id": "aiguille_nord",
+        "centre": [
+          400,
+          -820
+        ],
+        "rayon": 52,
+        "hauteur": 100,
+        "forme": "table"
+      },
+      {
+        "id": "table_est",
+        "centre": [
+          820,
+          -160
+        ],
+        "rayon": 190,
+        "hauteur": 84,
+        "forme": "table"
+      },
+      {
+        "id": "table_ouest",
+        "centre": [
+          -830,
+          80
+        ],
+        "rayon": 210,
+        "hauteur": 80,
+        "forme": "table"
+      },
+      {
+        "id": "table_sud",
+        "centre": [
+          220,
+          900
+        ],
+        "rayon": 220,
+        "hauteur": 78,
+        "forme": "table"
+      },
+      {
+        "id": "collines_nord",
+        "centre": [
+          -40,
+          -1050
+        ],
+        "rayon": 420,
+        "hauteur": 90
+      },
+      {
+        "id": "collines_est",
+        "centre": [
+          1000,
+          300
+        ],
+        "rayon": 380,
+        "hauteur": 80
+      },
+      {
+        "id": "collines_ouest",
+        "centre": [
+          -1050,
+          -350
+        ],
+        "rayon": 380,
+        "hauteur": 85
+      },
+      {
+        "id": "collines_sud",
+        "centre": [
+          -300,
+          1100
+        ],
+        "rayon": 420,
+        "hauteur": 80
+      }
+    ]
+  },
+  "anneaux": [],
+  "voile": {
+    "portee": 500.0,
+    "min": 0.1,
+    "max": 0.62,
+    "fond": {
+      "matin": "#b98f86",
+      "jour": "#c2a37a",
+      "soir": "#8c4a4e",
+      "nuit": "#1a2344"
+    }
+  },
+  "lumiere": {
+    "ambiance": 0.9,
+    "soleil": 0.35,
+    "moments": {
+      "nuit": 0.7
+    }
+  },
+  "mer_nuages": {
+    "altitude": -12.0,
+    "rayon": 1400.0
+  },
+  "plaine": {
+    "rayon": 1700.0,
+    "herbe": "#c79a4e",
+    "terre": "#a8623c",
+    "verdure": "#8a8a40",
+    "roche": "#a2583a",
+    "texture": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
+    "arbres": {
+      "nombre": 240,
+      "rayon": [
+        52.0,
+        620.0
+      ],
+      "taille": [
+        4.5,
+        8.5
+      ],
+      "feuillage": "#7d8a3e",
+      "tronc": "#4a3426",
+      "graine": 4
+    }
+  },
+  "reperes_lieux": [
+    {
+      "id": "grand_grenier",
+      "centre": [
+        -62,
+        -150
+      ],
+      "altitude": 8.0,
+      "distance_min": 30,
+      "surfaces_de": "kelenga",
+      "eperon": {
+        "rayon_haut": 27,
+        "rayon_bas": 34,
+        "profondeur": 5,
+        "couleur": "#8a4a30",
+        "couleur_haut": "#b98a4c"
+      },
+      "batisses": [
+        {
+          "id": "tour",
+          "type": "maison",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "yaw_deg": 8,
+          "taille": [
+            11,
+            11,
+            25
+          ]
+        },
+        {
+          "id": "corps_o",
+          "type": "maison",
+          "position": [
+            -12,
+            0,
+            2
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            9,
+            8,
+            11
+          ]
+        },
+        {
+          "id": "corps_e",
+          "type": "maison",
+          "position": [
+            12,
+            0,
+            1
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            9,
+            8,
+            13
+          ]
+        },
+        {
+          "id": "silo_1",
+          "type": "maison",
+          "position": [
+            -7,
+            0,
+            12
+          ],
+          "yaw_deg": 20,
+          "taille": [
+            4,
+            4,
+            7
+          ]
+        },
+        {
+          "id": "silo_2",
+          "type": "maison",
+          "position": [
+            7,
+            0,
+            13
+          ],
+          "yaw_deg": -15,
+          "taille": [
+            4,
+            4,
+            7
+          ]
+        },
+        {
+          "id": "mur",
+          "type": "muret",
+          "position": [
+            0,
+            0,
+            19
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            34,
+            1.2,
+            3.6
+          ]
+        }
+      ],
+      "fenetres": {
+        "couleur": "#ffb35c",
+        "moments": [
+          "soir",
+          "nuit"
+        ]
+      },
+      "distinct": true
+    }
+  ],
+  "pied_brume": 10.0,
+  "bords": {
+    "anneaux_levre": 5,
+    "sol": {
+      "albedo": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
+      "tile_m": 3.2,
+      "roughness": 0.96,
+      "tint": "d8b070"
+    },
+    "anneaux": [
+      {
+        "ecart": 0.0,
+        "hauteur": -0.04
+      },
+      {
+        "ecart": 7.0,
+        "bruit": 3.0,
+        "hauteur": -1.3,
+        "bruit_hauteur": 0.5
+      },
+      {
+        "ecart": 9.0,
+        "bruit": 4.0,
+        "hauteur": -2.8,
+        "bruit_hauteur": 0.7
+      },
+      {
+        "ecart": 10.0,
+        "bruit": 5.0,
+        "hauteur": -4.6,
+        "bruit_hauteur": 0.8
+      },
+      {
+        "ecart": 12.0,
+        "bruit": 5.0,
+        "mer": -2.0
+      }
+    ]
+  }
+}

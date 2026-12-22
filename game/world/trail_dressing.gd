@@ -36,9 +36,14 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> voi
 		Color(str(palette.get("herbe_pointe", GRASS_TIP))))
 	var tuft := tuft_mesh()
 	holder.add_child(_tall_grass(layout, tuft, material))
-	var edges := _edge_tufts(layout, tuft, material)
-	edges.add_to_group(DENSE_GROUP)
-	holder.add_child(edges)
+	var meadow := Meadow.build(layout)
+	if meadow != null:
+		meadow.add_to_group(DENSE_GROUP)
+		holder.add_child(meadow)
+	else:
+		var edges := _edge_tufts(layout, tuft, material)
+		edges.add_to_group(DENSE_GROUP)
+		holder.add_child(edges)
 	var border := Node3D.new()
 	border.name = "Bordure"
 	holder.add_child(border)

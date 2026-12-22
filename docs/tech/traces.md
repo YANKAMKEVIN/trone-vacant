@@ -78,6 +78,9 @@ des allers-retours vides (chaque détour paie), des combats en pente.
   Kamé à l'arrivée) prend la hauteur du terrain : dans les données, `y` reste une hauteur
   au-dessus du sol.
 
+- **`lissage`** (passes), **`usure`** (terre battue peinte), **`prairie`** (touffes) : village en relief
+  sans bornes, voir `docs/tech/vitrine_kelenga.md`.
+
 ## Le code
 
 | Couche | Fichier | Rôle |

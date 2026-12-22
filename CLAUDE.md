@@ -39,6 +39,7 @@ décision de game design non documentée → la lui poser, ne pas l'inventer.
 - `docs/design/carte-royaume.md` — carte du royaume (validée) : régions, rives, routes ; données `data/monde/carte.json`.
 - `docs/tech/decors-en-profondeur.md` — méthode de composition et de revue des décors en couches, réutilisable entre les scènes ; module `ForestLayers`, échecs et limites documentés.
 - `docs/tech/lointain.md` — le lointain autour des lieux en plein air (voie C) : relief de région, anneaux, repère, panorama.
+- `docs/tech/vitrine_kelenga.md` — vitrine 3D : Kélenga au soir puis la salle du trône ; étapes, terrain usé, prairie, plaine.
 - `docs/tech/ciel.md` — le ciel peint des lieux en plein air : une peinture par région et moment, accord avec la lumière, nuages qui dérivent, lune.
 - `docs/tech/traces.md` — tracé des routes d'un lieu en plein air (voies, paliers, détours, hautes herbes, trouvailles) : méthode et outils.
 - `docs/tech/lumiere.md` — lumière indirecte cuite (LightmapGI, `tools/cuire_lumiere.sh`) et matières en relief (`tools/assets/relief.py`).
