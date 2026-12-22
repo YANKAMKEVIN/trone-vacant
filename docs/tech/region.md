@@ -17,8 +17,8 @@ Essayer : `--depart=savanes_region` ; bot : `tools/bot.sh savanes_region --depar
 (BOT_TIMEOUT=560). Vues : `capture_vitrine.gd -- savanes_region <étiquette> soir`.
 
 **Trois finesses par pièce** : `_haut` (S24, de près), sans suffixe (S21, de près), `_loin` (tous, au-delà de
-48 m ; 95 m pour le Grand Grenier) : un seul maillage immobile, sans ombre. Du col, la région entière coûte moins
-qu'avec les volumes gris (haut : 1,36 M → moins de 0,6 M de triangles). Un ennemi posté ne se dessine plus au-delà
+48 m ; 95 m pour le Grand Grenier ; 35 % plus tôt sous le niveau haut) : un seul maillage immobile, sans ombre. Du col, la région entière coûte moins
+qu'avec les volumes gris (haut : 1,36 M → 0,36 M de triangles). Un ennemi posté ne se dessine plus au-delà
 de 120 m. Un bloc `cache` est une collision seule (l'enceinte ronde).
 
 **Règles tirées du premier essai** : pente ≤ 0,8 sur tout chemin ; un rebord de 10 cm arrête le héros ; un

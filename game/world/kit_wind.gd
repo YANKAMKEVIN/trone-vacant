@@ -59,6 +59,8 @@ const DETAIL_REACH: float = 75.0
 
 ## Distance où une pièce passe à sa version lointaine (m) [D].
 const FAR_REACH := {"autres": 48.0, "lampe_vent": 30.0, "grand_grenier": 95.0, "enceinte_vent": 60.0}
+## Part de ces distances sous le niveau haut (S21 : ses modèles proches sont déjà simples) [D].
+const FAR_SHARE_LIGHT: float = 0.65
 
 static var _material: ShaderMaterial
 
@@ -140,11 +142,12 @@ static func straw_material(thatch: StandardMaterial3D) -> StandardMaterial3D:
 ## Dans une région, remplace chaque pièce par sa version `_loin` (un seul maillage, immobile) au-delà de
 ## [constant FAR_REACH] : le détail reste entier de près et ne coûte rien à 200 m.
 static func add_far(houses: Node3D) -> void:
+	var share := 1.0 if Graphics.model_detail() == ModelVariants.HIGH else FAR_SHARE_LIGHT
 	for body in houses.get_children():
 		var kind := str(body.get_meta("kind", ""))
 		if not kind in TYPES:
 			continue
-		var reach := float(FAR_REACH.get(kind, FAR_REACH.autres))
+		var reach := float(FAR_REACH.get(kind, FAR_REACH.autres)) * share
 		for node in body.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			if mesh.visibility_range_end <= 0.0 or mesh.visibility_range_end > reach:

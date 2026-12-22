@@ -66,7 +66,7 @@ func test_bridge_spans_the_ravine_level_with_its_banks() -> void:
 ## Décor modelé : plus de volume gris visible, et chaque pièce a sa version lointaine.
 func test_every_piece_is_modelled_and_has_a_far_version() -> void:
 	var layout := _layout()
-	var grey := layout.data.blocs.filter(func(b: Dictionary) -> bool: return not bool(b.get("cache", false)))
+	var grey: Array = layout.data.blocs.filter(func(b: Dictionary) -> bool: return not bool(b.get("cache", false)))
 	assert_eq(grey.map(func(b: Dictionary) -> String: return b.id), ["bouche_caves"], "l'entrée des caves, un trou noir")
 	for kind in KitWind.TYPES:
 		assert_true(ResourceLoader.exists(KitWind.DIR % (kind + "_loin")), kind)

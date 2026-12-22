@@ -189,7 +189,7 @@ def outside():
     # Repères : stèle du champ de bataille, pierre du sommet, bornes de lumière sur les routes.
     pieces.append({"id": "stele_roi", "type": "pierre_rois", "position": [-103, 0, 7], "yaw_deg": 70, "taille": [1.9, .9, 4.2]})
     pieces.append({"id": "pierre_vent", "type": "pierre_rois", "position": [-136, 0, -14], "yaw_deg": 80, "taille": [2.5, 1.2, 5.6]})
-    for i, (x, z) in enumerate([(-6, 134), (-34, 105), (22, 91), (8, 60), (-60, 0), (-86, 24), (-101, -20), (-120, -38),
+    for i, (x, z) in enumerate([(-6, 134), (-34, 105), (22, 91), (8, 60), (-60, 0), (-86, 24), (-99.5, -21), (-120, -38),
                                 (58, 1), (92, 6), (118, -10), (108, -38), (-6, -57), (4, -82)]):
         pieces.append({"id": f"borne_{i}", "type": "lampe_vent", "position": [x, 0, z], "yaw_deg": 0, "taille": [.3, .3, 1.8]})
     for i, (x, z, w, h) in enumerate([(-58, 62, 5, 4), (46, 40, 4, 3), (-70, -70, 6, 5), (52, -64, 4, 4), (130, 40, 6, 6), (-40, 78, 5, 5)]):

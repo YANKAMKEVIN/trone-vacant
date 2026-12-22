@@ -999,9 +999,9 @@
    "id": "borne_6",
    "type": "lampe_vent",
    "position": [
-    -101,
+    -99.5,
     0,
-    -20
+    -21
    ],
    "yaw_deg": 0,
    "taille": [
