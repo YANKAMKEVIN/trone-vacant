@@ -106,13 +106,15 @@ static func _blocks(blocks: Array, map: RegionMap, root: Node3D) -> void:
 			at.y += map.height_at(Vector2(at.x, at.z))
 		at.y += size.y / 2.0
 		var turn := Basis(Vector3.UP, deg_to_rad(float(spec.get("yaw_deg", 0.0))))
-		var color := str(spec.get("couleur", "9a948c"))
-		if not tools.has(color):
-			tools[color] = SurfaceTool.new()
-			(tools[color] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
-		var box := BoxMesh.new()
-		box.size = size
-		(tools[color] as SurfaceTool).append_from(box, 0, Transform3D(turn, at))
+		# `cache` : une collision seule, sous une pièce modelée qui n'en porte pas ([KitWind]).
+		if not bool(spec.get("cache", false)):
+			var color := str(spec.get("couleur", "9a948c"))
+			if not tools.has(color):
+				tools[color] = SurfaceTool.new()
+				(tools[color] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+			var box := BoxMesh.new()
+			box.size = size
+			(tools[color] as SurfaceTool).append_from(box, 0, Transform3D(turn, at))
 		if not bool(spec.get("solide", true)):
 			continue
 		var body := StaticBody3D.new()

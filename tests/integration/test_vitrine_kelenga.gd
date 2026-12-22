@@ -198,8 +198,14 @@ func test_wind_pieces_live_and_can_go_dark() -> void:
 	var root := KitBuildings.build(specs, {}, parent, false)
 	assert_eq(root.get_child_count(), KitWind.TYPES.size())
 	for body in root.get_children():
-		assert_eq(body.find_children("*", "CollisionShape3D", true, false).size(), 1, str(body.name))
+		var kind := str(body.get_meta("kind"))
+		var solids := body.find_children("*", "CollisionShape3D", true, false).size()
+		# L'enceinte est ronde : ses collisions sont les boîtes cachées du lieu.
+		assert_eq(solids > 0, kind != "enceinte_vent", str(body.name))
 		var motion := body.get_node("Vent") as WindMotion
+		var still := ["enceinte_vent", "etal_grains", "etal_tissus", "acacia", "tente", "pierre_rois", "chaos_roche"]
+		if kind in still:
+			continue
 		assert_gt(motion.spinners.size(), 0, "%s a un anneau qui tourne" % body.name)
 		var ring := motion.spinners[0].node as Node3D
 		motion.advance(0.0)

@@ -51,6 +51,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	GroundPatches.build(layout.data.get("zones", []), surfaces, root)
 	PropPlacer.build(layout.data.get("props", []), root)
 	var houses := KitBuildings.build(layout.data.get("batisses", []), surfaces, root, _has_bake(layout.data))
+	if layout.region != null:
+		KitWind.add_far(houses)
 	FootingDetail.build(layout, houses, root, surfaces)
 	var architecture := str(layout.data.get("architecture", ""))
 	if not architecture.is_empty():

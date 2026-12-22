@@ -216,5 +216,5 @@ static func settle(layout: RoomLayout, root: Node3D) -> void:
 			continue
 		for child in holder.get_children():
 			var node := child as Node3D
-			if node != null:
+			if node != null and not node.has_meta("absolu"):
 				node.position.y += layout.ground_y(node.position.x, node.position.z)

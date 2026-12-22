@@ -42,7 +42,7 @@ static func build(layout: RoomLayout, batisses: Node3D, root: Node3D, surfaces: 
 		node.add_child(_shadow_instance(contacts, spec))
 	if not pebbles.is_empty():
 		var materials := KitBuildings.materials_for(surfaces)
-		node.add_child(_pebble_instance(pebbles, materials.roche))
+		node.add_child(_pebble_instance(pebbles, materials.roche, layout.region != null))
 	node.add_to_group(TrailDressing.DENSE_GROUP)
 	return node
 
@@ -90,8 +90,14 @@ static func _shadow_instance(transforms: Array[Transform3D], spec: Dictionary) -
 	return _multimesh("OmbreContact", quad, transforms)
 
 
-static func _pebble_instance(transforms: Array[Transform3D], material: Material) -> MultiMeshInstance3D:
-	var mesh := KitShapes.rock(Vector3.ONE, 7)
+## Dans une région ([param plain]), les cailloux sont partout à la fois : une forme de 30 triangles.
+static func _pebble_instance(transforms: Array[Transform3D], material: Material, plain: bool) -> MultiMeshInstance3D:
+	var mesh: Mesh = KitShapes.rock(Vector3.ONE, 7)
+	if plain:
+		var ball := SphereMesh.new()
+		ball.radial_segments = 5
+		ball.rings = 2
+		mesh = ball
 	mesh.surface_set_material(0, material)
 	return _multimesh("Cailloux", mesh, transforms)
 

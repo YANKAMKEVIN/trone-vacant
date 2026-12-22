@@ -92,6 +92,9 @@ static func place(spec: Dictionary, materials: Dictionary,
 	if not kind in KitVillage.LIGHT and not kind in KitWind.LIGHT:
 		body.set_meta("size", size)
 	body.set_meta("kind", kind)
+	# `absolu` : un pont garde sa propre hauteur au lieu de descendre au fond du ravin.
+	if bool(spec.get("absolu", false)):
+		body.set_meta("absolu", true)
 	return body
 
 

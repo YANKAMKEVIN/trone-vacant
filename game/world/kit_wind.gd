@@ -6,27 +6,59 @@ extends RefCounted
 ## - `case_fleur` : case de terre dont le toit s'ouvre autour d'un cristal ;
 ## - `grenier_vent` : grenier porté par le vent au-dessus de son socle ;
 ## - `tour_voiles` : tour à trois étages de voiles, repère visible de loin ;
-## - `lampe_vent` : lampe de chemin au cristal suspendu.
+## - `lampe_vent` : lampe de chemin au cristal suspendu ;
+## - `porte_vent`, `enceinte_vent` (un quart de cercle), `etal_grains`, `etal_tissus`, `puits_vent` ;
+## - `pont_vent` : pont de 23 m, le dessus du tablier à la hauteur donnée (champ `absolu`) ;
+## - `grand_grenier` : citadelle de 42 × 38 m et son enceinte ;
+## - hors des murs (`tools/blender/brousse.py`) : `acacia`, `tour_guet`, `tente`, `pierre_rois`,
+##   `four_vent`, `chaos_roche`.
 ##
 ## `taille` = [largeur, profondeur, hauteur] : seule la largeur compte, la pièce garde ses
 ## proportions. Les nœuds mobiles vivent par [WindMotion].
 
-const TYPES: PackedStringArray = ["case_fleur", "grenier_vent", "tour_voiles", "lampe_vent"]
+const TYPES: PackedStringArray = ["case_fleur", "grenier_vent", "tour_voiles", "lampe_vent", "porte_vent",
+	"enceinte_vent", "etal_grains", "etal_tissus", "puits_vent", "pont_vent", "grand_grenier",
+	"acacia", "tour_guet", "tente", "pierre_rois", "four_vent", "chaos_roche"]
 ## Objets sans ombre de contact ni cailloux au pied ([FootingDetail]).
-const LIGHT: PackedStringArray = ["lampe_vent"]
+const LIGHT: PackedStringArray = ["lampe_vent", "porte_vent", "enceinte_vent", "pont_vent", "grand_grenier",
+	"acacia"]
+## Repères : leurs parties mobiles se voient et bougent de loin (m) [D].
+const LANDMARKS := {"tour_voiles": 60.0, "grand_grenier": 160.0}
 const DIR: String = "res://assets/decor/savanes/%s.glb"
 const SHADER: Shader = preload("res://game/world/wind_kit.gdshader")
 const GRAIN: String = "res://assets/decor/chapitre1/textures/monts_terre.jpg"
-## Largeur au sol de chaque pièce telle que modelée (m), et rayon et hauteur de sa collision.
+## Largeur au sol de chaque pièce telle que modelée (m) et sa collision : un cylindre (rayon, hauteur), des
+## boîtes [x, y du bas, z, largeur, hauteur, profondeur], ou les deux ; rien si le lieu s'en charge.
 const SHAPES := {
 	"case_fleur": {"largeur": 5.5, "rayon": 2.75, "hauteur": 2.8},
 	"grenier_vent": {"largeur": 3.0, "rayon": 1.5, "hauteur": 2.4},
 	"tour_voiles": {"largeur": 3.0, "rayon": 1.4, "hauteur": 6.0},
 	"lampe_vent": {"largeur": 0.3, "rayon": 0.14, "hauteur": 1.5},
+	"porte_vent": {"largeur": 10.0, "boites": [[-3.75, 0, 0, 2.3, 5, 2.1], [3.75, 0, 0, 2.3, 5, 2.1]]},
+	"enceinte_vent": {"largeur": 83.0},
+	"etal_grains": {"largeur": 3.9, "boites": [[0, 0, 0.35, 3.7, 1.1, 1.6]]},
+	"etal_tissus": {"largeur": 3.9, "boites": [[0, 0, 0.35, 3.7, 1.1, 1.6]]},
+	"puits_vent": {"largeur": 2.6, "rayon": 1.5, "hauteur": 1.4},
+	"pont_vent": {"largeur": 23.0, "boites": [[0, -0.4, 0, 23, 0.4, 3.6],
+		[0, 0, 1.85, 19.4, 1.0, 0.15], [0, 0, -1.85, 19.4, 1.0, 0.15], [-11.2, -1, 2.25, 1.2, 2, 1.0],
+		[-11.2, -1, -2.25, 1.2, 2, 1.0], [11.2, -1, 2.25, 1.2, 2, 1.0], [11.2, -1, -2.25, 1.2, 2, 1.0]]},
+	"acacia": {"largeur": 7.0, "rayon": 0.4, "hauteur": 3.0},
+	"tour_guet": {"largeur": 3.8, "rayon": 1.75, "hauteur": 9.0},
+	"tente": {"largeur": 3.4, "boites": [[0, 0, 0, 2.6, 1.7, 3.6]]},
+	"pierre_rois": {"largeur": 1.9, "rayon": 0.9, "hauteur": 4.0},
+	"four_vent": {"largeur": 2.8, "rayon": 1.5, "hauteur": 2.0},
+	"chaos_roche": {"largeur": 5.0, "rayon": 1.9, "hauteur": 2.2},
+	"grand_grenier": {"largeur": 42.0, "boites": [[0, 0, -19, 42.5, 7, 1.9], [-20.5, 0, 0, 1.9, 7, 38],
+		[20.5, 0, 0, 1.9, 7, 38], [-12.85, 0, 19, 15.3, 7, 1.9], [12.85, 0, 19, 15.3, 7, 1.9],
+		[-5.2, 0, 19, 2.6, 7, 2.6], [5.2, 0, 19, 2.6, 7, 2.6]],
+		"cylindres": [[0, -5, 7.4, 20], [-11.8, -9.5, 3.4, 12], [11.8, -9.5, 3.4, 13]]},
 }
 
 ## Au-delà, les anneaux et les lampes ne font plus qu'un point à l'écran : on ne les dessine pas (m) [D].
 const DETAIL_REACH: float = 75.0
+
+## Distance où une pièce passe à sa version lointaine (m) [D].
+const FAR_REACH := {"autres": 48.0, "lampe_vent": 30.0, "grand_grenier": 95.0, "enceinte_vent": 60.0}
 
 static var _material: ShaderMaterial
 
@@ -43,19 +75,41 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		var straw := str(mesh.name).ends_with("paille")
 		if str(mesh.get_parent().name).begins_with("tourne_"):
 			mesh.add_to_group(TrailDressing.DENSE_GROUP)
-			# Les voiles de la tour restent visibles de loin : c'est un repère.
-			if kind != "tour_voiles":
+			if not LANDMARKS.has(kind):
 				mesh.visibility_range_end = DETAIL_REACH
 		if kind == "lampe_vent":
 			mesh.visibility_range_end = DETAIL_REACH
 		mesh.material_override = straw_material(m.chaume) if straw else material()
 	var motion := WindMotion.new()
 	motion.name = "Vent"
+	motion.reach = float(LANDMARKS.get(kind, WindMotion.REACH))
 	motion.setup(model, hash(body.name))
 	body.add_child(motion)
 	if kind == "lampe_vent":
 		body.add_to_group(TrailDressing.DENSE_GROUP)
-	KitVillage._cylinder_collider(body, float(shape.rayon) * ratio, float(shape.hauteur) * ratio)
+	_colliders(body, shape, ratio)
+
+
+static func _colliders(body: StaticBody3D, shape: Dictionary, ratio: float) -> void:
+	var rounds: Array = shape.get("cylindres", [])
+	if shape.has("rayon"):
+		rounds = [[0, 0, shape.rayon, shape.hauteur]]
+	for c: Array in rounds:
+		var cylinder := CylinderShape3D.new()
+		cylinder.radius = float(c[2]) * ratio
+		cylinder.height = float(c[3]) * ratio
+		_solid(body, cylinder, Vector3(c[0], float(c[3]) / 2.0, c[1]) * ratio)
+	for b: Array in shape.get("boites", []):
+		var box := BoxShape3D.new()
+		box.size = Vector3(b[3], b[4], b[5]) * ratio
+		_solid(body, box, Vector3(b[0], float(b[1]) + float(b[4]) / 2.0, b[2]) * ratio)
+
+
+static func _solid(body: StaticBody3D, shape: Shape3D, at: Vector3) -> void:
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position = at
+	body.add_child(collider)
 
 
 ## Version détaillée au niveau haut, comme les personnages ([ModelVariants]).
@@ -81,6 +135,29 @@ static func straw_material(thatch: StandardMaterial3D) -> StandardMaterial3D:
 	straw.cull_mode = BaseMaterial3D.CULL_DISABLED
 	thatch.set_meta("vent", straw)
 	return straw
+
+
+## Dans une région, remplace chaque pièce par sa version `_loin` (un seul maillage, immobile) au-delà de
+## [constant FAR_REACH] : le détail reste entier de près et ne coûte rien à 200 m.
+static func add_far(houses: Node3D) -> void:
+	for body in houses.get_children():
+		var kind := str(body.get_meta("kind", ""))
+		if not kind in TYPES:
+			continue
+		var reach := float(FAR_REACH.get(kind, FAR_REACH.autres))
+		for node in body.find_children("*", "MeshInstance3D", true, false):
+			var mesh := node as MeshInstance3D
+			if mesh.visibility_range_end <= 0.0 or mesh.visibility_range_end > reach:
+				mesh.visibility_range_end = reach
+		var model := (load(DIR % (kind + "_loin")) as PackedScene).instantiate() as Node3D
+		model.name = "Loin"
+		model.scale = (body.get_node("Piece") as Node3D).scale
+		body.add_child(model)
+		for node in model.find_children("*", "MeshInstance3D", true, false):
+			var mesh := node as MeshInstance3D
+			mesh.material_override = material()
+			mesh.visibility_range_begin = reach
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Énergie de la province : 1 = vivante, 0 = éteinte.

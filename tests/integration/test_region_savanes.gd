@@ -55,12 +55,36 @@ func test_fights_stand_on_level_ground() -> void:
 ## Trouvé par le bot : le tablier s'était posé au fond du ravin, puis un rebord arrêtait le héros.
 func test_bridge_spans_the_ravine_level_with_its_banks() -> void:
 	var layout := _layout()
-	var deck: Dictionary = layout.data.blocs.filter(func(b: Dictionary) -> bool: return b.id == "pont")[0]
-	var top := float(deck.position[1]) + float(deck.taille[2])
+	var deck: Dictionary = layout.data.batisses.filter(func(b: Dictionary) -> bool: return b.id == "pont")[0]
+	var top := float(deck.position[1])
 	assert_true(bool(deck.absolu))
 	assert_lt(layout.ground_y(75.0, 0.0), top - 3.0, "le vide est dessous")
 	for x: float in [64.5, 86.5]:
 		assert_almost_eq(layout.ground_y(x, 0.0), top, 0.08, "berge en x = %s" % x)
+
+
+## Décor modelé : plus de volume gris visible, et chaque pièce a sa version lointaine.
+func test_every_piece_is_modelled_and_has_a_far_version() -> void:
+	var layout := _layout()
+	var grey := layout.data.blocs.filter(func(b: Dictionary) -> bool: return not bool(b.get("cache", false)))
+	assert_eq(grey.map(func(b: Dictionary) -> String: return b.id), ["bouche_caves"], "l'entrée des caves, un trou noir")
+	for kind in KitWind.TYPES:
+		assert_true(ResourceLoader.exists(KitWind.DIR % (kind + "_loin")), kind)
+
+
+## Un acacia ou une pièce posée sur la route arrêterait le héros.
+func test_road_is_clear_of_pieces() -> void:
+	var layout := _layout()
+	var route := BotRoute.load_route(PLACE)
+	for spec: Dictionary in layout.data.batisses:
+		if spec.type in ["enceinte_vent", "porte_vent", "pont_vent", "grand_grenier"]:
+			continue
+		var at := Vector2(spec.position[0], spec.position[2])
+		var shape: Dictionary = KitWind.SHAPES.get(spec.type, {})
+		var radius := float(shape.get("rayon", 0.0)) * float(spec.taille[0]) / float(shape.get("largeur", 1.0))
+		for i in range(1, route.waypoints.size()):
+			var near := Geometry2D.get_closest_point_to_segment(at, route.waypoints[i - 1], route.waypoints[i])
+			assert_gt(near.distance_to(at), radius + 0.35, "%s sur la route" % spec.id)
 
 
 func test_region_keeps_its_budget() -> void:

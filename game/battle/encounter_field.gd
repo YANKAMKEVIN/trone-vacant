@@ -19,6 +19,8 @@ signal engaged(id: String, opening: String)
 signal resolved(id: String, outcome: String)
 
 const PATH: String = "res://data/battle/placements/%s.json"
+## Dans une région, un ennemi posté ne se dessine plus au-delà : il ne ferait que deux points à l'écran (m) [D].
+const REGION_REACH: float = 120.0
 
 var place: Place
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
@@ -128,6 +130,9 @@ func _post(entry: Dictionary) -> Dictionary:
 		figure.position = origin * (spots[c.uid] as Vector3)
 		figure.rotation.y = regard
 		add_child(figure)
+		if place.layout.region != null:
+			for mesh: GeometryInstance3D in figure.find_children("*", "GeometryInstance3D", true, false):
+				mesh.visibility_range_end = REGION_REACH
 		figures.append(figure)
 		middle += Vector2(figure.position.x, figure.position.z)
 	middle /= maxf(1.0, figures.size())

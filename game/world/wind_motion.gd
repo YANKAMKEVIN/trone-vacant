@@ -3,7 +3,7 @@ extends Node
 ## Mouvement d'une pièce du vent ([KitWind]) : les nœuds `tourne_*` tournent autour de leur axe, le
 ## nœud `flotte` monte et descend doucement. Rien ne bouge au loin ni avec « mouvements réduits ».
 
-## Au-delà, la pièce est trop petite à l'écran pour qu'on voie ses anneaux tourner (m) [D].
+## Portée par défaut : au-delà, la pièce est trop petite à l'écran pour qu'on voie ses anneaux tourner (m) [D].
 const REACH: float = 60.0
 ## Tours par seconde, et montée du nœud qui flotte (m, s) [D].
 const SPIN: float = 0.055
@@ -12,6 +12,7 @@ const PERIOD: float = 5.2
 
 var spinners: Array[Dictionary] = []
 var floating: Node3D
+var reach: float = REACH
 var _phase: float = 0.0
 var _time: float = 0.0
 
@@ -34,7 +35,7 @@ func _process(delta: float) -> void:
 	var body := get_parent() as Node3D
 	if camera == null or body == null or Settings.values.switch("mouvements_reduits"):
 		return
-	if camera.global_position.distance_to(body.global_position) > REACH:
+	if camera.global_position.distance_to(body.global_position) > reach:
 		return
 	_time += delta
 	advance(_time)

@@ -8,12 +8,14 @@ import bpy
 from mathutils import Vector
 
 TAU = math.tau
-# Finesse des formes : « film » pour les images, « haut » (S24) et « leger » (S21) pour le jeu.
+# Finesse des formes : « film » pour les images, « haut » (S24) et « leger » (S21) pour le jeu, « loin »
+# pour une pièce vue à plus de 50 m (les tubes plus minces que `mince` disparaissent).
 # ecart : tolérance de simplification des courbes (m) ; tour : pans d'une forme ronde ; bord : chanfreins.
 FINESSES = {
     "film": {"ecart": 0.0, "tour": 1.0, "tube": 4, "bord": True, "petale": (14, 44), "verre": (8, 30), "bille": (20, 12), "brins": 1.0, "largeur": 1.0, "plein": True},
     "haut": {"ecart": 0.007, "tour": 0.42, "tube": 1, "bord": False, "petale": (8, 16), "verre": (4, 10), "bille": (8, 6), "brins": 0.17, "largeur": 2.6, "plein": True},
     "leger": {"ecart": 0.035, "tour": 0.2, "tube": 0, "bord": False, "petale": (4, 8), "verre": (2, 6), "bille": (5, 4), "brins": 0.0, "largeur": 1.0, "plein": False},
+    "loin": {"ecart": 0.12, "tour": 0.1, "tube": 0, "bord": False, "petale": (2, 4), "verre": (1, 2), "bille": (4, 3), "brins": 0.0, "largeur": 1.0, "plein": False, "mince": 0.04},
 }
 F = dict(FINESSES["film"])
 
@@ -251,10 +253,10 @@ def glow(name, color, strength):
     return mat
 
 
-def glass(name, color, inner, strength):
+def glass(name, color, inner, strength, shine=.4):
     """Verre de cristal teinté, éclairé du dedans (opaque dans le jeu, sans réfraction coûteuse)."""
     mat, _, bsdf = _nodes(name)
-    mat["sombre"], mat["clair"], mat["lueur"] = inner, color, .4
+    mat["sombre"], mat["clair"], mat["lueur"] = inner, color, shine
     bsdf.inputs["Base Color"].default_value = _rgb(color)
     bsdf.inputs["Emission Color"].default_value = _rgb(inner)
     bsdf.inputs["Emission Strength"].default_value = strength
@@ -289,4 +291,11 @@ def palette():
         "verre": glass("verre", "f08a24", "ff6a08", .22),
         "braise": glow("braise", "ff7208", 1.1),
         "cristal": glow("cristal", "10bfae", 1.5),
+        "eau": glass("eau", "2f8f9a", "17606e", .25, .1),
+        "mil": painted("mil", "c9a04a", "ecd08a", 0.95, 9, 0.6, 80),
+        "sorgho": painted("sorgho", "6e2a1c", "a5502f", 0.95, 9, 0.6, 80),
+        "piment": painted("piment", "9a1f12", "d1452a", 0.8, 9, 0.5, 60),
+        "feuille": painted("feuille", "4d5522", "98993f", 0.95, 2.4, 0.8, 24),
+        "bure": painted("bure", "5d5238", "8f8058", 0.95, 4, 0.4, 90),
+        "etoffe": painted("etoffe", "5a2a6e", "8a4aa0", 0.85, 6, 0.3, 90),
     }

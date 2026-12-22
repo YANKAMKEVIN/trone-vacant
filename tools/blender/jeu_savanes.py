@@ -1,6 +1,7 @@
-"""Exporte les pièces des Savanes pour le jeu : python jeu_savanes.py (module bpy).
+"""Exporte les pièces des Savanes pour le jeu : python jeu_savanes.py [pièce…] (module bpy).
 
-Chaque pièce sort en deux finesses, `<pièce>_haut.glb` (S24) et `<pièce>.glb` (S21). Une seule matière
+Chaque pièce sort en trois finesses, `<pièce>_haut.glb` (S24), `<pièce>.glb` (S21) et `<pièce>_loin.glb`
+(au-delà de 50 m : un seul maillage immobile). Une seule matière
 par nœud, lue par `game/world/wind_kit.gdshader` : couleur et occlusion dans les sommets, UV = (métal,
 lueur). La paille garde de vraies UV (texture de chaume). Les nœuds `tourne_*` tournent, `flotte` monte
 et descend ([WindKit])."""
@@ -14,6 +15,9 @@ import bpy
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
+import brousse
+import grand_grenier
+import lieux_vent
 import pieces
 import savanes
 import vent
@@ -21,6 +25,7 @@ import vent
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/decor/savanes")
 STRAW = ("chaume", "brin_a", "brin_b", "brin_c")
 RAYS = 20
+TINY = ("case_pierre", "puits_pierre", "case_porte", "porte_dalle", "stele_caillou", "etal_frange", "case_arc_lumiere")
 
 
 def linear(hexa):
@@ -41,6 +46,9 @@ def gather(graph):
     out = []
     for ob in list(bpy.context.scene.objects):
         if ob.type not in ("MESH", "CURVE"):
+            continue
+        # De loin, les fils et les petites pierres ne sont plus que du bruit.
+        if pieces.F.get("mince") and (ob.type == "CURVE" and ob.data.bevel_depth < pieces.F["mince"] or ob.name.startswith(TINY)):
             continue
         ev = ob.evaluated_get(graph)
         me = ev.to_mesh()
@@ -69,8 +77,8 @@ def mover(ob):
     return None
 
 
-def export(name, build, seed, floats):
-    for level, suffix in (("haut", "_haut"), ("leger", "")):
+def export(name, build, seed, floats, ground=True):
+    for level, suffix in (("haut", "_haut"), ("leger", ""), ("loin", "_loin")):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         import addon_utils
         addon_utils.enable("io_scene_gltf2")
@@ -87,8 +95,9 @@ def export(name, build, seed, floats):
             verts += vs
             polys += [tuple(base + i for i in t[0]) for t in tris]
         base = len(verts)
-        verts += [Vector((x, y, 0)) for x, y in ((-20, -20), (20, -20), (20, 20), (-20, 20))]
-        polys += [(base, base + 1, base + 2), (base, base + 2, base + 3)]
+        if ground:
+            verts += [Vector((x, y, 0)) for x, y in ((-60, -60), (60, -60), (60, 60), (-60, 60))]
+            polys += [(base, base + 1, base + 2), (base, base + 2, base + 3)]
         tree = BVHTree.FromPolygons(verts, polys)
         dirs = hemisphere(random.Random(3))
         groups = {}
@@ -96,9 +105,13 @@ def export(name, build, seed, floats):
             hub = mover(ob)
             key = (hub.name if hub else ("flotte" if ob.name.startswith(floats) else "corps"),
                    "paille" if mat.name in STRAW else "matiere")
+            if level == "loin":
+                key = ("corps", "matiere")
             groups.setdefault(key, []).append((ob, mat, vs, tris))
         empties = {o.name: o.matrix_world.copy() for o in bpy.context.scene.objects if o.type == "EMPTY"}
-        parents = {o.name: (o.parent.name if o.parent else None) for o in bpy.context.scene.objects if o.type == "EMPTY"}
+        if level == "loin":
+            empties = {}
+        parents = {o.name: (o.parent.name if o.parent else None) for o in bpy.context.scene.objects if o.name in empties}
         afloat = {n: n.startswith(floats) for n in empties}
         bpy.ops.object.select_all(action="SELECT")
         bpy.ops.object.delete()
@@ -110,6 +123,9 @@ def export(name, build, seed, floats):
             spin = inv.to_3x3() if inv else None
             for ob, mat, vs, tris in items:
                 dark, light = linear(mat.get("sombre", "808080")), linear(mat.get("clair", "808080"))
+                if level == "loin" and mat.name in STRAW:
+                    # Sans sa texture, la paille garde le brun qu'elle a de près : aucun saut de couleur.
+                    dark, light = linear("38220f"), linear("5f3d20")
                 metal, shine = mat.get("metal", 0.0), mat.get("lueur", 0.0)
                 cache = {}
                 for ids, ns, uv in tris:
@@ -177,10 +193,29 @@ def export(name, build, seed, floats):
         print("PIECE", name + suffix, "triangles", total, "nœuds", len(groups), "Ko", os.path.getsize(path) // 1024)
 
 
+PIECES = {
+    "case_fleur": (savanes.case, 7, ("case_coeur",)),
+    "grenier_vent": (savanes.grenier, 11,
+                     ("grenier_jarre", "grenier_frise", "grenier_filet", "grenier_cotes", "grenier_veines", "grenier_toit",
+                      "grenier_coupe", "grenier_couronne", "grenier_contre", "grenier_coeur")),
+    "tour_voiles": (lambda m, rng: vent.tower(m, (0, 0, 0), 15.0), 5, ("rien",)),
+    "lampe_vent": (lambda m, rng: vent.lamp("lampe", (0, 0, 0), m), 3, ("lampe_cristal", "lampe_cercle")),
+    "porte_vent": (lieux_vent.gate, 4, ("porte_coeur",)),
+    "enceinte_vent": (lieux_vent.enclosure, 4, ("rien",)),
+    "etal_grains": (lambda m, rng: lieux_vent.stall(m, rng, "etoffe", "toile", "grains"), 4, ("rien",)),
+    "etal_tissus": (lambda m, rng: lieux_vent.stall(m, rng, "indigo", "ocre", "tissus"), 4, ("rien",)),
+    "puits_vent": (lieux_vent.well, 4, ("vasque",)),
+    "pont_vent": (lieux_vent.bridge, 4, ("rien",), False),
+    "grand_grenier": (grand_grenier.citadel, 4, ("rien",)),
+    "acacia": (brousse.acacia, 4, ("rien",)),
+    "tour_guet": (brousse.watchtower, 4, ("guet_feu",)),
+    "tente": (brousse.tent, 4, ("rien",)),
+    "pierre_rois": (brousse.standing_stone, 4, ("rien",)),
+    "four_vent": (brousse.kiln, 4, ("rien",)),
+    "chaos_roche": (brousse.boulder, 4, ("rien",)),
+}
+
 if __name__ == "__main__":
-    export("case_fleur", savanes.case, 7, ("case_coeur",))
-    export("grenier_vent", savanes.grenier, 11,
-           ("grenier_jarre", "grenier_frise", "grenier_filet", "grenier_cotes", "grenier_veines", "grenier_toit",
-            "grenier_coupe", "grenier_couronne", "grenier_contre", "grenier_coeur"))
-    export("tour_voiles", lambda m, rng: vent.tower(m, (0, 0, 0), 15.0), 5, ("rien",))
-    export("lampe_vent", lambda m, rng: vent.lamp("lampe", (0, 0, 0), m), 3, ("lampe_cristal", "lampe_cercle"))
+    # Sans argument : tout ; sinon les pièces nommées.
+    for key in sys.argv[1:] or PIECES:
+        export(key, *PIECES[key])

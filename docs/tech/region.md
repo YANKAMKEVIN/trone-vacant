@@ -1,8 +1,8 @@
 # Régions continues
 
 Une région est un seul lieu de 300 × 300 m parcouru à pied (décision du 22 décembre 2026). Première : les
-Hautes Savanes, en **volumes gris** (`savanes_region`, hors de l'histoire), pour régler distances, chemins et
-combats avant le décor.
+Hautes Savanes (`savanes_region`, hors de l'histoire) : distances, chemins et combats réglés en volumes gris,
+puis décor modelé dans Blender (22 décembre, au soir).
 
 | Élément | Où |
 |---|---|
@@ -10,10 +10,16 @@ combats avant le décor.
 | Relief calculé d'avance, une hauteur et une matière par mètre | `data/regions/<id>.json`, lu par [RegionMap] |
 | Terrain en morceaux de 50 m, deux finesses, une collision | `game/world/region_builder.gd` |
 | Lieu | `data/lieux/savanes_region.json` : champ `region`, volumes `blocs` (`absolu` : hauteur propre, pour un pont) |
+| Pièces modelées | `tools/blender/{savanes,vent,lieux_vent,grand_grenier,brousse}.py`, exportées par `jeu_savanes.py [pièce…]`, posées par [KitWind] |
 | Combats | `data/battle/placements/savanes_region.json` |
 
 Essayer : `--depart=savanes_region` ; bot : `tools/bot.sh savanes_region --depart=savanes_region`
 (BOT_TIMEOUT=560). Vues : `capture_vitrine.gd -- savanes_region <étiquette> soir`.
+
+**Trois finesses par pièce** : `_haut` (S24, de près), sans suffixe (S21, de près), `_loin` (tous, au-delà de
+48 m ; 95 m pour le Grand Grenier) : un seul maillage immobile, sans ombre. Du col, la région entière coûte moins
+qu'avec les volumes gris (haut : 1,36 M → moins de 0,6 M de triangles). Un ennemi posté ne se dessine plus au-delà
+de 120 m. Un bloc `cache` est une collision seule (l'enceinte ronde).
 
 **Règles tirées du premier essai** : pente ≤ 0,8 sur tout chemin ; un rebord de 10 cm arrête le héros ; un
 combat se tient sur un palier de 5 m de rayon ; le budget se compte depuis un point de vue

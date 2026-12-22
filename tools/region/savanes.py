@@ -66,9 +66,9 @@ def near(path):
 ROUTES = {
     "col": (3.4, [(0, 142, 24), (-4, 130, 21.8), (-22, 121, 18.8), (-31, 110, 16), (-18, 99, 13.8), (4, 98, 12.2),
                   (18, 91, 10.6), (27, 82, 9.8), (30, 70, 8.8), (19, 60, 5.6), (4, 55, 3.4), (0, 42, 2)]),
-    "falaises": (2.8, [(-42, -2, 2), (-58, -3, 1), (-72, 6, 2.5), (-79, 22, 5.5), (-89, 28, 8.5), (-97, 14, 10), (-98, -6, 10.4),
+    "falaises": (2.8, [(-42, 0, 2), (-58, -3, 1), (-72, 6, 2.5), (-79, 22, 5.5), (-89, 28, 8.5), (-97, 14, 10), (-98, -6, 10.4),
                        (-104, -26, 13), (-116, -40, 16.5), (-129, -30, 20), (-131, -10, 22)]),
-    "est": (3.2, [(42, -3, 2), (56, -2, .8), (66, 0, .5), (86, 1, .5), (100, 6, .6), (113, -4, .8), (118, -24, .4),
+    "est": (3.2, [(42, 0, 2), (56, -2, .8), (66, 0, .5), (86, 1, .5), (100, 6, .6), (113, -4, .8), (118, -24, .4),
                   (112, -40, -1.8), (100, -52, -4)]),
     "grenier": (3.6, [(0, -42, 2), (-3, -54, 2), (0, -64, 4.4), (2, -74, 7.4), (0, -83, 9), (0, -92, 9)]),
     "crete": (1.6, [(-31, 110, 16), (-52, 104, 16.5), (-74, 90, 16), (-90, 70, 14.5), (-97, 46, 12), (-97, 14, 10)]),
@@ -153,25 +153,24 @@ def village():
     hut("greniers_garde", 20, -16, (24, -24), 4.4)
     for i, (x, z) in enumerate([(33, 14), (15, 32), (31, 27)]):
         hut(f"marche_{i}", x, z, (22, 21))
-    for i, (x, z, c) in enumerate([(19, 19, "7a4a9a"), (25, 19, "3a5a9a"), (19, 25, "b0803a"), (26, 25, "9a4a3a")]):
-        blocs.append(bloc(f"etal_{i}", x, z, [3.0, 2.0, 1.0], "8a6a48"))
-        blocs.append(bloc(f"toile_{i}", x, z, [3.6, 2.8, .12], c, y=2.4, solid=False))
-    blocs.append(bloc("four_potieres", -25, 15, [2.2, 2.2, 1.8], "8a4a38"))
-    blocs.append(bloc("puits", -9, 6, [1.8, 1.8, .9], "8b7f78"))
+    # Marché : les étals se font face autour d'une allée.
+    for i, (x, z, yaw, what) in enumerate([(18.5, 17.5, 0, "grains"), (25.5, 17.5, 0, "tissus"), (18.5, 26.5, 180, "tissus"), (25.5, 26.5, 180, "grains")]):
+        out.append({"id": f"etal_{i}", "type": f"etal_{what}", "position": [x, 0, z], "yaw_deg": yaw, "taille": [3.9, 3.0, 3.2]})
+    out.append({"id": "four_potieres", "type": "four_vent", "position": [-25, 0, 15], "yaw_deg": 40, "taille": [2.8, 2.8, 2.4]})
+    out.append({"id": "puits", "type": "puits_vent", "position": [-9, 0, 6], "yaw_deg": 20, "taille": [2.6, 2.6, 2.6]})
     out.append({"id": "enclos_zebus", "type": "enclos", "position": [-20, 0, -22], "yaw_deg": 30, "taille": [8.0, 8.0, 1.1]})
     out.append({"id": "tour_vent", "type": "tour_voiles", "position": [-34, 0, 32], "yaw_deg": 20, "taille": [3.2, 3.2, 14.0]})
-    # Portes : deux piliers et un linteau, un muret bas de chaque côté.
-    for name, x, z, side in (("sud", 0, 40, 0), ("nord", 0, -40, 0), ("est", 40, -3, 1), ("ouest", -40, -4, 1)):
-        for s in (-1, 1):
-            px, pz = (x, z + 3 * s) if side else (x + 3 * s, z)
-            blocs.append(bloc(f"porte_{name}_{s}", px, pz, [1.0, 1.0, 4.2], "b08a62"))
-        blocs.append(bloc(f"linteau_{name}", x, z, [1.0, 7.4, .7] if side else [7.4, 1.0, .7], "c9a35a", y=4.2, solid=False))
+    # Portes dans l'axe de l'enceinte ; un quart d'enceinte entre deux portes, ses collisions en boîtes cachées.
+    for name, x, z, yaw in (("sud", 0, 41.5, 0), ("nord", 0, -41.5, 180), ("est", 41.5, 0, 90), ("ouest", -41.5, 0, 270)):
+        out.append({"id": f"porte_{name}", "type": "porte_vent", "position": [x, 0, z], "yaw_deg": yaw, "taille": [10.0, 2.4, 8.0]})
+    for i in range(4):
+        out.append({"id": f"enceinte_{i}", "type": "enceinte_vent", "position": [0, 0, 0], "yaw_deg": 90 * i, "taille": [83.0, 83.0, 1.2]})
     for i in range(48):
         a = math.tau * i / 48
         if min(abs(math.remainder(a - k * math.pi / 2, math.tau)) for k in range(4)) < .16:
             continue
         x, z = 41.5 * math.cos(a), 41.5 * math.sin(a)
-        blocs.append(bloc(f"muret_{i}", round(x, 2), round(z, 2), [5.5, .5, .9], "8b7f78", yaw=round(-math.degrees(a) - 90, 1)))
+        blocs.append({**bloc(f"muret_{i}", round(x, 2), round(z, 2), [5.6, .8, 1.1], yaw=round(-math.degrees(a) - 90, 1)), "cache": True})
     for i, (x, z) in enumerate([(-3, 34), (3, 24), (-6, -14), (4, -26), (28, 0), (-28, -2), (-10, 22), (22, 8)]):
         out.append({"id": f"lampe_{i}", "type": "lampe_vent", "position": [x, 0, z], "yaw_deg": 0, "taille": [.3, .3, 1.8]})
     return out, blocs
@@ -180,43 +179,41 @@ def village():
 def outside():
     """Hors du village : le Grand Grenier, la tour de guet, le camp, le pont, les repères."""
     b = []
-    wall = "7d6a5c"
-    # Grand Grenier : enceinte 40 × 38, tour centrale de 30 m, visible de toute la région.
-    for name, x, z, sx, sz in (("nord", 0, -138, 42, 1.6), ("ouest", -20.5, -119, 1.6, 38), ("est", 20.5, -119, 1.6, 38),
-                               ("sud_o", -12.5, -100, 16, 1.6), ("sud_e", 12.5, -100, 16, 1.6)):
-        b.append(bloc(f"mur_{name}", x, z, [sx, sz, 7], wall))
-    b.append(bloc("porte_grenier", 0, -100, [9, 1.6, 2], "c9a35a", y=6.0, solid=False))
-    for i, (x, z, w, h) in enumerate([(0, -124, 13, 24), (-11, -128, 7, 15), (11, -128, 7, 17)]):
-        b.append(bloc(f"tour_grenier_{i}", x, z, [w, w, h], "94785f"))
-        b.append(bloc(f"toit_grenier_{i}", x, z, [w + 2, w + 2, 1.2], "c9a35a", y=h, solid=False))
-    b.append(bloc("lueur_grenier", 0, -124, [3, 3, 3], "ffb84a", y=26.5, solid=False))
+    pieces = [{"id": "grand_grenier", "type": "grand_grenier", "position": [0, 0, -119], "yaw_deg": 0, "taille": [42.0, 38.0, 30.0]}]
     b.append(bloc("bouche_caves", -26.6, -112, [2.4, 4, 3.4], "201814", solid=False))
     # Pont, tour de guet de Nafi, camp des déserteurs.
-    b.append({**bloc("pont", 75.5, 0, [23, 3.6, .4], "7a5236", y=.07), "absolu": True})
-    for s in (-1, 1):
-        b.append({**bloc(f"rambarde_{s}", 75.5, 1.75 * s, [19, .15, .9], "5e3f2a", y=.5), "absolu": True})
-    b.append(bloc("tour_guet", 108, 13, [3, 3, 9], "8a6a48"))
-    b.append(bloc("nid_guet", 108, 13, [4.6, 4.6, 1.2], "c9a35a", y=9, solid=False))
+    pieces.append({"id": "pont", "type": "pont_vent", "position": [75.5, .47, 0], "yaw_deg": 0, "taille": [23.0, 3.6, .4], "absolu": True})
+    pieces.append({"id": "tour_guet", "type": "tour_guet", "position": [108, 0, 13], "yaw_deg": -50, "taille": [3.8, 3.8, 13.0]})
     for i, (x, z, yaw) in enumerate([(92, -58, 20), (107, -59, -30), (109, -47, 80)]):
-        b.append(bloc(f"tente_{i}", x, z, [3.6, 2.8, 1.8], "6e6a4a", yaw=yaw))
+        pieces.append({"id": f"tente_{i}", "type": "tente", "position": [x, 0, z], "yaw_deg": yaw, "taille": [3.4, 4.0, 2.2]})
     # Repères : stèle du champ de bataille, pierre du sommet, bornes de lumière sur les routes.
-    b.append(bloc("stele_roi", -103, 7, [1.2, .5, 3.2], "5e6a72"))
-    b.append(bloc("pierre_vent", -136, -14, [1.6, 1.6, 5], "5e6a72"))
+    pieces.append({"id": "stele_roi", "type": "pierre_rois", "position": [-103, 0, 7], "yaw_deg": 70, "taille": [1.9, .9, 4.2]})
+    pieces.append({"id": "pierre_vent", "type": "pierre_rois", "position": [-136, 0, -14], "yaw_deg": 80, "taille": [2.5, 1.2, 5.6]})
     for i, (x, z) in enumerate([(-6, 134), (-34, 105), (22, 91), (8, 60), (-60, 0), (-86, 24), (-101, -20), (-120, -38),
                                 (58, 1), (92, 6), (118, -10), (108, -38), (-6, -57), (4, -82)]):
-        b.append(bloc(f"borne_{i}", x, z, [.35, .35, 1.3], "46c8ba", solid=False))
+        pieces.append({"id": f"borne_{i}", "type": "lampe_vent", "position": [x, 0, z], "yaw_deg": 0, "taille": [.3, .3, 1.8]})
     for i, (x, z, w, h) in enumerate([(-58, 62, 5, 4), (46, 40, 4, 3), (-70, -70, 6, 5), (52, -64, 4, 4), (130, 40, 6, 6), (-40, 78, 5, 5)]):
-        b.append(bloc(f"rocher_{i}", x, z, [w, w * .8, h], "6f645c", yaw=i * 37, y=-.6))
-    return b
+        pieces.append({"id": f"rocher_{i}", "type": "chaos_roche", "position": [x, -.3, z], "yaw_deg": i * 37, "taille": [w * 1.3, w, h]})
+    return pieces, b
 
 
-def grey_trees(trees):
-    """Arbres en volumes : un tronc et deux plateaux de feuillage (un vrai arbre pèse 11 600 triangles)."""
-    out = []
-    for i, (x, z, t) in enumerate(trees):
-        out.append(bloc(f"tronc_{i}", x, z, [.6, .6, t * .75], "5e4630"))
-        out.append(bloc(f"feuillage_{i}", x, z, [t * 1.1, t * .9, .7], "7c7a3c", yaw=i * 31, y=t * .7, solid=False))
-        out.append(bloc(f"cime_{i}", x + .6, z, [t * .7, t * .7, .6], "8c8a48", yaw=i * 47, y=t * .7 + .7, solid=False))
+def acacias(kind, slope, pieces, count=34):
+    """Acacias semés dans l'herbe plate, en bosquets lâches, loin des chemins, des pièces et entre eux."""
+    rng, out = np.random.default_rng(12), []
+    taken = [(p["position"][0], p["position"][2], max(p["taille"][:2]) / 2 + 3.5) for p in pieces if p["type"] != "enceinte_vent"]
+    for _ in range(6000):
+        x, z = rng.uniform(-136, 136), rng.uniform(-136, 120)
+        if len(out) == count:
+            break
+        if math.hypot(x, z) < 47 or math.sin(x * .045 + 1) + math.cos(z * .05) < .1:
+            continue
+        j, i = round(z + 150), round(x + 150)
+        around = kind[j - 3:j + 4, i - 3:i + 4]
+        if (around != HERBE).any() or slope[j, i] > .3 or any(math.hypot(x - a, z - b) < r for a, b, r in taken):
+            continue
+        w = rng.uniform(5.5, 8.5)
+        taken.append((x, z, 6.5))
+        out.append({"id": f"acacia_{len(out)}", "type": "acacia", "position": [round(x, 1), -.1, round(z, 1)], "yaw_deg": int(rng.integers(360)), "taille": [round(w, 1), round(w, 1), 7.0]})
     return out
 
 
@@ -230,10 +227,12 @@ def main():
               open(os.path.join(ROOT, "data/regions/savanes_region.json"), "w"), ensure_ascii=False)
     base = json.load(open(os.path.join(ROOT, "data/lieux/kelenga.json")))
     huts, blocs = village()
+    pieces, volumes = outside()
+    huts += pieces + acacias(kind, slope, huts + pieces)
     # L'air est plus clair que dans un petit lieu : du col, on doit lire le Grand Grenier à 260 m.
     climat = json.loads(json.dumps({**base["climat"], "moment": "soir"}))
     climat["etalonnage"]["soir"]["brouillard"]["densite"] = 0.0016
-    trees = [(0, -1, 11), (-46, 48, 7), (50, 48, 6), (-62, -34, 7), (44, -58, 7), (-22, 68, 6), (120, 52, 7), (-44, -60, 6), (60, 100, 6), (94, -30, 5)]
+    trees = [(0, -1, 11), (-46, 48, 7), (50, 48, 6)]
     place = {
         "_doc": "Région continue des Hautes Savanes, en volumes gris (tools/region/savanes.py) : essai des distances, des chemins et des combats avant le décor. Hors de l'histoire. Valeurs [D].",
         "id": "savanes_region", "nom": "Les Hautes Savanes", "contexte": "Essai de région", "plein_air": True,
@@ -241,8 +240,8 @@ def main():
         "size": {"width": SIZE, "depth": SIZE, "height": 60.0}, "spawn": {"position": [0, 24, 141], "yaw": 0.0},
         "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "faune": False,
         "props": [{"id": f"arbre_{i}", "model": "res://assets/decor/prologue/fromager.glb", "position": [x, -.2, z], "yaw_deg": i * 47,
-                   "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees[:3])],
-        "batisses": huts, "blocs": blocs + outside() + grey_trees(trees[3:]), "hangings": [], "zones": [], "torches": [],
+                   "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)],
+        "batisses": huts, "blocs": blocs + volumes, "hangings": [], "zones": [], "torches": [],
         "passages": [
             {"id": "ravin_sud", "geste": "descendre", "a": [66.5, 24], "b": [71, 25]},
             {"id": "ravin_est", "geste": "descendre", "a": [84, 18], "b": [79, 19]},
@@ -252,8 +251,8 @@ def main():
     json.dump(place, open(os.path.join(ROOT, "data/lieux/savanes_region.json"), "w"), ensure_ascii=False, indent=1)
     # Parcours du bot : le col, le village, l'ouest jusqu'au sommet, retour, l'est, le camp, le Grenier.
     walk = lambda name, back=False: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(ROUTES[name][1])[::14]][::-1 if back else 1]
-    steps = (walk("col") + [[0, 34], [-1, 20], [-8, -2], [-24, -4], [-38, -4]] + walk("falaises") + walk("falaises", True)
-             + [[-38, -4], [-24, -4], [-8, -3], [0, 8], [8, 3], [24, -4], [38, -3]] + walk("est") + walk("retour_camp") + walk("grenier") + [{"position": [0, -90], "attendre": 8}])
+    steps = (walk("col") + [[0, 34], [-1, 20], [-8, -2], [-24, -4], [-38, 0]] + walk("falaises") + walk("falaises", True)
+             + [[-38, 0], [-24, -4], [-8, -3], [0, 8], [8, 3], [24, -4], [38, 0]] + walk("est") + walk("retour_camp") + walk("grenier") + [{"position": [0, -90], "attendre": 8}])
     json.dump({"_doc": "Écrit par tools/region/savanes.py : le bot parcourt toute la région des Savanes en volumes gris, combats compris, sans écran noir. Points en mètres (x, z).",
                "place": "savanes_region", "waypoints": steps, "arrive_radius": 1.2, "run": True, "timeout_s": 900.0, "stuck_s": 5.0,
                "expect_flags": ["combat.reg_hyenes", "combat.reg_lanciers", "combat.reg_camp", "combat.reg_abords"]},
