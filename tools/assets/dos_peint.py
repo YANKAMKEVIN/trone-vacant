@@ -16,7 +16,7 @@ import sys
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import binary_closing, distance_transform_edt, gaussian_filter
 from scipy.spatial import cKDTree
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
@@ -138,7 +138,9 @@ def repaint(path):
     new = {}
     for source, im, P, N, hit in parts:
         lum = light(im)
-        want = np.flatnonzero((hit & (N[..., 2] < .35)).ravel())
+        # Deux couches peuvent partager la même place (nuque) : les trous entre points arrière comptent aussi.
+        rear = binary_closing(np.pad(hit & (N[..., 2] < -.1), 16), iterations=12)[16:-16, 16:-16] & hit
+        want = np.flatnonzero((hit & (rear | (N[..., 2] < .35))).ravel())
         spots = P.reshape(-1, 3)[want]
         _, near = tree.query(spots * axes, k=16)
         given = np.median(C0[near], axis=1)
@@ -153,6 +155,7 @@ def repaint(path):
         fill = fill.reshape(im.shape)
         # Plein derrière, nul de face ; seulement là où la peinture d'origine est plus sombre.
         back = np.clip((.35 - N[..., 2]) / .45, 0, 1)
+        back = np.maximum(back, rear)
         dark = np.clip((1.05 - soft / np.maximum(light(fill), .02)) * 3, 0, 1)
         mix = gaussian_filter(np.where(hit, back * dark, 0), 1.0)[..., None] * hit[..., None]
         out = im * (1 - mix) + fill * mix
