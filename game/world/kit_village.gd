@@ -232,8 +232,10 @@ static func _woodpile(body: StaticBody3D, size: Vector3) -> void:
 			var y := r + row * r * 1.75
 			var shift := rng.randf_range(-0.07, 0.07)
 			var bark := Color("6b4c36").darkened(rng.randf() * 0.35)
-			paint.pole(Vector3(x, y, shift - size.z / 2.0), Vector3(x, y, shift + size.z / 2.0),
-				r * rng.randf_range(0.85, 1.05), bark, Color("a67a4c").darkened(rng.randf() * 0.15))
+			var drift := rng.randf_range(-0.035, 0.035)
+			paint.log_end_to_end(Vector3(x, y, shift - size.z / 2.0),
+				Vector3(x + drift, y, shift + size.z / 2.0), r * rng.randf_range(0.82, 1.1), bark,
+				Color("a67a4c").darkened(rng.randf() * 0.3), rng.randf() * TAU)
 	_painted(body, paint)
 	KitBuildings._collider(body, Vector3(size.x, size.y, size.z), size.y / 2.0)
 

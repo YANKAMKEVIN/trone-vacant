@@ -67,6 +67,31 @@ func pole(from: Vector3, to: Vector3, radius: float, color: Color, cut: Color, t
 	face(b, cut, along)
 
 
+## Bûche fendue à la hache de [param from] à [param to] : ronde, un peu irrégulière ([param seed_at]),
+## avec un anneau d'écorce sombre autour de la coupe claire.
+func log_end_to_end(from: Vector3, to: Vector3, radius: float, bark: Color, cut: Color, seed_at: float) -> void:
+	const SIDES: int = 9
+	var along := (to - from).normalized()
+	var side := along.cross(Vector3.UP).normalized()
+	var up := side.cross(along)
+	var ring: Array[Vector3] = []
+	for i in SIDES:
+		var angle := TAU * i / SIDES + seed_at
+		var bump := 1.0 + 0.07 * sin(angle * 2.0 + seed_at * 5.0) + 0.05 * sin(angle * 3.0 + seed_at)
+		ring.append((side * cos(angle) + up * sin(angle)) * radius * bump)
+	for i in SIDES:
+		var a := ring[i]
+		var b := ring[(i + 1) % SIDES]
+		face([from + a, from + b, to + b, to + a], bark.darkened(0.07 * (i % 3)), a + b)
+	for end: Array in [[from, -along], [to, along]]:
+		var at: Vector3 = end[0]
+		var out: Vector3 = end[1]
+		face(ring.map(func(p: Vector3) -> Vector3: return at + p), bark.darkened(0.25), out)
+		face(ring.map(func(p: Vector3) -> Vector3: return at + p * 0.84 + out * 0.004), cut, out)
+		face(ring.map(func(p: Vector3) -> Vector3: return at + p * 0.42 + out * 0.008),
+			cut.darkened(0.16), out)
+
+
 ## Frise peinte : [param count] motifs de [param from] à [param to] (hauteurs) le long de
 ## [param path] (0 à 1 → [position au sol, dehors]). Motifs : triangles, losanges, chevrons.
 func frieze(path: Callable, count: int, from: float, to: float, motif: String, colors: Array) -> void:

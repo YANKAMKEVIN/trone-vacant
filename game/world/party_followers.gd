@@ -76,7 +76,7 @@ func snap() -> void:
 	trail.reset(hero.global_position, back)
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
-		var slot := trail.slot(rank)
+		var slot := _clear_slot(rank)
 		var at := _grounded(slot, slot.y)
 		(f.body as Node3D).global_position = at
 		f.speed = 0.0
@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
 		var body: Node3D = f.body
-		var goal := trail.slot(rank)
+		var goal := _clear_slot(rank)
 		var aside := trail.make_way(body.global_position, hero.global_position, hero_velocity)
 		if aside != body.global_position:
 			goal = aside
@@ -115,6 +115,29 @@ func _physics_process(delta: float) -> void:
 			_turn_to(f, hero.facing, delta * 0.5)  # à l'arrêt : regarde où regarde le héros
 		body.visible = not _shown_by_story(str(f.figure))
 		_animate(f)
+
+
+## Place du suiveur [param rank], hors du regard de la caméra : un à droite, l'autre à gauche. Si
+## un mur est de ce côté, il prend l'autre ; entre deux murs, il reste dans les pas du héros.
+func _clear_slot(rank: int) -> Vector3:
+	var slot := trail.slot(rank)
+	if place.camera_rig == null:
+		return slot
+	var side := 1.0 if rank % 2 == 0 else -1.0
+	for way: float in [side, -side]:
+		var goal := trail.clear_view(slot, place.player.global_position, place.camera_rig.yaw, way)
+		if goal == slot or _free_way(slot, goal):
+			return goal
+	return slot
+
+
+## Vrai si rien ne sépare [param from] de [param to] à hauteur de genou.
+func _free_way(from: Vector3, to: Vector3) -> bool:
+	var up := Vector3.UP * 0.6
+	var margin := (to - from).normalized() * 0.3
+	var query := PhysicsRayQueryParameters3D.create(from + up, to + margin + up)
+	query.exclude = [place.player.get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _turn_to(f: Dictionary, target_yaw: float, delta: float) -> void:

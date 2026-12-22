@@ -54,8 +54,11 @@ func test_companions_walk_behind_the_hero_and_stop_with_him() -> void:
 		var body: Node3D = f.body
 		var distance := Vector2(body.global_position.x - hero.global_position.x,
 			body.global_position.z - hero.global_position.z).length()
-		var expected := place.followers.trail.gap * (rank + 1)
-		assert_almost_eq(distance, expected, 0.6, "%s à %.1f m" % [f.id, distance])
+		# Dans ses pas, ou décalé sur le côté pour ne pas le cacher à la caméra.
+		var trail := place.followers.trail
+		var expected := trail.gap * (rank + 1)
+		var aside := Vector2(expected, trail.view_gap).length()
+		assert_between(distance, expected - 0.6, aside + 0.6, "%s à %.1f m" % [f.id, distance])
 		assert_eq(f.gait, "idle", "%s s'arrête avec lui" % f.id)
 		# Regarde où va le héros (bug vu sur la capture : Sika marchait à reculons).
 		var gap := absf(wrapf(float(f.yaw) - hero.facing, -PI, PI))

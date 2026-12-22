@@ -159,6 +159,20 @@ func test_debug_start_opens_the_village_at_sunset() -> void:
 	assert_true(_layout().inside(Vector2(start.position.x, start.position.z)))
 
 
+func test_companions_leave_the_hero_in_sight_on_arrival() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/kelenga_soir.json"))
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	var hero := place.player.global_position
+	var yaw := place.camera_rig.yaw
+	assert_gt(place.followers.followers.size(), 0)
+	for f: Dictionary in place.followers.followers:
+		var gap := (f.body as Node3D).global_position - hero
+		var lateral := absf(gap.dot(Vector3(cos(yaw), 0, -sin(yaw))))
+		assert_gt(lateral, 0.8, "%s ne cache pas le héros" % f.id)
+
+
 func test_every_level_keeps_its_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier: String in ["bas", "moyen", "haut"]:

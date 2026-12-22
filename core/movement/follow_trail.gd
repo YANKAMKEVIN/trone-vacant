@@ -20,6 +20,8 @@ var max_followers: int = 2
 ## mètres, un compagnon qu'il vient heurter s'écarte de [member side_step] mètres.
 var personal: float = 1.3
 var side_step: float = 1.2
+## Entre la caméra et le héros, un compagnon laisse [member view_gap] mètres de chaque côté du regard.
+var view_gap: float = 1.2
 ## Points de la trace, du plus récent (le héros) au plus ancien.
 var points: Array[Vector3] = []
 
@@ -40,6 +42,7 @@ static func from_data(data: Dictionary) -> FollowTrail:
 	trail.max_followers = int(data.get("max_visibles", trail.max_followers))
 	trail.personal = float(data.get("place_perso_m", trail.personal))
 	trail.side_step = float(data.get("ecart_lateral_m", trail.side_step))
+	trail.view_gap = float(data.get("degagement_vue_m", trail.view_gap))
 	return trail
 
 
@@ -126,3 +129,16 @@ func make_way(at: Vector3, hero: Vector3, hero_velocity: Vector2) -> Vector3:
 	var sign_side := 1.0 if lateral >= 0.0 else -1.0
 	var goal := Vector2(hero.x, hero.z) + heading * to_follower.dot(heading) + side * sign_side * side_step
 	return Vector3(goal.x, at.y, goal.y)
+
+
+## Place [param goal] dégagée du regard : entre le héros et la caméra (angle [param view_yaw]),
+## elle glisse du côté [param side] (1 = droite de l'image, -1 = gauche) jusqu'à
+## [member view_gap] ; ailleurs, elle ne change pas.
+func clear_view(goal: Vector3, hero: Vector3, view_yaw: float, side: float) -> Vector3:
+	var back := Vector2(sin(view_yaw), cos(view_yaw))
+	var right := Vector2(back.y, -back.x)
+	var flat := Vector2(goal.x - hero.x, goal.z - hero.z)
+	if flat.dot(back) <= 0.0 or absf(flat.dot(right)) >= view_gap:
+		return goal
+	var moved := Vector2(hero.x, hero.z) + back * flat.dot(back) + right * side * view_gap
+	return Vector3(moved.x, goal.y, moved.y)

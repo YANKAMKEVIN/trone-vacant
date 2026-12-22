@@ -125,6 +125,8 @@ func _ready() -> void:
 	camera_rig.height_scale = FollowCamera.height_scale_for(player.hero)
 	add_child(camera_rig)
 	camera_rig.snap()
+	if followers != null:
+		followers.snap()  # hors du regard de la caméra, qui vient d'arriver
 	player.gesture_began.connect(func(kind: String) -> void:
 		camera_rig.begin_passage(kind, Settings.values.switch("mouvements_reduits")))
 	player.gesture_ended.connect(func(_kind: String) -> void: camera_rig.end_passage())
