@@ -5,6 +5,7 @@ import random
 import bpy
 from mathutils import Euler, Vector
 
+import vent
 from pieces import (TAU, Petal, lathe, mesh, modifier, petal_shell, polar, smooth_path, straw, tube)
 
 DOOR = -math.pi / 2  # la porte regarde -Y
@@ -118,20 +119,19 @@ def case(m, rng):
     _frieze("case_frise", radius, m, 1.52, 2.12, 22, skip)
     for z in (1.46, 2.18):
         _ring("case_filet", radius(z) + 0.02, z, 0.028, m["laiton"], gap + 0.12)
-    # Veines : la lumière monte du sol, se divise et rejoint la frise.
-    veins = []
-    for i in range(9):
-        a = DOOR + 0.62 + (TAU - 1.24) * i / 8
-        s = 1 if i % 2 else -1
-        veins.append([(a, .58), (a, .92), (a + s * .09, 1.06), (a + s * .09, 1.44)])
-        veins.append([(a, .92), (a - s * .06, 1.01), (a - s * .06, 1.2)])
-    def trace(path, lift):
-        out = []
-        for (a, z), (b, y) in zip(path, path[1:]):
-            out += [_on_wall(radius, a + (b - a) * k / 5, z + (y - z) * k / 5, lift) for k in range(5)]
-        return out + [_on_wall(radius, *path[-1], lift)]
-    tube("case_rigoles", [trace(p, 0.0) for p in veins], 0.042, m["laiton"])
-    tube("case_veines", [trace(p, 0.036) for p in veins], 0.010, m["veine"])
+    # Médaillons du vent, reliés entre eux et à la frise par des rigoles de laiton et de lumière.
+    spots = [DOOR + .84 + (TAU - 1.68) * i / 5 for i in range(6)]
+    for i, a in enumerate(spots):
+        def spot(x, y, lift, a=a):
+            return _on_wall(radius, a + x / 2.6, 1.04 + y, lift)
+        vent.medallion(f"case_medaillon_{i}", spot, m)
+    runs = []
+    for a, b in zip(spots, spots[1:]):
+        for y in (.98, 1.10):
+            runs.append([_on_wall(radius, a + .16 + (b - a - .32) * k / 20, y, 0) for k in range(21)])
+    tube("case_rigoles", runs, .022, m["laiton"])
+    tube("case_veines", [[_on_wall(radius, a + .16 + (b - a - .32) * k / 20, 1.04, .008) for k in range(21)]
+                         for a, b in zip(spots, spots[1:])], .012, m["veine"])
     # Porte : arc de laiton, vantail de bois entrouvert, seuil.
     half = math.sin(gap) * 2.62
     arch = [Vector((-half, -2.66, 0))] + [Vector((-half * math.cos(t), -2.66, 1.32 + .58 * math.sin(t)))
@@ -168,24 +168,15 @@ def case(m, rng):
     # Toit : cône de chaume dont les pointes s'ouvrent autour d'un cristal.
     low = [(3.28, 2.4), (2.6, 2.86), (1.95, 3.36), (1.52, 3.86), (1.5, 4.36), (2.12, 4.86)]
     _roof("case_toit", m, rng, 8, low, 1900, turn=DOOR + TAU / 16, taper=.5)
-    high = [(1.6, 3.45), (1.08, 4.1), (.78, 4.8), (.78, 5.35), (1.25, 5.92)]
-    _roof("case_couronne", m, rng, 8, high, 520, turn=DOOR, spine=.018, taper=.45)
+    high = [(1.62, 3.5), (1.22, 4.05), (1.0, 4.6), (1.08, 5.15), (1.62, 5.78)]
+    vent.glass_petals("case_couronne", m, 8, high, DOOR)
     _ring("case_sabliere", 2.6, 2.5, .07, m["bois"])
     rafters = [[polar(TAU * i / 18, 2.5, 2.72), polar(TAU * i / 18, 3.12, 2.42)] for i in range(18)]
     tube("case_chevrons", rafters, .045, m["bois"])
-    _crystal("case_cristal", Vector((0, 0, 5.62)), .42, 1.05, m)
+    vent.sphere("case_coeur", (0, 0, 5.95), .62, m)
     _light("case_lueur_toit", (0, 0, 4.7), "ffbf66", 700, .3)
     _light("case_lueur_murs", (0, 0, 2.6), "ffb05a", 120, .3)
     _light("case_lueur_porte", (0, -1.2, 1.5), "ffa64d", 130, .5)
-
-
-def _crystal(name, at, r, h, m):
-    verts = [at + Vector((0, 0, h * .6)), at - Vector((0, 0, h * .4))]
-    verts += [at + polar(TAU * i / 6, r, h * .12) for i in range(6)]
-    faces = [(0, 2 + i, 2 + (i + 1) % 6) for i in range(6)] + [(1, 2 + (i + 1) % 6, 2 + i) for i in range(6)]
-    ob = mesh(name, verts, faces, m["braise"], smooth=False)
-    modifier(ob, "BEVEL", width=.015, segments=1)
-    return ob
 
 
 def _light(name, at, color, power, size):
@@ -221,7 +212,7 @@ def grenier(m, rng, at=(0, 0, 0)):
          .007, m["veine"])
     roof = [(1.6, lift + 2.2), (1.14, lift + 2.62), (.76, lift + 3.1), (.6, lift + 3.55), (.95, lift + 4.02)]
     _roof("grenier_toit", m, rng, 7, roof, 760, spine=.018, taper=.5)
-    _crystal("grenier_cristal", Vector((0, 0, lift + 3.85)), .24, .7, m)
+    vent.sphere("grenier_coeur", (0, 0, lift + 4.35), .36, m)
     # Couronne d'ailettes : elle prend le vent et porte la jarre.
     hub = bpy.data.objects.new("grenier_couronne", None)
     bpy.context.collection.objects.link(hub)
@@ -245,6 +236,12 @@ def grenier(m, rng, at=(0, 0, 0)):
     for ob in ring:
         ob.parent = hub
     hub.location, hub.rotation_euler = (0, 0, lift + .82), (math.radians(7), math.radians(-5), 0)
+    # Coupe de laiton sous la jarre, second cercle qui tourne à contresens, souffle visible.
+    lathe("grenier_coupe", [(p.x + .03, p.z + lift - .02) for p in shape[:11]] + [(shape[10].x, shape[10].z + lift)], m["laiton"], 96)
+    counter = vent.empty("grenier_contre", (0, 0, lift + .36), (math.radians(-6), math.radians(4), 0))
+    for ob in (vent.band("grenier_contre_cercle", 1.5, .13, .05, m["laiton"]), vent.ring("grenier_contre_filet", 1.53, .012, m["veine"])):
+        ob.parent = counter
+    vent.wind("grenier_spirale", m, (0, 0, 0), .75, .3, .42, lift + .1)
     # Socle et amarres.
     base = lathe("grenier_socle", [(0, .34), (.95, .34), (1.02, .3), (1.05, .06), (1.45, .06), (1.5, 0)], m["pierre"], 64)
     modifier(base, "BEVEL", width=.02, segments=2)

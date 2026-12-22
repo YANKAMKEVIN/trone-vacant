@@ -209,6 +209,17 @@ def glow(name, color, strength):
     return mat
 
 
+def glass(name, color, inner, strength):
+    """Verre de cristal teinté, éclairé du dedans (opaque dans le jeu, sans réfraction coûteuse)."""
+    mat, _, bsdf = _nodes(name)
+    bsdf.inputs["Base Color"].default_value = _rgb(color)
+    bsdf.inputs["Emission Color"].default_value = _rgb(inner)
+    bsdf.inputs["Emission Strength"].default_value = strength
+    bsdf.inputs["Roughness"].default_value = 0.12
+    bsdf.inputs["Alpha"].default_value = 0.72
+    return mat
+
+
 def palette():
     return {
         "terre": painted("terre", "8f3f22", "c06a3a", 0.92, 1.6, 0.45, 30),
@@ -227,6 +238,9 @@ def palette():
         "sol": painted("sol", "8a4022", "b9653a", 0.98, 0.5, 0.7, 7),
         "herbe": painted("herbe", "a8803c", "dcb765", 0.9, 1.5, 0.0),
         "veine": glow("veine", "14c4b0", 2.0),
-        "braise": glow("braise", "ff8a1c", 1.3),
-        "cristal": glow("cristal", "7ff5e4", 6.0),
+        "souffle": glow("souffle", "35d8c6", .7),
+        "toile": painted("toile", "c9a874", "ecd9b0", 0.9, 3, 0.3, 90),
+        "verre": glass("verre", "f08a24", "ff6a08", .22),
+        "braise": glow("braise", "ff7208", 1.1),
+        "cristal": glow("cristal", "10bfae", 1.5),
     }

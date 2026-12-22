@@ -10,6 +10,7 @@ from mathutils import Euler, Vector
 
 import pieces
 import savanes
+import vent
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 
@@ -41,6 +42,20 @@ def ground(m, rng):
                        p + lean * .4 + Vector((0, 0, tall * .6)) - side * .8, p + lean + Vector((0, 0, tall))]
             quads += [(b, b + 1, b + 2, b + 3), (b + 3, b + 2, b + 4)]
     pieces.mesh("herbes", blades, quads, m["herbe"], False)
+
+
+def far_granary(at, seed):
+    """Copie liée du grenier (sans socle ni amarres), portée plus haut par le vent."""
+    root = vent.empty(f"loin_{seed}", Vector(at) - Vector((5.9, .4, 0)), (0, 0, 0))
+    copies = {}
+    skip = ("grenier_socle", "grenier_glyphe", "grenier_amarres", "grenier_piquets", "grenier_fanions", "grenier_spirale", "grenier_souffle", "grenier_lueur")
+    for ob in [o for o in bpy.data.objects if o.name.startswith("grenier_") and not o.name.startswith(skip) and "." not in o.name]:
+        dup = ob.copy()
+        dup.name = f"loin{seed}_" + ob.name
+        bpy.context.collection.objects.link(dup)
+        copies[ob] = dup
+    for ob, dup in copies.items():
+        dup.parent = copies.get(ob.parent, root)
 
 
 def hero(at, turn):
@@ -106,8 +121,14 @@ def main():
     ground(m, rng)
     savanes.case(m, rng)
     savanes.grenier(m, rng, (5.9, .4, 0))
+    vent.tower(m, (3.5, 30, 0), 17, .4)
+    vent.tower(m, (25.5, 38, 0), 16, 1.1)
+    for i, at in enumerate(((14.2, 19, 2.6), (-12.5, 22, 3.4), (-22, 40, 7.0), (17.5, 36, 6.0))):
+        far_granary(at, i)
+    for i, at in enumerate(((1.35, -3.2, 0), (-1.75, -3.4, 0), (3.75, -.6, 0), (9.0, -1.6, 0))):
+        vent.lamp(f"lampe_{i}", at, m)
     if "sans_heros" not in args:
-        hero((2.55, -3.9, 0), math.radians(155))
+        hero((2.9, -4.4, 0), math.radians(155))
     sky()
     sun = bpy.data.lights.new("soleil", "SUN")
     sun.energy, sun.angle, sun.color = 4.2, math.radians(1.5), (1, .62, .33)
@@ -122,7 +143,7 @@ def main():
     ob.rotation_euler = (Vector((2.5, 0, 1.5)) - ob.location).to_track_quat("-Z", "Y").to_euler()
     bpy.context.collection.objects.link(ob)
     cam = bpy.data.cameras.new("camera")
-    cam.lens = 33
+    cam.lens = 30
     ob = bpy.data.objects.new("camera", cam)
     ob.location = (3.4, -13.2, 1.9)
     ob.rotation_euler = (Vector((2.95, 0, 2.95)) - ob.location).to_track_quat("-Z", "Y").to_euler()
