@@ -36,7 +36,8 @@ func test_smoke_drifts_with_the_wind_and_stays_light() -> void:
 
 func test_kelenga_has_smoke_from_its_huts() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/kelenga.json"))
-	assert_gt(data.fumees.size(), 2)
+	# Les cases à toit-fleur n'ont pas de fumée (un cristal ouvre leur toit) : seules les deux maisons fument.
+	assert_eq(data.fumees.size(), 2)
 
 
 func test_every_declared_plume_is_inside_its_place_and_budgeted() -> void:

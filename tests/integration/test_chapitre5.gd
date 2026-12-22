@@ -125,13 +125,14 @@ func test_debug_start_opens_the_chapter_at_the_pass() -> void:
 func test_places_fit_every_tier_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for id in PLACES:
-		var state := GameState.new()
-		state.place = id
-		var place := Place.create(state)
-		add_child_autofree(place)
 		for tier in Graphics.tiers.order:
+			# Le niveau choisit la finesse des modèles à la construction ([ModelVariants]) : un lieu par niveau.
 			Graphics.apply(tier)
+			var state := GameState.new()
+			state.place = id
+			var place := Place.create(state)
+			add_child_autofree(place)
 			Graphics.apply_to_scene(place)
 			var stats := SceneStats.collect(place)
 			assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s, %s : %s" % [id, tier, stats])
-		place.free()
+			place.free()
