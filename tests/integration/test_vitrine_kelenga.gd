@@ -91,6 +91,42 @@ func test_trees_and_grass_are_the_same_every_time_and_off_the_paths() -> void:
 		assert_gt(layout.field().sample(layout.field().f, Vector2(tuft.x, tuft.y)), 0.0)
 
 
+## Les trois parcours du bot et tous les points du récit restent dégagés des objets de cour.
+func test_no_yard_object_blocks_a_passage() -> void:
+	var place := await _place()
+	var shapes := PlaceChecks.solid_shapes(place)
+	for bot: String in ["chapitre5_justice", "chapitre5_pardon", "chapitre12_rallier"]:
+		for point in PlaceChecks.passage_points(PLACE, "res://data/bot/%s.json" % bot):
+			for shape in shapes:
+				assert_false(PlaceChecks.overlaps(shape, point, PlaceChecks.CLEARANCE),
+					"%s : %s sur le point %s" % [bot, shape.get_parent().name, point])
+
+
+func test_village_buildings_have_their_shapes_and_collisions() -> void:
+	var parent := Node3D.new()
+	add_child_autofree(parent)
+	var specs := []
+	for kind in KitVillage.TYPES:
+		specs.append({"id": "essai_" + kind, "type": kind, "position": [0, 0, 0], "motif": "losanges",
+			"taille": [2.4, 1.0, 2.2]})
+	var root := KitBuildings.build(specs, {}, parent, false)
+	assert_eq(root.get_child_count(), KitVillage.TYPES.size())
+	for body in root.get_children():
+		assert_gt(body.find_children("*", "MeshInstance3D", true, false).size(), 0, str(body.name))
+		var solid := body.find_children("*", "CollisionShape3D", true, false).size()
+		assert_eq(solid > 0, not str(body.name).ends_with("linge"), "%s : %d collisions" % [body.name, solid])
+
+
+func test_wall_tufts_leave_the_door_free() -> void:
+	var house := {"id": "h", "type": "case_ronde", "position": [3, 0, 4], "yaw_deg": 90, "taille": [4, 4, 2]}
+	var tufts := Meadow.wall_tufts([house], 40)
+	assert_gt(tufts.size(), 10)
+	for tuft in tufts:
+		var away := Vector2(tuft.x - 3.0, tuft.y - 4.0)
+		assert_gt(away.length(), 2.0, "hors du mur")
+		assert_lt(away.normalized().dot(Vector2.RIGHT), cos(0.55), "la porte (vers +x) reste libre")
+
+
 func test_every_level_keeps_its_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier: String in ["bas", "moyen", "haut"]:

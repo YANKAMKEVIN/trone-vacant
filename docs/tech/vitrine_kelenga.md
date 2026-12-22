@@ -7,8 +7,8 @@ l'ambiance d'Expedition 33 (composition, lumière, couleurs), image `DA_CAPITALE
 | Étape | Contenu | État |
 |---|---|---|
 | 0 | quatre vues fixes (`tools/capture/capture_vitrine.gd`) et composition | fait |
-| 1 | relief du village, bords, horizon | fait, à juger par Kevin |
-| 2 | cases variées, cours, traces de vie, végétation | à faire |
+| 1 | relief du village, bords, horizon | fait, validé par Kevin le 22/12 |
+| 2 | cases variées, cours, traces de vie, végétation | fait, à juger par Kevin |
 | 3 | lumière du soir, lumière cuite, air vivant | à faire |
 | 4 | cheveux, peau, tissu, contour des personnages | à faire |
 | 5 | combat dans la salle du trône | à faire |
@@ -34,11 +34,26 @@ ciel de feu. Trois plans de couleur : terre cuite, or de la savane, violet du lo
   les matières de Kélenga sans être Kélenga).
 - **Lumière** : premier étalonnage du soir et de la nuit (`climat.etalonnage` du lieu).
 
+## Étape 2 : ce qui change
+
+- **Bâtisses rondes** ([KitVillage], formes dans [KitRound], pièces peintes dans [KitPaint]) : `case_ronde`
+  (toit conique à étages, porte cintrée, rideau), `grenier` (sur pierres, échelle taillée). La case de
+  Dame Assiatou et une autre restent carrées, pour la variété.
+- **Frises peintes** : `motif` (triangles, losanges, chevrons) et `couleurs` ; indigo et or pour Dame
+  Assiatou [D]. Motifs géométriques d'invention, à valider par Kevin.
+- **Cours** : `tas_bois`, `mortier`, `linge` (étoffes au vent, `cloth_sway.gdshader`), `cloture`, `enclos` ;
+  jarres, nattes, marmites, bancs repris des objets du dépôt.
+- **Végétation** : touffes au pied des murs (`prairie.pied_murs`), buissons, trois grands arbres dehors.
+- **Grand Grenier** : tours rondes au lieu de boîtes ; encore trop pâle le soir (étape 3).
+- Champ `dense` d'un objet sans collision : masqué au niveau bas.
+
+Planche : `captures/vitrine_kelenga_etape2.jpg`.
+
 ## À savoir
 
 - `lumiere_cuite` est retirée de Kélenga : l'ancienne carte ne correspond plus au terrain. Ses
   fichiers restent dans `assets/lumiere/kelenga/` ; ils seront refaits à l'étape 3.
-- Scène complète : 283 appels, 477 000 triangles au moyen et au haut (budget du moyen : 450 et
+- Scène complète : 353 appels, 540 000 triangles au moyen et au haut (budget du moyen : 450 et
   600 000). **Fluidité non mesurée** : S21 et S24 à l'étape 6.
 - Toutes les hauteurs, couleurs et places sont [D].
 

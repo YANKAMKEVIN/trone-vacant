@@ -8,7 +8,8 @@ extends RefCounted
 ##
 ## Champs : `id`, `type` (maison, abri, muret, rocher), `position` [x, y, z] (pied), `yaw_deg`,
 ## `taille` [largeur, profondeur, hauteur] (pour une maison : hauteur des murs ; un rocher :
-## diamètre et hauteur). Matériaux : clés `terre`, `pierre_seche`, `chaume`, `bois`, `roche` des
+## diamètre et hauteur). [KitVillage] ajoute les cases rondes, les greniers et les objets de cour
+## (types et champs décrits là-bas). Matériaux : clés `terre`, `pierre_seche`, `chaume`, `bois`, `roche` des
 ## « surfaces » du lieu (une couleur unie si la clé manque).
 
 const TYPES: PackedStringArray = ["maison", "abri", "muret", "rocher"]
@@ -53,7 +54,8 @@ static func materials_for(surfaces: Dictionary) -> Dictionary:
 static func place(spec: Dictionary, materials: Dictionary,
 		keep_bake_proxies: bool = true) -> StaticBody3D:
 	var kind := str(spec.get("type", ""))
-	if not kind in TYPES:
+	var village := kind in KitVillage.TYPES
+	if not kind in TYPES and not village:
 		push_error("Bâtisse de type inconnu : %s" % kind)
 		return null
 	var size_a: Array = spec.get("taille", [2.0, 2.0, 2.0])
@@ -72,8 +74,17 @@ static func place(spec: Dictionary, materials: Dictionary,
 			_wall(body, size, materials)
 		"rocher":
 			_rock(body, size, materials, hash(body.name))
-	KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
-	body.set_meta("size", size)
+	if village:
+		KitVillage.build(body, kind, size, materials, spec)
+		# Le linge n'a pas de collision : décor seul, masqué au niveau bas.
+		if kind == "linge":
+			body.add_to_group(TrailDressing.DENSE_GROUP)
+	else:
+		KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
+		if kind == "maison" and spec.has("motif"):
+			KitVillage.house_frieze(body, size, spec)
+	if not kind in KitVillage.LIGHT:
+		body.set_meta("size", size)
 	body.set_meta("kind", kind)
 	return body
 

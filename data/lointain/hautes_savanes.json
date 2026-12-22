@@ -180,77 +180,93 @@
       "batisses": [
         {
           "id": "tour",
-          "type": "maison",
+          "type": "case_ronde",
           "position": [
             0,
             0,
             -4
           ],
-          "yaw_deg": 8,
+          "yaw_deg": 0,
           "taille": [
-            11,
-            11,
-            25
-          ]
+            9.5,
+            9.5,
+            24
+          ],
+          "motif": "losanges"
         },
         {
-          "id": "corps_o",
-          "type": "maison",
+          "id": "tour_o",
+          "type": "case_ronde",
           "position": [
-            -12,
+            -10.5,
             0,
-            2
+            0
           ],
           "yaw_deg": 0,
           "taille": [
-            9,
             8,
-            11
-          ]
-        },
-        {
-          "id": "corps_e",
-          "type": "maison",
-          "position": [
-            12,
-            0,
-            1
-          ],
-          "yaw_deg": 0,
-          "taille": [
-            9,
             8,
             13
           ]
         },
         {
-          "id": "silo_1",
-          "type": "maison",
+          "id": "tour_e",
+          "type": "case_ronde",
           "position": [
-            -7,
+            10,
             0,
-            12
+            -1
           ],
-          "yaw_deg": 20,
+          "yaw_deg": 0,
           "taille": [
-            4,
-            4,
+            7.5,
+            7.5,
+            16
+          ]
+        },
+        {
+          "id": "silo_1",
+          "type": "case_ronde",
+          "position": [
+            -5.5,
+            0,
+            9
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            4.6,
+            4.6,
             7
           ]
         },
         {
           "id": "silo_2",
-          "type": "maison",
+          "type": "case_ronde",
           "position": [
-            7,
+            1.5,
             0,
-            13
+            11
           ],
-          "yaw_deg": -15,
+          "yaw_deg": 0,
           "taille": [
-            4,
-            4,
-            7
+            4.2,
+            4.2,
+            6
+          ]
+        },
+        {
+          "id": "silo_3",
+          "type": "case_ronde",
+          "position": [
+            8,
+            0,
+            9.5
+          ],
+          "yaw_deg": 0,
+          "taille": [
+            5,
+            5,
+            8
           ]
         },
         {
@@ -259,13 +275,13 @@
           "position": [
             0,
             0,
-            19
+            17
           ],
           "yaw_deg": 0,
           "taille": [
             34,
             1.2,
-            3.6
+            3.2
           ]
         }
       ],
@@ -276,7 +292,8 @@
           "nuit"
         ]
       },
-      "distinct": true
+      "distinct": true,
+      "teinte": "a08078"
     }
   ],
   "pied_brume": 10.0,

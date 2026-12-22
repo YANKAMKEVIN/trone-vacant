@@ -4,7 +4,7 @@ _Mis à jour le 2026-12-22._
 
 ## Vitrine 3D Kélenga — branche `claude/kelenga-vitrine` (22/12)
 
-Une scène 3D au plus haut niveau avant de décider de la suite de la 3D : plan, [D] et limites dans `docs/tech/vitrine_kelenga.md`. **Étape 1 faite** (relief, terre battue, prairie, plaine et tables rocheuses, Grand Grenier au loin). Lumière cuite de Kélenga retirée jusqu'à l'étape 3. Fluidité non mesurée. **À juger par Kevin** avant l'étape 2 ; pas de fusion d'ici là.
+Une scène 3D au plus haut niveau avant de décider de la suite de la 3D : plan, [D] et limites dans `docs/tech/vitrine_kelenga.md`. **Étape 1 validée par Kevin** (relief, prairie, horizon). **Étape 2 faite** (cases rondes, greniers, frises peintes, cours vivantes : `KitVillage`), **à juger par Kevin**. Prochaine : étape 3, lumière du soir et cuisson. Lumière cuite de Kélenga retirée jusque-là. Fluidité non mesurée ; pas de fusion sans son accord.
 
 ## Bande-annonce Play Store — branche `claude/boutique-bande-annonce` (21/12, fin du point 49)
 

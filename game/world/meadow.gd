@@ -24,6 +24,8 @@ static func build(layout: RoomLayout) -> MultiMeshInstance3D:
 	var transforms: Array[Transform3D] = []
 	for p in points(layout.field(), spec):
 		transforms.append(TrailDressing._tuft_at(layout, Vector2(p.x, p.y), p.z, p.w))
+	for p in wall_tufts(layout.data.get("batisses", []), int(spec.get("pied_murs", 0))):
+		transforms.append(TrailDressing._tuft_at(layout, Vector2(p.x, p.y), p.z, p.w))
 	return TrailDressing._multimesh("Prairie", TrailDressing._tinted(tuft_mesh(), material),
 		transforms)
 
@@ -55,6 +57,35 @@ static func points(field: TrailField, spec: Dictionary) -> Array[Vector4]:
 			var grown := smoothstep(float(gap[0]), float(gap[0]) + 3.0, d)
 			out.append(Vector4(at.x, at.y, turn,
 				lerpf(float(tall[0]), float(tall[1]), grown * (0.55 + 0.45 * luck))))
+	return out
+
+
+## Touffes (x, z, angle, hauteur) au pied des murs : [param count] places par bâtisse, un tiers laissé
+## nu, jamais devant la porte.
+static func wall_tufts(houses: Array, count: int) -> Array[Vector4]:
+	var out: Array[Vector4] = []
+	for house: Dictionary in houses:
+		if not str(house.type) in ["maison", "case_ronde", "grenier", "muret"]:
+			continue
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(str(house.id))
+		var half := Vector2(float(house.taille[0]), float(house.taille[1])) / 2.0
+		var turn := deg_to_rad(float(house.get("yaw_deg", 0.0)))
+		for i in count:
+			var around := TAU * (float(i) + rng.randf()) / count
+			var away := rng.randf_range(0.08, 0.4)
+			var tall := rng.randf_range(0.2, 0.55)
+			if rng.randf() < 0.33 or absf(wrapf(around, -PI, PI)) < 0.6:
+				continue
+			var side := Vector2(sin(around), cos(around))
+			var edge := side * half
+			if str(house.type) in ["maison", "muret"]:
+				edge = side * minf(half.x / maxf(absf(side.x), 0.01), half.y / maxf(absf(side.y), 0.01))
+			edge += side * away
+			# Même sens que Basis(UP, turn) sur (x, z).
+			var at := Vector2(edge.x * cos(turn) + edge.y * sin(turn), -edge.x * sin(turn) + edge.y * cos(turn))
+			out.append(Vector4(float(house.position[0]) + at.x, float(house.position[2]) + at.y,
+				rng.randf() * TAU, tall))
 	return out
 
 

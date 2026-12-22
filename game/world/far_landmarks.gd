@@ -69,6 +69,9 @@ func _build_buildings(group: Dictionary) -> void:
 	var cap := float(scenery.far.cap)
 	var source := RoomLayout.load_place(String(group.get("surfaces_de", "")))
 	var materials := KitBuildings.materials_for(source.data.get("surfaces", {}))
+	# « teinte » : le brouillard du moteur éclaircit déjà le groupe, on assombrit ses matières.
+	for material: StandardMaterial3D in materials.values():
+		material.albedo_color *= Color(str(group.get("teinte", "ffffff")))
 	var foot := FarLayout.cloud_sea_y(scenery.far) - FarScenery.FOOT_BELOW_SEA
 	var spur_spec: Dictionary = group.get("eperon", {})
 	var rock := scenery.shade(Color(String(spur_spec.get("couleur", "#3b4148"))), at.length())
