@@ -203,8 +203,7 @@ func test_wind_pieces_live_and_can_go_dark() -> void:
 		# L'enceinte est ronde : ses collisions sont les boîtes cachées du lieu.
 		assert_eq(solids > 0, kind != "enceinte_vent", str(body.name))
 		var motion := body.get_node("Vent") as WindMotion
-		var still := ["enceinte_vent", "etal_grains", "etal_tissus", "acacia", "tente", "pierre_rois", "chaos_roche"]
-		if kind in still:
+		if motion.spinners.is_empty() and not kind in ["case_fleur", "grenier_vent", "porte_vent", "puits_vent", "tour_voiles"]:
 			continue
 		assert_gt(motion.spinners.size(), 0, "%s a un anneau qui tourne" % body.name)
 		var ring := motion.spinners[0].node as Node3D

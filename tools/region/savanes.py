@@ -13,6 +13,10 @@ import os
 import sys
 
 import numpy as np
+from scipy.ndimage import map_coordinates
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sol import Soil  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 SIZE, N = 300, 301
@@ -121,7 +125,7 @@ def relief():
     gy, gx = np.gradient(h)
     slope = np.hypot(gx, gy)
     kind = np.where((slope > .62) & (kind != CHEMIN), ROCHE, kind)
-    for x0, x1, z0, z1 in ((-34, -8, 47, 62), (12, 34, 44, 58), (34, 54, 14, 36), (-56, -44, 14, 40)):
+    for x0, x1, z0, z1 in FIELDS:
         inside = (X > x0) & (X < x1) & (Z > z0) & (Z < z1) & (kind == HERBE)
         kind = np.where(inside, CHAMP, kind)
     dist, _ = near(curve(RAVIN))
@@ -180,7 +184,7 @@ def outside():
     """Hors du village : le Grand Grenier, la tour de guet, le camp, le pont, les repères."""
     b = []
     pieces = [{"id": "grand_grenier", "type": "grand_grenier", "position": [0, 0, -119], "yaw_deg": 0, "taille": [42.0, 38.0, 30.0]}]
-    b.append(bloc("bouche_caves", -26.6, -112, [2.4, 4, 3.4], "201814", solid=False))
+    pieces.append({"id": "bouche_caves", "type": "bouche_caves", "position": [-28.2, 0, -112], "yaw_deg": 270, "taille": [5.0, 2.6, 4.0]})
     # Pont, tour de guet de Nafi, camp des déserteurs.
     pieces.append({"id": "pont", "type": "pont_vent", "position": [75.5, .47, 0], "yaw_deg": 0, "taille": [23.0, 3.6, .4], "absolu": True})
     pieces.append({"id": "tour_guet", "type": "tour_guet", "position": [108, 0, 13], "yaw_deg": -50, "taille": [3.8, 3.8, 13.0]})
@@ -197,24 +201,124 @@ def outside():
     return pieces, b
 
 
-def acacias(kind, slope, pieces, count=34):
-    """Acacias semés dans l'herbe plate, en bosquets lâches, loin des chemins, des pièces et entre eux."""
-    rng, out = np.random.default_rng(12), []
+def nature(kind, slope, pieces, h):
+    """Arbres (pièces à collision) et semis : loin des chemins, des bâtiments et les uns des autres."""
+    rng, trees = np.random.default_rng(12), []
     taken = [(p["position"][0], p["position"][2], max(p["taille"][:2]) / 2 + 3.5) for p in pieces if p["type"] != "enceinte_vent"]
-    for _ in range(6000):
-        x, z = rng.uniform(-136, 136), rng.uniform(-136, 120)
-        if len(out) == count:
-            break
-        if math.hypot(x, z) < 47 or math.sin(x * .045 + 1) + math.cos(z * .05) < .1:
-            continue
+    def free(x, z, r):
+        return not any(math.hypot(x - a, z - b) < q + r for a, b, q in taken)
+    def plain(x, z, wide, steep):
         j, i = round(z + 150), round(x + 150)
-        around = kind[j - 3:j + 4, i - 3:i + 4]
-        if (around != HERBE).any() or slope[j, i] > .3 or any(math.hypot(x - a, z - b) < r for a, b, r in taken):
+        return (kind[j - wide:j + wide + 1, i - wide:i + wide + 1] == HERBE).all() and slope[j, i] < steep
+    for x, z, w in ((-48, 66, 4.8), (112, 66, 5.4), (-52, -88, 5.0)):
+        trees.append(("baobab", x, z, w))
+        taken.append((x, z, 6))
+    for _ in range(9000):
+        if len(trees) >= 45:
+            break
+        x, z = rng.uniform(-136, 136), rng.uniform(-136, 120)
+        if math.hypot(x, z) < 48 or math.sin(x * .045 + 1) + math.cos(z * .05) < .1 or not plain(x, z, 3, .3) or not free(x, z, 0):
             continue
-        w = rng.uniform(5.5, 8.5)
-        taken.append((x, z, 6.5))
-        out.append({"id": f"acacia_{len(out)}", "type": "acacia", "position": [round(x, 1), -.1, round(z, 1)], "yaw_deg": int(rng.integers(360)), "taille": [round(w, 1), round(w, 1), 7.0]})
-    return out
+        taken.append((x, z, 6.0))
+        trees.append((("acacia", "acacia_b", "acacia_c")[rng.integers(3)], x, z, rng.uniform(5.8, 8.6)))
+    out = [{"id": f"arbre_{k}_{t}", "type": t, "position": [round(x, 1), -.1, round(z, 1)], "yaw_deg": int(rng.integers(360)),
+            "taille": [round(w, 1), round(w, 1), 7.0]} for k, (t, x, z, w) in enumerate(trees)]
+    sow = {}
+    def put(piece, x, z, s):
+        sow.setdefault(piece, []).append([round(float(x), 1), round(float(z), 1), int(rng.integers(360)), round(float(s), 2)])
+    # Éboulis au pied des falaises : en bas d'une pente forte, sur du plat.
+    gy, gx = np.gradient(h)
+    for _ in range(30000):
+        if len(sow.get("eboulis", [])) + len(sow.get("eboulis_b", [])) >= 110:
+            break
+        i, j = rng.integers(8, N - 8, 2)
+        x, z = i - 150, j - 150
+        up = max((h[j + dj, i + di] - h[j, i]) for di, dj in ((4, 0), (-4, 0), (0, 4), (0, -4)))
+        if up > 2.0 and slope[j, i] < .55 and (kind[j - 2:j + 3, i - 2:i + 3] != CHEMIN).all() and free(x, z, -1.5):
+            taken.append((x, z, 2.6))
+            put("eboulis" if rng.random() < .5 else "eboulis_b", x, z, rng.uniform(.5, 1.25))
+    for x, z in ((58, -26), (90, 24), (112, 26), (128, 8), (62, -44), (122, -2)):
+        for k in range(4):
+            a, r = rng.uniform(0, math.tau), 0 if k == 0 else rng.uniform(2, 5)
+            put("termitiere", x + math.cos(a) * r, z + math.sin(a) * r, 1.35 if k == 0 else rng.uniform(.4, .85))
+    for piece, count, far in (("buisson", 150, 2.0), ("bois_mort", 16, 3.0)):
+        for _ in range(9000):
+            if len(sow.get(piece, [])) >= count:
+                break
+            x, z = rng.uniform(-140, 140), rng.uniform(-138, 138)
+            if math.hypot(x, z) > 46 and plain(x, z, 2, .45) and free(x, z, -1.0):
+                taken.append((x, z, far))
+                put(piece, x, z, rng.uniform(.7, 1.3))
+    reach = {"termitiere": 170, "eboulis": 120, "eboulis_b": 120, "buisson": 70, "bois_mort": 70}
+    return out, [{"piece": k, "portee": reach[k], "points": v} for k, v in sorted(sow.items())]
+
+
+# Trois lumières (et la nuit) : soleil chaud, ombre froide, lointain pâle, brume dans le ravin [D].
+MOMENTS = {
+    "matin": {"energie": 1.7, "elevation": 17, "azimut": 120, "soleil": "#FFE2B8", "ambiance": "#8794BC", "saturation": .92, "contraste": 1.04,
+              "brouillard": {"densite": .0024, "couleur": "#D8C3BE"}, "brume_altitude": 1.2, "brume_basse": .10, "contre_jour": {"couleur": "#9DB2E8", "energie": .28}},
+    "jour": {"energie": 1.35, "exposition": .82, "ciel_energie": .85, "elevation": 52, "azimut": 215, "soleil": "#FFF1DC", "ambiance": "#76849F", "saturation": 1.0, "contraste": 1.1,
+             "brouillard": {"densite": .0009, "couleur": "#B9BCBE"}, "brume_altitude": -2.5, "brume_basse": .05, "contre_jour": {"couleur": "#A9BCE6", "energie": .2}},
+    "soir": {"energie": 2.0, "elevation": 11, "azimut": 205, "soleil": "#FFD09A", "ambiance": "#6F78A8", "saturation": .84, "contraste": 1.06, "ciel_energie": .92,
+             "brouillard": {"densite": .0019, "couleur": "#C99C92"}, "brume_altitude": -1.0, "brume_basse": .12, "contre_jour": {"couleur": "#8C9BE0", "energie": .38},
+             "meteo_visuelle": ["poussiere_doree"]},
+    "nuit": {"energie": .62, "ambiance": "#34458A", "soleil": "#7C98FF", "saturation": .85, "brouillard": {"densite": .0022, "couleur": "#31406B"},
+             "brume_altitude": .5, "brume_basse": .10, "contre_jour": {"couleur": "#5E74C8", "energie": .15}},
+}
+FIELDS = ((-34, -8, 47, 62), (12, 34, 44, 58), (34, 54, 14, 36), (-56, -44, 14, 40))
+WIDE = ("col", "est", "grenier", "falaises")
+
+
+def paint_soil(h, kind, pieces, semis):
+    """Carte du sol : usure des chemins et des seuils, champs, sable du ravin, ombres de contact."""
+    s = Soil(SIZE)
+    for name, (width, pts) in ROUTES.items():
+        s.track([tuple(p[:2]) for p in curve(pts)[::4]], width * 1.15, ruts=name in WIDE)
+    for x, z, r, _ in PALIERS.values():
+        s.yard(x, z, r * .72, .9)
+    # Village : des portes à la place, au marché, au puits, aux seuils.
+    s.yard(0, -1, 9.5)
+    s.yard(22, 22, 6.5, .95)
+    for a, b, w in (((0, 42), (0, 8), 3.4), ((0, -42), (0, -9), 3.0), ((42, 0), (9, 0), 3.0), ((-42, 0), (-9, 0), 3.0), ((4, 9), (18, 20), 2.2),
+                    ((40, 2), (28, 20), 1.8), ((-8, 4), (-20, 12), 1.8), ((-20, 12), (-26, 20), 1.6), ((-20, 12), (-33, 30), 1.4),
+                    ((-10, -4), (-21, -16), 1.8), ((8, -8), (22, -20), 1.8), ((22, -20), (27, -30), 1.5), ((2, 34), (13, 30), 1.4), ((-2, 34), (-13, 29), 1.4)):
+        mid = ((a[0] + b[0]) / 2 + (b[1] - a[1]) * .06, (a[1] + b[1]) / 2 - (b[0] - a[0]) * .06)
+        s.track([tuple(p[:2]) for p in curve([(*a, 0), (*mid, 0), (*b, 0)])[::2]], w, .95)
+    for p in pieces:
+        x, _, z = p["position"]
+        w, d = p["taille"][:2]
+        yaw = math.radians(p["yaw_deg"])
+        t = p["type"]
+        if t in ("case_fleur", "four_vent", "puits_vent", "tente", "tour_guet", "tour_voiles", "grenier_vent"):
+            reach = w / 2 + .9
+            s.yard(x + math.sin(yaw) * reach, z + math.cos(yaw) * reach, 1.7, .95)
+            s.yard(x, z, w / 2 + .8, .7)
+        if t == "puits_vent":
+            s.yard(x, z, 3.4)
+        if t in ("lampe_vent", "enceinte_vent", "pont_vent", "porte_vent"):
+            continue
+        if t == "grand_grenier":
+            s.shade(x, z, 43, 39, 0, .5, 1.6, False)
+        elif t.startswith("acacia") or t == "baobab":
+            s.shade(x, z, w * .75, w * .75, 0, .20, 1.6)
+            s.shade(x, z, 1.0 if t != "baobab" else w * .9, 1.0 if t != "baobab" else w * .9, 0, .5, .7)
+        else:
+            s.shade(x, z, w, d, p["yaw_deg"], .6, .8, t not in ("etal_grains", "etal_tissus", "tente"))
+    s.shade(0, -1, 5, 5, 0, .6, 2.2)
+    for i in range(160):
+        a = math.tau * i / 160
+        s.shade(41.5 * math.cos(a), 41.5 * math.sin(a), 1.8, 1.8, 0, .4, .5)
+    for q in semis:
+        size = {"eboulis": 2.6, "eboulis_b": 2.6, "termitiere": 2.0, "buisson": 1.2, "bois_mort": 2.0}[q["piece"]]
+        for x, z, _, k in q["points"]:
+            s.shade(x, z, size * k, size * k, 0, .5, .45)
+    for q in FIELDS:
+        s.crop(*q)
+    bed, _ = near(curve(RAVIN))
+    g = np.stack([s.Z + SIZE / 2, s.X + SIZE / 2])
+    s.sand = np.clip(1.5 - map_coordinates(bed, g, order=1, mode="nearest") / (3.6 + .8 * s.rough), 0, 1) * (s.Z < 60)
+    s.hollows(h, 1.0)
+    s.save(os.path.join(ROOT, "assets/decor/savanes/textures/savanes_sol.png"))
 
 
 def main():
@@ -228,17 +332,28 @@ def main():
     base = json.load(open(os.path.join(ROOT, "data/lieux/kelenga.json")))
     huts, blocs = village()
     pieces, volumes = outside()
-    huts += pieces + acacias(kind, slope, huts + pieces)
+    huts += pieces
+    trees, semis = nature(kind, slope, huts, h)
+    huts += trees
+    paint_soil(h, kind, huts, semis)
     # L'air est plus clair que dans un petit lieu : du col, on doit lire le Grand Grenier à 260 m.
     climat = json.loads(json.dumps({**base["climat"], "moment": "soir"}))
-    climat["etalonnage"]["soir"]["brouillard"]["densite"] = 0.0016
-    trees = [(0, -1, 11), (-46, 48, 7), (50, 48, 6)]
+    climat["etalonnage"] = MOMENTS
+    trees = [(0, -1, 11)]
+    glow = []
+    for p in huts:
+        x, z, t = p["position"][0], p["position"][2], p["type"]
+        spec = {"porte_vent": (6.5, "ff9a40"), "puits_vent": (4.6, "28c8b8"), "four_vent": (4.4, "ff7a28"), "lampe_vent": (3.6, "28c8b8"),
+                "tour_voiles": (6, "ffb050"), "etal_grains": (3.4, "28c8b8"), "etal_tissus": (3.4, "28c8b8")}.get(t)
+        if spec:
+            glow.append([x, z, *spec])
     place = {
         "_doc": "Région continue des Hautes Savanes, en volumes gris (tools/region/savanes.py) : essai des distances, des chemins et des combats avant le décor. Hors de l'histoire. Valeurs [D].",
         "id": "savanes_region", "nom": "Les Hautes Savanes", "contexte": "Essai de région", "plein_air": True,
         "climat": climat, "lointain": {"origine": [0, 0], "altitude": 0, "cap_deg": 0, "reperes": False},
         "size": {"width": SIZE, "depth": SIZE, "height": 60.0}, "spawn": {"position": [0, 24, 141], "yaw": 0.0},
-        "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "faune": False,
+        "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "sol": "res://assets/decor/savanes/textures/savanes_sol.png", "semis": semis, "faune": False,
+        "lueurs": {"moments": {"matin": .2, "soir": .5, "nuit": 1.0}, "couleur": "ffad5c", "maisons": [p["id"] for p in huts if p["type"] == "case_fleur"], "taches": glow},
         "props": [{"id": f"arbre_{i}", "model": "res://assets/decor/prologue/fromager.glb", "position": [x, -.2, z], "yaw_deg": i * 47,
                    "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)],
         "batisses": huts, "blocs": blocs + volumes, "hangings": [], "zones": [], "torches": [],

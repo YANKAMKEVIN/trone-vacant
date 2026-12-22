@@ -20,7 +20,7 @@ signal resolved(id: String, outcome: String)
 
 const PATH: String = "res://data/battle/placements/%s.json"
 ## Dans une région, un ennemi posté ne se dessine plus au-delà : il ne ferait que deux points à l'écran (m) [D].
-const REGION_REACH: float = 120.0
+const REGION_REACH: float = 72.0
 
 var place: Place
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.

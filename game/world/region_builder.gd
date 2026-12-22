@@ -8,10 +8,13 @@ extends RefCounted
 const CHUNK: int = 50
 const NEAR: float = 95.0
 const FAR_STEP: int = 5
-const TONES: Array = ["b5b07a", "f2d3a8", "a8988c", "e8d070", "d8b08c"]
+const TEXTURES: String = "res://assets/decor/savanes/textures/%s.jpg"
+## Teintes : la latérite tire vers l'ocre rose, sinon le soleil du soir la rend rouge vif [D].
+const TINTS := {"herbe_teinte": "fff0d8", "terre_teinte": "dcd6d2", "roche_teinte": "efe2dc"}
+const GROUND := {"herbe": "herbe_seche", "laterite": "laterite", "sable": "lit_sable", "strates": "strates"}
 
 
-static func build(map: RegionMap, root: Node3D, blocks: Array) -> void:
+static func build(map: RegionMap, root: Node3D, blocks: Array, soil: String) -> void:
 	var body := StaticBody3D.new()
 	body.name = "Sol"
 	root.add_child(body)
@@ -23,7 +26,7 @@ static func build(map: RegionMap, root: Node3D, blocks: Array) -> void:
 	collider.name = "Collision"
 	collider.shape = shape
 	body.add_child(collider)
-	var material := ground_material()
+	var material := ground_material(soil)
 	for row in range(0, map.side - 1, CHUNK):
 		for column in range(0, map.side - 1, CHUNK):
 			var near := chunk(map, column, row, 1)
@@ -45,9 +48,7 @@ static func chunk(map: RegionMap, column: int, row: int, pace: int) -> MeshInsta
 		- Vector3(map.half(), 0.0, map.half())
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()
-	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
-	var tones := TONES.map(func(t: String) -> Color: return Color(t).srgb_to_linear())
 	# Une rangée de plus de chaque côté : la jupe, au même endroit que le bord mais plus bas.
 	for j in range(-1, count + 1):
 		for i in range(-1, count + 1):
@@ -57,7 +58,6 @@ static func chunk(map: RegionMap, column: int, row: int, pace: int) -> MeshInsta
 			points.append(Vector3(c * map.step - map.half(), map.at(c, r) - (2.0 if skirt else 0.0),
 				r * map.step - map.half()) - middle)
 			normals.append(map.normal_at(c, r))
-			colors.append(tones[map.matter(c, r)])
 	var width := count + 2
 	for j in width - 1:
 		for i in width - 1:
@@ -68,7 +68,6 @@ static func chunk(map: RegionMap, column: int, row: int, pace: int) -> MeshInsta
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
 	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -79,15 +78,16 @@ static func chunk(map: RegionMap, column: int, row: int, pace: int) -> MeshInsta
 	return node
 
 
-static func ground_material() -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.albedo_texture = load("res://assets/decor/chapitre1/textures/monts_terre.jpg")
-	material.uv1_triplanar = true
-	material.uv1_world_triplanar = true
-	material.uv1_scale = Vector3.ONE * 0.18
-	material.roughness = 0.97
-	material.metallic_specular = 0.1
+## Sol peint ([code]region_ground.gdshader[/code]) : la carte `sol` du lieu dit où l'on passe.
+static func ground_material(soil: String) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://game/world/region_ground.gdshader")
+	for key: String in GROUND:
+		material.set_shader_parameter(key, load(TEXTURES % GROUND[key]))
+	material.set_shader_parameter("sol", load(soil))
+	for key: String in TINTS:
+		material.set_shader_parameter(key, Color(TINTS[key]))
+	material.set_shader_parameter("fin", Graphics.model_detail() == ModelVariants.HIGH)
 	return material
 
 

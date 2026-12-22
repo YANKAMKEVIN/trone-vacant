@@ -67,9 +67,27 @@ func test_bridge_spans_the_ravine_level_with_its_banks() -> void:
 func test_every_piece_is_modelled_and_has_a_far_version() -> void:
 	var layout := _layout()
 	var grey: Array = layout.data.blocs.filter(func(b: Dictionary) -> bool: return not bool(b.get("cache", false)))
-	assert_eq(grey.map(func(b: Dictionary) -> String: return b.id), ["bouche_caves"], "l'entrée des caves, un trou noir")
+	assert_eq(grey.map(func(b: Dictionary) -> String: return b.id), [], "aucun volume provisoire")
 	for kind in KitWind.TYPES:
 		assert_true(ResourceLoader.exists(KitWind.DIR % (kind + "_loin")), kind)
+
+
+## La prairie suit le héros : des cases autour de lui, aucune au loin, rien sur les chemins ; le mil en rangs.
+func test_grass_follows_the_hero_and_leaves_the_road_bare() -> void:
+	Graphics.apply("moyen")
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/savanes_region.json"))
+	var place := Place.create(state)
+	add_child_autofree(place)
+	var grass := place.get_node("Herbes") as RegionGrass
+	grass._process(0.0)
+	for spot: Vector2 in [Vector2(-60, 40), Vector2(23, 51)]:
+		grass.refresh(spot, 999)
+		assert_gt(grass.get_child_count(), 4, "de l'herbe ou du mil en %s" % spot)
+		for key: Vector2i in grass.cells:
+			assert_lt(((Vector2(key) + Vector2.ONE * 0.5) * RegionGrass.CELL).distance_to(spot), grass.reach + 26.0)
+	assert_gt(grass.ground(Vector2(0, 45)).r, 0.6, "la route de la porte sud est battue")
+	assert_gt(grass.ground(Vector2(23, 51)).g, 0.6, "le champ est cultivé")
+	assert_gt(grass.ground(Vector2(75, 12)).b, 0.6, "le lit du ravin est en sable")
 
 
 ## Un acacia ou une pièce posée sur la route arrêterait le héros.

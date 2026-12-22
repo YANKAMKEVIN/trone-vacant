@@ -21,6 +21,16 @@ Essayer : `--depart=savanes_region` ; bot : `tools/bot.sh savanes_region --depar
 qu'avec les volumes gris (haut : 1,36 M → 0,36 M de triangles). Un ennemi posté ne se dessine plus au-delà
 de 120 m. Un bloc `cache` est une collision seule (l'enceinte ronde).
 
+**Sol** : `tools/region/sol.py` peint `savanes_sol.png` (1200 px, 25 cm par point : usure, champ, sable, ombre au
+pied des choses), lu par `region_ground.gdshader` et par l'herbe. Quatre matières calculées sans raccord par
+`tools/assets/sols_savanes.py`. **Herbe et mil** : [RegionGrass], semés par cases de 10 m autour du héros (44 m au
+haut, 28 m au moyen), couchés par le vent et par ses pas. **Semis** : [RegionScatter] (`semis` : éboulis, termitières,
+buissons, bois mort).
+
+**Lumière** : `MOMENTS` dans `tools/region/savanes.py` (matin, jour, soir, nuit) : soleil chaud, `contre_jour` froid
+sans ombre, `brume_altitude` (brume dans le ravin), `saturation` et `contraste`. Le laiton reflète le ciel du moment
+([method KitWind.set_sky]), halos peints au sol par [VillageGlow] (`taches`).
+
 **Règles tirées du premier essai** : pente ≤ 0,8 sur tout chemin ; un rebord de 10 cm arrête le héros ; un
 combat se tient sur un palier de 5 m de rayon ; le budget se compte depuis un point de vue
 (`SceneStats.collect(lieu, œil)`), car le téléphone ne dessine que ce qui est proche.

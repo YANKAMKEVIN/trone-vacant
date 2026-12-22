@@ -163,7 +163,7 @@ def repaint(path):
         idx = distance_transform_edt(~hit, return_distances=False, return_indices=True)
         out = np.where(hit[..., None], out, out[idx[0], idx[1]])
         data = io.BytesIO()
-        Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("u1")).save(data, "JPEG", quality=93, subsampling=0)
+        Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("u1")).save(data, "JPEG", quality=89)
         new[source] = data.getvalue()
         doc["images"][source]["mimeType"] = "image/jpeg"
     # Réécrit le bloc binaire, chaque vue à sa nouvelle place.

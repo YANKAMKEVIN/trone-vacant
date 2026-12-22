@@ -10,7 +10,7 @@ extends RefCounted
 ## - `porte_vent`, `enceinte_vent` (un quart de cercle), `etal_grains`, `etal_tissus`, `puits_vent` ;
 ## - `pont_vent` : pont de 23 m, le dessus du tablier à la hauteur donnée (champ `absolu`) ;
 ## - `grand_grenier` : citadelle de 42 × 38 m et son enceinte ;
-## - hors des murs (`tools/blender/brousse.py`) : `acacia`, `tour_guet`, `tente`, `pierre_rois`,
+## - hors des murs (`tools/blender/brousse.py`) : `acacia` (trois formes), `baobab`, `bouche_caves`, `tour_guet`, `tente`, `pierre_rois`,
 ##   `four_vent`, `chaos_roche`.
 ##
 ## `taille` = [largeur, profondeur, hauteur] : seule la largeur compte, la pièce garde ses
@@ -18,10 +18,11 @@ extends RefCounted
 
 const TYPES: PackedStringArray = ["case_fleur", "grenier_vent", "tour_voiles", "lampe_vent", "porte_vent",
 	"enceinte_vent", "etal_grains", "etal_tissus", "puits_vent", "pont_vent", "grand_grenier",
-	"acacia", "tour_guet", "tente", "pierre_rois", "four_vent", "chaos_roche"]
+	"acacia", "acacia_b", "acacia_c", "baobab", "tour_guet", "tente", "pierre_rois", "four_vent", "chaos_roche",
+	"bouche_caves"]
 ## Objets sans ombre de contact ni cailloux au pied ([FootingDetail]).
 const LIGHT: PackedStringArray = ["lampe_vent", "porte_vent", "enceinte_vent", "pont_vent", "grand_grenier",
-	"acacia"]
+	"acacia", "acacia_b", "acacia_c", "baobab", "bouche_caves"]
 ## Repères : leurs parties mobiles se voient et bougent de loin (m) [D].
 const LANDMARKS := {"tour_voiles": 60.0, "grand_grenier": 160.0}
 const DIR: String = "res://assets/decor/savanes/%s.glb"
@@ -42,7 +43,12 @@ const SHAPES := {
 	"pont_vent": {"largeur": 23.0, "boites": [[0, -0.4, 0, 23, 0.4, 3.6],
 		[0, 0, 1.85, 19.4, 1.0, 0.15], [0, 0, -1.85, 19.4, 1.0, 0.15], [-11.2, -1, 2.25, 1.2, 2, 1.0],
 		[-11.2, -1, -2.25, 1.2, 2, 1.0], [11.2, -1, 2.25, 1.2, 2, 1.0], [11.2, -1, -2.25, 1.2, 2, 1.0]]},
-	"acacia": {"largeur": 7.0, "rayon": 0.4, "hauteur": 3.0},
+	"acacia": {"largeur": 7.0, "rayon": 0.45, "hauteur": 3.0},
+	"acacia_b": {"largeur": 7.0, "rayon": 0.5, "hauteur": 3.0},
+	"acacia_c": {"largeur": 7.0, "rayon": 0.4, "hauteur": 3.0},
+	"baobab": {"largeur": 4.2, "rayon": 2.0, "hauteur": 6.0},
+	"bouche_caves": {"largeur": 5.0, "boites": [[-1.75, 0, 0, 1.4, 3, 2.4], [1.75, 0, 0, 1.4, 3, 2.4],
+		[0, 0, -0.6, 2.4, 3, 0.4]]},
 	"tour_guet": {"largeur": 3.8, "rayon": 1.75, "hauteur": 9.0},
 	"tente": {"largeur": 3.4, "boites": [[0, 0, 0, 2.6, 1.7, 3.6]]},
 	"pierre_rois": {"largeur": 1.9, "rayon": 0.9, "hauteur": 4.0},
@@ -58,7 +64,7 @@ const SHAPES := {
 const DETAIL_REACH: float = 75.0
 
 ## Distance où une pièce passe à sa version lointaine (m) [D].
-const FAR_REACH := {"autres": 48.0, "lampe_vent": 30.0, "grand_grenier": 95.0, "enceinte_vent": 60.0}
+const FAR_REACH := {"autres": 40.0, "lampe_vent": 30.0, "grand_grenier": 95.0, "enceinte_vent": 60.0}
 ## Part de ces distances sous le niveau haut (S21 : ses modèles proches sont déjà simples) [D].
 const FAR_SHARE_LIGHT: float = 0.65
 
@@ -161,6 +167,17 @@ static func add_far(houses: Node3D) -> void:
 			mesh.material_override = material()
 			mesh.visibility_range_begin = reach
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Accorde les reflets du laiton au ciel du moment ([SkyProfile]).
+static func set_sky(profile: Dictionary) -> void:
+	var m := material()
+	m.set_shader_parameter("ciel_haut", profile.ciel_haut)
+	m.set_shader_parameter("horizon", profile.ciel_bas)
+	m.set_shader_parameter("sol", (profile.sol as Color).lerp(Color("4a2a1c"), 0.5))
+	m.set_shader_parameter("astre", SkyPaint.star_direction(profile.soleil_rotation))
+	m.set_shader_parameter("astre_couleur", profile.soleil_couleur)
+	m.set_shader_parameter("reflet", 0.18 if profile.moment == "nuit" else 0.55)
 
 
 ## Énergie de la province : 1 = vivante, 0 = éteinte.

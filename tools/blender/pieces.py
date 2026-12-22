@@ -296,6 +296,11 @@ def palette():
         "sorgho": painted("sorgho", "6e2a1c", "a5502f", 0.95, 9, 0.6, 80),
         "piment": painted("piment", "9a1f12", "d1452a", 0.8, 9, 0.5, 60),
         "feuille": painted("feuille", "4d5522", "98993f", 0.95, 2.4, 0.8, 24),
+        "feuille_claire": painted("feuille_claire", "6c7434", "a5a250", 0.95, 2.4, 0.8, 24),
+        "feuille_seche": painted("feuille_seche", "8a6a34", "c79f56", 0.95, 2.4, 0.8, 24),
+        "ecorce": painted("ecorce", "4a3426", "7d6048", 0.95, 3, 0.8, 20, stretch=(1, 1, 0.2)),
+        "ecorce_claire": painted("ecorce_claire", "7a6353", "b8a08a", 0.95, 2.5, 0.6, 18, stretch=(1, 1, 0.3)),
+        "roche_rouge": painted("roche_rouge", "7a3f2c", "bd7a54", 0.95, 1.8, 0.8, 12),
         "bure": painted("bure", "5d5238", "8f8058", 0.95, 4, 0.4, 90),
         "etoffe": painted("etoffe", "5a2a6e", "8a4aa0", 0.85, 6, 0.3, 90),
     }

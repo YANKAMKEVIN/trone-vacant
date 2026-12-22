@@ -8,6 +8,19 @@ uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
 // Énergie de la province : 1 = les machines vivent, 0 = tout est éteint.
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
+// Ciel du moment ([method KitWind.set_sky]) : ce que le laiton reflète, sans sonde ni texture.
+uniform vec3 ciel_haut : source_color = vec3(0.35, 0.40, 0.55);
+uniform vec3 horizon : source_color = vec3(0.95, 0.68, 0.45);
+uniform vec3 sol : source_color = vec3(0.30, 0.18, 0.12);
+uniform float reflet = 0.55;
+uniform vec3 astre = vec3(0.0, 0.3, 1.0);
+uniform vec3 astre_couleur : source_color = vec3(1.0, 0.8, 0.5);
+
+vec3 mirror(vec3 r) {
+	vec3 sky = mix(horizon, ciel_haut, smoothstep(0.02, 0.65, r.y));
+	vec3 c = mix(sol, sky, smoothstep(-0.10, 0.04, r.y));
+	return c + astre_couleur * pow(max(dot(r, astre), 0.0), 40.0) * 2.5;
+}
 
 varying vec3 at;
 varying vec3 facing;
@@ -27,9 +40,13 @@ void fragment() {
 	vec3 base = COLOR.rgb * mix(1.0, 0.62 + g * 1.15, rough);
 	float breath = 0.86 + 0.14 * sin(TIME * 1.3 + at.y * 1.7);
 	ALBEDO = base * mix(1.0, 0.35, glow);
-	METALLIC = metal * 0.85;
+	METALLIC = metal * 0.6;
 	ROUGHNESS = mix(0.93, 0.36, metal);
 	SPECULAR = 0.25;
-	// Le laiton garde un peu de sa couleur à l'ombre : le rendu mobile a peu de reflets à lui donner.
-	EMISSION = base * (glow * energie * eclat * breath * 1.5 + metal * 0.10);
+	EMISSION = base * glow * energie * eclat * breath * 1.5;
+	if (metal > 0.05) {
+		vec3 r = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		float edge = pow(1.0 - max(dot(NORMAL, VIEW), 0.0), 4.0);
+		EMISSION += mix(COLOR.rgb * 1.25, vec3(1.0), edge * 0.4) * mirror(r) * metal * reflet;
+	}
 }

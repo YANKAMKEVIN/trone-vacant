@@ -25,7 +25,8 @@ static func collect(root: Node, eye: Variant = null) -> Dictionary:
 	# Semis (hautes herbes, touffes) : un appel par semis, les triangles de chaque exemplaire.
 	for node in root.find_children("*", "MultiMeshInstance3D", true, false):
 		var multi := (node as MultiMeshInstance3D).multimesh
-		if multi == null or multi.mesh == null or not _shown(node as Node3D):
+		if multi == null or multi.mesh == null or not _shown(node as Node3D) \
+				or not in_reach(node as GeometryInstance3D, eye):
 			continue
 		surfaces += multi.mesh.get_surface_count()
 		for surface in multi.mesh.get_surface_count():

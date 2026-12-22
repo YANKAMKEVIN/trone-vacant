@@ -4,7 +4,8 @@ extends RefCounted
 ## et une tache chaude s'étale devant le seuil. Peint, sans une seule vraie lumière : deux appels de
 ## dessin pour tout le village, le téléphone ne calcule rien de plus. Masqué au niveau bas.
 ##
-## Champs : `moments` (moment → force, 0 à 1), `couleur`, `maisons` (identifiants de `batisses`).
+## Champs : `moments` (moment → force, 0 à 1), `couleur`, `maisons` (identifiants de `batisses`), `taches`
+## [[x, z, rayon, couleur], …] : halo rond au pied d'une lampe, d'un puits, d'une porte.
 
 const NODE_NAME: String = "Lueurs"
 ## Longueur de la tache devant le seuil, demi-largeurs au seuil et au bout, en mètres [D].
@@ -13,6 +14,8 @@ const NEAR: float = 0.42
 const FAR: float = 1.7
 const STEPS: int = 8
 const SIDES: int = 6
+const HALO_RINGS: int = 4
+const HALO_SIDES: int = 14
 
 
 ## Pose les lueurs de [param layout] sous [param parent] ; null si rien n'est allumé à ce moment.
@@ -30,6 +33,8 @@ static func build(layout: RoomLayout, parent: Node3D, moment: String) -> Node3D:
 		if str(house.type) == "case_ronde":  # la case-fleur a sa vraie porte et son foyer
 			_door(doors, layout, house, color * force)
 		_pool(pools, layout, house, color * force)
+	for spot: Array in spec.get("taches", []):
+		_halo(pools, layout, spot, force)
 	var root := Node3D.new()
 	root.name = NODE_NAME
 	root.add_to_group(TrailDressing.DENSE_GROUP)
@@ -85,6 +90,21 @@ static func _pool(tool: SurfaceTool, layout: RoomLayout, house: Dictionary, colo
 		for j in SIDES:
 			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]:
 				var vertex: Array = point.call(i + c[0], j + c[1])
+				tool.set_color(vertex[1])
+				tool.add_vertex(vertex[0])
+
+
+## Halo rond, posé sur le terrain, qui s'éteint au bord.
+static func _halo(tool: SurfaceTool, layout: RoomLayout, spot: Array, force: float) -> void:
+	var color := Color(str(spot[3])).srgb_to_linear() * force
+	var point := func(ring: int, k: int) -> Array:
+		var at := Vector2(spot[0], spot[1]) + Vector2.RIGHT.rotated(TAU * k / HALO_SIDES) * float(spot[2]) * ring / HALO_RINGS
+		var glow := pow(1.0 - float(ring) / HALO_RINGS, 1.6) * 0.42
+		return [Vector3(at.x, layout.ground_y(at.x, at.y) + 0.05, at.y), Color(color.r * glow, color.g * glow, color.b * glow, 1.0)]
+	for ring in HALO_RINGS:
+		for k in HALO_SIDES:
+			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]:
+				var vertex: Array = point.call(ring + c[0], k + c[1])
 				tool.set_color(vertex[1])
 				tool.add_vertex(vertex[0])
 

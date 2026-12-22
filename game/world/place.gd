@@ -92,6 +92,7 @@ func _ready() -> void:
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+		KitWind.set_sky(sky.profile)
 		RunningWater.rain(get_node_or_null("Salle/EauVive"), sky.profile.effets)
 		far = FarScenery.create(layout.data, sky.profile)
 		if far != null:
@@ -120,6 +121,10 @@ func _ready() -> void:
 	ground = ClimateGround.create(self)
 	if ground != null:
 		add_child(ground)
+	if layout.region != null:
+		var grass := RegionGrass.new()
+		grass.setup(layout.region, (load(str(layout.data.sol)) as Texture2D).get_image(), player)
+		add_child(grass)
 	followers = PartyFollowers.attach(self)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"

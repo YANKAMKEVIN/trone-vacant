@@ -65,6 +65,11 @@ func _run() -> void:
 		camera.global_position = Vector3(eye[0], eye[1] + place.layout.ground_y(eye[0], eye[2]), eye[2])
 		camera.look_at(Vector3(aim[0], aim[1] + place.layout.ground_y(aim[0], aim[2]), aim[2]))
 		camera.make_current()
+		var grass := place.get_node_or_null("Herbes")
+		if grass != null:
+			grass.hero = camera
+			grass._process(0.0)
+			grass.refresh(Vector2(eye[0], eye[2]), 999)
 		for i in 6:
 			await process_frame
 		var path := "res://build/captures/vitrine_%s_%s_%s.png" % [place_id, view, label]

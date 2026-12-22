@@ -1,11 +1,11 @@
-"""Hors des murs, dans les Savanes : acacia, tour de guet, tente de déserteur, pierre levée, four, rocher."""
+"""Hors des murs, dans les Savanes : tour de guet, tente de déserteur, pierre levée, four, rocher."""
 import math
 
 import bpy
 from mathutils import Vector, noise
 
 import vent
-from lieux_vent import box, loft, pennants, sweep, tiles
+from lieux_vent import box, loft, pennants
 from pieces import F, TAU, lathe, mesh, polar, smooth_path, tube
 
 
@@ -26,25 +26,6 @@ def _lump(name, at, size, mat, seed, rough=.22, flat=False, rings=(14, 9)):
         for i in range(n):
             faces.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))
     return mesh(name, verts, faces, mat, smooth=mat.name != "pierre")
-
-
-def acacia(m, rng):
-    """Acacia parasol, 7 m : tronc fourchu et penché, nappes de feuillage plates."""
-    fork = Vector((.35, .1, 2.3))
-    paths = [smooth_path([(0, 0, -.3), (.12, .02, 1.1), fork], 10)]
-    heads = []
-    for i in range(6):
-        a, r = TAU * i / 6 + rng.uniform(-.3, .3), rng.uniform(1.6, 3.0)
-        top = fork + polar(a, r, rng.uniform(2.9, 3.7))
-        heads.append((top, rng.uniform(1.25, 1.75)))
-        paths.append(smooth_path([fork, fork + polar(a, r * .35, 1.5), top], 10))
-    sweep("acacia_tronc", paths[0], [.34 - .012 * k for k in range(11)], m["bois"], 24)
-    for i, p in enumerate(paths[1:]):
-        tube(f"acacia_branche_{i}", [p], .1, m["bois"])
-    for i, (top, r) in enumerate(heads + [(fork + Vector((.1, 0, 4.0)), 1.9)]):
-        _lump(f"acacia_nappe_{i}", top, (r, r * .95, .42), m["feuille"], i * 7.3, .5, True, (16, 8))
-        if F["plein"]:
-            _lump(f"acacia_cime_{i}", top + polar(i * 2.1, r * .5, .32), (r * .6, r * .55, .3), m["feuille"], i * 3.1, .5, True, (12, 6))
 
 
 def watchtower(m, rng):

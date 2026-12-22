@@ -18,6 +18,7 @@ from mathutils.bvhtree import BVHTree
 import brousse
 import grand_grenier
 import lieux_vent
+import nature_savanes as nature
 import pieces
 import savanes
 import vent
@@ -207,7 +208,16 @@ PIECES = {
     "puits_vent": (lieux_vent.well, 4, ("vasque",)),
     "pont_vent": (lieux_vent.bridge, 4, ("rien",), False),
     "grand_grenier": (grand_grenier.citadel, 4, ("rien",)),
-    "acacia": (brousse.acacia, 4, ("rien",)),
+    "acacia": (nature.acacia, 4, ("rien",)),
+    "acacia_b": (lambda m, rng: nature.acacia(m, rng, 3, .9, 5.4, 3.4, 8), 8, ("rien",)),
+    "acacia_c": (lambda m, rng: nature.acacia(m, rng, 1, .2, 7.6, 2.8, 5), 15, ("rien",)),
+    "baobab": (nature.baobab, 4, ("rien",)),
+    "buisson": (nature.bush, 4, ("rien",)),
+    "bois_mort": (nature.dead_wood, 4, ("rien",)),
+    "eboulis": (nature.scree, 4, ("rien",)),
+    "eboulis_b": (nature.scree, 23, ("rien",)),
+    "termitiere": (nature.termite, 4, ("rien",)),
+    "bouche_caves": (nature.cave_mouth, 4, ("rien",)),
     "tour_guet": (brousse.watchtower, 4, ("guet_feu",)),
     "tente": (brousse.tent, 4, ("rien",)),
     "pierre_rois": (brousse.standing_stone, 4, ("rien",)),
