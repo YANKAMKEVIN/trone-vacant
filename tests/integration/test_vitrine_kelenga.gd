@@ -152,6 +152,13 @@ func test_goats_stay_in_their_pen() -> void:
 			assert_lt(goat.mind.position.distance_to(pen), 2.5)
 
 
+func test_debug_start_opens_the_village_at_sunset() -> void:
+	var start := GameState.from_dict(DataFile.load_dict("res://data/debug_start/kelenga_soir.json"))
+	assert_eq(start.place, PLACE)
+	assert_eq(start.moment, "soir")
+	assert_true(_layout().inside(Vector2(start.position.x, start.position.z)))
+
+
 func test_every_level_keeps_its_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier: String in ["bas", "moyen", "haut"]:

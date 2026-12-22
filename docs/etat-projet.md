@@ -2058,6 +2058,7 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
+- **Kélenga** : Assiatou, Tiémoko, l'enfant, Kadi, la femme du puits et Lamine n'ont pas de modèle 3D (capsules bleues) ; à traiter à l'étape 4 de la vitrine.
 - **QA Mac du 20/12 (main 8d52f96d)** : import, tests `-f 2d` (11 026 assertions) et bot du prologue verts ; 16,7 à 18 ms par image, gels seulement aux chargements de lieu (80 à 86 ms) et à l'écran de voyage (416 ms au pire) ; GPU non mesuré (S24 branché : `tools/mesure_2d.sh <série>`). **À juger sur S24** : (1) le mot flottant « Protégé » en combat est voulu (`BattleEventView`, événement `effet`, ancré sur la tête), seule sa taille « grand » au début du saut est à voir sur téléphone ; (2) le nom du lieu centré pendant un dialogue (`PlaceTitle.set_centered`) n'a plus de voile, seulement le contour : à relire sur fond chargé, la ligne de contexte surtout ; (3) les menus se capturent avec `tools/capture/capture_menus.gd` (pas avec `capture_2d.gd`). Les bots plantaient sans `timeout` sur Mac : corrigé (PR 383, `gtimeout`).
 
 - Combat actif : un mot qui flotte (« Trop tôt ») peut passer un instant sur la plaque du

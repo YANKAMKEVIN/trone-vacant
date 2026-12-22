@@ -66,6 +66,7 @@ Planche : `captures/vitrine_kelenga_etape3.jpg`.
 
 ## À savoir
 
+- Essai sur téléphone : `tools/profile_device.sh --graphismes haut --depart kelenga_soir`.
 - Une cuisson prend ≈ 10 min par moment sous Vulkan logiciel ; à relancer si le terrain change.
 - Scène complète : 360 appels, 576 000 triangles au moyen et au haut (budget du moyen : 450 et
   600 000). **Fluidité non mesurée** : S21 et S24 à l'étape 6.
