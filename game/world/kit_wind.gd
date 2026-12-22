@@ -41,9 +41,11 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 	for node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh := node as MeshInstance3D
 		var straw := str(mesh.name).ends_with("paille")
-		if str(mesh.get_parent().name).begins_with("tourne_") and kind != "tour_voiles":
+		if str(mesh.get_parent().name).begins_with("tourne_"):
 			mesh.add_to_group(TrailDressing.DENSE_GROUP)
-			mesh.visibility_range_end = DETAIL_REACH
+			# Les voiles de la tour restent visibles de loin : c'est un repère.
+			if kind != "tour_voiles":
+				mesh.visibility_range_end = DETAIL_REACH
 		if kind == "lampe_vent":
 			mesh.visibility_range_end = DETAIL_REACH
 		mesh.material_override = straw_material(m.chaume) if straw else material()

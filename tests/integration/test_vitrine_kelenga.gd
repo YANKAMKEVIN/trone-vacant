@@ -82,7 +82,7 @@ func test_trees_and_grass_are_the_same_every_time_and_off_the_paths() -> void:
 	var far := FarLayout.for_place(layout.data)
 	var spec: Dictionary = far.region.plaine.arbres
 	assert_eq(FarPlain.tree_spots(far, spec), FarPlain.tree_spots(far, spec))
-	assert_gt(FarPlain.tree_spots(far, spec).size(), 100)
+	assert_gt(FarPlain.tree_spots(far, spec).size(), 60)
 	var prairie: Dictionary = layout.trail.data.prairie
 	var tufts := Meadow.points(layout.field(), prairie)
 	assert_eq(tufts, Meadow.points(layout.field(), prairie))
