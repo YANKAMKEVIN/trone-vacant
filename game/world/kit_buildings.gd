@@ -43,6 +43,9 @@ static func materials_for(surfaces: Dictionary) -> Dictionary:
 		var material := SurfaceMaterial.build(surfaces.get(key, {}), FALLBACK[key])
 		# La lumière cuite des formes ([KitShapes]) est dans leurs couleurs de sommet.
 		material.vertex_color_use_as_albedo = true
+		# La paille ne luit pas : à contre-jour, ses brins piquaient de points blancs.
+		if key == "chaume":
+			material.metallic_specular = 0.08
 		materials[key] = material
 	return materials
 

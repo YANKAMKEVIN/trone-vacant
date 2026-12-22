@@ -21,6 +21,7 @@ static func build(layout: RoomLayout) -> MultiMeshInstance3D:
 	var material := TrailDressing.grass_material(
 		Color(str(palette.get("herbe_pied", TrailDressing.GRASS_ROOT))).srgb_to_linear(),
 		Color(str(palette.get("herbe_pointe", TrailDressing.GRASS_TIP))).srgb_to_linear())
+	material.set_shader_parameter("specular_value", 0.04)
 	var transforms: Array[Transform3D] = []
 	for p in points(layout.field(), spec):
 		transforms.append(TrailDressing._tuft_at(layout, Vector2(p.x, p.y), p.z, p.w))

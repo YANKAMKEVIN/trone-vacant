@@ -127,6 +127,31 @@ func test_wall_tufts_leave_the_door_free() -> void:
 		assert_lt(away.normalized().dot(Vector2.RIGHT), cos(0.55), "la porte (vers +x) reste libre")
 
 
+func test_doors_glow_in_the_evening_only() -> void:
+	var layout := _layout()
+	var parent := Node3D.new()
+	add_child_autofree(parent)
+	assert_null(VillageGlow.build(layout, parent, "jour"), "foyers éteints en plein jour")
+	var glow := VillageGlow.build(layout, parent, "soir")
+	assert_not_null(glow)
+	assert_eq(VillageGlow.lit_houses(layout).size(), (layout.data.lueurs.maisons as Array).size(),
+		"chaque maison allumée est une case ronde du village")
+	assert_eq(glow.find_children("*", "Light3D", true, false).size(), 0, "aucune vraie lumière")
+	assert_eq(glow.get_child_count(), 2, "deux appels de dessin pour tout le village")
+
+
+func test_goats_stay_in_their_pen() -> void:
+	var place := await _place()
+	var pen := Vector2(-16.0, -15.3)
+	var goats := place.fauna.find_children("*", "FaunaBeast", true, false).filter(
+		func(b: Node) -> bool: return (b as FaunaBeast).body.id == "belier")
+	assert_gt(goats.size(), 0, "des bêtes dans l'enclos")
+	for goat: FaunaBeast in goats:
+		for i in 600:
+			goat.mind.step(0.1, pen)
+			assert_lt(goat.mind.position.distance_to(pen), 2.5)
+
+
 func test_every_level_keeps_its_budget() -> void:
 	var budget := PerfBudget.load_default()
 	for tier: String in ["bas", "moyen", "haut"]:

@@ -107,6 +107,16 @@ static func sighted(bodies: Dictionary, at: Vector3, reach: float) -> Array[Stri
 	return out
 
 
+## Bêtes d'un enclos (`parc` de la règle : `centre`, `rayon`) : réparties dedans, elles n'en sortent pas.
+static func penned(layout: RoomLayout, pen: Dictionary, count: int, seed: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var centre := Vector2(float(pen.centre[0]), float(pen.centre[1]))
+	for k in count:
+		var at := centre + Vector2.from_angle(TAU * k / count + float(seed % 7)) * float(pen.rayon) * 0.5
+		out.append(Vector3(at.x, FaunaSpots.visible_ground(layout, at), at.y))
+	return out
+
+
 func _build(group: Dictionary, seed: int, waters: Array[Dictionary], shadows: bool,
 		tier: String) -> void:
 	var def: Dictionary = group.def
@@ -118,8 +128,14 @@ func _build(group: Dictionary, seed: int, waters: Array[Dictionary], shadows: bo
 			var gap := float(def.get("ecart", 2.0))
 			var spots := FaunaSpots.water(layout, waters, count, float(def.get("profondeur", 0.6)),
 				gap, seed) if aquatic else _herd(def, count, waters, seed)
+			if group.has("parc"):
+				spots = penned(layout, group.parc, count, seed)
 			for k in spots.size():
-				_add(FaunaBeast.create(def, spots[k], seed + k, layout, shadows), group, true)
+				var beast := FaunaBeast.create(def, spots[k], seed + k, layout, shadows)
+				# Bête d'enclos : masquée si le niveau passe à « bas » une fois le lieu bâti.
+				if beast != null and group.has("parc"):
+					beast.body.add_to_group(TrailDressing.DENSE_GROUP)
+				_add(beast, group, true)
 		"vol":
 			for k in count:
 				_add(FaunaFlier.create(def, FaunaSpots.sky_centre(layout, seed + k), seed + k),

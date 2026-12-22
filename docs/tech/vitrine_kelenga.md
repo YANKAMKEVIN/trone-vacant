@@ -8,8 +8,8 @@ l'ambiance d'Expedition 33 (composition, lumière, couleurs), image `DA_CAPITALE
 |---|---|---|
 | 0 | quatre vues fixes (`tools/capture/capture_vitrine.gd`) et composition | fait |
 | 1 | relief du village, bords, horizon | fait, validé par Kevin le 22/12 |
-| 2 | cases variées, cours, traces de vie, végétation | fait, à juger par Kevin |
-| 3 | lumière du soir, lumière cuite, air vivant | à faire |
+| 2 | cases variées, cours, traces de vie, végétation | fait, validé par Kevin le 22/12 |
+| 3 | lumière du soir, lumière cuite, air vivant | fait, à juger par Kevin |
 | 4 | cheveux, peau, tissu, contour des personnages | à faire |
 | 5 | combat dans la salle du trône | à faire |
 | 6 | mesure S24 / S21 et décision | à faire |
@@ -49,11 +49,25 @@ ciel de feu. Trois plans de couleur : terre cuite, or de la savane, violet du lo
 
 Planche : `captures/vitrine_kelenga_etape2.jpg`.
 
+## Étape 3 : ce qui change
+
+- **Soleil du soir** placé derrière le Grand Grenier (`climat.etalonnage.soir` : azimut 205, élévation
+  10) : Kamé entre face au contre-jour, les ombres viennent vers lui [D].
+- **Foyers allumés** (`lueurs`, [VillageGlow]) : portes éclairées de l'intérieur et tache chaude au
+  seuil, le soir et la nuit ; peint, sans vraie lumière. Deux feux de cuisine (`torches`).
+- **Grand Grenier** : `voile` (part de brume fixe, par moment) remplace le brouillard du moteur, qui l'effaçait.
+- **Matière** : les pièces peintes ont un grain et un relief partagés ([KitVillage] `paint_material`) ;
+  la paille et l'herbe ne luisent plus à contre-jour.
+- **Air vivant** : poussière dorée le soir (`meteo_visuelle`, aucun effet sur le jeu), béliers parqués
+  dans l'enclos (`parc` d'une règle de `faune.json`), tourterelles qui s'envolent.
+- **Lumière cuite** refaite pour les quatre moments sur le nouveau terrain.
+
+Planche : `captures/vitrine_kelenga_etape3.jpg`.
+
 ## À savoir
 
-- `lumiere_cuite` est retirée de Kélenga : l'ancienne carte ne correspond plus au terrain. Ses
-  fichiers restent dans `assets/lumiere/kelenga/` ; ils seront refaits à l'étape 3.
-- Scène complète : 353 appels, 540 000 triangles au moyen et au haut (budget du moyen : 450 et
+- Une cuisson prend ≈ 10 min par moment sous Vulkan logiciel ; à relancer si le terrain change.
+- Scène complète : 360 appels, 576 000 triangles au moyen et au haut (budget du moyen : 450 et
   600 000). **Fluidité non mesurée** : S21 et S24 à l'étape 6.
 - Toutes les hauteurs, couleurs et places sont [D].
 

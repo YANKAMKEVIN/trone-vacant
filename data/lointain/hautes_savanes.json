@@ -158,6 +158,9 @@
       "feuillage": "#7d8a3e",
       "tronc": "#4a3426",
       "graine": 4
+    },
+    "teintes": {
+      "nuit": "8a9ac8"
     }
   },
   "reperes_lieux": [
@@ -293,7 +296,13 @@
         ]
       },
       "distinct": true,
-      "teinte": "a08078"
+      "teinte": "b08a80",
+      "voile": {
+        "matin": 0.68,
+        "jour": 0.72,
+        "soir": 0.5,
+        "nuit": 0.6
+      }
     }
   ],
   "pied_brume": 10.0,

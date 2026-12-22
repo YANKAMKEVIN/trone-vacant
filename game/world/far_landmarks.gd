@@ -69,9 +69,16 @@ func _build_buildings(group: Dictionary) -> void:
 	var cap := float(scenery.far.cap)
 	var source := RoomLayout.load_place(String(group.get("surfaces_de", "")))
 	var materials := KitBuildings.materials_for(source.data.get("surfaces", {}))
-	# « teinte » : le brouillard du moteur éclaircit déjà le groupe, on assombrit ses matières.
+	# « voile » (0 à 1, par moment) : à la place du brouillard du moteur, qui effacerait le groupe, une part de
+	# brume fixée par les données ; « teinte » règle ses matières.
+	var veil := float((group.get("voile", {}) as Dictionary).get(scenery.moment, -1.0))
 	for material: StandardMaterial3D in materials.values():
 		material.albedo_color *= Color(str(group.get("teinte", "ffffff")))
+		if veil >= 0.0:
+			material.albedo_color = material.albedo_color * Color(1.0 - veil, 1.0 - veil, 1.0 - veil)
+			material.disable_fog = true
+			material.emission_enabled = true
+			material.emission = scenery.haze * Color(veil, veil, veil)
 	var foot := FarLayout.cloud_sea_y(scenery.far) - FarScenery.FOOT_BELOW_SEA
 	var spur_spec: Dictionary = group.get("eperon", {})
 	var rock := scenery.shade(Color(String(spur_spec.get("couleur", "#3b4148"))), at.length())

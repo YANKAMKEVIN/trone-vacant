@@ -2,7 +2,7 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://dy05y1q2ny8qi"
+uid="uid://cc5nntasr5wk7"
 path.bptc="res://.godot/imported/nuit.exr-df9db3ca4e9e048a752d479439333a1b.bptc.ctexarray"
 path.astc="res://.godot/imported/nuit.exr-df9db3ca4e9e048a752d479439333a1b.astc.ctexarray"
 metadata={
@@ -27,4 +27,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=4
+slices/vertical=7

@@ -11,14 +11,18 @@
     "chapitre": 5,
     "etalonnage": {
       "soir": {
-        "energie": 1.8,
-        "elevation": 13,
+        "energie": 1.75,
+        "elevation": 10,
         "soleil": "#FFBE86",
-        "ambiance": "#7E6C84",
+        "ambiance": "#8E7C98",
         "brouillard": {
           "densite": 0.006,
           "couleur": "#C98560"
-        }
+        },
+        "azimut": 205,
+        "meteo_visuelle": [
+          "poussiere_doree"
+        ]
       },
       "nuit": {
         "energie": 0.75,
@@ -57,6 +61,26 @@
       "color": "e8a04a",
       "energy": 2.6,
       "range": 8.0
+    },
+    {
+      "position": [
+        -11.05,
+        0.22,
+        -6.37
+      ],
+      "color": "ff9a48",
+      "energy": 1.5,
+      "range": 5.0
+    },
+    {
+      "position": [
+        4.1,
+        0.22,
+        11.1
+      ],
+      "color": "ff9a48",
+      "energy": 1.5,
+      "range": 5.0
     }
   ],
   "surfaces": {
@@ -631,9 +655,10 @@
       ],
       "yaw_deg": 70,
       "height": 0.5,
-      "collider": "cylinder",
+      "collider": "none",
       "collider_scale": 0.8,
-      "cast_shadow": true
+      "cast_shadow": true,
+      "dense": true
     },
     {
       "id": "arbre_dehors_0",
@@ -1098,21 +1123,6 @@
         -10.67
       ],
       "yaw_deg": 0,
-      "taille": [
-        1.5,
-        0.75,
-        0.75
-      ]
-    },
-    {
-      "id": "bois_4",
-      "type": "tas_bois",
-      "position": [
-        15.2,
-        0,
-        -0.25
-      ],
-      "yaw_deg": 360,
       "taille": [
         1.5,
         0.75,
@@ -1787,5 +1797,24 @@
         ]
       ]
     }
-  ]
+  ],
+  "lueurs": {
+    "moments": {
+      "soir": 1.0,
+      "nuit": 0.85
+    },
+    "couleur": "ffad5c",
+    "maisons": [
+      "case_0",
+      "case_2",
+      "case_3",
+      "case_5"
+    ]
+  },
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/kelenga/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.8
+  }
 }

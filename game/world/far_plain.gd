@@ -102,6 +102,8 @@ static func _material(scenery: FarScenery, spec: Dictionary, ground: bool) -> Sh
 	var deep: Dictionary = veil.get("fond", {})
 	material.set_shader_parameter("haze_far", Color(str(deep[scenery.moment])) if deep.has(scenery.moment)
 		else scenery.haze)
+	var tones: Dictionary = spec.get("teintes", {})
+	material.set_shader_parameter("tone", Color(str(tones.get(scenery.moment, "ffffff"))))
 	material.set_shader_parameter("haze_density", maxf(scenery.haze_density, 0.0005))
 	material.set_shader_parameter("haze_max", float(veil.get("max", 0.7)))
 	var path := str(spec.get("texture", ""))

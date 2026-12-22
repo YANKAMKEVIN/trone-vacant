@@ -22,6 +22,9 @@ const CLOTH_SHADER: Shader = preload("res://game/world/cloth_sway.gdshader")
 const EAVE: float = 0.55
 const PITCH: float = 0.92
 const DOOR := Vector2(0.92, 1.7)
+const GRAIN_NORMAL: String = "res://assets/decor/chapitre1/textures/monts_terre_normal.jpg"
+
+static var _paint_material: StandardMaterial3D
 
 
 static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary, spec: Dictionary) -> void:
@@ -67,11 +70,7 @@ static func _doorway(paint: KitPaint, radius: float) -> void:
 	var front := radius + 0.06
 	var half := DOOR.x / 2.0
 	var spring := DOOR.y - half
-	var inner: Array = [Vector3(-half, -0.3, 0)]
-	for k in 9:
-		var a := PI - PI * k / 8.0
-		inner.append(Vector3(cos(a) * half, spring + sin(a) * half, 0))
-	inner.append(Vector3(half, -0.3, 0))
+	var inner := door_arch()
 	var fill := inner.map(func(p: Vector3) -> Vector3: return p + Vector3.BACK * front)
 	paint.face(fill, Color("1b120c"), Vector3.BACK)
 	var clay := Color("ab845a")
@@ -87,6 +86,18 @@ static func _doorway(paint: KitPaint, radius: float) -> void:
 		paint.face([oa + near, ob + near, ob + back, oa + back], clay.darkened(0.15), out)
 		paint.face([a + near, b + near, b + back, a + back], clay.darkened(0.45), -out)
 	paint.box(Vector3(0, -0.16, front + 0.3), Vector3(1.25, 0.56, 0.6), Color("7a6452"))
+
+
+## Contour de l'ouverture, du pied gauche au pied droit (z = 0 : le nu du mur).
+static func door_arch() -> Array:
+	var half := DOOR.x / 2.0
+	var spring := DOOR.y - half
+	var arch: Array = [Vector3(-half, -0.3, 0)]
+	for k in 9:
+		var a := PI - PI * k / 8.0
+		arch.append(Vector3(cos(a) * half, spring + sin(a) * half, 0))
+	arch.append(Vector3(half, -0.3, 0))
+	return arch
 
 
 static func _widen(p: Vector3, spring: float, half: float) -> Vector3:
@@ -310,12 +321,44 @@ static func tinted(material: Material, spec: Dictionary) -> Material:
 
 
 static func _painted(body: Node3D, paint: KitPaint) -> void:
+	KitModeled._add(body, paint.mesh(), Vector3.ZERO, paint_material())
+
+
+## Matière partagée des pièces peintes : la couleur vient des sommets ; le grain (taches et relief
+## de l'enduit) vient de la terre du dépôt, projetée, pour que rien ne soit lisse comme du plastique.
+static func paint_material() -> StandardMaterial3D:
+	if _paint_material != null:
+		return _paint_material
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
 	material.vertex_color_is_srgb = true
+	material.albedo_texture = _grain()
+	material.normal_enabled = ResourceLoader.exists(GRAIN_NORMAL)
+	if material.normal_enabled:
+		material.normal_texture = load(GRAIN_NORMAL)
+		material.normal_scale = 1.3
+	material.uv1_triplanar = true
+	material.uv1_scale = Vector3.ONE * 0.9
 	material.roughness = 0.95
 	material.metallic_specular = 0.2
-	KitModeled._add(body, paint.mesh(), Vector3.ZERO, material)
+	_paint_material = material
+	return material
+
+
+## Taches claires et sombres en boucle (0,84 à 1), calculées une fois.
+static func _grain() -> ImageTexture:
+	var noise := FastNoiseLite.new()
+	noise.seed = 9
+	noise.frequency = 0.11
+	noise.fractal_octaves = 4
+	var image := noise.get_seamless_image(128, 128)
+	image.convert(Image.FORMAT_RGB8)
+	for y in 128:
+		for x in 128:
+			var tone := lerpf(0.84, 1.0, smoothstep(0.25, 0.75, image.get_pixel(x, y).r))
+			image.set_pixel(x, y, Color(tone, tone * 0.985, tone * 0.96))
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
 
 
 static func _cloth(body: Node3D, paint: KitPaint) -> void:
