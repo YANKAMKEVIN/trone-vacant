@@ -2058,6 +2058,7 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
+- **Région des Hautes Savanes en volumes gris (22/12)** : 300 × 300 m sans écran noir, bot de bout en bout ; à parcourir sur S24 (`--depart=savanes_region`, `docs/tech/region.md`). Lumière turquoise gardée pour les deux sciences. Question ouverte : Kamé peut-il planer seul après l'épreuve du Vent ?
 - **Kélenga futuriste (22/12)** : pièces du vent modelées dans Blender (`KitWind`), 814 000 triangles au niveau haut, 584 000 au moyen ; à valider sur S24. Cartes de lumière à recuire (ombres au sol des anciennes cases). Suite : https://claude.ai/artifact/6XwRdcpKmE4DMnnQ8iz5KJ (nouvelle direction, vision mise à jour, relecture du récit faite ; reste à décider : couleur de la lumière des habitants). Prochaine étape : la région des Hautes Savanes en volumes gris.
 - **Kélenga** : Assiatou, Tiémoko, l'enfant, Kadi, la femme du puits et Lamine n'ont pas de modèle 3D (capsules bleues) ; à traiter à l'étape 4 de la vitrine.
 - **Kélenga validé sur S24 le 22/12** (60 images/s au niveau haut, héros immobile). Corrigé ensuite : compagnons hors du regard de la caméra, ombres du soleil sans dents de scie (tous les lieux en plein air), tas de bois.
