@@ -27,13 +27,16 @@ static func build(layout: RoomLayout, parent: Node3D, moment: String) -> Node3D:
 	doors.begin(Mesh.PRIMITIVE_TRIANGLES)
 	pools.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for house in lit_houses(layout):
-		_door(doors, layout, house, color * force)
+		if str(house.type) == "case_ronde":  # la case-fleur a sa vraie porte et son foyer
+			_door(doors, layout, house, color * force)
 		_pool(pools, layout, house, color * force)
 	var root := Node3D.new()
 	root.name = NODE_NAME
 	root.add_to_group(TrailDressing.DENSE_GROUP)
 	parent.add_child(root)
-	_add(root, "Portes", doors.commit(), false)
+	var lit := doors.commit()
+	if lit.get_surface_count() > 0:
+		_add(root, "Portes", lit, false)
 	_add(root, "Seuils", pools.commit(), true)
 	return root
 
@@ -42,7 +45,7 @@ static func lit_houses(layout: RoomLayout) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var wanted: Array = (layout.data.get("lueurs", {}) as Dictionary).get("maisons", [])
 	for house: Dictionary in layout.data.get("batisses", []):
-		if house.id in wanted and str(house.type) == "case_ronde":
+		if house.id in wanted and str(house.type) in ["case_ronde", "case_fleur"]:
 			out.append(house)
 	return out
 

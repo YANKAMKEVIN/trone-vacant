@@ -270,9 +270,9 @@
       "id": "jarre_potiere_3",
       "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -11.8,
+        -11.76,
         0,
-        -6.4
+        -6.3
       ],
       "yaw_deg": 140,
       "height": 0.7,
@@ -337,9 +337,9 @@
       "id": "jarre_cour_0",
       "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -12.49,
+        -12.36,
         0,
-        8.68
+        8.1
       ],
       "yaw_deg": 0,
       "height": 0.8,
@@ -367,9 +367,9 @@
       "id": "jarre_cour_1",
       "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -12.23,
+        -12.12,
         0,
-        -6.53
+        -6.16
       ],
       "yaw_deg": 47,
       "height": 0.75,
@@ -397,9 +397,9 @@
       "id": "jarre_cour_2",
       "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        10.75,
+        10.24,
         0,
-        11.9
+        12.1
       ],
       "yaw_deg": 94,
       "height": 0.85,
@@ -427,9 +427,9 @@
       "id": "jarre_cour_3",
       "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -3.4,
+        -2.9,
         0,
-        12.4
+        11.9
       ],
       "yaw_deg": 141,
       "height": 0.7,
@@ -503,9 +503,9 @@
       "id": "jarre_cour_6",
       "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -13.5,
+        -13.07,
         0,
-        3.75
+        4.25
       ],
       "yaw_deg": 282,
       "height": 0.7,
@@ -533,9 +533,9 @@
       "id": "natte_0",
       "model": "res://assets/decor/interieurs/natte_tissee.glb",
       "position": [
-        -5.9,
+        -5.94,
         0,
-        11.3
+        11.18
       ],
       "yaw_deg": 195,
       "height": 0.26,
@@ -649,9 +649,9 @@
       "id": "paniers_1",
       "model": "res://assets/decor/prologue/paniers.glb",
       "position": [
-        -13.8,
+        -13.41,
         0,
-        0.1
+        -0.51
       ],
       "yaw_deg": 70,
       "height": 0.5,
@@ -712,7 +712,7 @@
   "batisses": [
     {
       "id": "case_0",
-      "type": "case_ronde",
+      "type": "case_fleur",
       "position": [
         -13,
         0,
@@ -720,20 +720,14 @@
       ],
       "yaw_deg": 120,
       "taille": [
-        4.0,
-        4.0,
-        2.35
-      ],
-      "motif": "triangles",
-      "couleurs": [
-        "b99a6e",
-        "7a2f1e",
-        "2e2119"
+        4.7,
+        4.7,
+        2.4
       ]
     },
     {
       "id": "case_1",
-      "type": "case_ronde",
+      "type": "case_fleur",
       "position": [
         -15,
         0,
@@ -741,15 +735,14 @@
       ],
       "yaw_deg": 90,
       "taille": [
-        3.6,
-        3.6,
-        2.25
-      ],
-      "teinte": "e8d6c0"
+        4.7,
+        4.7,
+        2.4
+      ]
     },
     {
       "id": "case_2",
-      "type": "case_ronde",
+      "type": "case_fleur",
       "position": [
         -13,
         0,
@@ -757,21 +750,14 @@
       ],
       "yaw_deg": 60,
       "taille": [
-        4.3,
-        4.3,
-        2.5
-      ],
-      "motif": "chevrons",
-      "couleurs": [
-        "5a281a",
-        "b99a6e",
-        "a87430"
-      ],
-      "teinte": "f0d8b8"
+        4.7,
+        4.7,
+        2.4
+      ]
     },
     {
       "id": "case_3",
-      "type": "case_ronde",
+      "type": "case_fleur",
       "position": [
         13,
         0,
@@ -779,17 +765,10 @@
       ],
       "yaw_deg": 240,
       "taille": [
-        3.9,
-        3.9,
-        2.3
-      ],
-      "motif": "losanges",
-      "couleurs": [
-        "b99a6e",
-        "7a2f1e",
-        "2e2119"
-      ],
-      "teinte": "ecd2ba"
+        4.7,
+        4.7,
+        2.4
+      ]
     },
     {
       "id": "case_4",
@@ -814,7 +793,7 @@
     },
     {
       "id": "case_5",
-      "type": "case_ronde",
+      "type": "case_fleur",
       "position": [
         -5,
         0,
@@ -822,22 +801,14 @@
       ],
       "yaw_deg": 180,
       "taille": [
-        3.7,
-        3.7,
-        2.3
-      ],
-      "motif": "losanges",
-      "couleurs": [
-        "b99a6e",
-        "2f3d74",
-        "a06c26",
-        "2e2119"
-      ],
-      "teinte": "f2dcc0"
+        4.7,
+        4.7,
+        2.4
+      ]
     },
     {
       "id": "case_6",
-      "type": "case_ronde",
+      "type": "case_fleur",
       "position": [
         6,
         0,
@@ -845,15 +816,9 @@
       ],
       "yaw_deg": 180,
       "taille": [
-        4.1,
-        4.1,
-        2.45
-      ],
-      "motif": "triangles",
-      "couleurs": [
-        "b99a6e",
-        "7a2f1e",
-        "2e2119"
+        4.7,
+        4.7,
+        2.4
       ]
     },
     {
@@ -894,119 +859,33 @@
       ]
     },
     {
-      "id": "grenier_0",
-      "type": "grenier",
-      "position": [
-        -8.9,
-        0,
-        -13.2
-      ],
-      "yaw_deg": 30,
-      "taille": [
-        1.9,
-        1.9,
-        2.6
-      ],
-      "motif": "triangles",
-      "couleurs": [
-        "b99a6e",
-        "7a2f1e",
-        "2e2119"
-      ]
-    },
-    {
       "id": "grenier_1",
-      "type": "grenier",
+      "type": "grenier_vent",
       "position": [
-        -6.3,
+        -7.0,
         0,
-        -15.2
+        -14.2
       ],
-      "yaw_deg": 8,
+      "yaw_deg": 12,
       "taille": [
-        2.2,
-        2.2,
-        3.0
-      ]
-    },
-    {
-      "id": "grenier_2",
-      "type": "grenier",
-      "position": [
-        -4.6,
-        0,
-        -13.0
-      ],
-      "yaw_deg": -20,
-      "taille": [
-        1.6,
-        1.6,
-        2.2
-      ],
-      "motif": "chevrons",
-      "couleurs": [
-        "b99a6e",
-        "2f3d74",
-        "a06c26",
-        "2e2119"
+        2.5,
+        2.5,
+        5.0
       ]
     },
     {
       "id": "grenier_3",
-      "type": "grenier",
+      "type": "grenier_vent",
       "position": [
-        5.0,
+        7.0,
         0,
-        -14.9
+        -14.4
       ],
-      "yaw_deg": -8,
+      "yaw_deg": -20,
       "taille": [
-        2.1,
-        2.1,
-        2.9
-      ],
-      "motif": "losanges",
-      "couleurs": [
-        "b99a6e",
-        "7a2f1e",
-        "2e2119"
-      ]
-    },
-    {
-      "id": "grenier_4",
-      "type": "grenier",
-      "position": [
-        7.6,
-        0,
-        -13.1
-      ],
-      "yaw_deg": -25,
-      "taille": [
-        1.7,
-        1.7,
-        2.3
-      ]
-    },
-    {
-      "id": "grenier_5",
-      "type": "grenier",
-      "position": [
-        9.3,
-        0,
-        -15.3
-      ],
-      "yaw_deg": -30,
-      "taille": [
-        1.9,
-        1.9,
-        2.6
-      ],
-      "motif": "triangles",
-      "couleurs": [
-        "b99a6e",
-        "2f3d74",
-        "a06c26",
-        "2e2119"
+        2.7,
+        2.7,
+        5.0
       ]
     },
     {
@@ -1103,9 +982,9 @@
       "id": "bois_0",
       "type": "tas_bois",
       "position": [
-        -10.81,
+        -10.38,
         0,
-        12.39
+        12.66
       ],
       "yaw_deg": 180,
       "taille": [
@@ -1118,9 +997,9 @@
       "id": "bois_2",
       "type": "tas_bois",
       "position": [
-        -10.88,
+        -10.56,
         0,
-        -10.67
+        -10.92
       ],
       "yaw_deg": 0,
       "taille": [
@@ -1133,9 +1012,9 @@
       "id": "bois_6",
       "type": "tas_bois",
       "position": [
-        3.55,
+        3.09,
         0,
-        14.9
+        15.07
       ],
       "yaw_deg": 92,
       "taille": [
@@ -1148,9 +1027,9 @@
       "id": "mortier_1",
       "type": "mortier",
       "position": [
-        -12.65,
+        -12.31,
         0,
-        0.9
+        0.74
       ],
       "yaw_deg": 40,
       "taille": [
@@ -1163,9 +1042,9 @@
       "id": "mortier_3",
       "type": "mortier",
       "position": [
-        11.35,
+        11.29,
         0,
-        8.66
+        8.57
       ],
       "yaw_deg": 40,
       "taille": [
@@ -1289,26 +1168,115 @@
         5.4,
         1.05
       ]
+    },
+    {
+      "id": "tour_vent",
+      "type": "tour_voiles",
+      "position": [
+        16.6,
+        0,
+        -16.2
+      ],
+      "yaw_deg": 15,
+      "taille": [
+        2.7,
+        2.7,
+        14.0
+      ]
+    },
+    {
+      "id": "lampe_0",
+      "type": "lampe_vent",
+      "position": [
+        -2.9,
+        0,
+        16.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_1",
+      "type": "lampe_vent",
+      "position": [
+        4.3,
+        0,
+        11.6
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_2",
+      "type": "lampe_vent",
+      "position": [
+        -4.4,
+        0,
+        9.4
+      ],
+      "yaw_deg": 80,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_3",
+      "type": "lampe_vent",
+      "position": [
+        4.6,
+        0,
+        7.0
+      ],
+      "yaw_deg": 120,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_4",
+      "type": "lampe_vent",
+      "position": [
+        -4.6,
+        0,
+        -6.4
+      ],
+      "yaw_deg": 160,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_5",
+      "type": "lampe_vent",
+      "position": [
+        4.4,
+        0,
+        -9.6
+      ],
+      "yaw_deg": 200,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
     }
   ],
   "hangings": [],
   "fumees": [
-    {
-      "id": "fumee_case_0",
-      "position": [
-        -13,
-        5.5,
-        11
-      ]
-    },
-    {
-      "id": "fumee_case_3",
-      "position": [
-        13,
-        5.4,
-        11
-      ]
-    },
     {
       "id": "fumee_case_4",
       "position": [
@@ -1576,7 +1544,7 @@
       "bruit": 1.5
     },
     "prairie": {
-      "densite": 2.0,
+      "densite": 1.7,
       "ecart": [
         1.5,
         40.0

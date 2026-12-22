@@ -8,6 +8,36 @@ import bpy
 from mathutils import Vector
 
 TAU = math.tau
+# Finesse des formes : « film » pour les images, « haut » (S24) et « leger » (S21) pour le jeu.
+# ecart : tolérance de simplification des courbes (m) ; tour : pans d'une forme ronde ; bord : chanfreins.
+FINESSES = {
+    "film": {"ecart": 0.0, "tour": 1.0, "tube": 4, "bord": True, "petale": (14, 44), "verre": (8, 30), "bille": (20, 12), "brins": 1.0, "largeur": 1.0, "plein": True},
+    "haut": {"ecart": 0.007, "tour": 0.42, "tube": 1, "bord": False, "petale": (8, 16), "verre": (4, 10), "bille": (8, 6), "brins": 0.17, "largeur": 2.6, "plein": True},
+    "leger": {"ecart": 0.035, "tour": 0.2, "tube": 0, "bord": False, "petale": (4, 8), "verre": (2, 6), "bille": (5, 4), "brins": 0.0, "largeur": 1.0, "plein": False},
+}
+F = dict(FINESSES["film"])
+
+
+def finesse(name):
+    F.clear()
+    F.update(FINESSES[name])
+
+
+def simplify(path, gap):
+    """Garde les points utiles d'une courbe (Douglas-Peucker)."""
+    if gap <= 0 or len(path) < 3:
+        return list(path)
+    a, b = path[0], path[-1]
+    line = b - a
+    far, best = 0, -1.0
+    for i in range(1, len(path) - 1):
+        d = path[i] - a
+        away = (d - line * (d.dot(line) / line.length_squared)).length if line.length_squared > 1e-12 else d.length
+        if away > best:
+            far, best = i, away
+    if best <= gap:
+        return [a, b]
+    return simplify(path[:far + 1], gap)[:-1] + simplify(path[far:], gap)
 
 
 def polar(a, r, z=0.0):
@@ -30,6 +60,10 @@ def mesh(name, verts, faces, mat, smooth=True, uvs=None):
 
 
 def modifier(ob, kind, **values):
+    if kind == "SOLIDIFY" and not F["plein"]:
+        return None  # le jeu dessine les deux faces ([KitWind])
+    if kind in ("BEVEL", "SUBSURF") and not F["bord"]:
+        return None
     m = ob.modifiers.new(kind, kind)
     for key, value in values.items():
         setattr(m, key, value)
@@ -41,9 +75,11 @@ def tube(name, paths, radius, mat, closed=False, res=3):
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
     cu.bevel_depth = radius
-    cu.bevel_resolution = res
+    cu.bevel_resolution = min(res, F["tube"]) if radius > 0.02 else min(res, F["tube"] // 2)
     cu.use_fill_caps = True
     for path in paths:
+        path = [Vector(p) for p in path]
+        path = simplify(path + [path[0]], F["ecart"])[:-1] if closed else simplify(path, F["ecart"])
         sp = cu.splines.new("POLY")
         sp.points.add(len(path) - 1)
         for i, p in enumerate(path):
@@ -57,6 +93,9 @@ def tube(name, paths, radius, mat, closed=False, res=3):
 
 def lathe(name, profile, mat, seg=96, gap=None):
     """Forme de révolution ; `profile` = [(rayon, hauteur)], `gap` = (angle, demi-ouverture)."""
+    seg = max(8, round(seg * F["tour"]))
+    if F["ecart"] and len(set(profile)) == len(profile):
+        profile = [(v.x, v.z) for v in simplify([Vector((r, 0, z)) for r, z in profile], F["ecart"])]
     if gap:
         start, span, cols = gap[0] + gap[1], TAU - 2 * gap[1], seg + 1
     else:
@@ -112,7 +151,7 @@ class Petal:
 
 
 def petal_shell(name, petal, mat, thick=0.09):
-    nu, nv = 14, 44
+    nu, nv = F["petale"]
     verts, uvs, faces = [], [], []
     for j in range(nv + 1):
         for i in range(nu + 1):
@@ -130,6 +169,7 @@ def petal_shell(name, petal, mat, thick=0.09):
 
 def straw(name, petals, count, mats, rng, reach=0.17):
     """Brins de chaume couchés sur les pétales, en rangs qui se recouvrent."""
+    count = round(count * F["brins"])
     groups = [([], []) for _ in mats]
     for petal in petals:
         for _ in range(count):
@@ -137,7 +177,7 @@ def straw(name, petals, count, mats, rng, reach=0.17):
             v = min(0.93, row / 13 + rng.uniform(-0.012, 0.02))
             u = rng.uniform(-0.985, 0.985)
             verts, faces = groups[rng.randrange(len(mats))]
-            size = rng.uniform(0.007, 0.014)
+            size = rng.uniform(0.007, 0.014) * F["largeur"]
             drift = rng.gauss(0, 0.035)
             base = len(verts)
             for k in range(3):
@@ -171,6 +211,7 @@ def _rgb(hexa):
 def painted(name, dark, light, rough=0.9, scale=3.0, bump=0.35, fine=38.0, metal=0.0, stretch=(1, 1, 1)):
     """Matière peinte à la main : deux tons mêlés en larges touches, relief fin par-dessus."""
     mat, nt, bsdf = _nodes(name)
+    mat["sombre"], mat["clair"], mat["metal"] = dark, light, metal
     n, link = nt.nodes, nt.links.new
     co = n.new("ShaderNodeTexCoord")
     mp = n.new("ShaderNodeMapping")
@@ -202,6 +243,7 @@ def painted(name, dark, light, rough=0.9, scale=3.0, bump=0.35, fine=38.0, metal
 
 def glow(name, color, strength):
     mat, _, bsdf = _nodes(name)
+    mat["sombre"], mat["clair"], mat["lueur"] = color, color, 1.0
     bsdf.inputs["Base Color"].default_value = _rgb(color)
     bsdf.inputs["Emission Color"].default_value = _rgb(color)
     bsdf.inputs["Emission Strength"].default_value = strength
@@ -212,6 +254,7 @@ def glow(name, color, strength):
 def glass(name, color, inner, strength):
     """Verre de cristal teinté, éclairé du dedans (opaque dans le jeu, sans réfraction coûteuse)."""
     mat, _, bsdf = _nodes(name)
+    mat["sombre"], mat["clair"], mat["lueur"] = inner, color, .4
     bsdf.inputs["Base Color"].default_value = _rgb(color)
     bsdf.inputs["Emission Color"].default_value = _rgb(inner)
     bsdf.inputs["Emission Strength"].default_value = strength
@@ -222,7 +265,8 @@ def glass(name, color, inner, strength):
 
 def palette():
     return {
-        "terre": painted("terre", "8f3f22", "c06a3a", 0.92, 1.6, 0.45, 30),
+        "terre": painted("terre", "a5694a", "d3a077", 0.92, 1.6, 0.45, 30),
+        "argile": painted("argile", "6e2f22", "93452f", 0.92, 2.0, 0.45, 30),
         "ocre": painted("ocre", "c98a3c", "e3b15e", 0.9, 4, 0.3),
         "blanc": painted("blanc", "d8c7a6", "f0e4c8", 0.9, 4, 0.3),
         "noir": painted("noir", "2a1a16", "43302a", 0.85, 4, 0.3),
@@ -239,6 +283,8 @@ def palette():
         "herbe": painted("herbe", "a8803c", "dcb765", 0.9, 1.5, 0.0),
         "veine": glow("veine", "14c4b0", 2.0),
         "souffle": glow("souffle", "35d8c6", .7),
+        "bronze": painted("bronze", "4a2f1c", "8a5c2c", 0.45, 4, 0.2, 50, metal=.8),
+        "foyer": glow("foyer", "ff6a10", .9),
         "toile": painted("toile", "c9a874", "ecd9b0", 0.9, 3, 0.3, 90),
         "verre": glass("verre", "f08a24", "ff6a08", .22),
         "braise": glow("braise", "ff7208", 1.1),

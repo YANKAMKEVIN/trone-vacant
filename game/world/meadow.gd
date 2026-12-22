@@ -66,7 +66,7 @@ static func points(field: TrailField, spec: Dictionary) -> Array[Vector4]:
 static func wall_tufts(houses: Array, count: int) -> Array[Vector4]:
 	var out: Array[Vector4] = []
 	for house: Dictionary in houses:
-		if not str(house.type) in ["maison", "case_ronde", "grenier", "muret"]:
+		if not str(house.type) in ["maison", "case_ronde", "grenier", "muret", "case_fleur", "grenier_vent", "tour_voiles"]:
 			continue
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash(str(house.id))

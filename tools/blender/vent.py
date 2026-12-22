@@ -4,7 +4,7 @@ import math
 import bpy
 from mathutils import Euler, Vector
 
-from pieces import TAU, Petal, lathe, mesh, modifier, polar, smooth_path, tube
+from pieces import F, TAU, Petal, lathe, mesh, modifier, polar, smooth_path, tube
 
 
 def empty(name, at, turn=(0, 0, 0)):
@@ -43,10 +43,11 @@ def sphere(prefix, at, r, m, tilt=.5):
     crystal(prefix + "_cristal", Vector(at), r * .42, r * 1.45, m["braise"])
     for i, (k, turn) in enumerate(((1.0, (tilt, .2, 0)), (.86, (-tilt * 1.4, .5, .4)), (1.18, (.12, -.16, 0)))):
         hub = empty(f"{prefix}_anneau_{i}", at, turn)
-        parts = [band(f"{prefix}_cercle_{i}", r * k, r * .11, r * .045, m["laiton"]),
-                 ring(f"{prefix}_filet_{i}", r * k + r * .03, r * .012, m["veine"])]
-        for j in range(4):
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=r * .07, location=polar(TAU * j / 4 + i, r * k), segments=20, ring_count=12)
+        parts = [band(f"{prefix}_cercle_{i}", r * k, r * .11, r * .045, m["laiton"])]
+        if F["plein"]:
+            parts.append(ring(f"{prefix}_filet_{i}", r * k + r * .03, r * .012, m["veine"]))
+        for j in range(4 if F["plein"] else 0):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=r * .07, location=polar(TAU * j / 4 + i, r * k), segments=F["bille"][0], ring_count=F["bille"][1])
             ob = bpy.context.object
             ob.name = f"{prefix}_bille_{i}_{j}"
             ob.data.materials.append(m["laiton"])
@@ -60,7 +61,7 @@ def glass_petals(prefix, m, count, profile, turn=0.0, taper=.45, frame=.026):
     """Couronne de pétales en verre de cristal, sertis dans un cadre et des nervures de laiton."""
     for i in range(count):
         p = Petal(TAU * i / count + turn, TAU / count * .44, profile, taper, .03)
-        nu, nv = 8, 30
+        nu, nv = F["verre"]
         verts = [p.at(u / nu * 2 - 1, v / nv * .99, .02) for v in range(nv + 1) for u in range(nu + 1)]
         faces = [(v * (nu + 1) + u, v * (nu + 1) + u + 1, (v + 1) * (nu + 1) + u + 1, (v + 1) * (nu + 1) + u)
                  for v in range(nv) for u in range(nu)]
@@ -69,7 +70,7 @@ def glass_petals(prefix, m, count, profile, turn=0.0, taper=.45, frame=.026):
         side = [p.at(-1, .99 * k / 36, .03) for k in range(37)] + [p.at(1, .99 * (36 - k) / 36, .03) for k in range(37)]
         tube(f"{prefix}_cadre_{i}", [side], frame, m["laiton"], res=4)
         ribs = [[p.at(0, .96 * k / 30, .04) for k in range(31)]]
-        for v in (.28, .46, .64):
+        for v in (.28, .46, .64) if F["plein"] else ():
             for s in (-1, 1):
                 ribs.append([p.at(s * .96 * k / 8, v + .1 * k / 8, .04) for k in range(9)])
         tube(f"{prefix}_nervures_{i}", ribs, frame * .5, m["laiton"])
@@ -104,8 +105,9 @@ def tower(m, at, tall=15.0, turn=0.0):
         for i in range(6):
             a = TAU * i / 6
             verts, faces = [], []
-            for k in range(13):
-                t = k / 12
+            steps = 12 if F["plein"] else 6
+            for k in range(steps + 1):
+                t = k / steps
                 c = polar(a + .5 * t * t, .5 + (size - .55) * t, .15)
                 h = size * .36 * math.sin(math.pi * (.12 + .8 * t)) ** .8
                 belly = polar(a + math.pi / 2, .34 * math.sin(math.pi * t))
@@ -142,20 +144,54 @@ def wind(name, m, at, r0, r1, z0, z1, turns=1.1, arms=4):
     return cu
 
 
-def medallion(name, spot, m, r=.36):
-    """Soleil du vent, motif d'Ekondo : trois ailes qui tournent autour d'un cœur, dans un cercle.
+def plume(name, spot, m, r=.4, frame=True):
+    """La plume du vent, motif d'Ekondo : un éventail de vanneuse qui lance ses grains, dans une goutte.
 
-    `spot(x, y, lift)` pose un point du dessin (mètres) sur le mur."""
-    circle = lambda k, lift: [spot(r * k * math.cos(TAU * i / 64), r * k * math.sin(TAU * i / 64), lift) for i in range(64)]
-    tube(name + "_cercle", [circle(1, .02)], .034, m["laiton"], closed=True, res=4)
-    tube(name + "_filet", [circle(.86, .012)], .011, m["veine"], closed=True)
-    wings, light = [], []
-    for i in range(3):
-        a = TAU * i / 3 + .5
-        arc = [(r * (.16 + .62 * k / 16), a + 1.9 * k / 16) for k in range(17)]
-        wings.append([spot(q * math.cos(b), q * math.sin(b), .02) for q, b in arc])
-        light.append([spot(q * math.cos(b + .32), q * math.sin(b + .32), .015) for q, b in arc[3:]])
-    tube(name + "_ailes", wings, .026, m["laiton"], res=4)
-    tube(name + "_seves", light, .010, m["veine"])
-    ob = crystal(name + "_coeur", Vector((0, 0, 0)), r * .13, r * .4, m["cristal"])
-    ob.location = spot(0, 0, .03)
+    `spot(x, y, lift)` pose un point du dessin (mètres) sur un mur ou un vantail."""
+    if frame:
+        drop = []
+        for i in range(48):
+            a = TAU * i / 48
+            wide = r * .92 * math.sin(a) * (1 - .32 * math.cos(a))
+            drop.append(spot(wide, r * 1.12 * -math.cos(a), .02))
+        tube(name + "_goutte", [drop], .03, m["laiton"], closed=True, res=4)
+    veins, light, tips = [], [], []
+    for i in range(7):
+        a = (i - 3) * .36
+        long = r * (1.34 - .035 * (i - 3) ** 2)
+        ray = lambda q, da=0.0: spot(math.sin(a + da) * q, -r * .72 + math.cos(a + da) * q, .015)
+        veins.append([ray(long * (.16 + .62 * k / 8)) for k in range(9)])
+        tips.append([ray(long * .8), ray(long * .92, .075), ray(long * 1.06), ray(long * .92, -.075)])
+    arc = [spot(math.sin(b) * r * .62, -r * .72 + math.cos(b) * r * .62, .015) for b in [-1.2 + 2.4 * k / 20 for k in range(21)]]
+    veins.append(arc)
+    light.append([spot(math.sin(b) * r * .5, -r * .72 + math.cos(b) * r * .5, .012) for b in [-1.15 + 2.3 * k / 20 for k in range(21)]])
+    verts = [p for tip in tips for p in tip]
+    mesh(name + "_grains", verts, [(4 * k, 4 * k + 1, 4 * k + 2, 4 * k + 3) for k in range(7)], m["veine"], smooth=False)
+    tube(name + "_plumes", veins, .016, m["laiton"])
+    tube(name + "_seves", light, .013, m["veine"])
+    ob = crystal(name + "_grain", Vector((0, 0, 0)), r * .11, r * .34, m["cristal"])
+    ob.location = spot(0, -r * .72, .03)
+
+
+def sliding_door(name, m, half, spring, rise, y, ajar=.17):
+    """Deux vantaux de laiton cintrés, entrouverts sur la lueur du foyer."""
+    n = 10
+    for s in (-1, 1):
+        verts, faces = [], []
+        for k in range(n + 1):
+            x = half * k / n
+            h = spring + rise * math.sqrt(max(0, 1 - (x / half) ** 2))
+            verts += [Vector((s * x, 0, .1)), Vector((s * x, 0, h))]
+            if k:
+                b = 2 * k
+                faces.append((b - 2, b, b + 1, b - 1))
+        leaf = [mesh(f"{name}_vantail_{s}", verts, faces, m["bronze"], smooth=False)]
+        modifier(leaf[0], "SOLIDIFY", thickness=.06, offset=0.0)
+        edge = [verts[2 * k + 1] + Vector((0, -.04, 0)) for k in range(n + 1)]
+        leaf.append(tube(f"{name}_chant_{s}", [[Vector((s * .02, -.04, .1))] + edge], .024, m["laiton"]))
+        leaf.append(tube(f"{name}_fente_{s}", [[Vector((s * .05, -.045, .3)), Vector((s * .05, -.045, spring + rise * .82))]], .012, m["veine"]))
+        rays = [[Vector((s * .05, -.04, spring * .55)), Vector((s * half * .93 * math.cos(a), -.04, spring * .55 + half * 1.25 * math.sin(a)))]
+                for a in (-.95, -.5, 0, .5, .95)]
+        leaf.append(tube(f"{name}_rayons_{s}", rays, .018, m["laiton"]))
+        for ob in leaf:
+            ob.location = (s * half * ajar, y, 0)

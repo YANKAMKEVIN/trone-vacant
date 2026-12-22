@@ -137,7 +137,7 @@ func test_doors_glow_in_the_evening_only() -> void:
 	assert_eq(VillageGlow.lit_houses(layout).size(), (layout.data.lueurs.maisons as Array).size(),
 		"chaque maison allumée est une case ronde du village")
 	assert_eq(glow.find_children("*", "Light3D", true, false).size(), 0, "aucune vraie lumière")
-	assert_eq(glow.get_child_count(), 2, "deux appels de dessin pour tout le village")
+	assert_eq(glow.get_child_count(), 1, "un appel de dessin : les seuils (les cases-fleurs ont leur foyer)")
 
 
 func test_goats_stay_in_their_pen() -> void:
@@ -183,3 +183,34 @@ func test_every_level_keeps_its_budget() -> void:
 		gut.p("%s : %s" % [tier, stats])
 		assert_eq(budget.overruns(tier, stats), [] as Array[String], tier)
 		place.free()
+
+
+## Pièces du vent ([KitWind]) : deux finesses, des anneaux qui tournent, un grenier qui flotte, et une
+## énergie commune que l'histoire peut couper.
+func test_wind_pieces_live_and_can_go_dark() -> void:
+	var parent := Node3D.new()
+	add_child_autofree(parent)
+	var specs := []
+	for kind in KitWind.TYPES:
+		specs.append({"id": "essai_" + kind, "type": kind, "position": [0, 0, 0], "taille": [3.0, 3.0, 3.0]})
+		assert_true(ResourceLoader.exists(KitWind.DIR % kind), kind)
+		assert_true(ResourceLoader.exists(KitWind.DIR % (kind + "_haut")), kind)
+	var root := KitBuildings.build(specs, {}, parent, false)
+	assert_eq(root.get_child_count(), KitWind.TYPES.size())
+	for body in root.get_children():
+		assert_eq(body.find_children("*", "CollisionShape3D", true, false).size(), 1, str(body.name))
+		var motion := body.get_node("Vent") as WindMotion
+		assert_gt(motion.spinners.size(), 0, "%s a un anneau qui tourne" % body.name)
+		var ring := motion.spinners[0].node as Node3D
+		motion.advance(0.0)
+		var before := ring.basis
+		motion.advance(1.5)
+		assert_false(ring.basis.is_equal_approx(before), str(body.name))
+	var granary := root.get_node("essai_grenier_vent/Vent") as WindMotion
+	granary.advance(0.0)
+	var low := granary.floating.position.y
+	granary.advance(WindMotion.PERIOD / 4.0)
+	assert_ne(granary.floating.position.y, low, "le grenier monte et descend")
+	KitWind.set_energy(0.0)
+	assert_eq(KitWind.material().get_shader_parameter("energie"), 0.0)
+	KitWind.set_energy(1.0)

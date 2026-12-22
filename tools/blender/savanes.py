@@ -6,7 +6,7 @@ import bpy
 from mathutils import Euler, Vector
 
 import vent
-from pieces import (TAU, Petal, lathe, mesh, modifier, petal_shell, polar, smooth_path, straw, tube)
+from pieces import (F, TAU, Petal, lathe, mesh, modifier, petal_shell, polar, smooth_path, straw, tube)
 
 DOOR = -math.pi / 2  # la porte regarde -Y
 
@@ -67,10 +67,11 @@ def _roof(prefix, m, rng, count, profile, straws, turn=0.0, spine=0.026, taper=0
     _studs(prefix + "_seve", [(p.at(0, v / 40, 0.135 + spine), p.angle) for p in petals
                                for v in range(16, 39, 3)], spine * 1.5, m["veine"])
     edge = []
-    for p in petals:
+    for p in petals if F["plein"] else ():
         edge.append([p.at(-1, 0.5 + 0.5 * k / 24 * .99, 0.05) for k in range(25)]
                     + [p.at(1, 0.5 + 0.5 * (24 - k) / 24 * .99, 0.05) for k in range(25)])
-    tube(prefix + "_ourlets", edge, spine * 0.75, m["laiton"])
+    if edge:
+        tube(prefix + "_ourlets", edge, spine * 0.75, m["laiton"])
     return petals
 
 
@@ -89,17 +90,17 @@ def _studs(name, spots, size, mat):
 
 def case(m, rng):
     """Case ronde : murs de terre à veines de lumière, toit de chaume qui s'ouvre en fleur."""
-    top, gap = 2.45, 0.235
+    top, gap = 2.72, 0.25
 
     def radius(z):
         return 2.62 - 0.05 * z + 0.05 * math.sin(z * 1.6)
 
     prof = [(radius(top * k / 24), top * k / 24) for k in range(25)]
-    wall = lathe("case_mur", prof, m["terre"], 160, (DOOR, gap))
+    wall = lathe("case_mur", prof, m["terre"], 160, (DOOR, gap - .045))
     modifier(wall, "SOLIDIFY", thickness=0.26, offset=-1.0)
     # Soubassement de pierres ajustées.
     for row in range(3):
-        n = 34
+        n = 34 if F["plein"] else 20
         for i in range(n):
             a = TAU * (i + 0.5 * (row % 2)) / n
             if abs(math.remainder(a - DOOR, TAU)) < gap + 0.07:
@@ -107,7 +108,7 @@ def case(m, rng):
             bpy.ops.mesh.primitive_cube_add(size=1, location=polar(a, 2.74 - row * 0.035, 0.1 + row * 0.19))
             ob = bpy.context.object
             ob.name = f"case_pierre_{row}_{i}"
-            ob.scale = (0.24, 0.45 * rng.uniform(.86, 1.0), 0.18 * rng.uniform(.88, 1.02))
+            ob.scale = (0.24, 15.3 / n * rng.uniform(.86, 1.0), 0.18 * rng.uniform(.88, 1.02))
             ob.rotation_euler = Euler((rng.gauss(0, .03), rng.gauss(0, .03), a + rng.gauss(0, .03)))
             ob.data.materials.append(m["pierre"])
             modifier(ob, "BEVEL", width=0.05, segments=3)
@@ -116,65 +117,50 @@ def case(m, rng):
     def skip(a, w):
         return abs(math.remainder(a - DOOR, TAU)) < gap + 0.1 + w
 
-    _frieze("case_frise", radius, m, 1.52, 2.12, 22, skip)
-    for z in (1.46, 2.18):
+    _frieze("case_frise", radius, m, 1.86, 2.46, 22, skip)
+    for z in (1.8, 2.52):
         _ring("case_filet", radius(z) + 0.02, z, 0.028, m["laiton"], gap + 0.12)
-    # Médaillons du vent, reliés entre eux et à la frise par des rigoles de laiton et de lumière.
-    spots = [DOOR + .84 + (TAU - 1.68) * i / 5 for i in range(6)]
+    # Plumes du vent, reliées entre elles par une rigole de laiton et un filet de lumière.
+    spots = [DOOR + .92 + (TAU - 1.84) * i / 4 for i in range(5)]
     for i, a in enumerate(spots):
         def spot(x, y, lift, a=a):
-            return _on_wall(radius, a + x / 2.6, 1.04 + y, lift)
-        vent.medallion(f"case_medaillon_{i}", spot, m)
-    runs = []
-    for a, b in zip(spots, spots[1:]):
-        for y in (.98, 1.10):
-            runs.append([_on_wall(radius, a + .16 + (b - a - .32) * k / 20, y, 0) for k in range(21)])
-    tube("case_rigoles", runs, .022, m["laiton"])
-    tube("case_veines", [[_on_wall(radius, a + .16 + (b - a - .32) * k / 20, 1.04, .008) for k in range(21)]
-                         for a, b in zip(spots, spots[1:])], .012, m["veine"])
-    # Porte : arc de laiton, vantail de bois entrouvert, seuil.
-    half = math.sin(gap) * 2.62
-    arch = [Vector((-half, -2.66, 0))] + [Vector((-half * math.cos(t), -2.66, 1.32 + .58 * math.sin(t)))
-            for t in [math.pi * k / 24 for k in range(25)]] + [Vector((half, -2.66, 0))]
+            return _on_wall(radius, a + x / 2.6, 1.2 + y, lift)
+        vent.plume(f"case_plume_{i}", spot, m)
+    runs = [[_on_wall(radius, a + .17 + (b - a - .34) * k / 20, 1.2, .0) for k in range(21)] for a, b in zip(spots, spots[1:])]
+    tube("case_rigoles", runs, .034, m["laiton"])
+    tube("case_veines", [[p + Vector((p.x, p.y, 0)).normalized() * .028 for p in r] for r in runs], .012, m["veine"])
+    # Pied de mur peint d'argile sombre : la case se détache du sol.
+    lathe("case_argile", [(radius(z) + .012, z) for z in (.5, .66, .78)], m["argile"], 160, (DOOR, gap - .02))
+    # Porte : arc de laiton, vantaux coulissants, seuil.
+    half, spring, rise = math.sin(gap) * 2.62, 1.5, .62
+    curve = [(-half * math.cos(math.pi * k / 24), spring + rise * math.sin(math.pi * k / 24)) for k in range(25)]
+    arch = [Vector((-half, -2.66, 0))] + [Vector((x, -2.66, z)) for x, z in curve] + [Vector((half, -2.66, 0))]
     tube("case_arc", [arch], 0.075, m["laiton"], res=6)
     tube("case_arc_double", [[Vector((p.x * 1.17, p.y + .02, p.z + (.09 if p.z > 1 else 0))) for p in arch]], .035, m["laiton"])
     _studs("case_arc_lumiere", [(p + Vector((0, -.08, 0)), DOOR) for p in arch[1:-1:3]], .034, m["veine"])
-    # Linteau de terre au-dessus de l'arc.
     lintel = []
-    for t in [math.pi * k / 24 for k in range(25)]:
-        lintel += [Vector((-half * math.cos(t), -2.6, 1.32 + .58 * math.sin(t))),
-                   Vector((-half * math.cos(t) * 1.02, -2.56, top))]
+    for x, z in curve:
+        lintel += [Vector((x, -2.6, z)), Vector((x * 1.04, -math.sqrt(2.6 ** 2 - x * x) + .02, top))]
     ob = mesh("case_linteau", lintel, [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(24)], m["terre"])
-    modifier(ob, "SOLIDIFY", thickness=0.22, offset=0.0)
-    planks = []
-    for k in range(5):
-        x = -half + 2 * half * (k + .5) / 5
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(x + half, 0, .84))
-        ob = bpy.context.object
-        ob.scale = (2 * half / 5 * .95, .06, 1.62 + .2 * math.cos((k - 2) * .8))
-        ob.data.materials.append(m["bois"])
-        modifier(ob, "BEVEL", width=.012, segments=2)
-        planks.append(ob)
-    hinge = bpy.data.objects.new("case_charniere", None)
-    bpy.context.collection.objects.link(hinge)
-    for ob in planks:
-        ob.parent = hinge
-    hinge.location, hinge.rotation_euler = (-half, -2.5, 0), (0, 0, math.radians(62))
+    modifier(ob, "SOLIDIFY", thickness=0.24, offset=0.0)
+    vent.sliding_door("case_porte", m, half, spring, rise, -2.42)
+    glow = [Vector((-half * 1.1, -2.2, 0)), Vector((half * 1.1, -2.2, 0))] + [Vector((x * 1.1, -2.2, z + .1)) for x, z in reversed(curve)]
+    mesh("case_foyer", glow, [tuple(range(len(glow)))], m["foyer"], smooth=False)
     bpy.ops.mesh.primitive_cylinder_add(radius=1.0, depth=.12, location=(0, -2.95, .06), vertices=48)
     ob = bpy.context.object
     ob.scale = (.85, .55, 1)
     ob.data.materials.append(m["pierre"])
     modifier(ob, "BEVEL", width=.03, segments=3)
     # Toit : cône de chaume dont les pointes s'ouvrent autour d'un cristal.
-    low = [(3.28, 2.4), (2.6, 2.86), (1.95, 3.36), (1.52, 3.86), (1.5, 4.36), (2.12, 4.86)]
+    low = [(3.3, 2.62), (2.6, 3.1), (1.95, 3.6), (1.52, 4.1), (1.5, 4.6), (2.12, 5.1)]
     _roof("case_toit", m, rng, 8, low, 1900, turn=DOOR + TAU / 16, taper=.5)
-    high = [(1.62, 3.5), (1.22, 4.05), (1.0, 4.6), (1.08, 5.15), (1.62, 5.78)]
+    high = [(1.62, 3.74), (1.22, 4.29), (1.0, 4.84), (1.08, 5.39), (1.62, 6.02)]
     vent.glass_petals("case_couronne", m, 8, high, DOOR)
-    _ring("case_sabliere", 2.6, 2.5, .07, m["bois"])
-    rafters = [[polar(TAU * i / 18, 2.5, 2.72), polar(TAU * i / 18, 3.12, 2.42)] for i in range(18)]
+    _ring("case_sabliere", 2.6, 2.76, .07, m["bois"])
+    rafters = [[polar(TAU * i / 18, 2.5, 2.96), polar(TAU * i / 18, 3.12, 2.66)] for i in range(18)]
     tube("case_chevrons", rafters, .045, m["bois"])
-    vent.sphere("case_coeur", (0, 0, 5.95), .62, m)
-    _light("case_lueur_toit", (0, 0, 4.7), "ffbf66", 700, .3)
+    vent.sphere("case_coeur", (0, 0, 6.19), .62, m)
+    _light("case_lueur_toit", (0, 0, 4.95), "ffbf66", 700, .3)
     _light("case_lueur_murs", (0, 0, 2.6), "ffb05a", 120, .3)
     _light("case_lueur_porte", (0, -1.2, 1.5), "ffa64d", 130, .5)
 

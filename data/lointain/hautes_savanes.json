@@ -146,7 +146,7 @@
     "roche": "#a2583a",
     "texture": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
     "arbres": {
-      "nombre": 240,
+      "nombre": 165,
       "rayon": [
         52.0,
         620.0

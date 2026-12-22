@@ -73,3 +73,13 @@ Planche : `captures/vitrine_kelenga_etape3.jpg`.
 - Toutes les hauteurs, couleurs et places sont [D].
 
 Planche : `captures/vitrine_kelenga_etape1.jpg`.
+
+## Pièces de la science du vent (Blender)
+
+- Formes : `tools/blender/pieces.py` (tubes, tours, pétales, matières), `savanes.py` (case, grenier),
+  `vent.py` (anneaux, couronne de verre, tour, lampe). Image de style : `planche_savanes.py -- sortie.png`.
+- Jeu : `python tools/blender/jeu_savanes.py` (module `bpy`) écrit `assets/decor/savanes/<pièce>_haut.glb`
+  (S24) et `<pièce>.glb` (S21). `pieces.FINESSES` règle le détail ; l'occlusion est cuite dans les sommets.
+- Pose : types `case_fleur`, `grenier_vent`, `tour_voiles`, `lampe_vent` des `batisses` ([KitWind]) ; une
+  matière (`wind_kit.gdshader`) dont `energie` éteint tout le lieu ; mouvements par [WindMotion].
+- Valeurs [D] : tailles, couleurs, vitesses des anneaux, places des lampes et de la tour.

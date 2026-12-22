@@ -109,7 +109,8 @@ def check_props(errors: list[str]) -> None:
         models += [z["decal"] for z in place.get("zones", []) if "decal" in z]
         for b in place.get("batisses", []):
             if b.get("type") not in ("maison", "abri", "muret", "rocher", "case_ronde", "grenier",
-                                     "cloture", "tas_bois", "mortier", "linge", "enclos"):
+                                     "cloture", "tas_bois", "mortier", "linge", "enclos",
+                                     "case_fleur", "grenier_vent", "tour_voiles", "lampe_vent"):
                 errors.append(f"lieux/{name} : bâtisse « {b.get('id')} » de type inconnu")
             if len(b.get("taille", [])) != 3 or len(b.get("position", [])) != 3:
                 errors.append(f"lieux/{name} : bâtisse « {b.get('id')} » sans taille ou position [x, y, z]")

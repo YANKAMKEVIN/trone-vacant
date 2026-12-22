@@ -1,0 +1,35 @@
+shader_type spatial;
+// Matière unique des pièces du vent (Hautes Savanes, tools/blender/jeu_savanes.py) : la couleur et
+// l'occlusion sont dans les sommets ; UV.x = métal, 1 - UV.y = lueur. Le grain de la terre du dépôt est
+// projeté sur ce qui n'est ni métal ni lumière, pour que rien ne soit lisse comme du plastique.
+render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+
+uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
+// Énergie de la province : 1 = les machines vivent, 0 = tout est éteint.
+uniform float energie : hint_range(0.0, 1.0) = 1.0;
+uniform float eclat = 1.0;
+
+varying vec3 at;
+varying vec3 facing;
+
+void vertex() {
+	at = VERTEX;
+	facing = abs(NORMAL);
+}
+
+void fragment() {
+	float metal = UV.x;
+	float glow = 1.0 - UV.y; // le format glTF retourne V
+	vec2 side = facing.x > facing.z ? at.zy : at.xy;
+	vec2 uv = facing.y > max(facing.x, facing.z) ? at.xz : side;
+	float g = dot(texture(grain, uv * 0.55).rgb, vec3(0.333));
+	float rough = (1.0 - metal) * (1.0 - glow);
+	vec3 base = COLOR.rgb * mix(1.0, 0.62 + g * 1.15, rough);
+	float breath = 0.86 + 0.14 * sin(TIME * 1.3 + at.y * 1.7);
+	ALBEDO = base * mix(1.0, 0.35, glow);
+	METALLIC = metal * 0.85;
+	ROUGHNESS = mix(0.93, 0.36, metal);
+	SPECULAR = 0.25;
+	// Le laiton garde un peu de sa couleur à l'ombre : le rendu mobile a peu de reflets à lui donner.
+	EMISSION = base * (glow * energie * eclat * breath * 1.5 + metal * 0.10);
+}
