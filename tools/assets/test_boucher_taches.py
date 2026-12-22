@@ -28,6 +28,17 @@ class AhouTest(unittest.TestCase):
         _, restants = boucher_taches.zone(AHOU / "ahou.glb", texture, ZONE)
         self.assertEqual(restants, 0, "des taches sombres sont revenues sur la robe d'Ahou")
 
+    def test_la_retouche_est_aussi_dans_le_modele(self) -> None:
+        """Texture extraite seule retouchée : le premier outil qui repart du .glb perdait la correction."""
+        import io
+        gltf, blob = boucher_taches.lire_glb(AHOU / "ahou.glb")
+        view = gltf["bufferViews"][gltf["images"][0]["bufferView"]]
+        start = view.get("byteOffset", 0)
+        dedans = Image.open(io.BytesIO(bytes(blob[start:start + view["byteLength"]]))).convert("RGB")
+        dehors = Image.open(AHOU / "ahou_0.jpg").convert("RGB")
+        ecart = np.abs(np.asarray(dedans).astype(int) - np.asarray(dehors).astype(int)).mean()
+        self.assertLess(ecart, 1.0)
+
     def test_tache_sur_triangle_clair_repeinte(self) -> None:
         texture = Image.open(AHOU / "ahou_0.jpg").convert("RGB")
         pixels = np.asarray(texture).copy()
