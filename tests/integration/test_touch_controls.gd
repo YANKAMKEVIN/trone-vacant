@@ -57,7 +57,11 @@ func test_right_thumb_tilts_the_camera_within_limits() -> void:
 	assert_gt(rig.pitch, start, "glisser vers le haut fait regarder plus haut")
 	assert_almost_eq(rig.arm.rotation.x, rig.pitch, 0.0001)
 	_drag(1, at, Vector2(0, -5000))
-	assert_almost_eq(rig.pitch, deg_to_rad(float(rig.settings.pitch_max_deg)), 0.0001, "jamais sous le sol")
+	assert_almost_eq(rig.pitch, deg_to_rad(float(rig.settings.pitch_max_deg)), 0.0001)
+	# Retour de Kevin sur S24 (22 décembre) : la caméra ne permettait pas de voir le ciel.
+	assert_almost_eq(rig.arm.rotation.x, deg_to_rad(float(rig.settings.bras_max_deg)), 0.0001, "jamais sous le sol")
+	var forward := -rig.camera.global_basis.z
+	assert_gt(forward.y, 0.4, "la caméra seule lève les yeux vers le ciel")
 	_drag(1, at, Vector2(0, 5000))
 	assert_almost_eq(rig.pitch, deg_to_rad(float(rig.settings.pitch_min_deg)), 0.0001, "jamais à la verticale")
 

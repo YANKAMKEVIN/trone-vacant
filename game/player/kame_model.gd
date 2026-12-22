@@ -210,6 +210,17 @@ func crouch(amount: float) -> void:
 
 ## Corps en vol plané ([param amount] de 0 à 1) : porté par le souffle d'Alma (un voile de vent
 ## clair l'entoure) ; [param lean] : penché en avant (pose de remplacement, sans clip).
+## Course du vent : les traits du souffle filent autour de lui, à ras des jambes.
+func rush(on: bool) -> void:
+	if _wind == null:
+		if not on:
+			return
+		_wind = GlideWind.make()
+		add_child(_wind)
+	if _wind.emitting != on:
+		_wind.emitting = on
+
+
 func glide(amount: float, lean: bool = true) -> void:
 	if amount > 0.0 and _wind == null:
 		_wind = GlideWind.make()

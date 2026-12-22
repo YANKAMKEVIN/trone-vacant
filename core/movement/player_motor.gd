@@ -14,6 +14,14 @@ var turn_speed: float = 12.0
 var dead_zone: float = 0.15
 var run_stick: float = 0.9
 var gravity: float = 18.0
+## Course lancée de Kamé (décision du 22 décembre : Alma plane, Kamé court) : après
+## [member sprint_after] secondes de course sans s'arrêter, il prend [member sprint_speed] ; avec le Vent
+## appris aux falaises, [member wind_speed]. [member sprint_top] : le plafond en cours (0 : pas lancé).
+var sprint_speed: float = 5.6
+var wind_speed: float = 7.4
+var sprint_after: float = 0.8
+var sprint_top: float = 0.0
+var _run_time: float = 0.0
 
 
 static func load_default() -> PlayerMotor:
@@ -23,7 +31,7 @@ static func load_default() -> PlayerMotor:
 static func from_data(data: Dictionary) -> PlayerMotor:
 	var motor := PlayerMotor.new()
 	for key in ["walk_speed", "run_speed", "acceleration", "deceleration", "turn_speed",
-			"dead_zone", "run_stick", "gravity"]:
+			"dead_zone", "run_stick", "gravity", "sprint_speed", "wind_speed", "sprint_after"]:
 		if data.has(key):
 			motor.set(key, float(data[key]))
 	return motor
@@ -47,7 +55,7 @@ func target_speed(shaped: Vector2, run: bool, allow_run: bool = true) -> float:
 	if amount == 0.0:
 		return 0.0
 	if allow_run and (run or amount >= run_stick):
-		return run_speed
+		return maxf(run_speed, sprint_top)
 	return walk_speed * minf(1.0, amount / run_stick)
 
 
@@ -55,6 +63,22 @@ func target_speed(shaped: Vector2, run: bool, allow_run: bool = true) -> float:
 func runs(raw: Vector2, run: bool, allow_run: bool = true) -> bool:
 	var amount := shape_input(raw).length()
 	return allow_run and amount > 0.0 and (run or amount >= run_stick)
+
+
+## Compte le temps de course : au bout de [member sprint_after], la course se lance ; elle retombe dès
+## que Kamé marche, s'arrête, bute ([param speed] réelle trop basse) ou n'y a pas droit.
+func track_sprint(is_running: bool, allowed: bool, wind: bool, speed: float, delta: float) -> void:
+	if not allowed or not is_running or (_run_time > sprint_after and speed < run_speed * 0.6):
+		_run_time = 0.0
+		sprint_top = 0.0
+		return
+	_run_time += delta
+	sprint_top = (wind_speed if wind else sprint_speed) if _run_time >= sprint_after else 0.0
+
+
+## Vrai quand la course est lancée (caméra, vent autour du corps).
+func sprinting() -> bool:
+	return sprint_top > 0.0
 
 
 ## Nouvelle vitesse horizontale (x, z) depuis [param current] vers la direction de [param raw]

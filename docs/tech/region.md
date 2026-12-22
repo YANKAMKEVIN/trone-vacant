@@ -19,6 +19,12 @@ Essayer : `--depart=savanes_region` ; bot : `tools/bot.sh savanes_region --depar
 combat se tient sur un palier de 5 m de rayon ; le budget se compte depuis un point de vue
 (`SceneStats.collect(lieu, œil)`), car le téléphone ne dessine que ce qui est proche.
 
-**Reste à décider ou à faire** : le plané demande Alma dans l'équipe (décision du 11 décembre), donc Kamé
-seul ne plane pas au chapitre 5 ; l'essai met une corde à la place. Horaires des habitants, chargement par
+**Alma plane, Kamé court** (décision de Kevin du 22 décembre). Dans une région, après 0,8 s de course, Kamé se
+lance (5,6 m/s) ; avec le Vent appris aux falaises (`deblocage.vent`), la Course du vent (7,4 m/s, traits de
+souffle, champ de la caméra ouvert). Ses compagnons forcent l'allure. Réglages : `data/player/motor.json`.
+
+**Caméra** : départ à −14° dans une région, inclinaison jusqu'à +32° pour voir le ciel (le bras s'arrête à
+−6°, la caméra seule lève les yeux). Réglages : `data/player/camera.json`.
+
+**Reste à faire** : horaires des habitants, chargement par
 morceaux des objets, lumière cuite d'une région. Toutes les tailles et places sont [D].

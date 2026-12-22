@@ -19,6 +19,9 @@ var yaw: float = 0.0
 var pitch: float = deg_to_rad(float(settings.get("pitch_deg", -28.0)))
 var arm: SpringArm3D
 var camera: Camera3D
+## Lieu en plein air (remplissage plus reculé) et région continue (cadrage qui montre l'horizon).
+var open_air: bool = false
+var wide: bool = false
 ## Vrai pendant une scène de récit : plan sur l'épaule ([method set_dialogue]).
 var in_dialogue: bool = false
 var _height: float = float(settings.get("target_height", 1.0))
@@ -34,6 +37,8 @@ var _arrived: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	_height = float(settings.get("target_height", 1.0)) * height_scale
+	if wide:
+		pitch = deg_to_rad(float(settings.get("pitch_region_deg", -14.0)))
 	arm = SpringArm3D.new()
 	arm.name = "Bras"
 	arm.spring_length = float(settings.get("distance", 6.0))
@@ -41,7 +46,7 @@ func _ready() -> void:
 	var probe := SphereShape3D.new()
 	probe.radius = 0.3
 	arm.shape = probe
-	arm.rotation.x = pitch
+	arm.rotation.x = arm_pitch()
 	if target is CollisionObject3D:
 		arm.add_excluded_object((target as CollisionObject3D).get_rid())
 	add_child(arm)
@@ -51,6 +56,7 @@ func _ready() -> void:
 	camera.near = float(settings.get("near", 0.1))
 	camera.far = float(settings.get("far", 80.0))
 	arm.add_child(camera)
+	camera.rotation.x = gaze()
 	camera.make_current()
 	_add_fill_light()
 	rotation.y = yaw
@@ -68,7 +74,18 @@ func tilt_by(radians: float) -> void:
 	var high := deg_to_rad(float(settings.get("pitch_max_deg", -10.0)))
 	pitch = clampf(pitch + radians, low, high)
 	if arm != null:
-		arm.rotation.x = pitch
+		arm.rotation.x = arm_pitch()
+		camera.rotation.x = gaze()
+
+
+## Inclinaison du bras : il s'arrête à `bras_max_deg`, au-dessus du sol ; plus haut, c'est la caméra
+## seule qui lève les yeux vers le ciel ([method gaze]).
+func arm_pitch() -> float:
+	return minf(pitch, deg_to_rad(float(settings.get("bras_max_deg", -6.0))))
+
+
+func gaze() -> float:
+	return pitch - arm_pitch()
 
 
 func snap() -> void:
@@ -83,11 +100,20 @@ func _physics_process(delta: float) -> void:
 		return
 	var rate := float(settings.get("follow", 6.0))
 	global_position = global_position.lerp(_goal(), clampf(rate * delta, 0.0, 1.0))
+	_follow_sprint(delta)
 	if _settle > 0:
 		_settle -= 1
 		var moved := target.global_position.distance_to(_arrived) > 0.5
 		if _settle == 0 and not in_dialogue and not in_passage and not moved:
 			rotate_by(open_turn())
+
+
+## Course lancée : le champ s'ouvre un peu, on sent la vitesse (sauf « mouvements réduits »).
+func _follow_sprint(delta: float) -> void:
+	var fast := target is Player and (target as Player).motor.sprinting() \
+		and not Settings.values.switch("mouvements_reduits")
+	var wanted := float(settings.get("fov_deg", 42.0)) + (float(settings.get("fov_course_deg", 7.0)) if fast else 0.0)
+	camera.fov = lerpf(camera.fov, wanted, clampf(3.0 * delta, 0.0, 1.0))
 
 
 ## Écart d'angle qui laisse [constant ROOM_BEHIND] de recul derrière le héros : 0 si l'angle
@@ -97,7 +123,7 @@ func open_turn() -> float:
 	var best := 0.0
 	var most := -1.0
 	for turn in TURNS:
-		var back := Basis(Vector3.UP, yaw + turn) * Basis(Vector3.RIGHT, pitch) * Vector3.BACK
+		var back := Basis(Vector3.UP, yaw + turn) * Basis(Vector3.RIGHT, arm_pitch()) * Vector3.BACK
 		var query := PhysicsRayQueryParameters3D.create(_goal(), _goal() + back * arm.spring_length)
 		if target is CollisionObject3D:
 			query.exclude = [(target as CollisionObject3D).get_rid()]
@@ -132,8 +158,9 @@ func set_dialogue(on: bool) -> void:
 		_tween.kill()
 	_tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(arm, "spring_length", float(shot.get("distance", 6.0)), duration)
-	var tilt := deg_to_rad(float(shot.get("pitch_deg", -28.0))) if on else pitch
+	var tilt := deg_to_rad(float(shot.get("pitch_deg", -28.0))) if on else arm_pitch()
 	_tween.tween_property(arm, "rotation:x", tilt, duration)
+	_tween.tween_property(camera, "rotation:x", 0.0 if on else gaze(), duration)
 	_tween.tween_property(arm, "position:x", side, duration)
 	_tween.tween_property(self, "_height", float(shot.get("target_height", 1.0)) * height_scale,
 		duration)
@@ -160,7 +187,8 @@ func end_passage() -> void:
 	_tween.chain().tween_interval(float(shot.hold_s))
 	_tween.chain().tween_property(arm, "spring_length", float(settings.get("distance", 6.0)),
 		float(shot.return_s))
-	_tween.parallel().tween_property(arm, "rotation:x", pitch, float(shot.return_s))
+	_tween.parallel().tween_property(arm, "rotation:x", arm_pitch(), float(shot.return_s))
+	_tween.parallel().tween_property(camera, "rotation:x", gaze(), float(shot.return_s))
 	_tween.chain().tween_callback(func() -> void: in_passage = false)
 
 
@@ -170,6 +198,7 @@ func _glide_to(distance: float, tilt: float, duration: float) -> void:
 	_tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(arm, "spring_length", distance, duration)
 	_tween.tween_property(arm, "rotation:x", tilt, duration)
+	_tween.tween_property(camera, "rotation:x", 0.0, duration)
 
 
 ## Rapport de taille du héros jouable [param hero] : adulte (19 ans) sur enfant, quand le jeu
@@ -191,6 +220,8 @@ static func _nearest(from: float, goal: float) -> float:
 ## KameModel.CHARACTER_LAYER]) : Kamé reste lisible de dos dans la salle obscure.
 func _add_fill_light() -> void:
 	var data: Dictionary = settings.get("fill_light", {})
+	if open_air:
+		data = settings.get("fill_light_dehors", data)
 	if data.is_empty():
 		return
 	var light := OmniLight3D.new()
@@ -199,6 +230,7 @@ func _add_fill_light() -> void:
 	light.light_energy = float(data.get("energy", 0.5))
 	light.omni_range = float(data.get("range", 8.0))
 	light.position.y = float(data.get("height", 1.5))
+	light.position.z = float(data.get("recul", 0.0))
 	light.light_cull_mask = 1 << (KameModel.CHARACTER_LAYER - 1)
 	light.shadow_enabled = false
 	camera.add_child(light)

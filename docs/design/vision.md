@@ -56,7 +56,7 @@ Toute décision de design se vérifie contre ces règles. Une idée qui en viole
 9. **Les données à part.** Personnages, techniques, objets, dialogues, quêtes, loyautés et cinématiques vivent dans des fichiers de données, jamais dans la logique ; la logique se teste sans écran.
 10. **Chaque nouveauté répond à : « qu'est-ce que cela apporte au plaisir de jouer et à l'histoire ? »** Sinon, elle n'entre pas.
 
-**Voyage (décision de Kevin du 22 décembre 2026)** : une région est un seul territoire, parcouru à pied sans écran noir, avec plusieurs chemins vers chaque but ; entre deux régions, un passage joué. Première région : les Hautes Savanes, preuve avant les autres.
+**Voyage (décision de Kevin du 22 décembre 2026)** : une région est un seul territoire, parcouru à pied sans écran noir, avec plusieurs chemins vers chaque but ; entre deux régions, un passage joué. Alma traverse en planant (son don), Kamé en courant (la Course du vent, apprise aux falaises). Première région : les Hautes Savanes, preuve avant les autres.
 
 Corollaire : l'épique vient de l'histoire et de la mise en scène, pas de la taille du monde. Un lieu existe parce qu'il sert le récit, le combat ou l'Allégeance.
 

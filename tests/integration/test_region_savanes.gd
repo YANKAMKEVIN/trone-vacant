@@ -79,3 +79,26 @@ func test_region_keeps_its_budget() -> void:
 			gut.p("%s %s : %s" % [tier, spot, stats])
 			assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s %s" % [tier, spot])
 		place.free()
+
+
+## Décision de Kevin du 22 décembre : Alma plane, Kamé court.
+func test_kame_sprints_across_a_region_and_his_party_keeps_up() -> void:
+	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/savanes_region.json"))
+	state.position = Vector3(0, 0, 30)
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	var hero := place.player
+	assert_true(hero.sprint_allowed)
+	hero.forced_input = Vector2(0, 1)
+	hero.forced_run = true
+	await wait_physics_frames(30)
+	assert_false(hero.motor.sprinting(), "il faut d'abord courir un moment")
+	await wait_physics_frames(75)
+	assert_true(hero.motor.sprinting())
+	assert_gt(hero.ground_speed(), hero.motor.sprint_speed, "le Vent appris le porte plus vite")
+	for f: Dictionary in place.followers.followers:
+		assert_lt((f.body as Node3D).global_position.distance_to(hero.global_position), 7.0, str(f.id))
+	hero.forced_input = Vector2.ZERO
+	await wait_physics_frames(10)
+	assert_false(hero.motor.sprinting(), "la course retombe à l'arrêt")

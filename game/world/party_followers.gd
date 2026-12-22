@@ -8,6 +8,8 @@ extends Node3D
 
 ## Au-dessus du relief de plus que cela (m), le héros n'était plus au sol (rebord, saut).
 const HIGH_STEP: float = 0.25
+## Marge de vitesse des compagnons sur le héros lancé (m/s) [D].
+const CATCH_UP: float = 0.9
 
 ## Un suiveur : {id, figure, body: Node3D, model: CharacterModel, speed, yaw, gait}.
 var followers: Array[Dictionary] = []
@@ -15,6 +17,7 @@ var trail: FollowTrail = FollowTrail.load_default()
 var place: Place
 var _turn: float = 9.0
 var _run_from: float = 2.3
+var _max_speed: float = trail.max_speed
 
 ## Foulées mesurées par modèle et par clip (m par seconde de clip) : mesurées une fois.
 static var _natural: Dictionary = {}
@@ -92,6 +95,8 @@ func _physics_process(delta: float) -> void:
 		return
 	trail.record(hero.global_position)
 	var hero_velocity := Vector2(hero.velocity.x, hero.velocity.z)
+	# Quand Kamé lance sa course, ses compagnons forcent l'allure pour rester avec lui.
+	trail.max_speed = maxf(_max_speed, hero_velocity.length() + CATCH_UP)
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
 		var body: Node3D = f.body

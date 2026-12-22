@@ -21,6 +21,9 @@ var forced_run: bool = false
 ## Milieu sous les pieds ([ClimateGround]) : vitesse et droit de courir.
 var speed_scale: float = 1.0
 var run_allowed: bool = true
+## Course lancée permise (Kamé, dans une région continue) et portée par le Vent ([PlayerMotor]).
+var sprint_allowed: bool = false
+var wind_run: bool = false
 ## Kamé court en ce moment (le guet voit plus loin dans une gorge ou sur les toits).
 var running: bool = false
 var facing: float = 0.0
@@ -166,10 +169,13 @@ func _physics_process(delta: float) -> void:
 		running = false
 		return
 	var wanted := PlayerMotor.facing_yaw(PlayerMotor.world_direction(motor.shape_input(raw), camera_yaw))
+	if push == 0.0:
+		motor.track_sprint(false, false, false, 0.0, delta)
 	var move := moves.rules.trigger(ground_speed(), motor.run_speed, push, facing, wanted)
 	if move != "" and moves.start(move, model, facing, wanted) and _step_move(push, delta):
 		return
 	running = motor.runs(raw, run, run_allowed)
+	motor.track_sprint(running, sprint_allowed, wind_run, ground_speed(), delta)
 	var flat := motor.step_velocity(Vector2(velocity.x, velocity.z), raw, run, camera_yaw, delta,
 		run_allowed, speed_scale)
 	velocity.x = flat.x
@@ -182,6 +188,7 @@ func _physics_process(delta: float) -> void:
 	_turn_rate = wrapf(facing - before, -PI, PI) / delta if delta > 0.0 else 0.0
 	# Vitesse réellement parcourue (après les collisions) : un mur arrête aussi les pas.
 	model.animate(ground_speed(), _turn_rate, delta)
+	model.rush(wind_run and motor.sprinting())
 	dust.enabled = Graphics.tier != "bas"
 	dust.feed(global_position, ground_speed(), running, is_on_floor(), delta)
 

@@ -4,7 +4,7 @@
     {
       "id": "reg_hyenes",
       "rencontre": "ch5_hyenes_col",
-      "regard_deg": 0.0,
+      "regard_deg": 150.0,
       "terrain": {
         "centre": [
           27.0,

@@ -107,6 +107,8 @@ func _ready() -> void:
 	if layout.has_relief():
 		start.y = layout.ground_y(start.x, start.z) + 0.02
 	player.position = start
+	player.sprint_allowed = layout.region != null and player.hero == "kame"
+	player.wind_run = bool(state.flags.get("deblocage.vent", false))
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	player.swim.rules.set_zones(layout.data.get("zones", []),
 		layout.ground_y if layout.has_relief() else Callable())
@@ -122,6 +124,8 @@ func _ready() -> void:
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
+	camera_rig.open_air = outdoor
+	camera_rig.wide = layout.region != null
 	camera_rig.height_scale = FollowCamera.height_scale_for(player.hero)
 	add_child(camera_rig)
 	camera_rig.snap()
