@@ -4,16 +4,16 @@ Départ : `main` 95ad6fc1, puis arrivée/Tribut/Assiatou sur `codex/kelenga-arri
 
 | Lot | Travail | Validation de sortie | État |
 |---|---|---|---|
-| 1 | Référence complète, deux ordres, moments clés et issues | Captures natives relues et parcours réussis | Deux audits complets et un audit d’arrivée lancés à distance ; résultats visuels en attente |
-| 2 | Arrivée vivante, gestes, raccords et reprise des plans | Convoi et Assiatou lisibles en action | Dialogues, gestes et temporisation livrés ; revue visuelle en cours |
-| 3 | Matières, lumière et personnages cohérents | Jour/soir/nuit et gros plans comparables | À faire après référence |
-| 4 | Habitants et activités réagissant aux actes | Puits, atelier et retour au village changent visiblement | Activités réactives et réparation locale livrées ; revue visuelle à faire |
-| 5 | Exploration orientée et trajets utiles | Deux ordres jouables, aucun tronçon vide injustifié | Deux ordres joués ; répliques contextuelles et raccord normal ajoutés ; rythme humain à éprouver |
-| 6 | Conseil, responsabilités et conséquences | Chaque voie possède un coût compréhensible | Réécriture et réactions des camps livrées ; essais humains à faire |
-| 7 | Vent préparé et immédiatement utile | Acquisition et première utilisation lisibles | Déblocage avant épreuve et rappels en exploration livrés ; effet visuel à relire |
-| 8 | Combats différenciés et animations | Chaque rencontre majeure a une fonction distincte | Signatures de fronde et Vent volé livrées ; autres rencontres à revoir en action |
-| 9 | Grenier et Massamba, sommet du chapitre | Montée dramatique et combat progressif validés | Phases et continuité de silhouette livrées ; Grenier et mise en scène à revoir |
-| 10 | Retour au village et serment mérités | États du monde et dialogues respectent les issues | Activités et répliques selon les issues livrées ; conclusion à juger en mouvement |
+| 1 | Référence complète, deux ordres, moments clés et issues | Captures natives relues et parcours réussis | Deux ordres headless réussis ; arrivée et scènes ciblées capturées. Audits natifs complets limités par le délai : voir preuves ci-dessous |
+| 2 | Arrivée vivante, gestes, raccords et reprise des plans | Convoi et Assiatou lisibles en action | Convoi, orientation, gestes et raccords livrés ; 41 captures relues, puis 12 portraits corrigés |
+| 3 | Matières, lumière et personnages cohérents | Jour/soir/nuit et gros plans comparables | Cheveux, sacs, sol et gros plans corrigés ; Grenier et réveil nocturne relus sur des captures corrigées. Visages/costumes encore à travailler artistiquement |
+| 4 | Habitants et activités réagissant aux actes | Puits, atelier et retour au village changent visiblement | Activités réactives et réparation locale testées ; retour visible. Comparatif natif du puits avant/après encore à produire |
+| 5 | Exploration orientée et trajets utiles | Deux ordres jouables, aucun tronçon vide injustifié | Deux ordres joués, directions explicites, reliques cadrées et visibles ; rythme humain à éprouver |
+| 6 | Conseil, responsabilités et conséquences | Chaque voie possède un coût compréhensible | Coûts, réécriture, regards et corps livrés ; conseil capturé. Essais humains des trois décisions à faire |
+| 7 | Vent préparé et immédiatement utile | Acquisition et première utilisation lisibles | Vent utilisable avant l’épreuve et immédiatement en course ; 500 simulations. Première utilisation à juger en mouvement |
+| 8 | Combats différenciés et animations | Chaque rencontre majeure a une fonction distincte | Pierres de fronde, Vent volé et cycles différenciés livrés ; revue vidéo de toutes les rencontres encore nécessaire |
+| 9 | Grenier et Massamba, sommet du chapitre | Montée dramatique et combat progressif validés | Réserves, garde, inserts, phases et silhouette livrés ; lumière et inserts relus. Combat natif complet de Massamba en cours de revue |
+| 10 | Retour au village et serment mérités | États du monde et dialogues respectent les issues | Issues reconnues, interlocuteur corrigé, Nafi présente même en réserve ; retour nocturne capturé, avec Nafi et réveil des machines vérifiés |
 
 ## Méthode de preuve
 
@@ -118,3 +118,33 @@ Dernier passage de validation commun : **150 tests / 6463 assertions**, tous ré
 ## Nafi visible même si elle reste en réserve
 
 La revue du conseil a exposé un manque réel : la réplique de Nafi était filmée sur Kadi lorsque Nafi n'était pas parmi les quatre actifs. La distribution la place maintenant explicitement au conseil, pendant la nuit et au serment. Les suiveurs cèdent déjà la place à un corps narratif visible, donc cela ne demande pas de forcer Nafi dans l'équipe et n'ajoute pas un double. Un test utilise l'équipe de départ sans Nafi active et vérifie sa présence dans le cercle aux trois phases.
+
+## Limite de cette livraison
+
+Les dix lots ont reçu une première passe concrète, mais leurs critères artistiques et humains ne sont pas déclarés tous atteints. Les prochaines validations sont : vidéo native du Vent et de Massamba sur un combat entier, comparatif du puits avant/après, rythme des deux ordres avec un nouveau joueur, qualité des visages/coiffes/costumes, écoute de la musique et mesures prolongées S21/S24. Aucun test de cette session n'a ouvert de fenêtre locale ni produit de son. La cadence fixe 30 des captures n'est jamais présentée comme 30 FPS mesurés.
+
+La cible **18/20 reste une exigence de qualité, pas une note attribuée après passage des tests**. Le rêve final est encore raconté plutôt que mis en scène dans un lac de brume ; les embrassades et une véritable réception physique après le combat restent du travail d'animation, pas des gestes prétendument ajoutés par ces réglages.
+
+Validation après la présence de Nafi : **151 tests / 6471 assertions**, zéro échec et aucune ressource retenue à la fermeture de ce passage (rapport local `build/kelenga-delivery-junit.xml`). Les deux bots complets réussissent en 1026,94 et 900,10 secondes simulées ; le banc relit leurs sauvegardes. Contrôles finaux : 1927 fichiers de données, 4819 textes anglais, 1510 fichiers de code dans la limite de taille.
+
+L'insert corrigé des reliques est confirmé par l'audit **51426284762**, commit 011ad241 : 4 captures, 123,04 s réelles, succès. Le fer posé à côté du fût est désormais visible au-dessus du panneau et la stèle entre entièrement dans le cadre.
+
+## Défaut d'insert intérieur détecté en revue
+
+L'audit du Grenier rééclairé `51426720348` était fonctionnellement vert, mais visuellement refusé : le nouvel insert reculait derrière un mur. Les inserts ne passaient pas par le contrôle d'obstacles des visages. Ils essaient maintenant plusieurs angles autour de l'objet, excluent seulement sa propre collision, puis renoncent au plan d'objet si aucune vue n'est libre. Un test utilise la vraie salle, ses murs et sa pile pour vérifier une caméra intérieure et une ligne de vue libre.
+
+Le banc s'est également révélé trop indulgent : il prenait la lumière du panneau de texte pour celle du décor. Son échantillonnage exclut maintenant titre et panneau ; un dialogue dont le monde reste noir est conservé comme preuve et marqué `CADRAGE_NOIR`, ce qui fait échouer l'audit. Le remplissage ambiant seul étant insuffisant, deux lumières douces de rebond, sans ombre, flamme ou reflet spéculaire, sont ajoutées à la salle. Elles devront être profilées sur appareil avec le reste du lieu.
+
+Le réveil nocturne est confirmé : audit `51425597981`, commit abfe3d3f, 15 captures, 271,53 s réelles. Le retour avec la présence de Nafi en réserve passe également : audit `51427311641`, commit 30b99a3e, 15 captures, 268,63 s réelles. Nafi est dans le cercle, la réponse de Kamé suit Koffi et le village rallumé conserve ses différences de chaleur entre feux et cristaux. Quelques habitants de fond peuvent encore parasiter les plans serrés ; cela reste un point de direction de scène à reprendre.
+
+Le dernier contrôle élargi après correction des obstacles et du banc passe : **154 tests / 6483 assertions**, sans échec ni avertissement final de ressource retenue. La relecture du conseil au commit 30b99a3e confirme Nafi à l'image, le représentant des Jeunes sans bassin sur la tête et les visages de Kadi/Bouba visibles au-dessus du panneau. L'orientation de Nafi pendant la nuit était tournée vers l'ancien point d'arrivée : elle est corrigée vers l'emplacement régional réel de Kamé ; 21 tests / 172 assertions passent, dont les orientations aux trois phases.
+
+Conseil avec les nouveaux corps et cadrages : audit `51427311641`, commit 30b99a3e, **20 captures**, 174,54 s réelles, succès. Les visages de Kadi et de Bouba restent visibles, le modèle des Jeunes n'a plus de bassin de travail et Nafi parle à l'image. Le retour nocturne de la même révision a également été relu. Les captures ne donnent pas une mesure de fluidité humaine.
+
+Le rendu suivant (`51428746595`, commit 6e0ac101) confirme une caméra dans la salle et une allée plus lisible, mais a révélé le vrai défaut de la toile : ses anneaux utilisaient le sens inverse de celui attendu par la triangulation réutilisée. Les faces visibles prenaient donc l'éclairage de leur dos. Le paramétrage du tour est corrigé ; un test vérifie les faces non dégénérées et leurs normales. Ce défaut de géométrie est distinct du manque de remplissage et n'est pas présenté comme réglé par une simple hausse des lumières. La réplique du Grenier ne prétend plus montrer sur les charrettes les sceaux ajoutés aux réserves.
+
+Le Grenier corrigé est confirmé par l'audit **51430211129**, commit 500d5625 : 3 captures, 151,01 s réelles, succès, sans cadrage noir. Les surfaces de toile prennent maintenant la lumière du bon côté ; la caméra reste dans la salle. L'intérieur garde une ambiance sombre et des zones d'ombre, qui restent à juger artistiquement sur appareil.
+
+Dernier passage commun : **156 tests / 6490 assertions**, zéro échec et aucune ressource retenue à la fermeture de ce passage (`build/kelenga-campaign-delivery-junit.xml`). Le test des faces de toile passe aussi dans ses 15 tests ciblés / 69 assertions.
+
+Deux départs supplémentaires de revue isolent l'épreuve du Vent et Massamba avec Nafi active (même niveau 20 que les bots de progression). Ils passent en headless en 99,67 et 96,76 secondes simulées, sauvegarde relue. Ils ne mesurent pas la difficulté d'un joueur de niveau 17–20. Au sommet, Issa dispose désormais d'un corps près de l'escalier après le combat s'il a été sauvé ; 22 tests régionaux / 174 assertions valident notamment sa présence différée. Les captures natives de ces combats sont en cours (`51431061623`, commit f0799758).
