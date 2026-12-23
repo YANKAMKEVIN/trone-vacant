@@ -102,6 +102,8 @@ func _add_person(entry: Dictionary) -> void:
 	var person := {"id": str(entry.id), "body": body, "model": model, "pose": WorkPose.attach(model.skeleton, str(entry.id)),
 		"route": route, "spec": entry, "usage": "", "greeted": false, "chase": 0.0, "at": at,
 		"shift": float(hash(str(entry.id)) % 600) / 10.0, "yaw": deg_to_rad(float(entry.get("orientation_deg", 0.0)))}
+	if str(entry.get("geste", "")) == "piler":
+		HeldPestle.attach(body, model.skeleton)
 	people.append(person)
 	_stand(person, person.yaw)
 	body.visible = false

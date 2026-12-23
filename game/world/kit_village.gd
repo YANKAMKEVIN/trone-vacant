@@ -40,7 +40,7 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		"tas_bois":
 			_woodpile(body, size)
 		"mortier":
-			_mortar(body, size)
+			_mortar(body, size, bool(spec.get("sans_pilon", false)))
 		"linge":
 			_washing(body, size, spec)
 
@@ -240,7 +240,7 @@ static func _woodpile(body: StaticBody3D, size: Vector3) -> void:
 	KitBuildings._collider(body, Vector3(size.x, size.y, size.z), size.y / 2.0)
 
 
-static func _mortar(body: StaticBody3D, size: Vector3) -> void:
+static func _mortar(body: StaticBody3D, size: Vector3, bare: bool = false) -> void:
 	var paint := KitPaint.new()
 	var wood := Color("6a4730")
 	var r := size.x / 2.0
@@ -257,8 +257,9 @@ static func _mortar(body: StaticBody3D, size: Vector3) -> void:
 	for i in 10:
 		rim.append(KitRound.direction(TAU * i / 10.0) * r * 0.8 + Vector3.UP * size.y * 0.97)
 	paint.face(rim, Color("b8965c"), Vector3.UP)
-	paint.pole(Vector3(0.03, size.y * 0.8, 0), Vector3(r * 1.1, size.y + 0.85, 0.1), 0.045,
-		wood.lightened(0.15), wood.lightened(0.35), 1.25)
+	if not bare:  # sinon, ce sont les pileuses qui tiennent leurs pilons ([HeldPestle])
+		paint.pole(Vector3(0.03, size.y * 0.8, 0), Vector3(r * 1.1, size.y + 0.85, 0.1), 0.045,
+			wood.lightened(0.15), wood.lightened(0.35), 1.25)
 	_painted(body, paint)
 	_cylinder_collider(body, r, size.y)
 

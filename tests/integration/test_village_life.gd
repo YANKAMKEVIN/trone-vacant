@@ -104,3 +104,20 @@ func test_a_grazing_zebu_lowers_its_head() -> void:
 		zebu.walk(0.1, 0.0)
 		low = minf(low, height.call())
 	assert_lt(low, rest - 0.1, "elle broute vers le bas")
+
+
+## Les mains flottaient à côté du pilon (23/12) : il passe maintenant entre elles.
+func test_the_pestle_goes_through_both_hands() -> void:
+	var body := Node3D.new()
+	add_child_autofree(body)
+	var model := CharacterModel.create("pileuse")
+	body.add_child(model)
+	var pose := WorkPose.attach(model.skeleton, "pileuse_1")
+	pose.gesture = "piler"
+	var pestle := HeldPestle.attach(body, model.skeleton)
+	await wait_process_frames(40)
+	var middle := (pestle._hands[0].global_position + pestle._hands[1].global_position) * 0.5
+	var axis := pestle.global_basis.y.normalized()
+	var off := middle - pestle.global_position
+	assert_lt((off - axis * off.dot(axis)).length(), 0.08)
+	assert_gt(middle.y, 0.8, "les mains sont levées")

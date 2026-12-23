@@ -128,7 +128,7 @@ def village():
         out.append({"id": f"etal_{i}", "type": f"etal_{what}", "position": [x, 0, z], "yaw_deg": yaw, "taille": [3.9, 3.0, 3.2]})
     out.append({"id": "four_potieres", "type": "four_vent", "position": [-25, 0, 15], "yaw_deg": 40, "taille": [2.8, 2.8, 2.4]})
     out.append({"id": "puits", "type": "puits_vent", "position": [-9, 0, 6], "yaw_deg": 20, "taille": [2.6, 2.6, 2.6]})
-    out.append({"id": "mortier", "type": "mortier", "position": [-19, 0, 20.4], "yaw_deg": 0, "taille": [.7, .7, .8]})
+    out.append({"id": "mortier", "type": "mortier", "sans_pilon": True, "position": [-19, -.07, 20.4], "yaw_deg": 0, "taille": [.7, .7, .8]})
     out.append({"id": "enclos_zebus", "type": "enclos", "position": [-20, 0, -22], "yaw_deg": 30, "taille": [8.0, 8.0, 1.1]})
     out.append({"id": "tour_vent", "type": "tour_voiles", "position": [-34, 0, 32], "yaw_deg": 20, "taille": [3.2, 3.2, 14.0]})
     # Portes dans l'axe de l'enceinte ; un quart d'enceinte entre deux portes, ses collisions en boîtes cachées.

@@ -1,7 +1,7 @@
 {
   "_doc": "Gestes des habitants ([WorkPose]). os : [os Mixamo, axe du squelette (x : lever devant, y : tourner, z : écarter), angle de base, amplitude, phase, pointe] en degrés ; un angle x négatif lève le bras devant. periode en secondes. Valeurs [D].",
   "gestes": {
-    "piler": {"periode": 1.2, "os": [["Spine", "x", 12, 10, 180, 0.7], ["LeftArm", "x", -78, 34, 0, 0.7], ["RightArm", "x", -78, 34, 0, 0.7], ["LeftArm", "z", 0, 0, 0], ["LeftForeArm", "x", -38, 18, 0], ["RightForeArm", "x", -38, 18, 0]]},
+    "piler": {"periode": 1.2, "os": [["Spine", "x", 12, 10, 180, 0.7], ["LeftArm", "x", -78, 34, 0, 0.7], ["RightArm", "x", -78, 34, 0, 0.7], ["LeftArm", "y", -14, 0, 0], ["RightArm", "y", 14, 0, 0], ["LeftForeArm", "y", -26, 0, 0], ["RightForeArm", "y", 26, 0, 0], ["LeftForeArm", "x", -38, 18, 0], ["RightForeArm", "x", -38, 18, 0]]},
     "vendre": {"periode": 3.4, "os": [["RightArm", "x", -34, 14, 0], ["RightForeArm", "x", -52, 18, 40], ["Spine1", "y", 0, 9, 90], ["LeftArm", "x", -14, 6, 120], ["LeftForeArm", "x", -34, 10, 200]]},
     "tisser": {"periode": 2.2, "os": [["Spine", "x", 10, 2, 0], ["LeftArm", "x", -46, 14, 0], ["RightArm", "x", -46, 14, 180], ["LeftForeArm", "x", -44, 12, 30], ["RightForeArm", "x", -44, 12, 210]]},
     "puiser": {"periode": 2.6, "os": [["Spine", "x", 16, 9, 90], ["LeftArm", "x", -58, 20, 0], ["RightArm", "x", -58, 20, 180], ["LeftForeArm", "x", -30, 14, 0], ["RightForeArm", "x", -30, 14, 180]]},
