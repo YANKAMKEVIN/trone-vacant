@@ -9,17 +9,20 @@
     {
       "dit": "koffi",
       "texte": "La loi d'Essomba pend les déserteurs. Livrez-les-moi, et le Tribut de cette lune sera divisé par deux.",
-      "humeur": "fierte"
+      "humeur": "fierte",
+      "interlocuteur": "assiatou"
     },
     {
       "dit": "ancien",
       "texte": "Un enfant est mort. Les Anciens demandent justice.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "interlocuteur": "assiatou"
     },
     {
       "dit": "jeune",
       "texte": "Ce sont des soldats. Ils connaissent le fort. Les Jeunes demandent qu'on les garde.",
-      "humeur": "vif"
+      "humeur": "vif",
+      "interlocuteur": "assiatou"
     },
     {
       "aller": "avec_mere",
@@ -54,7 +57,8 @@
     {
       "dit": "kadi",
       "texte": "Il avait onze ans. Il gardait les chèvres. Dis-moi, prince, ce que vaut ta clémence pour lui.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "interlocuteur": "kame"
     },
     {
       "dit": "assiatou",
@@ -100,7 +104,8 @@
     {
       "dit": "koffi",
       "texte": "Tu as respecté ta parole devant la Lance. Je m'en souviendrai.",
-      "humeur": "neutre"
+      "humeur": "neutre",
+      "interlocuteur": "assiatou"
     },
     {
       "dit": "nafi",
@@ -131,7 +136,8 @@
     {
       "dit": "koffi",
       "texte": "Je vais devoir mentir à Essomba. Je n'aime pas mentir, prince. Ça se paie.",
-      "humeur": "doute"
+      "humeur": "doute",
+      "interlocuteur": "assiatou"
     },
     {
       "aller": "suite"
@@ -152,12 +158,37 @@
     {
       "dit": "kadi",
       "texte": "(Elle regarde Bouba longtemps.) Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "interlocuteur": "kame"
     },
     {
       "dit": "bouba",
-      "texte": "(Il pleure sans bruit.) Oui, mère.",
+      "texte": "Je resterai. Mais je voudrais qu’un jour vous me laissiez partir.",
       "humeur": "tristesse"
+    },
+    {
+      "dit": "nafi",
+      "texte": "Pour toute sa vie ? On lui laisse vivre, mais qui décide encore pour lui ?",
+      "humeur": "doute",
+      "interlocuteur": "kadi"
+    },
+    {
+      "dit": "kadi",
+      "texte": "Ne m’appelle pas clémente. Mon fils n’aura plus une seule saison.",
+      "humeur": "tristesse",
+      "interlocuteur": "nafi"
+    },
+    {
+      "dit": "kame",
+      "texte": "Ce jugement devra pouvoir être revu. Devant le village. Pas dans le secret d’une maison.",
+      "humeur": "solennel",
+      "interlocuteur": "assiatou"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Je l’entends. Kadi aussi devra répondre au village.",
+      "humeur": "solennel",
+      "interlocuteur": "kame"
     },
     {
       "dit": "chef_deserteurs",
@@ -166,8 +197,9 @@
     },
     {
       "dit": "koffi",
-      "texte": "Une mère a pardonné. Je devrai quand même mentir à Essomba.",
-      "humeur": "doute"
+      "texte": "Une mère a refusé la corde. Le village devra revoir son jugement. Et moi, je devrai quand même mentir à Essomba.",
+      "humeur": "doute",
+      "interlocuteur": "assiatou"
     },
     {
       "aller": "suite"

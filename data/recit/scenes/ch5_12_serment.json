@@ -7,6 +7,10 @@
       "cinematique": true
     },
     {
+      "aller": "absence_issa",
+      "si": "ch5.issa=capitale"
+    },
+    {
       "aller": "retour_issa",
       "si": "ch5.issa=delivre"
     },
@@ -18,8 +22,20 @@
     },
     {
       "dit": "assiatou",
-      "texte": "(Elle serre Issa si fort qu'il proteste.) Tu me l'as ramené. Tu me l'as ramené.",
+      "texte": "Tu me l’as ramené. Tu me l’as ramené.",
       "humeur": "tendresse"
+    },
+    {
+      "aller": "serment"
+    },
+    {
+      "etiquette": "absence_issa"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Les greniers sont ouverts. Mon fils est toujours là-bas. Ne me demande pas d’oublier cela.",
+      "humeur": "tristesse",
+      "interlocuteur": "kame"
     },
     {
       "etiquette": "serment"
@@ -71,9 +87,29 @@
       "etiquette": "koffi"
     },
     {
+      "aller": "koffi_jure",
+      "si": "serment.hautes_savanes=jure"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Le Grenier est à toi. Les Savanes, pas encore. Quand Essomba viendra, ce sera important.",
+      "humeur": "doute",
+      "interlocuteur": "kame"
+    },
+    {
+      "aller": "koffi_reponse"
+    },
+    {
+      "etiquette": "koffi_jure"
+    },
+    {
       "dit": "koffi",
       "texte": "Tu as gagné une province. Essomba en a six. Quand il viendra, souviens-toi que je t'avais prévenu.",
-      "humeur": "doute"
+      "humeur": "doute",
+      "interlocuteur": "kame"
+    },
+    {
+      "etiquette": "koffi_reponse"
     },
     {
       "dit": "kame",

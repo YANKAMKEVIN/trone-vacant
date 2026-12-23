@@ -43,7 +43,7 @@ func test_story_and_one_quest_is_sworn() -> void:
 
 func test_potter_and_mother_judgement() -> void:
 	var flags := _play(["fils_potiere", "jugement_mere", "massamba_vaincu"] as Array[String])
-	assert_almost_eq(p.value(flags), 34.5, 0.01)
+	assert_almost_eq(p.value(flags), 29.5, 0.01)
 	assert_true(p.swear(flags))
 
 
@@ -91,7 +91,7 @@ func test_what_mattered_is_in_order_with_every_phrase() -> void:
 		assert_eq(p.mattered(one), [str(row.phrase)] as Array[String], str(row.id))
 	var dossier := {"justice": "Tu as livré les déserteurs à Koffi.",
 		"pardon": "Tu as gardé les déserteurs sous ta protection.",
-		"jugement_mere": "Mère Kadi a pardonné à celui qui a tué son fils."}
+		"jugement_mere": "Tu as confié Bouba au jugement de Kadi, sous le regard du village."}
 	for act: String in dossier:
 		assert_eq(str(p._act(act).phrase), dossier[act], "phrase du dossier 05")
 
@@ -141,3 +141,15 @@ func test_story_events_apply_through_the_director_hook() -> void:
 	assert_eq(flags["serment.hautes_savanes"], "refuse")
 	assert_true(StoryScene.holds("serment.hautes_savanes=refuse", flags))
 	assert_has(ProvinceAllegiance.ids(), "hautes_savanes")
+
+
+func test_no_council_choice_dominates_both_other_camps() -> void:
+	var ids: Array[String] = ["justice", "pardon", "jugement_mere"]
+	for a in ids:
+		for b in ids:
+			if a == b:
+				continue
+			var first := _play([a] as Array[String])
+			var second := _play([b] as Array[String])
+			var better_for_everyone := p.camp_value(first, "anciens") >= p.camp_value(second, "anciens") and p.camp_value(first, "jeunes") >= p.camp_value(second, "jeunes")
+			assert_false(better_for_everyone, "%s ne surclasse pas %s auprès des deux camps" % [a, b])
