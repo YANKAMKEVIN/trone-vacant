@@ -27,11 +27,12 @@ static func build(map: RegionMap, root: Node3D, blocks: Array, soil: String) -> 
 	collider.shape = shape
 	body.add_child(collider)
 	var material := ground_material(soil)
+	var meshes: Dictionary = BuiltMeshes.keep("terrain", hash([map.side, map.step, hash(map.heights)]), _terrain.bind(map))
 	for row in range(0, map.side - 1, CHUNK):
 		for column in range(0, map.side - 1, CHUNK):
-			var near := chunk(map, column, row, 1)
+			var near := chunk(map, column, row, 1, meshes)
 			near.visibility_range_end = NEAR
-			var far := chunk(map, column, row, FAR_STEP)
+			var far := chunk(map, column, row, FAR_STEP, meshes)
 			far.visibility_range_begin = NEAR
 			for mesh: MeshInstance3D in [near, far]:
 				mesh.material_override = material
@@ -40,12 +41,35 @@ static func build(map: RegionMap, root: Node3D, blocks: Array, soil: String) -> 
 	_blocks(blocks, map, root)
 
 
-## Un morceau de terrain : ses points sont en repère du morceau, pour que sa distance à la caméra soit
-## celle de son centre. Une jupe de deux mètres cache la fente entre deux finesses.
-static func chunk(map: RegionMap, column: int, row: int, pace: int) -> MeshInstance3D:
+## Tous les maillages du terrain, rangés par [colonne, ligne, pas].
+static func _terrain(map: RegionMap) -> Dictionary:
+	var out := {}
+	for row in range(0, map.side - 1, CHUNK):
+		for column in range(0, map.side - 1, CHUNK):
+			for pace: int in [1, FAR_STEP]:
+				out[Vector3i(column, row, pace)] = _chunk_mesh(map, column, row, pace)
+	return out
+
+
+## Un morceau de terrain, posé à sa place ; [param meshes] : maillages déjà calculés ([method _terrain]).
+static func chunk(map: RegionMap, column: int, row: int, pace: int, meshes: Dictionary = {}) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.name = "Terrain_%d_%d_%d" % [column, row, pace]
+	var key := Vector3i(column, row, pace)
+	node.mesh = meshes[key] if meshes.has(key) else _chunk_mesh(map, column, row, pace)
+	node.position = _middle(map, column, row)
+	return node
+
+
+static func _middle(map: RegionMap, column: int, row: int) -> Vector3:
+	return Vector3(column + CHUNK / 2.0, 0.0, row + CHUNK / 2.0) * map.step - Vector3(map.half(), 0.0, map.half())
+
+
+## Ses points sont en repère du morceau, pour que sa distance à la caméra soit celle de son centre. Une
+## jupe de deux mètres cache la fente entre deux finesses.
+static func _chunk_mesh(map: RegionMap, column: int, row: int, pace: int) -> ArrayMesh:
 	var count := CHUNK / pace + 1
-	var middle := Vector3(column + CHUNK / 2.0, 0.0, row + CHUNK / 2.0) * map.step \
-		- Vector3(map.half(), 0.0, map.half())
+	var middle := _middle(map, column, row)
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var indices := PackedInt32Array()
@@ -71,11 +95,7 @@ static func chunk(map: RegionMap, column: int, row: int, pace: int) -> MeshInsta
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var node := MeshInstance3D.new()
-	node.name = "Terrain_%d_%d_%d" % [column, row, pace]
-	node.mesh = mesh
-	node.position = middle
-	return node
+	return mesh
 
 
 ## Sol peint ([code]region_ground.gdshader[/code]) : la carte `sol` du lieu dit où l'on passe.

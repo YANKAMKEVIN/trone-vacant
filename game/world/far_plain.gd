@@ -22,15 +22,23 @@ static func build(scenery: FarScenery) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Plaine"
 	scenery.add_child(root)
-	_add(root, "Terres", _ground(scenery.far, spec), _material(scenery, spec, true))
-	var tables := FarMesa.build(scenery.far, spec)
+	# L'heure ne change que les matières : les formes restent ([BuiltMeshes]).
+	var shapes: Dictionary = BuiltMeshes.keep("plaine", hash([scenery.far, Graphics.tier]), _shapes.bind(scenery.far, spec))
+	for id: String in shapes:
+		_add(root, id, shapes[id], _material(scenery, spec, id == "Terres"))
+	return root
+
+
+## Les maillages de la plaine : terres, tables rocheuses, acacias.
+static func _shapes(far: Dictionary, spec: Dictionary) -> Dictionary:
+	var out := {"Terres": _ground(far, spec)}
+	var tables := FarMesa.build(far, spec)
 	if tables != null:
-		_add(root, "Tables", tables, _material(scenery, spec, false))
+		out["Tables"] = tables
 	var trees: Dictionary = spec.get("arbres", {})
 	if not trees.is_empty():
-		_add(root, "Acacias", FarTrees.mesh(tree_spots(scenery.far, trees), trees),
-			_material(scenery, spec, false))
-	return root
+		out["Acacias"] = FarTrees.mesh(tree_spots(far, trees), trees)
+	return out
 
 
 ## Hauteur de la plaine au point [param local], relative au sol du lieu.
