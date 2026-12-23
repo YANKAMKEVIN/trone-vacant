@@ -23,6 +23,10 @@ on:
         description: Bande-annonce Play Store 2D (FR et EN, muette au tournage), planches de relecture commitées dans docs/boutique/bande_annonce/revue/
         type: boolean
         default: false
+      diag_kame:
+        description: Diagnostic du bras de Kamé avec sa lance, films natifs et planches commitées sur la branche diag-kame-bras (jamais fusionnée)
+        type: boolean
+        default: false
       bande_annonce_publier:
         description: Avec bande_annonce, commiter aussi les vidéos (docs/boutique/bande_annonce/)
         type: boolean
@@ -117,7 +121,7 @@ env:
 
 jobs:
   controles:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Contrôles (taille, données, budget, version)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -172,7 +176,7 @@ jobs:
       - run: python3 -m unittest discover tools/lumiere -p "test_*.py"
 
   tests:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Tests GUT
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -211,7 +215,7 @@ jobs:
             build/perf_2d_fuite.json
 
   bot:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (salle du trône)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -281,7 +285,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_2d_ch12_14:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot 2D (chapitres 12 à 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -317,7 +321,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_histoire:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot 2D (toute l'histoire, d'un seul tenant)
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -346,7 +350,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre5:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 5)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -377,7 +381,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre7:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 7)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -408,7 +412,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre6:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 6)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -439,7 +443,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre9:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 9)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -470,7 +474,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre10:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 10, l'Hospitalité)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -500,7 +504,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre10_renvoi:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 10, le Renvoi)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -530,7 +534,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre8:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 8)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -561,7 +565,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre11:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 11)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -594,7 +598,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre14_palais:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 14, palais et fins)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -626,7 +630,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   bot_chapitre14:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Bot (chapitre 14)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -658,7 +662,7 @@ jobs:
         run: cat build/bot-logs/RAPPORT.md || true
 
   planche_peaux:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Planche des peaux
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -688,7 +692,7 @@ jobs:
 
 
   animations_3d:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Animations 3D (catalogue et film muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -738,7 +742,7 @@ jobs:
           retention-days: 30
 
   reference_2d:
-    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce }}
+    if: ${{ !inputs.duel_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame }}
     name: Combat 2D de référence (comparatif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -947,7 +951,7 @@ jobs:
           retention-days: 30
 
   lance_originale:
-    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce }}
+    if: ${{ !inputs.duel_2d_seul && (github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame }}
     name: Lance Blender de Kamé (film natif muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1035,8 +1039,49 @@ jobs:
           path: build/captures/lance_originaux/
           retention-days: 30
 
+  diag_kame_bras:
+    if: github.event_name == 'workflow_dispatch' && inputs.diag_kame
+    name: Diagnostic bras de Kamé (films natifs muets)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg imagemagick
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - name: Films de Kamé enfant avec sa lance, un par technique
+        run: |
+          mkdir -p build/captures diag
+          for t in frapper_lance percee balayage lance_d_orage; do
+            xvfb-run -a godot --audio-driver Dummy --path . --fixed-fps 30 --resolution 960x540 \
+              --write-movie build/$t.avi -s tools/capture/capture_mouvements.gd -- \
+              --film --enfant --techniques=$t
+            ffmpeg -y -i build/$t.avi -an -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart diag/$t.mp4
+            ffmpeg -y -i build/$t.avi -vf "fps=5,scale=480:-1,tile=6x4" -frames:v 1 diag/planche_$t.png
+          done
+      - name: Publier sur la branche diag-kame-bras
+        run: |
+          git config user.name "claude-diag"
+          git config user.email "noreply@anthropic.com"
+          git checkout --orphan diag-kame-bras
+          git rm -rf -q --cached . 
+          git add -f diag
+          git commit -q -m "diag: films natifs Kamé et lance (non fusionnable)"
+          git push -f origin diag-kame-bras
+
   android:
-    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: APK Android
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -1077,7 +1122,7 @@ jobs:
 
 
   audit_qualite:
-    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce && !inputs.diag_kame
     name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
