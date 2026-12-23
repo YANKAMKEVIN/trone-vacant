@@ -12,13 +12,16 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-ROUTES = ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
+REGION_ROUTES = ("chapitre5_region", "chapitre5_region_vent", "chapitre5_kelenga")
+ROUTES = REGION_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
           "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
 ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script")
 
 
 def command(root: Path, dimension: str, route: str, control: bool, out: Path,
             env: dict[str, str], fps: int = 60) -> list[str]:
+    if dimension == "2d" and route in REGION_ROUTES:
+        raise RuntimeError("Les parcours des Hautes Savanes continues sont réservés à la 3D")
     engine = shutil.which(env.get("GODOT", "godot"))
     if engine is None:
         raise RuntimeError("Godot introuvable")

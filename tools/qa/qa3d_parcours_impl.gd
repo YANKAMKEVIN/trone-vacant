@@ -20,6 +20,7 @@ var _dialogues: bool = false
 var _without_images: bool = false
 var _pending: Dictionary = {}
 var _lines: int = 0
+var _opening_frame: String = ""
 var _capturing: bool = false
 
 
@@ -87,6 +88,13 @@ func _poll(boot: Node) -> void:
 		_last_place = id
 		_say("%03d lieu %s" % [_n, id])
 		_tree.create_timer(1.2, true, false, true).timeout.connect(func() -> void: _shot("lieu_" + id))
+	var opening := place.get_node_or_null("Ouverture") as SceneOpening
+	if opening != null and opening._shot >= 0:
+		var half := opening._time >= float(opening.spec.plans[opening._shot].duree) * 0.5
+		var key := "%s_%d_%s" % [opening.get_instance_id(), opening._shot, half]
+		if key != _opening_frame:
+			_opening_frame = key
+			_shot("ouverture_%d_%s" % [opening._shot, "milieu" if half else "debut"])
 	var story: StoryDirector = place.story
 	if story != _last_story:
 		_last_story = story
@@ -174,6 +182,9 @@ func _on_added(node: Node) -> void:
 
 ## Le premier dialogue peut lancer un combat avant le premier pas du bot.
 func _prepare_field(place: Node) -> void:
+	# Le robot relit ici les vrais plans ; les contrôles headless restent sans film.
+	if place is Place and not _without_images:
+		(place as Place).shots_enabled = DisplayServer.get_name() != "headless"
 	var field := place.get_node_or_null("Rencontres") as EncounterField
 	if field != null:
 		field.autoplay = true
