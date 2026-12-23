@@ -126,7 +126,8 @@ capture par Kevin (23/12), puis étendu à 27 corps (leurs variantes de tenue en
 - sans mimique, visage illisible : chasseur aux pièges, Tchakounté, colosse de fer.
 
 **Paupières** : la peau n'est plus étirée sur l'œil, une paupière de couleur unie le couvre (`paupiere`, calculée par
-`tools/assets/visage/paupieres.py`).
+`tools/assets/visage/paupieres.py` ; berger éclairci à la main, ses yeux sont peints dans l'ombre).
+**Sourcils d'Akissi** immobiles : une couture de sa peinture les traverse et les cassait (hauteur mise au ras de l'œil).
 **Défauts trouvés au passage** : points du crâne accrochés à un bras (`tools/assets/tete_au_bras.py`, bonnet du berger) ; teinte de
 tenue qui débordait sur cheveux, barbe et lèvres (`tools/assets/tenue_tete.py`, à passer après `tenue.py`).
 Limite : la silhouette ne bouge pas (pas de mâchoire qui descend de profil).
