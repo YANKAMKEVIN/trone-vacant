@@ -280,3 +280,17 @@ func test_the_granary_insert_stays_inside_the_room_and_sees_its_stack() -> void:
 	assert_lt(absf(eye.z), place.layout.size.z / 2.0, "caméra à l'intérieur des murs du fond")
 	assert_true(DialogueLens._insert_ray(place, stack, DialogueInsert.live_focus(stack).centre, eye).is_empty(),
 		"trajet vers l'objet dégagé")
+
+
+func test_rescued_issa_has_a_body_for_his_line_after_the_rooftop_fight() -> void:
+	var state := Boot.debug_state("chapitre5_massamba")
+	ChapterCards.mark_seen(state.flags)
+	state.flags["recit.ch5_11_massamba"] = true  # isoler les présences sans lancer l'affrontement
+	var place := Place.create(state)
+	place.shots_enabled = false
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	assert_false(place.story.cast.shows("issa"), "Issa attend à l'abri pendant le combat")
+	state.flags["combat.massamba"] = true
+	place.story.cast.refresh()
+	assert_true(place.story.cast.shows("issa"), "sa demande de rentrer ne vient plus d'un corps absent")
