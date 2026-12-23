@@ -294,3 +294,32 @@ func test_rescued_issa_has_a_body_for_his_line_after_the_rooftop_fight() -> void
 	state.flags["combat.massamba"] = true
 	place.story.cast.refresh()
 	assert_true(place.story.cast.shows("issa"), "sa demande de rentrer ne vient plus d'un corps absent")
+
+
+func test_massamba_faces_the_hero_in_the_rooftop_arrival() -> void:
+	var actor: Dictionary = StoryCatalog.actors("toit_tour").filter(
+		func(a: Dictionary) -> bool: return a.id == "massamba")[0]
+	var spawn := RoomLayout.load_place("toit_tour").spawn
+	var toward := Vector3(spawn.x - actor.position[0], 0, spawn.z - actor.position[1]).normalized()
+	var forward := Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(float(actor.orientation_deg)))
+	assert_gt(forward.dot(toward), 0.9, "le percepteur regarde Kamé pendant son défi, pas la machine derrière lui")
+
+
+func test_key_speakers_face_their_authored_meeting_partners() -> void:
+	var actors := StoryCatalog.actors(REGION)
+	var triggers := StoryCatalog.triggers(REGION)
+	var route := DataFile.load_dict("res://data/bot/chapitre5_region.json")
+	var koffi: Array = route.etapes[0].waypoints.back()
+	var fire: Array = route.etapes[1].waypoints.back()
+	var cases := {"koffi": Vector2(koffi[0], koffi[1]), "tiemoko": Vector2(fire[0], fire[1])}
+	for pair in [["tiemoko_falaises", "falaises"], ["tiemoko_epreuve", "epreuve"], ["camp_chef", "camp"]]:
+		var trigger: Dictionary = triggers.filter(func(t: Dictionary) -> bool: return t.id == pair[1])[0]
+		cases[pair[0]] = Vector2(trigger.position[0], trigger.position[1])
+	var assiatou: Dictionary = actors.filter(func(a: Dictionary) -> bool: return a.id == "conseil_assiatou")[0]
+	cases["conseil_ancien"] = Vector2(assiatou.position[0], assiatou.position[1])
+	for id: String in cases:
+		var actor: Dictionary = actors.filter(func(a: Dictionary) -> bool: return a.id == id)[0]
+		var toward := ((cases[id] as Vector2) - Vector2(actor.position[0], actor.position[1])).normalized()
+		var forward := Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(float(actor.orientation_deg)))
+		assert_gt(Vector2(forward.x, forward.z).dot(toward), 0.6,
+			"%s : l'interlocuteur reste dans l'angle où la tête peut se tourner" % id)
