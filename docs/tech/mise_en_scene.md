@@ -90,9 +90,7 @@ de la scène de Nalé).
 
 ## Reporté
 
-- **Expressions du visage** : les visages HD n'ont ni os ni formes de bouche ou de paupières ;
-  l'humeur passe aujourd'hui par le corps et la tête. Bouche qui parle, clignements et sourcils
-  demandent des formes (blend shapes) sur les visages HD : lot à part.
+- **Expressions du visage** : faites le 23 décembre pour les visages HD (`docs/tech/visage.md`, « Mimiques »).
 - **Gestes des bras** (désigner, poing serré, bras croisés) : clips Mixamo à choisir et recibler
   comme ceux du combat ([CombatClips]) ; la clé `geste` de chaque humeur les accueillera.
 - Humeurs posées à la main dans les chapitres 1 à 14.

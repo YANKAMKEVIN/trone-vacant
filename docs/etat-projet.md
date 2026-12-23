@@ -22,7 +22,9 @@ c'est son rythme, pas une surcharge. Changement d'heure : terrain, montagnes et 
 **Suite sans téléphone (23/12 après-midi)** : placement des plaques d'ennemis 28 fois plus rapide (il coûtait la moitié d'un combat au
 processeur), Kamé et équipe cachés endormis pendant un combat, pièces au vent endormies au loin : image de combat 2,3 → 1,15 ms
 sur ordinateur. **Bêtes, dans tout le jeu 3D** : douze squelettes refaits dans le bon sens (elles attaquaient à reculons), vrai
-bond d'attaque, recul du coup et chute sur le flanc ([BeastReaction]) au lieu du tremblement et de l'aplatissement.
+bond d'attaque, recul du coup et chute sur le flanc ([BeastReaction]) au lieu du tremblement et de l'aplatissement. **Visages vivants**
+([FaceLife], 14 visages HD) : clignements, bouche qui suit les mots, sourcils et lèvres selon l'humeur. Point noir au milieu des
+fronts corrigé (matériau des peaux). Zéro crédit. À juger sur S24 ; reste sans mimique : les personnages sans visage HD.
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,

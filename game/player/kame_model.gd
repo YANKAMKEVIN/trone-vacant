@@ -72,6 +72,7 @@ func _ready() -> void:
 	player.set_meta("figure_originale", look_id)
 	tissues = SecondaryMotion.attach(skeleton, model, look_id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, look_id) > 0
+	FaceLife.attach(model, model_path)
 	tree = KameTree.build(player, loco)
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	# Frère de l'AnimationPlayer : mêmes chemins de pistes (racine = le modèle).

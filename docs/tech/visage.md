@@ -105,3 +105,14 @@ mesure de peau qui écarte les trous noirs des textures (`masque_peau.py`, garde
   `docs/tech/captures/bustes_hd.jpg`.
 - Coiffures : refaites en mèches modélisées pour Kamé adulte, Tidiane, Alma adulte et Sékou
   (`docs/tech/coiffure.md`).
+
+## Mimiques (23 décembre 2026)
+
+Les quatorze visages HD clignent des yeux, parlent et montrent leur humeur, sans os, sans forme ajoutée ni
+texture en plus : la peinture glisse dans sa carte UV (`game/characters/face_warp.gdshaderinc`, inclus par le
+matériau des peaux, coupé quand `visage_vivant` vaut 0). [FaceLife] règle deux paramètres par personnage
+(`mimique`, `sourire`) et ne calcule rien à plus de 9 m de la caméra. Repères de chaque visage et humeurs :
+`data/personnages/mimiques.json` ; la bouche suit les mots qui s'écrivent ([DialogueStaging]).
+**Nouveau visage HD** : relever ses repères sur la texture `Visage` (test `test_face_life.gd`).
+Limites : la silhouette ne bouge pas (pas de mâchoire qui descend de profil), le regard reste fixe, et les
+personnages sans visage HD (Kouassi, Massamba, soldats, la plupart des villageois) gardent un visage immobile.

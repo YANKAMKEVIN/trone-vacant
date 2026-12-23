@@ -169,6 +169,7 @@ func _build() -> void:
 	CharacterOutfit.wear(self, entry.get("accessoires", []))
 	tissues = SecondaryMotion.attach(skeleton, model, id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, id) > 0
+	FaceLife.attach(model, model_path)
 	set_process(skinned)
 	if skeleton != null:
 		feet = FootAligner.attach(skeleton, entry.get("pieds", {}))
