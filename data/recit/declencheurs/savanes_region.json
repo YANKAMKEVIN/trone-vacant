@@ -52,7 +52,7 @@
     {"id": "feu_enfant", "personnage": "enfant_kelenga", "corps": "enfant_kelenga", "position": [4.7, 4.9], "orientation_deg": -135, "si": "ch5.etape=soir"},
     {"id": "conseil_koffi", "personnage": "koffi", "corps": "koffi", "position": [4.9, 5.0], "orientation_deg": 130, "si": "ch5.etape=conseil"},
     {"id": "conseil_ancien", "personnage": "ancien", "corps": "ancien_kelenga", "position": [-1.4, 5.1], "orientation_deg": -145, "si": "ch5.etape=conseil"},
-    {"id": "conseil_jeune", "personnage": "jeune", "corps": "vendeuse", "position": [-2.7, 6.6], "orientation_deg": -100, "si": "ch5.etape=conseil"},
+    {"id": "conseil_jeune", "personnage": "jeune", "corps": "jeune_kelenga", "position": [-2.7, 6.6], "orientation_deg": -100, "si": "ch5.etape=conseil"},
     {"id": "conseil_assiatou", "personnage": "assiatou", "corps": "assiatou", "position": [1.7, 4.3], "orientation_deg": 180, "si": "ch5.etape=conseil"},
     {"id": "conseil_kadi", "personnage": "kadi", "corps": "kadi", "position": [3.4, 4.0], "orientation_deg": 165, "si": "ch5.etape=conseil & quete.potiere=finie"},
     {"id": "conseil_chef", "personnage": "chef_deserteurs", "corps": "deserteur_chef", "position": [6.3, 8.0], "orientation_deg": 85, "si": "ch5.etape=conseil"},

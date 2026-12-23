@@ -109,7 +109,7 @@ CROWD = {
     "feu_enfant": ("enfant_kelenga", "enfant_kelenga", [4.7, 4.9], -135, "ch5.etape=soir", ""),
     "conseil_koffi": ("koffi", "koffi", [4.9, 5.0], 130, "ch5.etape=conseil", ""),
     "conseil_ancien": ("ancien", "ancien_kelenga", [-1.4, 5.1], -145, "ch5.etape=conseil", ""),
-    "conseil_jeune": ("jeune", "vendeuse", [-2.7, 6.6], -100, "ch5.etape=conseil", ""),
+    "conseil_jeune": ("jeune", "jeune_kelenga", [-2.7, 6.6], -100, "ch5.etape=conseil", ""),
     "conseil_assiatou": ("assiatou", "assiatou", [1.7, 4.3], 180, "ch5.etape=conseil", ""),
     "conseil_kadi": ("kadi", "kadi", [3.4, 4.0], 165, "ch5.etape=conseil & quete.potiere=finie", ""),
     "conseil_chef": ("chef_deserteurs", "deserteur_chef", [6.3, 8.0], 85, "ch5.etape=conseil", ""),
