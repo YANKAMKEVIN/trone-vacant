@@ -210,3 +210,16 @@ func test_wind_running_unlocks_without_reloading_the_continuous_region() -> void
 	place.state.flags["deblocage.vent"] = true
 	await wait_physics_frames(2)
 	assert_true(place.player.wind_run, "le retour de l'épreuve profite immédiatement de la course du Vent")
+
+
+func test_council_and_oath_do_not_leave_the_same_person_at_two_places() -> void:
+	var place := _region_place({"ch5.etape": "conseil", "ch5.pas": 7, "quete.potiere": "finie"})
+	await wait_physics_frames(3)
+	for phase in ["conseil", "nuit", "serment"]:
+		place.state.flags["ch5.etape"] = phase
+		place.story.cast.refresh()
+		for who in ["koffi", "kadi", "assiatou"]:
+			var visible := 0
+			for member in place.story.cast.members:
+				if member.who == who and (member.body as Node3D).visible: visible += 1
+			assert_eq(visible, 1, "%s pendant %s : un seul corps narratif" % [who, phase])

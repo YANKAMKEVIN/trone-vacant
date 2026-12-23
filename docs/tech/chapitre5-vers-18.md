@@ -70,3 +70,9 @@ La qualité des derniers matériaux doit encore être confirmée sur le rendu na
 La revue du parcours ouest montrait des secrets racontés sur un plan de Kamé. L'inscription et la lance brisée demandent maintenant un insert explicite. La région possède une véritable relique procédurale originale (fût échardé, fer détaché, pierre), et non un personnage complet ou un poteau de bannière. Le générateur conserve ces objets. Les inserts utilisent la position réelle après pose sur le relief, pour ne pas viser sous le terrain. Texte lu/raconté et traduction anglaise suivent ce qui est montré.
 
 Vérification : 9 tests / 33 assertions sur les inserts, dont la hauteur réelle avec parent déplacé et objet mis à l'échelle, ainsi que la présence de la relique à proximité de son déclencheur. Rendu natif des nouveaux inserts encore à vérifier.
+
+## Présences au conseil et cadrages ciblés
+
+Koffi et Kadi ne restent plus à leur poste ordinaire pendant le conseil ; Koffi rejoint également sa position dédiée pour la nuit et le serment. Le jugement de Kadi vise effectivement Bouba, plutôt que de décrire un regard dans le texte tout en filmant Kamé. Vérification des trois phases : 27 tests / 186 assertions avec les inserts, réussis.
+
+Trois départs de revue (`chapitre5_conseil`, `chapitre5_retour`, `chapitre5_reliques`) construisent explicitement un état intermédiaire afin de filmer ces scènes sans refaire 25 minutes de trajet sur GPU logiciel. Ils ne remplacent pas les deux parcours headless depuis le début. Le lot CI `savanes_moments` est réservé à la 3D et conserve le son Dummy.

@@ -39,10 +39,10 @@
   ],
   "acteurs": [
     {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": 115, "si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"},
-    {"id": "koffi", "personnage": "koffi", "position": [-4.6, 9.8], "orientation_deg": 20, "si": "ch5.etape=kelenga"},
+    {"id": "koffi", "personnage": "koffi", "position": [-4.6, 9.8], "orientation_deg": 20, "si": "!ch5.etape=conseil & !ch5.etape=serment & !ch5.etape=nuit"},
     {"id": "tiemoko", "personnage": "tiemoko", "position": [8.4, 3.4], "orientation_deg": 90, "si": "ch5.pas>=3 & !recit.ch5_03_feu"},
     {"id": "enfant", "personnage": "enfant_kelenga", "position": [-3.0, -11.0], "orientation_deg": 0, "si": "recit.ch5_03_feu & !ch5.pas>=10"},
-    {"id": "kadi", "personnage": "kadi", "position": [-21.4, 12.4], "orientation_deg": -60, "si": "recit.ch5_03_feu & !ch5.pas>=8"},
+    {"id": "kadi", "personnage": "kadi", "position": [-21.4, 12.4], "orientation_deg": -60, "si": "!ch5.etape=conseil"},
     {"id": "femme_puits", "personnage": "femme_puits", "position": [-7.0, 7.4], "orientation_deg": 60, "si": "recit.ch5_03_feu & !chapitre5.fini"},
     {"id": "lamine", "personnage": "lamine", "position": [3.6, 13.4], "orientation_deg": 180, "si": "recit.ch5_03_feu & !chapitre5.fini"},
     {"id": "nafi", "personnage": "nafi", "position": [104.6, 10.4], "orientation_deg": 60, "si": "ch5.pas>=4 & !nafi.compagne"},

@@ -49,10 +49,10 @@ TRIGGERS = {
 }
 ACTORS = {
     "assiatou": ("kelenga", "assiatou", [11.0, -6.4], 115, {"si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"}),
-    "koffi": ("kelenga", "koffi", [-4.6, 9.8], 20, {}),
+    "koffi": ("kelenga", "koffi", [-4.6, 9.8], 20, {"si": "!ch5.etape=conseil & !ch5.etape=serment & !ch5.etape=nuit"}),
     "tiemoko": ("kelenga", "tiemoko", [8.4, 3.4], 90, {"si": "ch5.pas>=3 & !recit.ch5_03_feu"}),
     "enfant": ("kelenga", "enfant", [-3.0, -11.0], 0, {}),
-    "kadi": ("kelenga", "kadi", [-21.4, 12.4], -60, {}),
+    "kadi": ("kelenga", "kadi", [-21.4, 12.4], -60, {"si": "!ch5.etape=conseil"}),
     "femme_puits": ("kelenga", "femme_puits", [-7.0, 7.4], 60, {}),
     "lamine": ("kelenga", "lamine", [3.6, 13.4], 180, {}),
     "nafi": ("piste_termitieres", "nafi", [104.6, 10.4], 60, {}),

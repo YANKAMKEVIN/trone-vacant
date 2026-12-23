@@ -157,9 +157,9 @@
     },
     {
       "dit": "kadi",
-      "texte": "(Elle regarde Bouba longtemps.) Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui.",
+      "texte": "Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui.",
       "humeur": "solennel",
-      "interlocuteur": "kame"
+      "interlocuteur": "bouba"
     },
     {
       "dit": "bouba",
