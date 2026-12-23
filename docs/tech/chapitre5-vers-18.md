@@ -39,3 +39,7 @@ Vérification : 51 tests ciblés réussis, 2167 assertions (ouvertures, village,
 - Bouba et son chef sont présents au camp pendant l'aveu. Tiémoko est placé au sommet au moment de l'épreuve. Les corps narratifs impliqués dans un combat cèdent la place à leurs doubles, puis reviennent pour les répliques ; Massamba conserve sa silhouette de combat sur le toit.
 
 Contrôles supplémentaires : 91 tests / 6008 assertions (récit, village, région, Allégeance, chapitre 12, signatures, phases), puis 22 tests ciblés sur les présences et les ouvertures. Les bots des deux ordres atteignent la fin, respectivement 1036 et 925 secondes simulées ; une première exécution a exposé des métadonnées d'import audio locales manquantes, corrigées par réimport avant la vérification finale.
+
+## Nettoyage des transitions
+
+L'ajout différé du cast vérifie désormais que son lieu existe encore ; sinon il se libère. Un test quitte le lieu avant cet ajout. Les 32 tests d'ouvertures, de village et de région passent alors sans orphelin ni ressource retenue à la fermeture, contrairement aux passages précédents. Cela corrige une fuite réelle lors des sorties rapides et simplifie la lecture des résultats.

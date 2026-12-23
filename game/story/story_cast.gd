@@ -19,10 +19,19 @@ static func attach(target: StoryDirector) -> StoryCast:
 	var cast := StoryCast.new()
 	cast.name = "Personnages"
 	cast.director = target
-	target.place.add_child.call_deferred(cast)
+	cast._attach_later.call_deferred(weakref(target.place))
 	target.line_presented.connect(cast._on_line)
 	target.scene_finished.connect(func(_id: String) -> void: cast.refresh())
 	return cast
+
+
+## Un voyage peut détruire le lieu avant l'ajout différé : ne pas laisser un acteur orphelin.
+func _attach_later(parent_ref: WeakRef) -> void:
+	var parent := parent_ref.get_ref() as Node
+	if parent == null or not parent.is_inside_tree():
+		queue_free()
+		return
+	parent.add_child(self)
 
 
 func _ready() -> void:

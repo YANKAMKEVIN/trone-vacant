@@ -181,3 +181,13 @@ func test_tiemoko_is_at_the_trial_when_he_speaks_about_the_wind() -> void:
 			visible += 1
 			assert_lt((member.body as Node3D).global_position.x, -120.0)
 	assert_eq(visible, 1, "un seul Tiémoko, au sommet plutôt qu'à soixante mètres")
+
+
+func test_leaving_a_place_before_the_cast_is_attached_does_not_leak_the_cast() -> void:
+	var place := Place.create(Boot.debug_state("chapitre5_region"))
+	add_child(place)
+	var cast_ref: WeakRef = weakref(place.story.cast)
+	remove_child(place)
+	place.free()
+	await wait_process_frames(2)
+	assert_null(cast_ref.get_ref(), "l'ajout différé libère le cast si son lieu a disparu")
