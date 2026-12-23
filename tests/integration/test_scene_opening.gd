@@ -76,7 +76,7 @@ func test_the_light_comes_back_even_if_the_film_is_skipped() -> void:
 
 
 func test_those_who_speak_are_there() -> void:
-	for case: Array in [["conseil", ["koffi", "ancien", "jeune", "assiatou", "chef_deserteurs"]], ["serment", ["assiatou", "koffi"]],
+	for case: Array in [["conseil", ["koffi", "ancien", "jeune", "assiatou", "chef_deserteurs", "nafi"]], ["serment", ["assiatou", "koffi", "nafi"]],
 			["col", ["soldat_lance", "ancien"]], ["soir", ["tiemoko", "enfant_kelenga"]]]:
 		var here: Array[String] = []
 		for actor: Dictionary in StoryCatalog.actors(REGION):

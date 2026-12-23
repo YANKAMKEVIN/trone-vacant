@@ -238,3 +238,16 @@ func test_the_stair_guard_yields_to_the_fight_then_leaves_when_defeated() -> voi
 	place.state.flags["combat.tour"] = true
 	cast.restore_after_battle()
 	assert_false(cast.shows("soldat_lance"), "il ne se remet pas à garder l'escalier après sa défaite")
+
+
+func test_nafi_is_present_for_her_lines_even_when_she_is_not_in_the_active_party() -> void:
+	var place := _region_place({"ch5.etape": "conseil", "ch5.pas": 7, "nafi.compagne": true})
+	await wait_physics_frames(4)
+	for phase in ["conseil", "nuit", "serment"]:
+		place.state.flags["ch5.etape"] = phase
+		place.story.cast.refresh()
+		var body := StagingCast.find(place, place.story.cast, "nafi")
+		assert_false(body.is_empty(), "%s : Nafi a un corps, même en réserve" % phase)
+		if not body.is_empty():
+			assert_lt((body.frame as Node3D).global_position.distance_to(Vector3(2,
+				place.layout.ground_y(2, 7.5), 7.5)), 5.0, "elle reste dans le cercle de parole")

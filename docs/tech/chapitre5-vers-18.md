@@ -114,3 +114,7 @@ Portraits `51425269411`, commit d3d71610 : réussi, 12 captures, 123,6 s réelle
 Le représentant des Jeunes utilise désormais le modèle `jeune_kelenga` : la revue montrait une vendeuse portant encore son bassin sur la tête pendant le conseil. Cela retire un accessoire de travail déplacé et distingue mieux le personnage des porteuses qui passent derrière. Le rendu de ce remplacement précis reste à comparer au prochain conseil natif.
 
 Dernier passage de validation commun : **150 tests / 6463 assertions**, tous réussis, avec caméras, interlocuteurs, matériaux, région, récit, Allégeance, chapitre 12 et objets. Ce passage ne signale plus de ressource retenue à la fermeture ; des passages précédents en signalaient. Un lancement verbeux isolé des 19 tests de région était également sans avertissement final : le diagnostic de fermeture n'est pas présenté comme une mesure de mémoire en jeu.
+
+## Nafi visible même si elle reste en réserve
+
+La revue du conseil a exposé un manque réel : la réplique de Nafi était filmée sur Kadi lorsque Nafi n'était pas parmi les quatre actifs. La distribution la place maintenant explicitement au conseil, pendant la nuit et au serment. Les suiveurs cèdent déjà la place à un corps narratif visible, donc cela ne demande pas de forcer Nafi dans l'équipe et n'ajoute pas un double. Un test utilise l'équipe de départ sans Nafi active et vérifie sa présence dans le cercle aux trois phases.
