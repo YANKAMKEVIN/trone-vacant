@@ -38,7 +38,7 @@ func test_skip_and_full_playback_leave_the_same_reunion_tableau() -> void:
 	var issa := place.story.cast.member("serment_issa")
 	assert_almost_eq(issa.position.z, 7.8, 0.01)
 	take._process(3.8)
-	assert_almost_eq(issa.position.z, 5.35, 0.01, "Issa rejoint sa grand-mère")
+	assert_almost_eq(issa.position.z, 5.2, 0.01, "Issa rejoint sa grand-mère")
 	assert_false((take.actors.assiatou.pose as PerformancePose).angles.is_empty())
 	var tap := InputEventScreenTouch.new()
 	tap.pressed = true
@@ -57,7 +57,7 @@ func test_reduced_motion_settles_without_a_camera_or_a_wait() -> void:
 	var take := place.get_node("Interpretation") as ScenePerformance
 	assert_false(take.playing)
 	assert_null(take.camera)
-	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.35, 0.01)
+	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.2, 0.01)
 
 
 func test_defeated_massamba_keeps_his_posture_during_the_choice() -> void:
@@ -158,3 +158,35 @@ func test_resuming_after_the_victory_does_not_replay_the_guards_arrival() -> voi
 	assert_true(SceneOpening.of(place, "ch5_11_massamba").is_empty(), "aucun faux retour des gardes après victoire")
 	place.state.flags.erase("combat.massamba")
 	assert_false(SceneOpening.of(place, "ch5_11_massamba").is_empty(), "le vrai défi conserve son ouverture")
+
+
+func test_reunion_contacts_reach_the_child_without_stretching_the_arms() -> void:
+	var place := await _place("chapitre5_retour", true)
+	ScenePerformance.play(place.story, "retrouvailles_issa")
+	var take := place.get_node("Interpretation") as ScenePerformance
+	take.set_process(false)
+	take._apply(4.2)
+	await wait_process_frames(16)
+	var mother := take.actors.assiatou.pose as PerformancePose
+	for side: String in ["Left", "Right"]:
+		assert_true(mother.last_contact_error.has(side))
+		assert_lt(float(mother.last_contact_error.get(side, INF)), 0.035, side + " au contact de l'épaule")
+	assert_lt(mother.last_foot_error, 0.003)
+	assert_lt(mother.last_gaze_error, 10.0, "Assiatou regarde Issa quand elle s'abaisse")
+	take.settle()
+
+
+func test_the_walk_clock_follows_the_movement_instead_of_sliding_at_constant_pace() -> void:
+	var place := await _place("chapitre5_retour", true)
+	ScenePerformance.play(place.story, "retrouvailles_issa")
+	var take := place.get_node("Interpretation") as ScenePerformance
+	take.set_process(false)
+	take._apply(0.3)
+	var slow: float = take.actors.issa.model.player.speed_scale
+	take._apply(1.3)
+	var fast: float = take.actors.issa.model.player.speed_scale
+	assert_gt(fast, slow, "la foulée accélère avec le déplacement")
+	take._apply(4.2)
+	assert_eq(str(take.actors.issa.model.player.current_animation), str(take.actors.issa.model.entry.clips.idle))
+	assert_almost_eq(float(take.actors.issa.model.player.speed_scale), 1.0, 0.001)
+	take.settle()

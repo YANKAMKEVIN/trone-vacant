@@ -34,6 +34,8 @@ static func play(d: StoryDirector, key: String) -> void:
 
 
 func run() -> void:
+	place.story.title.hide_now()
+	place.story.subtitle.hide_now()
 	place.story.cast.refresh()
 	for who: String in spec.get("acteurs", {}):
 		var body := StagingCast.find(place, place.story.cast, who)
@@ -49,6 +51,10 @@ func run() -> void:
 		model.play("idle")
 		if model.life != null:
 			model.life.external = 0.0
+	for who: String in actors:
+		var contacts: Dictionary = spec.get("contacts", {}).get(who, {})
+		for side: String in contacts:
+			(actors[who].pose as PerformancePose).contacts[side] = _binding(contacts[side])
 	place.story.scene_finished.connect(_scene_done, CONNECT_ONE_SHOT)
 	if not place.shots_enabled or Settings.values.switch("mouvements_reduits"):
 		settle()
@@ -116,8 +122,17 @@ func _apply(at: float) -> void:
 		body.rotation.y = deg_to_rad(float(sample.yaw))
 		(actor.pose as PerformancePose).angles = sample.pose
 		(actor.pose as PerformancePose).breath = float(sample.get("souffle", 0.0))
+		var pose := actor.pose as PerformancePose
+		pose.contact_weight = float(sample.get("contact", 0.0))
+		pose.focus = _binding({"acteur": str(sample.get("regard", "")), "os": "Head"})
+		var face := FaceLife.of(actor.model)
+		if face != null:
+			face.feel(str(sample.get("humeur", "")), float(sample.get("expression", 0.75)))
+			if pose.focus_point != Vector3.INF: face.look(pose.focus_point)
 		var walking := bool(sample.get("marche", false)) and at < float(spec.duree)
 		(actor.model as CharacterModel).play("walk" if walking else "idle")
+		var normal_speed := 1.25 * (actor.model as CharacterModel).height() / 1.74
+		(actor.model as CharacterModel).player.speed_scale = clampf(float(sample.vitesse) / normal_speed, 0.15, 2.0) if walking else 1.0
 	if camera == null:
 		return
 	var elapsed := 0.0
@@ -155,9 +170,22 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		var bb: Array = b.get(bone, [0, 0, 0])
 		poses[bone] = [lerpf(aa[0], bb[0], k), lerpf(aa[1], bb[1], k), lerpf(aa[2], bb[2], k)]
 	var p := Vector2(from.position[0], from.position[1]).lerp(Vector2(to.position[0], to.position[1]), k)
+	var u := clampf((at - float(from.temps)) / maxf(float(to.temps) - float(from.temps), 0.001), 0.0, 1.0)
+	var speed := Vector2(from.position[0], from.position[1]).distance_to(Vector2(to.position[0], to.position[1])) \
+		/ maxf(float(to.temps) - float(from.temps), 0.001) * 6.0 * u * (1.0 - u)
 	return {"position": [p.x, p.y], "yaw": rad_to_deg(lerp_angle(deg_to_rad(from.yaw), deg_to_rad(to.yaw), k)),
 		"pose": poses, "souffle": lerpf(float(from.get("souffle", 0)), float(to.get("souffle", 0)), k),
-		"marche": from.position != to.position and k > 0.0 and k < 1.0}
+		"contact": lerpf(float(from.get("contact", 0.0)), float(to.get("contact", 0.0)), k),
+		"humeur": str(to.get("humeur", "")), "expression": float(to.get("expression", 0.75)),
+		"regard": str(from.get("regard", to.get("regard", ""))),
+		"marche": speed > 0.1, "vitesse": speed}
+
+
+func _binding(data: Dictionary) -> Dictionary:
+	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
+	var offset: Array = data.get("decalage", [0, 0, 0])
+	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")),
+		"decalage": Vector3(offset[0], offset[1], offset[2])}
 
 
 func _world(p: Array) -> Vector3:
@@ -172,5 +200,9 @@ func _exit_tree() -> void:
 	for actor: Dictionary in actors.values():
 		if is_instance_valid(actor.pose): actor.pose.queue_free()
 		if is_instance_valid(actor.model):
+			var face := FaceLife.of(actor.model)
+			if face != null:
+				face.look(Vector3.INF)
+				face.feel("")
 			actor.model.remove_meta("garde_pose")
 			if actor.model.life != null: actor.model.life.external = actor.life

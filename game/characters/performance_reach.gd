@@ -1,0 +1,72 @@
+class_name PerformanceReach
+extends RefCounted
+## Contacts d'un bras avec une cible réelle, sans allonger les os. Le coude garde un pôle
+## latéral ; une cible trop éloignée est bornée à la portée anatomique, jamais téléportée.
+
+
+static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, weight: float) -> float:
+	var ids: Array[int] = []
+	for part: String in ["Arm", "ForeArm", "Hand"]:
+		ids.append(DialoguePose.bone_of(skel, side + part))
+	if ids.has(-1) or weight <= 0.0:
+		return INF
+	var a := point(skel, ids[0])
+	var b := point(skel, ids[1])
+	var c := point(skel, ids[2])
+	var upper := a.distance_to(b)
+	var lower := b.distance_to(c)
+	if upper < 0.001 or lower < 0.001 or a.distance_to(target) < 0.001:
+		return INF
+	var forward := (target - a).normalized()
+	var distance := clampf(a.distance_to(target), absf(upper - lower) + 0.001, upper + lower - 0.001)
+	var pole := frame.global_basis.orthonormalized() * Vector3(-1 if side == "Left" else 1, -0.3, -0.15)
+	var bend := (pole - forward * pole.dot(forward)).normalized()
+	if bend.length_squared() < 0.01:
+		bend = forward.cross(Vector3.UP).normalized()
+	var along := (upper * upper + distance * distance - lower * lower) / (2.0 * distance)
+	var elbow := a + forward * along + bend * sqrt(maxf(0.0, upper * upper - along * along))
+	var old_upper := skel.get_bone_pose_rotation(ids[0])
+	var old_lower := skel.get_bone_pose_rotation(ids[1])
+	turn_toward(skel, ids[0], b - a, elbow - a)
+	b = point(skel, ids[1])
+	c = point(skel, ids[2])
+	turn_toward(skel, ids[1], c - b, (a + forward * distance) - b)
+	var new_upper := skel.get_bone_pose_rotation(ids[0])
+	var new_lower := skel.get_bone_pose_rotation(ids[1])
+	skel.set_bone_pose_rotation(ids[0], old_upper.slerp(new_upper, weight))
+	skel.set_bone_pose_rotation(ids[1], old_lower.slerp(new_lower, weight))
+	return point(skel, ids[2]).distance_to(target)
+
+
+static func point(skel: Skeleton3D, bone: int) -> Vector3:
+	return skel.global_transform * skel.get_bone_global_pose(bone).origin
+
+
+static func turn_toward(skel: Skeleton3D, bone: int, from: Vector3, to: Vector3) -> void:
+	if from.length_squared() < 0.000001 or to.length_squared() < 0.000001:
+		return
+	var pose := skel.get_bone_global_pose(bone)
+	var world := skel.global_basis
+	var rotation := Basis(Quaternion(from.normalized(), to.normalized()))
+	pose.basis = world.inverse() * rotation * world * pose.basis
+	skel.set_bone_global_pose(bone, pose)
+
+
+## Le repère de face vient du repos du rig : indépendant de l'axe propre de l'os Mixamo.
+static func look(skel: Skeleton3D, frame: Node3D, target: Vector3) -> float:
+	var head := DialoguePose.bone_of(skel, "Head")
+	if head < 0:
+		return INF
+	var rest := skel.global_basis * skel.get_bone_global_rest(head).basis
+	var local_forward := rest.inverse() * -frame.global_basis.z
+	var current := (skel.global_basis * skel.get_bone_global_pose(head).basis * local_forward).normalized()
+	var toward := (target - point(skel, head)).normalized()
+	var rotation := Quaternion(current, toward)
+	var angle := rotation.get_angle()
+	if angle > deg_to_rad(38.0):
+		rotation = Quaternion.IDENTITY.slerp(rotation, deg_to_rad(38.0) / angle)
+	var pose := skel.get_bone_global_pose(head)
+	pose.basis = skel.global_basis.inverse() * Basis(rotation) * skel.global_basis * pose.basis
+	skel.set_bone_global_pose(head, pose)
+	var final := (skel.global_basis * pose.basis * local_forward).normalized()
+	return rad_to_deg(final.angle_to(toward))

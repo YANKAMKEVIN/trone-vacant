@@ -25,6 +25,9 @@ func run(target: SceneTree) -> void:
 		tree.root.add_child(place)
 		await tree.process_frame
 		await tree.process_frame
+		var scene_id := "ch5_11_massamba" if pair[1] == "massamba_defaite" else "ch5_12_serment"
+		place.story.runner = StoryRunner.new(StoryCatalog.shared().scene(scene_id), state.flags)
+		place.story._set_exploring(false)
 		if place.get_node_or_null("Energie") != null:
 			(place.get_node("Energie") as RegionEnergy).awaken()
 		var start := Engine.get_process_frames()

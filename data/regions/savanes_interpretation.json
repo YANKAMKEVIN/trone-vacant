@@ -159,7 +159,10 @@
             ],
             "yaw": 180,
             "pose": "",
-            "souffle": 0
+            "souffle": 0,
+            "regard": "kame",
+            "humeur": "doute",
+            "expression": 0.8
           },
           {
             "temps": 0.9,
@@ -169,7 +172,10 @@
             ],
             "yaw": 180,
             "pose": "blesse",
-            "souffle": 1.8
+            "souffle": 1.8,
+            "regard": "kame",
+            "humeur": "doute",
+            "expression": 0.8
           },
           {
             "temps": 2.4,
@@ -179,7 +185,10 @@
             ],
             "yaw": 180,
             "pose": "reprend_souffle",
-            "souffle": 1.6
+            "souffle": 1.6,
+            "regard": "kame",
+            "humeur": "doute",
+            "expression": 0.8
           },
           {
             "temps": 4.2,
@@ -189,7 +198,10 @@
             ],
             "yaw": 180,
             "pose": "reprend_souffle",
-            "souffle": 1.6
+            "souffle": 1.6,
+            "regard": "kame",
+            "humeur": "doute",
+            "expression": 0.8
           }
         ]
       },
@@ -271,17 +283,17 @@
             0
           ],
           "Spine2": [
-            12,
+            17,
             0,
             0
           ],
           "Neck": [
-            4,
+            -5,
             0,
             0
           ],
           "Head": [
-            -5,
+            -12,
             0,
             -5
           ],
@@ -396,47 +408,62 @@
             ],
             "yaw": -15,
             "pose": "",
-            "souffle": 0
+            "souffle": 0,
+            "regard": "assiatou",
+            "humeur": "joie",
+            "expression": 0.55
           },
           {
             "temps": 2.6,
             "position": [
               1.7,
-              5.35
+              5.2
             ],
             "yaw": 0,
             "pose": "",
-            "souffle": 0
+            "souffle": 0,
+            "regard": "assiatou",
+            "humeur": "joie",
+            "expression": 0.55
           },
           {
             "temps": 3.8,
             "position": [
               1.7,
-              5.35
+              5.2
             ],
             "yaw": 0,
             "pose": "enfant",
-            "souffle": 0
+            "souffle": 0,
+            "regard": "assiatou",
+            "humeur": "joie",
+            "expression": 0.55
           },
           {
             "temps": 5.5,
             "position": [
               1.7,
-              5.35
+              5.2
             ],
             "yaw": 0,
             "pose": "enfant",
-            "souffle": 0
+            "souffle": 0,
+            "regard": "assiatou",
+            "humeur": "joie",
+            "expression": 0.55
           },
           {
             "temps": 7.4,
             "position": [
               1.7,
-              5.35
+              5.2
             ],
             "yaw": -12,
             "pose": "",
-            "souffle": 0
+            "souffle": 0,
+            "regard": "assiatou",
+            "humeur": "joie",
+            "expression": 0.55
           }
         ],
         "assiatou": [
@@ -448,7 +475,11 @@
             ],
             "yaw": 180,
             "pose": "",
-            "souffle": 0
+            "souffle": 0,
+            "contact": 0,
+            "regard": "issa",
+            "humeur": "tendresse",
+            "expression": 0.8
           },
           {
             "temps": 1.2,
@@ -458,7 +489,11 @@
             ],
             "yaw": 180,
             "pose": "vers_enfant",
-            "souffle": 0
+            "souffle": 0,
+            "contact": 0,
+            "regard": "issa",
+            "humeur": "tendresse",
+            "expression": 0.8
           },
           {
             "temps": 3.3,
@@ -468,7 +503,11 @@
             ],
             "yaw": 180,
             "pose": "accueil",
-            "souffle": 0
+            "souffle": 0,
+            "contact": 1,
+            "regard": "issa",
+            "humeur": "tendresse",
+            "expression": 0.8
           },
           {
             "temps": 5.1,
@@ -478,7 +517,11 @@
             ],
             "yaw": 180,
             "pose": "accueil",
-            "souffle": 0
+            "souffle": 0,
+            "contact": 1,
+            "regard": "issa",
+            "humeur": "tendresse",
+            "expression": 0.8
           },
           {
             "temps": 6.7,
@@ -488,7 +531,11 @@
             ],
             "yaw": 180,
             "pose": "soulagement",
-            "souffle": 0
+            "souffle": 0,
+            "contact": 0,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "expression": 0.8
           },
           {
             "temps": 7.4,
@@ -498,7 +545,11 @@
             ],
             "yaw": -174,
             "pose": "soulagement",
-            "souffle": 0
+            "souffle": 0,
+            "contact": 0,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "expression": 0.8
           }
         ]
       },
@@ -565,7 +616,29 @@
             4.6
           ]
         }
-      ]
+      ],
+      "contacts": {
+        "assiatou": {
+          "Left": {
+            "acteur": "issa",
+            "os": "RightArm",
+            "decalage": [
+              0,
+              0,
+              -0.09
+            ]
+          },
+          "Right": {
+            "acteur": "issa",
+            "os": "LeftArm",
+            "decalage": [
+              0,
+              0,
+              -0.09
+            ]
+          }
+        }
+      }
     }
   }
 }

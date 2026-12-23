@@ -11,6 +11,12 @@ var last_foot_error: float = 0.0
 var last_hip_drop: float = 0.0
 var last_face: Vector3 = Vector3.INF
 var last_hands: Dictionary = {}
+var contacts: Dictionary = {}
+var contact_weight: float = 0.0
+var focus: Dictionary = {}
+var focus_point: Vector3 = Vector3.INF
+var last_contact_error: Dictionary = {}
+var last_gaze_error: float = INF
 
 
 static func attach(model: CharacterModel) -> PerformancePose:
@@ -56,6 +62,14 @@ func _process_modification_with_delta(delta: float) -> void:
 	var parent_basis := skel.global_basis * (skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis())
 	skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) - parent_basis.inverse() * Vector3.UP * lift)
 	last_foot_error = absf(_feet_y(skel, feet) - height)
+	for side: String in contacts:
+		var target := _target(contacts[side])
+		if target != Vector3.INF:
+			last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight)
+	var wanted := _target(focus)
+	if wanted != Vector3.INF:
+		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
+		last_gaze_error = PerformanceReach.look(skel, frame, focus_point)
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
 		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
@@ -69,3 +83,16 @@ func _feet_y(skel: Skeleton3D, feet: Array) -> float:
 	var left := skel.global_transform * skel.get_bone_global_pose(feet[0]).origin
 	var right := skel.global_transform * skel.get_bone_global_pose(feet[1]).origin
 	return minf(left.y, right.y)
+
+
+func _target(binding: Dictionary) -> Vector3:
+	var skel := binding.get("skeleton") as Skeleton3D
+	if not is_instance_valid(skel):
+		return Vector3.INF
+	var bone := DialoguePose.bone_of(skel, str(binding.get("os", "Head")))
+	if bone < 0:
+		return Vector3.INF
+	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
+	if str(binding.get("os", "Head")) == "Head" and performed != null and performed.last_face != Vector3.INF:
+		return performed.last_face + (binding.get("decalage", Vector3.ZERO) as Vector3)
+	return PerformanceReach.point(skel, bone) + (binding.get("decalage", Vector3.ZERO) as Vector3)
