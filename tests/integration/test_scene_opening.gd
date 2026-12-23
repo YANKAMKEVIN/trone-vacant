@@ -4,6 +4,17 @@ extends GutTest
 
 const REGION := "savanes_region"
 
+var _names: Dictionary = {}
+
+
+func before_each() -> void:
+	_names = HeroNames.flags.duplicate(true)
+
+
+## Le héros adulte de ces scènes ne doit pas déborder sur les tests suivants.
+func after_each() -> void:
+	HeroNames.flags = _names
+
 
 func _place(flags: Dictionary, filmed: bool) -> Place:
 	var state := Boot.debug_state("chapitre5_region")

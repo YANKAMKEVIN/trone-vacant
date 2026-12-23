@@ -35,8 +35,8 @@ import json, pathlib, sys
 images = sys.argv[1] == '--images'
 folder = pathlib.Path('build/captures/catalogue_qualite' if images else 'build/controle_mouvements')
 manifest = json.loads((folder / 'mouvements.json').read_text())
-assert len(manifest) == 225, f"Catalogue incomplet : {len(manifest)}"
-assert len({r['technique'] for r in manifest}) == 225
+assert len(manifest) == 226, f"Catalogue incomplet : {len(manifest)}"
+assert len({r['technique'] for r in manifest}) == 226
 assert all(r['rendu'] == images for r in manifest)
 assert all(r['impact_s'] >= 0 for r in manifest), 'Contact jamais annoncé'
 assert all(abs(r['phases_s'][1] - r['contacts_s'][0]) < 0.2
@@ -44,5 +44,5 @@ assert all(abs(r['phases_s'][1] - r['contacts_s'][0]) < 0.2
 if images:
     assert all((folder / (r['technique']+'_'+str(n)+'.png')).is_file()
                for r in manifest for n in range(3)), 'Capture manquante'
-print('Catalogue validé : 225 fiches ; images :', images)
+print('Catalogue validé : 226 fiches ; images :', images)
 PYCODE

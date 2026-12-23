@@ -38,7 +38,8 @@ func test_winged_beasts_fly_above_their_shadow_in_2d_combat() -> void:
 func test_every_story_actor_is_painted_or_masked() -> void:
 	var dir := "res://data/recit/declencheurs/"
 	for file in DirAccess.get_files_at(dir):
-		if not file.ends_with(".json"):
+		# Une région continue n'existe qu'en 3D (le jeu 2D garde les petits lieux du chapitre).
+		if not file.ends_with(".json") or not RegionStory.of(file.get_basename()).is_empty():
 			continue
 		var doc: Dictionary = DataFile.load_dict(dir + file)
 		for actor: Dictionary in doc.get("acteurs", []):
