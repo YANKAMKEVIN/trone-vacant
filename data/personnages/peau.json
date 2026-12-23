@@ -108,7 +108,7 @@
     "lancier_veteran": {"masque": "res://assets/personnages/kouassi/kouassi_peau.png", "mesuree": "895138", "correction": 0.6, "cible": "cannelle"},
     "lancier_bouclier": {"masque": "res://assets/personnages/garde_essomba/garde_essomba_peau.png", "mesuree": "73412e", "correction": 0.6, "cible": "cacao"},
     "lancier_tambour": {"masque": "res://assets/personnages/garde_essomba/garde_essomba_peau.png", "mesuree": "73412e", "correction": 0.6, "cible": "cannelle"},
-    "tiemoko": {"masque": "res://assets/personnages/nanga/nanga_peau.png", "mesuree": "6a4b3d", "correction": 0.9, "cible": "cacao"},
+    "tiemoko": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "cacao", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
     "kadi": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "acajou", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
     "lamine": {"masque": "res://assets/personnages/seydou/seydou_peau.png", "mesuree": "925235", "correction": 0.6, "cible": "cannelle"},
     "enfant_kelenga": {"masque": "res://assets/personnages/mariam/mariam_peau.png", "mesuree": "bb6945", "correction": 0.6, "cible": "cacao"},

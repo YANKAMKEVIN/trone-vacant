@@ -534,16 +534,7 @@
     "tenue": "res://assets/personnages/variantes/assiatou.jpg",
     "accessoires": [{"piece": "gele", "os": "Head", "taille": 0.84, "decalage": [0, 0.075, 0]}]
   },
-  "tiemoko": {
-    "model": "res://assets/personnages/nanga/nanga.glb",
-    "classe": "nomme",
-    "taille": 1.74,
-    "yaw_offset_deg": 180.0,
-    "clips": {"idle": "repos", "walk": "marche", "run": "course"},
-    "corps": "nanga",
-    "tenue": "res://assets/personnages/variantes/tiemoko.jpg",
-    "accessoires": [{"piece": "calotte", "os": "Head", "taille": 1.1, "decalage": [0, -0.045, 0.0]}]
-  },
+  "tiemoko": {"model": "res://assets/personnages/sekou/sekou.glb", "classe": "principal", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "sekou", "tenue": "res://assets/personnages/variantes/tiemoko.jpg", "accessoires": [{"piece": "calotte", "os": "Head", "taille": 1.0, "decalage": [0, -0.075, 0]}]},
   "kadi": {
     "model": "res://assets/personnages/ahou/ahou.glb",
     "classe": "nomme",

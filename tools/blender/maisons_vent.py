@@ -118,6 +118,12 @@ def longhouse(m, rng):
     faces = [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)]
     uvs = [(abs(2 * j / nv - 1) * 1.4, i / nu * 4) for j in range(nv + 1) for i in range(nu + 1)]
     mesh("longue_toit", verts, faces, m["chaume"], uvs=[(v, u) for u, v in uvs])
+    # Pignons : terre et poutres sous les deux cornes, en retrait du chaume.
+    for s in (-1, 1):
+        u = .5 + .455 * s
+        rim = [thatch(u, k / 14, -.06) for k in range(15)]
+        mesh(f"longue_pignon_{s}", rim, [tuple(range(15)) if s < 0 else tuple(reversed(range(15)))], m["terre"], False)
+        tube(f"longue_poutre_{s}", [[rim[7] + Vector((s * .03, 0, 0)), Vector((rim[7].x + s * .03, 0, 2.0))], [rim[2] + Vector((s * .03, 0, .1)), rim[12] + Vector((s * .03, 0, .1))]], .07, m["bois"], res=2)
     tube("longue_faite", [[thatch(k / 40, .5, .08) for k in range(41)]], .075, m["laiton"], res=4)
     for u in (.2, .35, .5, .65, .8):
         tube(f"longue_cote_{u}", [[thatch(u, k / 20, .05) for k in range(21)]], .026, m["laiton"])

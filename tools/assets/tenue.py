@@ -35,7 +35,7 @@ def load(base):
     return rgb, body
 
 
-def head(base, shape, level=.845):
+def head(base, shape, level=.825):
     """Zone de la texture portée par la tête (sommets au-dessus de `level` × la taille) : barbe et cheveux y restent."""
     raw = open(os.path.join(ROOT, "assets/personnages", base, base + ".glb"), "rb").read()
     size = struct.unpack("<I", raw[12:16])[0]
