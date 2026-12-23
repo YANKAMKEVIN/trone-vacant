@@ -251,6 +251,10 @@ func test_nafi_is_present_for_her_lines_even_when_she_is_not_in_the_active_party
 		if not body.is_empty():
 			assert_lt((body.frame as Node3D).global_position.distance_to(Vector3(2,
 				place.layout.ground_y(2, 7.5), 7.5)), 5.0, "elle reste dans le cercle de parole")
+			var actor := body.body as Node3D
+			var toward := Vector3(2, actor.global_position.y, 7.5) - actor.global_position
+			assert_gt((-actor.global_basis.z).dot(toward.normalized()), 0.6,
+				"%s : Nafi est tournée vers Kamé, pas vers son dos" % phase)
 
 
 func test_the_granary_insert_stays_inside_the_room_and_sees_its_stack() -> void:
