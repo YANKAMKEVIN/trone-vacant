@@ -4,16 +4,16 @@ Départ : `main` 95ad6fc1, puis arrivée/Tribut/Assiatou sur `codex/kelenga-arri
 
 | Lot | Travail | Validation de sortie | État |
 |---|---|---|---|
-| 1 | Référence complète, deux ordres, moments clés et issues | Captures natives relues et parcours réussis | Audit régional ajouté ; à exécuter |
-| 2 | Arrivée vivante, gestes, raccords et reprise des plans | Convoi et Assiatou lisibles en action | Première passe fonctionnelle livrée ; revue visuelle à faire |
+| 1 | Référence complète, deux ordres, moments clés et issues | Captures natives relues et parcours réussis | Deux audits complets et un audit d’arrivée lancés à distance ; résultats visuels en attente |
+| 2 | Arrivée vivante, gestes, raccords et reprise des plans | Convoi et Assiatou lisibles en action | Dialogues, gestes et temporisation livrés ; revue visuelle en cours |
 | 3 | Matières, lumière et personnages cohérents | Jour/soir/nuit et gros plans comparables | À faire après référence |
 | 4 | Habitants et activités réagissant aux actes | Puits, atelier et retour au village changent visiblement | Activités réactives et réparation locale livrées ; revue visuelle à faire |
-| 5 | Exploration orientée et trajets utiles | Deux ordres jouables, aucun tronçon vide injustifié | À examiner sur parcours |
-| 6 | Conseil, responsabilités et conséquences | Chaque voie possède un coût compréhensible | À faire |
-| 7 | Vent préparé et immédiatement utile | Acquisition et première utilisation lisibles | À faire |
-| 8 | Combats différenciés et animations | Chaque rencontre majeure a une fonction distincte | À faire |
-| 9 | Grenier et Massamba, sommet du chapitre | Montée dramatique et combat progressif validés | À faire |
-| 10 | Retour au village et serment mérités | États du monde et dialogues respectent les issues | À faire |
+| 5 | Exploration orientée et trajets utiles | Deux ordres jouables, aucun tronçon vide injustifié | Deux ordres joués ; répliques contextuelles et raccord normal ajoutés ; rythme humain à éprouver |
+| 6 | Conseil, responsabilités et conséquences | Chaque voie possède un coût compréhensible | Réécriture et réactions des camps livrées ; essais humains à faire |
+| 7 | Vent préparé et immédiatement utile | Acquisition et première utilisation lisibles | Déblocage avant épreuve et rappels en exploration livrés ; effet visuel à relire |
+| 8 | Combats différenciés et animations | Chaque rencontre majeure a une fonction distincte | Signatures de fronde et Vent volé livrées ; autres rencontres à revoir en action |
+| 9 | Grenier et Massamba, sommet du chapitre | Montée dramatique et combat progressif validés | Phases et continuité de silhouette livrées ; Grenier et mise en scène à revoir |
+| 10 | Retour au village et serment mérités | États du monde et dialogues respectent les issues | Activités et répliques selon les issues livrées ; conclusion à juger en mouvement |
 
 ## Méthode de preuve
 
@@ -43,3 +43,15 @@ Contrôles supplémentaires : 91 tests / 6008 assertions (récit, village, régi
 ## Nettoyage des transitions
 
 L'ajout différé du cast vérifie désormais que son lieu existe encore ; sinon il se libère. Un test quitte le lieu avant cet ajout. Les 32 tests d'ouvertures, de village et de région passent alors sans orphelin ni ressource retenue à la fermeture, contrairement aux passages précédents. Cela corrige une fuite réelle lors des sorties rapides et simplifie la lecture des résultats.
+
+Dernier passage élargi : **94 tests, 6017 assertions, zéro échec, zéro orphelin et aucune ressource retenue à la fermeture**. Contrôles de données, traductions, budgets, taille du code et personnages réussis. Les preuves natives sont produites sur GitHub Actions : référence complète `51415088008` (commit addc7eca), arrivée améliorée `51417549723` (commit 975ca08c). Les captures de la référence ne valident pas les changements ultérieurs.
+
+## Raccords vérifiés après la première passe
+
+La caméra d'arrivée d'Assiatou se trouvait derrière son orientation de repos (produit scalaire -5,52). La doyenne est maintenant tournée vers la place, à 115°, avec un test de cohérence entre sa direction et l'œil de la caméra. Le Vent de course était lu seulement à la création du lieu : il est désormais synchronisé pendant la partie, et devient disponible dès l'épreuve sans attendre un changement d'heure. La réplique de Tiémoko décrit l'accélération des frappes, conformément à l'imprégnation existante, plutôt qu'une portée d'arme supplémentaire.
+
+Contrôle hors chapitre : 21 tests / 679 assertions sur les dialogues, leurs interlocuteurs, l'attente des événements et le palais du chapitre 14, réussis. Les UID réels des cartes de lumière ont été enregistrés dans le cache de test pour ce passage ; aucun avertissement n'a été masqué et les assertions restent identiques.
+
+Mesure statique des chemins (distance 3D entre points de contrôle, donc borne indicative, pas chronométrage humain) : col 173 m, falaises 176 m, est 131 m, Grenier 52 m ; à 5,6 m/s, environ 31, 31, 23 et 9 s de course minimale. Ces distances ne justifient pas de réduire aveuglément la région ; leur intérêt et les retours restent à apprécier sur les captures et en jouant.
+
+L'option « mouvements réduits » restaure désormais les machines immédiatement, sans attente d'un film supprimé ni vague lumineuse ; le dialogue reste joué. Les 26 tests ciblés d'ouvertures et de région passent après ces raccords.

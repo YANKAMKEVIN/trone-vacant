@@ -191,3 +191,22 @@ func test_leaving_a_place_before_the_cast_is_attached_does_not_leak_the_cast() -
 	place.free()
 	await wait_process_frames(2)
 	assert_null(cast_ref.get_ref(), "l'ajout différé libère le cast si son lieu a disparu")
+
+
+func test_assiatou_faces_the_arrival_camera_instead_of_showing_her_back() -> void:
+	var actor: Dictionary = StoryCatalog.actors(REGION).filter(func(a: Dictionary) -> bool: return a.id == "assiatou")[0]
+	var shot: Dictionary = DataFile.load_dict(SceneOpening.PATH).scenes.ch5_02_assiatou.plans[0]
+	var at := Vector2(actor.position[0], actor.position[1])
+	var eye := Vector2(shot.de[0], shot.de[2])
+	var forward := Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(float(actor.orientation_deg)))
+	assert_gt(Vector2(forward.x, forward.z).dot((eye - at).normalized()), 0.5,
+		"la doyenne regarde vers la place et la caméra, pas vers son mur")
+
+
+func test_wind_running_unlocks_without_reloading_the_continuous_region() -> void:
+	var place := _region_place({"ch5.etape": "falaises", "ch5.pas": 6})
+	await wait_physics_frames(3)
+	assert_false(place.player.wind_run)
+	place.state.flags["deblocage.vent"] = true
+	await wait_physics_frames(2)
+	assert_true(place.player.wind_run, "le retour de l'épreuve profite immédiatement de la course du Vent")

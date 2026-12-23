@@ -48,7 +48,7 @@ TRIGGERS = {
     "caves": ("abords_grenier", "caves", [-31.4, -112], {}),
 }
 ACTORS = {
-    "assiatou": ("kelenga", "assiatou", [11.0, -6.4], -60, {"si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"}),
+    "assiatou": ("kelenga", "assiatou", [11.0, -6.4], 115, {"si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"}),
     "koffi": ("kelenga", "koffi", [-4.6, 9.8], 20, {}),
     "tiemoko": ("kelenga", "tiemoko", [8.4, 3.4], 90, {"si": "ch5.pas>=3 & !recit.ch5_03_feu"}),
     "enfant": ("kelenga", "enfant", [-3.0, -11.0], 0, {}),

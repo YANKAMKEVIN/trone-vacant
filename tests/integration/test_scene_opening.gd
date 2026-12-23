@@ -5,15 +5,18 @@ extends GutTest
 const REGION := "savanes_region"
 
 var _names: Dictionary = {}
+var _reduced: bool = false
 
 
 func before_each() -> void:
 	_names = HeroNames.flags.duplicate(true)
+	_reduced = Settings.values.switch("mouvements_reduits")
 
 
 ## Le héros adulte de ces scènes ne doit pas déborder sur les tests suivants.
 func after_each() -> void:
 	HeroNames.flags = _names
+	Settings.values.set_switch("mouvements_reduits", _reduced)
 
 
 func _place(flags: Dictionary, filmed: bool) -> Place:
@@ -139,3 +142,16 @@ func test_opening_gestures_are_really_assigned_and_large_frames_finish_the_film(
 	opening._process(20.0)
 	assert_eq(opening._shot, -1)
 	assert_true(place.story.panel.visible, "un ralentissement ne décale pas la scène")
+
+
+func test_reduced_motion_restores_the_village_without_a_camera_film_or_a_light_wave() -> void:
+	Settings.values.set_switch("mouvements_reduits", true)
+	var place := _place({"ch5.etape": "serment", "ch5.pas": 11,
+		"recit.ch5_11_massamba": true}, true)
+	await wait_physics_frames(4)
+	assert_null(place.get_node_or_null("Ouverture"))
+	assert_true(place.story.panel.visible)
+	var energy := place.get_node("Energie") as RegionEnergy
+	assert_lt(energy.wave, 0.0)
+	assert_true(place.state.flags.get("region.savanes.rallume", false))
+	assert_eq(KitWind.energy, 1.0)

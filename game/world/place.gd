@@ -180,6 +180,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# La région reste chargée après l’épreuve : le pouvoir doit agir dès son acquisition.
+	player.wind_run = bool(state.flags.get("deblocage.vent", false))
 	player.camera_yaw = camera_rig.yaw
 	state.play_time += delta
 	_play_steps()

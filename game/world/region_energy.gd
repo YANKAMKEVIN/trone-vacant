@@ -38,7 +38,7 @@ func _ready() -> void:
 	var flags := place.state.flags
 	if not awakening.is_empty() and StoryScene.holds(str(awakening.si), flags) \
 			and not bool(flags.get(str(awakening.drapeau), false)):
-		if place.shots_enabled:
+		if place.shots_enabled and not Settings.values.switch("mouvements_reduits"):
 			# L'ouverture du serment ([SceneOpening]) choisit l'instant ; sans elle, on n'attend pas longtemps.
 			KitWind.set_energy(RegionStory.energy(story, {"ch5.etape": "tribut"}))
 			_glow(false)
@@ -90,6 +90,11 @@ func _process(delta: float) -> void:
 
 
 func _begin(awakening: Dictionary) -> void:
+	if Settings.values.switch("mouvements_reduits"):
+		wave = -1.0
+		KitWind.reset_energy()
+		_glow(true)
+		return
 	wave = 0.0
 	KitWind.set_energy(1.0)
 	KitWind.set_rest(RegionStory.energy(story, {"ch5.etape": "tribut"}))

@@ -38,7 +38,7 @@
     {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "OUVRIR", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"}
   ],
   "acteurs": [
-    {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": -60, "si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"},
+    {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": 115, "si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"},
     {"id": "koffi", "personnage": "koffi", "position": [-4.6, 9.8], "orientation_deg": 20, "si": "ch5.etape=kelenga"},
     {"id": "tiemoko", "personnage": "tiemoko", "position": [8.4, 3.4], "orientation_deg": 90, "si": "ch5.pas>=3 & !recit.ch5_03_feu"},
     {"id": "enfant", "personnage": "enfant_kelenga", "position": [-3.0, -11.0], "orientation_deg": 0, "si": "recit.ch5_03_feu & !ch5.pas>=10"},
