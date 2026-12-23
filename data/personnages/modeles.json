@@ -534,7 +534,7 @@
     "tenue": "res://assets/personnages/variantes/assiatou.jpg",
     "accessoires": [{"piece": "gele", "os": "Head", "taille": 0.84, "decalage": [0, 0.075, 0]}]
   },
-  "tiemoko": {"model": "res://assets/personnages/sekou/sekou.glb", "classe": "principal", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "sekou", "tenue": "res://assets/personnages/variantes/tiemoko.jpg", "accessoires": [{"piece": "calotte", "os": "Head", "taille": 1.0, "decalage": [0, -0.075, 0]}]},
+  "tiemoko": {"model": "res://assets/personnages/sekou/sekou.glb", "classe": "principal", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "sekou", "tenue": "res://assets/personnages/variantes/tiemoko.jpg", "accessoires": [{"piece": "calotte", "os": "Head", "taille": [0.719, 0.715, 0.71], "decalage": [0, 0.023, -0.037]}]},
   "kadi": {
     "model": "res://assets/personnages/ahou/ahou.glb",
     "classe": "nomme",
@@ -573,15 +573,15 @@
     "tenue": "res://assets/personnages/variantes/issa.jpg"
   },
   "deserteur_a": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "tenue": "res://assets/personnages/variantes/deserteur_a.jpg", "accessoires": [{"piece": "chale", "os": "Spine2", "taille": 1.12, "decalage": [0, 0.04, 0]}]},
-  "deserteur_b": {"model": "res://assets/personnages/tano/tano.glb", "classe": "nomme", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course"}, "corps": "tano", "tenue": "res://assets/personnages/variantes/deserteur_b.jpg", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": 1.12, "decalage": [0, 0.0, 0.035]}]},
+  "deserteur_b": {"model": "res://assets/personnages/tano/tano.glb", "classe": "nomme", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course"}, "corps": "tano", "tenue": "res://assets/personnages/variantes/deserteur_b.jpg", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": [0.998, 0.976, 0.955], "decalage": [0, 0.06, -0.081]}]},
   "deserteur_c": {"model": "res://assets/personnages/modou/modou.glb", "classe": "soldat", "taille": 1.8, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "modou", "tenue": "res://assets/personnages/variantes/deserteur_c.jpg", "accessoires": [{"piece": "chapeau", "os": "Head", "taille": 0.86, "decalage": [0, 0, 0]}]},
-  "deserteur_chef": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.85, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "tenue": "res://assets/personnages/variantes/deserteur_chef.jpg", "accessoires": [{"piece": "depouille", "os": "Spine2", "taille": 1.0, "decalage": [0, 0.06, 0]}, {"piece": "bandeau", "os": "Head", "taille": 0.95, "decalage": [0, -0.045, 0]}]},
-  "lancier_casque": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "casque", "os": "Head", "taille": 0.92, "decalage": [0, -0.02, 0]}]},
-  "lancier_bandeau": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": 0.95, "decalage": [0, 0.02, 0]}]},
-  "lancier_veteran": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.85, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "accessoires": [{"piece": "casque", "os": "Head", "taille": 0.95, "decalage": [0, -0.025, 0]}]},
-  "lancier_bouclier": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "casque", "os": "Head", "taille": 0.92, "decalage": [0, -0.02, 0]}, {"piece": "bouclier", "os": "LeftForeArm", "taille": 1.0, "decalage": [0, 0, 0]}]},
-  "lancier_tambour": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": 0.95, "decalage": [0, 0.02, 0]}, {"piece": "tambour", "os": "Hips", "taille": 1.0, "decalage": [0, 0.02, 0]}]},
-  "massamba_combat": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.82, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "tenue": "res://assets/personnages/variantes/massamba.jpg", "accessoires": [{"piece": "cheche", "os": "Head", "taille": 0.95, "decalage": [0, 0.03, 0]}, {"piece": "depouille", "os": "Spine2", "taille": 1.05, "decalage": [0, 0.06, 0]}]},
+  "deserteur_chef": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.85, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "tenue": "res://assets/personnages/variantes/deserteur_chef.jpg", "accessoires": [{"piece": "depouille", "os": "Spine2", "taille": 1.0, "decalage": [0, 0.06, 0]}, {"piece": "bandeau", "os": "Head", "taille": [0.785, 0.797, 0.808], "decalage": [0, 0.006, -0.016]}]},
+  "lancier_casque": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "casque", "os": "Head", "taille": [0.809, 0.8, 0.792], "decalage": [0, 0.026, -0.028]}]},
+  "lancier_bandeau": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": [0.937, 0.92, 0.902], "decalage": [0, 0.014, -0.03]}]},
+  "lancier_veteran": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.85, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "accessoires": [{"piece": "casque", "os": "Head", "taille": [0.661, 0.676, 0.691], "decalage": [0, 0.018, -0.014]}]},
+  "lancier_bouclier": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "casque", "os": "Head", "taille": [0.809, 0.8, 0.792], "decalage": [0, 0.026, -0.028]}, {"piece": "bouclier", "os": "LeftForeArm", "taille": 1.0, "decalage": [0, 0, 0]}]},
+  "lancier_tambour": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": [0.937, 0.92, 0.902], "decalage": [0, 0.014, -0.03]}, {"piece": "tambour", "os": "Hips", "taille": 1.0, "decalage": [0, 0.02, 0]}]},
+  "massamba_combat": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.82, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "tenue": "res://assets/personnages/variantes/massamba.jpg", "accessoires": [{"piece": "cheche", "os": "Head", "taille": [0.778, 0.794, 0.809], "decalage": [0, 0.037, -0.016]}, {"piece": "depouille", "os": "Spine2", "taille": 1.05, "decalage": [0, 0.06, 0]}]},
   "massamba": {
     "model": "res://assets/personnages/kouassi/kouassi.glb",
     "classe": "soldat",
@@ -590,7 +590,7 @@
     "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
     "corps": "kouassi",
     "tenue": "res://assets/personnages/variantes/massamba.jpg",
-    "accessoires": [{"piece": "cheche", "os": "Head", "taille": 0.95, "decalage": [0, 0.03, 0]}]
+    "accessoires": [{"piece": "cheche", "os": "Head", "taille": [0.778, 0.794, 0.809], "decalage": [0, 0.037, -0.016]}]
   },
   "femme_puits": {
     "model": "res://assets/personnages/coumba/coumba.glb",
@@ -638,7 +638,7 @@
     "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
     "corps": "sekou",
     "tenue": "res://assets/personnages/variantes/ancien_kelenga.jpg",
-    "accessoires": [{"piece": "calotte", "os": "Head", "taille": 1.0, "decalage": [0, -0.075, 0]}]
+    "accessoires": [{"piece": "calotte", "os": "Head", "taille": [0.719, 0.715, 0.71], "decalage": [0, 0.023, -0.037]}]
   },
   "berger_kelenga": {
     "model": "res://assets/personnages/berger/berger.glb",
@@ -665,7 +665,7 @@
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"},
     "corps": "tano",
-    "accessoires": [{"piece": "chapeau", "os": "Head", "taille": 0.9, "decalage": [0, -0.015, 0.01]}]
+    "accessoires": [{"piece": "chapeau", "os": "Head", "taille": [0.752, 0.796, 0.84], "decalage": [0, 0.063, -0.079]}]
   },
   "porteuse": {
     "model": "res://assets/personnages/coumba/coumba.glb",

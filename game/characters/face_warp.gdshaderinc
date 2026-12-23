@@ -2,6 +2,8 @@
 // on la fait glisser pour fermer les paupières, bouger les sourcils et ouvrir la bouche. Aucun sommet ne
 // bouge, aucune texture en plus. Repères en UV par visage : data/personnages/mimiques.json.
 
+// 0 : visage immobile ; 1 : repères dans la carte UV (visage HD) ; 2 : repères en mètres autour de l'os de la
+// tête (corps d'un seul tenant, dont la peinture du visage est en morceaux).
 uniform float visage_vivant = 0.0;
 uniform vec4 oeil_g = vec4(0.42, 0.46, 0.5, 0.02);  // coin gauche, coin droit, milieu (v), demi-ouverture
 uniform vec4 oeil_d = vec4(0.54, 0.58, 0.5, 0.02);
@@ -10,6 +12,12 @@ uniform vec4 bouche = vec4(0.5, 0.05, 0.7, 0.03);   // milieu (u), demi-largeur,
 // x : paupières (0 ouvertes, 1 closes), y : sourcils (-1 à 1), z : colère (0 à 1), w : bouche ouverte (0 à 1).
 instance uniform vec4 mimique = vec4(0.0);
 instance uniform float sourire = 0.0;
+// Où vont les iris, en part de l'œil : x vers la gauche du personnage, y vers le bas.
+instance uniform vec2 regard = vec2(0.0);
+// Mode 2 : du monde vers la tête au repos (trois lignes d'une matrice).
+instance uniform vec4 tete_x = vec4(0.0);
+instance uniform vec4 tete_y = vec4(0.0);
+instance uniform vec4 tete_z = vec4(0.0);
 
 vec2 sourcil(vec2 uv, vec4 oeil, float brow, float side) {
 	float reach = (oeil.z - oeil.w - brow) * 0.95;
@@ -45,6 +53,17 @@ vec2 paupiere(vec2 uv, vec4 oeil, float brow) {
 		uv.y = under_edge - (under_edge - uv.y) * (under_edge - low) / (under_edge - under);
 	}
 	return uv;
+}
+
+// L'iris glisse dans l'ouverture de l'œil ; ni les coins ni les paupières ne bougent.
+vec2 iris(vec2 uv, vec4 oeil) {
+	float wide = (oeil.y - oeil.x) * 0.5;
+	float x = (uv.x - (oeil.x + oeil.y) * 0.5) / wide;
+	if (abs(x) >= 1.0) {
+		return uv;
+	}
+	float inside = 1.0 - smoothstep(0.7, 1.05, abs(uv.y - oeil.z) / (oeil.w * sqrt(1.0 - x * x) + 0.00001));
+	return uv - regard * vec2(wide, oeil.w) * (1.0 - x * x) * inside;
 }
 
 vec2 levres(vec2 uv, out float trou) {
@@ -85,5 +104,25 @@ vec2 visage(vec2 uv, out float trou) {
 	uv = sourcil(uv, oeil_d, sourcils_v.y, -1.0);
 	uv = paupiere(uv, oeil_g, sourcils_v.x);
 	uv = paupiere(uv, oeil_d, sourcils_v.y);
+	uv = iris(uv, oeil_g);
+	uv = iris(uv, oeil_d);
 	return levres(uv, trou);
+}
+
+// Mode 2 : le même mouvement calculé à plat devant la tête, reporté dans la carte UV du corps par la pente
+// de cette carte sous le pixel. Les glissements sont courts : ils restent dans leur morceau de peinture.
+vec2 visage_projete(vec2 uv, vec3 monde, out float trou) {
+	trou = 0.0;
+	vec4 at = vec4(monde, 1.0);
+	vec2 flat_ = vec2(dot(tete_x, at), -dot(tete_y, at));
+	vec2 fx = dFdx(flat_);
+	vec2 fy = dFdy(flat_);
+	vec2 ux = dFdx(uv);
+	vec2 uy = dFdy(uv);
+	float det = fx.x * fy.y - fx.y * fy.x;
+	if (dot(tete_z, at) < 0.03 || abs(det) < 1e-12) {
+		return uv;
+	}
+	vec2 move = visage(flat_, trou) - flat_;
+	return uv + (ux * (move.x * fy.y - move.y * fy.x) + uy * (fx.x * move.y - fx.y * move.x)) / det;
 }

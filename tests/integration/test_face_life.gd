@@ -17,7 +17,7 @@ func test_every_hd_face_has_sane_marks() -> void:
 		if not models[id] is Dictionary or not str(models[id].get("model", "")).ends_with(".glb"):
 			continue
 		var scene := (load(str(models[id].model)) as PackedScene).instantiate()
-		if scene.find_child(SkinLook.FACE_NODE, true, false) != null:
+		if scene.find_child(SkinLook.FACE_NODE, true, false) != null:  # (les corps d'un bloc suivront)
 			seen += 1
 			var marks: Dictionary = (FaceLife.data().visages as Dictionary).get(str(models[id].model).get_file().get_basename(), {})
 			assert_false(marks.is_empty(), id + " : visage HD sans repères (mimiques.json)")
@@ -76,6 +76,55 @@ func test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it() -> void:
 
 
 func test_bodies_without_an_hd_face_keep_their_look() -> void:
-	var body := CharacterModel.create("kouassi")
+	var body := CharacterModel.create("bakary")
 	add_child_autofree(body)
 	assert_null(FaceLife.of(body))
+
+
+func test_eyes_turn_toward_the_person_and_ignore_what_is_behind() -> void:
+	assert_gt(FaceLife.gaze_to(Vector3(1, 0, 1)).x, 0.3, "vers sa gauche")
+	assert_lt(FaceLife.gaze_to(Vector3(-1, 0, 1)).x, -0.3)
+	assert_lt(FaceLife.gaze_to(Vector3(0, 1, 1)).y, -0.2, "vers le haut")
+	assert_eq(FaceLife.gaze_to(Vector3(0.1, 0, -1)), Vector2.ZERO, "personne ne louche derrière soi")
+	var life := _face("kame_adulte")
+	await wait_physics_frames(2)
+	var left := life.skeleton.global_basis * Vector3(1, 0, 1)
+	life.look(life.mesh.global_position + Vector3.UP * 1.6 + left * 2.0)
+	for i in 40:
+		life.advance(1.0 / 60.0)
+	assert_gt(life.gaze.x, 0.2)
+
+
+## Corps sans visage HD : le visage est retrouvé d'après l'os de la tête, où que soit le personnage.
+func test_a_one_piece_body_finds_its_face_from_its_head_bone() -> void:
+	var life := _face("massamba")
+	assert_true(life.projected)
+	var body := life.mesh.get_parent()
+	while not body is CharacterModel:
+		body = body.get_parent()
+	(body as Node3D).position = Vector3(12, 3, -40)
+	(body as Node3D).rotation.y = 1.3
+	await wait_physics_frames(2)
+	var sk := life.skeleton
+	var head := sk.global_transform * sk.get_bone_global_pose(DialoguePose.bone_of(sk, "Head"))
+	var nose := life.head_space() * (head * (sk.get_bone_global_rest(DialoguePose.bone_of(sk, "Head")).basis.inverse() * Vector3(0, 0.03, 0.09)))
+	assert_almost_eq(nose, Vector3(0, 0.03, 0.09), Vector3.ONE * 0.002)
+
+
+## Le 23/12, turbans, bandeaux et casques couvraient les yeux ou flottaient : ils sont mesurés sur le crâne.
+func test_headgear_rests_on_the_skull_above_the_eyes() -> void:
+	for id: String in ["massamba", "deserteur_chef", "lancier_veteran"]:
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		var sk := body.skeleton
+		var head := sk.global_transform * sk.get_bone_global_rest(DialoguePose.bone_of(sk, "Head"))
+		var eyes := body.global_transform.affine_inverse() * head.origin + Vector3(0, 0.066, 0)
+		var lowest := 9.0
+		for holder: Node in sk.get_children():
+			if holder is BoneAttachment3D and (holder as BoneAttachment3D).bone_name.ends_with("Head"):
+				for mesh: MeshInstance3D in holder.find_children("*", "MeshInstance3D", true, false):
+					for v: Vector3 in mesh.mesh.get_faces():
+						var at := body.global_transform.affine_inverse() * (mesh.global_transform * v)
+						if at.z < eyes.z - 0.05 and absf(at.x) < 0.04:
+							lowest = minf(lowest, at.y)
+		assert_between(lowest, eyes.y + 0.008, eyes.y + 0.09, id + " : devant, au-dessus des yeux")

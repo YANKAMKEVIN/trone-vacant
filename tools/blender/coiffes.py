@@ -50,9 +50,19 @@ def gele(m, rng):
 
 
 def cheche(m, rng):
-    """Chèche gris du percepteur, un pan sur la nuque."""
-    _dome("cheche_fond", m, "bure", .11, .15, 1.1)
-    _wound("cheche", m, "bure", 4, .10, .205, 1.08, 1.16, .034, .03)
+    """Chèche gris du percepteur : serré sur la coupole, un tour en travers du front, un pan sur la nuque."""
+    _dome("cheche_fond", m, "bure", .09, .155, 1.04)
+    for k in range(5):
+        z = .10 + .029 * k
+        w = 1.10 * math.sqrt(max(1 - ((z - .09) / .185) ** 2, .1))
+        lean = .010 if k % 2 else -.007
+        pts = [Vector((math.cos(a) * SKULL[0] * w, math.sin(a) * SKULL[1] * w + .02,
+                       z + math.sin(a) * lean + math.cos(a) * lean * .8)) for a in [TAU * i / 30 for i in range(30)]]
+        tube(f"cheche_{k}", [pts], .021 - .0012 * k, m["bure"], closed=True, res=4)
+    # Le tour en travers : il part de la tempe et passe par-dessus les autres.
+    pts = [Vector((math.cos(a) * SKULL[0] * 1.13, math.sin(a) * SKULL[1] * 1.13 + .02, .135 + math.cos(a) * .038 - math.sin(a) * .006))
+           for a in [TAU * i / 30 for i in range(30)]]
+    tube("cheche_travers", [pts], .017, m["bure"], closed=True, res=4)
     verts = []
     for k in range(6):
         for s in (-1, 1):

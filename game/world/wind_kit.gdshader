@@ -2,7 +2,7 @@ shader_type spatial;
 // Matière unique des pièces du vent (Hautes Savanes, tools/blender/jeu_savanes.py) : la couleur et
 // l'occlusion sont dans les sommets ; UV.x = métal, 1 - UV.y = lueur. Le grain de la terre du dépôt est
 // projeté sur ce qui n'est ni métal ni lumière, pour que rien ne soit lisse comme du plastique.
-render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+render_mode specular_schlick_ggx, cull_disabled;
 
 uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
 // Énergie de la province : 1 = les machines vivent, 0 = tout est éteint.

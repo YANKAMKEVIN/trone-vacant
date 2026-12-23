@@ -24,7 +24,12 @@ processeur), Kamé et équipe cachés endormis pendant un combat, pièces au ven
 sur ordinateur. **Bêtes, dans tout le jeu 3D** : douze squelettes refaits dans le bon sens (elles attaquaient à reculons), vrai
 bond d'attaque, recul du coup et chute sur le flanc ([BeastReaction]) au lieu du tremblement et de l'aplatissement. **Visages vivants**
 ([FaceLife], 14 visages HD) : clignements, bouche qui suit les mots, sourcils et lèvres selon l'humeur. Point noir au milieu des
-fronts corrigé (matériau des peaux). Zéro crédit. À juger sur S24 ; reste sans mimique : les personnages sans visage HD.
+fronts corrigé (matériau des peaux). Zéro crédit. À juger sur S24. **Suite (23/12, 15 h)** : le regard suit
+l'interlocuteur ; essai de visage vivant sans visage HD (corps de Kouassi : Massamba…), à valider avant de l'étendre ; coiffes ajustées
+aux crânes (`tools/region/ajuste_coiffes.py` : turban et bandeaux couvraient les yeux) ; cheveux de Kamé éclairés (découpe des
+mèches par `discard` : ALPHA_SCISSOR perdait le soleil près d'une lampe ; `ekondo_leaves` et `banner_sway` l'utilisent encore, à
+vérifier) ; **carte graphique** : le sol de la région ne lit que les matières visibles, image entière -25 à -31 % en rendu logiciel,
+même image, à mesurer sur S24. Question à Kevin : mode « économie » à 30 images/s ? prochaine région ?
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,

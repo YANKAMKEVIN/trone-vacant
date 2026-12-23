@@ -114,5 +114,9 @@ matériau des peaux, coupé quand `visage_vivant` vaut 0). [FaceLife] règle deu
 (`mimique`, `sourire`) et ne calcule rien à plus de 9 m de la caméra. Repères de chaque visage et humeurs :
 `data/personnages/mimiques.json` ; la bouche suit les mots qui s'écrivent ([DialogueStaging]).
 **Nouveau visage HD** : relever ses repères sur la texture `Visage` (test `test_face_life.gd`).
-Limites : la silhouette ne bouge pas (pas de mâchoire qui descend de profil), le regard reste fixe, et les
-personnages sans visage HD (Kouassi, Massamba, soldats, la plupart des villageois) gardent un visage immobile.
+**Regard** : les iris glissent vers l'interlocuteur (`FaceLife.look`), avec de petites saccades.
+**Corps d'un seul tenant** (`"projete": true`, essai sur le corps de Kouassi : Kouassi, Massamba, chef déserteur, vétéran) :
+la peinture du visage est en morceaux dans l'atlas, donc les repères sont donnés en mètres autour de l'os de la tête, et le
+glissement est reporté dans la carte UV par ses pentes (`visage_projete`). Aucun fichier ajouté. Relever les repères : rendu
+de face, squelette au repos. À étendre aux autres corps après accord de Kevin.
+Limite : la silhouette ne bouge pas (pas de mâchoire qui descend de profil).

@@ -127,6 +127,7 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 	_set_voice(FaceLife.of(body.get("frame")) if speaking else null)
 	if _voice != null:
 		_voice.feel(mood)
+		_voice.look(_face(partner) if not partner.is_empty() else Vector3.INF)
 	var pose: DialoguePose = body.get("pose")
 	if pose != null:
 		pose.set_posture(posture if speaking else {}, 1.0)
@@ -141,6 +142,7 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 		var listener := FaceLife.of(_body(partner).get("frame"))
 		if listener != null:
 			listener.feel(str(_moods.get(partner, "")), LISTENING)
+			listener.look(_face(who))
 	var model: CharacterModel = body.get("model")
 	var gesture := str(posture.get("geste", ""))
 	if speaking and model != null and gesture != "" and model.entry.get("clips", {}).has(gesture):
@@ -215,6 +217,7 @@ func _on_finished(_scene_id: String) -> void:
 		var face := FaceLife.of(frame) if is_instance_valid(frame) else null
 		if face != null:
 			face.feel("")
+			face.look(Vector3.INF)
 		var pose: DialoguePose = (bodies[id] as Dictionary).get("pose")
 		if pose != null:
 			pose.release()

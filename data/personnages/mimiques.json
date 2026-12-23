@@ -1,5 +1,5 @@
 {
-  "_doc": "Mimiques des visages HD ([FaceLife], docs/tech/visage.md). `visages` : par fichier de modèle, repères dans la carte UV du nœud Visage : œil (coin gauche, coin droit, milieu, demi-ouverture), hauteur des sourcils, bouche (milieu, demi-largeur, ligne des lèvres, demi-hauteur). `humeurs` : sourcils (-1 à 1), colère (négatif : sourcils en chagrin), sourire (-1 à 1), paupières mi-closes (0 à 1) ; mêmes noms que data/recit/mise_en_scene.json [D].",
+  "_doc": "Mimiques des visages HD ([FaceLife], docs/tech/visage.md). `visages` : par fichier de modèle, repères dans la carte UV du nœud Visage : œil (coin gauche, coin droit, milieu, demi-ouverture), hauteur des sourcils, bouche (milieu, demi-largeur, ligne des lèvres, demi-hauteur). `humeurs` : sourcils (-1 à 1), colère (négatif : sourcils en chagrin), sourire (-1 à 1), paupières mi-closes (0 à 1) ; mêmes noms que data/recit/mise_en_scene.json [D]. `projete` : corps sans visage HD, repères en mètres autour de l'os de la tête au repos (x vers la gauche du personnage, v vers le bas).",
   "portee_m": 9.0, "clignement": {"tous_les_s": [2.4, 5.6], "duree_s": 0.17}, "syllabes_s": 0.15, "ouverture": 0.62,
   "humeurs": {
     "neutre": {"sourcils": 0, "colere": 0, "sourire": 0, "paupieres": 0},
@@ -16,6 +16,7 @@
     "solennel": {"sourcils": -0.1, "colere": 0.2, "sourire": -0.12, "paupieres": 0.14}
   },
   "visages": {
+    "kouassi": {"projete": true, "oeil_g": [-0.044, -0.016, -0.065, 0.0075], "oeil_d": [0.017, 0.045, -0.065, 0.0075], "sourcils": [-0.079, -0.079], "bouche": [-0.001, 0.026, -0.010, 0.009]},
     "abena": {"oeil_g": [0.424, 0.473, 0.528, 0.02], "oeil_d": [0.541, 0.588, 0.526, 0.02], "sourcils": [0.47, 0.47], "bouche": [0.508, 0.046, 0.766, 0.038]},
     "ahou": {"oeil_g": [0.436, 0.478, 0.52, 0.018], "oeil_d": [0.528, 0.568, 0.518, 0.018], "sourcils": [0.477, 0.477], "bouche": [0.504, 0.041, 0.783, 0.036]},
     "alma_adulte": {"oeil_g": [0.404, 0.466, 0.546, 0.025], "oeil_d": [0.541, 0.605, 0.546, 0.025], "sourcils": [0.47, 0.47], "bouche": [0.503, 0.048, 0.681, 0.025]},

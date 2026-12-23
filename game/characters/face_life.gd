@@ -16,6 +16,15 @@ static var _data: Dictionary = {}
 ## Vrai tant que ses mots s'écrivent.
 var talking: bool = false
 var mesh: MeshInstance3D
+var skeleton: Skeleton3D
+## Point regardé (monde) ; [constant Vector3.INF] : personne, les yeux vivent seuls.
+var target: Vector3 = Vector3.INF
+## Vrai pour un corps sans visage HD : ses repères sont en mètres autour de l'os de la tête.
+var projected: bool = false
+var gaze := Vector2.ZERO
+var _head: int = -1
+var _dart := Vector2.ZERO
+var _next_dart: float = 0.0
 ## x : paupières, y : sourcils, z : colère, w : bouche ; et le sourire à part.
 var now := Vector4.ZERO
 var smile: float = 0.0
@@ -38,13 +47,16 @@ static func data() -> Dictionary:
 static func attach(model: Node, path: String) -> FaceLife:
 	var marks: Dictionary = (data().visages as Dictionary).get(
 		path.get_file().get_basename().trim_suffix(ModelVariants.HIGH_SUFFIX), {})
-	var face := model.find_child(SkinLook.FACE_NODE, true, false) as MeshInstance3D
-	if marks.is_empty() or face == null:
+	if marks.is_empty():
+		return null
+	var flat := bool(marks.get("projete", false))
+	var face := _body_of(model) if flat else model.find_child(SkinLook.FACE_NODE, true, false) as MeshInstance3D
+	if face == null:
 		return null
 	var material := face.get_surface_override_material(0) as ShaderMaterial
 	if material == null:
 		return null
-	material.set_shader_parameter("visage_vivant", 1.0)
+	material.set_shader_parameter("visage_vivant", 2.0 if flat else 1.0)
 	material.set_shader_parameter("oeil_g", _vec(marks.oeil_g))
 	material.set_shader_parameter("oeil_d", _vec(marks.oeil_d))
 	material.set_shader_parameter("bouche", _vec(marks.bouche))
@@ -52,6 +64,17 @@ static func attach(model: Node, path: String) -> FaceLife:
 	var life := FaceLife.new()
 	life.name = NODE_NAME
 	life.mesh = face
+	life.projected = flat
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if not skeletons.is_empty():
+		life.skeleton = skeletons[0]
+		life._head = DialoguePose.bone_of(life.skeleton, "Head")
+	if flat:
+		if life._head < 0:
+			life.free()
+			return null
+		# Après l'animation et ses retouches : la peinture doit suivre la tête sans une image de retard.
+		life.skeleton.skeleton_updated.connect(life._follow_head)
 	life._rng.seed = hash(path) + face.get_instance_id()
 	life._next_blink = life._rng.randf_range(0.5, 4.0)
 	face.add_child(life)
@@ -61,6 +84,59 @@ static func attach(model: Node, path: String) -> FaceLife:
 ## Le visage vivant porté par [param frame] ou un de ses enfants ; null sans visage HD.
 static func of(frame: Node) -> FaceLife:
 	return frame.find_child(NODE_NAME, true, false) as FaceLife if frame != null else null
+
+
+## Le maillage qui porte la tête d'un corps d'un seul tenant : le plus fourni.
+static func _body_of(model: Node) -> MeshInstance3D:
+	var best: MeshInstance3D = null
+	for node: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if node.mesh != null and (best == null or node.mesh.get_faces().size() > best.mesh.get_faces().size()):
+			best = node
+	return best
+
+
+## Du monde vers la tête au repos, l'os de la tête à l'origine.
+func head_space() -> Transform3D:
+	var rest := skeleton.get_bone_global_rest(_head)
+	return Transform3D(rest.basis, Vector3.ZERO) \
+		* (skeleton.global_transform * skeleton.get_bone_global_pose(_head)).affine_inverse()
+
+
+func _follow_head() -> void:
+	if not _near:
+		return
+	var t := head_space()
+	for row in 3:
+		var line := Vector4(t.basis.x[row], t.basis.y[row], t.basis.z[row], t.origin[row])
+		mesh.set_instance_shader_parameter(["tete_x", "tete_y", "tete_z"][row], line)
+
+
+## Regarde [param point] (monde) ; [constant Vector3.INF] : plus personne.
+func look(point: Vector3) -> void:
+	target = point
+
+
+## Iris voulus pour un point en [param local] (repère de la tête, +z devant) : nul s'il est derrière.
+static func gaze_to(local: Vector3) -> Vector2:
+	var side := atan2(local.x, local.z)
+	if absf(side) > 1.5:
+		return Vector2.ZERO
+	var up := atan2(local.y, Vector2(local.x, local.z).length())
+	return Vector2(clampf(side / 0.8, -1.0, 1.0) * 0.4, -clampf(up / 0.6, -1.0, 1.0) * 0.32)
+
+
+func _look(delta: float) -> void:
+	_next_dart -= delta
+	if _next_dart <= 0.0:
+		_next_dart = _rng.randf_range(0.6, 2.4)
+		# Face à quelqu'un, l'œil ne fait que frémir ; seul, il jette un regard de côté.
+		var reach := 0.05 if target.is_finite() else 0.2
+		_dart = Vector2(_rng.randf_range(-reach, reach), _rng.randf_range(-reach, reach) * 0.35)
+	var goal := _dart
+	if target.is_finite() and _head >= 0:
+		goal += gaze_to(head_space() * target - Vector3(0, 0.07, 0))
+	gaze = gaze.lerp(goal, clampf(delta * 18.0, 0.0, 1.0))
+	mesh.set_instance_shader_parameter("regard", gaze)
 
 
 ## Prend l'humeur [param mood] (`mise_en_scene.json`), à [param share] de sa force ; "" : visage au repos.
@@ -89,6 +165,8 @@ func _process(delta: float) -> void:
 func rest() -> void:
 	now = Vector4.ZERO
 	smile = 0.0
+	gaze = Vector2.ZERO
+	mesh.set_instance_shader_parameter("regard", gaze)
 	_blink = -1.0
 	mesh.set_instance_shader_parameter("mimique", now)
 	mesh.set_instance_shader_parameter("sourire", smile)
@@ -96,6 +174,7 @@ func rest() -> void:
 
 func advance(delta: float) -> void:
 	_clock += delta
+	_look(delta)
 	var ease_ := clampf(delta * EASE, 0.0, 1.0)
 	var lids := maxf(float(_mood.get("paupieres", 0.0)), _blinking(delta))
 	now.x = lids if lids > now.x else move_toward(now.x, lids, delta * 9.0)

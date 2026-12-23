@@ -45,7 +45,10 @@ static func wear(body: CharacterModel, pieces: Array) -> void:
 		holder.add_child(piece)
 		var frame := _relative(body.skeleton, body) * body.skeleton.get_bone_global_rest(bone)
 		var shift: Array = spec.get("decalage", [0, 0, 0])
-		var turn := Basis(Vector3.UP, PI).scaled(Vector3.ONE * float(spec.get("taille", 1.0)))
+		# Un nombre, ou trois (largeur, hauteur, avant-arrière) pour épouser un crâne (ajuste_coiffes.py).
+		var size: Variant = spec.get("taille", 1.0)
+		var turn := Basis(Vector3.UP, PI).scaled(Vector3(size[0], size[1], size[2]) if size is Array
+			else Vector3.ONE * float(size))
 		piece.transform = frame.affine_inverse() \
 			* Transform3D(turn, frame.origin + Vector3(shift[0], shift[1], shift[2]))
 		for mesh: MeshInstance3D in piece.find_children("*", "MeshInstance3D", true, false):

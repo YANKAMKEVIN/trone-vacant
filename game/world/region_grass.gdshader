@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley;
+render_mode cull_disabled, specular_disabled;
 // Hautes herbes et mil d'une région ([RegionGrass]) : le vent passe en vagues sur la plaine, les brins
 // s'écartent devant le héros, et la touffe rentre dans le sol au bord de la portée au lieu d'apparaître.
 // Rouge des sommets : du pied (0) à la pointe (1).

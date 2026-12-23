@@ -59,6 +59,8 @@ uniform float vue_masque : hint_range(0.0, 1.0) = 0.0;
 
 #ifndef CARTES
 #include "res://game/characters/face_warp.gdshaderinc"
+#else
+const float visage_vivant = 0.0;
 #endif
 
 varying float v_peau;
@@ -106,12 +108,24 @@ void fragment() {
 	vec2 lu = UV;
 	float trou = 0.0;
 #ifndef CARTES
-	if (visage_vivant > 0.5) {
+	if (visage_vivant > 1.5) {
+		lu = visage_projete(UV, v_monde, trou);
+	} else if (visage_vivant > 0.5) {
 		lu = visage(UV, trou);
 	}
 #endif
-	vec3 base = texture(albedo_texture, lu).rgb;
-	vec2 masque = texture(masque_peau, lu).rg;
+	vec3 base;
+	vec2 masque;
+	if (visage_vivant > 0.5) {
+		// Pentes de la carte d'origine : une peinture qui glisse ne doit pas changer de finesse.
+		vec2 pente_x = dFdx(UV);
+		vec2 pente_y = dFdy(UV);
+		base = textureGrad(albedo_texture, lu, pente_x, pente_y).rgb;
+		masque = textureGrad(masque_peau, lu, pente_x, pente_y).rg;
+	} else {
+		base = texture(albedo_texture, UV).rgb;
+		masque = texture(masque_peau, UV).rg;
+	}
 	float peau = masque.r;
 	float cheveux = masque.g * (1.0 - peau);
 	v_peau = peau;
@@ -123,8 +137,11 @@ void fragment() {
 	vec3 corrigee = clamp(teinte_cible * rapport, 0.0, 1.0);
 	ALBEDO = mix(base, corrigee, peau * correction);
 #ifdef CARTES
-	ALPHA = texture(albedo_texture, UV).a;
-	ALPHA_SCISSOR_THRESHOLD = cartes_seuil;
+	// `discard` et non ALPHA_SCISSOR : avec lui, dès qu'une lampe était proche, les mèches perdaient toute la
+	// lumière du soleil (cheveux de Kamé noirs, 23 décembre 2026).
+	if (texture(albedo_texture, UV).a < cartes_seuil) {
+		discard;
+	}
 #endif
 	// Cheveux : plus profonds et plus riches que la texture, jamais grisés.
 	vec3 riche = mix(vec3(luminance(base)), base, cheveux_saturation) * cheveux_clarte;
