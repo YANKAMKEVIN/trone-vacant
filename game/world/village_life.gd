@@ -91,6 +91,11 @@ func choose(hero: Vector2) -> void:
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a.at as Vector2).distance_squared_to(hero) < (b.at as Vector2).distance_squared_to(hero))
 	near = near.slice(0, int(CROWD[tier]))
+	# Une cérémonie dispose déjà de ses témoins : les travailleurs du décor cèdent la place
+	# avant l'ouverture filmée, sans faire disparaître les acteurs qui prennent la parole.
+	var yield_when := str(spec.get("cede_la_place_si", ""))
+	if not yield_when.is_empty() and StoryScene.holds(yield_when, place.state.flags):
+		near.clear()
 	for person in people:
 		var shown := person in near
 		var body := person.body as Node3D

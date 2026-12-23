@@ -333,7 +333,7 @@
      "corps": "enfant_place",
      "de": [
       7.8,
-      7.5
+      11
      ],
      "orientation_deg": 100
     },
@@ -341,15 +341,15 @@
      "corps": "porteuse",
      "de": [
       8.4,
-      5.0
+      12.4
      ],
      "orientation_deg": 115
     },
     {
      "corps": "jeune_kelenga",
      "de": [
-      8.6,
-      8.8
+      9,
+      13.8
      ],
      "orientation_deg": 90
     }

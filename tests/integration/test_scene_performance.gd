@@ -139,3 +139,15 @@ func test_the_wounded_hands_stay_in_front_of_the_body_instead_of_behind_his_back
 	assert_lt((pose.last_hands.Left as Vector3).z, -0.1, "main gauche ramenée devant le buste")
 	assert_lt((pose.last_hands.Right as Vector3).z, -0.1, "main droite devant la jambe d’appui")
 	assert_gt((pose.last_hands.Left as Vector3).y, (pose.last_hands.Right as Vector3).y, "buste et appui ont deux hauteurs distinctes")
+
+
+func test_the_ceremony_keeps_its_cast_without_workers_crossing_the_portraits() -> void:
+	var place := await _place("chapitre5_retour")
+	place.life.choose(Vector2(2, 7.5))
+	assert_true(place.story.cast.shows("assiatou"))
+	assert_true(place.story.cast.shows("issa"))
+	assert_eq(place.life.people.filter(func(p: Dictionary) -> bool: return p.body.visible).size(), 0)
+	place.state.flags["ch5.etape"] = "fin"
+	place.life.choose(Vector2(2, 7.5))
+	assert_gt(place.life.people.filter(func(p: Dictionary) -> bool: return p.body.visible).size(), 0,
+		"la vie ambiante reprend après la cérémonie")

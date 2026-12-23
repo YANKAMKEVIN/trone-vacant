@@ -1,5 +1,6 @@
 {
  "_doc": "Vie des Hautes Savanes ([VillageLife]). habitants : corps (modeles.json), position ou trajet [[x, z, arrêt en s], …], orientation_deg (0 = vers −z), geste (gestes_habitants.json), moments, suit (un enfant court derrière le héros), si (condition de récit). troupeaux : zébus au pâturage le jour, à l'enclos la nuit. voiliers : perchoirs [x, hauteur, z]. sons : audio.json, posés dans le lieu. Valeurs [D].",
+ "cede_la_place_si": "ch5.etape=serment",
  "habitants": [
   {
    "id": "vendeuse_mil",
