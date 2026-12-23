@@ -53,3 +53,16 @@ func test_three_tactical_plates_fit_the_training_band() -> void:
 			assert_true(bounds.encloses(rects[i]))
 			for j in range(i):
 				assert_false(rects[i].intersects(rects[j]))
+
+
+## Le 23/12, chercher une place à chaque image coûtait la moitié d'un combat : une plaque libre reste où
+## elle est, et seule une plaque gênée cherche la place la plus proche.
+func test_a_free_plate_stays_put_and_a_blocked_one_takes_the_nearest_place() -> void:
+	var bounds := Rect2(0, 100, 1920, 600)
+	var anchors: Array[Vector2] = [Vector2(400, 400), Vector2(1200, 400), Vector2(420, 410)]
+	var sizes: Array[Vector2] = [Vector2(200, 100), Vector2(200, 100), Vector2(200, 100)]
+	var rects := PlateLayout.arrange(anchors, sizes, bounds, 16)
+	assert_eq(rects[0].position, Vector2(300, 300))
+	assert_eq(rects[1].position, Vector2(1100, 300))
+	assert_false(rects[2].grow(15).intersects(rects[0]))
+	assert_lt(rects[2].position.distance_to(Vector2(320, 310)), 240.0)

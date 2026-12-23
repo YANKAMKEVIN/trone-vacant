@@ -285,12 +285,24 @@ func _set_exploring(on: bool) -> void:
 	player.visible = on
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(on)
+	_rest_doubles(not on)
 	_set_story_texts(on)
 	_set_combat_fog(on)
 	if place.stick != null and place.stick.get_parent() is CanvasLayer:
 		(place.stick.get_parent() as CanvasLayer).visible = on
 	if on and place.camera_rig != null and place.camera_rig.camera != null:
 		place.camera_rig.camera.current = true
+
+
+## Le Kamé et l'équipe de l'exploration, cachés par ceux du combat : leurs squelettes ne s'animent plus.
+func _rest_doubles(resting: bool) -> void:
+	var bodies: Array[Node] = [place.player.model]
+	if place.followers != null:
+		for f: Dictionary in place.followers.followers:
+			bodies.append(f.body)
+	for body in bodies:
+		if body != null and is_instance_valid(body):
+			body.process_mode = Node.PROCESS_MODE_DISABLED if resting else Node.PROCESS_MODE_INHERIT
 
 
 ## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent

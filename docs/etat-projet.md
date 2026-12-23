@@ -19,6 +19,10 @@ sauf les 30 m avant la porte du village (**52 à 55**, processeur et carte graph
 c'est son rythme, pas une surcharge. Changement d'heure : terrain, montagnes et gestes repris d'une construction à l'autre
 ([BuiltMeshes], [CombatClips]), gel de 2,5 s → moins de 1 s. Ensuite allégé, à remesurer : habitants animés selon leur distance
 ([CrowdPace]), herbes sans matrice inverse et touffes fines au loin. Chauffe : 38,4 → 41,6 °C en 3 min 20, alerte 2 (modérée).
+**Suite sans téléphone (23/12 après-midi)** : placement des plaques d'ennemis 28 fois plus rapide (il coûtait la moitié d'un combat au
+processeur), Kamé et équipe cachés endormis pendant un combat, pièces au vent endormies au loin : image de combat 2,3 → 1,15 ms
+sur ordinateur. **Bêtes, dans tout le jeu 3D** : douze squelettes refaits dans le bon sens (elles attaquaient à reculons), vrai
+bond d'attaque, recul du coup et chute sur le flanc ([BeastReaction]) au lieu du tremblement et de l'aplatissement.
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,

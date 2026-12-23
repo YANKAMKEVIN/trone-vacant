@@ -108,3 +108,16 @@ func test_far_grass_has_fewer_blades() -> void:
 					assert_eq(thin, field._away(key, centre) > RegionGrass.THIN, "case %s" % key)
 	assert_eq(seen.size(), 2, "des touffes fines au loin, pleines de près")
 	place.free()
+
+
+func test_the_hidden_party_rests_during_a_fight() -> void:
+	var place := _place()
+	await wait_physics_frames(2)
+	var field := place.get_node("Rencontres") as EncounterField
+	field._set_exploring(false)
+	assert_false(place.player.model.can_process(), "le Kamé caché ne s'anime plus")
+	for f: Dictionary in place.followers.followers:
+		assert_false((f.body as Node).can_process(), str(f.figure))
+	field._set_exploring(true)
+	assert_true(place.player.model.can_process())
+	place.free()

@@ -15,6 +15,11 @@ var floating: Node3D
 var reach: float = REACH
 var _phase: float = 0.0
 var _time: float = 0.0
+## Images entre deux coups d'œil à la distance : une centaine de pièces, presque toutes trop loin [D].
+const LOOK: int = 24
+## Décalé d'une pièce à l'autre au premier passage, pour ne pas regarder toutes ensemble.
+var _wait: int = 0
+var _near: bool = false
 
 
 func setup(model: Node3D, seed_value: int) -> void:
@@ -31,15 +36,22 @@ func setup(model: Node3D, seed_value: int) -> void:
 
 
 func _process(delta: float) -> void:
-	var camera := get_viewport().get_camera_3d()
-	var body := get_parent() as Node3D
-	if camera == null or body == null or Settings.values.switch("mouvements_reduits"):
-		return
-	if camera.global_position.distance_to(body.global_position) > reach:
+	_wait -= 1
+	if _wait < 0:
+		_wait = LOOK + get_index() % 7
+		_near = _in_reach()
+	if not _near:
 		return
 	# Sans cristaux, les machines tournent à peine.
 	_time += delta * maxf(0.08, KitWind.energy)
 	advance(_time)
+
+
+func _in_reach() -> bool:
+	var camera := get_viewport().get_camera_3d()
+	var body := get_parent() as Node3D
+	return camera != null and body != null and not Settings.values.switch("mouvements_reduits") \
+		and camera.global_position.distance_to(body.global_position) <= reach
 
 
 ## Pose la pièce à l'instant [param time] (s).

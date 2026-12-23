@@ -295,14 +295,29 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 		var source := figure(source_uid)
 		reaction.play(source.global_position if source != null else Vector3.INF,
 			strong, speed, reduced_motion)
+		return
+	var beast := beast_of(f)
+	if beast != null:
+		var from := figure(source_uid)
+		beast.hit(from.global_position if from != null else Vector3.INF, strong, speed, reduced_motion)
 	else:
 		BattleHitReaction.legacy(self, uid, f, strong)
-		_flash(f, 0.09)
+	_flash(f, 0.09)
+
+
+## Réaction d'une bête à squelette maison ; null pour un humain, un essaim, un objet ou la 2D.
+func beast_of(f: Node3D) -> BeastReaction:
+	return BeastReaction.of(f) if f != null and not self is BattleStage2D else null
 
 
 func play_fall(uid: String) -> void:
 	var f := figure(uid)
-	if f != null and play_clip(uid, "chute") < 0.0:
+	if f == null or play_clip(uid, "chute") >= 0.0:
+		return
+	var beast := beast_of(f)
+	if beast != null:
+		beast.drop(speed)
+	else:
 		create_tween().tween_property(f, "scale", Vector3(1, 0.15, 1), 0.35 / speed)
 
 
@@ -311,6 +326,8 @@ func play_rise(uid: String) -> void:
 	if f != null:
 		f.visible = true
 		BattleHitReaction.stop(f)
+		if beast_of(f) != null:
+			beast_of(f).stand()
 		create_tween().tween_property(f, "scale", Vector3.ONE, 0.3 / speed)
 
 
@@ -319,6 +336,8 @@ func set_present(uid: String, present: bool) -> void:
 	if f != null:
 		f.visible = present
 		BattleHitReaction.stop(f, not present)
+		if present and beast_of(f) != null:
+			beast_of(f).stand()
 		f.scale = Vector3.ONE
 
 
