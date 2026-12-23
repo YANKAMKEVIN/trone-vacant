@@ -7,7 +7,7 @@
     8
   ],
   "yaw": 0.0,
-  "moment": "jour",
+  "moment": "nuit",
   "flags": {
     "prologue.fini": true,
     "chapitre1.fini": true,
@@ -50,7 +50,6 @@
     "recit.ch5_07_conseil": true,
     "recit.ch5_08_nuit": true,
     "recit.ch5_11_massamba": true,
-    "region.savanes.rallume": true,
     "quete.puits": "finie",
     "allegeance.hautes_savanes.anciens": 35,
     "allegeance.hautes_savanes.jeunes": 35

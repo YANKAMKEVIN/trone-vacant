@@ -94,3 +94,9 @@ Audit natif `51422084234`, commit **91b220fc** : réussi, **41 captures**, 691,8
 La revue montre un autre défaut : bouche/menton parfois masqués par le panneau en gros plan. Distance de ces plans passée de 0,95 à 1,20 m et visage remonté dans l'image (cadrage 0,12 → 0,35). Les plans rapprochés et larges restent identiques. Vérification des caméras, inserts et dialogues : **34 tests / 148 assertions**, réussis, avec contrôle du menton et de la bouche au-dessus de la bande basse. Le rendu suivant doit confirmer ce résultat dans les portraits réels.
 
 Passage élargi avant ce dernier cadrage : **120 tests / 6342 assertions**, tous réussis ; puis 19 tests / 156 assertions pour la présence et la disparition de la garde de l'escalier. Contrôles de données, traductions, budgets, taille et personnages réussis. Les avertissements de fermeture sont suivis séparément du résultat fonctionnel.
+
+## Relecture du retour : interlocuteurs et fidélité du banc
+
+Le départ ciblé de retour a réussi (15 captures natives au commit 3c1d3a77), mais son état construit était de jour et déjà rallumé : ces images valident les présences, pas le réveil nocturne. Le départ est corrigé pour la nuit et sans le drapeau de réveil acquis ; les deux parcours complets passent toujours par le véritable voyage depuis le toit.
+
+Autre défaut vu : Kamé répondait à Koffi en regardant Assiatou, car le choix d'interlocuteur relisait le premier personnage du dictionnaire qui lui avait parlé. La mémoire est maintenant mise à jour dans les deux sens à chaque échange ; une réponse suit le dernier interlocuteur, sauf cible explicite. Un test à trois corps vérifie le cas et la direction du regard.

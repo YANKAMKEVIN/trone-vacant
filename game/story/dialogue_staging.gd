@@ -92,15 +92,15 @@ func _on_line(step: Dictionary) -> void:
 	_film(who, partner, move, str(step.get("objet", "")))
 	if not partner.is_empty() and who == speaker:
 		_last_other[who] = partner
+		_last_other[partner] = who
 
 
 ## Interlocuteur de [param speaker] : le dernier qui lui a parlé, sinon le héros, sinon le
 ## personnage visible le plus proche.
 func _partner_for(speaker: String) -> String:
 	var hero := place.player.hero
-	for id: String in _last_other:
-		if _last_other[id] == speaker and id != speaker and not _body(id).is_empty():
-			return id
+	# Mémorisé dans les deux sens : on répond au dernier qui nous a parlé,
+	# pas au premier acteur rencontré dans l'ordre d'insertion du dictionnaire.
 	if _last_other.has(speaker) and not _body(str(_last_other[speaker])).is_empty():
 		return str(_last_other[speaker])
 	if speaker != hero and not _body(hero).is_empty():
