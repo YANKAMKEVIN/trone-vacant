@@ -26,7 +26,8 @@ var _extras: Array[Dictionary] = []
 static func of(target: Place, scene_id: String) -> Dictionary:
 	if RegionStory.of(target.layout.id).is_empty() and not RegionStory.active(target.state.flags):
 		return {}
-	return (DataFile.load_dict(PATH).scenes as Dictionary).get(scene_id, {})
+	var found: Dictionary = (DataFile.load_dict(PATH).scenes as Dictionary).get(scene_id, {})
+	return found if StoryScene.holds(str(found.get("si", "")), target.state.flags) else {}
 
 
 ## Lance l'ouverture ; faux s'il n'y a rien à filmer (la scène commence aussitôt).

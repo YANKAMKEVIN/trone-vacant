@@ -151,3 +151,10 @@ func test_the_ceremony_keeps_its_cast_without_workers_crossing_the_portraits() -
 	place.life.choose(Vector2(2, 7.5))
 	assert_gt(place.life.people.filter(func(p: Dictionary) -> bool: return p.body.visible).size(), 0,
 		"la vie ambiante reprend après la cérémonie")
+
+
+func test_resuming_after_the_victory_does_not_replay_the_guards_arrival() -> void:
+	var place := await _place("chapitre5_epilogue", true)
+	assert_true(SceneOpening.of(place, "ch5_11_massamba").is_empty(), "aucun faux retour des gardes après victoire")
+	place.state.flags.erase("combat.massamba")
+	assert_false(SceneOpening.of(place, "ch5_11_massamba").is_empty(), "le vrai défi conserve son ouverture")
