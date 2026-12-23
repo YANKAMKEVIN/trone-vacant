@@ -18,7 +18,9 @@ func run(tree_: SceneTree) -> void:
 	for pair in args.slice(4):
 		var key := pair.get_slice("=", 0)
 		var value := pair.get_slice("=", 1)
-		if key == "moment":
+		if key == "lieu":
+			state.place = value
+		elif key == "moment":
 			state.moment = value
 		else:
 			state.flags[key] = value if not value.is_valid_int() and value != "true" else (true if value == "true" else value.to_int())

@@ -2,9 +2,9 @@ class_name FarMesa
 extends RefCounted
 ## Tables rocheuses du lointain ([FarPlain]) : massifs marqués `mesa` dans `data/lointain/<région>.json`.
 ## Un éboulis raviné, deux falaises cannelées séparées par une vire, un sommet plat. Bancs de roche peints
-## dans les sommets, facettes franches : un seul maillage pour toutes les tables, un appel de dessin.
+## dans les sommets, facettes franches (moins nombreuses sur un téléphone modeste) : un seul maillage pour toutes les tables, un appel de dessin.
 
-const SECTORS: int = 72
+const SECTORS := {"haut": 72, "moyen": 48, "bas": 12}
 ## Profil, du pied au sommet : [rayon, hauteur (parts du massif), cannelures, matière].
 ## Matière : 0 éboulis herbeux, 1 éboulis nu, 2 à 5 bancs de roche, 6 dessus.
 const PROFILE: Array = [
@@ -38,13 +38,14 @@ static func _tones(spec: Dictionary) -> Array[Color]:
 
 
 static func _add(tool: SurfaceTool, far: Dictionary, massif: Dictionary, tones: Array[Color]) -> void:
+	var sectors := int(SECTORS.get(Graphics.tier, SECTORS.moyen))
 	var centre := FarLayout.to_local(far, Vector2(massif.centre[0], massif.centre[1]))
 	var seed := hash(str(massif.id)) % 1000
 	var rings: Array[PackedVector3Array] = []
 	for level: Array in PROFILE:
 		var ring := PackedVector3Array()
-		for s in SECTORS:
-			var turn := TAU * s / SECTORS
+		for s in sectors:
+			var turn := TAU * s / sectors
 			var reach := float(massif.rayon) * float(level[0]) * _edge(turn, seed) * (1.0 + float(level[2]) * _flute(turn, seed))
 			var at := centre + Vector2.from_angle(turn) * reach
 			# Le pied se perd dans la plaine ; plus haut, les bancs ondulent à peine.
@@ -56,8 +57,8 @@ static func _add(tool: SurfaceTool, far: Dictionary, massif: Dictionary, tones: 
 		rings.append(ring)
 	for k in rings.size() - 1:
 		var tone := tones[int(PROFILE[k + 1][3])]
-		for s in SECTORS:
-			var n := (s + 1) % SECTORS
+		for s in sectors:
+			var n := (s + 1) % sectors
 			var worn := (tone * (0.93 + 0.14 * fposmod(sin(s * 12.9 + k * 4.1 + seed) * 43.7, 1.0))).srgb_to_linear()
 			worn.a = 1.0
 			tool.set_color(worn)
@@ -66,8 +67,8 @@ static func _add(tool: SurfaceTool, far: Dictionary, massif: Dictionary, tones: 
 	tool.set_color(tones[6].srgb_to_linear())
 	var top := rings[-1]
 	var middle := Vector3(centre.x, top[0].y, centre.y)
-	for s in SECTORS:
-		for p: Vector3 in [top[s], middle, top[(s + 1) % SECTORS]]:
+	for s in sectors:
+		for p: Vector3 in [top[s], middle, top[(s + 1) % sectors]]:
 			tool.add_vertex(p)
 
 

@@ -24,6 +24,7 @@ import maisons_vent
 import nature_savanes as nature
 import pieces
 import savanes
+import toit_tour
 import vent
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/decor/savanes")
@@ -179,6 +180,9 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
             me.materials.append(mat)
             ob = bpy.data.objects.new(f"{node}_{kind}", me)
             bpy.context.collection.objects.link(ob)
+            if level == "loin" and len(faces) > 6000:  # la citadelle vue de cent mètres : la moitié des facettes suffit
+                thin = ob.modifiers.new("Alleger", "DECIMATE")
+                thin.ratio = .5
             root.setdefault(node, []).append(ob)
             total += len(faces)
         hold = bpy.data.objects.new("flotte", None)
@@ -198,7 +202,7 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
         os.makedirs(OUT, exist_ok=True)
         path = os.path.abspath(os.path.join(OUT, f"{name}{suffix}.glb"))
         bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_materials="PLACEHOLDER",
-                                  export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_animations=False)
+                                  export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_animations=False, export_apply=True)
         alleger_glb.slim(path)
         print("PIECE", name + suffix, "triangles", total, "nœuds", len(groups), "Ko", os.path.getsize(path) // 1024)
 
@@ -217,6 +221,7 @@ PIECES = {
     "jarres": (maisons_vent.jars, 5, ("rien",)),
     "banc_conseil": (maisons_vent.bench, 5, ("rien",)),
     "arbre_palabre": (maisons_vent.council_tree, 5, ("rien",)),
+    "toit_vent": (toit_tour.rooftop, 6, ("rien",), False),
     "tour_voiles": (lambda m, rng: vent.tower(m, (0, 0, 0), 15.0), 5, ("rien",)),
     "lampe_vent": (lambda m, rng: vent.lamp("lampe", (0, 0, 0), m), 3, ("lampe_cristal", "lampe_cercle")),
     "porte_vent": (lieux_vent.gate, 4, ("porte_coeur",)),

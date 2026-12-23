@@ -10,6 +10,11 @@ Plan en six lots (vers 19/20) enchaînés sans crédit à la demande de Kevin ; 
 par le Tribut puis rallumé par une vague la nuit du serment, 15 trouvailles, 14 répliques de route ; 5 huit personnages par
 retouche et accessoires ; 6 couches musicales, foulées selon le sol, vibrations. Bots `chapitre5_region` et
 `chapitre5_region_vent` réussis (CI : « Bot (région des Savanes) »).
+**Passe « de 12 à 19 » (23/12, sans crédit)** : quatre sortes de maisons, arbre à palabres et son banc, atelier, mobilier ; terre
+calmée, village foulé ; tables rocheuses modelées ; village 541 → 428 appels de dessin au haut ; déserteurs et lanciers
+tous différents ; ouvertures filmées (Tribut, feu, camp, épreuve, conseil, toit, serment), émotions des répliques ; toit
+de la tour modelé, Massamba a sa silhouette, sa musique et une attaque en cinq temps (`vent_vole`, mêmes dégâts que
+`taillade` ; vaut aussi pour le jeu normal et la 2D). S24 (col, haut, avant cette passe) : 17,5 ms au 95e centile.
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,

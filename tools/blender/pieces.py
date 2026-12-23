@@ -307,5 +307,6 @@ def palette():
         "robe": painted("robe", "8a5a38", "c08a5a", 0.85, 2.2, 0.3, 40),
         "corne": painted("corne", "5a4a3c", "cdbb9c", 0.5, 3, 0.2, 30),
         "bure": painted("bure", "5d5238", "8f8058", 0.95, 4, 0.4, 90),
+        "garance": painted("garance", "6a1f1a", "a5392c", .85, 8),
         "etoffe": painted("etoffe", "5a2a6e", "8a4aa0", 0.85, 6, 0.3, 90),
     }

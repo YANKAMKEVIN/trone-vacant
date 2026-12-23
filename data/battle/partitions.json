@@ -2,6 +2,13 @@
   "_doc": "Partitions des coups ennemis (voie A, lot A3, d'après Expedition 33) : une technique ennemie se joue en plusieurs temps. coup : se pare ou s'esquive ; sol : onde au sol, ne se passe qu'en sautant (SAUTER) ; feinte : élan qui ne frappe pas (toucher pendant la feinte compte trop tôt pour le coup suivant). Les dégâts de la technique se partagent entre ses temps qui frappent : sans défense, le coup fait autant qu'avant (équilibre gardé). La contre-attaque vient si chaque coup est paré parfaitement et chaque coup au sol sauté. Une technique absente : un seul coup. Partitions [D]. pause_s : temps entre deux temps ; feinte_s : durée d'une feinte ; focale : la caméra resserre son champ (×champ) avant_s secondes avant chaque impact défendable ; ralenti : bref ralenti après une défense réussie (le cercle n'est jamais faussé : le ralenti vient après le jugement).",
   "pause_s": 0.35,
   "techniques": {
+    "vent_vole": [
+      {"geste": "coup"},
+      {"geste": "coup"},
+      {"geste": "feinte"},
+      {"geste": "sol"},
+      {"geste": "coup"}
+    ],
     "taillade": [
       {
         "geste": "coup"

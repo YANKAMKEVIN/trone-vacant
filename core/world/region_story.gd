@@ -25,6 +25,11 @@ static func of(place: String) -> Dictionary:
 	return {}
 
 
+## Vrai si la partie joue un chapitre dans une région.
+static func active(flags: Dictionary) -> bool:
+	return all().any(func(story: Dictionary) -> bool: return StoryScene.holds(str(story.drapeau), flags))
+
+
 ## Étape de voyage [param step], menée dans la région si la partie s'y joue. Clé `a_pied` : le héros est déjà
 ## dans la région [param place] et l'heure ne change pas ; il marche, sans écran noir.
 static func redirect(step: Dictionary, flags: Dictionary, place := "", moment := "") -> Dictionary:

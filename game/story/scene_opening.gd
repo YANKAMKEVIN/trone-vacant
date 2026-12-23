@@ -22,16 +22,16 @@ var _clock: float = 0.0
 var _extras: Array[Dictionary] = []
 
 
-## Mise en scène de [param scene_id] dans [param place_id], ou {}.
-static func of(place_id: String, scene_id: String) -> Dictionary:
-	if RegionStory.of(place_id).is_empty():
+## Mise en scène de [param scene_id] dans [param target], ou {} hors d'une partie jouée dans une région.
+static func of(target: Place, scene_id: String) -> Dictionary:
+	if RegionStory.of(target.layout.id).is_empty() and not RegionStory.active(target.state.flags):
 		return {}
 	return (DataFile.load_dict(PATH).scenes as Dictionary).get(scene_id, {})
 
 
 ## Lance l'ouverture ; faux s'il n'y a rien à filmer (la scène commence aussitôt).
 static func play(target: Place, scene_id: String, then: Callable) -> bool:
-	var found := of(target.layout.id, scene_id)
+	var found := of(target, scene_id)
 	if found.is_empty() or not target.shots_enabled:
 		return false
 	var opening := SceneOpening.new()
@@ -55,6 +55,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	if field != null and field.busy:  # au combat, les vrais adversaires prennent la place des figurants
+		for extra in _extras:
+			(extra.body as Node3D).queue_free()
+		_extras.clear()
 	for extra in _extras:
 		_move(extra, delta)
 	if _shot < 0:

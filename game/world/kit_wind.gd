@@ -20,12 +20,12 @@ const TYPES: PackedStringArray = ["case_fleur", "grenier_vent", "tour_voiles", "
 	"enceinte_vent", "etal_grains", "etal_tissus", "puits_vent", "pont_vent", "grand_grenier",
 	"acacia", "acacia_b", "acacia_c", "baobab", "tour_guet", "tente", "pierre_rois", "four_vent", "chaos_roche",
 	"bouche_caves", "case_jumelle", "maison_terrasse", "longue_maison", "atelier_vent", "sechoir", "charrette",
-	"jarres", "banc_conseil", "arbre_palabre"]
+	"jarres", "banc_conseil", "arbre_palabre", "toit_vent"]
 ## Maisons : une porte éclairée le soir ([VillageGlow]).
 const HOUSES: PackedStringArray = ["case_fleur", "case_jumelle", "maison_terrasse", "longue_maison"]
 ## Objets sans ombre de contact ni cailloux au pied ([FootingDetail]).
 const LIGHT: PackedStringArray = ["lampe_vent", "porte_vent", "enceinte_vent", "pont_vent", "grand_grenier",
-	"acacia", "acacia_b", "acacia_c", "baobab", "bouche_caves", "sechoir", "charrette", "banc_conseil", "arbre_palabre"]
+	"acacia", "acacia_b", "acacia_c", "baobab", "bouche_caves", "sechoir", "charrette", "banc_conseil", "arbre_palabre", "toit_vent"]
 ## Trop minces pour une ombre utile : celle peinte dans le sol suffit.
 const NO_SHADOW: PackedStringArray = ["lampe_vent", "jarres", "banc_conseil"]
 ## Repères : leurs parties mobiles se voient et bougent de loin (m) [D].
@@ -63,6 +63,8 @@ const SHAPES := {
 	"jarres": {"largeur": 2.6, "boites": [[-0.1, 0, 0, 2.4, 0.9, 1.0]]},
 	"banc_conseil": {"largeur": 8.1},
 	"arbre_palabre": {"largeur": 12.0, "rayon": 1.7, "hauteur": 6.0},
+	"toit_vent": {"largeur": 24.0, "boites": [[0, 0, -11.6, 22, 1.2, 0.5], [-7.5, 0, 11.6, 8.6, 1.2, 0.5], [7.5, 0, 11.6, 8.6, 1.2, 0.5],
+		[-11.6, 0, 0, 0.5, 1.2, 22], [11.6, 0, 0, 0.5, 1.2, 22], [0, 0, -8.6, 12.5, 3, 4.6]]},
 	"tour_guet": {"largeur": 3.8, "rayon": 1.75, "hauteur": 9.0},
 	"tente": {"largeur": 3.4, "boites": [[0, 0, 0, 2.6, 1.7, 3.6]]},
 	"pierre_rois": {"largeur": 1.9, "rayon": 0.9, "hauteur": 4.0},

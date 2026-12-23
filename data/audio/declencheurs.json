@@ -65,6 +65,7 @@
         "ch14_essomba_exil": {
           "phases": "duel_essomba"
         },
+        "ch5_massamba": {"musique": "boss_siege"},
         "ch14_modou": {
           "musique": "boss_siege"
         },

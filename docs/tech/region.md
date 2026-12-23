@@ -57,6 +57,14 @@ heure, on marche (clé `a_pied`) : l'écran noir ne reste que pour la nuit qui p
 camp) et l'ouest (falaises) se jouent dans l'ordre voulu ; le Grand Grenier se prend par la porte, les caves ou la
 lucarne au bout de la corde. Le guet suit l'histoire ([method EncounterField.follow_story]).
 
+**Ouvertures filmées** : [SceneOpening] (`data/regions/savanes_mises_en_scene.json`) joue quelques plans sans un mot
+avant la première réplique, avec des figurants ; un toucher passe, un robot n'en voit rien. Relire une scène :
+`capture_recit.gd -- <étiquette> <x> <z> <scène | combat:groupe> moment=… ch5.etape=…`. Ceux qui parlent sont posés par
+`CROWD` (`recit_savanes.py`), champ `corps` : le corps qui prête sa silhouette à celui qui parle.
+
+**Ennemis variés** : `figures` dans `combattants.json` (un corps par exemplaire, [method BattleFigure.pick]).
+**Tables rocheuses du lointain** : [FarMesa], massifs marqués `mesa`. **Ombres comptées** : [method KitWind.thrifty_shadows].
+
 **Cristaux** : [RegionEnergy] baisse lumière et machines à 12 % dès l'arrivée du Tribut ; après la tour, une vague
 part du grand arbre et rallume le pays en 11 s. **Musique** : [RegionScore], trois couches accordées sur les deux
 musiques de la région (`tools/audio/synth_region.py` : village, danger, réveil) ; foulées selon la matière du sol,
