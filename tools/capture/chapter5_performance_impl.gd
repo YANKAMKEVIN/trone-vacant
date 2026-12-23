@@ -1,0 +1,62 @@
+extends RefCounted
+## Les corps, lumières et prises du jeu, à vitesse ×1. État construit ; pas un parcours joueur.
+
+var tree: SceneTree
+var timeline: Array[Dictionary] = []
+
+
+func run(target: SceneTree) -> void:
+	tree = target
+	Engine.set_meta("qa", true)
+	I18n.set_language("fr")
+	Settings.values.set_switch("mouvements_reduits", false)
+	for arg in OS.get_cmdline_user_args():
+		if arg == "--bot=chapitre5_massamba":
+			await _route()
+			return
+	for pair in [["chapitre5_epilogue", "massamba_defaite"], ["chapitre5_retour", "retrouvailles_issa"]]:
+		var state := Boot.debug_state(pair[0])
+		ChapterCards.mark_seen(state.flags)
+		state.flags["recit.ch5_11_massamba"] = true
+		state.flags["recit.ch5_12_serment"] = true
+		HeroNames.flags = state.flags
+		var place := Place.create(state)
+		place.shots_enabled = true
+		tree.root.add_child(place)
+		await tree.process_frame
+		await tree.process_frame
+		if place.get_node_or_null("Energie") != null:
+			(place.get_node("Energie") as RegionEnergy).awaken()
+		var start := Engine.get_process_frames()
+		await ScenePerformance.play(place.story, pair[1])
+		timeline.append({"prise": pair[1], "image_debut": start, "image_fin": Engine.get_process_frames()})
+		place.queue_free()
+		await tree.process_frame
+		await tree.process_frame
+	var folder := "res://build/audit_reference/natif/3d/chapitre5_epilogue"
+	DirAccess.make_dir_recursive_absolute(folder)
+	var report := {"etat_construit": true, "vitesse": 1, "cadence_fixe": 24, "profilage": false,
+		"audio": "Dummy", "prises": timeline, "moteur": Engine.get_version_info().string}
+	var file := FileAccess.open(folder + "/performance.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "  "))
+	print("FILM_CHAPITRE5 ", JSON.stringify(report))
+	tree.quit()
+
+
+func _route() -> void:
+	tree.node_added.connect(func(node: Node) -> void:
+		if node is Place:
+			node.ready.connect(func() -> void: node.shots_enabled = true, CONNECT_ONE_SHOT)
+		elif node is BotDriver:
+			node.quit_on_finish = false)
+	var boot := (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
+	tree.root.add_child(boot)
+	for frame in 24 * 600:
+		await tree.process_frame
+		var driver: BotDriver = boot.get("driver")
+		if driver != null and not driver.report.is_empty():
+			print("FILM_PARCOURS ", JSON.stringify(driver.report))
+			tree.quit(0 if driver.report.get("ok", false) else 1)
+			return
+	push_error("Le film du parcours dépasse dix minutes simulées")
+	tree.quit(1)
