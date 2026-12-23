@@ -56,7 +56,7 @@ ACTORS = {
     "femme_puits": ("kelenga", "femme_puits", [-7.0, 7.4], 60, {}),
     "lamine": ("kelenga", "lamine", [3.6, 13.4], 180, {}),
     "nafi": ("piste_termitieres", "nafi", [104.6, 10.4], 60, {}),
-    "tiemoko_falaises": ("falaises_vent", "tiemoko", [-82.0, 25.6], -110, {"si": OPEN + " & recit.ch5_03_feu & !recit.ch5_06_epreuve"}),
+    "tiemoko_falaises": ("falaises_vent", "tiemoko", [-82.0, 25.6], -110, {"si": OPEN + " & recit.ch5_03_feu & !secret.savanes_inscription & !recit.ch5_06_epreuve"}),
 }
 # Combat : lieu d'origine, centre, orientation, regard, changements.
 FIGHTS = {
@@ -75,6 +75,9 @@ LINES = [
     ("reg_col", [-4, 128], 5, "tidiane", "Regarde-moi ça. Tout le pays, d'un seul coup d'œil.", ""),
     ("reg_belvedere", [-31, 111], 5, "kame", "Le grand bâtiment, tout au nord. C'est là que part leur mil.", ""),
     ("reg_mil", [6, 58], 6, "ela", "Le mil est haut. Et pourtant, ils ont faim.", "!chapitre5.fini"),
+    ("reg_puits_rendu", [-8, 12], 4, "ela", "Écoute la pompe. Ce cristal-là ne partira pas au Grenier.", "quete.puits=finie & !chapitre5.fini"),
+    ("reg_vent_appris", [-80, 18], 5, "kame", "Même en courant, je sens où la rafale va me porter.", "deblocage.vent & !chapitre5.fini"),
+    ("reg_village_libere", [3, 12], 5, "tidiane", "Les mêmes maisons. Et pourtant, on n'entend plus le même village.", "region.savanes.rallume"),
     ("reg_crete", [-56, 103], 5, "boue", "Un sentier de chèvres. On contourne, ou on se bat ?", ""),
     ("reg_tour", [-28, 27], 5, "kame", "Les voiles tournent à peine. Il leur manque quelque chose.", "ch5.etape & !recit.ch5_11_massamba"),
     ("reg_pont", [63, 0], 5, "tidiane", "Un pont qui tient dans le vide. Je préfère ne pas regarder dessous.", ""),
@@ -115,7 +118,9 @@ CROWD = {
     "serment_koffi": ("koffi", "koffi", [4.6, 5.2], 135, "ch5.etape=serment", ""),
     "serment_tiemoko": ("tiemoko", "tiemoko", [-1.2, 5.2], -145, "ch5.etape=serment", ""),
     "serment_issa": ("issa", "issa", [.7, 4.4], 180, "ch5.etape=serment & ch5.issa=delivre", ""),
-    "camp_bouba": ("bouba", "deserteur_a", [103.0, -49.0], -170, "ch5.deserteurs=pris & ch5.etape=camp", ""),
+    "camp_chef": ("chef_deserteurs", "deserteur_chef", [100.8, -49.4], 150, "ch5.etape=camp", "attendre"),
+    "tiemoko_epreuve": ("tiemoko", "tiemoko", [-127.4, -10.0], -120, OPEN + " & secret.savanes_inscription & !recit.ch5_06_epreuve", "veiller"),
+    "camp_bouba": ("bouba", "deserteur_a", [103.0, -49.0], -170, "ch5.etape=camp", "attendre"),
 }
 
 
@@ -147,7 +152,7 @@ def main():
     triggers = [{**merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in TRIGGERS.items()] + OWN
     actors = [{**merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in ACTORS.items()]
     for key, (who, body, at, turn, si, act) in CROWD.items():
-        actors.append({"id": key, "personnage": who, "corps": body, "position": at, "orientation_deg": turn, "si": si, **({"geste": act} if act else {})})
+        actors.append({"id": key, "personnage": who, "corps": body, "position": at, "orientation_deg": turn, "si": si, **({"combat": "camp"} if key.startswith("camp_") else {}), **({"geste": act} if act else {})})
     lines = [{k: v for k, v in (("id", i), ("position", at), ("rayon", r), ("dit", who), ("texte", text), ("si", si)) if v != ""} for i, at, r, who, text, si in LINES]
     write("data/recit/declencheurs/savanes_region.json",
           "Écrit par tools/region/recit_savanes.py : le chapitre 5 posé dans la région, d'après les six lieux d'origine. Ordre libre entre l'est et l'ouest. en_marchant : répliques de route [D].",

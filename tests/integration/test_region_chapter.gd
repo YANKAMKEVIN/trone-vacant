@@ -154,3 +154,30 @@ func test_repairing_the_well_restores_only_its_machine_without_reloading() -> vo
 			assert_eq(float(mesh.get_instance_shader_parameter("secours")), 0.85)
 			restored += 1
 	assert_gt(restored, 0, "le cristal et la pompe retrouvent leur lumière")
+
+
+func test_the_deserters_have_bodies_for_the_confession_and_yield_to_their_battle_doubles() -> void:
+	var place := _region_place({"ch5.etape": "camp", "ch5.pas": 5})
+	await wait_physics_frames(4)
+	var cast := place.story.cast
+	assert_true(cast.shows("chef_deserteurs"))
+	assert_true(cast.shows("bouba"), "Bouba existe avant l'aveu, pas seulement après sa capture")
+	var field := place.get_node("Rencontres") as EncounterField
+	cast.suspend_for_battle(field.group("camp"))
+	assert_false(cast.shows("chef_deserteurs"))
+	assert_false(cast.shows("bouba"), "aucun double narratif pendant le combat")
+	cast.restore_after_battle()
+	assert_true(cast.shows("chef_deserteurs"))
+	assert_true(cast.shows("bouba"), "ils sont là pour répondre après la reddition")
+
+
+func test_tiemoko_is_at_the_trial_when_he_speaks_about_the_wind() -> void:
+	var place := _region_place({"ch5.etape": "falaises", "ch5.pas": 6,
+		"recit.ch5_03_feu": true, "secret.savanes_inscription": true})
+	await wait_physics_frames(4)
+	var visible := 0
+	for member in place.story.cast.members:
+		if str(member.who) == "tiemoko" and (member.body as Node3D).visible:
+			visible += 1
+			assert_lt((member.body as Node3D).global_position.x, -120.0)
+	assert_eq(visible, 1, "un seul Tiémoko, au sommet plutôt qu'à soixante mètres")

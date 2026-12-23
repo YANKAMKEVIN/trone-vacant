@@ -12,6 +12,7 @@ const NPC_RADIUS: float = 0.28
 var director: StoryDirector
 ## Personnages posés : {"si": condition, "body": StaticBody3D, "who": personnage}.
 var members: Array[Dictionary] = []
+var _fighting: Array[StaticBody3D] = []
 
 
 static func attach(target: StoryDirector) -> StoryCast:
@@ -40,7 +41,7 @@ func _ready() -> void:
 func refresh() -> void:
 	for member in members:
 		var body: StaticBody3D = member.body
-		var here := StoryScene.holds(str(member.si), director.place.state.flags)
+		var here := StoryScene.holds(str(member.si), director.place.state.flags) and not body in _fighting
 		body.visible = here
 		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
@@ -92,7 +93,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
-	members.append({"si": str(data.get("si", "")), "body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", ""))})
+	members.append({"si": str(data.get("si", "")), "body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 
 func _volume() -> MeshInstance3D:
@@ -114,3 +115,20 @@ func _on_line(_step: Dictionary) -> void:
 	for member in members:
 		if member.get("pose") != null:
 			(member.pose as WorkPose).gesture = ""
+
+
+## Le corps de récit cède sa place à son double de combat, puis revient après le bilan.
+func suspend_for_battle(group: Dictionary) -> void:
+	var enemies: Array = BattleCatalog.shared().encounters.get(str(group.get("rencontre", "")), {}).get("ennemis", [])
+	for member in members:
+		var participant := str(member.combat) == str(group.get("id", "")) and not str(member.combat).is_empty()
+		for enemy: Dictionary in enemies:
+			participant = participant or str(member.who) == str(enemy.id)
+		if participant and not (member.body as StaticBody3D) in _fighting:
+			_fighting.append(member.body)
+	refresh()
+
+
+func restore_after_battle() -> void:
+	_fighting.clear()
+	refresh()

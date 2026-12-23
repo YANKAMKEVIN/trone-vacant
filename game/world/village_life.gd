@@ -19,6 +19,7 @@ var spec: Dictionary = {}
 var people: Array[Dictionary] = []
 var herd: Array[Dictionary] = []
 var birds: Array[TowerBird] = []
+var _sounds: Array[Dictionary] = []
 var _clock: float = 0.0
 var _sort: float = 0.0
 
@@ -62,6 +63,7 @@ func _process(delta: float) -> void:
 	if _sort > 0.5:
 		_sort = 0.0
 		choose(flat)
+		_follow_sounds()
 	var camera := get_viewport().get_camera_3d()
 	for person in people:
 		var body := person.body as Node3D
@@ -230,4 +232,19 @@ func _add_sound(sound: Dictionary) -> void:
 		return
 	var at: Array = sound.position
 	player.position = Vector3(at[0], place.layout.ground_y(at[0], at[1]) + 1.2, at[1])
+	if sound.has("si"):
+		player.autoplay = false
+		_sounds.append({"player": player, "si": str(sound.si)})
 	add_child(player)
+	_follow_sounds()
+
+
+## Une pompe à sec reste silencieuse ; son activité sonore reprend avec son cristal.
+func _follow_sounds() -> void:
+	for sound in _sounds:
+		var player := sound.player as AudioStreamPlayer3D
+		var on := StoryScene.holds(str(sound.si), place.state.flags)
+		if on and not player.playing:
+			player.play()
+		elif not on and player.playing:
+			player.stop()

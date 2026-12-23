@@ -199,6 +199,8 @@ func _physics_process(delta: float) -> void:
 ## Lance le combat du groupe [param g] avec [param opening] (avantage, normal, embuscade).
 func engage(g: Dictionary, opening: String) -> void:
 	busy = true
+	if place.story != null and place.story.cast != null:
+		place.story.cast.suspend_for_battle(g)
 	_set_exploring(false)
 	for figure: Node3D in g["figures"]:
 		figure.visible = false
@@ -233,6 +235,8 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	battle_scene.queue_free()
 	battle_scene = null
 	record(place.state.flags, String(g["id"]), results)
+	if place.story != null and place.story.cast != null:
+		place.story.cast.restore_after_battle()
 	var drill := bool(results.get("entrainement", false))
 	if outcome == "defaite" and not drill:
 		if autoplay:

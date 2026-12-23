@@ -33,7 +33,8 @@
         -4.0
       ],
       "orientation_deg": 0,
-      "si": "ch5.etape=toit"
+      "si": "ch5.etape=toit",
+      "corps": "massamba_combat"
     }
   ]
 }

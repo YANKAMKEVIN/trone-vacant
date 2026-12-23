@@ -398,7 +398,8 @@
   },
   {
    "son": "village_puits",
-   "position": [-9, 6]
+   "position": [-9, 6],
+   "si": "!ch5.etape | quete.puits=finie | region.savanes.rallume"
   },
   {
    "son": "village_clarines",

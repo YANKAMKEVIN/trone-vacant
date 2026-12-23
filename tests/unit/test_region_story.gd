@@ -50,3 +50,17 @@ func test_machines_die_with_the_tribute_and_wake_after_the_tower() -> void:
 	assert_eq(RegionStory.energy(story, {}), 1.0, "départ d'essai")
 	assert_lt(RegionStory.energy(story, {"ch5.etape": "kelenga"}), 0.3)
 	assert_eq(RegionStory.energy(story, {"ch5.etape": "serment", "recit.ch5_11_massamba": true}), 1.0)
+
+
+func test_a_new_chapter_five_enters_the_region_but_an_old_save_is_not_migrated() -> void:
+	var flags := {"chapitre4.fini": true}
+	var runner := StoryRunner.new(StoryCatalog.shared().scene("ch5_00_raccord"), flags)
+	var step := runner.start()
+	for i in 20:
+		if step.has("lieu"):
+			assert_eq(str(RegionStory.redirect(step, flags).lieu), "savanes_region")
+			var old := {"ch5.etape": "piste", "ch5.pas": 4}
+			assert_eq(str(RegionStory.redirect(_trip("kelenga", [0, 4.5]), old).lieu), "kelenga")
+			return
+		step = runner.advance()
+	fail_test("le raccord n'atteint pas les Savanes")

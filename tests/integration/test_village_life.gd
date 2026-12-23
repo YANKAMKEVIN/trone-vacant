@@ -139,3 +139,16 @@ func test_activities_change_in_place_after_the_well_and_the_liberation() -> void
 	place.state.flags["region.savanes.rallume"] = true
 	life.choose(Vector2(-8, 8))
 	assert_true(child.activity.suit, "l'enfant recommence à jouer après la libération")
+
+
+func test_the_dry_well_has_no_pumping_sound_until_its_crystal_returns() -> void:
+	var place := _place("jour")
+	var life := place.life
+	place.state.flags["ch5.etape"] = "kelenga"
+	life._follow_sounds()
+	assert_eq(life._sounds.size(), 1)
+	var pump := life._sounds[0].player as AudioStreamPlayer3D
+	assert_false(pump.playing)
+	place.state.flags["quete.puits"] = "finie"
+	life._follow_sounds()
+	assert_true(pump.playing, "la pompe repart même si l'on n'a pas quitté la carte")
