@@ -1,0 +1,60 @@
+shader_type spatial;
+// Matière unique des pièces du vent (Hautes Savanes, tools/blender/jeu_savanes.py) : la couleur et
+// l'occlusion sont dans les sommets ; UV.x = métal, 1 - UV.y = lueur. Le grain de la terre du dépôt est
+// projeté sur ce qui n'est ni métal ni lumière, pour que rien ne soit lisse comme du plastique.
+render_mode specular_schlick_ggx, cull_disabled;
+
+uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
+// Énergie de la province : 1 = les machines vivent, 0 = tout est éteint.
+uniform float energie : hint_range(0.0, 1.0) = 1.0;
+uniform float eclat = 1.0;
+// Retour des cristaux ([RegionEnergy]) : la lumière gagne le pays en cercle depuis un centre.
+uniform float energie_repos = 0.0;
+uniform vec3 vague_centre = vec3(0.0);
+uniform float vague_rayon = 100000.0;
+// Ciel du moment ([method KitWind.set_sky]) : ce que le laiton reflète, sans sonde ni texture.
+uniform vec3 ciel_haut : source_color = vec3(0.35, 0.40, 0.55);
+uniform vec3 horizon : source_color = vec3(0.95, 0.68, 0.45);
+uniform vec3 sol : source_color = vec3(0.30, 0.18, 0.12);
+uniform float reflet = 0.55;
+uniform vec3 astre = vec3(0.0, 0.3, 1.0);
+uniform vec3 astre_couleur : source_color = vec3(1.0, 0.8, 0.5);
+
+vec3 mirror(vec3 r) {
+	vec3 sky = mix(horizon, ciel_haut, smoothstep(0.02, 0.65, r.y));
+	vec3 c = mix(sol, sky, smoothstep(-0.10, 0.04, r.y));
+	return c + astre_couleur * pow(max(dot(r, astre), 0.0), 40.0) * 2.5;
+}
+
+varying vec3 at;
+varying vec3 facing;
+varying float force;
+
+void vertex() {
+	at = VERTEX;
+	facing = abs(NORMAL);
+	float away = distance((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, vague_centre.xz);
+	force = mix(energie, energie_repos, smoothstep(vague_rayon - 6.0, vague_rayon, away));
+	force += 1.6 * smoothstep(vague_rayon - 14.0, vague_rayon - 5.0, away) * (1.0 - smoothstep(vague_rayon - 5.0, vague_rayon, away));
+}
+
+void fragment() {
+	float metal = UV.x;
+	float glow = 1.0 - UV.y; // le format glTF retourne V
+	vec2 side = facing.x > facing.z ? at.zy : at.xy;
+	vec2 uv = facing.y > max(facing.x, facing.z) ? at.xz : side;
+	float g = dot(texture(grain, uv * 0.55).rgb, vec3(0.333));
+	float rough = (1.0 - metal) * (1.0 - glow);
+	vec3 base = COLOR.rgb * mix(1.0, 0.62 + g * 1.15, rough);
+	float breath = 0.86 + 0.14 * sin(TIME * 1.3 + at.y * 1.7);
+	ALBEDO = base * mix(1.0, 0.35, glow);
+	METALLIC = metal * 0.6;
+	ROUGHNESS = mix(0.93, 0.36, metal);
+	SPECULAR = 0.25;
+	EMISSION = base * glow * force * eclat * breath * 1.5;
+	if (metal > 0.05) {
+		vec3 r = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		float edge = pow(1.0 - max(dot(NORMAL, VIEW), 0.0), 4.0);
+		EMISSION += mix(COLOR.rgb * 1.25, vec3(1.0), edge * 0.4) * mirror(r) * metal * reflet;
+	}
+}

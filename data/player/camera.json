@@ -1,9 +1,12 @@
 {
-  "_doc": "Caméra à la troisième personne qui suit Kamé (1,35 m). Valeurs [D] reprises de la démo three.js validée par Kevin le 9 décembre : derrière et au-dessus, champ serré pour que Kamé reste lisible sur téléphone. Distances en mètres, angles en degrés. fill_light : lumière douce portée par la caméra, qui n'éclaire que Kamé (couche 2) pour qu'il reste lisible dans la pénombre, sans ombre ni coût sur le décor. pitch_deg : inclinaison de départ ; le pouce droit l'incline entre pitch_min_deg (plongée) et pitch_max_deg (presque à l'horizontale) [D], glisser vers le haut fait regarder plus haut. dialogue : plan sur l'épaule pendant une scène de récit (bible UI/UX : la caméra se rapproche sans couper) [D] ; side = décalage vers la droite de Kamé, duration = durée du rapprochement. passage : caméra de passage pendant un geste de la liste gestes (sauter, descendre, planer, accrocher) : plongée (pitch_deg, distance, duration) puis, à l'arrivée, plan large (pitch_deg, distance, duration, hold_s = temps tenu, return_s = retour au cadrage du joueur) [D].",
+  "_doc": "Caméra à la troisième personne qui suit Kamé (1,35 m). Valeurs [D] reprises de la démo three.js validée par Kevin le 9 décembre : derrière et au-dessus, champ serré pour que Kamé reste lisible sur téléphone. Distances en mètres, angles en degrés. fill_light : lumière douce portée par la caméra, qui n'éclaire que Kamé (couche 2) pour qu'il reste lisible dans la pénombre, sans ombre ni coût sur le décor. pitch_deg : inclinaison de départ ; le pouce droit l'incline entre pitch_min_deg (plongée) et pitch_max_deg (le ciel) [D] ; le bras s'arrête à bras_max_deg pour ne jamais passer sous le sol, puis la caméra seule lève les yeux ; pitch_region_deg : départ dans une région continue, pour voir l'horizon ; fov_course_deg : champ ouvert en course lancée ; fill_light_dehors : remplissage reculé et bas, pour que le dos des compagnons ne soit pas noir, glisser vers le haut fait regarder plus haut. dialogue : plan sur l'épaule pendant une scène de récit (bible UI/UX : la caméra se rapproche sans couper) [D] ; side = décalage vers la droite de Kamé, duration = durée du rapprochement. passage : caméra de passage pendant un geste de la liste gestes (sauter, descendre, planer, accrocher) : plongée (pitch_deg, distance, duration) puis, à l'arrivée, plan large (pitch_deg, distance, duration, hold_s = temps tenu, return_s = retour au cadrage du joueur) [D].",
   "distance": 6.0,
   "pitch_deg": -28.0,
   "pitch_min_deg": -60.0,
-  "pitch_max_deg": -10.0,
+  "pitch_max_deg": 32.0,
+  "bras_max_deg": -6.0,
+  "pitch_region_deg": -14.0,
+  "fov_course_deg": 7.0,
   "target_height": 1.0,
   "fov_deg": 42.0,
   "follow": 6.0,
@@ -14,6 +17,13 @@
     "energy": 0.6,
     "range": 9.0,
     "height": 1.5
+  },
+  "fill_light_dehors": {
+    "color": "ffe2c4",
+    "energy": 1.5,
+    "range": 17.0,
+    "height": -0.4,
+    "recul": 3.0
   },
   "dialogue": {
     "distance": 2.8,

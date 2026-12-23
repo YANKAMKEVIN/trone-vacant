@@ -57,11 +57,18 @@ uniform float cuir_brillance : hint_range(0.0, 1.0) = 0.45;
 // Planche de contrôle : 1 = le personnage rend son masque de peau en blanc pur (mesures).
 uniform float vue_masque : hint_range(0.0, 1.0) = 0.0;
 
+#ifndef CARTES
+#include "res://game/characters/face_warp.gdshaderinc"
+#else
+const float visage_vivant = 0.0;
+#endif
+
 varying float v_peau;
 varying float v_cheveux;
 varying float v_metal;
 varying float v_cuir;
 varying vec3 v_monde;
+varying vec3 v_corps;  // repère du maillage, après l'animation
 
 // Teinte, saturation, valeur d'une couleur (x : 0..1).
 vec3 teinte_sv(vec3 c) {
@@ -95,12 +102,39 @@ float bruit(vec2 p) {
 }
 
 void vertex() {
+	v_corps = VERTEX;
 	v_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
-	vec3 base = texture(albedo_texture, UV).rgb;
-	vec2 masque = texture(masque_peau, UV).rg;
+	vec2 lu = UV;
+	float trou = 0.0;
+	float lid = 0.0;
+#ifndef CARTES
+	if (visage_vivant > 1.5) {
+		lu = visage_projete(UV, v_corps, trou, lid);
+	} else if (visage_vivant > 0.5) {
+		lu = visage(UV, trou);
+	}
+#endif
+	vec3 base;
+	vec2 masque;
+	if (visage_vivant > 0.5) {
+		// Pentes de la carte d'origine : une peinture qui glisse ne doit pas changer de finesse.
+		vec2 pente_x = dFdx(UV);
+		vec2 pente_y = dFdy(UV);
+		base = textureGrad(albedo_texture, lu, pente_x, pente_y).rgb;
+		masque = textureGrad(masque_peau, lu, pente_x, pente_y).rg;
+#ifndef CARTES
+		if (lid > 0.001) {
+			base = mix(mix(base, paupiere_peau, min(lid, 1.0)), paupiere_peau * 0.22, clamp(lid - 1.0, 0.0, 1.0) * 0.8);
+			masque = mix(masque, vec2(1.0, 0.0), min(lid, 1.0));
+		}
+#endif
+	} else {
+		base = texture(albedo_texture, UV).rgb;
+		masque = texture(masque_peau, UV).rg;
+	}
 	float peau = masque.r;
 	float cheveux = masque.g * (1.0 - peau);
 	v_peau = peau;
@@ -112,8 +146,11 @@ void fragment() {
 	vec3 corrigee = clamp(teinte_cible * rapport, 0.0, 1.0);
 	ALBEDO = mix(base, corrigee, peau * correction);
 #ifdef CARTES
-	ALPHA = texture(albedo_texture, UV).a;
-	ALPHA_SCISSOR_THRESHOLD = cartes_seuil;
+	// `discard` et non ALPHA_SCISSOR : avec lui, dès qu'une lampe était proche, les mèches perdaient toute la
+	// lumière du soleil (cheveux de Kamé noirs, 23 décembre 2026).
+	if (texture(albedo_texture, UV).a < cartes_seuil) {
+		discard;
+	}
 #endif
 	// Cheveux : plus profonds et plus riches que la texture, jamais grisés.
 	vec3 riche = mix(vec3(luminance(base)), base, cheveux_saturation) * cheveux_clarte;
@@ -143,6 +180,12 @@ void fragment() {
 		AO = mix(1.0, 0.75 + 0.25 * n0, cheveux);
 		AO_LIGHT_AFFECT = 0.5;
 	}
+#ifndef CARTES
+	if (trou > 0.001) {
+		vec3 creux = mix(vec3(0.045, 0.012, 0.012), vec3(0.5, 0.45, 0.4), max(trou - 1.0, 0.0));
+		ALBEDO = mix(ALBEDO, creux, min(trou, 1.0));
+	}
+#endif
 	if (vue_masque > 0.5) {
 		ALBEDO = vec3(0.0);
 		EMISSION = vec3(step(0.5, peau));
@@ -176,11 +219,13 @@ void light() {
 		// Brillance douce (GGX, F0 de la peau) : c'est elle qui fait vivre une peau foncée.
 		vec3 h = normalize(LIGHT + VIEW);
 		float ndh = max(dot(NORMAL, h), 0.0);
-		float ndv = max(dot(NORMAL, VIEW), 0.001);
+		// Bornés à 1 : un rien au-dessus, `pow` d'un nombre négatif laissait un point noir sur les fronts.
+		float ndv = clamp(dot(NORMAL, VIEW), 0.001, 1.0);
+		float hdv = clamp(dot(h, VIEW), 0.0, 1.0);
 		float r = mix(mix(tissu_rugosite, peau_rugosite, v_peau), cheveux_rugosite, v_cheveux);
 		float a2 = r * r * r * r;
 		float d = a2 / (PI * pow(ndh * ndh * (a2 - 1.0) + 1.0, 2.0));
-		float fresnel = 0.028 + 0.972 * pow(1.0 - max(dot(h, VIEW), 0.0), 5.0);
+		float fresnel = 0.028 + 0.972 * pow(1.0 - hdv, 5.0);
 		float brillance = mix(mix(0.15, peau_brillance, v_peau), cheveux_brillance, v_cheveux);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * d * fresnel * brillance * max(ndl, 0.0);
 		// Métal : reflet serré et teinté, sans le voile de diffusion ; cuir : reflet gras.
@@ -188,7 +233,7 @@ void light() {
 		float a2m = pow(rm, 4.0);
 		float dm = a2m / (PI * pow(ndh * ndh * (a2m - 1.0) + 1.0, 2.0));
 		vec3 f0m = mix(vec3(0.04), ALBEDO, v_metal);
-		vec3 fm = f0m + (1.0 - f0m) * pow(1.0 - max(dot(h, VIEW), 0.0), 5.0);
+		vec3 fm = f0m + (1.0 - f0m) * pow(1.0 - hdv, 5.0);
 		SPECULAR_LIGHT += LIGHT_COLOR / PI * ATTENUATION * dm * fm * max(ndl, 0.0)
 			* (v_metal * metal_eclat + v_cuir * cuir_brillance);
 		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * ATTENUATION * diffus * teinte * v_metal * 0.6;

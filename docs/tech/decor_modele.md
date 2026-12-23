@@ -26,6 +26,9 @@ ont `vertex_color_use_as_albedo`.
 [KitModeled] pose ces formes sur les bâtisses de [KitBuildings] ; portes, tissus, poteaux et
 collisions ne changent pas.
 
+Bâtisses rondes et objets de village (case ronde, grenier, enclos, linge…) : [KitVillage],
+`docs/tech/vitrine_kelenga.md`.
+
 ## Lumière cuite des lieux : boîtes cachées
 
 Une carte de lumière cuite retrouve ses volumes par leur chemin dans l'arbre

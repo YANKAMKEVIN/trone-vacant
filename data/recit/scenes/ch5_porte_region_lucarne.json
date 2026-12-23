@@ -1,0 +1,20 @@
+{
+  "_doc": "Région : troisième approche du Grand Grenier, par la corde des falaises ; on entre au-delà des gardes de la réserve. [D]",
+  "lieu": "savanes_region",
+  "une_fois": false,
+  "id": "ch5_porte_region_lucarne",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Une lucarne, sous le toit. La corde des anciens mène droit au-dessus des gardes.)"
+    },
+    {
+      "lieu": "grand_grenier",
+      "position": [
+        -2.6,
+        -4.2
+      ],
+      "orientation": 0.0
+    }
+  ]
+}

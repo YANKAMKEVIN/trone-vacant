@@ -1,0 +1,29 @@
+{
+  "_doc": "Tenues des corps habillés autrement (tools/assets/tenue.py écrit assets/personnages/variantes/<id>.jpg). tete « garder » : barbe et cheveux ne changent pas. corps : personnage dont le corps, le squelette et les gestes servent. etoffes : numéro du groupe de couleurs du corps (tenue.py --couleurs <corps>) → nouvelle teinte ; un groupe absent garde la sienne (peau, cuir). Couleurs reprises des planches 2D pour les huit personnages du chapitre 5 ; [D] pour les habitants.",
+  "tenues": {
+    "assiatou": {
+      "corps": "akissi",
+      "etoffes": {"0": "e2902f", "4": "cc7a26", "5": "b96a20", "1": "3f4396", "3": "33377c"}
+    },
+    "tiemoko": {"corps": "sekou", "tete": "garder", "etoffes": {"0": "5b83bd", "4": "e2d2ac"}},
+    "kadi": {"corps": "ahou", "etoffes": {"0": "d98c6a", "1": "b36f52", "4": "e8dac0", "5": "cbb896"}},
+    "lamine": {"corps": "seydou", "etoffes": {"4": "2f7098", "0": "6b4c36"}},
+    "enfant_kelenga": {"corps": "mariam", "etoffes": {"1": "cdb899", "5": "a88f6e", "2": "9a5f3c", "4": "c9552e"}},
+    "issa": {"corps": "yao", "etoffes": {"0": "e6dcc4", "3": "cdbf9f", "2": "c79a48"}},
+    "massamba": {"corps": "kouassi", "etoffes": {"1": "85776a", "2": "74675c", "3": "4f443c", "4": "62564c"}},
+    "femme_puits": {"corps": "coumba", "etoffes": {"1": "d2653e", "2": "b04a2c", "5": "7a3020"}},
+    "vendeuse": {"corps": "awa", "etoffes": {"0": "2f8f88", "1": "8ecab2", "2": "ecd9a6", "4": "1f6168"}},
+    "tisserande": {"corps": "fatou", "etoffes": {"3": "a03240", "5": "6d2230"}},
+    "jeune_kelenga": {"corps": "modou", "etoffes": {"1": "2f5f92", "2": "e8dec4", "4": "f0e8d4", "3": "3d74a8"}},
+    "ancien_kelenga": {"corps": "sekou", "tete": "garder", "etoffes": {"0": "e2d6bc", "2": "bda780", "4": "8a5a34"}},
+    "berger_kelenga": {"corps": "berger", "etoffes": {"0": "b5653a", "4": "d99a5c", "3": "4a4a6a"}},
+    "enfant_place": {"corps": "mariam", "etoffes": {"1": "a8342a", "5": "7c241e", "2": "f0dfb4", "4": "e2a63a"}},
+    "porteuse": {"corps": "coumba", "etoffes": {"1": "e6c46a", "2": "2f7a74", "5": "1f4f4d"}},
+    "enfant_bleu": {"corps": "mariam", "etoffes": {"1": "2f6498", "5": "1f466c", "2": "f0e2c4", "4": "e58f34"}},
+    "deserteur_a": {"corps": "garde_essomba", "etoffes": {"2": "8a7450", "3": "6f5b3e", "5": "54452f"}},
+    "deserteur_b": {"corps": "tano", "etoffes": {"0": "9a8058", "2": "6b563c", "5": "50492f"}},
+    "deserteur_c": {"corps": "modou", "etoffes": {"1": "4c4334", "2": "8d6f42", "4": "a5855a"}},
+    "deserteur_chef": {"corps": "kouassi", "etoffes": {"3": "6d4a2c", "0": "7a5636", "1": "3a2c20"}},
+    "pileuse": {"corps": "fatou", "etoffes": {"3": "2f6f5a", "5": "1d4a3c", "4": "e6b04a"}}
+  }
+}

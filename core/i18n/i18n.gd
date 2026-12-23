@@ -63,6 +63,9 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
+	"res://core/world/region_story.gd:_all",
+	"res://game/characters/work_pose.gd:_data", "res://game/characters/face_life.gd:_data",
+	"res://game/world/kit_wind.gd:energy",
 	"res://core/audio/duck_mix.gd:_data",
 	"res://core/audio/sound_captions.gd:duck_sink",
 	"res://game/battle/combat_ui.gd:_text_scrim",
@@ -71,6 +74,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/characters/authored_combat_clips.gd:_sources",
 	"res://game/deux_d/spear_reference_2d.gd:_data",
 	"res://game/world/wind_sway.gd:_data", "res://game/world/place_smoke.gd:_data", "res://game/world/footing_detail.gd:_data", "res://game/player/foot_dust.gd:_data", "res://game/player/foot_dust.gd:_splash", "res://core/climate/color_grading.gd:_data",
+	"res://game/world/kit_village.gd:_paint_material", "res://game/world/kit_wind.gd:_material",
 	"res://game/battle/armament_mesh.gd:_data",
 	"res://game/battle/armament_mesh.gd:_meshes",
 	"res://core/battle/battle_motions.gd:_data",
@@ -129,6 +133,7 @@ const NO_TEXT: Array[String] = [
 	"res://game/characters/combat_clips.gd:_data",
 	"res://core/battle/battle_defense.gd:_partitions",
 	"res://game/characters/combat_clips.gd:_source",
+	"res://game/characters/combat_clips.gd:_bodies", "res://game/world/built_meshes.gd:_kept",
 	"res://game/world/party_followers.gd:_natural",
 	"res://game/battle/swarm_body.gd:_entries",
 	"res://core/world/fauna_catalog.gd:_shared",

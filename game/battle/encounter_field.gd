@@ -19,6 +19,8 @@ signal engaged(id: String, opening: String)
 signal resolved(id: String, outcome: String)
 
 const PATH: String = "res://data/battle/placements/%s.json"
+## Dans une région, un ennemi posté ne se dessine plus au-delà : il ne ferait que deux points à l'écran (m) [D].
+const REGION_REACH: float = 72.0
 
 var place: Place
 ## L'IA joue l'équipe (bot, tests) : graine fixe, animations rapides, pas de bilan.
@@ -52,6 +54,11 @@ static func flag_of(id: String) -> String:
 	return "combat." + id
 
 
+## Distance (m) au-delà de laquelle un groupe se poste ou s'en va pendant qu'on explore une région [D].
+const POST_AWAY: float = 30.0
+var _since_story: float = 0.0
+
+
 func _ready() -> void:
 	on_defeat = func() -> void: get_tree().reload_current_scene()
 	for path in files(place.layout.id):
@@ -63,11 +70,35 @@ func _ready() -> void:
 			_settings = data.get("guet", {})
 		for entry: Dictionary in data.get("rencontres", []):
 			_entries.append(entry)
-			if not place.state.flags.get(flag_of(String(entry["id"])), false) \
-					and not bool(entry.get("sur_demande", false)) \
-					and StoryScene.holds(String(entry.get("si", "")), place.state.flags) \
-					and at_moment(String(entry.get("moment", "")), place.state.moment):
+			if _wanted(entry):
 				guards.append(_post(entry))
+
+
+## Vrai si le groupe [param entry] doit se tenir là maintenant.
+func _wanted(entry: Dictionary) -> bool:
+	return not place.state.flags.get(flag_of(String(entry["id"])), false) \
+			and not bool(entry.get("sur_demande", false)) \
+			and StoryScene.holds(String(entry.get("si", "")), place.state.flags) \
+			and at_moment(String(entry.get("moment", "")), place.state.moment)
+
+
+## Dans une région, on ne quitte pas le lieu quand l'histoire avance : le guet suit le récit, un groupe
+## à la fois, et jamais sous les yeux du joueur ([constant POST_AWAY]).
+func follow_story(at: Vector2) -> void:
+	for entry in _entries:
+		var id := String(entry["id"])
+		var posted := guards.filter(func(g: Dictionary) -> bool: return String(g["id"]) == id)
+		var c: Array = entry["terrain"]["centre"]
+		if at.distance_to(Vector2(c[0], c[1])) < POST_AWAY or bool(entry.get("sur_demande", false)):
+			continue
+		if posted.is_empty() and _wanted(entry):
+			guards.append(_post(entry))
+			return
+		if not posted.is_empty() and not _wanted(entry):
+			for figure: Node3D in posted[0]["figures"]:
+				figure.queue_free()
+			guards.erase(posted[0])
+			return
 
 
 ## Vrai si le moment [param now] convient à la condition [param wanted] d'un groupe : vide
@@ -128,6 +159,9 @@ func _post(entry: Dictionary) -> Dictionary:
 		figure.position = origin * (spots[c.uid] as Vector3)
 		figure.rotation.y = regard
 		add_child(figure)
+		if place.layout.region != null:
+			for mesh: GeometryInstance3D in figure.find_children("*", "GeometryInstance3D", true, false):
+				mesh.visibility_range_end = REGION_REACH
 		figures.append(figure)
 		middle += Vector2(figure.position.x, figure.position.z)
 	middle /= maxf(1.0, figures.size())
@@ -144,6 +178,10 @@ func _physics_process(delta: float) -> void:
 			or (place.shots != null and place.shots.playing):
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	_since_story += delta
+	if _since_story > 0.7 and place.layout.region != null:
+		_since_story = 0.0
+		follow_story(at)
 	for g in guards:
 		var watch: EncounterWatch = g["watch"]
 		if float(g["repit"]) > 0.0:
@@ -247,12 +285,24 @@ func _set_exploring(on: bool) -> void:
 	player.visible = on
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(on)
+	_rest_doubles(not on)
 	_set_story_texts(on)
 	_set_combat_fog(on)
 	if place.stick != null and place.stick.get_parent() is CanvasLayer:
 		(place.stick.get_parent() as CanvasLayer).visible = on
 	if on and place.camera_rig != null and place.camera_rig.camera != null:
 		place.camera_rig.camera.current = true
+
+
+## Le Kamé et l'équipe de l'exploration, cachés par ceux du combat : leurs squelettes ne s'animent plus.
+func _rest_doubles(resting: bool) -> void:
+	var bodies: Array[Node] = [place.player.model]
+	if place.followers != null:
+		for f: Dictionary in place.followers.followers:
+			bodies.append(f.body)
+	for body in bodies:
+		if body != null and is_instance_valid(body):
+			body.process_mode = Node.PROCESS_MODE_DISABLED if resting else Node.PROCESS_MODE_INHERIT
 
 
 ## Les textes de l'exploration (réplique en marchant, objectif, nom du lieu, bouton) quittent

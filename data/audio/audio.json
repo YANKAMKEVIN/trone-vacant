@@ -95,7 +95,16 @@
     "coup_bouclier": {"fichiers": ["res://assets/audio/sons/combat/coup_bouclier.ogg"], "bus": "effets", "volume_db": 0.5, "hauteur": 0.05},
     "fleche_passe": {"fichiers": ["res://assets/audio/sons/combat/fleche_passe.ogg"], "bus": "effets", "volume_db": -1.0, "hauteur": 0.05},
     "sort_glace_ou_sceau": {"fichiers": ["res://assets/audio/sons/combat/sort_glace_ou_sceau.ogg"], "bus": "effets", "volume_db": -6.5, "hauteur": 0.03},
+    "village_pilon": {"fichiers": ["res://assets/audio/sons/monde/village_pilon.ogg"], "bus": "ambiances", "volume_db": -5.0, "boucle": true, "portee_m": 26.0},
+    "village_marche": {"fichiers": ["res://assets/audio/sons/monde/village_marche.ogg"], "bus": "ambiances", "volume_db": -3.0, "boucle": true, "portee_m": 30.0},
+    "village_clarines": {"fichiers": ["res://assets/audio/sons/monde/village_clarines.ogg"], "bus": "ambiances", "volume_db": -7.0, "boucle": true, "portee_m": 28.0},
+    "village_puits": {"fichiers": ["res://assets/audio/sons/monde/village_puits.ogg"], "bus": "ambiances", "volume_db": -6.5, "boucle": true, "portee_m": 14.0},
+    "village_cristal": {"fichiers": ["res://assets/audio/sons/monde/village_cristal.ogg"], "bus": "ambiances", "volume_db": -10.5, "boucle": true, "portee_m": 16.0},
+    "village_voilier": {"fichiers": ["res://assets/audio/sons/monde/village_voilier.ogg"], "bus": "ambiances", "volume_db": -7.0, "portee_m": 45.0},
     "brasero": {"fichiers": ["res://assets/audio/sons/monde/brasero.ogg"], "bus": "ambiances", "volume_db": 3.0, "boucle": true, "portee_m": 9.0},
+    "region_village": {"fichiers": ["res://assets/audio/sons/monde/region_village.ogg"], "bus": "musique", "volume_db": -7.0, "boucle": true},
+    "region_danger": {"fichiers": ["res://assets/audio/sons/monde/region_danger.ogg"], "bus": "musique", "volume_db": -3.0, "boucle": true},
+    "region_reveil": {"fichiers": ["res://assets/audio/sons/monde/region_reveil.ogg"], "bus": "musique", "volume_db": -8.0, "boucle": true},
     "tension_discretion": {"fichiers": ["res://assets/audio/sons/monde/tension_discretion.ogg"], "bus": "musique", "volume_db": -2.0, "boucle": true}
   },
   "lieux": {

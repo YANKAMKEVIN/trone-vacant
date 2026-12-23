@@ -40,6 +40,21 @@
       }
     ]
   },
+  "betes": {
+    "_doc": "Bêtes au combat (3D) [D] : recul (part de la taille), flexion de l'échine, chute sur le flanc. `familles` : par préfixe d'os ; `epaisseur` : demi-corps au sol, part de la taille ; `relache` : [os, x, y, z en degrés] une fois à terre.",
+    "coup": {"absorption_s": 0.05, "retenue_s": 0.03, "reprise_s": 0.34, "recul_m": 0.16, "flexion_deg": 20.0},
+    "critique": {"absorption_s": 0.06, "retenue_s": 0.06, "reprise_s": 0.5, "recul_m": 0.32, "flexion_deg": 34.0},
+    "familles": {
+      "bete_": {"centre": "bete_poitrine", "epaisseur": 0.2, "bascule_deg": 86.0, "chute_s": 0.62,
+        "echine": [["bete_dos2", 0.25], ["bete_poitrine", 0.3], ["bete_cou", 0.4], ["bete_tete", 0.5]],
+        "relache": [["bete_avg_haut", 14, 0, 0], ["bete_avd_haut", -10, 0, 0], ["bete_arg_haut", -16, 0, 0], ["bete_ard_haut", 8, 0, 0]]},
+      "chaine_": {"centre": "chaine_0", "epaisseur": 0.12, "bascule_deg": 88.0, "chute_s": 0.55,
+        "echine": [["chaine_1", 0.14], ["chaine_2", 0.18], ["chaine_3", 0.22]], "relache": []},
+      "aile_": {"centre": "aile_racine", "epaisseur": 0.1, "bascule_deg": 24.0, "chute_s": 0.7,
+        "echine": [["aile_racine", 0.5], ["aile_tete", 0.5]],
+        "relache": [["aile_g_0", 0, 0, 0], ["aile_d_0", 0, 0, 0]]}
+    }
+  },
   "rythme": {
     "ecart_impacts_s": 0.13,
     "secousse_contact": 0.025,

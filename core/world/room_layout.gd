@@ -19,6 +19,8 @@ var lighting: String = ""
 ## Tracé des routes (section `trace`), null pour une salle sans tracé ([TrailLayout]).
 var trail: TrailLayout
 var _field: TrailField
+## Relief d'une région continue (champ `region`), null pour un lieu ordinaire ([RegionMap]).
+var region: RegionMap
 
 
 ## Lieu [param place_id] sous l'éclairage [param lighting] (fête, nuit, aube…) : les clés de
@@ -50,6 +52,8 @@ static func from_data(source: Dictionary) -> RoomLayout:
 	layout.column_height = cols.get("height", 8.0)
 	for point in cols.get("positions", []):
 		layout.columns.append(Vector2(point[0], point[1]))
+	if source.has("region"):
+		layout.region = RegionMap.load_region(str(source.region))
 	if source.has("trace"):
 		layout.trail = TrailLayout.from_data(source.trace)
 	return layout
@@ -65,7 +69,14 @@ func field() -> TrailField:
 ## Hauteur du sol en (x, z) : celle du tracé, 0 dans une salle sans tracé. Tout ce qui se pose
 ## au sol (objets, personnages, gardes, terrains de combat, Kamé à l'arrivée) s'y règle.
 func ground_y(x: float, z: float) -> float:
+	if region != null:
+		return region.height_at(Vector2(x, z))
 	return field().height_at(Vector2(x, z)) if trail != null else 0.0
+
+
+## Vrai si le sol du lieu a un relief (tracé ou région) : ce qu'on y pose se règle dessus.
+func has_relief() -> bool:
+	return trail != null or region != null
 
 
 ## Vrai si le point (x, z) est dans la salle, à [param margin] des murs au moins.

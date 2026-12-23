@@ -110,20 +110,29 @@ def clips(local: dict, h: float) -> dict:
     period = 1.4
     t = _times(period)
     k = np.interp(t, [0, 0.45, 0.6, 0.75, 1.1, 1.4], [0, -1, 1, 1, 0.2, 0])
+    crouch, leap = np.minimum(k, 0), np.maximum(k, 0)
+    arc = np.interp(t, [0, 0.45, 0.56, 0.66, 0.78, 1.4], [0, 0, 1, 0.8, 0, 0])  # en l'air
     hips = np.tile(local["bete_bassin"], (len(t), 1))
-    hips[:, 1] += 0.04 * h * np.minimum(k, 0) + 0.03 * h * np.maximum(k, 0)
-    hips[:, 2] += 0.12 * h * k
-    jaw = np.interp(t, [0, 0.5, 0.62, 0.72, 0.9, 1.4], [0, -6, -22, 14, 0, 0])
+    hips[:, 1] += 0.055 * h * crouch + 0.11 * h * arc
+    hips[:, 2] += 0.14 * h * crouch + 0.34 * h * leap
+    jaw = np.interp(t, [0, 0.5, 0.62, 0.72, 0.9, 1.4], [0, -10, -30, 20, 0, 0])
+    legs = {}
+    for leg in LEGS:
+        side = 1 if leg.startswith("av") else -1
+        upper = side * 34 * crouch - (38 if side > 0 else -30) * leap
+        lower = side * -58 * crouch
+        legs[(f"bete_{leg}_haut", "rotation")] = pitch(upper)
+        legs[(f"bete_{leg}_bas", "rotation")] = pitch(lower)
+        legs[(f"bete_{leg}_pied", "rotation")] = pitch(-(upper + lower) * (1 - arc) * 0.8)
     out["attaque"] = (t, {
         ("bete_bassin", "translation"): hips,
+        ("bete_bassin", "rotation"): pitch(-9 * arc),
         ("bete_poitrine", "rotation"): pitch(-6 * k),
-        ("bete_cou", "rotation"): pitch(10 * np.minimum(k, 0) + 6 * np.maximum(k, 0)),
+        ("bete_cou", "rotation"): pitch(16 * crouch + 8 * leap),
         ("bete_tete", "rotation"): pitch(jaw),
-        **{(f"bete_{leg}_haut", "rotation"): pitch((18 if leg.startswith("av") else -18) * np.minimum(k, 0)
-                                                    - (20 if leg.startswith("av") else -10) * np.maximum(k, 0))
-           for leg in LEGS},
-        **{(f"bete_{leg}_bas", "rotation"): pitch((-25 if leg.startswith("av") else 25) * np.minimum(k, 0))
-           for leg in LEGS},
-        **{(f"bete_queue{i}", "rotation"): pitch(-5 * k) for i in range(1, 5)},
+        **legs,
+        # Levée quand elle se ramasse, portée droite pendant le bond : une longue queue ne creuse pas le sol.
+        **{(f"bete_queue{i}", "rotation"): pitch(-9 * crouch + 2 * leap + (11 * arc if i == 1 else 0))
+           for i in range(1, 5)},
     })
     return out

@@ -69,7 +69,9 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	body.position = Vector3(float(at[0]), director.place.layout.ground_y(float(at[0]), float(at[1])),
 		float(at[1]))
 	body.rotation.y = deg_to_rad(float(data.get("orientation_deg", 0.0)))
-	var model := CharacterModel.create(who)
+	var model := CharacterModel.create(str(data.get("corps", who)))
+	if model != null and data.has("geste"):
+		WorkPose.attach(model.skeleton, str(data.geste))
 	if model != null:
 		model.play(str(data.get("anim", "idle")))
 		body.add_child(model)

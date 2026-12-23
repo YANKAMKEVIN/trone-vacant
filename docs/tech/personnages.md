@@ -60,10 +60,11 @@ et par paire) et écrit quatre animations procédurales en boucle (`quadrupede_a
 `repos` (souffle, tête qui regarde, queue), `marche` (pas en quatre temps), `course` (trot) et
 `attaque` (ramassé, bond, morsure). `tools/assets/quadrupede_apercu.py BETE.glb apercu.png` pose
 le maillage à quelques instants de chaque animation, sans Godot, pour relire le résultat. Dans
-`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`), et `"yaw_offset_deg": 0` : à
-l'écran elle regarde déjà comme un humain retourné de 180° (vérifié le 11 décembre, test
-`test_beasts_face_the_same_way`). Une bête longue à grosse queue (crocodile, varan) peut tromper le
-choix de la tête : relire l'aperçu et forcer `--tete=-z` au besoin.
+`modeles.json`, une bête porte `"squelette": "quadrupede"` (contrôlé par `check_characters.py`) et
+`"yaw_offset_deg": 180`, comme un humain : le museau du GLB regarde +z. **Toujours donner `--tete`** et relire
+l'aperçu : deviné, il a posé onze squelettes sur douze queue devant (les bêtes marchaient et bondissaient à
+reculons, corrigé le 23 décembre 2026 en repassant les GLB du jeu dans l'outil, peinture intacte). Au combat,
+[BeastReaction] ajoute par-dessus les clips le recul d'un coup et la chute sur le flanc (`ressenti.json`, `betes`).
 
 ## Âges : deux Kamé et deux Alma
 

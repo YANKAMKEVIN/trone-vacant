@@ -77,3 +77,16 @@ func test_make_way_steps_aside_when_the_hero_comes_back() -> void:
 	assert_eq(trail.make_way(beside, Vector3.ZERO, Vector2(0, -1.2)), beside, "déjà à côté : rien")
 	assert_true(trail.make_way(Vector3(-0.2, 0, -0.8), Vector3.ZERO, Vector2(0, -1)).x < 0.0,
 		"il s'écarte du côté où il est déjà")
+
+
+func test_a_companion_between_camera_and_hero_steps_aside() -> void:
+	# Vu sur le S24 : un compagnon collé devant la caméra cachait les jambes de Kamé.
+	var trail := FollowTrail.new()
+	var behind := Vector3(0, 0, 1.4)  # caméra derrière le héros (angle 0)
+	var right := trail.clear_view(behind, Vector3.ZERO, 0.0, 1.0)
+	assert_almost_eq(right, Vector3(trail.view_gap, 0, 1.4), Vector3.ONE * 0.001)
+	assert_almost_eq(trail.clear_view(behind, Vector3.ZERO, 0.0, -1.0).x, -trail.view_gap, 0.001)
+	var ahead := Vector3(0, 0, -1.4)
+	assert_eq(trail.clear_view(ahead, Vector3.ZERO, 0.0, 1.0), ahead, "devant le héros : rien ne change")
+	var wide := Vector3(2.0, 0, 1.4)
+	assert_eq(trail.clear_view(wide, Vector3.ZERO, 0.0, 1.0), wide, "déjà hors du regard")

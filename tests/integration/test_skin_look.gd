@@ -146,3 +146,10 @@ func test_combat_fill_reaches_farther_than_the_exploration_fill() -> void:
 	assert_gte(fill.omni_range, 18.0)
 	assert_gte(fill.light_energy, 0.55)
 	assert_eq(camera.get_children().filter(func(n: Node) -> bool: return n is OmniLight3D).size(), 1)
+
+
+## Cheveux de Kamé noirs (23/12) : découpées par ALPHA_SCISSOR, les mèches perdaient le soleil près d'une lampe.
+func test_hair_cards_are_cut_without_the_transparency_that_lost_the_sun() -> void:
+	var code := FileAccess.get_file_as_string("res://game/characters/character_skin.gdshaderinc")
+	assert_false(code.contains("ALPHA_SCISSOR_THRESHOLD"), "découpe par discard")
+	assert_true(code.contains("discard;"))

@@ -12,6 +12,8 @@ const RESULT_PATH: String = "user://perf.json"
 const WARMUP: float = 2.0
 ## Une image plus longue que cela est « lente » : un à-coup que le joueur voit.
 const SLOW_FRAME_MS: float = 50.0
+## Durée d'une tranche (s) : une ligne « PERF_TRANCHE » dit où l'on est et ce qui limite à cet instant.
+const SLICE: float = 2.0
 
 var duration: float = 20.0
 ## Secondes ignorées au départ. 0 pour un combat : le coût de la cuisson des gestes, au début de
@@ -21,6 +23,10 @@ var _elapsed: float = 0.0
 var _samples: PackedFloat32Array = PackedFloat32Array()
 var _draw_calls: int = 0
 var _primitives: int = 0
+var _slice_clock: float = 0.0
+var _slice_from: int = 0
+var _slice_calls: int = 0
+var _slice_triangles: int = 0
 ## Temps par image (ms) : scripts, physique, rendu côté processeur, rendu côté carte graphique.
 var _parts: Dictionary = {"process": PackedFloat32Array(), "physique": PackedFloat32Array(),
 	"rendu_cpu": PackedFloat32Array(), "rendu_gpu": PackedFloat32Array()}
@@ -29,6 +35,8 @@ var _parts: Dictionary = {"process": PackedFloat32Array(), "physique": PackedFlo
 ## Horodatage (µs) du début de la physique et des scripts de l'image en cours.
 var _physics_start: int = 0
 var _process_start: int = 0
+## Horloge murale (µs) de l'image précédente : le `delta` du moteur est plafonné à 133 ms et cachait les gels.
+var _last_tick: int = 0
 var _process_ms: float = 0.0
 var _physics_ms: float = 0.0
 
@@ -54,9 +62,12 @@ func _on_pre_draw() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
+	var now := Time.get_ticks_usec()
+	var real_ms := (now - _last_tick) / 1000.0 if _last_tick > 0 else delta * 1000.0
+	_last_tick = now
 	if _elapsed < warmup:
 		return
-	_samples.append(delta * 1000.0)
+	_samples.append(real_ms)
 	_draw_calls = maxi(_draw_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 	_primitives = maxi(_primitives, int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
 	# Valeurs de l'image précédente (complète) : scripts jusqu'au dessin, physique avant eux.
@@ -66,8 +77,34 @@ func _process(delta: float) -> void:
 	_add("rendu_cpu", RenderingServer.viewport_get_measured_render_time_cpu(viewport)
 		+ RenderingServer.get_frame_setup_time_cpu())
 	_add("rendu_gpu", RenderingServer.viewport_get_measured_render_time_gpu(viewport))
+	_slice_calls = maxi(_slice_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	_slice_triangles = maxi(_slice_triangles, int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
+	_slice_clock += delta
+	if _slice_clock >= SLICE:
+		print("PERF_TRANCHE " + JSON.stringify(slice()))
 	if _elapsed >= warmup + duration:
 		_finish()
+
+
+## Bilan des images depuis la tranche précédente, avec le lieu, la place du héros et la scène en cours.
+func slice() -> Dictionary:
+	var parts := {}
+	for key: String in _parts:
+		parts[key] = (_parts[key] as PackedFloat32Array).slice(_slice_from)
+	var frames := _samples.slice(_slice_from)
+	var out := {"t": snappedf(_elapsed, 0.1), "images": frames.size(), "p95": snappedf(PerfBudget.p95(frames), 0.1),
+		"max": snappedf(_samples_max(frames), 0.1), "appels": _slice_calls, "triangles": _slice_triangles,
+		"temps_ms": PerfProbe.summarize(parts)}
+	var place := get_parent().get("place") as Place if get_parent() is Boot else null
+	if place != null and place.player != null and place.is_inside_tree():
+		var at := place.player.global_position
+		out["ou"] = "%s %s [%d, %d]" % [place.layout.id, place.climate.get("moment", ""), int(at.x), int(at.z)]
+		out["scene"] = place.story.is_playing()
+	_slice_clock = 0.0
+	_slice_from = _samples.size()
+	_slice_calls = 0
+	_slice_triangles = 0
+	return out
 
 
 func _finish() -> void:

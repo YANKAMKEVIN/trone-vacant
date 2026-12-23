@@ -135,6 +135,11 @@ func on_travel() -> void:
 	_since_progress = 0.0
 
 
+## Arrivé, ou en marche vers le tout dernier point (une scène du récit peut l'arrêter juste avant).
+func at_end() -> bool:
+	return status == Status.ARRIVED or (status == Status.RUNNING and index >= waypoints.size() - 1)
+
+
 ## Vrai pendant une pause à un point (le bot peut agir : se cacher, parler).
 func is_holding() -> bool:
 	return status == Status.RUNNING and _held > 0.0

@@ -8,7 +8,8 @@
     },
     {
       "dit": "chef_deserteurs",
-      "texte": "Encore un qui vient reprendre son mil. Debout, vous autres. Une dernière fois."
+      "texte": "Encore un qui vient reprendre son mil. Debout, vous autres. Une dernière fois.",
+      "humeur": "colere"
     },
     {
       "cinematique": false
@@ -19,24 +20,32 @@
     },
     {
       "dit": "chef_deserteurs",
-      "texte": "Assez. … Assez. On ne mange plus depuis quatre jours. Tue-nous ou nourris-nous, mais décide vite."
+      "texte": "Assez. … Assez. On ne mange plus depuis quatre jours. Tue-nous ou nourris-nous, mais décide vite.",
+      "humeur": "tristesse"
     },
     {
       "dit": "bouba",
-      "texte": "C'est moi. L'enfant aux chèvres. Il a crié, j'ai eu peur, j'ai frappé. Je n'ai que dix-sept ans, moi aussi."
+      "texte": "C'est moi. L'enfant aux chèvres. Il a crié, j'ai eu peur, j'ai frappé. Je n'ai que dix-sept ans, moi aussi.",
+      "humeur": "peur"
     },
     {
       "dit": "kame",
-      "texte": "Vous êtes de la Lance."
+      "texte": "Vous êtes de la Lance.",
+      "humeur": "neutre"
     },
     {
       "dit": "chef_deserteurs",
-      "texte": "Nous étions. Essomba pend les déserteurs. Les Savanes nous pendront aussi. Alors on vole."
+      "texte": "Nous étions. Essomba pend les déserteurs. Les Savanes nous pendront aussi. Alors on vole.",
+      "humeur": "colere"
     },
     {
       "pose": {
         "ch5.deserteurs": "pris"
       }
+    },
+    {
+      "aller": "vent_deja",
+      "si": "recit.ch5_06_epreuve"
     },
     {
       "pose": {
@@ -46,6 +55,31 @@
     },
     {
       "objectif": "Ramener les prisonniers à Kélenga, puis suivre Pa Tiémoko aux falaises du Vent"
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "vent_deja"
+    },
+    {
+      "pose": {
+        "ch5.etape": "conseil",
+        "ch5.pas": 7
+      }
+    },
+    {
+      "objectif": "Rejoindre le conseil sous le grand arbre de Kélenga"
     },
     {
       "lieu": "kelenga",

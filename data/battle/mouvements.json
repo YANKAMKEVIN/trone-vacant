@@ -2840,6 +2840,7 @@
       "amplitude": 1.0,
       "incantation": "appel"
     },
+    "vent_vole": {"profils": ["taille_sabre"], "duree": 1.0, "amplitude": 1.2, "incantation": "appel"},
     "taillade": {
       "profils": [
         "taille_sabre"

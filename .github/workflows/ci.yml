@@ -376,6 +376,40 @@ jobs:
       - if: failure()
         run: cat build/bot-logs/RAPPORT.md || true
 
+  bot_region_savanes:
+    if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    name: Bot (région des Savanes, ${{ matrix.parcours }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        parcours: [chapitre5_region, chapitre5_region_vent]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}
+      # Textures déjà importées (.godot/imported) : l'import complet prend 8 à 21 min sur
+      # l'hébergeur ; Godot ne réimporte que ce qui a changé (somme de chaque source).
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'addons/**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: BOT_TIMEOUT=2400 tools/bot.sh ${{ matrix.parcours }} --depart=${{ matrix.parcours }}
+      # Rapport de plantage : journal complet de chaque parcours et résumé des échecs (tools/ci/bot_journal.sh).
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-bots-${{ matrix.parcours }}
+          path: build/bot-logs/
+          retention-days: 14
+      - if: failure()
+        run: cat build/bot-logs/RAPPORT.md || true
+
   bot_chapitre7:
     if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
     name: Bot (chapitre 7)

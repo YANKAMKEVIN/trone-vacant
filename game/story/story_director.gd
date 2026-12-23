@@ -137,7 +137,7 @@ func _arrive() -> void:
 	var pending: Variant = host.state.flags.get(StoryRunner.RESUME_FLAG, {})
 	if pending is Dictionary and catalog.has_scene(str(pending.get("scene", ""))):
 		var scene_id := str(pending.scene)
-		if catalog.scene(scene_id).place in ["", host.place_id()]:
+		if RegionStory.stands_for(host.place_id(), catalog.scene(scene_id).place):
 			play(scene_id)
 			return
 	for trigger in triggers:
@@ -170,8 +170,17 @@ func play(scene_id: String) -> bool:
 	scene_started.emit(scene_id)
 	var first := runner.start()
 	bars.set_shown(runner.cinematic)
-	_present(first)
+	_waiting_event = host.play_opening(scene_id, _open.bind(first))
+	if not _waiting_event:
+		_present(first)
 	return true
+
+
+## Première réplique, après l'ouverture filmée.
+func _open(first: Dictionary) -> void:
+	_waiting_event = false
+	if runner != null:
+		_present(first)
 
 
 ## Reprend la scène après une étape « evenement ».

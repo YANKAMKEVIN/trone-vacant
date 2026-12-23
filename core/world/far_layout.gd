@@ -46,6 +46,8 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 		"origine": _vec2(spec.get("origine", [0, 0])),
 		"altitude": float(spec.get("altitude", 0.0)),
 		"cap": deg_to_rad(float(spec.get("cap_deg", 0.0))),
+		# Une région continue bâtit ses propres repères (le Grand Grenier) : pas de double au loin.
+		"reperes": bool(spec.get("reperes", true)),
 		"rayon_lieu": inner_radius(float(size.get("width", 20.0)), float(size.get("depth", 20.0))),
 	}
 
@@ -74,8 +76,20 @@ static func relief(region: Dictionary, p: Vector2) -> float:
 	var h := float(spec.get("fond", 0.0)) + float(spec.get("bosses", 0.0)) * bumps
 	for massif: Dictionary in spec.get("massifs", []):
 		var d := p.distance_to(_vec2(massif.centre)) / maxf(float(massif.rayon), 1.0)
-		h += float(massif.hauteur) * exp(-d * d)
+		if String(massif.get("forme", "")) == "table":
+			# Une « mesa » a sa roche à elle ([FarMesa]) : la plaine ne monte ici qu'à son pied.
+			h += float(massif.hauteur) * (0.1 * (1.0 - smoothstep(0.9, 2.1, d)) if massif.get("mesa", false)
+				else _table(d, p, seed))
+		else:
+			h += float(massif.hauteur) * exp(-d * d)
 	return h
+
+
+## Table rocheuse (« forme » : « table ») : sommet plat, falaise, puis un éboulis en pente douce.
+## [param d] : distance au centre en rayons ; le bord ondule pour ne pas faire un cylindre.
+static func _table(d: float, p: Vector2, seed: int) -> float:
+	var edge := d + 0.16 * _value_noise(p / 45.0, seed + 53)
+	return 0.72 * (1.0 - smoothstep(0.78, 0.98, edge)) + 0.28 * (1.0 - smoothstep(0.7, 1.7, edge))
 
 
 ## Brume de distance du lointain, entre 0 (net) et 1 (couleur du brouillard).
@@ -174,7 +188,8 @@ static func distant_buildings(far: Dictionary) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for group: Dictionary in far.region.get("reperes_lieux", []):
 		var local := to_local(far, _vec2(group.centre))
-		if far.get("lieu", "") == group.get("surfaces_de", ""):
+		# « distinct » : le groupe emprunte les matières du lieu, mais n'est pas le lieu.
+		if far.get("lieu", "") == group.get("surfaces_de", "") and not bool(group.get("distinct", false)):
 			continue
 		if local.length() < float(far.rayon_lieu) + float(group.get("distance_min", 10.0)):
 			continue

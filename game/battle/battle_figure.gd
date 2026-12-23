@@ -2,10 +2,19 @@ class_name BattleFigure
 ## Fabrique du corps d'un combattant en combat et en exploration.
 
 
+## Corps de l'exemplaire [param uid] (« deserteur#2 ») : son tour dans `figures`, pour que quatre
+## déserteurs ne soient pas quatre fois le même homme ; sinon `figure`.
+static func pick(uid: String, profile: Dictionary) -> String:
+	var choices: Array = profile.get("figures", [])
+	if choices.is_empty():
+		return String(profile.get("figure", ""))
+	return String(choices[maxi(0, uid.get_slice("#", 1).to_int() - 1) % choices.size()])
+
+
 ## Corps visible d'un combattant (aussi celui des ennemis qui montent la garde dans un lieu) :
 ## Kamé, une nuée ([SwarmBody]), un modèle ([CharacterModel]) ou, à défaut, un volume neutre.
 static func make(c: Combatant, profile: Dictionary) -> Node3D:
-	var figure_id := String(profile.get("figure", ""))
+	var figure_id := pick(c.uid, profile)
 	var height := float(profile.get("taille", 1.6))
 	# Kamé et Alma adultes après leur saut de sept ans, si leur modèle adulte existe ([CharacterAge]).
 	if figure_id != "" and CharacterModel.figure_for(figure_id) != figure_id:

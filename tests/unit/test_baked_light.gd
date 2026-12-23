@@ -79,11 +79,11 @@ func test_every_user_reads_an_existing_slice() -> void:
 
 
 func test_outdoor_place_has_one_file_per_moment() -> void:
-	var layout := RoomLayout.load_place("kelenga")
+	var layout := RoomLayout.load_place("kossa")
 	assert_true(BakedLight.by_moment(layout))
-	assert_eq(BakedLight.file_of(layout, "nuit"), "res://assets/lumiere/kelenga/nuit.lmbake")
-	# Sans moment : celui du lieu (le jour à Kelenga).
-	assert_eq(BakedLight.file_of(layout), "res://assets/lumiere/kelenga/jour.lmbake")
+	assert_eq(BakedLight.file_of(layout, "nuit"), "res://assets/lumiere/kossa/nuit.lmbake")
+	# Sans moment : celui du lieu (celui de Kossa).
+	assert_eq(BakedLight.file_of(layout), "res://assets/lumiere/kossa/jour.lmbake")
 	assert_false(BakedLight.by_moment(RoomLayout.load_place("salle_du_trone")))
 
 

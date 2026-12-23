@@ -8,6 +8,8 @@ extends Node3D
 
 ## Au-dessus du relief de plus que cela (m), le héros n'était plus au sol (rebord, saut).
 const HIGH_STEP: float = 0.25
+## Marge de vitesse des compagnons sur le héros lancé (m/s) [D].
+const CATCH_UP: float = 0.9
 
 ## Un suiveur : {id, figure, body: Node3D, model: CharacterModel, speed, yaw, gait}.
 var followers: Array[Dictionary] = []
@@ -15,6 +17,7 @@ var trail: FollowTrail = FollowTrail.load_default()
 var place: Place
 var _turn: float = 9.0
 var _run_from: float = 2.3
+var _max_speed: float = trail.max_speed
 
 ## Foulées mesurées par modèle et par clip (m par seconde de clip) : mesurées une fois.
 static var _natural: Dictionary = {}
@@ -76,7 +79,7 @@ func snap() -> void:
 	trail.reset(hero.global_position, back)
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
-		var slot := trail.slot(rank)
+		var slot := _clear_slot(rank)
 		var at := _grounded(slot, slot.y)
 		(f.body as Node3D).global_position = at
 		f.speed = 0.0
@@ -92,10 +95,12 @@ func _physics_process(delta: float) -> void:
 		return
 	trail.record(hero.global_position)
 	var hero_velocity := Vector2(hero.velocity.x, hero.velocity.z)
+	# Quand Kamé lance sa course, ses compagnons forcent l'allure pour rester avec lui.
+	trail.max_speed = maxf(_max_speed, hero_velocity.length() + CATCH_UP)
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
 		var body: Node3D = f.body
-		var goal := trail.slot(rank)
+		var goal := _clear_slot(rank)
 		var aside := trail.make_way(body.global_position, hero.global_position, hero_velocity)
 		if aside != body.global_position:
 			goal = aside
@@ -117,6 +122,29 @@ func _physics_process(delta: float) -> void:
 		_animate(f)
 
 
+## Place du suiveur [param rank], hors du regard de la caméra : un à droite, l'autre à gauche. Si
+## un mur est de ce côté, il prend l'autre ; entre deux murs, il reste dans les pas du héros.
+func _clear_slot(rank: int) -> Vector3:
+	var slot := trail.slot(rank)
+	if place.camera_rig == null:
+		return slot
+	var side := 1.0 if rank % 2 == 0 else -1.0
+	for way: float in [side, -side]:
+		var goal := trail.clear_view(slot, place.player.global_position, place.camera_rig.yaw, way)
+		if goal == slot or _free_way(slot, goal):
+			return goal
+	return slot
+
+
+## Vrai si rien ne sépare [param from] de [param to] à hauteur de genou.
+func _free_way(from: Vector3, to: Vector3) -> bool:
+	var up := Vector3.UP * 0.6
+	var margin := (to - from).normalized() * 0.3
+	var query := PhysicsRayQueryParameters3D.create(from + up, to + margin + up)
+	query.exclude = [place.player.get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
 func _turn_to(f: Dictionary, target_yaw: float, delta: float) -> void:
 	f.yaw += clampf(wrapf(target_yaw - f.yaw, -PI, PI), -_turn * delta, _turn * delta)
 	(f.body as Node3D).rotation.y = f.yaw
@@ -127,7 +155,7 @@ func _turn_to(f: Dictionary, target_yaw: float, delta: float) -> void:
 ## pente), ses pas dès que le héros était plus haut (rebord, saut : il refait le geste).
 func _grounded(at: Vector3, path_y: float) -> Vector3:
 	at.y = path_y
-	if place.layout.trail != null:
+	if place.layout.has_relief():
 		var ground := place.layout.ground_y(at.x, at.z)
 		var swim := place.player.swim.rules
 		var surface := swim.surface_at(Vector2(at.x, at.z))
@@ -140,7 +168,7 @@ func _grounded(at: Vector3, path_y: float) -> Vector3:
 
 ## Vrai si le compagnon [param f] est dans l'eau profonde (il nage).
 func _in_water(f: Dictionary) -> bool:
-	if place.layout.trail == null:
+	if not place.layout.has_relief():
 		return false
 	var at := (f.body as Node3D).global_position
 	var swim := place.player.swim.rules

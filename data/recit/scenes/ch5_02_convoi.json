@@ -8,15 +8,18 @@
     },
     {
       "dit": "soldat_lance",
-      "texte": "Le mil des Hautes Savanes part pour Essomba. Ceux qui pleurent pleureront moins fort."
+      "texte": "Le mil des Hautes Savanes part pour Essomba, et vos cristaux avec. Ceux qui pleurent pleureront moins fort.",
+      "humeur": "fierte"
     },
     {
       "dit": "ancien",
-      "texte": "Laissez-nous la semence, au moins. Sans semence, il n'y aura pas de Tribut l'an prochain."
+      "texte": "Laissez-nous la semence, au moins. Sans semence, il n'y aura pas de Tribut l'an prochain.",
+      "humeur": "peur"
     },
     {
       "dit": "kame",
-      "texte": "(Le soldat frappe le vieil homme du plat de sa lance. Kamé fait un pas, puis s'arrête. Pas ici. Pas encore.)"
+      "texte": "(Le soldat frappe le vieil homme du plat de sa lance. Kamé fait un pas, puis s'arrête. Pas ici. Pas encore.)",
+      "humeur": "colere"
     },
     {
       "cinematique": false

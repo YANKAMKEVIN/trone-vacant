@@ -9,6 +9,10 @@ extends Node3D
 ## rendu mobile n'a pas de brouillard volumétrique), nappes et particules légères. Un changement
 ## de niveau (Réglages) refait la météo et l'ombre du soleil sans recharger le lieu.
 
+## Part de la distance d'ombre donnée à la carte fine : 12 m, le héros et ce qui l'entoure. À 4 m
+## (défaut), la caméra ne voyait que la carte large et les ombres rasantes sortaient en dents de scie [D].
+const SHADOW_NEAR: float = 0.3
+const SHADOW_BLUR: float = 1.8
 ## Lueur d'un éclair quand le joueur a choisi « mouvements réduits » [D].
 const REDUCED_FLASH: float = 0.25
 const PAINTED_SKY: Shader = preload("res://game/world/painted_sky.gdshader")
@@ -90,7 +94,20 @@ func _build() -> void:
 	sun.shadow_enabled = profile.soleil_ombre
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 40.0
+	sun.directional_shadow_split_1 = SHADOW_NEAR
+	sun.shadow_blur = SHADOW_BLUR
 	add_child(sun)
+	if not (profile.contre_jour as Dictionary).is_empty():
+		# Le ciel d'en face éclaire doucement l'ombre : sans lui, un volume à contre-jour est plat.
+		var opposite := DirectionalLight3D.new()
+		opposite.name = "ContreJour"
+		opposite.light_color = Color(str(profile.contre_jour.couleur))
+		opposite.light_energy = float(profile.contre_jour.energie)
+		opposite.light_specular = 0.0
+		opposite.shadow_enabled = false
+		opposite.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+		opposite.rotation_degrees = Vector3(-52.0, profile.soleil_rotation.y + 165.0, 0.0)
+		add_child(opposite)
 	world = WorldEnvironment.new()
 	world.name = "Ambiance"
 	world.environment = _environment()
@@ -161,9 +178,10 @@ func _environment() -> Environment:
 func _apply_grading(environment: Environment) -> void:
 	var grade := ColorGrading.for_place(String(conditions.get("region", "")),
 		String(conditions.get("moment", "jour")))
-	environment.adjustment_enabled = not ColorGrading.is_neutral(grade)
-	environment.adjustment_saturation = grade.saturation
-	environment.adjustment_contrast = grade.contraste
+	environment.adjustment_enabled = not ColorGrading.is_neutral(grade) \
+		or profile.saturation != 1.0 or profile.contraste != 1.0
+	environment.adjustment_saturation = grade.saturation * float(profile.saturation)
+	environment.adjustment_contrast = grade.contraste * float(profile.contraste)
 	environment.adjustment_brightness = grade.luminosite
 
 
@@ -200,4 +218,7 @@ func _apply_fog(environment: Environment) -> void:
 	var height := float(profile.brouillard_hauteur)
 	environment.fog_height = height
 	environment.fog_height_density = float(profile.brume_basse) if height > 0.0 else 0.0
+	if profile.brume_altitude != null:
+		environment.fog_height = float(profile.brume_altitude)
+		environment.fog_height_density = float(profile.brume_basse)
 	environment.set_meta("brouillard_essentiel", profile.brouillard_essentiel)

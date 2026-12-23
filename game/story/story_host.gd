@@ -58,6 +58,12 @@ func flag_set(_flag: String) -> void:
 	pass
 
 
+## Ouverture filmée de la scène [param _scene_id] ([SceneOpening]) ; [param _then] est appelé à la fin.
+## Faux : rien à filmer, la scène commence.
+func play_opening(_scene_id: String, _then: Callable) -> bool:
+	return false
+
+
 ## Plan de découverte à l'arrivée (coroutine ; rien par défaut).
 func play_arrival() -> void:
 	pass

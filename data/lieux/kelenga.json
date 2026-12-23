@@ -8,7 +8,27 @@
     "region": "hautes_savanes",
     "lieu": "kelenga",
     "moment": "jour",
-    "chapitre": 5
+    "chapitre": 5,
+    "etalonnage": {
+      "soir": {
+        "energie": 1.75,
+        "elevation": 10,
+        "soleil": "#FFBE86",
+        "ambiance": "#8E7C98",
+        "brouillard": {
+          "densite": 0.006,
+          "couleur": "#C98560"
+        },
+        "azimut": 205,
+        "meteo_visuelle": [
+          "poussiere_doree"
+        ]
+      },
+      "nuit": {
+        "energie": 0.75,
+        "ambiance": "#4C5A8C"
+      }
+    }
   },
   "size": {
     "width": 40.0,
@@ -28,8 +48,8 @@
     "floor": "b08a5a",
     "gold": "d9b25f",
     "turquoise": "7fe0d8",
-    "herbe_pied": "8a7a3a",
-    "herbe_pointe": "e8cc80"
+    "herbe_pied": "6b5430",
+    "herbe_pointe": "d2a656"
   },
   "torches": [
     {
@@ -41,6 +61,26 @@
       "color": "e8a04a",
       "energy": 2.6,
       "range": 8.0
+    },
+    {
+      "position": [
+        -11.05,
+        0.22,
+        -6.37
+      ],
+      "color": "ff9a48",
+      "energy": 1.5,
+      "range": 5.0
+    },
+    {
+      "position": [
+        4.1,
+        0.22,
+        11.1
+      ],
+      "color": "ff9a48",
+      "energy": 1.5,
+      "range": 5.0
     }
   ],
   "surfaces": {
@@ -48,7 +88,7 @@
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
       "tile_m": 2.5,
       "roughness": 0.95,
-      "tint": "c8885a"
+      "tint": "c79c80"
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -60,7 +100,7 @@
       "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
       "tile_m": 1.8,
       "roughness": 1.0,
-      "tint": "f0d090"
+      "tint": "dcc49a"
     },
     "bois": {
       "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
@@ -72,7 +112,7 @@
       "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
       "tile_m": 4.0,
       "roughness": 0.9,
-      "tint": "d09870"
+      "tint": "b89a86"
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
@@ -91,21 +131,21 @@
       "tile_m": 2.5,
       "roughness": 0.95,
       "tint": "e8c898"
+    },
+    "herbe": {
+      "albedo": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
+      "tile_m": 3.2,
+      "roughness": 0.96,
+      "tint": "c8b48c"
+    },
+    "battue": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 3.4,
+      "roughness": 0.95,
+      "tint": "c4a08c"
     }
   },
   "zones": [
-    {
-      "id": "place_conseil",
-      "surface": "place",
-      "centre": [
-        0.0,
-        0.0
-      ],
-      "taille": [
-        14.0,
-        12.0
-      ]
-    },
     {
       "id": "natte_conseil_o",
       "decal": "res://assets/decor/chapitre1/textures/natte_coussin.webp",
@@ -202,7 +242,7 @@
     },
     {
       "id": "jarre_potiere_1",
-      "model": "res://assets/decor/prologue/jarre.glb",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
         -11.0,
         0,
@@ -215,7 +255,7 @@
     },
     {
       "id": "jarre_potiere_2",
-      "model": "res://assets/decor/prologue/jarre.glb",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
         -10.2,
         0,
@@ -228,11 +268,11 @@
     },
     {
       "id": "jarre_potiere_3",
-      "model": "res://assets/decor/prologue/jarre.glb",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -11.8,
+        -11.76,
         0,
-        -6.4
+        -6.3
       ],
       "yaw_deg": 140,
       "height": 0.7,
@@ -294,166 +334,385 @@
       "tint": "c8b070"
     },
     {
-      "id": "acacia_0",
-      "model": "res://assets/decor/prologue/acacia_blender.glb",
+      "id": "jarre_cour_0",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -17,
-        0.0,
-        -12
-      ],
-      "yaw_deg": 30,
-      "height": 4.4,
-      "collider": "none",
-      "cast_shadow": true
-    },
-    {
-      "id": "acacia_1",
-      "model": "res://assets/decor/prologue/acacia_blender.glb",
-      "position": [
-        17,
-        0.0,
-        -14
-      ],
-      "yaw_deg": 200,
-      "height": 4.4,
-      "collider": "none",
-      "cast_shadow": true
-    },
-    {
-      "id": "acacia_2",
-      "model": "res://assets/decor/prologue/acacia_blender.glb",
-      "position": [
-        -18,
-        0.0,
-        8
-      ],
-      "yaw_deg": 100,
-      "height": 4.4,
-      "collider": "none",
-      "cast_shadow": true
-    },
-    {
-      "id": "acacia_3",
-      "model": "res://assets/decor/prologue/acacia_blender.glb",
-      "position": [
-        18,
-        0.0,
-        10
-      ],
-      "yaw_deg": 300,
-      "height": 4.4,
-      "collider": "none",
-      "cast_shadow": true
-    },
-    {
-      "id": "herbe_seche_0",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
-      "position": [
-        -15,
-        0.0,
-        -9
+        -12.36,
+        0,
+        8.1
       ],
       "yaw_deg": 0,
       "height": 0.8,
-      "collider": "none",
-      "cast_shadow": false
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": true
     },
     {
-      "id": "herbe_seche_1",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_basse_0",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        15,
-        0.0,
-        -11
+        -12.37,
+        0,
+        7.98
       ],
-      "yaw_deg": 53,
-      "height": 0.8,
+      "yaw_deg": 0,
+      "height": 0.48,
       "collider": "none",
-      "cast_shadow": false
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
     },
     {
-      "id": "herbe_seche_2",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_cour_1",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -16,
-        0.0,
-        5
+        -12.12,
+        0,
+        -6.16
       ],
-      "yaw_deg": 106,
-      "height": 0.8,
-      "collider": "none",
-      "cast_shadow": false
+      "yaw_deg": 47,
+      "height": 0.75,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": true
     },
     {
-      "id": "herbe_seche_3",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_basse_1",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        16,
-        0.0,
-        7
+        -12.11,
+        0,
+        -5.83
       ],
-      "yaw_deg": 159,
-      "height": 0.8,
+      "yaw_deg": 81,
+      "height": 0.45,
       "collider": "none",
-      "cast_shadow": false
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
     },
     {
-      "id": "herbe_seche_4",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_cour_2",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -12,
-        0.0,
-        14
+        10.24,
+        0,
+        12.1
       ],
-      "yaw_deg": 212,
-      "height": 0.8,
-      "collider": "none",
-      "cast_shadow": false
+      "yaw_deg": 94,
+      "height": 0.85,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": true
     },
     {
-      "id": "herbe_seche_5",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_basse_2",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        12,
-        0.0,
-        15
+        10.09,
+        0,
+        12.15
       ],
-      "yaw_deg": 265,
-      "height": 0.8,
+      "yaw_deg": 162,
+      "height": 0.51,
       "collider": "none",
-      "cast_shadow": false
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
     },
     {
-      "id": "herbe_seche_6",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_cour_3",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        -19,
-        0.0,
-        -3
+        -2.9,
+        0,
+        11.9
       ],
-      "yaw_deg": 318,
-      "height": 0.8,
-      "collider": "none",
-      "cast_shadow": false
+      "yaw_deg": 141,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": true
     },
     {
-      "id": "herbe_seche_7",
-      "model": "res://assets/decor/prologue/herbe_seche_blender.glb",
+      "id": "jarre_basse_3",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
       "position": [
-        19,
-        0.0,
-        0
+        -2.85,
+        0,
+        11.95
       ],
-      "yaw_deg": 11,
-      "height": 0.8,
+      "yaw_deg": 243,
+      "height": 0.42,
       "collider": "none",
-      "cast_shadow": false
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
+    },
+    {
+      "id": "jarre_basse_4",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
+      "position": [
+        8.25,
+        0,
+        11.8
+      ],
+      "yaw_deg": 324,
+      "height": 0.48,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
+    },
+    {
+      "id": "jarre_cour_5",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
+      "position": [
+        9.2,
+        0,
+        -10.2
+      ],
+      "yaw_deg": 235,
+      "height": 0.9,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": true
+    },
+    {
+      "id": "jarre_basse_5",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
+      "position": [
+        8.75,
+        0,
+        -10.75
+      ],
+      "yaw_deg": 405,
+      "height": 0.54,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
+    },
+    {
+      "id": "jarre_cour_6",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
+      "position": [
+        -13.07,
+        0,
+        4.25
+      ],
+      "yaw_deg": 282,
+      "height": 0.7,
+      "collider": "cylinder",
+      "collider_scale": 0.8,
+      "cast_shadow": true
+    },
+    {
+      "id": "jarre_basse_6",
+      "model": "res://assets/decor/interieurs/grande_jarre.glb",
+      "position": [
+        -13.05,
+        0,
+        4.3
+      ],
+      "yaw_deg": 486,
+      "height": 0.42,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "d8a890",
+      "dense": true
+    },
+    {
+      "id": "natte_0",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        -5.94,
+        0,
+        11.18
+      ],
+      "yaw_deg": 195,
+      "height": 0.26,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": false,
+      "dense": true
+    },
+    {
+      "id": "natte_1",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        10.1,
+        0,
+        10.02
+      ],
+      "yaw_deg": 255,
+      "height": 0.26,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": false,
+      "dense": true
+    },
+    {
+      "id": "natte_2",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        -9.97,
+        0,
+        -8.06
+      ],
+      "yaw_deg": 75,
+      "height": 0.26,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": false,
+      "dense": true
+    },
+    {
+      "id": "natte_3",
+      "model": "res://assets/decor/interieurs/natte_tissee.glb",
+      "position": [
+        8.3,
+        0,
+        -8.9
+      ],
+      "yaw_deg": -75,
+      "height": 0.26,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": false,
+      "dense": true
+    },
+    {
+      "id": "marmite_2",
+      "model": "res://assets/decor/interieurs/trepied_marmite.glb",
+      "position": [
+        -11.05,
+        0,
+        -6.37
+      ],
+      "yaw_deg": 0,
+      "height": 1.05,
+      "collider": "cylinder",
+      "collider_scale": 0.6,
+      "cast_shadow": true
+    },
+    {
+      "id": "marmite_6",
+      "model": "res://assets/decor/interieurs/trepied_marmite.glb",
+      "position": [
+        4.1,
+        0,
+        11.1
+      ],
+      "yaw_deg": 40,
+      "height": 1.0,
+      "collider": "cylinder",
+      "collider_scale": 0.6,
+      "cast_shadow": true
+    },
+    {
+      "id": "banc_arbre_o",
+      "model": "res://assets/decor/marais/banc_bois.glb",
+      "position": [
+        -4.2,
+        0,
+        -5.0
+      ],
+      "yaw_deg": 215,
+      "height": 0.75,
+      "collider": "box",
+      "collider_scale": 0.9,
+      "cast_shadow": true
+    },
+    {
+      "id": "banc_foyer",
+      "model": "res://assets/decor/marais/banc_bois.glb",
+      "position": [
+        6.9,
+        0,
+        0.3
+      ],
+      "yaw_deg": -62,
+      "height": 0.75,
+      "collider": "box",
+      "collider_scale": 0.9,
+      "cast_shadow": true
+    },
+    {
+      "id": "paniers_1",
+      "model": "res://assets/decor/prologue/paniers.glb",
+      "position": [
+        -13.41,
+        0,
+        -0.51
+      ],
+      "yaw_deg": 70,
+      "height": 0.5,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "dense": true
+    },
+    {
+      "id": "arbre_dehors_0",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        -28,
+        0,
+        -9
+      ],
+      "yaw_deg": 120,
+      "height": 7.0,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "c0b070",
+      "dense": true
+    },
+    {
+      "id": "arbre_dehors_1",
+      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "position": [
+        27,
+        0,
+        3
+      ],
+      "yaw_deg": 40,
+      "height": 6.4,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "c0b070",
+      "dense": true
+    },
+    {
+      "id": "arbre_dehors_2",
+      "model": "res://assets/decor/prologue/fromager.glb",
+      "position": [
+        26,
+        0,
+        -24
+      ],
+      "yaw_deg": 200,
+      "height": 11.0,
+      "collider": "none",
+      "collider_scale": 0.8,
+      "cast_shadow": true,
+      "tint": "c8b070",
+      "dense": true
     }
   ],
   "batisses": [
     {
       "id": "case_0",
-      "type": "maison",
+      "type": "case_fleur",
       "position": [
         -13,
         0,
@@ -461,14 +720,14 @@
       ],
       "yaw_deg": 120,
       "taille": [
-        3.4,
-        3.2,
+        4.7,
+        4.7,
         2.4
       ]
     },
     {
       "id": "case_1",
-      "type": "maison",
+      "type": "case_fleur",
       "position": [
         -15,
         0,
@@ -476,14 +735,14 @@
       ],
       "yaw_deg": 90,
       "taille": [
-        3.4,
-        3.2,
+        4.7,
+        4.7,
         2.4
       ]
     },
     {
       "id": "case_2",
-      "type": "maison",
+      "type": "case_fleur",
       "position": [
         -13,
         0,
@@ -491,14 +750,14 @@
       ],
       "yaw_deg": 60,
       "taille": [
-        3.4,
-        3.2,
+        4.7,
+        4.7,
         2.4
       ]
     },
     {
       "id": "case_3",
-      "type": "maison",
+      "type": "case_fleur",
       "position": [
         13,
         0,
@@ -506,8 +765,8 @@
       ],
       "yaw_deg": 240,
       "taille": [
-        3.4,
-        3.2,
+        4.7,
+        4.7,
         2.4
       ]
     },
@@ -524,11 +783,17 @@
         3.4,
         3.2,
         2.4
+      ],
+      "motif": "triangles",
+      "couleurs": [
+        "5a281a",
+        "b99a6e",
+        "a87430"
       ]
     },
     {
       "id": "case_5",
-      "type": "maison",
+      "type": "case_fleur",
       "position": [
         -5,
         0,
@@ -536,14 +801,14 @@
       ],
       "yaw_deg": 180,
       "taille": [
-        3.4,
-        3.2,
+        4.7,
+        4.7,
         2.4
       ]
     },
     {
       "id": "case_6",
-      "type": "maison",
+      "type": "case_fleur",
       "position": [
         6,
         0,
@@ -551,69 +816,9 @@
       ],
       "yaw_deg": 180,
       "taille": [
-        3.4,
-        3.2,
+        4.7,
+        4.7,
         2.4
-      ]
-    },
-    {
-      "id": "grenier_0",
-      "type": "maison",
-      "position": [
-        -8.5,
-        0,
-        -13.5
-      ],
-      "yaw_deg": 0,
-      "taille": [
-        1.8,
-        1.8,
-        2.6
-      ]
-    },
-    {
-      "id": "grenier_1",
-      "type": "maison",
-      "position": [
-        -5.5,
-        0,
-        -14.5
-      ],
-      "yaw_deg": 0,
-      "taille": [
-        1.8,
-        1.8,
-        2.6
-      ]
-    },
-    {
-      "id": "grenier_2",
-      "type": "maison",
-      "position": [
-        5.5,
-        0,
-        -14.5
-      ],
-      "yaw_deg": 0,
-      "taille": [
-        1.8,
-        1.8,
-        2.6
-      ]
-    },
-    {
-      "id": "grenier_3",
-      "type": "maison",
-      "position": [
-        8.5,
-        0,
-        -13.5
-      ],
-      "yaw_deg": 0,
-      "taille": [
-        1.8,
-        1.8,
-        2.6
       ]
     },
     {
@@ -629,6 +834,13 @@
         4.2,
         3.8,
         2.8
+      ],
+      "motif": "losanges",
+      "couleurs": [
+        "b99a6e",
+        "2f3d74",
+        "a06c26",
+        "2e2119"
       ]
     },
     {
@@ -647,65 +859,429 @@
       ]
     },
     {
-      "id": "muret_no",
-      "type": "muret",
+      "id": "grenier_1",
+      "type": "grenier_vent",
       "position": [
-        -11.0,
+        -7.0,
         0,
-        19.4
+        -14.2
       ],
-      "yaw_deg": 0,
+      "yaw_deg": 12,
       "taille": [
-        18.0,
-        0.4,
-        0.9
+        2.5,
+        2.5,
+        5.0
       ]
     },
     {
-      "id": "muret_ne",
+      "id": "grenier_3",
+      "type": "grenier_vent",
+      "position": [
+        7.0,
+        0,
+        -14.4
+      ],
+      "yaw_deg": -20,
+      "taille": [
+        2.7,
+        2.7,
+        5.0
+      ]
+    },
+    {
+      "id": "muret_o0",
       "type": "muret",
       "position": [
-        11.0,
+        -4.6,
+        -0.08,
+        19.3
+      ],
+      "yaw_deg": 4,
+      "taille": [
+        5.2,
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "id": "muret_o1",
+      "type": "muret",
+      "position": [
+        -10.2,
+        -0.08,
+        18.6
+      ],
+      "yaw_deg": -9,
+      "taille": [
+        5.4,
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "id": "muret_o2",
+      "type": "muret",
+      "position": [
+        -15.6,
+        -0.08,
+        17.2
+      ],
+      "yaw_deg": -19,
+      "taille": [
+        5.0,
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "id": "muret_e0",
+      "type": "muret",
+      "position": [
+        4.6,
+        -0.08,
+        19.3
+      ],
+      "yaw_deg": -4,
+      "taille": [
+        5.2,
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "id": "muret_e1",
+      "type": "muret",
+      "position": [
+        10.2,
+        -0.08,
+        18.6
+      ],
+      "yaw_deg": 9,
+      "taille": [
+        5.4,
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "id": "muret_e2",
+      "type": "muret",
+      "position": [
+        15.6,
+        -0.08,
+        17.2
+      ],
+      "yaw_deg": 19,
+      "taille": [
+        5.0,
+        0.45,
+        0.85
+      ]
+    },
+    {
+      "id": "bois_0",
+      "type": "tas_bois",
+      "position": [
+        -10.38,
         0,
-        19.4
+        12.66
+      ],
+      "yaw_deg": 180,
+      "taille": [
+        1.5,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": "bois_2",
+      "type": "tas_bois",
+      "position": [
+        -10.56,
+        0,
+        -10.92
       ],
       "yaw_deg": 0,
       "taille": [
-        18.0,
-        0.4,
-        0.9
+        1.5,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": "bois_6",
+      "type": "tas_bois",
+      "position": [
+        3.09,
+        0,
+        15.07
+      ],
+      "yaw_deg": 92,
+      "taille": [
+        1.5,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": "mortier_1",
+      "type": "mortier",
+      "position": [
+        -12.31,
+        0,
+        0.74
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        0.5,
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": "mortier_3",
+      "type": "mortier",
+      "position": [
+        11.29,
+        0,
+        8.57
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        0.5,
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": "mortier_assiatou",
+      "type": "mortier",
+      "position": [
+        8.6,
+        0,
+        -6.9
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        0.5,
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": "linge_o",
+      "type": "linge",
+      "position": [
+        -16.4,
+        0,
+        6.9
+      ],
+      "yaw_deg": 70,
+      "taille": [
+        4.4,
+        0.2,
+        2.1
+      ]
+    },
+    {
+      "id": "linge_e",
+      "type": "linge",
+      "position": [
+        16.6,
+        0,
+        6.6
+      ],
+      "yaw_deg": -72,
+      "taille": [
+        4.0,
+        0.2,
+        2.1
+      ],
+      "tissus": [
+        "8a3524",
+        "c4ae88",
+        "2f3d74",
+        "5c6e3a"
+      ]
+    },
+    {
+      "id": "linge_s",
+      "type": "linge",
+      "position": [
+        -9.2,
+        0,
+        15.3
+      ],
+      "yaw_deg": 12,
+      "taille": [
+        3.6,
+        0.2,
+        2.0
+      ],
+      "tissus": [
+        "b27f30",
+        "2f3d74",
+        "c4ae88"
+      ]
+    },
+    {
+      "id": "cour_a",
+      "type": "cloture",
+      "position": [
+        -14.13,
+        0,
+        -5.84
+      ],
+      "yaw_deg": 135,
+      "taille": [
+        2.6,
+        0.1,
+        0.95
+      ]
+    },
+    {
+      "id": "cour_b",
+      "type": "cloture",
+      "position": [
+        11.05,
+        0,
+        13.57
+      ],
+      "yaw_deg": 160,
+      "taille": [
+        2.6,
+        0.1,
+        0.95
+      ]
+    },
+    {
+      "id": "enclos",
+      "type": "enclos",
+      "position": [
+        -16.0,
+        0,
+        -15.3
+      ],
+      "yaw_deg": 45,
+      "taille": [
+        5.4,
+        5.4,
+        1.05
+      ]
+    },
+    {
+      "id": "tour_vent",
+      "type": "tour_voiles",
+      "position": [
+        16.6,
+        0,
+        -16.2
+      ],
+      "yaw_deg": 15,
+      "taille": [
+        2.7,
+        2.7,
+        14.0
+      ]
+    },
+    {
+      "id": "lampe_0",
+      "type": "lampe_vent",
+      "position": [
+        -2.9,
+        0,
+        16.4
+      ],
+      "yaw_deg": 0,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_1",
+      "type": "lampe_vent",
+      "position": [
+        4.3,
+        0,
+        11.6
+      ],
+      "yaw_deg": 40,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_2",
+      "type": "lampe_vent",
+      "position": [
+        -4.4,
+        0,
+        9.4
+      ],
+      "yaw_deg": 80,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_3",
+      "type": "lampe_vent",
+      "position": [
+        4.6,
+        0,
+        7.0
+      ],
+      "yaw_deg": 120,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_4",
+      "type": "lampe_vent",
+      "position": [
+        -4.6,
+        0,
+        -6.4
+      ],
+      "yaw_deg": 160,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
+      ]
+    },
+    {
+      "id": "lampe_5",
+      "type": "lampe_vent",
+      "position": [
+        4.4,
+        0,
+        -9.6
+      ],
+      "yaw_deg": 200,
+      "taille": [
+        0.3,
+        0.3,
+        1.8
       ]
     }
   ],
   "hangings": [],
-  "lumiere_cuite": {
-    "fichier": "res://assets/lumiere/kelenga/{moment}.lmbake",
-    "qualite": "moyen",
-    "rebonds": 2,
-    "densite": 0.8
-  },
   "fumees": [
-    {
-      "id": "fumee_case_0",
-      "position": [
-        -13,
-        4.1,
-        11
-      ]
-    },
-    {
-      "id": "fumee_case_3",
-      "position": [
-        13,
-        4.1,
-        11
-      ]
-    },
     {
       "id": "fumee_case_4",
       "position": [
         15,
-        4.1,
+        4.55,
         2
       ]
     },
@@ -713,9 +1289,500 @@
       "id": "fumee_case_assiatou",
       "position": [
         11.5,
-        4.7,
+        5.6,
         -8.5
       ]
     }
-  ]
+  ],
+  "lointain": {
+    "origine": [
+      0,
+      0
+    ],
+    "altitude": 0,
+    "cap_deg": 0
+  },
+  "trace": {
+    "_doc": "Le village sur sa butte : la place du conseil en contrebas sous le grand arbre, une cour par case, la grand-rue du sud au nord qui contourne l'arbre, deux chemins vers la piste (est) et les falaises (ouest). Sans bornes : les bords du lieu seuls retiennent Kamé, comme avant. lissage : pentes douces entre les paliers ; usure : terre battue peinte dans le terrain ; prairie : touffes au vent. Valeurs [D].",
+    "voies": [
+      {
+        "id": "grand_rue",
+        "role": "principale",
+        "surface": "battue",
+        "largeur": 2.4,
+        "accotement": 0.8,
+        "points": [
+          [
+            0,
+            17.8,
+            0.75
+          ],
+          [
+            0.7,
+            12.5,
+            0.3
+          ],
+          [
+            0,
+            7.2,
+            -0.45
+          ],
+          [
+            -3.6,
+            3.2,
+            -0.5
+          ],
+          [
+            -4.6,
+            -1.8,
+            -0.5
+          ],
+          [
+            -2.4,
+            -6.4,
+            -0.45
+          ],
+          [
+            0.3,
+            -11.5,
+            0.45
+          ],
+          [
+            0,
+            -17.8,
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "vers_piste",
+        "role": "fourche",
+        "depuis": "place",
+        "surface": "battue",
+        "largeur": 1.8,
+        "accotement": 0.6,
+        "points": [
+          [
+            6.2,
+            -1.0,
+            -0.5
+          ],
+          [
+            11.5,
+            -3.4,
+            0.1
+          ],
+          [
+            18.3,
+            -3.0,
+            0.6
+          ]
+        ]
+      },
+      {
+        "id": "vers_falaises",
+        "role": "fourche",
+        "depuis": "place",
+        "surface": "battue",
+        "largeur": 1.8,
+        "accotement": 0.6,
+        "points": [
+          [
+            -6.4,
+            0.4,
+            -0.5
+          ],
+          [
+            -11.5,
+            -0.1,
+            0.15
+          ],
+          [
+            -18.3,
+            -3.0,
+            0.6
+          ]
+        ]
+      }
+    ],
+    "clairieres": [
+      {
+        "id": "place",
+        "centre": [
+          0,
+          0
+        ],
+        "rayon": 7.0,
+        "y": -0.5
+      },
+      {
+        "id": "puits",
+        "centre": [
+          -9,
+          5.5
+        ],
+        "rayon": 2.2,
+        "y": -0.1
+      },
+      {
+        "id": "cour_0",
+        "centre": [
+          -13,
+          11
+        ],
+        "rayon": 3.2,
+        "y": 0.6
+      },
+      {
+        "id": "cour_1",
+        "centre": [
+          -15,
+          2
+        ],
+        "rayon": 3.0,
+        "y": 0.4
+      },
+      {
+        "id": "cour_potiere",
+        "centre": [
+          -12,
+          -3.6
+        ],
+        "rayon": 2.6,
+        "y": 0.2
+      },
+      {
+        "id": "cour_2",
+        "centre": [
+          -13,
+          -9
+        ],
+        "rayon": 3.2,
+        "y": 0.7
+      },
+      {
+        "id": "cour_3",
+        "centre": [
+          13,
+          11
+        ],
+        "rayon": 3.2,
+        "y": 0.6
+      },
+      {
+        "id": "cour_4",
+        "centre": [
+          15,
+          2
+        ],
+        "rayon": 3.0,
+        "y": 0.45
+      },
+      {
+        "id": "cour_5",
+        "centre": [
+          -5,
+          14
+        ],
+        "rayon": 3.2,
+        "y": 0.35
+      },
+      {
+        "id": "cour_6",
+        "centre": [
+          6,
+          14
+        ],
+        "rayon": 3.2,
+        "y": 0.35
+      },
+      {
+        "id": "cour_assiatou",
+        "centre": [
+          11.5,
+          -8.5
+        ],
+        "rayon": 3.4,
+        "y": 0.9
+      },
+      {
+        "id": "greniers_o",
+        "centre": [
+          -7,
+          -14
+        ],
+        "rayon": 3.6,
+        "y": 0.95
+      },
+      {
+        "id": "greniers_e",
+        "centre": [
+          7,
+          -14
+        ],
+        "rayon": 3.6,
+        "y": 0.95
+      }
+    ],
+    "herbes": [],
+    "ravins": [],
+    "talus": {
+      "hauteur": 0.55,
+      "largeur": 4.0,
+      "bruit": 0.5,
+      "chute": 3.6,
+      "retombee": 15.0
+    },
+    "marge": 14.0,
+    "bornes": false,
+    "lissage": 60,
+    "usure": {
+      "herbe": "herbe",
+      "terre": "battue",
+      "roche": "roche",
+      "debord": 1.5,
+      "bruit": 1.5
+    },
+    "prairie": {
+      "densite": 1.7,
+      "ecart": [
+        1.5,
+        40.0
+      ],
+      "hauteur": [
+        0.22,
+        0.85
+      ],
+      "vides": 0.45,
+      "graine": 8,
+      "pied_murs": 16
+    },
+    "bordure": [
+      {
+        "batisse": "rocher",
+        "ecart": [
+          2.5,
+          14.0
+        ],
+        "pas": 9.0,
+        "hauteur": [
+          0.4,
+          1.3
+        ],
+        "graine": 31,
+        "collider": "none"
+      }
+    ]
+  },
+  "semis": [
+    {
+      "id": "buissons_0",
+      "modele": "res://assets/decor/nature/buisson.gltf",
+      "centre": [
+        -26,
+        -2
+      ],
+      "taille": [
+        11,
+        56
+      ],
+      "nombre": 14,
+      "hauteur": [
+        0.6,
+        1.5
+      ],
+      "graine": 60,
+      "teinte": "c8a860",
+      "eviter": [
+        [
+          -28,
+          -9,
+          2.5
+        ],
+        [
+          27,
+          3,
+          2.5
+        ],
+        [
+          26,
+          -24,
+          4
+        ],
+        [
+          0,
+          24,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "buissons_1",
+      "modele": "res://assets/decor/nature/buisson.gltf",
+      "centre": [
+        26,
+        -2
+      ],
+      "taille": [
+        11,
+        56
+      ],
+      "nombre": 14,
+      "hauteur": [
+        0.6,
+        1.5
+      ],
+      "graine": 61,
+      "teinte": "c8a860",
+      "eviter": [
+        [
+          -28,
+          -9,
+          2.5
+        ],
+        [
+          27,
+          3,
+          2.5
+        ],
+        [
+          26,
+          -24,
+          4
+        ],
+        [
+          0,
+          24,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "buissons_2",
+      "modele": "res://assets/decor/nature/buisson.gltf",
+      "centre": [
+        0,
+        -27
+      ],
+      "taille": [
+        42,
+        11
+      ],
+      "nombre": 12,
+      "hauteur": [
+        0.6,
+        1.5
+      ],
+      "graine": 62,
+      "teinte": "c8a860",
+      "eviter": [
+        [
+          -28,
+          -9,
+          2.5
+        ],
+        [
+          27,
+          3,
+          2.5
+        ],
+        [
+          26,
+          -24,
+          4
+        ],
+        [
+          0,
+          24,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "buissons_3",
+      "modele": "res://assets/decor/nature/buisson.gltf",
+      "centre": [
+        0,
+        27
+      ],
+      "taille": [
+        42,
+        11
+      ],
+      "nombre": 10,
+      "hauteur": [
+        0.6,
+        1.5
+      ],
+      "graine": 63,
+      "teinte": "c8a860",
+      "eviter": [
+        [
+          -28,
+          -9,
+          2.5
+        ],
+        [
+          27,
+          3,
+          2.5
+        ],
+        [
+          26,
+          -24,
+          4
+        ],
+        [
+          0,
+          24,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "herbes_hautes",
+      "modele": "res://assets/decor/nature/herbe_haute.gltf",
+      "centre": [
+        0,
+        0
+      ],
+      "taille": [
+        60,
+        60
+      ],
+      "nombre": 46,
+      "hauteur": [
+        0.7,
+        1.3
+      ],
+      "graine": 71,
+      "teinte": "e0c080",
+      "eviter": [
+        [
+          0,
+          0,
+          19
+        ]
+      ]
+    }
+  ],
+  "lueurs": {
+    "moments": {
+      "soir": 1.0,
+      "nuit": 0.85
+    },
+    "couleur": "ffad5c",
+    "maisons": [
+      "case_0",
+      "case_2",
+      "case_3",
+      "case_5"
+    ]
+  },
+  "lumiere_cuite": {
+    "fichier": "res://assets/lumiere/kelenga/{moment}.lmbake",
+    "qualite": "moyen",
+    "rebonds": 2,
+    "densite": 0.8
+  }
 }

@@ -56,6 +56,8 @@ Toute décision de design se vérifie contre ces règles. Une idée qui en viole
 9. **Les données à part.** Personnages, techniques, objets, dialogues, quêtes, loyautés et cinématiques vivent dans des fichiers de données, jamais dans la logique ; la logique se teste sans écran.
 10. **Chaque nouveauté répond à : « qu'est-ce que cela apporte au plaisir de jouer et à l'histoire ? »** Sinon, elle n'entre pas.
 
+**Voyage (décision de Kevin du 22 décembre 2026)** : une région est un seul territoire, parcouru à pied sans écran noir, avec plusieurs chemins vers chaque but ; entre deux régions, un passage joué. Alma traverse en planant (son don), Kamé en courant (la Course du vent, apprise aux falaises). Première région : les Hautes Savanes, preuve avant les autres.
+
 Corollaire : l'épique vient de l'histoire et de la mise en scène, pas de la taille du monde. Un lieu existe parce qu'il sert le récit, le combat ou l'Allégeance.
 
 ## Direction artistique : « tradition et technologie ancienne » (verrouillée)
@@ -84,6 +86,15 @@ Trois critères pour toute décision visuelle : **majestueux au premier regard, 
 - **Jour** : lumière franche, ombres courtes, couleurs de la province.
 
 **La technologie ancienne** suit trois règles [D] : elle est gravée dans les matériaux du royaume (glyphes, veines, cristaux, sphères de laiton), jamais posée dessus ; elle s'allume et s'éteint avec l'histoire (éteinte la nuit du coup d'État, rallumée par la clé réunie) ; elle est rare dans les provinces et dense au palais.
+
+**Deux sciences (décision de Kevin du 22 décembre 2026).** Les villages ne sont pas des villages d'autrefois : Ekondo est en avance sur son temps, la capitale plus que tout autre lieu.
+
+- **La science des habitants** : vent, eau, feu, aimant et cristaux taillés dans la région, une science par région, visible dans chaque village et au plus haut dans la capitale. Une forme familière qui fait une chose impossible (toit-fleur, grenier flottant), toujours utile à quelqu'un. Le Tribut d'Essomba emporte les cristaux : les machines s'arrêtent, et repartent quand la province est libérée, sauf quand un choix du récit veut qu'on éteigne (Grand Fourneau, chapitre 7).
+- **La science des rois** : c'est la « technologie ancienne » ci-dessus. Ses trois règles ne changent pas ; seule la clé la réveille.
+
+Les deux luisent en turquoise (décision de Kevin du 22 décembre). On les distingue par la force : petite lumière fixe et pâle dans les cristaux des habitants ; grands glyphes turquoise et or qui palpitent, courent dans le sol vers le héros, avec un son grave et une vibration, pour celle des rois.
+
+Rien de Wakanda (aucun nom, matériau, costume ni bâtiment).
 
 **Personnages** : modèles 3D tirés des illustrations validées, texturés dans la même main que le décor, sur un squelette humanoïde commun ; proportions légèrement stylisées, environ 6 têtes pour un adulte et 5 pour un enfant de 12 ans. Chaque maison a sa couleur (tableau du cahier de l'art), visible au moins sur une écharpe ou une bannière. Les deux moitiés de la clé sont toujours visibles au cou des jumeaux.
 

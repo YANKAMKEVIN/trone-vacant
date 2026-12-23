@@ -99,6 +99,7 @@
     ]
   },
   "lieux": {
+    "kelenga": [{"espece": "belier", "parc": {"centre": [-16.0, -15.3], "rayon": 2.2}}, {"espece": "tourterelles", "moments": ["matin", "jour", "soir"]}],
     "gue_hippopotames": [{"espece": "hippopotame"}],
     "bergeries": [{"espece": "belier", "moments": ["matin", "jour", "soir"]}],
     "banc_climat": false,

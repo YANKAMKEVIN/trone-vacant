@@ -1,0 +1,66 @@
+{
+  "_doc": "Départ direct (--depart=kelenga_soir) : vitrine 3D, Kamé entre à Kélenga au coucher du soleil, chapitre 5 passé (Koffi présent ; les autres villageois n'ont pas encore de modèle). Pour juger le rendu et mesurer la fluidité sur téléphone (docs/tech/vitrine_kelenga.md). Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "kelenga",
+  "position": [
+    0.0,
+    0.0,
+    17.0
+  ],
+  "yaw": 0.0,
+  "moment": "soir",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "heros": "kame",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "chapitre8.fini": true,
+    "chapitre9.fini": true,
+    "chapitre10.fini": true,
+    "chapitre11.fini": true,
+    "ch6.etape": "fini",
+    "ch12.etape": "camp"
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "ela",
+      "boue"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 3630
+      },
+      "tidiane_guerrier": {
+        "xp": 3000
+      },
+      "ela": {
+        "xp": 3000
+      },
+      "boue": {
+        "xp": 3000
+      }
+    },
+    "sac": {
+      "baume": 4
+    },
+    "cauris": 0
+  }
+}

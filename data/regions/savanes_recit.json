@@ -1,0 +1,179 @@
+{
+ "_doc": "Le chapitre 5 dans la région ([RegionStory]). drapeau : la partie joue ce chapitre dans la région ; sans lui, les petits lieux d'origine restent (parties déjà commencées). arrivees : un voyage du récit vers un ancien lieu mène à cette place de la région ; la plus proche de la position demandée. energie : première règle tenue ; éveil : la lumière revient en vague depuis le grand arbre la première fois que `si` tient. Valeurs [D]. couches : boucles posées par-dessus la musique ([RegionScore]) ; plein puis rayon (m) depuis un centre, ou gardes : distances au groupe ennemi le plus proche. pas : son des pas par matière du relief ; ponts : rectangles de bois. heures : heure imposée en revenant d'un intérieur (le serment se tient de nuit, quand la lumière revient).",
+ "region": "savanes_region",
+ "drapeau": "region.savanes",
+ "arrivees": {
+  "col_des_vents": [
+   [
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     141
+    ]
+   ]
+  ],
+  "kelenga": [
+   [
+    [
+     0,
+     4.5
+    ],
+    [
+     2,
+     7.5
+    ]
+   ],
+   [
+    [
+     7.2,
+     4.2
+    ],
+    [
+     7.6,
+     6.0
+    ]
+   ],
+   [
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     38
+    ]
+   ]
+  ],
+  "abords_grenier": [
+   [
+    [
+     0,
+     -9.6
+    ],
+    [
+     0,
+     -96
+    ]
+   ],
+   [
+    [
+     -8.6,
+     -9
+    ],
+    [
+     -33.5,
+     -112
+    ]
+   ]
+  ],
+  "camp_deserteurs": [
+   [
+    [
+     0,
+     12.5
+    ],
+    [
+     105,
+     -44
+    ]
+   ]
+  ],
+  "piste_termitieres": [
+   [
+    [
+     0,
+     -29.5
+    ],
+    [
+     60,
+     0
+    ]
+   ]
+  ],
+  "falaises_vent": [
+   [
+    [
+     29.5,
+     0
+    ],
+    [
+     -74,
+     8
+    ]
+   ]
+  ]
+ },
+ "energie": [
+  {
+   "si": "!ch5.etape",
+   "valeur": 1.0
+  },
+  {
+   "si": "recit.ch5_11_massamba | chapitre5.fini",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch5.etape",
+   "valeur": 0.12
+  }
+ ],
+ "eveil": {
+  "si": "recit.ch5_11_massamba",
+  "drapeau": "region.savanes.rallume",
+  "centre": [
+   0,
+   -1
+  ],
+  "rayon": 170,
+  "duree": 11.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    0,
+    0
+   ],
+   "plein": 26,
+   "rayon": 58
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    -1
+   ],
+   "plein": 60,
+   "rayon": 150,
+   "si": "recit.ch5_11_massamba"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_herbe",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_herbe",
+  "lit": "pas_sable"
+ },
+ "ponts": [
+  [
+   63,
+   -3,
+   88,
+   3
+  ]
+ ],
+ "heures": {
+  "toit_tour": "nuit"
+ }
+}

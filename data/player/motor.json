@@ -1,5 +1,5 @@
 {
-  "_doc": "Déplacement libre du joueur (3D), en mètres et secondes. Vitesses de marche et de course = vitesses naturelles des animations Mixamo de Kamé (data/player/locomotion.json, foulée ÷ durée) : à pleine allure, l'animation joue à son rythme d'origine ; test_kame_model vérifie l'accord. Autres valeurs [D].",
+  "_doc": "Déplacement libre du joueur (3D), en mètres et secondes. Vitesses de marche et de course = vitesses naturelles des animations Mixamo de Kamé (data/player/locomotion.json, foulée ÷ durée) : à pleine allure, l'animation joue à son rythme d'origine ; test_kame_model vérifie l'accord. Autres valeurs [D]. sprint_* et wind_speed : la course lancée de Kamé dans une région continue, et la Course du vent une fois le Vent appris (deblocage.vent).",
   "walk_speed": 1.2,
   "run_speed": 3.73,
   "acceleration": 14.0,
@@ -7,5 +7,8 @@
   "turn_speed": 12.0,
   "dead_zone": 0.15,
   "run_stick": 0.9,
-  "gravity": 18.0
+  "gravity": 18.0,
+  "sprint_speed": 5.6,
+  "wind_speed": 7.4,
+  "sprint_after": 0.8
 }

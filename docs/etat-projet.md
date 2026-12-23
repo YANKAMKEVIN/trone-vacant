@@ -1,6 +1,40 @@
 # État du projet
 
-_Mis à jour le 2026-12-21._
+_Mis à jour le 2026-12-23._
+
+## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
+
+Plan en six lots (vers 19/20) enchaînés sans crédit à la demande de Kevin ; méthode et fichiers dans `docs/tech/region.md`.
+**Fait** : 1 sols, herbe, mil, nature ; 2 lumière ; 3 vie (habitants à l'ouvrage, troupeaux, grand oiseau, sons placés) ;
+4 **chapitre 5 entier dans la région**, est et ouest dans l'ordre voulu, trois entrées au Grand Grenier, village presque éteint
+par le Tribut puis rallumé par une vague la nuit du serment, 15 trouvailles, 14 répliques de route ; 5 huit personnages par
+retouche et accessoires ; 6 couches musicales, foulées selon le sol, vibrations. Bots `chapitre5_region` et
+`chapitre5_region_vent` réussis (CI : « Bot (région des Savanes) »).
+**Passe « de 12 à 19 » (23/12, sans crédit)** : quatre sortes de maisons, arbre à palabres et son banc, atelier, mobilier ; terre
+calmée, village foulé ; tables rocheuses modelées ; village 541 → 428 appels de dessin au haut ; déserteurs et lanciers
+tous différents ; ouvertures filmées (Tribut, feu, camp, épreuve, conseil, toit, serment), émotions des répliques ; toit
+de la tour modelé, Massamba a sa silhouette, sa musique et une attaque en cinq temps (`vent_vole`, mêmes dégâts que
+`taillade` ; vaut aussi pour le jeu normal et la 2D). **S24 mesuré le 23/12** (haut, robot, sonde `PERF_TRANCHE` toutes les 2 s : lieu, scène, ce qui limite) : 57 à 59 images/s partout,
+sauf les 30 m avant la porte du village (**52 à 55**, processeur et carte graphique au bord). L'écran rend une image toutes les 17,04 ms :
+c'est son rythme, pas une surcharge. Changement d'heure : terrain, montagnes et gestes repris d'une construction à l'autre
+([BuiltMeshes], [CombatClips]), gel de 2,5 s → moins de 1 s. Ensuite allégé, à remesurer : habitants animés selon leur distance
+([CrowdPace]), herbes sans matrice inverse et touffes fines au loin. Chauffe : 38,4 → 41,6 °C en 3 min 20, alerte 2 (modérée).
+**Suite sans téléphone (23/12 après-midi)** : placement des plaques d'ennemis 28 fois plus rapide (il coûtait la moitié d'un combat au
+processeur), Kamé et équipe cachés endormis pendant un combat, pièces au vent endormies au loin : image de combat 2,3 → 1,15 ms
+sur ordinateur. **Bêtes, dans tout le jeu 3D** : douze squelettes refaits dans le bon sens (elles attaquaient à reculons), vrai
+bond d'attaque, recul du coup et chute sur le flanc ([BeastReaction]) au lieu du tremblement et de l'aplatissement. **Visages vivants**
+([FaceLife], 14 visages HD) : clignements, bouche qui suit les mots, sourcils et lèvres selon l'humeur. Point noir au milieu des
+fronts corrigé (matériau des peaux). Zéro crédit. À juger sur S24. **Suite (23/12, 15 h)** : le regard suit
+l'interlocuteur ; visages vivants étendus à 27 corps sans visage HD (17 complets, 10 à la bouche seule dont la peinture des yeux est à
+refaire, `docs/tech/visage.md`) ; bonnet du berger, barbes et sourcils bleus corrigés ; coiffes ajustées
+aux crânes (`tools/region/ajuste_coiffes.py` : turban et bandeaux couvraient les yeux) ; cheveux de Kamé éclairés (découpe des
+mèches par `discard` : ALPHA_SCISSOR perdait le soleil près d'une lampe ; `ekondo_leaves` et `banner_sway` l'utilisent encore, à
+vérifier) ; **carte graphique** : le sol de la région ne lit que les matières visibles, image entière -25 à -31 % en rendu logiciel,
+même image, à mesurer sur S24. Question à Kevin : mode « économie » à 30 images/s ? prochaine région ?
+**À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
+(`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
+vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
+niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux de nuit.
 
 ## Bande-annonce Play Store — branche `claude/boutique-bande-annonce` (21/12, fin du point 49)
 
@@ -2054,6 +2088,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 ## Reportés (rendu)
 
+- **Région des Hautes Savanes habillée (22/12)** : 17 pièces Blender, version lointaine au-delà de 48 m, plus aucun volume gris ; reste l'entrée des caves, les habitants, le grand oiseau des tours, la mesure sur S24 et S21. Base : 300 × 300 m sans écran noir, bot de bout en bout ; à parcourir sur S24 (`--depart=savanes_region`, `docs/tech/region.md`). Lumière turquoise gardée pour les deux sciences. Kevin aime la taille (22/12). Ajoutés ensuite : course de Kamé, caméra vers le ciel, dos des 18 personnages repeints (`tools/assets/dos_peint.py`). Ahou : textures retouchées aussi dans le `.glb` (sinon perdues).
+- **Kélenga futuriste (22/12)** : pièces du vent modelées dans Blender (`KitWind`), 814 000 triangles au niveau haut, 584 000 au moyen ; à valider sur S24. Cartes de lumière à recuire (ombres au sol des anciennes cases). Suite : https://claude.ai/artifact/6XwRdcpKmE4DMnnQ8iz5KJ (nouvelle direction, vision mise à jour, relecture du récit faite ; reste à décider : couleur de la lumière des habitants). Prochaine étape : la région des Hautes Savanes en volumes gris.
+- **Kélenga** : Assiatou, Tiémoko, l'enfant, Kadi, la femme du puits et Lamine n'ont pas de modèle 3D (capsules bleues) ; à traiter à l'étape 4 de la vitrine.
+- **Kélenga validé sur S24 le 22/12** (60 images/s au niveau haut, héros immobile). Corrigé ensuite : compagnons hors du regard de la caméra, ombres du soleil sans dents de scie (tous les lieux en plein air), tas de bois.
 - **QA Mac du 20/12 (main 8d52f96d)** : import, tests `-f 2d` (11 026 assertions) et bot du prologue verts ; 16,7 à 18 ms par image, gels seulement aux chargements de lieu (80 à 86 ms) et à l'écran de voyage (416 ms au pire) ; GPU non mesuré (S24 branché : `tools/mesure_2d.sh <série>`). **À juger sur S24** : (1) le mot flottant « Protégé » en combat est voulu (`BattleEventView`, événement `effet`, ancré sur la tête), seule sa taille « grand » au début du saut est à voir sur téléphone ; (2) le nom du lieu centré pendant un dialogue (`PlaceTitle.set_centered`) n'a plus de voile, seulement le contour : à relire sur fond chargé, la ligne de contexte surtout ; (3) les menus se capturent avec `tools/capture/capture_menus.gd` (pas avec `capture_2d.gd`). Les bots plantaient sans `timeout` sur Mac : corrigé (PR 383, `gtimeout`).
 
 - Combat actif : un mot qui flotte (« Trop tôt ») peut passer un instant sur la plaque du

@@ -9,7 +9,8 @@ course, attaque). Sortie prête pour le jeu : échelle cuite (HAUTEUR mètres, p
 museau vers +z comme les modèles Mixamo), texture JPEG, 4 os par sommet.
 
 Usage : tools/assets/quadrupede_rig.py ENTREE.glb SORTIE.glb HAUTEUR_M [TEXTURE_PX] [--tete=+z|-z|+x|-x]
---tete : sens du museau dans le GLB d'entrée (sinon deviné : le bout le plus fourni est la tête).
+--tete : sens du museau dans le GLB d'entrée. À DONNER TOUJOURS : deviné (le bout le plus fourni), il s'est
+trompé sur onze bêtes sur douze, squelette queue devant, jusqu'au 23 décembre 2026. Relire l'aperçu.
 """
 from __future__ import annotations
 
@@ -77,7 +78,8 @@ def load(path: str) -> dict:
     img = gltf["images"][gltf["textures"][tex]["source"]]
     view = gltf["bufferViews"][img["bufferView"]]
     raw = blob[view.get("byteOffset", 0):view.get("byteOffset", 0) + view["byteLength"]]
-    return {"pos": pos, "uv": uv, "tri": tri, "image": Image.open(io.BytesIO(raw)).convert("RGB")}
+    return {"pos": pos, "uv": uv, "tri": tri, "image": Image.open(io.BytesIO(raw)).convert("RGB"),
+            "jpeg": bytes(raw) if bytes(raw[:2]) == b"\xff\xd8" else None}
 
 
 def orient(pos: np.ndarray, tete: str | None) -> np.ndarray:
@@ -202,8 +204,42 @@ def seg_dist(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return np.linalg.norm(p - (a + t[:, None] * ab), axis=1)
 
 
-def skin(pos: np.ndarray, names: list[str], parents: list[int], pts: np.ndarray, lm: dict):
+def hind_legs(pos: np.ndarray, tri: np.ndarray, lm: dict) -> np.ndarray:
+    """Vrai pour les sommets des pattes arrière sous le ventre : morceaux de maillage qui descendent
+    jusqu'à un pied. Un jarret dépasse loin derrière le pied ; pris pour la queue, il s'étirait."""
+    _, key = np.unique(np.round(pos, 4), axis=0, return_inverse=True)
+    key = key.reshape(-1)
+    zc = (lm["z_front"] + lm["z_back"]) / 2
+    # À hauteur de jarret, une queue qui pend est d'habitude encore séparée des pattes.
+    inside = (pos[:, 1] < 0.8 * lm["belly"]) & (pos[:, 2] < zc)
+    root = np.arange(key.max() + 1)
+    edges = np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]]])
+    edges = edges[inside[edges].all(axis=1)]
+    a, b = key[edges[:, 0]], key[edges[:, 1]]
+    while True:  # étiquette la plus basse, propagée jusqu'à ce que rien ne change
+        low = np.minimum(root[a], root[b])
+        before = root.copy()
+        np.minimum.at(root, a, low)
+        np.minimum.at(root, b, low)
+        if np.array_equal(root, before):
+            break
+    label = root[key]
+    legs = np.zeros(len(pos), bool)
+    reach = 0.12 * (lm["zmax"] - lm["zmin"])
+    for leg in ("arg", "ard"):
+        paw = lm["paws"][leg]
+        sole = inside & (pos[:, 1] < 0.08 * lm["h"]) & (np.abs(pos[:, 2] - paw[2]) < reach) \
+            & ((pos[:, 0] >= 0) == (paw[0] >= 0))
+        legs |= inside & np.isin(label, np.unique(label[sole]))
+    # Queue collée à une patte par le maillage : fine et au milieu, elle reste une queue.
+    slim = np.abs(pos[:, 0]) < 0.3 * abs(lm["paws"]["arg"][0])
+    return legs & ~(slim & (pos[:, 2] < lm["z_back"] - reach))
+
+
+def skin(pos: np.ndarray, names: list[str], parents: list[int], pts: np.ndarray, lm: dict,
+         tri: np.ndarray | None = None):
     """Poids de peau : distance à chaque os (segment vers son enfant), pattes cloisonnées."""
+    hocks = hind_legs(pos, tri, lm) if tri is not None else np.zeros(len(pos), bool)
     children = {i: [c for c, p in enumerate(parents) if p == i] for i in range(len(names))}
     belly = lm["belly"]
     zc = (lm["z_front"] + lm["z_back"]) / 2
@@ -227,13 +263,13 @@ def skin(pos: np.ndarray, names: list[str], parents: list[int], pts: np.ndarray,
             wrong |= (pos[:, 2] >= zc) != front
             wrong |= pos[:, 1] > belly + 0.5 * (pts[i][1] - belly) + 0.15 * lm["h"]
             span = lm["zmax"] - lm["zmin"]
-            wrong |= pos[:, 2] < lm["z_back"] - 0.08 * span  # la queue, derrière les pattes
+            wrong |= (pos[:, 2] < lm["z_back"] - 0.08 * span) & ~hocks  # la queue, derrière les pattes
             wrong |= pos[:, 2] > lm["z_front"] + 0.08 * span  # le menton, devant les pattes
             d[wrong, i] += 10.0
         elif not name.startswith(("bete_queue", "bete_bassin")):
             d[pos[:, 1] < 0.6 * belly, i] += 10.0
         if name.startswith("bete_queue"):
-            d[pos[:, 2] > lm["z_back"], i] += 10.0
+            d[(pos[:, 2] > lm["z_back"]) | hocks, i] += 10.0
         if name == "bete_bassin":
             d[pos[:, 2] < pts[names.index("bete_queue2")][2], i] += 10.0
     w = 1.0 / np.maximum(d, 1e-4) ** 4
@@ -284,11 +320,14 @@ def write(path: str, src: dict, pos, j4, w4, names, parents, pts, anims, tex_px:
              "JOINTS_0": acc(j4, "VEC4", 5123), "WEIGHTS_0": acc(w4, "VEC4", 5126)}
     idx = acc(tri.reshape(-1).astype(np.uint32), "SCALAR", 5125, 34963)
     img = src["image"]
-    if max(img.size) > tex_px:
-        img = img.resize((tex_px, tex_px * img.height // img.width), Image.LANCZOS)
-    buf = io.BytesIO()
-    img.save(buf, "JPEG", quality=88)
-    gltf["images"] = [{"bufferView": out.add(buf.getvalue()), "mimeType": "image/jpeg"}]
+    packed = src.get("jpeg")
+    if max(img.size) > tex_px or packed is None:
+        if max(img.size) > tex_px:
+            img = img.resize((tex_px, tex_px * img.height // img.width), Image.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=88)
+        packed = buf.getvalue()  # sinon la peinture d'origine passe telle quelle (re-rigger ne l'abîme pas)
+    gltf["images"] = [{"bufferView": out.add(packed), "mimeType": "image/jpeg"}]
     gltf["textures"] = [{"source": 0}]
     gltf["materials"] = [{"name": "bete", "pbrMetallicRoughness": {
         "baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 1.0}}]
@@ -335,7 +374,7 @@ def rig(src_path: str, height: float, tete: str | None = None):
     pos = normalise(orient(src["pos"], tete), height)
     lm = landmarks(pos)
     names, parents, pts = skeleton(lm)
-    j4, w4 = skin(pos, names, parents, pts, lm)
+    j4, w4 = skin(pos, names, parents, pts, lm, src["tri"])
     return src, pos, lm, names, parents, pts, j4, w4
 
 

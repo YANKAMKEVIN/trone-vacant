@@ -14,6 +14,10 @@ const HIPS: String = "mixamorig_Hips"
 
 static var _data: Dictionary = {}
 static var _source: Dictionary = {}
+## Clips déjà reciblés, par squelette (empreinte de [method _stamp]) : cinq villageois du même corps
+## partagent leurs animations au lieu de les recalculer (8 ms chacun). Au plus [constant KEPT] corps.
+const KEPT: int = 24
+static var _bodies: Dictionary = {}
 
 
 static func data() -> Dictionary:
@@ -71,15 +75,38 @@ static func attach(player: AnimationPlayer, skeleton: Skeleton3D, from: Dictiona
 		return 0
 	var root := player.get_node(player.root_node)
 	var prefix := String(root.get_path_to(skeleton))
-	var ratio := hips_height(skeleton) / maxf(0.01, float(src.get("hanches", 1.0)))
-	var table := ClipRetarget.offsets(src.get("repos", {}), skeleton)
+	# La bibliothèque reste propre à chacun (un combat y ajoute ses variantes) ; les clips sont communs.
 	var lib := AnimationLibrary.new()
-	for clip: String in src.get("animations", {}):
-		lib.add_animation(clip, retarget(src["animations"][clip], skeleton, prefix, ratio, table))
+	var clips := _retargeted(src, skeleton, prefix, _stamp(skeleton, prefix) if from.is_empty() else 0)
+	for clip: String in clips:
+		lib.add_animation(clip, clips[clip])
 	if player.has_animation_library(LIBRARY):
 		player.remove_animation_library(LIBRARY)
 	player.add_animation_library(LIBRARY, lib)
 	return lib.get_animation_list().size()
+
+
+static func _retargeted(src: Dictionary, skeleton: Skeleton3D, prefix: String, stamp: int) -> Dictionary:
+	if stamp != 0 and _bodies.has(stamp):
+		return _bodies[stamp]
+	var ratio := hips_height(skeleton) / maxf(0.01, float(src.get("hanches", 1.0)))
+	var table := ClipRetarget.offsets(src.get("repos", {}), skeleton)
+	var out := {}
+	for clip: String in src.get("animations", {}):
+		out[clip] = retarget(src["animations"][clip], skeleton, prefix, ratio, table)
+	if stamp != 0:
+		if _bodies.size() >= KEPT:
+			_bodies.erase(_bodies.keys()[0])
+		_bodies[stamp] = out
+	return out
+
+
+## Empreinte d'un squelette : son chemin, ses os et leur repos. Deux corps de même empreinte bougent pareil.
+static func _stamp(skeleton: Skeleton3D, prefix: String) -> int:
+	var parts: Array = [prefix]
+	for b in skeleton.get_bone_count():
+		parts.append_array([skeleton.get_bone_name(b), skeleton.get_bone_parent(b), skeleton.get_bone_rest(b)])
+	return hash(parts)
 
 
 ## Copie de [param anim] pour [param skeleton] (chemin [param prefix] depuis la racine du lecteur) :

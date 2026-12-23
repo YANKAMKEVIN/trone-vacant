@@ -1,0 +1,58 @@
+{
+  "_doc": "Départ direct (--depart=savanes_region) : la région continue des Hautes Savanes en volumes gris, depuis le haut du col. Essai des distances et des combats, hors de l'histoire. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "savanes_region",
+  "position": [
+    0.0,
+    24.0,
+    141.0
+  ],
+  "yaw": 0.0,
+  "moment": "soir",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "heros": "kame",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "deblocage.vent": true
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "ela",
+      "boue"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 9500
+      },
+      "tidiane_guerrier": {
+        "xp": 9500
+      },
+      "ela": {
+        "xp": 9500
+      },
+      "boue": {
+        "xp": 9500
+      }
+    },
+    "sac": {
+      "baume": 8
+    },
+    "cauris": 0
+  }
+}

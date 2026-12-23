@@ -8,6 +8,8 @@ uniform float amplitude = 0.09;
 uniform float vitesse = 1.1;
 uniform vec2 vent = vec2(0.8, 0.35);
 uniform float roughness_value = 1.0;
+// Reflet : à baisser quand le soleil est bas en face (les brins blanchissaient à contre-jour).
+uniform float specular_value = 0.5;
 
 void vertex() {
 	float hauteur = max(VERTEX.y, 0.0);
@@ -23,4 +25,5 @@ void vertex() {
 void fragment() {
 	ALBEDO = COLOR.rgb;
 	ROUGHNESS = roughness_value;
+	SPECULAR = specular_value;
 }

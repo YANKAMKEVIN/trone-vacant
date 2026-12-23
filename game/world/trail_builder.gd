@@ -13,6 +13,8 @@ const BORDER_HEIGHT: float = 6.0
 ## Le bord du chemin ondule de ±12 % de sa largeur [D] : il ne paraît pas tiré à la règle.
 const EDGE_WOBBLE: float = 0.12
 const TERRAIN_SHADER: Shader = preload("res://game/world/trail_terrain.gdshader")
+## Terrain où le passage a usé l'herbe (`trace.usure`) : la terre battue se fond dans la prairie.
+const WORN_SHADER: Shader = preload("res://game/world/trail_worn.gdshader")
 ## Un texel de lumière cuite pour 0,2 m, comme les volumes construits (réglage du projet).
 const LIGHTMAP_TEXEL: float = 0.2
 
@@ -21,13 +23,17 @@ const LIGHTMAP_TEXEL: float = 0.2
 static func build(layout: RoomLayout, root: Node3D, floor_material: Material,
 		surfaces: Dictionary) -> void:
 	var field := layout.field()
-	root.add_child(terrain(field, terrain_material(surfaces, floor_material)))
+	var worn: Dictionary = layout.trail.data.get("usure", {})
+	var ground := worn_material(worn, surfaces) if not worn.is_empty() \
+		else terrain_material(surfaces, floor_material)
+	root.add_child(terrain(field, ground, worn))
 	var paths := Node3D.new()
 	paths.name = "Voies"
 	root.add_child(paths)
 	var palette: Dictionary = layout.data.get("palette", {})
 	var lift := RIBBON_LIFT
-	for v in layout.trail.voies:
+	# Sol usé : les chemins sont peints dans le terrain, sans ruban posé dessus.
+	for v in layout.trail.voies if worn.is_empty() else ([] as Array[Dictionary]):
 		var material := SurfaceMaterial.build(surfaces.get(v.surface, {}),
 			str(palette.get("floor", "5a5048")))
 		paths.add_child(ribbon(v, material, lift, field))
@@ -54,15 +60,43 @@ static func terrain_material(surfaces: Dictionary, floor_material: Material) -> 
 	return material
 
 
-## Terrain : un maillage de la grille, et sa collision en carte de hauteurs.
-static func terrain(field: TrailField, material: Material) -> StaticBody3D:
+## Matériau d'un sol usé : prairie, terre battue et roche (clés de « surfaces ») mêlées par pixel.
+static func worn_material(worn: Dictionary, surfaces: Dictionary) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = WORN_SHADER
+	for pair: Array in [["prairie", "herbe"], ["battue", "terre"], ["pente", "roche"]]:
+		var spec: Dictionary = surfaces.get(str(worn.get(pair[1], pair[1])), {})
+		var path := str(spec.get("albedo", ""))
+		if ResourceLoader.exists(path):
+			material.set_shader_parameter(pair[0] + "_texture", load(path))
+		material.set_shader_parameter(pair[0] + "_tint", Color(str(spec.get("tint", "ffffff"))))
+		material.set_shader_parameter(pair[0] + "_scale", 1.0 / maxf(float(spec.get("tile_m", 3.0)), 0.01))
+	return material
+
+
+## Part de terre battue (0 à 1) à la distance [param d] du praticable : pleine dedans, elle
+## s'efface sur `debord` mètres, d'un bord irrégulier.
+static func wear_at(d: float, at: Vector2, worn: Dictionary, noise: FastNoiseLite) -> float:
+	var reach := maxf(float(worn.get("debord", 1.6)), 0.1)
+	var ragged := d + noise.get_noise_2dv(at) * float(worn.get("bruit", 1.4))
+	return 1.0 - smoothstep(-reach * 0.5, reach, ragged)
+
+
+## Terrain : un maillage de la grille, et sa collision en carte de hauteurs. [param worn] : la
+## part de terre battue va dans le rouge des sommets.
+static func terrain(field: TrailField, material: Material, worn: Dictionary = {}) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.name = "Sol"
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var noise := FastNoiseLite.new()
+	noise.seed = 23
+	noise.frequency = 0.16
 	for row in field.rows:
 		for column in field.columns:
 			var at := field.point(column, row)
+			if not worn.is_empty():
+				tool.set_color(Color(wear_at(field.f[field.index(column, row)], at, worn, noise), 0, 0))
 			# UV2 : le terrain vu du ciel, pour la lumière cuite ([BakedLight]).
 			tool.set_uv2(Vector2(float(column) / float(field.columns - 1),
 				float(row) / float(field.rows - 1)))
@@ -182,5 +216,5 @@ static func settle(layout: RoomLayout, root: Node3D) -> void:
 			continue
 		for child in holder.get_children():
 			var node := child as Node3D
-			if node != null:
+			if node != null and not node.has_meta("absolu"):
 				node.position.y += layout.ground_y(node.position.x, node.position.z)

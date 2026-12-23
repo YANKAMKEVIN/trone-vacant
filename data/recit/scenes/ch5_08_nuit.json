@@ -9,7 +9,8 @@
     },
     {
       "dit": "nafi",
-      "texte": "Tu sens ? La Lance a brûlé le grenier de l'ouest. Pour les déserteurs. Ils appellent ça une leçon."
+      "texte": "Tu sens ? La Lance a brûlé le grenier de l'ouest. Pour les déserteurs. Ils appellent ça une leçon.",
+      "humeur": "colere"
     },
     {
       "notification": "Un grenier brûle à Kélenga",
@@ -23,14 +24,16 @@
     },
     {
       "dit": "koffi",
-      "texte": "Le Tribut de cette lune est divisé par deux. Les enfants mangeront. C'est ce que tu as acheté."
+      "texte": "Le Tribut de cette lune est divisé par deux. Les enfants mangeront. C'est ce que tu as acheté.",
+      "humeur": "neutre"
     },
     {
       "etiquette": "nuit_suite"
     },
     {
       "dit": "koffi",
-      "texte": "Autre chose. Massamba, le percepteur, sait qu'un prince est descendu du col. Il t'attend au Grenier."
+      "texte": "Autre chose. Massamba, le percepteur, sait qu'un prince est descendu du col. Il t'attend au Grenier.",
+      "humeur": "doute"
     },
     {
       "pose": {

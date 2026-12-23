@@ -6,13 +6,15 @@ extends RefCounted
 ## La mesure réelle se fait sur téléphone ([PerfProbe]).
 
 
-static func collect(root: Node) -> Dictionary:
+## [param eye] (Vector3) : ne compter que ce qui est à portée de vue depuis ce point (distances
+## d'affichage des nœuds), comme le téléphone dans une région continue. Sans lui, tout compte.
+static func collect(root: Node, eye: Variant = null) -> Dictionary:
 	var surfaces := 0
 	var casters := 0
 	var triangles := 0
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var instance := node as MeshInstance3D
-		if instance.mesh == null or not _shown(instance):
+		if instance.mesh == null or not _shown(instance) or not in_reach(instance, eye):
 			continue
 		var count := instance.mesh.get_surface_count()
 		surfaces += count
@@ -23,7 +25,8 @@ static func collect(root: Node) -> Dictionary:
 	# Semis (hautes herbes, touffes) : un appel par semis, les triangles de chaque exemplaire.
 	for node in root.find_children("*", "MultiMeshInstance3D", true, false):
 		var multi := (node as MultiMeshInstance3D).multimesh
-		if multi == null or multi.mesh == null or not _shown(node as Node3D):
+		if multi == null or multi.mesh == null or not _shown(node as Node3D) \
+				or not in_reach(node as GeometryInstance3D, eye):
 			continue
 		surfaces += multi.mesh.get_surface_count()
 		for surface in multi.mesh.get_surface_count():
@@ -50,6 +53,15 @@ static func collect(root: Node) -> Dictionary:
 		"triangles": triangles,
 		"shadow_lights": shadow_lights,
 	}
+
+
+## À portée d'affichage depuis [param eye] (null : toujours).
+static func in_reach(node: GeometryInstance3D, eye: Variant) -> bool:
+	if not eye is Vector3:
+		return true
+	var away := node.global_position.distance_to(eye)
+	return away >= node.visibility_range_begin \
+		and (node.visibility_range_end <= 0.0 or away <= node.visibility_range_end)
 
 
 ## Visible, parents compris (le décor dense masqué au niveau bas ne compte pas).

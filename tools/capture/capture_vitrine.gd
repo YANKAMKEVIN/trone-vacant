@@ -1,0 +1,101 @@
+extends SceneTree
+## Vues fixes d'un lieu vitrine, reprises à chaque étape du lot pour comparer avant et après.
+## Usage : godot --path . -s tools/capture/capture_vitrine.gd -- <lieu> <étiquette> [moment] [vue…]
+## Résultat : build/captures/vitrine_<lieu>_<vue>_<étiquette>.png. Interface masquée.
+
+## Par lieu et par vue : œil puis cible, [x, hauteur au-dessus du sol, z].
+const VIEWS: Dictionary = {
+	"savanes_region": {
+		"depart": [[0.0, 3.4, 146.0], [0.0, 1.0, 60.0]],
+		"village": [[4.0, 9.0, 66.0], [0.0, 2.0, 0.0]],
+		"marche": [[8.0, 2.2, 14.0], [28.0, 1.5, 24.0]],
+		"est": [[44.0, 5.0, 8.0], [92.0, 0.0, 0.0]],
+		"ouest": [[-60.0, 4.0, 14.0], [-104.0, 6.0, -4.0]],
+		"sommet": [[-134.0, 4.0, -18.0], [0.0, 6.0, -90.0]],
+		"grenier": [[4.0, 3.0, -62.0], [0.0, 12.0, -120.0]],
+		"parvis": [[-7.0, 11.5, -84.0], [0.0, 20.0, -122.0]],
+		"porte": [[3.0, 3.6, 54.0], [0.0, 7.0, 41.0]],
+		"etals": [[22.0, 3.7, 22.5], [16.5, 3.0, 17.0]],
+		"puits": [[-5.0, 3.8, 10.5], [-9.5, 3.4, 5.0]],
+		"pileuses": [[-16.0, 1.9, 24.4], [-19.0, 1.0, 20.4]],
+		"anciens": [[1.5, 1.8, 8.4], [5.4, 1.1, 4.0]],
+		"comptoir": [[20.4, 1.8, 20.6], [18.4, 1.3, 16.6]],
+		"troupeau": [[-12.0, 1.9, -15.0], [-20.0, 0.9, -21.5]],
+		"place": [[-7.5, 2.6, 17.0], [3.0, 3.4, -4.0]],
+		"nord": [[-1.0, 2.4, -33.0], [2.0, 2.6, -8.0]],
+		"haut": [[-30.0, 22.0, 46.0], [2.0, 0.0, 0.0]],
+		"foyer": [[2.6, 1.9, 6.6], [7.4, 0.9, 3.2]],
+		"camp": [[108.0, 3.0, -42.0], [99.0, 1.0, -53.0]],
+		"lucarne": [[-24.0, 4.0, -101.0], [-13.0, 3.0, -108.0]],
+		"pont": [[60.5, 2.8, 4.5], [76.0, 0.8, 0.0]],
+	},
+	"kelenga": {
+		"arrivee": [[1.4, 2.7, 22.6], [-0.8, 2.2, 0.0]],
+		"place": [[9.5, 2.0, 9.0], [-3.0, 2.2, -6.0]],
+		"ruelle": [[-7.0, 1.9, 13.5], [-14.0, 1.6, -4.0]],
+		"cour": [[-6.8, 1.9, -5.2], [-13.4, 1.1, -9.6]],
+		"cour_est": [[5.2, 1.9, -4.2], [11.8, 1.2, -9.2]],
+		"enclos": [[-10.6, 2.0, -11.2], [-16.0, 0.6, -15.3]],
+		"belvedere": [[24.0, 11.0, 25.0], [-5.0, 0.0, -8.0]],
+	},
+}
+
+
+func _init() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	DirAccess.make_dir_recursive_absolute("res://build/captures")
+	var args := OS.get_cmdline_user_args()
+	var place_id := args[0]
+	var label := args[1]
+	var state := GameState.new()
+	state.place = place_id
+	state.moment = args[2] if args.size() > 2 else "soir"
+	state.flags = {"prologue.fini": true}
+	if not OS.get_environment("ETAPE").is_empty():  # étape du chapitre 5 : ETAPE=kelenga (Tribut), ETAPE=serment
+		state.flags.merge({"ch5.etape": OS.get_environment("ETAPE"), "ch5.pas": 5, "recit.ch5_03_feu": true})
+		if OS.get_environment("ETAPE") == "serment":
+			state.flags.merge({"recit.ch5_11_massamba": true, "region.savanes.rallume": true})
+	var graphics: Node = root.get_node("Graphics")
+	graphics.apply("haut")
+	var place: Node = load("res://game/world/place.gd").create(state)
+	root.add_child(place)
+	graphics.apply_to_scene(place)
+	for i in 20:
+		await process_frame
+	for layer in place.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
+	var camera := Camera3D.new()
+	camera.fov = 50.0
+	place.add_child(camera)
+	var views: Dictionary = VIEWS[place_id]
+	for view: String in views:
+		if args.size() > 3 and not view in args.slice(3):
+			continue
+		var eye: Array = views[view][0]
+		var aim: Array = views[view][1]
+		camera.global_position = Vector3(eye[0], eye[1] + place.layout.ground_y(eye[0], eye[2]), eye[2])
+		camera.look_at(Vector3(aim[0], aim[1] + place.layout.ground_y(aim[0], aim[2]), aim[2]))
+		camera.make_current()
+		# La vie du lieu suit le héros : il est là où l'on regarde, hors du cadre.
+		if place.layout.region != null and view != "depart":
+			place.player.global_position = Vector3(eye[0], place.layout.ground_y(eye[0], eye[2]), eye[2])
+			place.player.visible = false
+			if place.followers != null:
+				place.followers.visible = false
+			place.life.choose(Vector2(eye[0], eye[2]))
+			for i in 40:
+				await process_frame
+		var grass := place.get_node_or_null("Herbes")
+		if grass != null:
+			grass.hero = camera
+			grass._process(0.0)
+			grass.refresh(Vector2(eye[0], eye[2]), 999)
+		for i in 6:
+			await process_frame
+		var path := "res://build/captures/vitrine_%s_%s_%s.png" % [place_id, view, label]
+		root.get_viewport().get_texture().get_image().save_png(path)
+		print("Capture : ", path)
+	quit()

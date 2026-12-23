@@ -19,6 +19,8 @@ var stick: TouchStick
 ## Couche de tension du passage discret (null hors passage).
 var tension: TensionLayer3D
 var _steps_sound: String = ""
+## Musique et foulées d'une région continue ; null ailleurs.
+var score: RegionScore
 var _step_phase: float = 0.0
 ## Récit du lieu : dialogues, choix, cinématiques, bouton contextuel ([StoryDirector]).
 var story: StoryDirector
@@ -58,6 +60,8 @@ var gestures: GestureLayer
 var coach: CoachLayer
 ## Faune ambiante d'un lieu en plein air ([FaunaLayer]) ; null en intérieur.
 var fauna: FaunaLayer
+## Habitants, troupeaux, voiliers et sons placés ([VillageLife]) ; null sans données.
+var life: VillageLife
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -83,14 +87,16 @@ func _ready() -> void:
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor)
+	VillageGlow.build(layout, self, str(climate.get("moment", "")))
 	BakedLight.attach(layout, self, str(climate.get("moment", "")))
 	RoomReflections.attach(layout, self, outdoor)
 	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.
-	if layout.trail == null:
+	if not layout.has_relief():
 		ZonePatches.build(layout.data.get("zones_climat", []), self)
 	if outdoor:
 		sky = ClimateSky.create(climate, Graphics.tier)
 		add_child(sky)
+		KitWind.set_sky(sky.profile)
 		RunningWater.rain(get_node_or_null("Salle/EauVive"), sky.profile.effets)
 		far = FarScenery.create(layout.data, sky.profile)
 		if far != null:
@@ -103,12 +109,14 @@ func _ready() -> void:
 	player.hero = state.party.chief
 	var start := state.position if state.position != Vector3.ZERO else layout.spawn
 	# Lieu tracé : Kamé arrive posé sur le sol (une scène donne seulement x et z).
-	if layout.trail != null:
+	if layout.has_relief():
 		start.y = layout.ground_y(start.x, start.z) + 0.02
 	player.position = start
+	player.sprint_allowed = layout.region != null and player.hero == "kame"
+	player.wind_run = bool(state.flags.get("deblocage.vent", false))
 	player.set_facing(state.yaw if state.position != Vector3.ZERO else layout.spawn_yaw)
 	player.swim.rules.set_zones(layout.data.get("zones", []),
-		layout.ground_y if layout.trail != null else Callable())
+		layout.ground_y if layout.has_relief() else Callable())
 	add_child(player)
 	if sky != null:
 		sky.follow(player)
@@ -117,13 +125,21 @@ func _ready() -> void:
 	ground = ClimateGround.create(self)
 	if ground != null:
 		add_child(ground)
+	if layout.region != null:
+		var grass := RegionGrass.new()
+		grass.setup(layout.region, (load(str(layout.data.sol)) as Texture2D).get_image(), player)
+		add_child(grass)
 	followers = PartyFollowers.attach(self)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
+	camera_rig.open_air = outdoor
+	camera_rig.wide = layout.region != null
 	camera_rig.height_scale = FollowCamera.height_scale_for(player.hero)
 	add_child(camera_rig)
 	camera_rig.snap()
+	if followers != null:
+		followers.snap()  # hors du regard de la caméra, qui vient d'arriver
 	player.gesture_began.connect(func(kind: String) -> void:
 		camera_rig.begin_passage(kind, Settings.values.switch("mouvements_reduits")))
 	player.gesture_ended.connect(func(_kind: String) -> void: camera_rig.end_passage())
@@ -156,6 +172,9 @@ func _ready() -> void:
 	EncounterField.attach(self)
 	# Après les rencontres : une bête déjà postée en ennemi n'est pas reprise en faune.
 	fauna = FaunaLayer.attach(self)
+	life = VillageLife.attach(self)
+	RegionEnergy.attach(self)
+	score = RegionScore.attach(self)
 	coach = CoachLayer.attach(self)
 	_build_sounds()
 
@@ -236,4 +255,7 @@ func _play_steps() -> void:
 	_step_phase = phase
 	if crossed > 0 and not _steps_sound.is_empty() \
 			and player.ground_speed() >= Audio.catalog.steps_min_speed():
-		Audio.play_sound_at(_steps_sound, player)
+		var here := score.step_sound(player.global_position) if score != null else ""
+		Audio.play_sound_at(here if not here.is_empty() else _steps_sound, player)
+		if score != null:
+			score.stride(player.global_position, player.ground_speed())

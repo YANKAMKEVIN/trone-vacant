@@ -20,6 +20,9 @@ from check_data_recit import check_chronicles
 from check_data_script import check_script
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Pièces Blender des Savanes : une pièce existe si son modèle est là (tools/blender/jeu_savanes.py).
+KIT_VENT = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, "assets/decor/savanes"))
+                  if f.endswith(".glb") and not f.endswith(("_haut.glb", "_loin.glb")))
 DATA = os.path.join(ROOT, "data")
 TIER_KEYS = {"label", "render_scale", "msaa", "fxaa", "shadow_size", "soft_shadows",
              "positional_shadows", "glow", "fog", "lod_threshold", "max_fps", "modeles"}
@@ -108,7 +111,9 @@ def check_props(errors: list[str]) -> None:
         models += [h.get("texture", "") for h in place.get("hangings", [])]
         models += [z["decal"] for z in place.get("zones", []) if "decal" in z]
         for b in place.get("batisses", []):
-            if b.get("type") not in ("maison", "abri", "muret", "rocher"):
+            if b.get("type") not in ("maison", "abri", "muret", "rocher", "case_ronde", "grenier",
+                                     "cloture", "tas_bois", "mortier", "linge", "enclos",
+                                     *KIT_VENT):
                 errors.append(f"lieux/{name} : bâtisse « {b.get('id')} » de type inconnu")
             if len(b.get("taille", [])) != 3 or len(b.get("position", [])) != 3:
                 errors.append(f"lieux/{name} : bâtisse « {b.get('id')} » sans taille ou position [x, y, z]")

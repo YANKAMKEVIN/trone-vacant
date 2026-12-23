@@ -5,23 +5,28 @@
   "etapes": [
     {
       "dit": "tiemoko",
-      "texte": "Assieds-toi, le voyageur. Le feu ne demande pas d'où l'on vient."
+      "texte": "Assieds-toi, le voyageur. Le feu ne demande pas d'où l'on vient.",
+      "humeur": "tendresse"
     },
     {
       "dit": "tiemoko",
-      "texte": "Le roi nous avait vaincus, petit. Il aurait pu brûler les greniers. Il a brisé sa propre lance et il a dit : « Un peuple qu'on affame ne pardonne jamais. »"
+      "texte": "Le roi nous avait vaincus, petit. Il aurait pu brûler les greniers. Il a brisé sa propre lance et il a dit : « Un peuple qu'on affame ne pardonne jamais. »",
+      "humeur": "solennel"
     },
     {
       "dit": "tiemoko",
-      "texte": "Son aîné, par contre… On disait à la cour qu'il était né trop tôt pour être du roi. Moi, je n'ai rien dit. Un garde ne dit rien."
+      "texte": "Son aîné, par contre… On disait à la cour qu'il était né trop tôt pour être du roi. Moi, je n'ai rien dit. Un garde ne dit rien.",
+      "humeur": "doute"
     },
     {
       "dit": "enfant_kelenga",
-      "texte": "(Les enfants chantent.) Deux enfants sous la même lune, deux moitiés d'un même soleil…"
+      "texte": "(Les enfants chantent.) Deux enfants sous la même lune, deux moitiés d'un même soleil…",
+      "humeur": "joie"
     },
     {
       "dit": "kame",
-      "texte": "(La chanson des jumeaux. Jusqu'ici. Elle a voyagé plus loin que lui.)"
+      "texte": "(La chanson des jumeaux. Jusqu'ici. Elle a voyagé plus loin que lui.)",
+      "humeur": "tristesse"
     },
     {
       "pose": {

@@ -81,6 +81,11 @@ func play_music(id: String, fade: float = -1.0) -> void:
 		tween.chain().tween_callback(old.stop)
 
 
+## Temps écoulé (s) dans la musique en cours : une couche s'y accorde.
+func music_position() -> float:
+	return _music[_active].get_playback_position() if _music[_active].playing else 0.0
+
+
 func stop_music() -> void:
 	current_music = ""
 	for player in _music:

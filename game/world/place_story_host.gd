@@ -57,6 +57,10 @@ func flag_set(flag: String) -> void:
 	place.flag_set.emit(flag)
 
 
+func play_opening(scene_id: String, then: Callable) -> bool:
+	return SceneOpening.play(place, scene_id, then)
+
+
 func play_arrival() -> void:
 	if place.shots != null:
 		await place.shots.play_arrival()

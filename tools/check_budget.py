@@ -92,7 +92,8 @@ def main(argv: list[str]) -> int:
                     dims = image_size(path)
                     if dims and max(dims) > max_px:
                         errors.append(f"{rel} : {dims[0]}×{dims[1]} > {max_px} px")
-                    if rel.startswith(TEXTURES_3D) and not _vram(path):
+                    # `<region>_sol.png` : carte de données (part de chaque sol), jamais compressée.
+                    if rel.startswith(TEXTURES_3D) and not lower.endswith("_sol.png") and not _vram(path):
                         errors.append(f"{rel} : texture 3D non compressée (compress/mode=2 attendu)")
                 elif lower.endswith(MODELS) and size > max_model_kb * 1024:
                     errors.append(f"{rel} : {size // 1024} Ko > {max_model_kb} Ko")

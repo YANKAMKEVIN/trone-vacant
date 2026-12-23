@@ -1,5 +1,5 @@
 {
-  "_doc": "Modèles 3D des personnages (identifiants = data/recit/personnages.json et data/battle/combattants.json « figure »). model : GLB rigué par Mixamo (squelette mixamorig commun). classe : budget de data/personnages/budget.json. taille : hauteur visée en mètres (vérifiée par les tests). yaw_offset_deg : rotation pour que le modèle regarde vers −z comme Kamé. clips : nom des animations du GLB par usage (idle obligatoire). Kamé a son propre animateur (data/player/locomotion.json) ; il figure ici pour le budget. peau : false pour un corps Mixamo qui n'est pas humain (le Colosse de fer), sans masque de peau.",
+  "_doc": "Modèles 3D des personnages (identifiants = data/recit/personnages.json et data/battle/combattants.json « figure »). model : GLB rigué par Mixamo (squelette mixamorig commun). classe : budget de data/personnages/budget.json. taille : hauteur visée en mètres (vérifiée par les tests). yaw_offset_deg : rotation pour que le modèle regarde vers −z comme Kamé. clips : nom des animations du GLB par usage (idle obligatoire). Kamé a son propre animateur (data/player/locomotion.json) ; il figure ici pour le budget. peau : false pour un corps Mixamo qui n'est pas humain (le Colosse de fer), sans masque de peau. corps, tenue, accessoires : un habitant porte le corps d'un autre personnage (tenues.json), sa propre étoffe et des pièces posées sur ses os ([CharacterOutfit]).",
   "kame": {
     "model": "res://assets/personnages/kame/kame.glb",
     "classe": "heros",
@@ -173,7 +173,7 @@
     "classe": "soldat",
     "taille": 0.9,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "leopard_brumes": {
@@ -181,7 +181,7 @@
     "classe": "principal",
     "taille": 1.1,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "hyene": {
@@ -189,7 +189,7 @@
     "classe": "soldat",
     "taille": 0.85,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "lycaon": {
@@ -197,7 +197,7 @@
     "classe": "soldat",
     "taille": 0.8,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "singe": {
@@ -205,7 +205,7 @@
     "classe": "soldat",
     "taille": 0.6,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "chien_sauvage": {
@@ -213,7 +213,7 @@
     "classe": "soldat",
     "taille": 0.7,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "varan": {
@@ -221,7 +221,7 @@
     "classe": "soldat",
     "taille": 0.45,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "crocodile": {
@@ -229,7 +229,7 @@
     "classe": "soldat",
     "taille": 0.5,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "sanglier": {
@@ -237,7 +237,7 @@
     "classe": "soldat",
     "taille": 0.9,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "chacal": {
@@ -245,7 +245,7 @@
     "classe": "soldat",
     "taille": 0.6,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "belier": {
@@ -253,7 +253,7 @@
     "classe": "soldat",
     "taille": 1.1,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "hippopotame": {
@@ -261,7 +261,7 @@
     "classe": "soldat",
     "taille": 1.6,
     "squelette": "quadrupede",
-    "yaw_offset_deg": 0.0,
+    "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course", "attack": "attaque"}
   },
   "mannequin_paille": {
@@ -523,5 +523,176 @@
     "taille": 1.72,
     "yaw_offset_deg": 180.0,
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
+  },
+  "assiatou": {
+    "model": "res://assets/personnages/akissi/akissi.glb",
+    "classe": "principal",
+    "taille": 1.72,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "akissi",
+    "tenue": "res://assets/personnages/variantes/assiatou.jpg",
+    "accessoires": [{"piece": "gele", "os": "Head", "taille": 0.84, "decalage": [0, 0.075, 0]}]
+  },
+  "tiemoko": {"model": "res://assets/personnages/sekou/sekou.glb", "classe": "principal", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "sekou", "tenue": "res://assets/personnages/variantes/tiemoko.jpg", "accessoires": [{"piece": "calotte", "os": "Head", "taille": [0.719, 0.715, 0.71], "decalage": [0, 0.023, -0.037]}]},
+  "kadi": {
+    "model": "res://assets/personnages/ahou/ahou.glb",
+    "classe": "nomme",
+    "taille": 1.6,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"},
+    "corps": "ahou",
+    "tenue": "res://assets/personnages/variantes/kadi.jpg",
+    "accessoires": [{"piece": "chale", "os": "Spine2", "taille": 1.12, "decalage": [0, 0.0, 0.0]}]
+  },
+  "lamine": {
+    "model": "res://assets/personnages/seydou/seydou.glb",
+    "classe": "principal",
+    "taille": 1.68,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "seydou",
+    "tenue": "res://assets/personnages/variantes/lamine.jpg"
+  },
+  "enfant_kelenga": {
+    "model": "res://assets/personnages/mariam/mariam.glb",
+    "classe": "principal",
+    "taille": 1.12,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "mariam",
+    "tenue": "res://assets/personnages/variantes/enfant_kelenga.jpg"
+  },
+  "issa": {
+    "model": "res://assets/personnages/yao/yao.glb",
+    "classe": "soldat",
+    "taille": 1.38,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "yao",
+    "tenue": "res://assets/personnages/variantes/issa.jpg"
+  },
+  "deserteur_a": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "tenue": "res://assets/personnages/variantes/deserteur_a.jpg", "accessoires": [{"piece": "chale", "os": "Spine2", "taille": 1.12, "decalage": [0, 0.04, 0]}]},
+  "deserteur_b": {"model": "res://assets/personnages/tano/tano.glb", "classe": "nomme", "taille": 1.74, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course"}, "corps": "tano", "tenue": "res://assets/personnages/variantes/deserteur_b.jpg", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": [0.998, 0.976, 0.955], "decalage": [0, 0.06, -0.081]}]},
+  "deserteur_c": {"model": "res://assets/personnages/modou/modou.glb", "classe": "soldat", "taille": 1.8, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "modou", "tenue": "res://assets/personnages/variantes/deserteur_c.jpg", "accessoires": [{"piece": "chapeau", "os": "Head", "taille": 0.86, "decalage": [0, 0, 0]}]},
+  "deserteur_chef": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.85, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "tenue": "res://assets/personnages/variantes/deserteur_chef.jpg", "accessoires": [{"piece": "depouille", "os": "Spine2", "taille": 1.0, "decalage": [0, 0.06, 0]}, {"piece": "bandeau", "os": "Head", "taille": [0.785, 0.797, 0.808], "decalage": [0, 0.006, -0.016]}]},
+  "lancier_casque": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "casque", "os": "Head", "taille": [0.809, 0.8, 0.792], "decalage": [0, 0.026, -0.028]}]},
+  "lancier_bandeau": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": [0.937, 0.92, 0.902], "decalage": [0, 0.014, -0.03]}]},
+  "lancier_veteran": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.85, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "accessoires": [{"piece": "casque", "os": "Head", "taille": [0.661, 0.676, 0.691], "decalage": [0, 0.018, -0.014]}]},
+  "lancier_bouclier": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "casque", "os": "Head", "taille": [0.809, 0.8, 0.792], "decalage": [0, 0.026, -0.028]}, {"piece": "bouclier", "os": "LeftForeArm", "taille": 1.0, "decalage": [0, 0, 0]}]},
+  "lancier_tambour": {"model": "res://assets/personnages/garde_essomba/garde_essomba.glb", "classe": "soldat", "taille": 1.75, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "run": "course", "talk": "parler"}, "corps": "garde_essomba", "accessoires": [{"piece": "bandeau", "os": "Head", "taille": [0.937, 0.92, 0.902], "decalage": [0, 0.014, -0.03]}, {"piece": "tambour", "os": "Hips", "taille": 1.0, "decalage": [0, 0.02, 0]}]},
+  "massamba_combat": {"model": "res://assets/personnages/kouassi/kouassi.glb", "classe": "soldat", "taille": 1.82, "yaw_offset_deg": 180.0, "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}, "corps": "kouassi", "tenue": "res://assets/personnages/variantes/massamba.jpg", "accessoires": [{"piece": "cheche", "os": "Head", "taille": [0.778, 0.794, 0.809], "decalage": [0, 0.037, -0.016]}, {"piece": "depouille", "os": "Spine2", "taille": 1.05, "decalage": [0, 0.06, 0]}]},
+  "massamba": {
+    "model": "res://assets/personnages/kouassi/kouassi.glb",
+    "classe": "soldat",
+    "taille": 1.82,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "kouassi",
+    "tenue": "res://assets/personnages/variantes/massamba.jpg",
+    "accessoires": [{"piece": "cheche", "os": "Head", "taille": [0.778, 0.794, 0.809], "decalage": [0, 0.037, -0.016]}]
+  },
+  "femme_puits": {
+    "model": "res://assets/personnages/coumba/coumba.glb",
+    "classe": "nomme",
+    "taille": 1.68,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"},
+    "corps": "coumba",
+    "accessoires": [{"piece": "calebasse", "os": "Hips", "taille": 1.0}],
+    "tenue": "res://assets/personnages/variantes/femme_puits.jpg"
+  },
+  "vendeuse": {
+    "model": "res://assets/personnages/awa/awa.glb",
+    "classe": "soldat",
+    "taille": 1.66,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "awa",
+    "tenue": "res://assets/personnages/variantes/vendeuse.jpg",
+    "accessoires": [{"piece": "panier", "os": "Head", "taille": 0.9, "decalage": [0, -0.045, 0]}]
+  },
+  "tisserande": {
+    "model": "res://assets/personnages/fatou/fatou.glb",
+    "classe": "principal",
+    "taille": 1.64,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "fatou",
+    "tenue": "res://assets/personnages/variantes/tisserande.jpg"
+  },
+  "jeune_kelenga": {
+    "model": "res://assets/personnages/modou/modou.glb",
+    "classe": "soldat",
+    "taille": 1.76,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "modou",
+    "tenue": "res://assets/personnages/variantes/jeune_kelenga.jpg"
+  },
+  "ancien_kelenga": {
+    "model": "res://assets/personnages/sekou/sekou.glb",
+    "classe": "principal",
+    "taille": 1.68,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "sekou",
+    "tenue": "res://assets/personnages/variantes/ancien_kelenga.jpg",
+    "accessoires": [{"piece": "calotte", "os": "Head", "taille": [0.719, 0.715, 0.71], "decalage": [0, 0.023, -0.037]}]
+  },
+  "berger_kelenga": {
+    "model": "res://assets/personnages/berger/berger.glb",
+    "classe": "soldat",
+    "taille": 1.78,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "berger",
+    "tenue": "res://assets/personnages/variantes/berger_kelenga.jpg"
+  },
+  "enfant_place": {
+    "model": "res://assets/personnages/mariam/mariam.glb",
+    "classe": "principal",
+    "taille": 1.05,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "mariam",
+    "tenue": "res://assets/personnages/variantes/enfant_place.jpg"
+  },
+  "paysan": {
+    "model": "res://assets/personnages/tano/tano.glb",
+    "classe": "nomme",
+    "taille": 1.75,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"},
+    "corps": "tano",
+    "accessoires": [{"piece": "chapeau", "os": "Head", "taille": [0.752, 0.796, 0.84], "decalage": [0, 0.063, -0.079]}]
+  },
+  "porteuse": {
+    "model": "res://assets/personnages/coumba/coumba.glb",
+    "classe": "nomme",
+    "taille": 1.66,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "run": "course"},
+    "corps": "coumba",
+    "tenue": "res://assets/personnages/variantes/porteuse.jpg",
+    "accessoires": [{"piece": "jarre", "os": "Head", "taille": 0.92, "decalage": [0, -0.01, 0]}]
+  },
+  "pileuse": {
+    "model": "res://assets/personnages/fatou/fatou.glb",
+    "classe": "principal",
+    "taille": 1.62,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "fatou",
+    "tenue": "res://assets/personnages/variantes/pileuse.jpg"
+  },
+  "enfant_bleu": {
+    "model": "res://assets/personnages/mariam/mariam.glb",
+    "classe": "principal",
+    "taille": 1.1,
+    "yaw_offset_deg": 180.0,
+    "clips": {"idle": "repos", "walk": "marche", "talk": "parler"},
+    "corps": "mariam",
+    "tenue": "res://assets/personnages/variantes/enfant_bleu.jpg"
   }
 }

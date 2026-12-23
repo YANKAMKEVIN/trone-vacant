@@ -38,6 +38,8 @@ var _time: float = 0.0
 var _last_other: Dictionary = {}
 var _talk_until: Dictionary = {}
 var _moods: Dictionary = {}
+## Visage de qui parle ([FaceLife]) : sa bouche suit les mots qui s'écrivent.
+var _voice: FaceLife
 var _sight: DialogueSight = DialogueSight.new()
 var _key: DialogueKeyLight
 
@@ -122,6 +124,10 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 	if speaking:
 		_moods[who] = mood
 	var body := _body(who)
+	_set_voice(FaceLife.of(body.get("frame")) if speaking else null)
+	if _voice != null:
+		_voice.feel(mood)
+		_voice.look(_face(partner) if not partner.is_empty() else Vector3.INF)
 	var pose: DialoguePose = body.get("pose")
 	if pose != null:
 		pose.set_posture(posture if speaking else {}, 1.0)
@@ -133,11 +139,21 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 		if other != null:
 			other.set_posture(DialogueCut.posture_of(str(_moods.get(partner, "")), settings), LISTENING)
 			other.look_at_point(_face(who))
+		var listener := FaceLife.of(_body(partner).get("frame"))
+		if listener != null:
+			listener.feel(str(_moods.get(partner, "")), LISTENING)
+			listener.look(_face(who))
 	var model: CharacterModel = body.get("model")
 	var gesture := str(posture.get("geste", ""))
 	if speaking and model != null and gesture != "" and model.entry.get("clips", {}).has(gesture):
 		model.play(gesture)
 		_talk_until[who] = _time + clampf(str(step.get("texte", "")).length() / LETTERS_PER_S, 0.8, 6.0)
+
+
+func _set_voice(face: FaceLife) -> void:
+	if is_instance_valid(_voice):
+		_voice.talking = false
+	_voice = face
 
 
 ## Cadre [param who] (face à [param partner]) selon [param move] de [DialogueCut].
@@ -195,7 +211,13 @@ func _ray(from: Vector3, to: Vector3) -> Dictionary:
 
 func _on_finished(_scene_id: String) -> void:
 	cut = null
+	_set_voice(null)
 	for id: String in bodies:
+		var frame: Variant = (bodies[id] as Dictionary).get("frame")
+		var face := FaceLife.of(frame) if is_instance_valid(frame) else null
+		if face != null:
+			face.feel("")
+			face.look(Vector3.INF)
 		var pose: DialoguePose = (bodies[id] as Dictionary).get("pose")
 		if pose != null:
 			pose.release()
@@ -224,6 +246,8 @@ func _to_follow() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if is_instance_valid(_voice):
+		_voice.talking = director.panel.visible and not director.panel.is_waiting()
 	for id: String in _talk_until.keys():
 		if _time >= float(_talk_until[id]):
 			_talk_until.erase(id)

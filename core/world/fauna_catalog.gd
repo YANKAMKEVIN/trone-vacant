@@ -64,6 +64,9 @@ func plan(region: String, place_id: String, milieu: String, moment: String,
 		var def: Dictionary = species.get(id, {})
 		if def.is_empty() or seen.has(id) or not applies(rule, milieu, moment, weather):
 			continue
+		# Un enclos est du décor en plus : il reste vide au niveau bas.
+		if rule.has("parc") and tier == "bas":
+			continue
 		if String(def.get("modele", "")) in shown:
 			continue
 		seen[id] = true
@@ -77,7 +80,12 @@ func plan(region: String, place_id: String, milieu: String, moment: String,
 		if kind == "bete":
 			count = cost
 		used[kind] = int(used.get(kind, 0)) + cost
-		out.append({"espece": id, "genre": kind, "def": def, "nombre": count})
+		var group := {"espece": id, "genre": kind, "def": def, "nombre": count}
+		# Bêtes parquées : elles restent dans leur enclos, sans fuir.
+		if rule.has("parc"):
+			group["parc"] = rule.parc
+			group["def"] = def.merged({"fuite": 0.0, "pature": float(rule.parc.rayon) * 0.3}, true)
+		out.append(group)
 	return out
 
 
