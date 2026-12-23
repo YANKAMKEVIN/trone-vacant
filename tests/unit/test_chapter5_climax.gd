@@ -39,7 +39,7 @@ func test_the_trial_unlocks_wind_before_the_first_fight_that_teaches_it() -> voi
 
 func test_the_refused_oath_does_not_claim_kame_has_won_the_province() -> void:
 	var lines := _lines({"serment.hautes_savanes": "refuse", "ch5.issa": "capitale"})
-	assert_true(lines.any(func(t: String) -> bool: return "Mon fils est toujours" in t))
+	assert_true(lines.any(func(t: String) -> bool: return "Mon petit-fils est toujours" in t))
 	assert_false(lines.any(func(t: String) -> bool: return "Tu as gagné une province" in t))
 	assert_true(lines.any(func(t: String) -> bool: return "Les Savanes, pas encore" in t))
 
@@ -47,7 +47,7 @@ func test_the_refused_oath_does_not_claim_kame_has_won_the_province() -> void:
 func test_the_saved_child_and_sworn_province_have_their_own_return() -> void:
 	var lines := _lines({"serment.hautes_savanes": "jure", "ch5.issa": "delivre"})
 	assert_true(lines.any(func(t: String) -> bool: return "Tu me l’as ramené" in t))
-	assert_false(lines.any(func(t: String) -> bool: return "Mon fils est toujours" in t))
+	assert_false(lines.any(func(t: String) -> bool: return "Mon petit-fils est toujours" in t))
 	assert_true(lines.any(func(t: String) -> bool: return "Tu as gagné une province" in t))
 
 
