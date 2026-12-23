@@ -308,48 +308,48 @@
     {
      "corps": "tisserande",
      "de": [
-      -2.6,
-      6.4
+      -4.8,
+      6.0
      ],
      "orientation_deg": -110
     },
     {
      "corps": "paysan",
      "de": [
-      -3.2,
-      7.8
+      -5.7,
+      7.4
      ],
      "orientation_deg": -80
     },
     {
      "corps": "enfant_bleu",
      "de": [
-      -2.0,
-      7.6
+      -4.4,
+      8.6
      ],
      "orientation_deg": -90
     },
     {
      "corps": "enfant_place",
      "de": [
-      5.8,
-      6.6
+      7.8,
+      7.5
      ],
      "orientation_deg": 100
     },
     {
      "corps": "porteuse",
      "de": [
-      6.3,
-      5.6
+      8.4,
+      5.0
      ],
      "orientation_deg": 115
     },
     {
      "corps": "jeune_kelenga",
      "de": [
-      6.6,
-      7.8
+      8.6,
+      8.8
      ],
      "orientation_deg": 90
     }
