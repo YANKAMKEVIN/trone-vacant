@@ -21,9 +21,15 @@
       "etiquette": "retour_issa"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "retrouvailles_issa"
+    },
+    {
       "dit": "assiatou",
       "texte": "Tu me l’as ramené. Tu me l’as ramené.",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "plan": "gros_plan",
+      "interlocuteur": "kame"
     },
     {
       "aller": "serment"

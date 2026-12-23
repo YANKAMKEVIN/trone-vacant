@@ -21,6 +21,7 @@ var _without_images: bool = false
 var _pending: Dictionary = {}
 var _lines: int = 0
 var _opening_frame: String = ""
+var _performance_frame: String = ""
 var _capturing: bool = false
 
 
@@ -96,6 +97,14 @@ func _poll(boot: Node) -> void:
 			_opening_frame = key
 			_shot("ouverture_%d_%s" % [opening._shot, "milieu" if half else "debut"])
 	var story: StoryDirector = place.story
+	var performance := place.get_node_or_null("Interpretation") as ScenePerformance
+	if performance != null and performance.playing and performance.beat >= 0:
+		var shot: Dictionary = performance.spec.plans[performance.beat]
+		var half := performance.beat_time >= float(shot.duree) * 0.5
+		var key := "%s_%d_%s" % [performance.get_instance_id(), performance.beat, half]
+		if key != _performance_frame:
+			_performance_frame = key
+			_shot("jeu_%s_%d_%s" % [performance.id, performance.beat, "milieu" if half else "debut"])
 	if story != _last_story:
 		_last_story = story
 		story.line_presented.connect(_queue_line.bind(story))

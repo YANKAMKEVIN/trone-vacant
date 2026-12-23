@@ -1,0 +1,571 @@
+{
+  "_doc": "Jeu 3D original dans Godot : gestes au squelette existant, trajectoires dans le vrai lieu, pieds conservés en hauteur. Valeurs [D], à relire en mouvement. Aucun changement de choix ou sauvegarde.",
+  "scenes": {
+    "massamba_defaite": {
+      "duree": 4.2,
+      "poses": {
+        "blesse": {
+          "Spine": [
+            12,
+            0,
+            4
+          ],
+          "Spine2": [
+            14,
+            0,
+            3
+          ],
+          "Neck": [
+            -8,
+            0,
+            0
+          ],
+          "Head": [
+            -5,
+            0,
+            -3
+          ],
+          "LeftUpLeg": [
+            -23,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            46,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -23,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -28,
+            0,
+            0
+          ],
+          "RightLeg": [
+            56,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -28,
+            0,
+            0
+          ],
+          "LeftArm": [
+            18,
+            0,
+            -18
+          ],
+          "LeftForeArm": [
+            45,
+            -28,
+            0
+          ],
+          "RightArm": [
+            8,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            15,
+            0,
+            0
+          ]
+        },
+        "reprend_souffle": {
+          "Spine": [
+            10,
+            0,
+            3
+          ],
+          "Spine2": [
+            10,
+            0,
+            4
+          ],
+          "Neck": [
+            -10,
+            0,
+            0
+          ],
+          "Head": [
+            -8,
+            0,
+            -2
+          ],
+          "LeftUpLeg": [
+            -23,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            46,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -23,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -28,
+            0,
+            0
+          ],
+          "RightLeg": [
+            56,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -28,
+            0,
+            0
+          ],
+          "LeftArm": [
+            18,
+            0,
+            -18
+          ],
+          "LeftForeArm": [
+            45,
+            -28,
+            0
+          ],
+          "RightArm": [
+            8,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            15,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "massamba": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              0,
+              -4
+            ],
+            "yaw": 180,
+            "pose": "blesse",
+            "souffle": 1.8
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              0,
+              -4
+            ],
+            "yaw": 180,
+            "pose": "reprend_souffle",
+            "souffle": 1.6
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              0,
+              -4
+            ],
+            "yaw": 180,
+            "pose": "reprend_souffle",
+            "souffle": 1.6
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 1.7,
+          "de": [
+            2.8,
+            1.3,
+            -0.6
+          ],
+          "regard": [
+            0,
+            0.95,
+            -4
+          ],
+          "champ": 42,
+          "a": [
+            2.5,
+            1.15,
+            -0.9
+          ]
+        },
+        {
+          "duree": 2.5,
+          "de": [
+            0.9,
+            1.28,
+            -2.4
+          ],
+          "regard": [
+            0,
+            1.15,
+            -4
+          ],
+          "champ": 38,
+          "a": [
+            0.85,
+            1.25,
+            -2.5
+          ]
+        }
+      ]
+    },
+    "retrouvailles_issa": {
+      "duree": 7.4,
+      "poses": {
+        "vers_enfant": {
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Neck": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            -4
+          ],
+          "LeftArm": [
+            -12,
+            0,
+            -15
+          ],
+          "RightArm": [
+            -12,
+            0,
+            15
+          ]
+        },
+        "accueil": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Neck": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            -5,
+            0,
+            -5
+          ],
+          "LeftUpLeg": [
+            -42,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            84,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -42,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -42,
+            0,
+            0
+          ],
+          "RightLeg": [
+            84,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -42,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -38,
+            0,
+            -13
+          ],
+          "LeftForeArm": [
+            15,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            0,
+            13
+          ],
+          "RightForeArm": [
+            15,
+            0,
+            0
+          ]
+        },
+        "soulagement": {
+          "Spine2": [
+            3,
+            0,
+            0
+          ],
+          "Neck": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            3,
+            0,
+            -7
+          ],
+          "LeftArm": [
+            -5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -5,
+            0,
+            8
+          ]
+        },
+        "enfant": {
+          "Neck": [
+            -9,
+            0,
+            0
+          ],
+          "Head": [
+            -8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            -16,
+            0,
+            12
+          ]
+        }
+      },
+      "acteurs": {
+        "issa": [
+          {
+            "temps": 0,
+            "position": [
+              0.7,
+              7.8
+            ],
+            "yaw": -15,
+            "pose": "",
+            "souffle": 0
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              1.7,
+              5.55
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              1.7,
+              5.55
+            ],
+            "yaw": 0,
+            "pose": "enfant",
+            "souffle": 0
+          },
+          {
+            "temps": 5.5,
+            "position": [
+              1.7,
+              5.55
+            ],
+            "yaw": 0,
+            "pose": "enfant",
+            "souffle": 0
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              1.7,
+              5.55
+            ],
+            "yaw": -12,
+            "pose": "",
+            "souffle": 0
+          }
+        ],
+        "assiatou": [
+          {
+            "temps": 0,
+            "position": [
+              1.7,
+              4.6
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              1.7,
+              4.6
+            ],
+            "yaw": 180,
+            "pose": "vers_enfant",
+            "souffle": 0
+          },
+          {
+            "temps": 3.3,
+            "position": [
+              1.7,
+              4.6
+            ],
+            "yaw": 180,
+            "pose": "accueil",
+            "souffle": 0
+          },
+          {
+            "temps": 5.1,
+            "position": [
+              1.7,
+              4.6
+            ],
+            "yaw": 180,
+            "pose": "accueil",
+            "souffle": 0
+          },
+          {
+            "temps": 6.7,
+            "position": [
+              1.7,
+              4.6
+            ],
+            "yaw": 180,
+            "pose": "soulagement",
+            "souffle": 0
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              1.7,
+              4.6
+            ],
+            "yaw": -174,
+            "pose": "soulagement",
+            "souffle": 0
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.6,
+          "de": [
+            5.8,
+            1.55,
+            8.0
+          ],
+          "regard": [
+            1.5,
+            1.05,
+            6.0
+          ],
+          "champ": 43,
+          "a": [
+            5.3,
+            1.55,
+            7.5
+          ]
+        },
+        {
+          "duree": 2.5,
+          "de": [
+            4.1,
+            1.15,
+            5.5
+          ],
+          "regard": [
+            1.7,
+            0.95,
+            5.0
+          ],
+          "champ": 43,
+          "a": [
+            3.9,
+            1.15,
+            5.6
+          ]
+        },
+        {
+          "duree": 2.3,
+          "de": [
+            3.0,
+            1.55,
+            6.7
+          ],
+          "regard": [
+            1.7,
+            1.3,
+            4.6
+          ],
+          "champ": 40,
+          "a": [
+            2.9,
+            1.55,
+            6.5
+          ],
+          "regard_fin": [
+            1.7,
+            1.5,
+            4.6
+          ]
+        }
+      ]
+    }
+  }
+}

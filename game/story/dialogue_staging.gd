@@ -145,7 +145,7 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 			listener.look(_face(who))
 	var model: CharacterModel = body.get("model")
 	var gesture := str(posture.get("geste", ""))
-	if speaking and model != null and gesture != "" and model.entry.get("clips", {}).has(gesture):
+	if speaking and model != null and not model.has_meta("garde_pose") and gesture != "" and model.entry.get("clips", {}).has(gesture):
 		model.play(gesture)
 		_talk_until[who] = _time + clampf(str(step.get("texte", "")).length() / LETTERS_PER_S, 0.8, 6.0)
 

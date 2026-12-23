@@ -57,6 +57,9 @@ static func _story_id(follower: Dictionary) -> String:
 static func face_of(body: Dictionary, volume_face: float) -> Vector3:
 	var skeleton: Skeleton3D = body.get("skeleton")
 	if skeleton != null:
+		var performance := skeleton.get_node_or_null("JeuCorps") as PerformancePose
+		if performance != null and performance.last_face != Vector3.INF:
+			return performance.last_face
 		var head := DialoguePose.bone_of(skeleton, "Head")
 		if head >= 0:
 			# Le haut de l'os de la tête est à la nuque : le visage est un peu plus haut.

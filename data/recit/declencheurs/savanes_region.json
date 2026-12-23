@@ -64,7 +64,7 @@
     {"id": "serment_assiatou", "personnage": "assiatou", "corps": "assiatou", "position": [1.7, 4.6], "orientation_deg": 180, "si": "ch5.etape=serment"},
     {"id": "serment_koffi", "personnage": "koffi", "corps": "koffi", "position": [4.6, 5.2], "orientation_deg": 135, "si": "ch5.etape=serment"},
     {"id": "serment_tiemoko", "personnage": "tiemoko", "corps": "tiemoko", "position": [-1.2, 5.2], "orientation_deg": -145, "si": "ch5.etape=serment"},
-    {"id": "serment_issa", "personnage": "issa", "corps": "issa", "position": [0.7, 4.4], "orientation_deg": 180, "si": "ch5.etape=serment & ch5.issa=delivre"},
+    {"id": "serment_issa", "personnage": "issa", "corps": "issa", "position": [0.7, 7.8], "orientation_deg": 180, "si": "ch5.etape=serment & ch5.issa=delivre"},
     {"id": "camp_chef", "personnage": "chef_deserteurs", "corps": "deserteur_chef", "position": [100.8, -49.4], "orientation_deg": -120, "si": "ch5.etape=camp", "combat": "camp", "geste": "attendre"},
     {"id": "tiemoko_epreuve", "personnage": "tiemoko", "corps": "tiemoko", "position": [-127.4, -10.0], "orientation_deg": 45, "si": "ch5.pas>=4 & !chapitre5.fini & secret.savanes_inscription & !recit.ch5_06_epreuve", "geste": "veiller"},
     {"id": "camp_bouba", "personnage": "bouba", "corps": "deserteur_a", "position": [103.0, -49.0], "orientation_deg": -170, "si": "ch5.etape=camp", "combat": "camp", "geste": "attendre"}

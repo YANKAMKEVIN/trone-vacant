@@ -37,6 +37,10 @@
       "acte": "massamba_vaincu"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "massamba_defaite"
+    },
+    {
       "dit": "massamba",
       "texte": "Alors ? Tu fais ce que ferait ton frère, ou ce que ferait ton père ?"
     },

@@ -17,6 +17,10 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 	if event == "combat":
 		d.combat.start(step)
 		return
+	if event == "jeu_scene":
+		await ScenePerformance.play(d, str(step.get("id", "")))
+		d.resume()
+		return
 	if event == "son":
 		SoundCues.play(str(step.get("id", "")))
 		d.resume_later()

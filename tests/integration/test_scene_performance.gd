@@ -1,0 +1,101 @@
+extends GutTest
+## Jouer la sortie du combat et les retrouvailles dans les vrais corps, sans changer l'histoire.
+
+var _flags: Dictionary
+var _reduced: bool
+
+
+func before_each() -> void:
+	_flags = HeroNames.flags
+	_reduced = Settings.values.switch("mouvements_reduits")
+
+
+func after_each() -> void:
+	HeroNames.flags = _flags
+	Settings.values.set_switch("mouvements_reduits", _reduced)
+
+
+func _place(start: String, filmed: bool = false) -> Place:
+	var state := Boot.debug_state(start)
+	ChapterCards.mark_seen(state.flags)
+	state.flags["recit.ch5_11_massamba"] = true
+	state.flags["recit.ch5_12_serment"] = true
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	place.shots_enabled = filmed
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	return place
+
+
+func test_skip_and_full_playback_leave_the_same_reunion_tableau() -> void:
+	var place := await _place("chapitre5_retour", true)
+	place.story.staging._on_started("ch5_12_serment")
+	# Lancer sans attendre permet de passer le film comme un joueur.
+	ScenePerformance.play(place.story, "retrouvailles_issa")
+	var take := place.get_node("Interpretation") as ScenePerformance
+	assert_true(take.playing)
+	var issa := place.story.cast.member("serment_issa")
+	assert_almost_eq(issa.position.z, 7.8, 0.01)
+	take._process(3.8)
+	assert_almost_eq(issa.position.z, 5.55, 0.01, "Issa rejoint sa grand-mère")
+	assert_false((take.actors.assiatou.pose as PerformancePose).angles.is_empty())
+	var tap := InputEventScreenTouch.new()
+	tap.pressed = true
+	take._unhandled_input(tap)
+	assert_false(take.playing)
+	var final := issa.position
+	take._apply(float(take.spec.duree))
+	assert_eq(issa.position, final, "passer rejoint le tableau final exact")
+	assert_false(place.state.flags.get("chapitre5.fini", false), "aucun serment ou choix changé par le geste")
+
+
+func test_reduced_motion_settles_without_a_camera_or_a_wait() -> void:
+	var place := await _place("chapitre5_retour", true)
+	Settings.values.set_switch("mouvements_reduits", true)
+	await ScenePerformance.play(place.story, "retrouvailles_issa")
+	var take := place.get_node("Interpretation") as ScenePerformance
+	assert_false(take.playing)
+	assert_null(take.camera)
+	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.55, 0.01)
+
+
+func test_defeated_massamba_keeps_his_posture_during_the_choice() -> void:
+	var place := await _place("chapitre5_massamba")
+	place.state.flags["combat.massamba"] = true
+	await ScenePerformance.play(place.story, "massamba_defaite")
+	var model: CharacterModel = StagingCast.find(place, place.story.cast, "massamba").model
+	assert_true(model.has_meta("garde_pose"))
+	place.story.staging._on_started("ch5_11_massamba")
+	place.story.staging._on_line({"dit": "massamba", "texte": "Alors ?"})
+	assert_eq(str(model.player.current_animation), str(model.entry.clips.idle), "pas de bavardage gesticulé après la défaite")
+	assert_eq(str(place.story.staging.shot.qui), "massamba")
+	assert_false((place.get_node("Interpretation").actors.massamba.pose as PerformancePose).angles.is_empty())
+
+
+func test_assiatous_crouch_lowers_the_body_without_lifting_the_supporting_foot() -> void:
+	var model := CharacterModel.create("assiatou")
+	add_child_autofree(model)
+	model.play("idle")
+	await wait_process_frames(4)
+	model.player.pause()
+	if model.life != null: model.life.external = 0.0
+	var skel := model.skeleton
+	var hips := DialoguePose.bone_of(skel, "Hips")
+	var standing := (skel.global_transform * skel.get_bone_global_pose(hips).origin).y
+	var pose := PerformancePose.attach(model)
+	pose.angles = DataFile.load_dict(ScenePerformance.PATH).scenes.retrouvailles_issa.poses.accueil
+	await wait_process_frames(3)
+	# Les poses ne se relisent pas hors SkeletonModifier ; l'erreur est mesurée dans le correcteur.
+	assert_lt(pose.last_foot_error, 0.003, "le pied d'appui ne flotte pas")
+	assert_gt(pose.last_hip_drop, 0.10, "le bassin descend réellement avec les jambes")
+	assert_gt(pose.last_face.y, 0.5, "la caméra retrouve le visage abaissé")
+	assert_gt(standing, 0.0)
+
+
+func test_the_rooftop_has_a_savannah_below_it_instead_of_an_empty_horizon() -> void:
+	var data := RoomLayout.load_place("toit_tour").data
+	var far := FarLayout.for_place(data)
+	assert_false(far.is_empty())
+	assert_false(far.reperes, "pas de second Grenier dupliqué dans le paysage")
+	assert_gt(float(far.altitude), FarLayout.relief(far.region, far.origine) + 10.0, "la plaine reste sous la tour")
