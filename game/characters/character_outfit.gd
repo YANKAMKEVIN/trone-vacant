@@ -14,7 +14,7 @@ const APART: PackedStringArray = ["Visage", "Coiffure", "Buste"]
 
 
 ## Remplace la texture du corps de [param model], avant que la charte des peaux ne la lise.
-static func dress(model: Node3D, cloth: Texture2D) -> void:
+static func dress(model: Node3D, cloth: Texture2D, head_ratio: float = 0.0) -> void:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		if String(mesh.name) in APART or mesh.mesh == null:
 			continue
@@ -24,6 +24,10 @@ static func dress(model: Node3D, cloth: Texture2D) -> void:
 				continue
 			var own := source.duplicate() as BaseMaterial3D
 			own.albedo_texture = cloth
+			if head_ratio > 0.0 and source.albedo_texture != null:
+				var bounds := mesh.get_aabb()
+				own.set_meta("tenue_origine", source.albedo_texture)
+				own.set_meta("tete_origine_y", bounds.position.y + bounds.size.y * head_ratio)
 			mesh.set_surface_override_material(surface, own)
 
 

@@ -144,6 +144,8 @@ func _add_extra(extra: Dictionary) -> void:
 		var piece := (load(KitWind.model_path(str(extra.piece))) as PackedScene).instantiate() as Node3D
 		for mesh: MeshInstance3D in piece.find_children("*", "MeshInstance3D", true, false):
 			mesh.material_override = KitWind.material()
+			if str(extra.piece) == "charrette":
+				mesh.set_instance_shader_parameter("teinte_mate", Color("e4cda6"))
 		body.add_child(piece)
 	body.rotation.y = deg_to_rad(float(extra.get("orientation_deg", 0.0)))
 	var entry := {"body": body, "model": model, "pose": pose, "spec": extra}

@@ -525,6 +525,7 @@
     "clips": {"idle": "repos", "walk": "marche", "run": "course"}
   },
   "assiatou": {
+    "garder_tete": true,
     "model": "res://assets/personnages/akissi/akissi.glb",
     "classe": "principal",
     "taille": 1.72,

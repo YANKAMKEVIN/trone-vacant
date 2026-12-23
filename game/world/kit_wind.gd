@@ -107,6 +107,8 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		if kind == "lampe_vent":
 			mesh.visibility_range_end = DETAIL_REACH
 		mesh.material_override = straw_material(m.chaume) if straw else material()
+		if kind == "charrette":
+			mesh.set_instance_shader_parameter("teinte_mate", Color("e4cda6"))
 	var motion := WindMotion.new()
 	motion.name = "Vent"
 	motion.reach = float(LANDMARKS.get(kind, WindMotion.REACH))

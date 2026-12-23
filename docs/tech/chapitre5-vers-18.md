@@ -55,3 +55,12 @@ Contrôle hors chapitre : 21 tests / 679 assertions sur les dialogues, leurs int
 Mesure statique des chemins (distance 3D entre points de contrôle, donc borne indicative, pas chronométrage humain) : col 173 m, falaises 176 m, est 131 m, Grenier 52 m ; à 5,6 m/s, environ 31, 31, 23 et 9 s de course minimale. Ces distances ne justifient pas de réduire aveuglément la région ; leur intérêt et les retours restent à apprécier sur les captures et en jouant.
 
 L'option « mouvements réduits » restaure désormais les machines immédiatement, sans attente d'un film supprimé ni vague lumineuse ; le dialogue reste joué. Les 26 tests ciblés d'ouvertures et de région passent après ces raccords.
+
+## Première revue native
+
+- Arrivée `51417549723` : **réussie**, 41 captures, commit 975ca08c. Les ouvertures, les sacs du convoi et les dialogues jusqu'à Koffi sont présents ; ce rendu précède le retournement d'Assiatou.
+- Référence longue `51415088008` : **délai de 1500 secondes réelles dépassé**, et non un parcours natif complet validé. Le parcours par l’est a conservé 67 captures et atteint la rencontre de Nafi / les traces ; l'autre conserve aussi un jeu d'images. Les bots headless complets restent des preuves distinctes.
+- Défauts observés : cheveux partiellement bleus sous le gélé d'Assiatou, sacs de mil trop blancs, détail du sol très présent pendant les dialogues. Corrections au rendu : conservation de la texture originale de tête pour sa tenue alternative, teinte mate chaude locale des charrettes (métal/cristaux conservés), contraste secondaire de l'herbe/terre réduit. Aucune image source régénérée.
+- Le banc de capture gelait parfois le joueur dans sa dernière foulée : un court temps de stabilisation précède désormais le gel du monde, et les corps qui parlent gardent leur animation. La relecture de leurs postures doit porter sur cette version du banc ; les anciennes images ne prouvent pas à elles seules une mauvaise animation de dialogue.
+
+La qualité des derniers matériaux doit encore être confirmée sur le rendu natif suivant. Les tests de matériaux et d'ouvertures passent : 21 tests, 350 assertions. Une capture ne valide ni la fluidité en action ni la performance sur téléphone.

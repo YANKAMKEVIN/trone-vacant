@@ -39,7 +39,7 @@ vec3 two(sampler2D tex, vec2 uv, float far, float broken) {
 void fragment() {
 	float far = smoothstep(18.0, 75.0, length(VERTEX)) * 0.85;
 	vec4 map = texture(sol, at.xz / cote + 0.5);
-	vec3 grass = two(herbe, at.xz * 0.27, far, 0.5) * herbe_teinte.rgb;
+	vec3 grass = two(herbe, at.xz * 0.27, far, 0.28) * herbe_teinte.rgb;
 	// Les brins clairs résistent à l'usure, les creux cèdent : le bord suit la texture, pas une ligne.
 	float blade = dot(grass, vec3(0.45, 0.45, 0.1)) * 2.2 - 0.5;
 	float worn = smoothstep(0.32, 0.68, map.r - blade * 0.5);
@@ -49,7 +49,7 @@ void fragment() {
 	// Chaque matière n'est lue que là où elle se voit : le terrain pesait plus de la moitié de l'image. Au bord
 	// d'une branche la finesse de lecture est incertaine, mais la matière y pèse encore zéro.
 	if (worn + field > 0.0) {
-		vec3 earth = two(laterite, at.xz * 0.24, far, 0.28) * terre_teinte.rgb;
+		vec3 earth = two(laterite, at.xz * 0.24, far, 0.18) * terre_teinte.rgb;
 		color = mix(grass, earth, worn);
 		// Champ : terre retournée, sillons nord-sud.
 		float furrow = 0.72 + 0.28 * sin(at.x * 5.71);

@@ -89,7 +89,9 @@ static func apply(model: Node, character_id: String) -> int:
 			var bust := String(mesh.name) == BUST_NODE
 			var strands := hair and is_hd_hair(source)
 			var cards := strands and is_hair_cards(source)
-			var key := "%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards]
+			var original: Texture2D = source.get_meta("tenue_origine") if source != null and source.has_meta("tenue_origine") else null
+			var head_y := float(source.get_meta("tete_origine_y", -10000.0)) if source != null else -10000.0
+			var key := "%s|%s|%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards, original.get_rid().get_id() if original != null else 0, head_y]
 			if not _materials.has(key):
 				var surface_mask := mask
 				if hair and source != null and source.resource_name == SCALP_MATERIAL:
@@ -101,6 +103,9 @@ static func apply(model: Node, character_id: String) -> int:
 				elif bust:
 					surface_mask = face_mask_of(entry, "masque_buste")
 				_materials[key] = material_for(entry, albedo, surface_mask, cards)
+				if original != null:
+					(_materials[key] as ShaderMaterial).set_shader_parameter("tenue_origine", original)
+					(_materials[key] as ShaderMaterial).set_shader_parameter("tete_origine_y", head_y)
 				if strands:
 					(_materials[key] as ShaderMaterial).set_shader_parameter("meches", 1.0)
 			mesh.set_surface_override_material(surface, _materials[key])

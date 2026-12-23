@@ -165,7 +165,7 @@ func _build() -> void:
 		# Corps partagé : même squelette, à la taille de celui qui le porte.
 		model.scale *= height() / float(entry_of(str(entry.corps)).get("taille", height()))
 	if entry.has("tenue"):
-		CharacterOutfit.dress(model, load(str(entry.tenue)))
+		CharacterOutfit.dress(model, load(str(entry.tenue)), 0.825 if entry.get("garder_tete", false) else 0.0)
 	CharacterOutfit.wear(self, entry.get("accessoires", []))
 	tissues = SecondaryMotion.attach(skeleton, model, id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, id) > 0

@@ -153,3 +153,23 @@ func test_hair_cards_are_cut_without_the_transparency_that_lost_the_sun() -> voi
 	var code := FileAccess.get_file_as_string("res://game/characters/character_skin.gdshaderinc")
 	assert_false(code.contains("ALPHA_SCISSOR_THRESHOLD"), "découpe par discard")
 	assert_true(code.contains("discard;"))
+
+
+func test_assiatous_cloth_does_not_replace_the_original_head_texture() -> void:
+	var body := CharacterModel.create("assiatou")
+	add_child_autofree(body)
+	var protected := 0
+	for mesh: MeshInstance3D in body.model.find_children("*", "MeshInstance3D", true, false):
+		for surface in mesh.mesh.get_surface_count():
+			var material := mesh.get_active_material(surface) as ShaderMaterial
+			if material == null or material.shader != load(SkinLook.SHADER_PATH):
+				continue
+			var original := material.get_shader_parameter("tenue_origine") as Texture2D
+			if original == null:
+				continue
+			protected += 1
+			assert_true(original.resource_path.ends_with("akissi_0.jpg"))
+			var cloth := material.get_shader_parameter("albedo_texture") as Texture2D
+			assert_true(cloth.resource_path.ends_with("assiatou.jpg"), "la robe conserve sa tenue propre")
+			assert_gt(float(material.get_shader_parameter("tete_origine_y")), 0.0)
+	assert_gt(protected, 0, "la tête réutilise sa texture source au rendu")
