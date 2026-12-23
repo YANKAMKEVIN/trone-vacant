@@ -100,3 +100,7 @@ Passage élargi avant ce dernier cadrage : **120 tests / 6342 assertions**, tous
 Le départ ciblé de retour a réussi (15 captures natives au commit 3c1d3a77), mais son état construit était de jour et déjà rallumé : ces images valident les présences, pas le réveil nocturne. Le départ est corrigé pour la nuit et sans le drapeau de réveil acquis ; les deux parcours complets passent toujours par le véritable voyage depuis le toit.
 
 Autre défaut vu : Kamé répondait à Koffi en regardant Assiatou, car le choix d'interlocuteur relisait le premier personnage du dictionnaire qui lui avait parlé. La mémoire est maintenant mise à jour dans les deux sens à chaque échange ; une réponse suit le dernier interlocuteur, sauf cible explicite. Un test à trois corps vérifie le cas et la direction du regard.
+
+## Relecture des reliques
+
+Audit `51424123450`, reliques au commit 3c1d3a77 : réussi, 4 images, 97,19 s réelles. La stèle et la lance existent au bon endroit, mais le premier insert laissait le fer détaché sous le panneau. Le cadrage d'insert est corrigé : recul proportionnel 2,6 au lieu de 1,7 et centre remonté dans l'image. Le contrôle porte désormais sur le pied et le sommet d'objets de 0,3 à 4,2 m, pas seulement sur la direction de la caméra. Nouvelle capture requise pour confirmer le fer visible.

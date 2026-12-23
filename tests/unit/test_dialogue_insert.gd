@@ -25,11 +25,12 @@ func test_camera_sits_on_the_speaker_side_looking_at_the_object() -> void:
 	var found := DialogueInsert.focus(props, "coffre")
 	var from := Vector3(1.0, 1.5, 2.0)  # celui qui parle est au sud du coffre (+z)
 	var pose := DialogueInsert.pose(found.centre, float(found.hauteur), from, spec)
-	assert_eq(pose.vise as Vector3, found.centre, "elle vise le centre de l'objet")
+	assert_gt(DialogueFrame.screen_height(pose.oeil, pose.vise, float(pose.fov), found.centre), 0.0,
+		"l’objet remonte au-dessus du panneau")
 	assert_gt((pose.oeil as Vector3).z, (found.centre as Vector3).z, "du côté de celui qui parle")
 	assert_almost_eq(float(pose.fov), float(spec.fov_deg), 0.001)
-	var flat := Vector2(pose.oeil.x - found.centre.x, pose.oeil.z - found.centre.z).length()
-	assert_almost_eq(flat, float(spec.distance_min), 0.001, "petit objet : distance minimale")
+	assert_gte((pose.oeil as Vector3).distance_to(found.centre), float(spec.distance_min),
+		"la caméra ne colle pas aux petits objets")
 
 
 func test_bigger_objects_are_filmed_from_farther() -> void:
@@ -140,3 +141,13 @@ func test_closeups_leave_the_mouth_above_the_dialogue_panel() -> void:
 		var h := DialogueFrame.screen_height(shot.oeil, shot.vise, float(shot.fov), point)
 		assert_gt(h, -0.42, "la bouche et le menton restent au-dessus de la bande basse")
 	assert_gt((shot.oeil as Vector3).distance_to(face), 1.1, "le gros plan laisse respirer le visage")
+
+
+func test_inserts_keep_the_whole_object_above_the_dialogue_panel() -> void:
+	for height in [0.3, 0.8, 1.25, 4.2]:
+		var centre := Vector3(0, height / 2.0, 0)
+		var pose := DialogueInsert.pose(centre, height, Vector3(0, 1.7, 3), settings.plans.insert)
+		var foot := DialogueFrame.screen_height(pose.oeil, pose.vise, float(pose.fov), Vector3.ZERO)
+		var tip := DialogueFrame.screen_height(pose.oeil, pose.vise, float(pose.fov), Vector3.UP * height)
+		assert_gt(foot, -0.42, "%.2f m : le pied/fer détaché n’est pas sous le panneau" % height)
+		assert_lt(tip, 0.98, "%.2f m : le sommet reste dans l’image" % height)

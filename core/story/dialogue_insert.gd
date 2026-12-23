@@ -33,6 +33,8 @@ static func pose(centre: Vector3, height: float, from: Vector3, spec: Dictionary
 	var axis := Vector3(from.x - centre.x, 0.0, from.z - centre.z)
 	axis = Vector3(0.0, 0.0, 1.0) if axis.length() < 0.01 else axis.normalized()
 	var dir := axis.rotated(Vector3.UP, deg_to_rad(float(spec.get("angle_deg", 24.0))))
-	var dist := maxf(float(spec.get("distance_min", 1.4)), height * float(spec.get("facteur", 1.7)))
-	return {"oeil": centre + dir * dist + Vector3.UP * float(spec.get("hauteur", 0.25)),
-		"vise": centre, "fov": float(spec.get("fov_deg", 34.0))}
+	var dist := maxf(float(spec.get("distance_min", 1.4)), height * float(spec.get("facteur", 2.6)))
+	var eye := centre + dir * dist + Vector3.UP * float(spec.get("hauteur", 0.25))
+	var fov := float(spec.get("fov_deg", 34.0))
+	return {"oeil": eye, "vise": DialogueFrame.aim_for(eye, centre, fov,
+		float(spec.get("cadrage", 0.25))), "fov": fov}
