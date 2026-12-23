@@ -251,3 +251,28 @@ func test_nafi_is_present_for_her_lines_even_when_she_is_not_in_the_active_party
 		if not body.is_empty():
 			assert_lt((body.frame as Node3D).global_position.distance_to(Vector3(2,
 				place.layout.ground_y(2, 7.5), 7.5)), 5.0, "elle reste dans le cercle de parole")
+
+
+func test_the_granary_insert_stays_inside_the_room_and_sees_its_stack() -> void:
+	var state := Boot.debug_state("chapitre5_grenier")
+	ChapterCards.mark_seen(state.flags)
+	var place := Place.create(state)
+	place.shots_enabled = false
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	var written: Dictionary = place.story.staging.shot
+	assert_false(written.is_empty(), "la scène d'arrivée demande effectivement son insert")
+	if not written.is_empty():
+		var actual: Vector3 = written.oeil
+		assert_lt(absf(actual.x), place.layout.size.x / 2.0, "le plan initial reste aussi dans la salle")
+		assert_lt(absf(actual.z), place.layout.size.z / 2.0, "pas seulement un recalcul après l'arrivée")
+	var stack := place.get_node("Salle/Objets/sacs_0") as Node3D
+	var pose := DialogueLens.insert_pose(place, DataFile.load_dict("res://data/recit/mise_en_scene.json"),
+		"sacs_0", place.player.global_position + Vector3.UP * 1.65)
+	assert_false(pose.is_empty())
+	if pose.is_empty(): return
+	var eye: Vector3 = pose.oeil
+	assert_lt(absf(eye.x), place.layout.size.x / 2.0, "caméra à l'intérieur des murs latéraux")
+	assert_lt(absf(eye.z), place.layout.size.z / 2.0, "caméra à l'intérieur des murs du fond")
+	assert_true(DialogueLens._insert_ray(place, stack, DialogueInsert.live_focus(stack).centre, eye).is_empty(),
+		"trajet vers l'objet dégagé")

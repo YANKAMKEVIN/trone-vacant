@@ -151,3 +151,25 @@ func test_inserts_keep_the_whole_object_above_the_dialogue_panel() -> void:
 		var tip := DialogueFrame.screen_height(pose.oeil, pose.vise, float(pose.fov), Vector3.UP * height)
 		assert_gt(foot, -0.42, "%.2f m : le pied/fer détaché n’est pas sous le panneau" % height)
 		assert_lt(tip, 0.98, "%.2f m : le sommet reste dans l’image" % height)
+
+
+func test_insert_searches_another_side_when_the_written_angle_is_behind_a_wall() -> void:
+	var wall := func(_a: Vector3, b: Vector3) -> Dictionary:
+		return {"position": b * 0.5} if b.x > 0 else {}
+	var pose := DialogueInsert.clear_pose(Vector3.ZERO, 3.3, Vector3(0, 1.7, 3), settings.plans.insert, wall)
+	assert_false(pose.is_empty())
+	assert_lte((pose.oeil as Vector3).x, 0.0, "la caméra change de côté, au lieu de traverser le mur")
+	var closed := func(_a: Vector3, b: Vector3) -> Dictionary: return {"position": b * 0.2}
+	assert_true(DialogueInsert.clear_pose(Vector3.ZERO, 3.3, Vector3(0, 1.7, 3),
+		settings.plans.insert, closed).is_empty(), "aucune vue libre : repli vers celui qui parle")
+
+
+func test_capture_does_not_confuse_a_lit_text_panel_with_a_visible_world() -> void:
+	var capture := load("res://tools/qa/qa3d_parcours_impl.gd").new() as RefCounted
+	var image := Image.create(160, 90, false, Image.FORMAT_RGB8)
+	image.fill(Color.BLACK)
+	image.fill_rect(Rect2i(0, 68, 160, 22), Color.WHITE)
+	image.fill_rect(Rect2i(0, 0, 80, 8), Color.WHITE)
+	assert_true(capture.call("_is_black", image), "le panneau et le titre ne valident pas le décor")
+	image.fill_rect(Rect2i(40, 20, 50, 30), Color(0.3, 0.2, 0.1))
+	assert_false(capture.call("_is_black", image), "un objet éclairé dans le monde reste lisible")

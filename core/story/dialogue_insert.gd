@@ -26,6 +26,20 @@ static func live_focus(object: Node3D) -> Dictionary:
 		"hauteur": size.y * object.global_basis.y.length()}
 
 
+## Cherche un côté libre avant de reculer : un insert près d'un mur ne doit pas
+## filmer depuis la pièce voisine. Vide si aucun angle n'est sûr (retour au locuteur).
+static func clear_pose(centre: Vector3, height: float, from: Vector3, spec: Dictionary,
+		ray: Callable) -> Dictionary:
+	var angle := float(spec.get("angle_deg", 80.0))
+	for alternative in [angle, -angle, 0.0, 90.0, -90.0, 180.0, 180.0 + angle]:
+		var candidate := spec.duplicate()
+		candidate["angle_deg"] = alternative
+		var shot := pose(centre, height, from, candidate)
+		if (ray.call(centre, shot.oeil) as Dictionary).is_empty():
+			return shot
+	return {}
+
+
 ## Pose de la caméra : {"oeil", "vise", "fov"}. Elle se place du côté de [param from] (le visage
 ## de celui qui parle), écartée de « angle_deg » pour ne pas filmer de face, à une distance
 ## proportionnelle à la taille de l'objet.

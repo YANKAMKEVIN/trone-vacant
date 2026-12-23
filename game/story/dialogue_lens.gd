@@ -43,18 +43,30 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 ## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
 static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
 	var focus: Dictionary = {}
+	var target: Node3D
 	for branch in ["Salle/Objets/", "Salle/Batisses/"]:
 		var object := place.get_node_or_null(branch + id) as Node3D
 		if object != null and object.has_meta("size"):
 			focus = DialogueInsert.live_focus(object)
+			target = object
 			break
 	if focus.is_empty():
 		focus = DialogueInsert.focus(place.layout.data.get("props", []), id)
 	if focus.is_empty():
 		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])
 		return {}
-	return DialogueInsert.pose(focus.centre, float(focus.hauteur), face,
-		(settings.get("plans", {}) as Dictionary).get("insert", {}))
+	return DialogueInsert.clear_pose(focus.centre, float(focus.hauteur), face,
+		(settings.get("plans", {}) as Dictionary).get("insert", {}),
+		func(a: Vector3, b: Vector3) -> Dictionary: return _insert_ray(place, target, a, b))
+
+
+static func _insert_ray(place: Place, target: Node3D, from: Vector3, to: Vector3) -> Dictionary:
+	if not place.is_inside_tree(): return {}
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+	# La collision de l'objet ne masque pas sa propre surface ; murs et autres piles restent testés.
+	if target is CollisionObject3D:
+		query.exclude = [(target as CollisionObject3D).get_rid()]
+	return place.get_world_3d().direct_space_state.intersect_ray(query)
 
 
 ## Premier obstacle entre [param from] et [param to] (vide si rien), les corps de [param bodies]

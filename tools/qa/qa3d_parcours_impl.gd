@@ -216,10 +216,13 @@ func _after_frames(frames: int, tag: String) -> void:
 
 ## Écrans noirs (fiches de chapitre, fondus) : ignorés.
 func _is_black(img: Image) -> bool:
-	for k in 12:
-		var c := img.get_pixel(int(img.get_width() * (0.1 + 0.07 * k)), int(img.get_height() * (0.2 + 0.05 * k)))
-		if c.r + c.g + c.b > 0.06:
-			return false
+	# La bande de texte et le titre peuvent être lumineux devant un monde entièrement noir.
+	# Échantillonner le décor, au-dessus du panneau et sous le titre.
+	for y in [0.18, 0.30, 0.42, 0.54, 0.64]:
+		for x in [0.10, 0.25, 0.40, 0.55, 0.70, 0.85]:
+			var c := img.get_pixel(int(img.get_width() * x), int(img.get_height() * y))
+			if c.r + c.g + c.b > 0.06:
+				return false
 	return true
 
 
@@ -232,9 +235,13 @@ func _shot(tag: String) -> void:
 		return
 	_capturing = true
 	var img: Image = await _render_image()
-	if not _is_black(img):
+	var black := _is_black(img)
+	if not black or tag.begins_with("dlg_"):
 		img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
 		_n += 1
+		if black:
+			_say("CADRAGE_NOIR " + tag)
+			print("CADRAGE_NOIR " + tag)
 	_capturing = false
 	capture_finished.emit()
 
