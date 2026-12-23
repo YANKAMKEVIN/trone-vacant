@@ -5,7 +5,9 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(Les glyphes de l'escalier s'allument faiblement quand il passe. Sous sa tunique, la demi-clé est chaude.)"
+      "texte": "Ces glyphes réagissent à ma demi-clé. Je sens la chaleur à travers ma tunique.",
+      "plan": "insert",
+      "objet": "pilier_glyphes_o"
     },
     {
       "dit": "soldat_lance",

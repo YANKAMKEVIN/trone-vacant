@@ -76,3 +76,9 @@ Vérification : 9 tests / 33 assertions sur les inserts, dont la hauteur réelle
 Koffi et Kadi ne restent plus à leur poste ordinaire pendant le conseil ; Koffi rejoint également sa position dédiée pour la nuit et le serment. Le jugement de Kadi vise effectivement Bouba, plutôt que de décrire un regard dans le texte tout en filmant Kamé. Vérification des trois phases : 27 tests / 186 assertions avec les inserts, réussis.
 
 Trois départs de revue (`chapitre5_conseil`, `chapitre5_retour`, `chapitre5_reliques`) construisent explicitement un état intermédiaire afin de filmer ces scènes sans refaire 25 minutes de trajet sur GPU logiciel. Ils ne remplacent pas les deux parcours headless depuis le début. Le lot CI `savanes_moments` est réservé à la 3D et conserve le son Dummy.
+
+## Salle du Tribut
+
+Les quatre petits groupes de paniers de 60 cm cèdent la place à des piles de réserves de 3,3 m, avec toile, liens, sceaux ocres et palettes. Deux maillages par pile, sans animation ou nœud par sac ; géométrie originale construite dans Godot. L'allée centrale reste dégagée. Les deux répliques d'arrivée et des glyphes montrent leur objet et décrivent ce qui est visible. La garde de l'escalier a désormais un corps narratif et cède sa place au combat.
+
+Vérification : 28 tests / 204 assertions, tous réussis. Le bot ciblé traverse l'allée et valide l'arrivée. Des avertissements de ressources retenues à la fermeture restent à examiner (4 objets / 1 ressource sur ce passage GUT ; le succès fonctionnel n'est pas présenté comme un audit mémoire sans réserve). Le rendu natif du Grenier doit encore être relu.

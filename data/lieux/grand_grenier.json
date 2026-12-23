@@ -132,55 +132,55 @@
   "props": [
     {
       "id": "sacs_0",
-      "model": "res://assets/decor/prologue/paniers.glb",
+      "model": "res://assets/decor/savanes/sacs_tribut.tscn",
       "position": [
         7.8,
         0,
         8.0
       ],
       "yaw_deg": 0,
-      "height": 0.6,
-      "collider": "cylinder",
-      "collider_scale": 0.7
+      "height": 3.3,
+      "collider": "box",
+      "collider_scale": 0.9
     },
     {
       "id": "sacs_1",
-      "model": "res://assets/decor/prologue/paniers.glb",
+      "model": "res://assets/decor/savanes/sacs_tribut.tscn",
       "position": [
         7.8,
         0,
         5.0
       ],
       "yaw_deg": 0,
-      "height": 0.6,
-      "collider": "cylinder",
-      "collider_scale": 0.7
+      "height": 3.3,
+      "collider": "box",
+      "collider_scale": 0.9
     },
     {
       "id": "sacs_2",
-      "model": "res://assets/decor/prologue/paniers.glb",
+      "model": "res://assets/decor/savanes/sacs_tribut.tscn",
       "position": [
         7.8,
         0,
         2.0
       ],
       "yaw_deg": 0,
-      "height": 0.6,
-      "collider": "cylinder",
-      "collider_scale": 0.7
+      "height": 3.3,
+      "collider": "box",
+      "collider_scale": 0.9
     },
     {
       "id": "sacs_3",
-      "model": "res://assets/decor/prologue/paniers.glb",
+      "model": "res://assets/decor/savanes/sacs_tribut.tscn",
       "position": [
         7.8,
         0,
         -1.0
       ],
       "yaw_deg": 0,
-      "height": 0.6,
-      "collider": "cylinder",
-      "collider_scale": 0.7
+      "height": 3.3,
+      "collider": "box",
+      "collider_scale": 0.9
     },
     {
       "id": "jarre_cave_0",

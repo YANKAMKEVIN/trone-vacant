@@ -114,3 +114,18 @@ func test_regional_discoveries_have_visible_objects_at_their_triggers() -> void:
 		var object: Dictionary = collection.filter(func(p: Dictionary) -> bool: return p.id == trigger.id)[0]
 		var at := Vector2(object.position[0], object.position[2])
 		assert_lt(at.distance_to(Vector2(trigger.position[0], trigger.position[1])), 2.0, str(trigger.id))
+
+
+func test_tribute_stacks_are_large_enough_to_read_without_blocking_the_aisle() -> void:
+	var data := DataFile.load_dict("res://data/lieux/grand_grenier.json")
+	for prop: Dictionary in data.props:
+		if not str(prop.id).begins_with("sacs_"): continue
+		var stack := PropPlacer.place(prop)
+		assert_not_null(stack)
+		if stack == null: continue
+		add_child_autofree(stack)
+		var size: Vector3 = stack.get_meta("size")
+		assert_almost_eq(size.y, 3.3, 0.001, "les réserves montent réellement en hauteur")
+		assert_gt(stack.position.x - size.x / 2.0, 4.0, "allée centrale et chemin du bot dégagés")
+		assert_lte(stack.find_children("*", "MeshInstance3D", true, false).size(), 2,
+			"toile et détails regroupés, sans nœud de rendu par sac")
