@@ -104,3 +104,9 @@ Autre défaut vu : Kamé répondait à Koffi en regardant Assiatou, car le choix
 ## Relecture des reliques
 
 Audit `51424123450`, reliques au commit 3c1d3a77 : réussi, 4 images, 97,19 s réelles. La stèle et la lance existent au bon endroit, mais le premier insert laissait le fer détaché sous le panneau. Le cadrage d'insert est corrigé : recul proportionnel 2,6 au lieu de 1,7 et centre remonté dans l'image. Le contrôle porte désormais sur le pied et le sommet d'objets de 0,3 à 4,2 m, pas seulement sur la direction de la caméra. Nouvelle capture requise pour confirmer le fer visible.
+
+## Relecture du Grenier
+
+Audit `51424123450`, commit 3c1d3a77 : réussi, 3 captures, 105,31 s réelles. Les piles sont présentes, l'allée se traverse et la garde existe, mais le remplissage de l'intérieur est trop sombre : les réserves et les personnages se perdent en dehors des torches. L'ambiance de cette salle est rééquilibrée vers un remplissage brun chaud plus clair (sans ajouter de lumière dynamique). Une nouvelle revue doit vérifier la lisibilité et le maintien des zones d'ombre.
+
+Portraits `51425269411`, commit d3d71610 : réussi, 12 captures, 123,6 s réelles. La bouche et le menton de Kamé et d'Assiatou sont visibles au-dessus du panneau, y compris sur les répliques tristes où la tête s'incline. Le conseil de la même passe compte 20 captures réussies ; la relecture confirme les corps et les trois choix, et le défaut de gros plan sur Kadi appartient à la version précédant ce recadrage.
