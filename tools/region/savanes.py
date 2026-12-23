@@ -97,23 +97,32 @@ def bloc(name, x, z, size, color="9a948c", yaw=0, y=0.0, solid=True):
 def village():
     """Kélenga, 80 m sur 80 : une place, quatre quartiers, quatre portes."""
     out, blocs = [], []
-    def hut(name, x, z, face, w=4.8):
+    def hut(name, x, z, face, w=4.8, kind="case_fleur"):
         yaw = math.degrees(math.atan2(face[0] - x, face[1] - z))
-        out.append({"id": name, "type": "case_fleur", "position": [x, 0, z], "yaw_deg": round(yaw), "taille": [w, w, 2.4]})
+        out.append({"id": name, "type": kind, "position": [x, 0, z], "yaw_deg": round(yaw), "taille": [{"case_jumelle": 6.6, "maison_terrasse": 5.0, "longue_maison": 7.6}.get(kind, w), w, 2.4]})
     def granary(name, x, z, w=2.8):
         out.append({"id": name, "type": "grenier_vent", "position": [x, 0, z], "yaw_deg": round(x * 7) % 90, "taille": [w, w, 5.0]})
     for i, (x, z) in enumerate([(-13, 12), (13, 12), (-16, -8), (15, -9)]):
-        hut(f"place_{i}", x, z, (0, 0), 5.2)
+        hut(f"place_{i}", x, z, (0, 0), 5.2, ("case_fleur", "maison_terrasse", "case_jumelle", "case_fleur")[i])
     # Potières (sud-ouest), éleveurs (nord-ouest), greniers (nord-est), marché (sud-est).
     for i, (x, z) in enumerate([(-24, 22), (-33, 14), (-15, 30)]):
-        hut(f"potieres_{i}", x, z, (-24, 13))
+        hut(f"potieres_{i}", x, z, (-24, 13), kind=("case_jumelle", "case_fleur", "maison_terrasse")[i])
     for i, (x, z) in enumerate([(-33, -14), (-26, -28)]):
-        hut(f"eleveurs_{i}", x, z, (-22, -17))
+        hut(f"eleveurs_{i}", x, z, (-22, -17), kind=("case_fleur", "case_jumelle")[i])
     for i, (x, z) in enumerate([(24, -24), (33, -15), (15, -32), (30, -31)]):
         granary(f"greniers_{i}", x, z)
-    hut("greniers_garde", 20, -16, (24, -24), 4.4)
+    hut("greniers_garde", 20, -16, (24, -24), 4.4, "maison_terrasse")
+    hut("tisserandes", 11.5, -24.5, (0, -20), 4.2, "longue_maison")
     for i, (x, z) in enumerate([(33, 14), (15, 32), (31, 27)]):
-        hut(f"marche_{i}", x, z, (22, 21))
+        hut(f"marche_{i}", x, z, (22, 21), kind=("maison_terrasse", "longue_maison", "case_jumelle")[i])
+    # Mobilier : l'arbre à palabres et son banc, l'atelier, ce qui sèche, ce qu'on transporte, les jarres.
+    for name, kind, x, z, yaw, w, d in (("arbre_palabre", "arbre_palabre", 0, -1, 0, 12.0, 12.0), ("banc_conseil", "banc_conseil", 0, -1, 0, 8.1, 8.1),
+                                        ("atelier", "atelier_vent", -9, -27, 200, 4.6, 4.6), ("sechoir_0", "sechoir", -29.5, 21, 60, 4.2, 1.0),
+                                        ("sechoir_1", "sechoir", 17.5, -28.5, 20, 4.2, 1.0), ("charrette_0", "charrette", 21.9, 30.5, 25, 1.7, 3.0),
+                                        ("charrette_1", "charrette", 7.5, 35, 200, 1.7, 3.0), ("jarres_0", "jarres", -9.2, 14.2, 30, 2.4, 1.4),
+                                        ("jarres_1", "jarres", 16.8, 8.2, 300, 2.4, 1.4), ("jarres_2", "jarres", 29.5, 11, 160, 2.4, 1.4),
+                                        ("jarres_3", "jarres", -28.2, -9.8, 70, 2.4, 1.4), ("jarres_4", "jarres", -12.2, -5.0, 210, 2.4, 1.4)):
+        out.append({"id": name, "type": kind, "position": [x, 0, z], "yaw_deg": yaw, "taille": [w, d, 2.0]})
     # Marché : les étals se font face autour d'une allée.
     for i, (x, z, yaw, what) in enumerate([(18.5, 17.5, 0, "grains"), (25.5, 17.5, 0, "tissus"), (18.5, 26.5, 180, "tissus"), (25.5, 26.5, 180, "grains")]):
         out.append({"id": f"etal_{i}", "type": f"etal_{what}", "position": [x, 0, z], "yaw_deg": yaw, "taille": [3.9, 3.0, 3.2]})
@@ -229,6 +238,7 @@ FINDS = [{"id": k, "position": [x, z], **({"cauris": v} if isinstance(v, int) el
          for k, x, z, v in (("belvedere_col", -36, 113, 40), ("crete", -91, 66, 60), ("abri_berger", -78, 93, "baume"), ("herbes", 72, 73.5, 45), ("ravin", 77.5, 22, 50),
                             ("termitiere", 122, 1, 40), ("tour_guet", 111, 9, "baume"), ("bataille", -103.5, 2, 55), ("sommet", -135, -9, "tonique"), ("saut", -124, -60, 70),
                             ("baobab_ouest", -52, 71, 35), ("baobab_nord", -48, -92, 50), ("caves", -35, -107, "baume"), ("retour", 60, -77, 45), ("tour_voiles", -36.5, 29.5, 30))]
+HOUSES = ("case_fleur", "case_jumelle", "maison_terrasse", "longue_maison")
 FIELDS = ((-34, -8, 47, 62), (12, 34, 44, 58), (34, 54, 14, 36), (-56, -44, 14, 40))
 WIDE = ("col", "est", "grenier", "falaises")
 
@@ -248,18 +258,21 @@ def paint_soil(h, kind, pieces, semis):
                     ((-10, -4), (-21, -16), 1.8), ((8, -8), (22, -20), 1.8), ((22, -20), (27, -30), 1.5), ((2, 34), (13, 30), 1.4), ((-2, 34), (-13, 29), 1.4)):
         mid = ((a[0] + b[0]) / 2 + (b[1] - a[1]) * .06, (a[1] + b[1]) / 2 - (b[0] - a[0]) * .06)
         s.track([tuple(p[:2]) for p in curve([(*a, 0), (*mid, 0), (*b, 0)])[::2]], w, .95)
+    # Entre les maisons, l'herbe est foulée par plaques : on vit partout, pas seulement sur les chemins.
+    r = np.hypot(s.X, s.Z)
+    s.worn = np.maximum(s.worn, np.clip(.52 + .30 * s.rough, 0, .85) * np.clip((40 - r) / 6, 0, 1))
     for p in pieces:
         x, _, z = p["position"]
         w, d = p["taille"][:2]
         yaw = math.radians(p["yaw_deg"])
         t = p["type"]
-        if t in ("case_fleur", "four_vent", "puits_vent", "tente", "tour_guet", "tour_voiles", "grenier_vent"):
-            reach = w / 2 + .9
+        if t in HOUSES + ("four_vent", "puits_vent", "tente", "tour_guet", "tour_voiles", "grenier_vent"):
+            reach = min(w, d) / 2 + .9
             s.yard(x + math.sin(yaw) * reach, z + math.cos(yaw) * reach, 1.7, .95)
             s.yard(x, z, w / 2 + .8, .7)
         if t == "puits_vent":
             s.yard(x, z, 3.4)
-        if t in ("lampe_vent", "enceinte_vent", "pont_vent", "porte_vent"):
+        if t in ("arbre_palabre", "banc_conseil", "lampe_vent", "enceinte_vent", "pont_vent", "porte_vent"):
             continue
         if t == "grand_grenier":
             s.shade(x, z, 43, 39, 0, .5, 1.6, False)
@@ -303,7 +316,7 @@ def main():
     # L'air est plus clair que dans un petit lieu : du col, on doit lire le Grand Grenier à 260 m.
     climat = json.loads(json.dumps({**base["climat"], "moment": "soir"}))
     climat["etalonnage"] = MOMENTS
-    trees = [(0, -1, 11)]
+    trees = []
     glow = []
     for p in huts:
         x, z, t = p["position"][0], p["position"][2], p["type"]
@@ -316,7 +329,7 @@ def main():
         "id": "savanes_region", "nom": "Les Hautes Savanes", "contexte": "Essai de région", "plein_air": True,
         "climat": climat, "lointain": {"origine": [0, 0], "altitude": 0, "cap_deg": 0, "reperes": False},
         "size": {"width": SIZE, "depth": SIZE, "height": 60.0}, "spawn": {"position": [0, 24, 141], "yaw": 0.0},
-        "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "sol": "res://assets/decor/savanes/textures/savanes_sol.png", "semis_region": semis, "lueurs": {"moments": {"matin": .2, "soir": .5, "nuit": 1.0}, "couleur": "ffad5c", "maisons": [p["id"] for p in huts if p["type"] == "case_fleur"], "taches": glow},
+        "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "sol": "res://assets/decor/savanes/textures/savanes_sol.png", "semis_region": semis, "lueurs": {"moments": {"matin": .2, "soir": .5, "nuit": 1.0}, "couleur": "ffad5c", "maisons": [p["id"] for p in huts if p["type"] in HOUSES], "taches": glow},
         "props": [{"id": f"arbre_{i}", "model": "res://assets/decor/prologue/fromager.glb", "position": [x, -.2, z], "yaw_deg": i * 47,
                    "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)] + PROPS,
         "trouvailles": FINDS, "feux_recit": [{"id": "foyer", "si": "!ch5.etape | ch5.pas>=3", "position": [6.2, .35, 3.4], "color": "e8a04a", "energy": 2.2, "range": 8.0}],

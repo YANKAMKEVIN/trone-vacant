@@ -10,7 +10,7 @@ const NEAR: float = 95.0
 const FAR_STEP: int = 5
 const TEXTURES: String = "res://assets/decor/savanes/textures/%s.jpg"
 ## Teintes : la latérite tire vers l'ocre rose, sinon le soleil du soir la rend rouge vif [D].
-const TINTS := {"herbe_teinte": "fff0d8", "terre_teinte": "dcd6d2", "roche_teinte": "efe2dc"}
+const TINTS := {"herbe_teinte": "fff0d8", "terre_teinte": "ccd2c2", "roche_teinte": "efe2dc"}
 const GROUND := {"herbe": "herbe_seche", "laterite": "laterite", "sable": "lit_sable", "strates": "strates"}
 
 

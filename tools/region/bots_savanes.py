@@ -38,8 +38,8 @@ WEST = walk("falaises", end=12) + [[-94, 21], [-97, 12], [-97, 4], stop(-94.2, -
 WEST_BACK = walk("falaises", True)
 COL = walk("col")
 STEP = min(range(len(COL)), key=lambda i: abs(COL[i][0] - 27) + abs(COL[i][1] - 83)) + 1
-START = COL[:STEP] + [[29.7, 82.4]] + COL[STEP:] + [[0, 46], stop(0, 44, 2), [0, 34], [1, 20], [3, 12], [3.4, 0], [5, -8], stop(9.9, -7.0), [5, -8], [3.4, 0], [2, 9], stop(-3.4, 9.8)]
-NIGHT = [[4, 9], [8, 0], [4, -12], [0, -24], [0, -36]] + walk("grenier")
+START = COL[:STEP] + [[29.7, 82.4]] + COL[STEP:] + [[0, 46], stop(0, 44, 2), [0, 34], [1, 20], [3, 12], [5.0, 0], [5.4, -8], stop(9.9, -7.0), [5.4, -8], [5.0, 0], [2, 9], stop(-3.4, 9.8)]
+NIGHT = [[4, 7], [5.0, 0], [4, -12], [0, -24], [0, -36]] + walk("grenier")
 END = [leg([[3.0, 8.0], [5.5, 3.0], [1.0, -2.0], [0.0, -6.6], [0.0, -10.6]], ["escalier"], place="grand_grenier", limit=240.0)]
 CAVES_END = [leg([[-6.0, 8.0], [-6.0, 1.0], [-3.0, -2.0], [0.0, -6.6], [0.0, -10.6]], ["escalier"], place="grand_grenier", limit=240.0)]
 FLAGS = ["chapitre5.fini", "ch5.etape=fin", "nafi.compagne", "quete.tour=finie", "deblocage.vent", "secret.savanes_inscription", "secret.savanes_lance",

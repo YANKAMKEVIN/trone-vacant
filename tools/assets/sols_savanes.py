@@ -106,7 +106,7 @@ def even(rgb):
 
 def save(name, rgb):
     os.makedirs(OUT, exist_ok=True)
-    Image.fromarray(np.clip(even(rgb), 0, 255).astype("u1")).save(os.path.join(OUT, name + ".jpg"), quality=90)
+    Image.fromarray(np.clip(even(rgb), 0, 255).astype("u1")).save(os.path.join(OUT, name + ".jpg"), quality=86)
     print(name)
 
 
@@ -115,16 +115,16 @@ def laterite():
     base = noise(rng, 5, 2.2)
     fine = noise(rng, 90, 2.0)
     crack, _ = cells(rng, 70)
-    wide = np.clip(1 - crack / 3.0, 0, 1) * (blur(noise(rng, 6), 3) > .25)
-    stone, tone = pebbles(rng, 900, 2, 13)
+    wide = np.clip(1 - crack / 3.0, 0, 1) * (blur(noise(rng, 6), 3) > .85)
+    stone, tone = pebbles(rng, 520, 2, 11)
     h = 5 * base + 1.1 * fine + stone * 1.3 - 5 * blur(wide, .8)
-    c = ramp(.5 + .17 * base + .08 * fine, ["8f5f49", "a97256", "bf8a6b", "d3a283"])
-    rock = ramp(.5 + .4 * tone, ["7c5446", "a17a62", "c9a083"])
+    c = ramp(.5 + .09 * base + .07 * fine, ["936a4d", "a57a58", "b68a66", "c69d79"])
+    rock = ramp(.5 + .4 * tone, ["806250", "a08068", "c0a083"])
     m = np.clip(stone * 1.2, 0, 1)[..., None]
-    straw = strokes(rng, 900, 16, 3)[..., None]
+    straw = strokes(rng, 1500, 15, 3)[..., None]
     c = c * (1 - m) + rock * m
-    c = c * (1 - straw * .55) + np.array([214, 176, 118]) * straw * .55
-    save("laterite", c * shade(h, .16)[..., None] * (1 - .45 * blur(wide, .8))[..., None])
+    c = c * (1 - straw * .42) + np.array([206, 174, 120]) * straw * .42
+    save("laterite", c * shade(h, .13)[..., None] * (1 - .30 * blur(wide, .8))[..., None])
 
 
 def dry_grass():

@@ -24,20 +24,20 @@ void vertex() {
 }
 
 // `far` : au loin, la même matière douze fois plus grande ; la grille des tuiles disparaît.
-vec3 two(sampler2D tex, vec2 uv, float far) {
+vec3 two(sampler2D tex, vec2 uv, float far, float broken) {
 	vec3 a = mix(texture(tex, uv).rgb, texture(tex, uv.yx * 0.083 + 0.37).rgb, far);
 	if (!fin) {
 		return a;
 	}
 	vec3 b = texture(tex, vec2(uv.x * 0.8 - uv.y * 0.6, uv.x * 0.6 + uv.y * 0.8) * 0.31).rgb;
-	return a * mix(vec3(1.0), b / max(dot(b, vec3(0.333)), 0.05) * (0.45 + 1.1 * dot(b, vec3(0.333))), 0.55);
+	return a * mix(vec3(1.0), b / max(dot(b, vec3(0.333)), 0.05) * (0.45 + 1.1 * dot(b, vec3(0.333))), broken);
 }
 
 void fragment() {
 	float far = smoothstep(18.0, 75.0, length(VERTEX)) * 0.85;
 	vec4 map = texture(sol, at.xz / cote + 0.5);
-	vec3 grass = two(herbe, at.xz * 0.27, far) * herbe_teinte.rgb;
-	vec3 earth = two(laterite, at.xz * 0.24, far) * terre_teinte.rgb;
+	vec3 grass = two(herbe, at.xz * 0.27, far, 0.5) * herbe_teinte.rgb;
+	vec3 earth = two(laterite, at.xz * 0.24, far, 0.28) * terre_teinte.rgb;
 	// Les brins clairs résistent à l'usure, les creux cèdent : le bord suit la texture, pas une ligne.
 	float blade = dot(grass, vec3(0.45, 0.45, 0.1)) * 2.2 - 0.5;
 	float worn = smoothstep(0.32, 0.68, map.r - blade * 0.5);

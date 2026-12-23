@@ -87,3 +87,20 @@ func test_borrowed_bodies_wear_their_own_cloth() -> void:
 		assert_ne(str(body.entry.tenue), "", id)
 		for piece: Dictionary in body.entry.get("accessoires", []):
 			assert_not_null(body.skeleton.get_node_or_null("Accessoire_" + str(piece.piece)), id)
+
+
+## Bug vu à l'enclos (23/12) : le zébu broutait le museau en l'air.
+func test_a_grazing_zebu_lowers_its_head() -> void:
+	var zebu := LivingPiece.create("zebu", 3)
+	add_child_autofree(zebu)
+	var head := zebu.parts["tete"].node as Node3D
+	var mesh := head.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var height := func() -> float: return (mesh.global_transform * mesh.get_aabb().get_center()).y
+	var rest: float = height.call()
+	zebu.pose("tete", Vector3(0.95, 0, 0))
+	assert_lt(height.call(), rest - 0.1)
+	var low := INF
+	for i in 600:
+		zebu.walk(0.1, 0.0)
+		low = minf(low, height.call())
+	assert_lt(low, rest - 0.1, "elle broute vers le bas")

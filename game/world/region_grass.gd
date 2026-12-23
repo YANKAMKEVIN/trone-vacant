@@ -114,7 +114,8 @@ func _sow(key: Vector2i) -> Array[Node]:
 		var thick := _clumps.get_noise_2dv(p) * 0.9 + 0.62
 		if g.r + g.g * 2.0 + g.b * 1.3 > 0.35 or g.a < 0.72 or thick < luck or _steep(p):
 			continue
-		var tall := lerpf(0.32, 0.95, clampf(thick * 0.75 + luck * 0.3 - g.r, 0.0, 1.0))
+		# Au bord des chemins et des nappes, l'herbe est rase ; au cœur, elle monte à la taille.
+		var tall := lerpf(0.2, 1.05, pow(clampf(thick * 0.8 + luck * 0.35 - g.r * 1.6, 0.0, 1.0), 1.35))
 		tufts.append(_stand(p, turn, Vector3(1.0, tall, 1.0) * lerpf(0.85, 1.25, luck)))
 	var row := ceili(corner.x / MIL_ROW.x)
 	while row * MIL_ROW.x < corner.x + CELL:

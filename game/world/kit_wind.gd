@@ -19,10 +19,15 @@ extends RefCounted
 const TYPES: PackedStringArray = ["case_fleur", "grenier_vent", "tour_voiles", "lampe_vent", "porte_vent",
 	"enceinte_vent", "etal_grains", "etal_tissus", "puits_vent", "pont_vent", "grand_grenier",
 	"acacia", "acacia_b", "acacia_c", "baobab", "tour_guet", "tente", "pierre_rois", "four_vent", "chaos_roche",
-	"bouche_caves"]
+	"bouche_caves", "case_jumelle", "maison_terrasse", "longue_maison", "atelier_vent", "sechoir", "charrette",
+	"jarres", "banc_conseil", "arbre_palabre"]
+## Maisons : une porte éclairée le soir ([VillageGlow]).
+const HOUSES: PackedStringArray = ["case_fleur", "case_jumelle", "maison_terrasse", "longue_maison"]
 ## Objets sans ombre de contact ni cailloux au pied ([FootingDetail]).
 const LIGHT: PackedStringArray = ["lampe_vent", "porte_vent", "enceinte_vent", "pont_vent", "grand_grenier",
-	"acacia", "acacia_b", "acacia_c", "baobab", "bouche_caves"]
+	"acacia", "acacia_b", "acacia_c", "baobab", "bouche_caves", "sechoir", "charrette", "banc_conseil", "arbre_palabre"]
+## Trop minces pour une ombre utile : celle peinte dans le sol suffit.
+const NO_SHADOW: PackedStringArray = ["lampe_vent", "jarres", "banc_conseil"]
 ## Repères : leurs parties mobiles se voient et bougent de loin (m) [D].
 const LANDMARKS := {"tour_voiles": 60.0, "grand_grenier": 160.0}
 const DIR: String = "res://assets/decor/savanes/%s.glb"
@@ -49,6 +54,15 @@ const SHAPES := {
 	"baobab": {"largeur": 4.2, "rayon": 2.0, "hauteur": 6.0},
 	"bouche_caves": {"largeur": 5.0, "boites": [[-1.75, 0, 0, 1.4, 3, 2.4], [1.75, 0, 0, 1.4, 3, 2.4],
 		[0, 0, -0.6, 2.4, 3, 0.4]]},
+	"case_jumelle": {"largeur": 6.8, "cylindres": [[-1.15, 0, 2.1, 2.8], [2.15, 0.55, 1.55, 2.4]], "boites": [[0.75, 0, -0.35, 1.5, 1.8, 1.24]]},
+	"maison_terrasse": {"largeur": 5.0, "boites": [[0, 0, 0, 4.9, 4.7, 4.3], [2.75, 0, 0.3, 0.8, 2.6, 3.3]]},
+	"longue_maison": {"largeur": 7.2, "boites": [[0, 0, 0, 5.4, 2.6, 3.4], [0, 0, 0, 6.9, 2.6, 2.0], [0, 0, 2.1, 5.6, 0.5, 0.5]]},
+	"atelier_vent": {"largeur": 4.4, "boites": [[0, 0, 0.1, 1.8, 1.6, 1.6]]},
+	"sechoir": {"largeur": 4.2, "boites": [[0, 0, 0, 3.9, 2.0, 0.5]]},
+	"charrette": {"largeur": 1.7, "boites": [[0, 0, 0.1, 1.7, 1.4, 2.0]]},
+	"jarres": {"largeur": 2.6, "boites": [[-0.1, 0, 0, 2.4, 0.9, 1.0]]},
+	"banc_conseil": {"largeur": 8.1},
+	"arbre_palabre": {"largeur": 12.0, "rayon": 1.7, "hauteur": 6.0},
 	"tour_guet": {"largeur": 3.8, "rayon": 1.75, "hauteur": 9.0},
 	"tente": {"largeur": 3.4, "boites": [[0, 0, 0, 2.6, 1.7, 3.6]]},
 	"pierre_rois": {"largeur": 1.9, "rayon": 0.9, "hauteur": 4.0},
@@ -64,7 +78,7 @@ const SHAPES := {
 const DETAIL_REACH: float = 75.0
 
 ## Distance où une pièce passe à sa version lointaine (m) [D].
-const FAR_REACH := {"autres": 40.0, "lampe_vent": 30.0, "grand_grenier": 95.0, "enceinte_vent": 60.0}
+const FAR_REACH := {"autres": 40.0, "lampe_vent": 16.0, "jarres": 28.0, "charrette": 28.0, "sechoir": 28.0, "grand_grenier": 95.0, "enceinte_vent": 60.0}
 ## Part de ces distances sous le niveau haut (S21 : ses modèles proches sont déjà simples) [D].
 const FAR_SHARE_LIGHT: float = 0.65
 
@@ -160,6 +174,7 @@ static func add_far(houses: Node3D) -> void:
 			var mesh := node as MeshInstance3D
 			if mesh.visibility_range_end <= 0.0 or mesh.visibility_range_end > reach:
 				mesh.visibility_range_end = reach
+		thrifty_shadows(body, 0 if kind in NO_SHADOW else 2)
 		var model := (load(DIR % (kind + "_loin")) as PackedScene).instantiate() as Node3D
 		model.name = "Loin"
 		model.scale = (body.get_node("Piece") as Node3D).scale
@@ -169,6 +184,19 @@ static func add_far(houses: Node3D) -> void:
 			mesh.material_override = material()
 			mesh.visibility_range_begin = reach
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Seules les [param keep] plus grandes parties de [param piece] portent une ombre : un anneau ou un cristal
+## coûte sinon un dessin de plus pour une ombre qu'on ne voit pas.
+static func thrifty_shadows(piece: Node, keep: int) -> void:
+	var parts: Array[MeshInstance3D] = []
+	for node in piece.find_children("*", "MeshInstance3D", true, false):
+		if (node as MeshInstance3D).mesh != null:
+			parts.append(node as MeshInstance3D)
+	parts.sort_custom(func(a: MeshInstance3D, b: MeshInstance3D) -> bool:
+		return a.get_aabb().size.length_squared() > b.get_aabb().size.length_squared())
+	for part in parts.slice(keep):
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Accorde les reflets du laiton au ciel du moment ([SkyProfile]).

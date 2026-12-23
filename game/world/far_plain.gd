@@ -23,6 +23,9 @@ static func build(scenery: FarScenery) -> Node3D:
 	root.name = "Plaine"
 	scenery.add_child(root)
 	_add(root, "Terres", _ground(scenery.far, spec), _material(scenery, spec, true))
+	var tables := FarMesa.build(scenery.far, spec)
+	if tables != null:
+		_add(root, "Tables", tables, _material(scenery, spec, false))
 	var trees: Dictionary = spec.get("arbres", {})
 	if not trees.is_empty():
 		_add(root, "Acacias", FarTrees.mesh(tree_spots(scenery.far, trees), trees),

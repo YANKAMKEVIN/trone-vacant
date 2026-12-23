@@ -15,10 +15,12 @@ import bpy
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
+import alleger_glb
 import betes_savanes as betes
 import brousse
 import grand_grenier
 import lieux_vent
+import maisons_vent
 import nature_savanes as nature
 import pieces
 import savanes
@@ -151,7 +153,9 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
                         at = inv @ vs[i] if inv else vs[i]
                         out = (spin @ n).normalized() if inv else n
                         tex = uv[k] if uv else ((0.5, 0.5) if kind == "paille" else (metal, shine))
-                        same = (*(round(x, 4) for x in at), *(round(x, 2) for x in out), *(round(x, 3) for x in tex), round(c.x, 2))
+                        near = level != "loin"  # de loin, deux sommets presque pareils n'en font qu'un
+                        same = (*(round(x, 4 if near else 2) for x in at), *(round(x, 2 if near else 0) for x in out),
+                                *(round(x, 3 if near else 1) for x in tex), round(c.x, 2 if near else 1))
                         if same not in seen:
                             seen[same] = len(pts)
                             pts.append(at)
@@ -195,6 +199,7 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
         path = os.path.abspath(os.path.join(OUT, f"{name}{suffix}.glb"))
         bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_materials="PLACEHOLDER",
                                   export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_animations=False)
+        alleger_glb.slim(path)
         print("PIECE", name + suffix, "triangles", total, "nœuds", len(groups), "Ko", os.path.getsize(path) // 1024)
 
 
@@ -203,6 +208,15 @@ PIECES = {
     "grenier_vent": (savanes.grenier, 11,
                      ("grenier_jarre", "grenier_frise", "grenier_filet", "grenier_cotes", "grenier_veines", "grenier_toit",
                       "grenier_coupe", "grenier_couronne", "grenier_contre", "grenier_coeur")),
+    "case_jumelle": (maisons_vent.twin, 5, ("rien",)),
+    "maison_terrasse": (maisons_vent.terrace, 5, ("rien",)),
+    "longue_maison": (maisons_vent.longhouse, 5, ("rien",)),
+    "atelier_vent": (maisons_vent.workshop, 5, ("rien",)),
+    "sechoir": (maisons_vent.rack, 5, ("rien",)),
+    "charrette": (maisons_vent.cart, 5, ("rien",)),
+    "jarres": (maisons_vent.jars, 5, ("rien",)),
+    "banc_conseil": (maisons_vent.bench, 5, ("rien",)),
+    "arbre_palabre": (maisons_vent.council_tree, 5, ("rien",)),
     "tour_voiles": (lambda m, rng: vent.tower(m, (0, 0, 0), 15.0), 5, ("rien",)),
     "lampe_vent": (lambda m, rng: vent.lamp("lampe", (0, 0, 0), m), 3, ("lampe_cristal", "lampe_cercle")),
     "porte_vent": (lieux_vent.gate, 4, ("porte_coeur",)),

@@ -13,6 +13,7 @@ uniform float souplesse = 1.0;
 
 varying float up;
 varying float hue;
+varying float shade;
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -20,6 +21,7 @@ void vertex() {
 	VERTEX *= 1.0 - smoothstep(portee * 0.72, portee * 0.98, away);
 	up = COLOR.r;
 	hue = 0.5 + 0.5 * sin(root.x * 0.11 + 1.9 * sin(root.z * 0.07)) * sin(root.z * 0.13);
+	shade = 0.80 + 0.36 * fract(sin(dot(root.xz, vec2(12.99, 78.23))) * 437.5);
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float bend = up * up * souplesse;
 	float gust = sin(TIME * 1.15 - root.x * 0.16 - root.z * 0.07) * 0.6 + sin(TIME * 2.7 + root.x * 0.9 + root.z * 0.5) * 0.22;
@@ -36,7 +38,7 @@ void vertex() {
 
 void fragment() {
 	vec3 tip = mix(pointe.rgb, verte.rgb, hue * 0.55);
-	ALBEDO = mix(pied.rgb, tip, up);
+	ALBEDO = mix(pied.rgb, tip, up) * shade;
 	// À contre-jour, la pointe laisse passer un peu de soleil.
 	BACKLIGHT = tip * up * 0.35;
 	ROUGHNESS = 1.0;

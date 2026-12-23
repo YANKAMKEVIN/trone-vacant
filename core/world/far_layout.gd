@@ -77,7 +77,9 @@ static func relief(region: Dictionary, p: Vector2) -> float:
 	for massif: Dictionary in spec.get("massifs", []):
 		var d := p.distance_to(_vec2(massif.centre)) / maxf(float(massif.rayon), 1.0)
 		if String(massif.get("forme", "")) == "table":
-			h += float(massif.hauteur) * _table(d, p, seed)
+			# Une « mesa » a sa roche à elle ([FarMesa]) : la plaine ne monte ici qu'à son pied.
+			h += float(massif.hauteur) * (0.1 * (1.0 - smoothstep(0.9, 2.1, d)) if massif.get("mesa", false)
+				else _table(d, p, seed))
 		else:
 			h += float(massif.hauteur) * exp(-d * d)
 	return h

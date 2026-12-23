@@ -28,6 +28,7 @@ static func create(piece: String, seed_value: int) -> LivingPiece:
 	for mesh: MeshInstance3D in near.find_children("*", "MeshInstance3D", true, false):
 		mesh.material_override = KitWind.material()
 		mesh.visibility_range_end = FAR
+	KitWind.thrifty_shadows(near, 3 if piece == "voilier" else 1)
 	for mesh: MeshInstance3D in far.find_children("*", "MeshInstance3D", true, false):
 		mesh.material_override = KitWind.material()
 		mesh.visibility_range_begin = FAR
@@ -52,7 +53,7 @@ func walk(delta: float, pace: float) -> void:
 	for leg: Array in [["patte_ag", 0.0], ["patte_rd", 0.5], ["patte_ad", PI], ["patte_rg", PI + 0.5]]:
 		pose(leg[0], Vector3(sin(step + float(leg[1])) * swing, 0, 0))
 	var grazing := smoothstep(0.35, 0.6, sin(_clock * 0.17)) * (1.0 - clampf(pace * 2.0, 0.0, 1.0))
-	pose("tete", Vector3(-0.95 * grazing + 0.05 * sin(step * 0.5) - 0.08 * grazing * sin(_clock * 3.0), 0.12 * sin(_clock * 0.6), 0))
+	pose("tete", Vector3(0.95 * grazing + 0.05 * sin(step * 0.5) + 0.08 * grazing * sin(_clock * 3.0), 0.12 * sin(_clock * 0.6), 0))
 	pose("queue", Vector3(0.08, 0, 0.35 * sin(_clock * 1.9) * maxf(0.0, sin(_clock * 0.43))))
 
 

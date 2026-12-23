@@ -14,7 +14,7 @@ const NEAR: float = 0.42
 const FAR: float = 1.7
 const STEPS: int = 8
 const SIDES: int = 6
-const HALO_RINGS: int = 4
+const HALO_RINGS: int = 6
 const HALO_SIDES: int = 14
 
 
@@ -50,7 +50,7 @@ static func lit_houses(layout: RoomLayout) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var wanted: Array = (layout.data.get("lueurs", {}) as Dictionary).get("maisons", [])
 	for house: Dictionary in layout.data.get("batisses", []):
-		if house.id in wanted and str(house.type) in ["case_ronde", "case_fleur"]:
+		if house.id in wanted and (str(house.type) == "case_ronde" or str(house.type) in KitWind.HOUSES):
 			out.append(house)
 	return out
 
@@ -60,7 +60,7 @@ static func facade(layout: RoomLayout, house: Dictionary) -> Transform3D:
 	var at: Array = house.position
 	var turn := Basis(Vector3.UP, deg_to_rad(float(house.get("yaw_deg", 0.0))))
 	var foot := Vector3(at[0], float(at[1]) + layout.ground_y(at[0], at[2]), at[2])
-	return Transform3D(turn, foot + turn * Vector3(0, 0, float(house.taille[0]) / 2.0))
+	return Transform3D(turn, foot + turn * Vector3(0, 0, minf(house.taille[0], house.taille[1]) / 2.0))
 
 
 ## Fond de la porte : clair en bas (le foyer), presque noir sous l'arc.
@@ -99,7 +99,7 @@ static func _halo(tool: SurfaceTool, layout: RoomLayout, spot: Array, force: flo
 	var color := Color(str(spot[3])).srgb_to_linear() * force
 	var point := func(ring: int, k: int) -> Array:
 		var at := Vector2(spot[0], spot[1]) + Vector2.RIGHT.rotated(TAU * k / HALO_SIDES) * float(spot[2]) * ring / HALO_RINGS
-		var glow := pow(1.0 - float(ring) / HALO_RINGS, 1.6) * 0.42
+		var glow := pow(1.0 - float(ring) / HALO_RINGS, 2.3) * 0.40
 		return [Vector3(at.x, layout.ground_y(at.x, at.y) + 0.05, at.y), Color(color.r * glow, color.g * glow, color.b * glow, 1.0)]
 	for ring in HALO_RINGS:
 		for k in HALO_SIDES:

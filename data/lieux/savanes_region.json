@@ -2035,6 +2035,7 @@
    "eleveurs_0",
    "eleveurs_1",
    "greniers_garde",
+   "tisserandes",
    "marche_0",
    "marche_1",
    "marche_2"
@@ -2242,20 +2243,6 @@
  },
  "props": [
   {
-   "id": "arbre_0",
-   "model": "res://assets/decor/prologue/fromager.glb",
-   "position": [
-    0,
-    -0.2,
-    -1
-   ],
-   "yaw_deg": 0,
-   "height": 11,
-   "collider": "cylinder",
-   "collider_scale": 0.2,
-   "tint": "c8b070"
-  },
-  {
    "id": "foyer",
    "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
    "position": [
@@ -2446,7 +2433,7 @@
   },
   {
    "id": "place_1",
-   "type": "case_fleur",
+   "type": "maison_terrasse",
    "position": [
     13,
     0,
@@ -2454,14 +2441,14 @@
    ],
    "yaw_deg": -133,
    "taille": [
-    5.2,
+    5.0,
     5.2,
     2.4
    ]
   },
   {
    "id": "place_2",
-   "type": "case_fleur",
+   "type": "case_jumelle",
    "position": [
     -16,
     0,
@@ -2469,7 +2456,7 @@
    ],
    "yaw_deg": 63,
    "taille": [
-    5.2,
+    6.6,
     5.2,
     2.4
    ]
@@ -2491,7 +2478,7 @@
   },
   {
    "id": "potieres_0",
-   "type": "case_fleur",
+   "type": "case_jumelle",
    "position": [
     -24,
     0,
@@ -2499,7 +2486,7 @@
    ],
    "yaw_deg": 180,
    "taille": [
-    4.8,
+    6.6,
     4.8,
     2.4
    ]
@@ -2521,7 +2508,7 @@
   },
   {
    "id": "potieres_2",
-   "type": "case_fleur",
+   "type": "maison_terrasse",
    "position": [
     -15,
     0,
@@ -2529,7 +2516,7 @@
    ],
    "yaw_deg": -152,
    "taille": [
-    4.8,
+    5.0,
     4.8,
     2.4
    ]
@@ -2551,7 +2538,7 @@
   },
   {
    "id": "eleveurs_1",
-   "type": "case_fleur",
+   "type": "case_jumelle",
    "position": [
     -26,
     0,
@@ -2559,7 +2546,7 @@
    ],
    "yaw_deg": 20,
    "taille": [
-    4.8,
+    6.6,
     4.8,
     2.4
    ]
@@ -2626,7 +2613,7 @@
   },
   {
    "id": "greniers_garde",
-   "type": "case_fleur",
+   "type": "maison_terrasse",
    "position": [
     20,
     0,
@@ -2634,14 +2621,29 @@
    ],
    "yaw_deg": 153,
    "taille": [
-    4.4,
+    5.0,
     4.4,
     2.4
    ]
   },
   {
+   "id": "tisserandes",
+   "type": "longue_maison",
+   "position": [
+    11.5,
+    0,
+    -24.5
+   ],
+   "yaw_deg": -69,
+   "taille": [
+    7.6,
+    4.2,
+    2.4
+   ]
+  },
+  {
    "id": "marche_0",
-   "type": "case_fleur",
+   "type": "maison_terrasse",
    "position": [
     33,
     0,
@@ -2649,14 +2651,14 @@
    ],
    "yaw_deg": -58,
    "taille": [
-    4.8,
+    5.0,
     4.8,
     2.4
    ]
   },
   {
    "id": "marche_1",
-   "type": "case_fleur",
+   "type": "longue_maison",
    "position": [
     15,
     0,
@@ -2664,14 +2666,14 @@
    ],
    "yaw_deg": 148,
    "taille": [
-    4.8,
+    7.6,
     4.8,
     2.4
    ]
   },
   {
    "id": "marche_2",
-   "type": "case_fleur",
+   "type": "case_jumelle",
    "position": [
     31,
     0,
@@ -2679,9 +2681,189 @@
    ],
    "yaw_deg": -124,
    "taille": [
-    4.8,
+    6.6,
     4.8,
     2.4
+   ]
+  },
+  {
+   "id": "arbre_palabre",
+   "type": "arbre_palabre",
+   "position": [
+    0,
+    0,
+    -1
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    12.0,
+    12.0,
+    2.0
+   ]
+  },
+  {
+   "id": "banc_conseil",
+   "type": "banc_conseil",
+   "position": [
+    0,
+    0,
+    -1
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.1,
+    8.1,
+    2.0
+   ]
+  },
+  {
+   "id": "atelier",
+   "type": "atelier_vent",
+   "position": [
+    -9,
+    0,
+    -27
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    4.6,
+    4.6,
+    2.0
+   ]
+  },
+  {
+   "id": "sechoir_0",
+   "type": "sechoir",
+   "position": [
+    -29.5,
+    0,
+    21
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    4.2,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "sechoir_1",
+   "type": "sechoir",
+   "position": [
+    17.5,
+    0,
+    -28.5
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    4.2,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "charrette_0",
+   "type": "charrette",
+   "position": [
+    21.9,
+    0,
+    30.5
+   ],
+   "yaw_deg": 25,
+   "taille": [
+    1.7,
+    3.0,
+    2.0
+   ]
+  },
+  {
+   "id": "charrette_1",
+   "type": "charrette",
+   "position": [
+    7.5,
+    0,
+    35
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    1.7,
+    3.0,
+    2.0
+   ]
+  },
+  {
+   "id": "jarres_0",
+   "type": "jarres",
+   "position": [
+    -9.2,
+    0,
+    14.2
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    2.4,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "id": "jarres_1",
+   "type": "jarres",
+   "position": [
+    16.8,
+    0,
+    8.2
+   ],
+   "yaw_deg": 300,
+   "taille": [
+    2.4,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "id": "jarres_2",
+   "type": "jarres",
+   "position": [
+    29.5,
+    0,
+    11
+   ],
+   "yaw_deg": 160,
+   "taille": [
+    2.4,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "id": "jarres_3",
+   "type": "jarres",
+   "position": [
+    -28.2,
+    0,
+    -9.8
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    2.4,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "id": "jarres_4",
+   "type": "jarres",
+   "position": [
+    -12.2,
+    0,
+    -5.0
+   ],
+   "yaw_deg": 210,
+   "taille": [
+    2.4,
+    1.4,
+    2.0
    ]
   },
   {

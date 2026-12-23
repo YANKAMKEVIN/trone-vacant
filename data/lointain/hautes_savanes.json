@@ -25,7 +25,8 @@
         ],
         "rayon": 170,
         "hauteur": 88,
-        "forme": "table"
+        "forme": "table",
+        "mesa": true
       },
       {
         "id": "table_nord",
@@ -35,7 +36,8 @@
         ],
         "rayon": 150,
         "hauteur": 84,
-        "forme": "table"
+        "forme": "table",
+        "mesa": true
       },
       {
         "id": "aiguille_nord",
@@ -45,7 +47,8 @@
         ],
         "rayon": 125,
         "hauteur": 64,
-        "forme": "table"
+        "forme": "table",
+        "mesa": true
       },
       {
         "id": "table_est",
@@ -55,7 +58,8 @@
         ],
         "rayon": 190,
         "hauteur": 84,
-        "forme": "table"
+        "forme": "table",
+        "mesa": true
       },
       {
         "id": "table_ouest",
@@ -65,7 +69,8 @@
         ],
         "rayon": 210,
         "hauteur": 80,
-        "forme": "table"
+        "forme": "table",
+        "mesa": true
       },
       {
         "id": "table_sud",
@@ -75,7 +80,8 @@
         ],
         "rayon": 220,
         "hauteur": 78,
-        "forme": "table"
+        "forme": "table",
+        "mesa": true
       },
       {
         "id": "collines_nord",
