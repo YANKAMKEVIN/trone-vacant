@@ -1,26 +1,56 @@
 {
-  "_doc": "Chapitre 5, étape 2 : Dame Assiatou reçoit froidement l'étranger ; premier refus d'aide. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 5 : Assiatou relie le Tribut à la survie quotidienne, nomme Massamba et dirige Kamé vers Koffi. Sa confiance reste à gagner ; aucun serment ni indice d’Issa accordé ici.",
   "id": "ch5_02_assiatou",
   "lieu": "kelenga",
   "etapes": [
     {
+      "cinematique": true
+    },
+    {
       "dit": "assiatou",
-      "texte": "Un voyageur qui descend du col le jour du Tribut. Tu as mal choisi ton jour, ou très bien."
+      "texte": "Le convoi est passé. Qu’est-ce que tu viens prendre ?",
+      "humeur": "doute"
     },
     {
       "dit": "kame",
-      "texte": "Je viens aider."
+      "texte": "Rien. L’ancien m’a envoyé vers vous. Ils ont pris jusqu’à la semence.",
+      "humeur": "tristesse"
     },
     {
       "dit": "assiatou",
-      "texte": "Tout le monde vient aider, ici. Ensuite on compte les greniers vides."
+      "texte": "Et les cristaux du puits. Demain, il faudra choisir qui aura la force de remonter l’eau.",
+      "humeur": "tristesse"
+    },
+    {
+      "dit": "kame",
+      "texte": "Qui peut faire rendre ce qu’ils ont pris ?",
+      "humeur": "question"
     },
     {
       "dit": "assiatou",
-      "texte": "On ne jure pas à un inconnu. Va voir l'envoyé d'Essomba sous l'arbre, puisque tu es si pressé."
+      "texte": "Massamba tient le Grenier. Koffi, l’envoyé d’Essomba, nous explique pourquoi nous devons le remercier. Il est sous l’arbre.",
+      "humeur": "colere"
     },
     {
-      "objectif": "Trouver l'envoyé d'Essomba"
+      "dit": "kame",
+      "texte": "Je peux lui parler.",
+      "humeur": "solennel"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Parle-lui. Puis reviens écouter ceux qui restent quand les envoyés repartent.",
+      "humeur": "solennel"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "On ne jure pas à un inconnu. Surtout quand il arrive les mains vides et la bouche pleine de promesses.",
+      "humeur": "doute"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "objectif": "Trouver Koffi, l’envoyé d’Essomba, sous le grand arbre"
     }
   ]
 }
