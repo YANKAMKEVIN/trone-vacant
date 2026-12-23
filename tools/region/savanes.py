@@ -158,7 +158,7 @@ def outside():
     for i, (x, z, yaw) in enumerate([(92, -58, 20), (107, -59, -30), (109, -47, 80)]):
         pieces.append({"id": f"tente_{i}", "type": "tente", "position": [x, 0, z], "yaw_deg": yaw, "taille": [3.4, 4.0, 2.2]})
     # Repères : stèle du champ de bataille, pierre du sommet, bornes de lumière sur les routes.
-    pieces.append({"id": "stele_roi", "type": "pierre_rois", "position": [-103, 0, 7], "yaw_deg": 70, "taille": [1.9, .9, 4.2]})
+    pieces.append({"id": "inscription", "type": "pierre_rois", "position": [-103, 0, 7], "yaw_deg": 70, "taille": [1.9, .9, 4.2]})
     pieces.append({"id": "pierre_vent", "type": "pierre_rois", "position": [-136, 0, -14], "yaw_deg": 80, "taille": [2.5, 1.2, 5.6]})
     for i, (x, z) in enumerate([(-6, 134), (-34, 105), (22, 91), (8, 60), (-60, 0), (-86, 24), (-99.5, -21), (-120, -38),
                                 (58, 1), (92, 6), (118, -10), (108, -38), (-6, -57), (4, -82)]):
@@ -233,7 +233,8 @@ MOMENTS = {
              "brume_altitude": .5, "brume_basse": .10, "contre_jour": {"couleur": "#5E74C8", "energie": .15}},
 }
 PROPS = [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [6.2, 0, 3.4], "yaw_deg": 0, "height": .5, "collider": "box"},
-         {"id": "banc_foyer", "model": "res://assets/decor/marais/banc_bois.glb", "position": [7.6, 0, 1.4], "yaw_deg": 40, "height": .75, "collider": "box"}]
+         {"id": "banc_foyer", "model": "res://assets/decor/marais/banc_bois.glb", "position": [7.6, 0, 1.4], "yaw_deg": 40, "height": .75, "collider": "box"},
+         {"id": "lance_brisee", "model": "res://assets/decor/savanes/lance_brisee.tscn", "position": [-93.0, 0, -4.8], "yaw_deg": 25, "height": 1.25, "collider": "none"}]
 FINDS = [{"id": k, "position": [x, z], **({"cauris": v} if isinstance(v, int) else {"objet": v, "modele": "res://assets/decor/prologue/jarre.glb", "hauteur": .6, "yaw_deg": 20})}
          for k, x, z, v in (("belvedere_col", -36, 113, 40), ("crete", -91, 66, 60), ("abri_berger", -78, 93, "baume"), ("herbes", 72, 73.5, 45), ("ravin", 77.5, 22, 50),
                             ("termitiere", 122, 1, 40), ("tour_guet", 111, 9, "baume"), ("bataille", -103.5, 2, 55), ("sommet", -135, -9, "tonique"), ("saut", -124, -60, 70),

@@ -81,3 +81,36 @@ func test_every_insert_in_the_story_targets_a_prop_of_its_place() -> void:
 				var focus := DialogueInsert.focus(place.get("props", []), str(step.get("objet", "")))
 				assert_false(focus.is_empty(), "%s : objet « %s » absent de %s" % [path, step.get("objet", ""), lieu])
 	assert_gt(found, 0, "le récit contient des plans d'insert")
+
+
+func test_live_focus_uses_the_settled_body_and_its_scale() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	root.position = Vector3(12, 24, -10)
+	var object := Node3D.new()
+	root.add_child(object)
+	object.position = Vector3(2, 3, 5)
+	object.scale = Vector3.ONE * 2.0
+	object.set_meta("size", Vector3(1, 4, 1))
+	var focus := DialogueInsert.live_focus(object)
+	assert_almost_eq(focus.centre as Vector3, Vector3(14, 31, -5), Vector3.ONE * 0.001)
+	assert_eq(float(focus.hauteur), 8.0, "hauteur réelle après mise à l'échelle")
+
+
+func test_regional_discoveries_have_visible_objects_at_their_triggers() -> void:
+	var region := RoomLayout.load_place("savanes_region")
+	var props: Array = region.data.props
+	var relic := PropPlacer.place(props.filter(func(p: Dictionary) -> bool: return p.id == "lance_brisee")[0])
+	assert_not_null(relic)
+	if relic == null: return
+	add_child_autofree(relic)
+	var size: Vector3 = relic.get_meta("size")
+	assert_almost_eq(size.y, 1.25, 0.001)
+	assert_gt(relic.find_children("*", "MeshInstance3D", true, false).size(), 2,
+		"fût, fer détaché et pierre : aucun personnage entier posé comme accessoire")
+	for trigger: Dictionary in StoryCatalog.triggers("savanes_region"):
+		if trigger.id not in ["inscription", "lance_brisee"]: continue
+		var collection: Array = props if trigger.id == "lance_brisee" else region.data.batisses
+		var object: Dictionary = collection.filter(func(p: Dictionary) -> bool: return p.id == trigger.id)[0]
+		var at := Vector2(object.position[0], object.position[2])
+		assert_lt(at.distance_to(Vector2(trigger.position[0], trigger.position[1])), 2.0, str(trigger.id))

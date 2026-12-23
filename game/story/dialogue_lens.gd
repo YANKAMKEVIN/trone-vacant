@@ -42,7 +42,14 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 ## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
 ## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
 static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
-	var focus := DialogueInsert.focus(place.layout.data.get("props", []), id)
+	var focus: Dictionary = {}
+	for branch in ["Salle/Objets/", "Salle/Batisses/"]:
+		var object := place.get_node_or_null(branch + id) as Node3D
+		if object != null and object.has_meta("size"):
+			focus = DialogueInsert.live_focus(object)
+			break
+	if focus.is_empty():
+		focus = DialogueInsert.focus(place.layout.data.get("props", []), id)
 	if focus.is_empty():
 		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])
 		return {}

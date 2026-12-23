@@ -2265,6 +2265,18 @@
    "yaw_deg": 40,
    "height": 0.75,
    "collider": "box"
+  },
+  {
+   "id": "lance_brisee",
+   "model": "res://assets/decor/savanes/lance_brisee.tscn",
+   "position": [
+    -93.0,
+    0,
+    -4.8
+   ],
+   "yaw_deg": 25,
+   "height": 1.25,
+   "collider": "none"
   }
  ],
  "trouvailles": [
@@ -3387,7 +3399,7 @@
    ]
   },
   {
-   "id": "stele_roi",
+   "id": "inscription",
    "type": "pierre_rois",
    "position": [
     -103,

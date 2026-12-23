@@ -18,6 +18,14 @@ static func focus(props: Array, id: String) -> Dictionary:
 	return {}
 
 
+## Centre réel après pose sur le relief. La boîte est mesurée dans le repère du corps,
+## puis transformée : un lieu en altitude ne renvoie pas la caméra sous le terrain.
+static func live_focus(object: Node3D) -> Dictionary:
+	var size: Vector3 = object.get_meta("size", Vector3.ONE)
+	return {"centre": object.to_global(Vector3.UP * size.y * 0.5),
+		"hauteur": size.y * object.global_basis.y.length()}
+
+
 ## Pose de la caméra : {"oeil", "vise", "fov"}. Elle se place du côté de [param from] (le visage
 ## de celui qui parle), écartée de « angle_deg » pour ne pas filmer de face, à une distance
 ## proportionnelle à la taille de l'objet.

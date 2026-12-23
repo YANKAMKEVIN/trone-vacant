@@ -64,3 +64,9 @@ L'option « mouvements réduits » restaure désormais les machines immédiateme
 - Le banc de capture gelait parfois le joueur dans sa dernière foulée : un court temps de stabilisation précède désormais le gel du monde, et les corps qui parlent gardent leur animation. La relecture de leurs postures doit porter sur cette version du banc ; les anciennes images ne prouvent pas à elles seules une mauvaise animation de dialogue.
 
 La qualité des derniers matériaux doit encore être confirmée sur le rendu natif suivant. Les tests de matériaux et d'ouvertures passent : 21 tests, 350 assertions. Une capture ne valide ni la fluidité en action ni la performance sur téléphone.
+
+## Découvertes des falaises
+
+La revue du parcours ouest montrait des secrets racontés sur un plan de Kamé. L'inscription et la lance brisée demandent maintenant un insert explicite. La région possède une véritable relique procédurale originale (fût échardé, fer détaché, pierre), et non un personnage complet ou un poteau de bannière. Le générateur conserve ces objets. Les inserts utilisent la position réelle après pose sur le relief, pour ne pas viser sous le terrain. Texte lu/raconté et traduction anglaise suivent ce qui est montré.
+
+Vérification : 9 tests / 33 assertions sur les inserts, dont la hauteur réelle avec parent déplacé et objet mis à l'échelle, ainsi que la présence de la relique à proximité de son déclencheur. Rendu natif des nouveaux inserts encore à vérifier.
