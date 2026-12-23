@@ -223,3 +223,18 @@ func test_council_and_oath_do_not_leave_the_same_person_at_two_places() -> void:
 			for member in place.story.cast.members:
 				if member.who == who and (member.body as Node3D).visible: visible += 1
 			assert_eq(visible, 1, "%s pendant %s : un seul corps narratif" % [who, phase])
+
+
+func test_the_stair_guard_yields_to_the_fight_then_leaves_when_defeated() -> void:
+	var place := Place.create(Boot.debug_state("chapitre5_grenier"))
+	place.shots_enabled = false
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	var cast := place.story.cast
+	assert_true(cast.shows("soldat_lance"), "celui qui interdit l'escalier a un corps")
+	var field := place.get_node("Rencontres") as EncounterField
+	cast.suspend_for_battle(field.group("tour"))
+	assert_false(cast.shows("soldat_lance"), "pas de double narratif pendant l'affrontement")
+	place.state.flags["combat.tour"] = true
+	cast.restore_after_battle()
+	assert_false(cast.shows("soldat_lance"), "il ne se remet pas à garder l'escalier après sa défaite")

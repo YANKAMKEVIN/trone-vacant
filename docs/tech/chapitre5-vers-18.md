@@ -82,3 +82,7 @@ Trois départs de revue (`chapitre5_conseil`, `chapitre5_retour`, `chapitre5_rel
 Les quatre petits groupes de paniers de 60 cm cèdent la place à des piles de réserves de 3,3 m, avec toile, liens, sceaux ocres et palettes. Deux maillages par pile, sans animation ou nœud par sac ; géométrie originale construite dans Godot. L'allée centrale reste dégagée. Les deux répliques d'arrivée et des glyphes montrent leur objet et décrivent ce qui est visible. La garde de l'escalier a désormais un corps narratif et cède sa place au combat.
 
 Vérification : 28 tests / 204 assertions, tous réussis. Le bot ciblé traverse l'allée et valide l'arrivée. Des avertissements de ressources retenues à la fermeture restent à examiner (4 objets / 1 ressource sur ce passage GUT ; le succès fonctionnel n'est pas présenté comme un audit mémoire sans réserve). Le rendu natif du Grenier doit encore être relu.
+
+## Lecture des deux pistes et difficulté de l'épreuve
+
+Une réplique de route propre à la région signale explicitement les deux directions tant qu'aucune piste n'est résolue ; elle n'annonce pas un ordre libre dans les anciens lieux 2D. L'échantillon initial de 100 simulations donnait 64 % de victoires à l'épreuve des falaises, mais 500 graines donnent 71,4 % (cible 70–95 %), 48,9 tours globaux. Aucun ajustement de dégâts n'est déduit du petit échantillon initial. Ces simulations ne disent pas si l'apprentissage du Vent est réussi pour un joueur.

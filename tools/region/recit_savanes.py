@@ -75,6 +75,7 @@ LINES = [
     ("reg_col", [-4, 128], 5, "tidiane", "Regarde-moi ça. Tout le pays, d'un seul coup d'œil.", ""),
     ("reg_belvedere", [-31, 111], 5, "kame", "Le grand bâtiment, tout au nord. C'est là que part leur mil.", ""),
     ("reg_mil", [6, 58], 6, "ela", "Le mil est haut. Et pourtant, ils ont faim.", "!chapitre5.fini"),
+    ("reg_deux_routes", [-10, -1], 6, "kame", "Les pillards à l'est. Les falaises à l'ouest. Je peux commencer par l'une ou l'autre.", "ch5.pas>=4 & !recit.ch5_05_camp & !recit.ch5_06_epreuve"),
     ("reg_puits_rendu", [-8, 12], 4, "ela", "Écoute la pompe. Ce cristal-là ne partira pas au Grenier.", "quete.puits=finie & !chapitre5.fini"),
     ("reg_vent_appris", [-80, 18], 5, "kame", "Même en courant, je sens où la rafale va me porter.", "deblocage.vent & !chapitre5.fini"),
     ("reg_village_libere", [3, 12], 5, "tidiane", "Les mêmes maisons. Et pourtant, on n'entend plus le même village.", "region.savanes.rallume"),

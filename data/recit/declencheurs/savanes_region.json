@@ -70,6 +70,7 @@
     {"id": "reg_col", "position": [-4, 128], "rayon": 5, "dit": "tidiane", "texte": "Regarde-moi ça. Tout le pays, d'un seul coup d'œil."},
     {"id": "reg_belvedere", "position": [-31, 111], "rayon": 5, "dit": "kame", "texte": "Le grand bâtiment, tout au nord. C'est là que part leur mil."},
     {"id": "reg_mil", "position": [6, 58], "rayon": 6, "dit": "ela", "texte": "Le mil est haut. Et pourtant, ils ont faim.", "si": "!chapitre5.fini"},
+    {"id": "reg_deux_routes", "position": [-10, -1], "rayon": 6, "dit": "kame", "texte": "Les pillards à l'est. Les falaises à l'ouest. Je peux commencer par l'une ou l'autre.", "si": "ch5.pas>=4 & !recit.ch5_05_camp & !recit.ch5_06_epreuve"},
     {"id": "reg_puits_rendu", "position": [-8, 12], "rayon": 4, "dit": "ela", "texte": "Écoute la pompe. Ce cristal-là ne partira pas au Grenier.", "si": "quete.puits=finie & !chapitre5.fini"},
     {"id": "reg_vent_appris", "position": [-80, 18], "rayon": 5, "dit": "kame", "texte": "Même en courant, je sens où la rafale va me porter.", "si": "deblocage.vent & !chapitre5.fini"},
     {"id": "reg_village_libere", "position": [3, 12], "rayon": 5, "dit": "tidiane", "texte": "Les mêmes maisons. Et pourtant, on n'entend plus le même village.", "si": "region.savanes.rallume"},
