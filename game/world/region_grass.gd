@@ -6,12 +6,14 @@ extends Node3D
 ## Côté d'une case (m) ; portée, touffes par m² et brins par touffe selon le niveau [D].
 const CELL: float = 10.0
 const TIERS := {
-	"haut": {"portee": 44.0, "densite": 2.0, "brins": 14},
+	"haut": {"portee": 44.0, "densite": 2.0, "brins": 14, "brins_loin": 7},
 	"moyen": {"portee": 28.0, "densite": 1.0, "brins": 7},
 }
 ## Rang de mil : écart entre rangs et entre pieds (m) ; un rang sur [constant MIL_GAP] manque : on y passe [D].
 const MIL_ROW := Vector2(1.1, 0.75)
 const MIL_GAP: int = 7
+## Au-delà (m, du héros au centre de la case), des touffes à moitié moins de brins, plus larges [D].
+const THIN: float = 21.0
 const SHADER: Shader = preload("res://game/world/region_grass.gdshader")
 
 var map: RegionMap
@@ -23,6 +25,8 @@ var cells: Dictionary = {}
 var grass: ShaderMaterial
 var mil: ShaderMaterial
 var _tuft: ArrayMesh
+## Touffe des cases lointaines ; la même que de près quand le niveau n'en a qu'une.
+var _thin: ArrayMesh
 var _stalk: ArrayMesh
 var _clumps := FastNoiseLite.new()
 var _tier: String = ""
@@ -75,10 +79,24 @@ func refresh(centre: Vector2, budget: int) -> void:
 	for key in missing.slice(0, budget):
 		cells[key] = _sow(key)
 	for key: Vector2i in cells.keys():
+		_refine(key, centre)
 		if _away(key, centre) > reach + CELL * 2.5:
 			for node: Node in cells[key]:
 				node.queue_free()
 			cells.erase(key)
+
+
+## La finesse des touffes d'une case suit sa distance ; un mètre de jeu évite d'hésiter à la limite.
+func _refine(key: Vector2i, centre: Vector2) -> void:
+	if _thin == _tuft:
+		return
+	for node: MultiMeshInstance3D in cells[key]:
+		if node.material_override != grass:
+			continue
+		var thin := node.multimesh.mesh == _thin
+		var wanted := _away(key, centre) > (THIN - 1.0 if thin else THIN + 1.0)
+		if wanted != thin:
+			node.multimesh.mesh = _thin if wanted else _tuft
 
 
 func _away(key: Vector2i, centre: Vector2) -> float:
@@ -96,6 +114,7 @@ func _retune() -> void:
 	density = float(spec.get("densite", 0.0))
 	if reach > 0.0:
 		_tuft = tuft_mesh(int(spec.brins))
+		_thin = tuft_mesh(int(spec.brins_loin)) if spec.has("brins_loin") else _tuft
 		grass.set_shader_parameter("portee", reach)
 		mil.set_shader_parameter("portee", reach + 6.0)
 

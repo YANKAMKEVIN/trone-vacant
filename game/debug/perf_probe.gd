@@ -35,6 +35,8 @@ var _parts: Dictionary = {"process": PackedFloat32Array(), "physique": PackedFlo
 ## Horodatage (µs) du début de la physique et des scripts de l'image en cours.
 var _physics_start: int = 0
 var _process_start: int = 0
+## Horloge murale (µs) de l'image précédente : le `delta` du moteur est plafonné à 133 ms et cachait les gels.
+var _last_tick: int = 0
 var _process_ms: float = 0.0
 var _physics_ms: float = 0.0
 
@@ -60,9 +62,12 @@ func _on_pre_draw() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
+	var now := Time.get_ticks_usec()
+	var real_ms := (now - _last_tick) / 1000.0 if _last_tick > 0 else delta * 1000.0
+	_last_tick = now
 	if _elapsed < warmup:
 		return
-	_samples.append(delta * 1000.0)
+	_samples.append(real_ms)
 	_draw_calls = maxi(_draw_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 	_primitives = maxi(_primitives, int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
 	# Valeurs de l'image précédente (complète) : scripts jusqu'au dessin, physique avant eux.

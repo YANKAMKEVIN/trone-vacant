@@ -62,9 +62,13 @@ func _process(delta: float) -> void:
 	if _sort > 0.5:
 		_sort = 0.0
 		choose(flat)
+	var camera := get_viewport().get_camera_3d()
 	for person in people:
-		if (person.body as Node3D).visible:
+		var body := person.body as Node3D
+		if body.visible:
 			_live(person, delta, flat)
+			var seen := camera == null or camera.is_position_in_frustum(body.global_position + Vector3.UP)
+			(person.pace as CrowdPace).step(delta, (person.at as Vector2).distance_to(flat), seen)
 	for beast in herd:
 		_graze(beast, delta, flat)
 
@@ -101,6 +105,7 @@ func _add_person(entry: Dictionary) -> void:
 	var at := route.points[0] if route != null else Vector2(entry.position[0], entry.position[1])
 	var person := {"id": str(entry.id), "body": body, "model": model, "pose": WorkPose.attach(model.skeleton, str(entry.id)),
 		"route": route, "spec": entry, "usage": "", "greeted": false, "chase": 0.0, "at": at,
+		"pace": CrowdPace.take(model, people.size()),
 		"shift": float(hash(str(entry.id)) % 600) / 10.0, "yaw": deg_to_rad(float(entry.get("orientation_deg", 0.0)))}
 	if str(entry.get("geste", "")) == "piler":
 		HeldPestle.attach(body, model.skeleton)

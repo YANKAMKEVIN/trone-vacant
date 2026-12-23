@@ -32,8 +32,12 @@ void vertex() {
 	push *= 1.0 - smoothstep(1.0, 2.5, abs(root.y - heros.y));
 	world.xz += normalize(off + vec2(0.001)) * push * up * 0.55;
 	world.y -= push * (0.25 + 0.45 * up);
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
-	NORMAL = normalize((inverse(MODEL_MATRIX) * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	// Une touffe n'est que tournée et agrandie : ses axes restent d'équerre, la matrice s'inverse sans calcul
+	// (`inverse()`, deux fois par sommet, était le plus cher de l'herbe).
+	mat3 frame = mat3(MODEL_MATRIX);
+	vec3 size = vec3(dot(frame[0], frame[0]), dot(frame[1], frame[1]), dot(frame[2], frame[2]));
+	VERTEX = (world - root) * frame / size;
+	NORMAL = vec3(0.0, 1.0, 0.0);
 }
 
 void fragment() {

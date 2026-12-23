@@ -14,12 +14,11 @@ retouche et accessoires ; 6 couches musicales, foulées selon le sol, vibrations
 calmée, village foulé ; tables rocheuses modelées ; village 541 → 428 appels de dessin au haut ; déserteurs et lanciers
 tous différents ; ouvertures filmées (Tribut, feu, camp, épreuve, conseil, toit, serment), émotions des répliques ; toit
 de la tour modelé, Massamba a sa silhouette, sa musique et une attaque en cinq temps (`vent_vole`, mêmes dégâts que
-`taillade` ; vaut aussi pour le jeu normal et la 2D). **S24 mesuré le 23/12** (haut, robot sur le téléphone, affichage relevé par SurfaceFlinger) : 57 à 59 images/s au col, en combat,
-au pont et à la porte du village ; **52 au cœur du village** (images à 34 ms) ; gel de 2,5 s au passage de la nuit (la région se recharge) ;
-batterie 35,8 → 38,2 °C en 3 min, alerte thermique 1 (légère). L'écran rend une image toutes les 17,04 ms : le dépassement
-de 16,7 ms signalé par `perf.json` est ce rythme, pas une surcharge. Changement d'heure : terrain, montagnes et gestes repris d'une
-construction à l'autre ([BuiltMeshes], [CombatClips]) : 1,24 → 0,37 s sur ordinateur, à confirmer sur S24. Sonde : `PERF_TRANCHE`
-toutes les 2 s (lieu, scène, ce qui limite). À faire : cœur du village, chauffe.
+`taillade` ; vaut aussi pour le jeu normal et la 2D). **S24 mesuré le 23/12** (haut, robot, sonde `PERF_TRANCHE` toutes les 2 s : lieu, scène, ce qui limite) : 57 à 59 images/s partout,
+sauf les 30 m avant la porte du village (**52 à 55**, processeur et carte graphique au bord). L'écran rend une image toutes les 17,04 ms :
+c'est son rythme, pas une surcharge. Changement d'heure : terrain, montagnes et gestes repris d'une construction à l'autre
+([BuiltMeshes], [CombatClips]), gel de 2,5 s → moins de 1 s. Ensuite allégé, à remesurer : habitants animés selon leur distance
+([CrowdPace]), herbes sans matrice inverse et touffes fines au loin. Chauffe : 38,4 → 41,6 °C en 3 min 20, alerte 2 (modérée).
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
