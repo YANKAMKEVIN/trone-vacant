@@ -99,3 +99,26 @@ func test_the_rooftop_has_a_savannah_below_it_instead_of_an_empty_horizon() -> v
 	assert_false(far.is_empty())
 	assert_false(far.reperes, "pas de second Grenier dupliqué dans le paysage")
 	assert_gt(float(far.altitude), FarLayout.relief(far.region, far.origine) + 10.0, "la plaine reste sous la tour")
+
+
+func test_composed_shots_keep_the_performed_faces_inside_the_image() -> void:
+	for pair in [["chapitre5_massamba", "massamba_defaite"], ["chapitre5_retour", "retrouvailles_issa"]]:
+		var place := await _place(pair[0], true)
+		ScenePerformance.play(place.story, pair[1])
+		var take := place.get_node("Interpretation") as ScenePerformance
+		take.set_process(false)
+		var time := 0.0
+		for shot: Dictionary in take.spec.plans:
+			take._apply(time + float(shot.duree) * 0.5)
+			await wait_process_frames(4)
+			for who: String in take.actors:
+				var body := StagingCast.find(place, place.story.cast, who)
+				var face := StagingCast.face_of(body, DialogueStaging.VOLUME_FACE)
+				var camera := take.camera
+				assert_false(camera.is_position_behind(face), who)
+				assert_true(camera.is_position_in_frustum(face), who)
+				var aim := camera.global_position - camera.global_basis.z
+				var y := DialogueFrame.screen_height(camera.global_position, aim, camera.fov, face)
+				assert_between(y, -0.75, 0.80, "%s / plan %s : visage posé dans le cadre" % [who, take.beat])
+			time += float(shot.duree)
+		take.settle()

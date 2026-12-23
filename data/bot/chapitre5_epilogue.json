@@ -1,0 +1,29 @@
+{
+  "_doc": "Revue ciblée d’un état construit après victoire : pose blessée, choix, Issa et retour. Pas une preuve de victoire ni un parcours complet.",
+  "etapes": [
+    {
+      "place": "toit_tour",
+      "waypoints": [],
+      "agir": [],
+      "choix": [
+        1
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "timeout_s": 900,
+      "stuck_s": 6
+    },
+    {
+      "place": "savanes_region",
+      "waypoints": [],
+      "attendre_voyage": false
+    }
+  ],
+  "timeout_s": 1200,
+  "expect_flags": [
+    "combat.massamba",
+    "ch5.massamba=remis",
+    "chapitre5.fini",
+    "serment.hautes_savanes=jure"
+  ]
+}

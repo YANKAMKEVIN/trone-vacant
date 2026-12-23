@@ -12,7 +12,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-REGION_ROUTES = ("chapitre5_region", "chapitre5_region_vent", "chapitre5_kelenga",
+REGION_ROUTES = ("chapitre5_epilogue", "chapitre5_region", "chapitre5_region_vent", "chapitre5_kelenga",
                  "chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier", "chapitre5_assiatou",
                  "chapitre5_epreuve", "chapitre5_massamba")
 ROUTES = REGION_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
