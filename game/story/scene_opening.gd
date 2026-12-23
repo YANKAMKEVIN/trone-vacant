@@ -78,6 +78,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or event.is_action_pressed("interact")
 	if tap:
 		get_viewport().set_input_as_handled()
+		# Passer le film doit laisser les figurants au même endroit que sa lecture complète.
+		var duration := 0.0
+		for shot: Dictionary in spec.plans:
+			duration += float(shot.duree)
+		_clock = maxf(_clock, duration)
+		for extra in _extras:
+			_move(extra, 0.0)
 		_shot = (spec.plans as Array).size() - 1
 		_next()
 

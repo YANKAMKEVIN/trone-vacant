@@ -92,3 +92,34 @@ func test_four_deserters_are_four_men() -> void:
 		seen[id] = true
 	assert_eq(seen.size(), 3)
 	assert_eq(BattleFigure.pick("hyene#2", {"figure": "hyene"}), "hyene")
+
+
+func test_skipping_the_tribute_leaves_the_cart_at_its_destination() -> void:
+	var place := _place({"ch5.etape": "col", "ch5.pas": 1,
+		"recit.ch5_01_col": true}, true)
+	await wait_physics_frames(4)
+	assert_true(place.story.play("ch5_02_convoi"))
+	var opening := place.get_node("Ouverture") as SceneOpening
+	var cart: Dictionary = {}
+	for extra: Dictionary in opening._extras:
+		if str(extra.spec.get("piece", "")) == "charrette":
+			cart = extra
+	assert_false(cart.is_empty(), "le Tribut transporte réellement des sacs")
+	if cart.is_empty():
+		return
+	var tap := InputEventScreenTouch.new()
+	tap.pressed = true
+	opening._unhandled_input(tap)
+	var destination: Array = cart.spec.a
+	var body := cart.body as Node3D
+	assert_almost_eq(Vector2(body.position.x, body.position.z),
+		Vector2(destination[0], destination[1]), Vector2.ONE * 0.01,
+		"passer le film ne laisse pas la charrette devant les interlocuteurs")
+	assert_true(place.story.panel.visible, "on passe au dialogue, pas à l'étape suivante")
+	assert_eq(str(place.state.flags["ch5.etape"]), "col")
+	assert_false(place.state.flags.get("recit.ch5_02_convoi", false))
+	var staging := place.story.staging
+	assert_eq(str(staging.shot.qui), "ancien", "le dialogue revient à l’ancien")
+	assert_almost_eq((staging.bodies.ancien.pose as DialoguePose).look_target,
+		StagingCast.face_of(staging.bodies.soldat_lance, DialogueStaging.VOLUME_FACE),
+		Vector3.ONE * 0.12, "l’ancien s’adresse au soldat, pas au héros témoin")
