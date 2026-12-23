@@ -173,3 +173,26 @@ func test_capture_does_not_confuse_a_lit_text_panel_with_a_visible_world() -> vo
 	assert_true(capture.call("_is_black", image), "le panneau et le titre ne valident pas le décor")
 	image.fill_rect(Rect2i(40, 20, 50, 30), Color(0.3, 0.2, 0.1))
 	assert_false(capture.call("_is_black", image), "un objet éclairé dans le monde reste lisible")
+
+
+func test_tribute_cloth_faces_have_the_same_winding_as_godots_front_faces() -> void:
+	var store := (load("res://assets/decor/savanes/sacs_tribut.tscn") as PackedScene).instantiate()
+	autofree(store)
+	var cloth := store.call("_sack", 3) as ArrayMesh
+	var arrays := cloth.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var wrong := 0
+	var visible := 0
+	for t in range(0, indices.size(), 3):
+		var a := indices[t]
+		var b := indices[t + 1]
+		var c := indices[t + 2]
+		var cross := (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
+		if cross.length_squared() < 0.00000001: continue
+		visible += 1
+		# Godot dessine la face horaire : le produit vectoriel est opposé à sa normale sortante.
+		if cross.dot(normals[a] + normals[b] + normals[c]) >= 0.0: wrong += 1
+	assert_gt(visible, 20, "la toile possède de vraies surfaces, pas seulement des pointes dégénérées")
+	assert_eq(wrong, 0, "aucune face visible n'est éclairée avec la normale de son dos")

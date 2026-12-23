@@ -46,7 +46,7 @@ func _sack(seed_value: int) -> ArrayMesh:
 		for i in 13:
 			var angle := TAU * float(i % 12) / 12
 			var ripple := 1.0 + 0.035 * sin(angle * 5 + seed_value + row)
-			var out := Vector3(cos(angle), 0, sin(angle))
+			var out := KitRound.direction(angle)
 			buf.add(Vector3(out.x * 0.29 * p.x * ripple, p.y, out.z * 0.225 * p.x * ripple),
 				out, 1.0, Vector2(float(i) / 12, float(row) / 5))
 	KitRound._bands(buf, 0, profile.size() - 1, 13)
