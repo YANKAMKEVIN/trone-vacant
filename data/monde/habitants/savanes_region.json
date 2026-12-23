@@ -7,7 +7,18 @@
    "position": [18.5, 16.2],
    "orientation_deg": 180,
    "geste": "vendre",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ],
+   "activites": [
+    {
+     "si": "ch5.etape & !region.savanes.rallume",
+     "geste": "attendre",
+     "poli": false
+    }
+   ]
   },
   {
    "id": "vendeuse_tissu",
@@ -15,7 +26,11 @@
    "position": [25.6, 16.2],
    "orientation_deg": 180,
    "geste": "tisser",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "id": "marchand_tissu",
@@ -23,7 +38,11 @@
    "position": [18.5, 27.9],
    "orientation_deg": 0,
    "geste": "vendre",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "id": "marchand_epices",
@@ -31,7 +50,10 @@
    "position": [25.6, 28.0],
    "orientation_deg": 0,
    "geste": "vendre",
-   "moments": ["matin", "jour"]
+   "moments": [
+    "matin",
+    "jour"
+   ]
   },
   {
    "id": "cliente",
@@ -39,7 +61,10 @@
    "position": [20.0, 20.0],
    "orientation_deg": 20,
    "geste": "parler",
-   "moments": ["matin", "soir"]
+   "moments": [
+    "matin",
+    "soir"
+   ]
   },
   {
    "id": "pileuse_1",
@@ -47,7 +72,11 @@
    "position": [-18.2, 20.4],
    "orientation_deg": 90,
    "geste": "piler",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "id": "pileuse_2",
@@ -55,7 +84,11 @@
    "position": [-19.8, 20.4],
    "orientation_deg": 270,
    "geste": "piler",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "id": "porteuse_eau",
@@ -70,7 +103,19 @@
    ],
    "allure": 1.0,
    "geste": "",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ],
+   "activites": [
+    {
+     "si": "ch5.etape & !region.savanes.rallume & !quete.puits=finie",
+     "geste": "attendre",
+     "arrete": true,
+     "poli": false
+    }
+   ]
   },
   {
    "id": "ancien_1",
@@ -78,7 +123,11 @@
    "position": [4.6, 4.2],
    "orientation_deg": 250,
    "geste": "parler",
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "id": "ancien_2",
@@ -86,7 +135,10 @@
    "position": [6.4, 4.8],
    "orientation_deg": 70,
    "geste": "parler",
-   "moments": ["soir", "nuit"]
+   "moments": [
+    "soir",
+    "nuit"
+   ]
   },
   {
    "id": "enfant_1",
@@ -102,7 +154,20 @@
    "allure": 2.1,
    "suit": true,
    "poli": false,
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ],
+   "activites": [
+    {
+     "si": "ch5.etape & !region.savanes.rallume",
+     "suit": false,
+     "arrete": true,
+     "geste": "attendre",
+     "poli": false
+    }
+   ]
   },
   {
    "id": "enfant_2",
@@ -118,7 +183,20 @@
    "allure": 2.1,
    "suit": true,
    "poli": false,
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ],
+   "activites": [
+    {
+     "si": "ch5.etape & !region.savanes.rallume",
+     "suit": false,
+     "arrete": true,
+     "geste": "attendre",
+     "poli": false
+    }
+   ]
   },
   {
    "id": "paysan_1",
@@ -126,7 +204,10 @@
    "position": [23.0, 43.0],
    "orientation_deg": 180,
    "geste": "puiser",
-   "moments": ["matin", "jour"]
+   "moments": [
+    "matin",
+    "jour"
+   ]
   },
   {
    "id": "paysan_2",
@@ -134,7 +215,10 @@
    "position": [-21.0, 46.0],
    "orientation_deg": 180,
    "geste": "puiser",
-   "moments": ["matin", "jour"]
+   "moments": [
+    "matin",
+    "jour"
+   ]
   },
   {
    "id": "reparateur",
@@ -142,7 +226,17 @@
    "position": [-31.8, 30.2],
    "orientation_deg": 50,
    "geste": "reparer",
-   "moments": ["jour", "soir"]
+   "moments": [
+    "jour",
+    "soir"
+   ],
+   "activites": [
+    {
+     "si": "ch5.etape & !region.savanes.rallume",
+     "geste": "attendre",
+     "poli": false
+    }
+   ]
   },
   {
    "id": "potiere",
@@ -150,7 +244,10 @@
    "position": [-24.0, 16.9],
    "orientation_deg": 20,
    "geste": "tisser",
-   "moments": ["matin", "jour"]
+   "moments": [
+    "matin",
+    "jour"
+   ]
   },
   {
    "id": "berger_jour",
@@ -158,7 +255,10 @@
    "position": [-50, -14],
    "orientation_deg": 60,
    "geste": "veiller",
-   "moments": ["matin", "jour"]
+   "moments": [
+    "matin",
+    "jour"
+   ]
   },
   {
    "id": "berger_soir",
@@ -166,7 +266,10 @@
    "position": [-15.6, -18.6],
    "orientation_deg": 130,
    "geste": "veiller",
-   "moments": ["soir", "nuit"]
+   "moments": [
+    "soir",
+    "nuit"
+   ]
   },
   {
    "id": "promeneur",
@@ -180,7 +283,11 @@
     [6, 10, 0]
    ],
    "allure": 1.2,
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "id": "veilleur_sud",
@@ -191,7 +298,10 @@
    ],
    "allure": 0.9,
    "geste": "veiller",
-   "moments": ["soir", "nuit"]
+   "moments": [
+    "soir",
+    "nuit"
+   ]
   },
   {
    "id": "veilleur_nord",
@@ -202,7 +312,9 @@
    ],
    "allure": 0.9,
    "geste": "veiller",
-   "moments": ["nuit"]
+   "moments": [
+    "nuit"
+   ]
   },
   {
    "id": "conteur",
@@ -210,7 +322,9 @@
    "position": [-4.4, 6.2],
    "orientation_deg": 200,
    "geste": "parler",
-   "moments": ["nuit"]
+   "moments": [
+    "nuit"
+   ]
   }
  ],
  "troupeaux": [
@@ -267,12 +381,20 @@
   {
    "son": "village_pilon",
    "position": [-19, 20.4],
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "son": "village_marche",
    "position": [22, 22],
-   "moments": ["matin", "jour", "soir"]
+   "moments": [
+    "matin",
+    "jour",
+    "soir"
+   ]
   },
   {
    "son": "village_puits",
@@ -281,12 +403,18 @@
   {
    "son": "village_clarines",
    "position": [-54, -20],
-   "moments": ["matin", "jour"]
+   "moments": [
+    "matin",
+    "jour"
+   ]
   },
   {
    "son": "village_clarines",
    "position": [-20, -22],
-   "moments": ["soir", "nuit"]
+   "moments": [
+    "soir",
+    "nuit"
+   ]
   },
   {
    "son": "village_cristal",

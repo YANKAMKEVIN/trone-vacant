@@ -121,3 +121,21 @@ func test_the_pestle_goes_through_both_hands() -> void:
 	var off := middle - pestle.global_position
 	assert_lt((off - axis * off.dot(axis)).length(), 0.08)
 	assert_gt(middle.y, 0.8, "les mains sont levées")
+
+
+func test_activities_change_in_place_after_the_well_and_the_liberation() -> void:
+	var place := _place("jour")
+	place.state.flags["ch5.etape"] = "kelenga"
+	var life := place.life
+	var carrier: Dictionary = life.people.filter(func(p: Dictionary) -> bool: return p.id == "porteuse_eau")[0]
+	var child: Dictionary = life.people.filter(func(p: Dictionary) -> bool: return p.id == "enfant_1")[0]
+	life.choose(Vector2(-8, 8))
+	assert_true(carrier.activity.arrete, "la porteuse attend au puits vide")
+	assert_false(child.activity.suit, "l'enfant ne joue pas pendant le Tribut")
+	place.state.flags["quete.puits"] = "finie"
+	life.choose(Vector2(-8, 8))
+	assert_false(carrier.activity.get("arrete", false), "elle reprend sa tournée sans recharger le lieu")
+	assert_false(child.activity.suit, "réparer le puits n'a pas libéré tout le village")
+	place.state.flags["region.savanes.rallume"] = true
+	life.choose(Vector2(-8, 8))
+	assert_true(child.activity.suit, "l'enfant recommence à jouer après la libération")

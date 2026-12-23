@@ -135,3 +135,22 @@ func test_pebbles_lie_on_the_ground() -> void:
 	FootingDetail._seat(layout, list, 0.02)
 	assert_almost_eq(list[0].origin.y, layout.ground_y(106.5, -47.6) + 0.02, 0.001)
 	assert_lt(list[0].origin.y, -3.0, "le camp est dans un creux")
+
+
+func test_repairing_the_well_restores_only_its_machine_without_reloading() -> void:
+	var place := _region_place({"ch5.etape": "kelenga"})
+	var energy := place.get_node("Energie") as RegionEnergy
+	var well := place.get_node("Salle/Batisses/puits/Vent") as WindMotion
+	assert_eq(well.local_energy, 0.0)
+	place.state.flags["quete.puits"] = "finie"
+	energy._settle()
+	assert_gt(well.local_energy, 0.8)
+	assert_lt(KitWind.energy, 0.3, "la province reste privée de cristaux")
+	assert_false(place.state.flags.get("region.savanes.rallume", false))
+	var restored := 0
+	for mesh: MeshInstance3D in place.get_node("Salle/Batisses/puits").find_children("*", "MeshInstance3D", true, false):
+		var material := mesh.material_override as ShaderMaterial
+		if material != null and material.shader == KitWind.SHADER:
+			assert_eq(float(mesh.get_instance_shader_parameter("secours")), 0.85)
+			restored += 1
+	assert_gt(restored, 0, "le cristal et la pompe retrouvent leur lumière")

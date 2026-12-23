@@ -175,5 +175,12 @@
  ],
  "heures": {
   "toit_tour": "nuit"
- }
+ },
+ "secours": [
+  {
+   "batisse": "puits",
+   "si": "quete.puits=finie",
+   "energie": 0.85
+  }
+ ]
 }

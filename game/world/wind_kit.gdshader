@@ -6,6 +6,8 @@ render_mode specular_schlick_ggx, cull_disabled;
 
 uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
 // Énergie de la province : 1 = les machines vivent, 0 = tout est éteint.
+// Un cristal rendu à un appareil le réveille sans rallumer toute la province.
+instance uniform float secours = 0.0;
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
 // Retour des cristaux ([RegionEnergy]) : la lumière gagne le pays en cercle depuis un centre.
@@ -35,6 +37,7 @@ void vertex() {
 	facing = abs(NORMAL);
 	float away = distance((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, vague_centre.xz);
 	force = mix(energie, energie_repos, smoothstep(vague_rayon - 6.0, vague_rayon, away));
+	force = max(force, secours);
 	force += 1.6 * smoothstep(vague_rayon - 14.0, vague_rayon - 5.0, away) * (1.0 - smoothstep(vague_rayon - 5.0, vague_rayon, away));
 }
 

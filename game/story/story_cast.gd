@@ -19,6 +19,7 @@ static func attach(target: StoryDirector) -> StoryCast:
 	cast.name = "Personnages"
 	cast.director = target
 	target.place.add_child.call_deferred(cast)
+	target.line_presented.connect(cast._on_line)
 	target.scene_finished.connect(func(_id: String) -> void: cast.refresh())
 	return cast
 
@@ -43,6 +44,8 @@ func refresh() -> void:
 		body.visible = here
 		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
+		if member.get("pose") != null:
+			(member.pose as WorkPose).gesture = str(member.gesture)
 
 
 ## Vrai si le personnage [param who] (modèle) est posé et visible dans le lieu : ses
@@ -70,8 +73,11 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 		float(at[1]))
 	body.rotation.y = deg_to_rad(float(data.get("orientation_deg", 0.0)))
 	var model := CharacterModel.create(str(data.get("corps", who)))
+	var pose: WorkPose = null
 	if model != null and data.has("geste"):
-		WorkPose.attach(model.skeleton, str(data.geste))
+		pose = WorkPose.attach(model.skeleton, str(data.geste))
+		if pose != null:
+			pose.gesture = str(data.geste)
 	if model != null:
 		model.play(str(data.get("anim", "idle")))
 		body.add_child(model)
@@ -86,7 +92,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
-	members.append({"si": str(data.get("si", "")), "body": body, "who": who})
+	members.append({"si": str(data.get("si", "")), "body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", ""))})
 
 
 func _volume() -> MeshInstance3D:
@@ -101,3 +107,10 @@ func _volume() -> MeshInstance3D:
 	material.albedo_color = Color("3a4a7a")
 	mesh.material_override = material
 	return mesh
+
+
+## Le travail s’interrompt quand une conversation commence, puis reprend à sa fin.
+func _on_line(_step: Dictionary) -> void:
+	for member in members:
+		if member.get("pose") != null:
+			(member.pose as WorkPose).gesture = ""

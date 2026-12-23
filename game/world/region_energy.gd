@@ -17,6 +17,7 @@ var _hold: float = 0.0
 ## Rayon atteint par la vague (m) ; négatif : pas de vague en cours.
 var wave: float = -1.0
 var _lit: bool = false
+var _devices: Dictionary = {}
 
 
 static func attach(target: Place) -> RegionEnergy:
@@ -98,6 +99,7 @@ func _begin(awakening: Dictionary) -> void:
 
 
 func _settle() -> void:
+	_devices_follow_story()
 	var value := RegionStory.energy(story, place.state.flags)
 	if not is_equal_approx(value, KitWind.energy):
 		KitWind.set_energy(value)
@@ -120,3 +122,23 @@ func _glow(on: bool) -> void:
 func _centre(awakening: Dictionary) -> Vector3:
 	var at: Array = awakening.centre
 	return Vector3(at[0], place.layout.ground_y(at[0], at[1]), at[1])
+
+
+## Les réparations sont locales : rendre le puits ne libère ni le village ni ses autres machines.
+func _devices_follow_story() -> void:
+	for device: Dictionary in story.get("secours", []):
+		var id := str(device.batisse)
+		var value := float(device.energie) if StoryScene.holds(str(device.si), place.state.flags) else 0.0
+		if is_equal_approx(float(_devices.get(id, -1.0)), value):
+			continue
+		var body := place.get_node_or_null("Salle/Batisses/" + id)
+		if body == null:
+			continue
+		_devices[id] = value
+		var motion := body.get_node_or_null("Vent") as WindMotion
+		if motion != null:
+			motion.local_energy = value
+		for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+			var material := mesh.material_override as ShaderMaterial
+			if material != null and material.shader == KitWind.SHADER:
+				mesh.set_instance_shader_parameter("secours", value)

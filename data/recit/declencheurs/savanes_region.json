@@ -38,7 +38,7 @@
     {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "OUVRIR", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"}
   ],
   "acteurs": [
-    {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": -60, "si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment"},
+    {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": -60, "si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"},
     {"id": "koffi", "personnage": "koffi", "position": [-4.6, 9.8], "orientation_deg": 20, "si": "ch5.etape=kelenga"},
     {"id": "tiemoko", "personnage": "tiemoko", "position": [8.4, 3.4], "orientation_deg": 90, "si": "ch5.pas>=3 & !recit.ch5_03_feu"},
     {"id": "enfant", "personnage": "enfant_kelenga", "position": [-3.0, -11.0], "orientation_deg": 0, "si": "recit.ch5_03_feu & !ch5.pas>=10"},
@@ -47,8 +47,8 @@
     {"id": "lamine", "personnage": "lamine", "position": [3.6, 13.4], "orientation_deg": 180, "si": "recit.ch5_03_feu & !chapitre5.fini"},
     {"id": "nafi", "personnage": "nafi", "position": [104.6, 10.4], "orientation_deg": 60, "si": "ch5.pas>=4 & !nafi.compagne"},
     {"id": "tiemoko_falaises", "personnage": "tiemoko", "position": [-82.0, 25.6], "orientation_deg": -110, "si": "ch5.pas>=4 & !chapitre5.fini & recit.ch5_03_feu & !recit.ch5_06_epreuve"},
-    {"id": "convoi_soldat", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [1.6, 35.4], "orientation_deg": 65, "si": "ch5.etape=col"},
-    {"id": "convoi_ancien", "personnage": "ancien", "corps": "ancien_kelenga", "position": [-0.3, 34.6], "orientation_deg": -115, "si": "ch5.etape=col"},
+    {"id": "convoi_soldat", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [1.6, 35.4], "orientation_deg": 65, "si": "ch5.etape=col", "geste": "veiller"},
+    {"id": "convoi_ancien", "personnage": "ancien", "corps": "ancien_kelenga", "position": [-0.3, 34.6], "orientation_deg": -115, "si": "ch5.etape=col", "geste": "demander"},
     {"id": "feu_enfant", "personnage": "enfant_kelenga", "corps": "enfant_kelenga", "position": [4.7, 4.9], "orientation_deg": -135, "si": "ch5.etape=soir"},
     {"id": "conseil_koffi", "personnage": "koffi", "corps": "koffi", "position": [4.9, 5.0], "orientation_deg": 130, "si": "ch5.etape=conseil"},
     {"id": "conseil_ancien", "personnage": "ancien", "corps": "ancien_kelenga", "position": [-1.4, 5.1], "orientation_deg": -145, "si": "ch5.etape=conseil"},

@@ -123,3 +123,19 @@ func test_skipping_the_tribute_leaves_the_cart_at_its_destination() -> void:
 	assert_almost_eq((staging.bodies.ancien.pose as DialoguePose).look_target,
 		StagingCast.face_of(staging.bodies.soldat_lance, DialogueStaging.VOLUME_FACE),
 		Vector3.ONE * 0.12, "l’ancien s’adresse au soldat, pas au héros témoin")
+
+
+func test_opening_gestures_are_really_assigned_and_large_frames_finish_the_film() -> void:
+	var place := _place({"ch5.etape": "soir", "ch5.pas": 3}, true)
+	await wait_physics_frames(4)
+	place.story.play("ch5_03_feu")
+	var opening := place.get_node("Ouverture") as SceneOpening
+	var working := false
+	for extra: Dictionary in opening._extras:
+		if extra.pose != null:
+			working = true
+			assert_eq((extra.pose as WorkPose).gesture, str(extra.spec.geste))
+	assert_true(working, "la figurante ne reste pas figée malgré un geste écrit")
+	opening._process(20.0)
+	assert_eq(opening._shot, -1)
+	assert_true(place.story.panel.visible, "un ralentissement ne décale pas la scène")

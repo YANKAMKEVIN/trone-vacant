@@ -9,6 +9,8 @@
     "parler": {"periode": 2.8, "os": [["RightArm", "x", -22, 10, 0], ["RightForeArm", "x", -48, 20, 60], ["LeftForeArm", "x", -26, 12, 210], ["Head", "x", 2, 4, 30]]},
     "saluer": {"periode": 0.8, "os": [["RightArm", "z", 105, 6, 0], ["RightForeArm", "z", 28, 22, 0], ["Head", "x", 5, 0, 0]]},
     "porter": {"periode": 3.0, "os": [["RightArm", "z", 118, 1, 0], ["RightForeArm", "z", 42, 1, 0]]},
-    "veiller": {"periode": 6.0, "os": [["Spine1", "y", 0, 14, 0], ["Head", "y", 0, 22, 20]]}
+    "veiller": {"periode": 6.0, "os": [["Spine1", "y", 0, 14, 0], ["Head", "y", 0, 22, 20]]},
+    "attendre": {"periode": 6.2, "os": [["Spine", "x", 6, 1, 0], ["Head", "x", 5, 2, 70], ["LeftForeArm", "x", -18, 3, 150], ["RightForeArm", "x", -16, 3, 40]]},
+    "demander": {"periode": 4.8, "os": [["Spine", "x", 5, 2, 50], ["RightArm", "x", -26, 5, 0], ["RightForeArm", "x", -52, 8, 90], ["LeftArm", "x", -18, 4, 70], ["LeftForeArm", "x", -38, 5, 180]]}
   }
 }

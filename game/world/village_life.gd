@@ -37,7 +37,7 @@ static func attach(target: Place) -> VillageLife:
 func _ready() -> void:
 	var moment := str(place.climate.get("moment", "jour"))
 	for entry: Dictionary in spec.get("habitants", []):
-		if moment in (entry.get("moments", [moment]) as Array) and StoryScene.holds(str(entry.get("si", "")), place.state.flags):
+		if moment in (entry.get("moments", [moment]) as Array):
 			_add_person(entry)
 	for group: Dictionary in spec.get("troupeaux", []):
 		_add_herd(group, moment)
@@ -76,7 +76,16 @@ func _process(delta: float) -> void:
 ## Garde visibles les plus proches de [param hero], dans la limite du niveau.
 func choose(hero: Vector2) -> void:
 	var tier := Graphics.tier if REACH.has(Graphics.tier) else "moyen"
-	var near := people.filter(func(p: Dictionary) -> bool: return (p.at as Vector2).distance_to(hero) < float(REACH[tier]))
+	for person in people:
+		var activity: Dictionary = (person.spec as Dictionary).duplicate()
+		for rule: Dictionary in (person.spec as Dictionary).get("activites", []):
+			if StoryScene.holds(str(rule.get("si", "")), place.state.flags):
+				activity.merge(rule, true)
+				break
+		person["activity"] = activity
+	var near := people.filter(func(p: Dictionary) -> bool:
+		return ((p.at as Vector2).distance_to(hero) < float(REACH[tier]) and
+			StoryScene.holds(str((p.spec as Dictionary).get("si", "")), place.state.flags)))
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a.at as Vector2).distance_squared_to(hero) < (b.at as Vector2).distance_squared_to(hero))
 	near = near.slice(0, int(CROWD[tier]))
@@ -116,7 +125,7 @@ func _add_person(entry: Dictionary) -> void:
 
 
 func _live(person: Dictionary, delta: float, hero: Vector2) -> void:
-	var entry: Dictionary = person.spec
+	var entry: Dictionary = person.get("activity", person.spec)
 	var away := (person.at as Vector2).distance_to(hero)
 	var gesture := str(entry.get("geste", ""))
 	var usage := "idle"
@@ -128,7 +137,7 @@ func _live(person: Dictionary, delta: float, hero: Vector2) -> void:
 		rate = 1.9
 		gesture = "" if usage == "walk" else "saluer"
 		yaw = _heading(hero - (person.at as Vector2), yaw)
-	elif person.route != null:
+	elif person.route != null and not bool(entry.get("arrete", false)):
 		if not (away < GREET and bool(entry.get("poli", true))):
 			person.shift = float(person.shift) + delta
 		var now := (person.route as VillagerRoute).sample(float(person.shift))
@@ -140,7 +149,7 @@ func _live(person: Dictionary, delta: float, hero: Vector2) -> void:
 			yaw = _heading(now.direction, yaw)
 			gesture = str(entry.get("geste_marche", ""))
 	var watching := away < NOTICE and usage == "idle"
-	if away < GREET and not person.greeted and usage == "idle":
+	if away < GREET and not person.greeted and usage == "idle" and bool(entry.get("poli", true)):
 		person.greeted = true
 		person["bonjour"] = 2.2
 	elif away > NOTICE * 2.0:

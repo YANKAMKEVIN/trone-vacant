@@ -48,7 +48,7 @@ TRIGGERS = {
     "caves": ("abords_grenier", "caves", [-31.4, -112], {}),
 }
 ACTORS = {
-    "assiatou": ("kelenga", "assiatou", [11.0, -6.4], -60, {"si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment"}),
+    "assiatou": ("kelenga", "assiatou", [11.0, -6.4], -60, {"si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment", "geste": "veiller"}),
     "koffi": ("kelenga", "koffi", [-4.6, 9.8], 20, {}),
     "tiemoko": ("kelenga", "tiemoko", [8.4, 3.4], 90, {"si": "ch5.pas>=3 & !recit.ch5_03_feu"}),
     "enfant": ("kelenga", "enfant", [-3.0, -11.0], 0, {}),
@@ -100,8 +100,8 @@ OWN = [
 
 # Présents dans les grandes scènes : on voit qui parle. id : (qui, corps, position, orientation, si, geste).
 CROWD = {
-    "convoi_soldat": ("soldat_lance", "lancier_casque", [1.6, 35.4], 65, "ch5.etape=col", ""),
-    "convoi_ancien": ("ancien", "ancien_kelenga", [-.3, 34.6], -115, "ch5.etape=col", ""),
+    "convoi_soldat": ("soldat_lance", "lancier_casque", [1.6, 35.4], 65, "ch5.etape=col", "veiller"),
+    "convoi_ancien": ("ancien", "ancien_kelenga", [-.3, 34.6], -115, "ch5.etape=col", "demander"),
     "feu_enfant": ("enfant_kelenga", "enfant_kelenga", [4.7, 4.9], -135, "ch5.etape=soir", ""),
     "conseil_koffi": ("koffi", "koffi", [4.9, 5.0], 130, "ch5.etape=conseil", ""),
     "conseil_ancien": ("ancien", "ancien_kelenga", [-1.4, 5.1], -145, "ch5.etape=conseil", ""),

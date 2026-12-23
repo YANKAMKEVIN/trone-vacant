@@ -13,6 +13,8 @@ const PERIOD: float = 5.2
 var spinners: Array[Dictionary] = []
 var floating: Node3D
 var reach: float = REACH
+## Énergie rendue à cet appareil, indépendamment de la province.
+var local_energy: float = 0.0
 var _phase: float = 0.0
 var _time: float = 0.0
 ## Images entre deux coups d'œil à la distance : une centaine de pièces, presque toutes trop loin [D].
@@ -43,7 +45,7 @@ func _process(delta: float) -> void:
 	if not _near:
 		return
 	# Sans cristaux, les machines tournent à peine.
-	_time += delta * maxf(0.08, KitWind.energy)
+	_time += delta * maxf(0.08, maxf(KitWind.energy, local_energy))
 	advance(_time)
 
 
