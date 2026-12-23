@@ -74,3 +74,26 @@ Bots : `tools/region/bots_savanes.py` écrit `chapitre5_region` (l'est d'abord) 
 d'abord), à lancer avec le départ du même nom (BOT_TIMEOUT=2400).
 
 **Reste à faire** : chargement par morceaux des objets, lumière cuite d'une région. Toutes les tailles et places sont [D].
+
+## Deuxième région : la Forêt des Racines (chapitre 8)
+
+`foret_region`, écrite par `tools/region/foret.py [apercu.png]` (relief, volumes gris, trouvailles, parcours du bot ; signale
+tout volume solide posé sur un chemin). Essayer : `--depart=foret_region` ; bot : `BOT_TIMEOUT=560 tools/bot.sh foret_region
+--depart=foret_region` (tour complet en 6 min 12). Les dix petits lieux gardent leurs directions : lisière au sud, couvert, camp et vieux
+fromager à l'est, Ravin rouge et barrage à l'ouest, montée puis bois sacré et reddition au nord ; quatre boucles relient les bouts.
+L'eau va du barrage au gué d'Ekok.
+
+**Direction visuelle** (à valider par Kevin : `docs/tech/captures/style_foret_blender.jpg`, `tools/blender/planche_foret.py`, pièces
+`tools/blender/foret.py`) : les Savanes ont la science du vent, la forêt celle des racines, on ne bâtit pas, on fait pousser. Terre
+rouge, vert mousse, lumière en taches dorées ; ambre pour les foyers, turquoise pour la sève et les Racines-chemins.
+
+| Lot | Contenu | État |
+|---|---|---|
+| 1 | Relief, chemins, volumes gris, bot ; image d'ambiance | fait, à valider |
+| 2 | Fromagers, cases tressées, cabosses, passerelles, arches, trois finesses ; sol, sous-bois, canopée | |
+| 3 | Lumière (rais, brume, pluie), habitants d'Ekok, bêtes, sons | |
+| 4 | Chapitre 8 posé dans la région (`region.foret`), deux bots | |
+| 5 | Mises en scène, ennemis variés, finitions, mesure sur S24 | |
+
+**À prévoir** : 10 à 15 Mo de pièces pour 2,4 Mo de marge (`check_budget`) ; textures en double des modèles à élaguer d'abord. Le sol du jeu lit
+encore les matières des Savanes ([RegionBuilder]) : à rendre propre à chaque région au lot 2.

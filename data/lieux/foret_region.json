@@ -1,0 +1,9298 @@
+{
+ "_doc": "Région continue de la Forêt des Racines, en volumes gris (tools/region/foret.py) : essai des distances, des chemins et des combats avant le décor. Hors de l'histoire. Valeurs [D].",
+ "id": "foret_region",
+ "nom": "La Forêt des Racines",
+ "contexte": "Le pays du couvert",
+ "plein_air": true,
+ "climat": {
+  "region": "foret_des_racines",
+  "lieu": "clairieres",
+  "moment": "jour",
+  "chapitre": 8
+ },
+ "lointain": {
+  "origine": [
+   0,
+   0
+  ],
+  "altitude": 0,
+  "cap_deg": 0,
+  "reperes": false
+ },
+ "size": {
+  "width": 300,
+  "depth": 300,
+  "height": 60.0
+ },
+ "spawn": {
+  "position": [
+   0,
+   9,
+   141
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "9c5a3e",
+  "floor": "5e7d3a",
+  "gold": "d9b25f",
+  "turquoise": "7fe0d8",
+  "herbe_pied": "2e3a1e",
+  "herbe_pointe": "7e9a50"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8583a"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "a07a60"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "b8a070"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "a08868"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "9c6048"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a8b878"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "8a5a40"
+  },
+  "chemin": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.2,
+   "roughness": 0.95,
+   "tint": "9c3f26"
+  },
+  "place": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.95,
+   "tint": "b0583a"
+  },
+  "gue": {
+   "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+   "tile_m": 3.0,
+   "roughness": 0.3,
+   "tint": "8a6a50"
+  }
+ },
+ "region": "foret_region",
+ "sol": "res://assets/decor/foret/textures/foret_sol.png",
+ "props": [
+  {
+   "id": "foyer",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    6,
+    0,
+    5
+   ],
+   "yaw_deg": 0,
+   "height": 0.5,
+   "collider": "box"
+  }
+ ],
+ "trouvailles": [
+  {
+   "id": "souche",
+   "position": [
+    30,
+    112
+   ],
+   "cauris": 40
+  },
+  {
+   "id": "lisiere_ouest",
+   "position": [
+    -20,
+    70
+   ],
+   "cauris": 45
+  },
+  {
+   "id": "gue",
+   "position": [
+    -35,
+    52
+   ],
+   "objet": "baume",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "couvert",
+   "position": [
+    52,
+    12
+   ],
+   "cauris": 35
+  },
+  {
+   "id": "camp",
+   "position": [
+    124,
+    -20
+   ],
+   "objet": "baume",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "racines_nord",
+   "position": [
+    108,
+    -72
+   ],
+   "cauris": 60
+  },
+  {
+   "id": "clairiere",
+   "position": [
+    70,
+    -118
+   ],
+   "cauris": 50
+  },
+  {
+   "id": "bois",
+   "position": [
+    -64,
+    -104
+   ],
+   "objet": "tonique",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "falaise",
+   "position": [
+    -112,
+    -84
+   ],
+   "cauris": 70
+  },
+  {
+   "id": "barrage",
+   "position": [
+    -130,
+    -28
+   ],
+   "cauris": 60
+  },
+  {
+   "id": "ravin",
+   "position": [
+    -70,
+    10
+   ],
+   "cauris": 45
+  },
+  {
+   "id": "fromager",
+   "position": [
+    94,
+    74
+   ],
+   "objet": "tonique",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "pied",
+   "position": [
+    72,
+    101
+   ],
+   "cauris": 50
+  },
+  {
+   "id": "brulis",
+   "position": [
+    -34,
+    121
+   ],
+   "cauris": 40
+  },
+  {
+   "id": "montee",
+   "position": [
+    -20,
+    -66
+   ],
+   "cauris": 45
+  },
+  {
+   "id": "calao",
+   "position": [
+    38,
+    -46
+   ],
+   "objet": "baume",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  }
+ ],
+ "batisses": [],
+ "blocs": [
+  {
+   "id": "case_0",
+   "position": [
+    -14,
+    0.0,
+    13
+   ],
+   "yaw_deg": 128,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_0",
+   "position": [
+    -14,
+    2.7,
+    13
+   ],
+   "yaw_deg": 173,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_1",
+   "position": [
+    -25,
+    0.0,
+    6
+   ],
+   "yaw_deg": 99,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_1",
+   "position": [
+    -25,
+    2.7,
+    6
+   ],
+   "yaw_deg": 144,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_2",
+   "position": [
+    -13,
+    0.0,
+    -17
+   ],
+   "yaw_deg": 34,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_2",
+   "position": [
+    -13,
+    2.7,
+    -17
+   ],
+   "yaw_deg": 79,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_3",
+   "position": [
+    14,
+    0.0,
+    14
+   ],
+   "yaw_deg": -131,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_3",
+   "position": [
+    14,
+    2.7,
+    14
+   ],
+   "yaw_deg": -86,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_4",
+   "position": [
+    25,
+    0.0,
+    9
+   ],
+   "yaw_deg": -106,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_4",
+   "position": [
+    25,
+    2.7,
+    9
+   ],
+   "yaw_deg": -61,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_5",
+   "position": [
+    -7,
+    0.0,
+    27
+   ],
+   "yaw_deg": 164,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_5",
+   "position": [
+    -7,
+    2.7,
+    27
+   ],
+   "yaw_deg": 209,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_6",
+   "position": [
+    12,
+    0.0,
+    28
+   ],
+   "yaw_deg": -155,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_6",
+   "position": [
+    12,
+    2.7,
+    28
+   ],
+   "yaw_deg": -110,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_7",
+   "position": [
+    24,
+    0.0,
+    -12
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_7",
+   "position": [
+    24,
+    2.7,
+    -12
+   ],
+   "yaw_deg": -15,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_8",
+   "position": [
+    13,
+    0.0,
+    -21
+   ],
+   "yaw_deg": -29,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_8",
+   "position": [
+    13,
+    2.7,
+    -21
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "case_9",
+   "position": [
+    -27,
+    0.0,
+    -10
+   ],
+   "yaw_deg": 66,
+   "taille": [
+    5.6,
+    5.6,
+    2.7
+   ],
+   "couleur": "a5502f",
+   "solide": true
+  },
+  {
+   "id": "toit_9",
+   "position": [
+    -27,
+    2.7,
+    -10
+   ],
+   "yaw_deg": 111,
+   "taille": [
+    7.4,
+    7.4,
+    1.6
+   ],
+   "couleur": "8a8a3c",
+   "solide": false
+  },
+  {
+   "id": "cabosse_0",
+   "position": [
+    -20,
+    4.4,
+    20
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    2.2,
+    3.0
+   ],
+   "couleur": "6b5236",
+   "solide": false
+  },
+  {
+   "id": "cabosse_1",
+   "position": [
+    20,
+    4.4,
+    21
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    2.2,
+    3.0
+   ],
+   "couleur": "6b5236",
+   "solide": false
+  },
+  {
+   "id": "cabosse_2",
+   "position": [
+    19,
+    4.4,
+    -3
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    2.2,
+    3.0
+   ],
+   "couleur": "6b5236",
+   "solide": false
+  },
+  {
+   "id": "cabosse_3",
+   "position": [
+    -18,
+    4.4,
+    -4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    2.2,
+    3.0
+   ],
+   "couleur": "6b5236",
+   "solide": false
+  },
+  {
+   "id": "cabosse_4",
+   "position": [
+    4,
+    4.4,
+    -24
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    2.2,
+    3.0
+   ],
+   "couleur": "6b5236",
+   "solide": false
+  },
+  {
+   "id": "cabosse_5",
+   "position": [
+    30,
+    4.4,
+    -2
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.2,
+    2.2,
+    3.0
+   ],
+   "couleur": "6b5236",
+   "solide": false
+  },
+  {
+   "id": "passerelle_0",
+   "position": [
+    -13.0,
+    6.2,
+    -14.0
+   ],
+   "yaw_deg": -127.6,
+   "taille": [
+    1.4,
+    32.802438933713454,
+    0.3
+   ],
+   "couleur": "7a5a3c",
+   "solide": false
+  },
+  {
+   "id": "passerelle_1",
+   "position": [
+    -28.5,
+    6.2,
+    -7.0
+   ],
+   "yaw_deg": -8.4,
+   "taille": [
+    1.4,
+    34.36568055487916,
+    0.3
+   ],
+   "couleur": "7a5a3c",
+   "solide": false
+  },
+  {
+   "id": "passerelle_2",
+   "position": [
+    15.0,
+    6.2,
+    -11.0
+   ],
+   "yaw_deg": 115.0,
+   "taille": [
+    1.4,
+    33.1058907144937,
+    0.3
+   ],
+   "couleur": "7a5a3c",
+   "solide": false
+  },
+  {
+   "id": "abri_0",
+   "position": [
+    108,
+    0.0,
+    -36
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    3.6,
+    3.0,
+    2.2
+   ],
+   "couleur": "5f6a34",
+   "solide": true
+  },
+  {
+   "id": "abri_1",
+   "position": [
+    124,
+    0.0,
+    -24
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    3.6,
+    3.0,
+    2.2
+   ],
+   "couleur": "5f6a34",
+   "solide": true
+  },
+  {
+   "id": "abri_2",
+   "position": [
+    112,
+    0.0,
+    -18
+   ],
+   "yaw_deg": 150,
+   "taille": [
+    3.6,
+    3.0,
+    2.2
+   ],
+   "couleur": "5f6a34",
+   "solide": true
+  },
+  {
+   "id": "abri_3",
+   "position": [
+    104,
+    0.0,
+    -28
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    3.6,
+    3.0,
+    2.2
+   ],
+   "couleur": "5f6a34",
+   "solide": true
+  },
+  {
+   "id": "barrage",
+   "position": [
+    -135.5,
+    -3.2,
+    -18.5
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    2.4,
+    16,
+    6.4
+   ],
+   "couleur": "7d6a58",
+   "solide": true,
+   "absolu": true
+  },
+  {
+   "id": "arche_0",
+   "position": [
+    -28,
+    0.0,
+    -18
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    3.6,
+    0.8,
+    4.0
+   ],
+   "couleur": "3fc4b4",
+   "solide": true
+  },
+  {
+   "id": "arche_1",
+   "position": [
+    104,
+    0.0,
+    77.5
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    3.6,
+    0.8,
+    4.0
+   ],
+   "couleur": "3fc4b4",
+   "solide": true
+  },
+  {
+   "id": "arche_2",
+   "position": [
+    2,
+    0.0,
+    -108
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.6,
+    0.8,
+    4.0
+   ],
+   "couleur": "3fc4b4",
+   "solide": true
+  },
+  {
+   "id": "arche_3",
+   "position": [
+    -118,
+    0.0,
+    -40
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    3.6,
+    0.8,
+    4.0
+   ],
+   "couleur": "3fc4b4",
+   "solide": true
+  },
+  {
+   "id": "pont_racines",
+   "position": [
+    -46.5,
+    6.2299999999999995,
+    115
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    24.0,
+    3.0,
+    0.4
+   ],
+   "couleur": "7a5a3c",
+   "solide": true,
+   "absolu": true
+  },
+  {
+   "id": "tour_calao",
+   "position": [
+    48,
+    0.0,
+    -46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.4,
+    2.4,
+    9.0
+   ],
+   "couleur": "6b5236",
+   "solide": true
+  },
+  {
+   "id": "cendre_0",
+   "position": [
+    -70.5,
+    0.0,
+    104.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    1.4
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_1",
+   "position": [
+    -72.04,
+    0.0,
+    109.75
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    2.5999999999999996
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_2",
+   "position": [
+    -76.25,
+    0.0,
+    113.96
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    3.8
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_3",
+   "position": [
+    -82.0,
+    0.0,
+    115.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    2.0
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_4",
+   "position": [
+    -87.75,
+    0.0,
+    113.96
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    3.1999999999999997
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_5",
+   "position": [
+    -91.96,
+    0.0,
+    109.75
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    1.4
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_6",
+   "position": [
+    -93.5,
+    0.0,
+    104.0
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    2.5999999999999996
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_7",
+   "position": [
+    -91.96,
+    0.0,
+    98.25
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    3.8
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_8",
+   "position": [
+    -87.75,
+    0.0,
+    94.04
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    2.0
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_9",
+   "position": [
+    -82.0,
+    0.0,
+    92.5
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    3.1999999999999997
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_10",
+   "position": [
+    -76.25,
+    0.0,
+    94.04
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    1.4
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "cendre_11",
+   "position": [
+    -72.04,
+    0.0,
+    98.25
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.7,
+    0.7,
+    2.5999999999999996
+   ],
+   "couleur": "2c2522",
+   "solide": true
+  },
+  {
+   "id": "tronc_conseil",
+   "position": [
+    0,
+    -0.5,
+    -4
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    3.7,
+    3.7,
+    30
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_conseil_0",
+   "position": [
+    0,
+    -0.5,
+    -4
+   ],
+   "yaw_deg": 45,
+   "taille": [
+    8.2,
+    1.0,
+    3.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_conseil_1",
+   "position": [
+    0,
+    -0.5,
+    -4
+   ],
+   "yaw_deg": 135,
+   "taille": [
+    8.2,
+    1.0,
+    3.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_conseil",
+   "position": [
+    0,
+    28,
+    -4
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    14.3,
+    14.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_vieux_fromager",
+   "position": [
+    112,
+    -0.5,
+    80
+   ],
+   "yaw_deg": 29,
+   "taille": [
+    8.2,
+    8.2,
+    58
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_vieux_fromager_0",
+   "position": [
+    112,
+    -0.5,
+    80
+   ],
+   "yaw_deg": 54,
+   "taille": [
+    18.0,
+    2.1,
+    8.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_vieux_fromager_1",
+   "position": [
+    112,
+    -0.5,
+    80
+   ],
+   "yaw_deg": 144,
+   "taille": [
+    18.0,
+    2.1,
+    8.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_vieux_fromager",
+   "position": [
+    112,
+    56,
+    80
+   ],
+   "yaw_deg": 29,
+   "taille": [
+    31.5,
+    31.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_arche_ekok",
+   "position": [
+    -26,
+    -0.5,
+    -24
+   ],
+   "yaw_deg": 21,
+   "taille": [
+    3.3,
+    3.3,
+    28
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_arche_ekok_0",
+   "position": [
+    -26,
+    -0.5,
+    -24
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_arche_ekok_1",
+   "position": [
+    -26,
+    -0.5,
+    -24
+   ],
+   "yaw_deg": 136,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_arche_ekok",
+   "position": [
+    -26,
+    26,
+    -24
+   ],
+   "yaw_deg": 21,
+   "taille": [
+    12.6,
+    12.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_camp",
+   "position": [
+    126,
+    -0.5,
+    -38
+   ],
+   "yaw_deg": 67,
+   "taille": [
+    4.4,
+    4.4,
+    34
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_camp_0",
+   "position": [
+    126,
+    -0.5,
+    -38
+   ],
+   "yaw_deg": 92,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_camp_1",
+   "position": [
+    126,
+    -0.5,
+    -38
+   ],
+   "yaw_deg": 182,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_camp",
+   "position": [
+    126,
+    32,
+    -38
+   ],
+   "yaw_deg": 67,
+   "taille": [
+    16.8,
+    16.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_bois_0",
+   "position": [
+    -56,
+    -0.5,
+    -128
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    5.0,
+    5.0,
+    40
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_0_0",
+   "position": [
+    -56,
+    -0.5,
+    -128
+   ],
+   "yaw_deg": 35,
+   "taille": [
+    10.8,
+    1.3,
+    5.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_0_1",
+   "position": [
+    -56,
+    -0.5,
+    -128
+   ],
+   "yaw_deg": 125,
+   "taille": [
+    10.8,
+    1.3,
+    5.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_bois_0",
+   "position": [
+    -56,
+    38,
+    -128
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    18.9,
+    18.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_bois_1",
+   "position": [
+    -72,
+    -0.5,
+    -116
+   ],
+   "yaw_deg": 41,
+   "taille": [
+    4.4,
+    4.4,
+    38
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_1_0",
+   "position": [
+    -72,
+    -0.5,
+    -116
+   ],
+   "yaw_deg": 66,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_1_1",
+   "position": [
+    -72,
+    -0.5,
+    -116
+   ],
+   "yaw_deg": 156,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_bois_1",
+   "position": [
+    -72,
+    36,
+    -116
+   ],
+   "yaw_deg": 41,
+   "taille": [
+    16.8,
+    16.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_bois_2",
+   "position": [
+    -66,
+    -0.5,
+    -98
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    4.4,
+    4.4,
+    36
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_2_0",
+   "position": [
+    -66,
+    -0.5,
+    -98
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_2_1",
+   "position": [
+    -66,
+    -0.5,
+    -98
+   ],
+   "yaw_deg": 172,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_bois_2",
+   "position": [
+    -66,
+    34,
+    -98
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    16.8,
+    16.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_bois_3",
+   "position": [
+    -40,
+    -0.5,
+    -124
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    4.4,
+    4.4,
+    38
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_3_0",
+   "position": [
+    -40,
+    -0.5,
+    -124
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_bois_3_1",
+   "position": [
+    -40,
+    -0.5,
+    -124
+   ],
+   "yaw_deg": 146,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_bois_3",
+   "position": [
+    -40,
+    36,
+    -124
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    16.8,
+    16.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_lisiere",
+   "position": [
+    32,
+    -0.5,
+    124
+   ],
+   "yaw_deg": 66,
+   "taille": [
+    5.0,
+    5.0,
+    40
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_lisiere_0",
+   "position": [
+    32,
+    -0.5,
+    124
+   ],
+   "yaw_deg": 91,
+   "taille": [
+    10.8,
+    1.3,
+    5.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_lisiere_1",
+   "position": [
+    32,
+    -0.5,
+    124
+   ],
+   "yaw_deg": 181,
+   "taille": [
+    10.8,
+    1.3,
+    5.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_lisiere",
+   "position": [
+    32,
+    38,
+    124
+   ],
+   "yaw_deg": 66,
+   "taille": [
+    18.9,
+    18.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_sommet",
+   "position": [
+    12,
+    -0.5,
+    -114
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    4.4,
+    4.4,
+    36
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_sommet_0",
+   "position": [
+    12,
+    -0.5,
+    -114
+   ],
+   "yaw_deg": 110,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_sommet_1",
+   "position": [
+    12,
+    -0.5,
+    -114
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    9.6,
+    1.1,
+    4.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_sommet",
+   "position": [
+    12,
+    34,
+    -114
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    16.8,
+    16.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g10",
+   "position": [
+    82.52,
+    -0.5,
+    105.79
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    2.5,
+    2.5,
+    28.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g10_0",
+   "position": [
+    82.52,
+    -0.5,
+    105.79
+   ],
+   "yaw_deg": 33,
+   "taille": [
+    5.5,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g10_1",
+   "position": [
+    82.52,
+    -0.5,
+    105.79
+   ],
+   "yaw_deg": 123,
+   "taille": [
+    5.5,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g10",
+   "position": [
+    82.52,
+    26.1,
+    105.79
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    9.7,
+    9.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g11",
+   "position": [
+    -73.97,
+    -0.5,
+    -69.46
+   ],
+   "yaw_deg": 59,
+   "taille": [
+    2.1,
+    2.1,
+    24.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g11_0",
+   "position": [
+    -73.97,
+    -0.5,
+    -69.46
+   ],
+   "yaw_deg": 84,
+   "taille": [
+    4.6,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g11_1",
+   "position": [
+    -73.97,
+    -0.5,
+    -69.46
+   ],
+   "yaw_deg": 174,
+   "taille": [
+    4.6,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g11",
+   "position": [
+    -73.97,
+    22.7,
+    -69.46
+   ],
+   "yaw_deg": 59,
+   "taille": [
+    8.1,
+    8.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g12",
+   "position": [
+    89.75,
+    -0.5,
+    -22.03
+   ],
+   "yaw_deg": 43,
+   "taille": [
+    2.3,
+    2.3,
+    30.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g12_0",
+   "position": [
+    89.75,
+    -0.5,
+    -22.03
+   ],
+   "yaw_deg": 68,
+   "taille": [
+    4.9,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g12_1",
+   "position": [
+    89.75,
+    -0.5,
+    -22.03
+   ],
+   "yaw_deg": 158,
+   "taille": [
+    4.9,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g12",
+   "position": [
+    89.75,
+    28.3,
+    -22.03
+   ],
+   "yaw_deg": 43,
+   "taille": [
+    8.7,
+    8.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g13",
+   "position": [
+    29.82,
+    -0.5,
+    42.0
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    3.6,
+    3.6,
+    24.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g13_0",
+   "position": [
+    29.82,
+    -0.5,
+    42.0
+   ],
+   "yaw_deg": 103,
+   "taille": [
+    7.8,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g13_1",
+   "position": [
+    29.82,
+    -0.5,
+    42.0
+   ],
+   "yaw_deg": 193,
+   "taille": [
+    7.8,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g13",
+   "position": [
+    29.82,
+    22.1,
+    42.0
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    13.6,
+    13.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g14",
+   "position": [
+    -36.78,
+    -0.5,
+    -61.6
+   ],
+   "yaw_deg": 74,
+   "taille": [
+    1.8,
+    1.8,
+    24.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g14_0",
+   "position": [
+    -36.78,
+    -0.5,
+    -61.6
+   ],
+   "yaw_deg": 99,
+   "taille": [
+    3.9,
+    0.5,
+    1.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g14_1",
+   "position": [
+    -36.78,
+    -0.5,
+    -61.6
+   ],
+   "yaw_deg": 189,
+   "taille": [
+    3.9,
+    0.5,
+    1.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g14",
+   "position": [
+    -36.78,
+    22.5,
+    -61.6
+   ],
+   "yaw_deg": 74,
+   "taille": [
+    6.8,
+    6.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g15",
+   "position": [
+    -104.68,
+    -0.5,
+    -48.82
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    2.0,
+    2.0,
+    27.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g15_0",
+   "position": [
+    -104.68,
+    -0.5,
+    -48.82
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    4.3,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g15_1",
+   "position": [
+    -104.68,
+    -0.5,
+    -48.82
+   ],
+   "yaw_deg": 170,
+   "taille": [
+    4.3,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g15",
+   "position": [
+    -104.68,
+    25.1,
+    -48.82
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    7.4,
+    7.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g16",
+   "position": [
+    -128.18,
+    -0.5,
+    130.44
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    3.2,
+    3.2,
+    35.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g16_0",
+   "position": [
+    -128.18,
+    -0.5,
+    130.44
+   ],
+   "yaw_deg": 95,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g16_1",
+   "position": [
+    -128.18,
+    -0.5,
+    130.44
+   ],
+   "yaw_deg": 185,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g16",
+   "position": [
+    -128.18,
+    33.8,
+    130.44
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    12.2,
+    12.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g17",
+   "position": [
+    -109.03,
+    -0.5,
+    -35.74
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    2.8,
+    2.8,
+    32.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g17_0",
+   "position": [
+    -109.03,
+    -0.5,
+    -35.74
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    6.0,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g17_1",
+   "position": [
+    -109.03,
+    -0.5,
+    -35.74
+   ],
+   "yaw_deg": 172,
+   "taille": [
+    6.0,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g17",
+   "position": [
+    -109.03,
+    30.5,
+    -35.74
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    10.5,
+    10.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g18",
+   "position": [
+    -54.05,
+    -0.5,
+    -14.33
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    2.3,
+    2.3,
+    28.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g18_0",
+   "position": [
+    -54.05,
+    -0.5,
+    -14.33
+   ],
+   "yaw_deg": 96,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g18_1",
+   "position": [
+    -54.05,
+    -0.5,
+    -14.33
+   ],
+   "yaw_deg": 186,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g18",
+   "position": [
+    -54.05,
+    26.3,
+    -14.33
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    8.8,
+    8.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g19",
+   "position": [
+    -73.84,
+    -0.5,
+    37.32
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    1.9,
+    1.9,
+    30.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g19_0",
+   "position": [
+    -73.84,
+    -0.5,
+    37.32
+   ],
+   "yaw_deg": 81,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g19_1",
+   "position": [
+    -73.84,
+    -0.5,
+    37.32
+   ],
+   "yaw_deg": 171,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g19",
+   "position": [
+    -73.84,
+    28.6,
+    37.32
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    7.4,
+    7.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g20",
+   "position": [
+    -3.21,
+    -0.5,
+    -123.02
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    3.2,
+    3.2,
+    26.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g20_0",
+   "position": [
+    -3.21,
+    -0.5,
+    -123.02
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    6.9,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g20_1",
+   "position": [
+    -3.21,
+    -0.5,
+    -123.02
+   ],
+   "yaw_deg": 161,
+   "taille": [
+    6.9,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g20",
+   "position": [
+    -3.21,
+    24.5,
+    -123.02
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    12.1,
+    12.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g21",
+   "position": [
+    45.38,
+    -0.5,
+    8.99
+   ],
+   "yaw_deg": 21,
+   "taille": [
+    2.2,
+    2.2,
+    24.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g21_0",
+   "position": [
+    45.38,
+    -0.5,
+    8.99
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    4.8,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g21_1",
+   "position": [
+    45.38,
+    -0.5,
+    8.99
+   ],
+   "yaw_deg": 136,
+   "taille": [
+    4.8,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g21",
+   "position": [
+    45.38,
+    22.1,
+    8.99
+   ],
+   "yaw_deg": 21,
+   "taille": [
+    8.4,
+    8.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g22",
+   "position": [
+    -90.33,
+    -0.5,
+    -45.56
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    2.1,
+    2.1,
+    28.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g22_0",
+   "position": [
+    -90.33,
+    -0.5,
+    -45.56
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    4.6,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g22_1",
+   "position": [
+    -90.33,
+    -0.5,
+    -45.56
+   ],
+   "yaw_deg": 170,
+   "taille": [
+    4.6,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g22",
+   "position": [
+    -90.33,
+    26.7,
+    -45.56
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    8.0,
+    8.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g23",
+   "position": [
+    133.67,
+    -0.5,
+    68.52
+   ],
+   "yaw_deg": 42,
+   "taille": [
+    2.4,
+    2.4,
+    26.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g23_0",
+   "position": [
+    133.67,
+    -0.5,
+    68.52
+   ],
+   "yaw_deg": 67,
+   "taille": [
+    5.2,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g23_1",
+   "position": [
+    133.67,
+    -0.5,
+    68.52
+   ],
+   "yaw_deg": 157,
+   "taille": [
+    5.2,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g23",
+   "position": [
+    133.67,
+    24.3,
+    68.52
+   ],
+   "yaw_deg": 42,
+   "taille": [
+    9.1,
+    9.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g24",
+   "position": [
+    80.68,
+    -0.5,
+    135.7
+   ],
+   "yaw_deg": 69,
+   "taille": [
+    3.0,
+    3.0,
+    25.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g24_0",
+   "position": [
+    80.68,
+    -0.5,
+    135.7
+   ],
+   "yaw_deg": 94,
+   "taille": [
+    6.5,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g24_1",
+   "position": [
+    80.68,
+    -0.5,
+    135.7
+   ],
+   "yaw_deg": 184,
+   "taille": [
+    6.5,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g24",
+   "position": [
+    80.68,
+    23.6,
+    135.7
+   ],
+   "yaw_deg": 69,
+   "taille": [
+    11.4,
+    11.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g25",
+   "position": [
+    -14.47,
+    -0.5,
+    -97.9
+   ],
+   "yaw_deg": 45,
+   "taille": [
+    2.6,
+    2.6,
+    34.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g25_0",
+   "position": [
+    -14.47,
+    -0.5,
+    -97.9
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g25_1",
+   "position": [
+    -14.47,
+    -0.5,
+    -97.9
+   ],
+   "yaw_deg": 160,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g25",
+   "position": [
+    -14.47,
+    32.5,
+    -97.9
+   ],
+   "yaw_deg": 45,
+   "taille": [
+    10.0,
+    10.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g26",
+   "position": [
+    -85.03,
+    -0.5,
+    -16.66
+   ],
+   "yaw_deg": 47,
+   "taille": [
+    3.0,
+    3.0,
+    35.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g26_0",
+   "position": [
+    -85.03,
+    -0.5,
+    -16.66
+   ],
+   "yaw_deg": 72,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g26_1",
+   "position": [
+    -85.03,
+    -0.5,
+    -16.66
+   ],
+   "yaw_deg": 162,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g26",
+   "position": [
+    -85.03,
+    33.3,
+    -16.66
+   ],
+   "yaw_deg": 47,
+   "taille": [
+    11.5,
+    11.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g27",
+   "position": [
+    31.52,
+    -0.5,
+    56.53
+   ],
+   "yaw_deg": 38,
+   "taille": [
+    3.1,
+    3.1,
+    25.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g27_0",
+   "position": [
+    31.52,
+    -0.5,
+    56.53
+   ],
+   "yaw_deg": 63,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g27_1",
+   "position": [
+    31.52,
+    -0.5,
+    56.53
+   ],
+   "yaw_deg": 153,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g27",
+   "position": [
+    31.52,
+    23.6,
+    56.53
+   ],
+   "yaw_deg": 38,
+   "taille": [
+    11.9,
+    11.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g28",
+   "position": [
+    -95.34,
+    -0.5,
+    -136.72
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    1.9,
+    1.9,
+    28.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g28_0",
+   "position": [
+    -95.34,
+    -0.5,
+    -136.72
+   ],
+   "yaw_deg": 35,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g28_1",
+   "position": [
+    -95.34,
+    -0.5,
+    -136.72
+   ],
+   "yaw_deg": 125,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g28",
+   "position": [
+    -95.34,
+    26.1,
+    -136.72
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    7.3,
+    7.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g29",
+   "position": [
+    -137.36,
+    -0.5,
+    51.07
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    3.2,
+    3.2,
+    35.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g29_0",
+   "position": [
+    -137.36,
+    -0.5,
+    51.07
+   ],
+   "yaw_deg": 96,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g29_1",
+   "position": [
+    -137.36,
+    -0.5,
+    51.07
+   ],
+   "yaw_deg": 186,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g29",
+   "position": [
+    -137.36,
+    33.1,
+    51.07
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    12.2,
+    12.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g30",
+   "position": [
+    69.47,
+    -0.5,
+    -20.96
+   ],
+   "yaw_deg": 34,
+   "taille": [
+    3.3,
+    3.3,
+    32.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g30_0",
+   "position": [
+    69.47,
+    -0.5,
+    -20.96
+   ],
+   "yaw_deg": 59,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g30_1",
+   "position": [
+    69.47,
+    -0.5,
+    -20.96
+   ],
+   "yaw_deg": 149,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g30",
+   "position": [
+    69.47,
+    30.6,
+    -20.96
+   ],
+   "yaw_deg": 34,
+   "taille": [
+    12.6,
+    12.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g31",
+   "position": [
+    -124.24,
+    -0.5,
+    -135.36
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.1,
+    2.1,
+    35.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g31_0",
+   "position": [
+    -124.24,
+    -0.5,
+    -135.36
+   ],
+   "yaw_deg": 25,
+   "taille": [
+    4.7,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g31_1",
+   "position": [
+    -124.24,
+    -0.5,
+    -135.36
+   ],
+   "yaw_deg": 115,
+   "taille": [
+    4.7,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g31",
+   "position": [
+    -124.24,
+    33.3,
+    -135.36
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.2,
+    8.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g32",
+   "position": [
+    -34.07,
+    -0.5,
+    90.92
+   ],
+   "yaw_deg": 44,
+   "taille": [
+    2.5,
+    2.5,
+    31.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g32_0",
+   "position": [
+    -34.07,
+    -0.5,
+    90.92
+   ],
+   "yaw_deg": 69,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g32_1",
+   "position": [
+    -34.07,
+    -0.5,
+    90.92
+   ],
+   "yaw_deg": 159,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g32",
+   "position": [
+    -34.07,
+    29.1,
+    90.92
+   ],
+   "yaw_deg": 44,
+   "taille": [
+    9.5,
+    9.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g33",
+   "position": [
+    127.19,
+    -0.5,
+    89.31
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    3.7,
+    3.7,
+    26.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g33_0",
+   "position": [
+    127.19,
+    -0.5,
+    89.31
+   ],
+   "yaw_deg": 103,
+   "taille": [
+    8.1,
+    0.9,
+    3.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g33_1",
+   "position": [
+    127.19,
+    -0.5,
+    89.31
+   ],
+   "yaw_deg": 193,
+   "taille": [
+    8.1,
+    0.9,
+    3.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g33",
+   "position": [
+    127.19,
+    24.6,
+    89.31
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    14.1,
+    14.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g34",
+   "position": [
+    78.04,
+    -0.5,
+    -104.13
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    2.1,
+    2.1,
+    34.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g34_0",
+   "position": [
+    78.04,
+    -0.5,
+    -104.13
+   ],
+   "yaw_deg": 103,
+   "taille": [
+    4.7,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g34_1",
+   "position": [
+    78.04,
+    -0.5,
+    -104.13
+   ],
+   "yaw_deg": 193,
+   "taille": [
+    4.7,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g34",
+   "position": [
+    78.04,
+    32.2,
+    -104.13
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    8.2,
+    8.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g35",
+   "position": [
+    2.28,
+    -0.5,
+    108.39
+   ],
+   "yaw_deg": 17,
+   "taille": [
+    2.9,
+    2.9,
+    33.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g35_0",
+   "position": [
+    2.28,
+    -0.5,
+    108.39
+   ],
+   "yaw_deg": 42,
+   "taille": [
+    6.4,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g35_1",
+   "position": [
+    2.28,
+    -0.5,
+    108.39
+   ],
+   "yaw_deg": 132,
+   "taille": [
+    6.4,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g35",
+   "position": [
+    2.28,
+    31.6,
+    108.39
+   ],
+   "yaw_deg": 17,
+   "taille": [
+    11.1,
+    11.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g36",
+   "position": [
+    -126.35,
+    -0.5,
+    -95.38
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    3.1,
+    3.1,
+    26.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g36_0",
+   "position": [
+    -126.35,
+    -0.5,
+    -95.38
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g36_1",
+   "position": [
+    -126.35,
+    -0.5,
+    -95.38
+   ],
+   "yaw_deg": 130,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g36",
+   "position": [
+    -126.35,
+    24.9,
+    -95.38
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    12.0,
+    12.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g37",
+   "position": [
+    62.99,
+    -0.5,
+    -131.97
+   ],
+   "yaw_deg": 9,
+   "taille": [
+    2.3,
+    2.3,
+    31.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g37_0",
+   "position": [
+    62.99,
+    -0.5,
+    -131.97
+   ],
+   "yaw_deg": 34,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g37_1",
+   "position": [
+    62.99,
+    -0.5,
+    -131.97
+   ],
+   "yaw_deg": 124,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g37",
+   "position": [
+    62.99,
+    29.0,
+    -131.97
+   ],
+   "yaw_deg": 9,
+   "taille": [
+    8.7,
+    8.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g38",
+   "position": [
+    70.86,
+    -0.5,
+    67.41
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    3.2,
+    3.2,
+    34.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g38_0",
+   "position": [
+    70.86,
+    -0.5,
+    67.41
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g38_1",
+   "position": [
+    70.86,
+    -0.5,
+    67.41
+   ],
+   "yaw_deg": 161,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g38",
+   "position": [
+    70.86,
+    32.6,
+    67.41
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    12.3,
+    12.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g39",
+   "position": [
+    -120.09,
+    -0.5,
+    -59.3
+   ],
+   "yaw_deg": 88,
+   "taille": [
+    3.2,
+    3.2,
+    34.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g39_0",
+   "position": [
+    -120.09,
+    -0.5,
+    -59.3
+   ],
+   "yaw_deg": 113,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g39_1",
+   "position": [
+    -120.09,
+    -0.5,
+    -59.3
+   ],
+   "yaw_deg": 203,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g39",
+   "position": [
+    -120.09,
+    32.5,
+    -59.3
+   ],
+   "yaw_deg": 88,
+   "taille": [
+    12.3,
+    12.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g40",
+   "position": [
+    126.86,
+    -0.5,
+    13.1
+   ],
+   "yaw_deg": 5,
+   "taille": [
+    2.4,
+    2.4,
+    28.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g40_0",
+   "position": [
+    126.86,
+    -0.5,
+    13.1
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    5.3,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g40_1",
+   "position": [
+    126.86,
+    -0.5,
+    13.1
+   ],
+   "yaw_deg": 120,
+   "taille": [
+    5.3,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g40",
+   "position": [
+    126.86,
+    26.1,
+    13.1
+   ],
+   "yaw_deg": 5,
+   "taille": [
+    9.3,
+    9.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g41",
+   "position": [
+    -54.69,
+    -0.5,
+    73.22
+   ],
+   "yaw_deg": 87,
+   "taille": [
+    3.5,
+    3.5,
+    24.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g41_0",
+   "position": [
+    -54.69,
+    -0.5,
+    73.22
+   ],
+   "yaw_deg": 112,
+   "taille": [
+    7.6,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g41_1",
+   "position": [
+    -54.69,
+    -0.5,
+    73.22
+   ],
+   "yaw_deg": 202,
+   "taille": [
+    7.6,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g41",
+   "position": [
+    -54.69,
+    22.5,
+    73.22
+   ],
+   "yaw_deg": 87,
+   "taille": [
+    13.3,
+    13.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g42",
+   "position": [
+    -134.48,
+    -0.5,
+    104.95
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    3.0,
+    3.0,
+    35.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g42_0",
+   "position": [
+    -134.48,
+    -0.5,
+    104.95
+   ],
+   "yaw_deg": 33,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g42_1",
+   "position": [
+    -134.48,
+    -0.5,
+    104.95
+   ],
+   "yaw_deg": 123,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g42",
+   "position": [
+    -134.48,
+    33.1,
+    104.95
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    11.6,
+    11.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g43",
+   "position": [
+    -47.11,
+    -0.5,
+    -86.14
+   ],
+   "yaw_deg": 14,
+   "taille": [
+    3.5,
+    3.5,
+    22.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g43_0",
+   "position": [
+    -47.11,
+    -0.5,
+    -86.14
+   ],
+   "yaw_deg": 39,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g43_1",
+   "position": [
+    -47.11,
+    -0.5,
+    -86.14
+   ],
+   "yaw_deg": 129,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g43",
+   "position": [
+    -47.11,
+    20.9,
+    -86.14
+   ],
+   "yaw_deg": 14,
+   "taille": [
+    13.5,
+    13.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g44",
+   "position": [
+    96.27,
+    -0.5,
+    -55.33
+   ],
+   "yaw_deg": 43,
+   "taille": [
+    2.8,
+    2.8,
+    25.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g44_0",
+   "position": [
+    96.27,
+    -0.5,
+    -55.33
+   ],
+   "yaw_deg": 68,
+   "taille": [
+    6.2,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g44_1",
+   "position": [
+    96.27,
+    -0.5,
+    -55.33
+   ],
+   "yaw_deg": 158,
+   "taille": [
+    6.2,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g44",
+   "position": [
+    96.27,
+    23.8,
+    -55.33
+   ],
+   "yaw_deg": 43,
+   "taille": [
+    10.8,
+    10.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g45",
+   "position": [
+    -111.07,
+    -0.5,
+    91.25
+   ],
+   "yaw_deg": 86,
+   "taille": [
+    2.3,
+    2.3,
+    27.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g45_0",
+   "position": [
+    -111.07,
+    -0.5,
+    91.25
+   ],
+   "yaw_deg": 111,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g45_1",
+   "position": [
+    -111.07,
+    -0.5,
+    91.25
+   ],
+   "yaw_deg": 201,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g45",
+   "position": [
+    -111.07,
+    25.1,
+    91.25
+   ],
+   "yaw_deg": 86,
+   "taille": [
+    8.8,
+    8.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g46",
+   "position": [
+    92.52,
+    -0.5,
+    -96.53
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    2.3,
+    2.3,
+    31.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g46_0",
+   "position": [
+    92.52,
+    -0.5,
+    -96.53
+   ],
+   "yaw_deg": 41,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g46_1",
+   "position": [
+    92.52,
+    -0.5,
+    -96.53
+   ],
+   "yaw_deg": 131,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g46",
+   "position": [
+    92.52,
+    29.5,
+    -96.53
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    8.7,
+    8.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g47",
+   "position": [
+    27.63,
+    -0.5,
+    -48.27
+   ],
+   "yaw_deg": 22,
+   "taille": [
+    2.5,
+    2.5,
+    26.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g47_0",
+   "position": [
+    27.63,
+    -0.5,
+    -48.27
+   ],
+   "yaw_deg": 47,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g47_1",
+   "position": [
+    27.63,
+    -0.5,
+    -48.27
+   ],
+   "yaw_deg": 137,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g47",
+   "position": [
+    27.63,
+    24.9,
+    -48.27
+   ],
+   "yaw_deg": 22,
+   "taille": [
+    9.5,
+    9.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g48",
+   "position": [
+    80.65,
+    -0.5,
+    -123.36
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    2.2,
+    2.2,
+    31.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g48_0",
+   "position": [
+    80.65,
+    -0.5,
+    -123.36
+   ],
+   "yaw_deg": 37,
+   "taille": [
+    4.7,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g48_1",
+   "position": [
+    80.65,
+    -0.5,
+    -123.36
+   ],
+   "yaw_deg": 127,
+   "taille": [
+    4.7,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g48",
+   "position": [
+    80.65,
+    29.3,
+    -123.36
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    8.3,
+    8.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g49",
+   "position": [
+    -90.64,
+    -0.5,
+    29.11
+   ],
+   "yaw_deg": 50,
+   "taille": [
+    2.6,
+    2.6,
+    33.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g49_0",
+   "position": [
+    -90.64,
+    -0.5,
+    29.11
+   ],
+   "yaw_deg": 75,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g49_1",
+   "position": [
+    -90.64,
+    -0.5,
+    29.11
+   ],
+   "yaw_deg": 165,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g49",
+   "position": [
+    -90.64,
+    31.3,
+    29.11
+   ],
+   "yaw_deg": 50,
+   "taille": [
+    9.9,
+    9.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g50",
+   "position": [
+    80.89,
+    -0.5,
+    -59.81
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    2.2,
+    2.2,
+    22.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g50_0",
+   "position": [
+    80.89,
+    -0.5,
+    -59.81
+   ],
+   "yaw_deg": 41,
+   "taille": [
+    4.7,
+    0.5,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g50_1",
+   "position": [
+    80.89,
+    -0.5,
+    -59.81
+   ],
+   "yaw_deg": 131,
+   "taille": [
+    4.7,
+    0.5,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g50",
+   "position": [
+    80.89,
+    20.9,
+    -59.81
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    8.2,
+    8.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g51",
+   "position": [
+    69.04,
+    -0.5,
+    82.38
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    2.1,
+    2.1,
+    25.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g51_0",
+   "position": [
+    69.04,
+    -0.5,
+    82.38
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    4.5,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g51_1",
+   "position": [
+    69.04,
+    -0.5,
+    82.38
+   ],
+   "yaw_deg": 172,
+   "taille": [
+    4.5,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g51",
+   "position": [
+    69.04,
+    23.6,
+    82.38
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    8.0,
+    8.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g52",
+   "position": [
+    12.66,
+    -0.5,
+    -67.22
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    2.7,
+    2.7,
+    34.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g52_0",
+   "position": [
+    12.66,
+    -0.5,
+    -67.22
+   ],
+   "yaw_deg": 76,
+   "taille": [
+    6.0,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g52_1",
+   "position": [
+    12.66,
+    -0.5,
+    -67.22
+   ],
+   "yaw_deg": 166,
+   "taille": [
+    6.0,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g52",
+   "position": [
+    12.66,
+    32.6,
+    -67.22
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    10.4,
+    10.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g53",
+   "position": [
+    -39.61,
+    -0.5,
+    -48.9
+   ],
+   "yaw_deg": 5,
+   "taille": [
+    2.6,
+    2.6,
+    22.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g53_0",
+   "position": [
+    -39.61,
+    -0.5,
+    -48.9
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g53_1",
+   "position": [
+    -39.61,
+    -0.5,
+    -48.9
+   ],
+   "yaw_deg": 120,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g53",
+   "position": [
+    -39.61,
+    20.1,
+    -48.9
+   ],
+   "yaw_deg": 5,
+   "taille": [
+    9.9,
+    9.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g54",
+   "position": [
+    -65.18,
+    -0.5,
+    86.7
+   ],
+   "yaw_deg": 6,
+   "taille": [
+    1.9,
+    1.9,
+    25.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g54_0",
+   "position": [
+    -65.18,
+    -0.5,
+    86.7
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g54_1",
+   "position": [
+    -65.18,
+    -0.5,
+    86.7
+   ],
+   "yaw_deg": 121,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g54",
+   "position": [
+    -65.18,
+    23.6,
+    86.7
+   ],
+   "yaw_deg": 6,
+   "taille": [
+    7.2,
+    7.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g55",
+   "position": [
+    -69.69,
+    -0.5,
+    -28.19
+   ],
+   "yaw_deg": 21,
+   "taille": [
+    2.0,
+    2.0,
+    34.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g55_0",
+   "position": [
+    -69.69,
+    -0.5,
+    -28.19
+   ],
+   "yaw_deg": 46,
+   "taille": [
+    4.4,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g55_1",
+   "position": [
+    -69.69,
+    -0.5,
+    -28.19
+   ],
+   "yaw_deg": 136,
+   "taille": [
+    4.4,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g55",
+   "position": [
+    -69.69,
+    32.5,
+    -28.19
+   ],
+   "yaw_deg": 21,
+   "taille": [
+    7.7,
+    7.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g56",
+   "position": [
+    -46.86,
+    -0.5,
+    21.64
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    1.9,
+    1.9,
+    28.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g56_0",
+   "position": [
+    -46.86,
+    -0.5,
+    21.64
+   ],
+   "yaw_deg": 37,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g56_1",
+   "position": [
+    -46.86,
+    -0.5,
+    21.64
+   ],
+   "yaw_deg": 127,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g56",
+   "position": [
+    -46.86,
+    26.9,
+    21.64
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    7.4,
+    7.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g57",
+   "position": [
+    -24.2,
+    -0.5,
+    -129.88
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    2.8,
+    2.8,
+    31.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g57_0",
+   "position": [
+    -24.2,
+    -0.5,
+    -129.88
+   ],
+   "yaw_deg": 45,
+   "taille": [
+    6.1,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g57_1",
+   "position": [
+    -24.2,
+    -0.5,
+    -129.88
+   ],
+   "yaw_deg": 135,
+   "taille": [
+    6.1,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g57",
+   "position": [
+    -24.2,
+    29.6,
+    -129.88
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    10.6,
+    10.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g58",
+   "position": [
+    -8.88,
+    -0.5,
+    -39.77
+   ],
+   "yaw_deg": 28,
+   "taille": [
+    3.0,
+    3.0,
+    27.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g58_0",
+   "position": [
+    -8.88,
+    -0.5,
+    -39.77
+   ],
+   "yaw_deg": 53,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g58_1",
+   "position": [
+    -8.88,
+    -0.5,
+    -39.77
+   ],
+   "yaw_deg": 143,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g58",
+   "position": [
+    -8.88,
+    25.8,
+    -39.77
+   ],
+   "yaw_deg": 28,
+   "taille": [
+    11.5,
+    11.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g59",
+   "position": [
+    70.16,
+    -0.5,
+    115.75
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    2.4,
+    2.4,
+    28.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g59_0",
+   "position": [
+    70.16,
+    -0.5,
+    115.75
+   ],
+   "yaw_deg": 33,
+   "taille": [
+    5.3,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g59_1",
+   "position": [
+    70.16,
+    -0.5,
+    115.75
+   ],
+   "yaw_deg": 123,
+   "taille": [
+    5.3,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g59",
+   "position": [
+    70.16,
+    26.6,
+    115.75
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    9.2,
+    9.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g60",
+   "position": [
+    26.77,
+    -0.5,
+    82.44
+   ],
+   "yaw_deg": 77,
+   "taille": [
+    2.8,
+    2.8,
+    24.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g60_0",
+   "position": [
+    26.77,
+    -0.5,
+    82.44
+   ],
+   "yaw_deg": 102,
+   "taille": [
+    6.1,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g60_1",
+   "position": [
+    26.77,
+    -0.5,
+    82.44
+   ],
+   "yaw_deg": 192,
+   "taille": [
+    6.1,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g60",
+   "position": [
+    26.77,
+    22.6,
+    82.44
+   ],
+   "yaw_deg": 77,
+   "taille": [
+    10.6,
+    10.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g61",
+   "position": [
+    140.31,
+    -0.5,
+    110.21
+   ],
+   "yaw_deg": 11,
+   "taille": [
+    3.5,
+    3.5,
+    25.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g61_0",
+   "position": [
+    140.31,
+    -0.5,
+    110.21
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g61_1",
+   "position": [
+    140.31,
+    -0.5,
+    110.21
+   ],
+   "yaw_deg": 126,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g61",
+   "position": [
+    140.31,
+    23.1,
+    110.21
+   ],
+   "yaw_deg": 11,
+   "taille": [
+    13.5,
+    13.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g62",
+   "position": [
+    -138.68,
+    -0.5,
+    -116.88
+   ],
+   "yaw_deg": 28,
+   "taille": [
+    3.3,
+    3.3,
+    35.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g62_0",
+   "position": [
+    -138.68,
+    -0.5,
+    -116.88
+   ],
+   "yaw_deg": 53,
+   "taille": [
+    7.1,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g62_1",
+   "position": [
+    -138.68,
+    -0.5,
+    -116.88
+   ],
+   "yaw_deg": 143,
+   "taille": [
+    7.1,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g62",
+   "position": [
+    -138.68,
+    33.3,
+    -116.88
+   ],
+   "yaw_deg": 28,
+   "taille": [
+    12.5,
+    12.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g63",
+   "position": [
+    136.34,
+    -0.5,
+    -15.2
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    3.2,
+    3.2,
+    33.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g63_0",
+   "position": [
+    136.34,
+    -0.5,
+    -15.2
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    7.1,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g63_1",
+   "position": [
+    136.34,
+    -0.5,
+    -15.2
+   ],
+   "yaw_deg": 130,
+   "taille": [
+    7.1,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g63",
+   "position": [
+    136.34,
+    31.5,
+    -15.2
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    12.4,
+    12.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g64",
+   "position": [
+    -127.28,
+    -0.5,
+    12.65
+   ],
+   "yaw_deg": 26,
+   "taille": [
+    3.3,
+    3.3,
+    27.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g64_0",
+   "position": [
+    -127.28,
+    -0.5,
+    12.65
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g64_1",
+   "position": [
+    -127.28,
+    -0.5,
+    12.65
+   ],
+   "yaw_deg": 141,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g64",
+   "position": [
+    -127.28,
+    25.4,
+    12.65
+   ],
+   "yaw_deg": 26,
+   "taille": [
+    12.5,
+    12.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g65",
+   "position": [
+    134.85,
+    -0.5,
+    -138.79
+   ],
+   "yaw_deg": 2,
+   "taille": [
+    3.1,
+    3.1,
+    26.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g65_0",
+   "position": [
+    134.85,
+    -0.5,
+    -138.79
+   ],
+   "yaw_deg": 27,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g65_1",
+   "position": [
+    134.85,
+    -0.5,
+    -138.79
+   ],
+   "yaw_deg": 117,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g65",
+   "position": [
+    134.85,
+    24.5,
+    -138.79
+   ],
+   "yaw_deg": 2,
+   "taille": [
+    12.0,
+    12.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g66",
+   "position": [
+    116.62,
+    -0.5,
+    118.29
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    3.6,
+    3.6,
+    29.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g66_0",
+   "position": [
+    116.62,
+    -0.5,
+    118.29
+   ],
+   "yaw_deg": 33,
+   "taille": [
+    8.0,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g66_1",
+   "position": [
+    116.62,
+    -0.5,
+    118.29
+   ],
+   "yaw_deg": 123,
+   "taille": [
+    8.0,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g66",
+   "position": [
+    116.62,
+    27.1,
+    118.29
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    13.9,
+    13.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g67",
+   "position": [
+    -101.43,
+    -0.5,
+    -125.15
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    2.4,
+    2.4,
+    28.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g67_0",
+   "position": [
+    -101.43,
+    -0.5,
+    -125.15
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    5.1,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g67_1",
+   "position": [
+    -101.43,
+    -0.5,
+    -125.15
+   ],
+   "yaw_deg": 172,
+   "taille": [
+    5.1,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g67",
+   "position": [
+    -101.43,
+    26.7,
+    -125.15
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    9.0,
+    9.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g68",
+   "position": [
+    30.91,
+    -0.5,
+    -33.92
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    2.4,
+    2.4,
+    28.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g68_0",
+   "position": [
+    30.91,
+    -0.5,
+    -33.92
+   ],
+   "yaw_deg": 61,
+   "taille": [
+    5.3,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g68_1",
+   "position": [
+    30.91,
+    -0.5,
+    -33.92
+   ],
+   "yaw_deg": 151,
+   "taille": [
+    5.3,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g68",
+   "position": [
+    30.91,
+    26.5,
+    -33.92
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    9.3,
+    9.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g69",
+   "position": [
+    -126.41,
+    -0.5,
+    80.65
+   ],
+   "yaw_deg": 32,
+   "taille": [
+    2.3,
+    2.3,
+    32.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g69_0",
+   "position": [
+    -126.41,
+    -0.5,
+    80.65
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g69_1",
+   "position": [
+    -126.41,
+    -0.5,
+    80.65
+   ],
+   "yaw_deg": 147,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g69",
+   "position": [
+    -126.41,
+    30.9,
+    80.65
+   ],
+   "yaw_deg": 32,
+   "taille": [
+    8.8,
+    8.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g70",
+   "position": [
+    -99.55,
+    -0.5,
+    125.85
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    3.5,
+    3.5,
+    35.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g70_0",
+   "position": [
+    -99.55,
+    -0.5,
+    125.85
+   ],
+   "yaw_deg": 103,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g70_1",
+   "position": [
+    -99.55,
+    -0.5,
+    125.85
+   ],
+   "yaw_deg": 193,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g70",
+   "position": [
+    -99.55,
+    33.3,
+    125.85
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    13.5,
+    13.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g71",
+   "position": [
+    -88.15,
+    -0.5,
+    42.01
+   ],
+   "yaw_deg": 63,
+   "taille": [
+    3.2,
+    3.2,
+    28.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g71_0",
+   "position": [
+    -88.15,
+    -0.5,
+    42.01
+   ],
+   "yaw_deg": 88,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g71_1",
+   "position": [
+    -88.15,
+    -0.5,
+    42.01
+   ],
+   "yaw_deg": 178,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g71",
+   "position": [
+    -88.15,
+    26.1,
+    42.01
+   ],
+   "yaw_deg": 63,
+   "taille": [
+    12.2,
+    12.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g72",
+   "position": [
+    48.68,
+    -0.5,
+    50.77
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    2.7,
+    2.7,
+    27.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g72_0",
+   "position": [
+    48.68,
+    -0.5,
+    50.77
+   ],
+   "yaw_deg": 107,
+   "taille": [
+    6.0,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g72_1",
+   "position": [
+    48.68,
+    -0.5,
+    50.77
+   ],
+   "yaw_deg": 197,
+   "taille": [
+    6.0,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g72",
+   "position": [
+    48.68,
+    25.8,
+    50.77
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    10.4,
+    10.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g73",
+   "position": [
+    124.37,
+    -0.5,
+    -95.06
+   ],
+   "yaw_deg": 33,
+   "taille": [
+    2.4,
+    2.4,
+    34.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g73_0",
+   "position": [
+    124.37,
+    -0.5,
+    -95.06
+   ],
+   "yaw_deg": 58,
+   "taille": [
+    5.2,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g73_1",
+   "position": [
+    124.37,
+    -0.5,
+    -95.06
+   ],
+   "yaw_deg": 148,
+   "taille": [
+    5.2,
+    0.6,
+    2.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g73",
+   "position": [
+    124.37,
+    32.5,
+    -95.06
+   ],
+   "yaw_deg": 33,
+   "taille": [
+    9.1,
+    9.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g74",
+   "position": [
+    -59.41,
+    -0.5,
+    49.3
+   ],
+   "yaw_deg": 73,
+   "taille": [
+    2.9,
+    2.9,
+    26.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g74_0",
+   "position": [
+    -59.41,
+    -0.5,
+    49.3
+   ],
+   "yaw_deg": 98,
+   "taille": [
+    6.3,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g74_1",
+   "position": [
+    -59.41,
+    -0.5,
+    49.3
+   ],
+   "yaw_deg": 188,
+   "taille": [
+    6.3,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g74",
+   "position": [
+    -59.41,
+    24.9,
+    49.3
+   ],
+   "yaw_deg": 73,
+   "taille": [
+    10.9,
+    10.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g75",
+   "position": [
+    -12.5,
+    -0.5,
+    98.22
+   ],
+   "yaw_deg": 86,
+   "taille": [
+    2.7,
+    2.7,
+    23.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g75_0",
+   "position": [
+    -12.5,
+    -0.5,
+    98.22
+   ],
+   "yaw_deg": 111,
+   "taille": [
+    5.8,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g75_1",
+   "position": [
+    -12.5,
+    -0.5,
+    98.22
+   ],
+   "yaw_deg": 201,
+   "taille": [
+    5.8,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g75",
+   "position": [
+    -12.5,
+    21.3,
+    98.22
+   ],
+   "yaw_deg": 86,
+   "taille": [
+    10.1,
+    10.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g76",
+   "position": [
+    -43.43,
+    -0.5,
+    -37.89
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    2.6,
+    2.6,
+    25.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g76_0",
+   "position": [
+    -43.43,
+    -0.5,
+    -37.89
+   ],
+   "yaw_deg": 45,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g76_1",
+   "position": [
+    -43.43,
+    -0.5,
+    -37.89
+   ],
+   "yaw_deg": 135,
+   "taille": [
+    5.7,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g76",
+   "position": [
+    -43.43,
+    23.2,
+    -37.89
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    10.0,
+    10.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g77",
+   "position": [
+    -17.64,
+    -0.5,
+    -55.04
+   ],
+   "yaw_deg": 63,
+   "taille": [
+    2.7,
+    2.7,
+    32.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g77_0",
+   "position": [
+    -17.64,
+    -0.5,
+    -55.04
+   ],
+   "yaw_deg": 88,
+   "taille": [
+    5.9,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g77_1",
+   "position": [
+    -17.64,
+    -0.5,
+    -55.04
+   ],
+   "yaw_deg": 178,
+   "taille": [
+    5.9,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g77",
+   "position": [
+    -17.64,
+    30.8,
+    -55.04
+   ],
+   "yaw_deg": 63,
+   "taille": [
+    10.3,
+    10.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g78",
+   "position": [
+    -67.56,
+    -0.5,
+    -85.76
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    2.1,
+    2.1,
+    31.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g78_0",
+   "position": [
+    -67.56,
+    -0.5,
+    -85.76
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    4.5,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g78_1",
+   "position": [
+    -67.56,
+    -0.5,
+    -85.76
+   ],
+   "yaw_deg": 146,
+   "taille": [
+    4.5,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g78",
+   "position": [
+    -67.56,
+    29.7,
+    -85.76
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    7.9,
+    7.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g79",
+   "position": [
+    -29.95,
+    -0.5,
+    -41.04
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    2.8,
+    2.8,
+    24.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g79_0",
+   "position": [
+    -29.95,
+    -0.5,
+    -41.04
+   ],
+   "yaw_deg": 105,
+   "taille": [
+    6.1,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g79_1",
+   "position": [
+    -29.95,
+    -0.5,
+    -41.04
+   ],
+   "yaw_deg": 195,
+   "taille": [
+    6.1,
+    0.7,
+    2.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g79",
+   "position": [
+    -29.95,
+    22.5,
+    -41.04
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    10.7,
+    10.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g80",
+   "position": [
+    -59.68,
+    -0.5,
+    -38.31
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    2.2,
+    2.2,
+    29.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g80_0",
+   "position": [
+    -59.68,
+    -0.5,
+    -38.31
+   ],
+   "yaw_deg": 73,
+   "taille": [
+    4.9,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g80_1",
+   "position": [
+    -59.68,
+    -0.5,
+    -38.31
+   ],
+   "yaw_deg": 163,
+   "taille": [
+    4.9,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g80",
+   "position": [
+    -59.68,
+    27.0,
+    -38.31
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    8.6,
+    8.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g81",
+   "position": [
+    40.63,
+    -0.5,
+    140.62
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    3.4,
+    3.4,
+    29.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g81_0",
+   "position": [
+    40.63,
+    -0.5,
+    140.62
+   ],
+   "yaw_deg": 37,
+   "taille": [
+    7.4,
+    0.9,
+    3.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g81_1",
+   "position": [
+    40.63,
+    -0.5,
+    140.62
+   ],
+   "yaw_deg": 127,
+   "taille": [
+    7.4,
+    0.9,
+    3.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g81",
+   "position": [
+    40.63,
+    27.5,
+    140.62
+   ],
+   "yaw_deg": 12,
+   "taille": [
+    13.0,
+    13.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g82",
+   "position": [
+    54.24,
+    -0.5,
+    26.62
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    2.0,
+    2.0,
+    35.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g82_0",
+   "position": [
+    54.24,
+    -0.5,
+    26.62
+   ],
+   "yaw_deg": 103,
+   "taille": [
+    4.4,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g82_1",
+   "position": [
+    54.24,
+    -0.5,
+    26.62
+   ],
+   "yaw_deg": 193,
+   "taille": [
+    4.4,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g82",
+   "position": [
+    54.24,
+    33.4,
+    26.62
+   ],
+   "yaw_deg": 78,
+   "taille": [
+    7.6,
+    7.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g83",
+   "position": [
+    -60.06,
+    -0.5,
+    -52.42
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    1.9,
+    1.9,
+    28.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g83_0",
+   "position": [
+    -60.06,
+    -0.5,
+    -52.42
+   ],
+   "yaw_deg": 110,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g83_1",
+   "position": [
+    -60.06,
+    -0.5,
+    -52.42
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g83",
+   "position": [
+    -60.06,
+    26.4,
+    -52.42
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    7.1,
+    7.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g84",
+   "position": [
+    56.52,
+    -0.5,
+    -64.5
+   ],
+   "yaw_deg": 65,
+   "taille": [
+    2.7,
+    2.7,
+    28.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g84_0",
+   "position": [
+    56.52,
+    -0.5,
+    -64.5
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    5.9,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g84_1",
+   "position": [
+    56.52,
+    -0.5,
+    -64.5
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    5.9,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g84",
+   "position": [
+    56.52,
+    26.2,
+    -64.5
+   ],
+   "yaw_deg": 65,
+   "taille": [
+    10.3,
+    10.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g85",
+   "position": [
+    55.37,
+    -0.5,
+    -46.63
+   ],
+   "yaw_deg": 23,
+   "taille": [
+    2.5,
+    2.5,
+    29.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g85_0",
+   "position": [
+    55.37,
+    -0.5,
+    -46.63
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g85_1",
+   "position": [
+    55.37,
+    -0.5,
+    -46.63
+   ],
+   "yaw_deg": 138,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g85",
+   "position": [
+    55.37,
+    27.7,
+    -46.63
+   ],
+   "yaw_deg": 23,
+   "taille": [
+    9.4,
+    9.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g86",
+   "position": [
+    123.58,
+    -0.5,
+    -113.9
+   ],
+   "yaw_deg": 23,
+   "taille": [
+    1.9,
+    1.9,
+    33.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g86_0",
+   "position": [
+    123.58,
+    -0.5,
+    -113.9
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g86_1",
+   "position": [
+    123.58,
+    -0.5,
+    -113.9
+   ],
+   "yaw_deg": 138,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g86",
+   "position": [
+    123.58,
+    31.4,
+    -113.9
+   ],
+   "yaw_deg": 23,
+   "taille": [
+    7.2,
+    7.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g87",
+   "position": [
+    45.55,
+    -0.5,
+    120.47
+   ],
+   "yaw_deg": 79,
+   "taille": [
+    2.2,
+    2.2,
+    32.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g87_0",
+   "position": [
+    45.55,
+    -0.5,
+    120.47
+   ],
+   "yaw_deg": 104,
+   "taille": [
+    4.8,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g87_1",
+   "position": [
+    45.55,
+    -0.5,
+    120.47
+   ],
+   "yaw_deg": 194,
+   "taille": [
+    4.8,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g87",
+   "position": [
+    45.55,
+    30.0,
+    120.47
+   ],
+   "yaw_deg": 79,
+   "taille": [
+    8.4,
+    8.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g88",
+   "position": [
+    65.09,
+    -0.5,
+    127.82
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    2.6,
+    2.6,
+    27.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g88_0",
+   "position": [
+    65.09,
+    -0.5,
+    127.82
+   ],
+   "yaw_deg": 73,
+   "taille": [
+    5.6,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g88_1",
+   "position": [
+    65.09,
+    -0.5,
+    127.82
+   ],
+   "yaw_deg": 163,
+   "taille": [
+    5.6,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g88",
+   "position": [
+    65.09,
+    25.9,
+    127.82
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    9.8,
+    9.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g89",
+   "position": [
+    42.67,
+    -0.5,
+    -73.71
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    3.4,
+    3.4,
+    34.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g89_0",
+   "position": [
+    42.67,
+    -0.5,
+    -73.71
+   ],
+   "yaw_deg": 61,
+   "taille": [
+    7.5,
+    0.9,
+    3.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g89_1",
+   "position": [
+    42.67,
+    -0.5,
+    -73.71
+   ],
+   "yaw_deg": 151,
+   "taille": [
+    7.5,
+    0.9,
+    3.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g89",
+   "position": [
+    42.67,
+    32.4,
+    -73.71
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    13.1,
+    13.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g90",
+   "position": [
+    141.31,
+    -0.5,
+    -78.04
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    3.6,
+    3.6,
+    32.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g90_0",
+   "position": [
+    141.31,
+    -0.5,
+    -78.04
+   ],
+   "yaw_deg": 35,
+   "taille": [
+    7.9,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g90_1",
+   "position": [
+    141.31,
+    -0.5,
+    -78.04
+   ],
+   "yaw_deg": 125,
+   "taille": [
+    7.9,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g90",
+   "position": [
+    141.31,
+    30.4,
+    -78.04
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    13.9,
+    13.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g91",
+   "position": [
+    107.55,
+    -0.5,
+    -120.52
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    2.9,
+    2.9,
+    33.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g91_0",
+   "position": [
+    107.55,
+    -0.5,
+    -120.52
+   ],
+   "yaw_deg": 110,
+   "taille": [
+    6.3,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g91_1",
+   "position": [
+    107.55,
+    -0.5,
+    -120.52
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    6.3,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g91",
+   "position": [
+    107.55,
+    31.9,
+    -120.52
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    11.1,
+    11.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g92",
+   "position": [
+    53.74,
+    -0.5,
+    38.48
+   ],
+   "yaw_deg": 1,
+   "taille": [
+    3.2,
+    3.2,
+    31.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g92_0",
+   "position": [
+    53.74,
+    -0.5,
+    38.48
+   ],
+   "yaw_deg": 26,
+   "taille": [
+    7.1,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g92_1",
+   "position": [
+    53.74,
+    -0.5,
+    38.48
+   ],
+   "yaw_deg": 116,
+   "taille": [
+    7.1,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g92",
+   "position": [
+    53.74,
+    29.7,
+    38.48
+   ],
+   "yaw_deg": 1,
+   "taille": [
+    12.3,
+    12.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g93",
+   "position": [
+    66.81,
+    -0.5,
+    47.79
+   ],
+   "yaw_deg": 84,
+   "taille": [
+    3.3,
+    3.3,
+    27.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g93_0",
+   "position": [
+    66.81,
+    -0.5,
+    47.79
+   ],
+   "yaw_deg": 109,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g93_1",
+   "position": [
+    66.81,
+    -0.5,
+    47.79
+   ],
+   "yaw_deg": 199,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g93",
+   "position": [
+    66.81,
+    25.1,
+    47.79
+   ],
+   "yaw_deg": 84,
+   "taille": [
+    12.6,
+    12.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g94",
+   "position": [
+    95.69,
+    -0.5,
+    -40.65
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    3.4,
+    3.4,
+    32.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g94_0",
+   "position": [
+    95.69,
+    -0.5,
+    -40.65
+   ],
+   "yaw_deg": 61,
+   "taille": [
+    7.5,
+    0.9,
+    3.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g94_1",
+   "position": [
+    95.69,
+    -0.5,
+    -40.65
+   ],
+   "yaw_deg": 151,
+   "taille": [
+    7.5,
+    0.9,
+    3.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g94",
+   "position": [
+    95.69,
+    30.1,
+    -40.65
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    13.1,
+    13.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g95",
+   "position": [
+    -98.22,
+    -0.5,
+    -63.18
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    3.3,
+    3.3,
+    29.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g95_0",
+   "position": [
+    -98.22,
+    -0.5,
+    -63.18
+   ],
+   "yaw_deg": 81,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g95_1",
+   "position": [
+    -98.22,
+    -0.5,
+    -63.18
+   ],
+   "yaw_deg": 171,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g95",
+   "position": [
+    -98.22,
+    27.5,
+    -63.18
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    12.6,
+    12.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g96",
+   "position": [
+    -68.04,
+    -0.5,
+    124.35
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    1.9,
+    1.9,
+    32.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g96_0",
+   "position": [
+    -68.04,
+    -0.5,
+    124.35
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g96_1",
+   "position": [
+    -68.04,
+    -0.5,
+    124.35
+   ],
+   "yaw_deg": 146,
+   "taille": [
+    4.2,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g96",
+   "position": [
+    -68.04,
+    30.8,
+    124.35
+   ],
+   "yaw_deg": 31,
+   "taille": [
+    7.3,
+    7.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g97",
+   "position": [
+    113.22,
+    -0.5,
+    -87.24
+   ],
+   "yaw_deg": 68,
+   "taille": [
+    3.6,
+    3.6,
+    24.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g97_0",
+   "position": [
+    113.22,
+    -0.5,
+    -87.24
+   ],
+   "yaw_deg": 93,
+   "taille": [
+    7.9,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g97_1",
+   "position": [
+    113.22,
+    -0.5,
+    -87.24
+   ],
+   "yaw_deg": 183,
+   "taille": [
+    7.9,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g97",
+   "position": [
+    113.22,
+    22.1,
+    -87.24
+   ],
+   "yaw_deg": 68,
+   "taille": [
+    13.9,
+    13.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g98",
+   "position": [
+    -54.02,
+    -0.5,
+    124.23
+   ],
+   "yaw_deg": 52,
+   "taille": [
+    2.2,
+    2.2,
+    31.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g98_0",
+   "position": [
+    -54.02,
+    -0.5,
+    124.23
+   ],
+   "yaw_deg": 77,
+   "taille": [
+    4.8,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g98_1",
+   "position": [
+    -54.02,
+    -0.5,
+    124.23
+   ],
+   "yaw_deg": 167,
+   "taille": [
+    4.8,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g98",
+   "position": [
+    -54.02,
+    29.4,
+    124.23
+   ],
+   "yaw_deg": 52,
+   "taille": [
+    8.3,
+    8.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g99",
+   "position": [
+    -77.12,
+    -0.5,
+    -93.23
+   ],
+   "yaw_deg": 73,
+   "taille": [
+    3.1,
+    3.1,
+    28.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g99_0",
+   "position": [
+    -77.12,
+    -0.5,
+    -93.23
+   ],
+   "yaw_deg": 98,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g99_1",
+   "position": [
+    -77.12,
+    -0.5,
+    -93.23
+   ],
+   "yaw_deg": 188,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g99",
+   "position": [
+    -77.12,
+    26.3,
+    -93.23
+   ],
+   "yaw_deg": 73,
+   "taille": [
+    11.9,
+    11.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g100",
+   "position": [
+    45.73,
+    -0.5,
+    -12.58
+   ],
+   "yaw_deg": 25,
+   "taille": [
+    3.5,
+    3.5,
+    22.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g100_0",
+   "position": [
+    45.73,
+    -0.5,
+    -12.58
+   ],
+   "yaw_deg": 50,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g100_1",
+   "position": [
+    45.73,
+    -0.5,
+    -12.58
+   ],
+   "yaw_deg": 140,
+   "taille": [
+    7.7,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g100",
+   "position": [
+    45.73,
+    20.0,
+    -12.58
+   ],
+   "yaw_deg": 25,
+   "taille": [
+    13.5,
+    13.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g101",
+   "position": [
+    -76.81,
+    -0.5,
+    55.69
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    2.7,
+    2.7,
+    34.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g101_0",
+   "position": [
+    -76.81,
+    -0.5,
+    55.69
+   ],
+   "yaw_deg": 61,
+   "taille": [
+    5.9,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g101_1",
+   "position": [
+    -76.81,
+    -0.5,
+    55.69
+   ],
+   "yaw_deg": 151,
+   "taille": [
+    5.9,
+    0.7,
+    2.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g101",
+   "position": [
+    -76.81,
+    32.5,
+    55.69
+   ],
+   "yaw_deg": 36,
+   "taille": [
+    10.3,
+    10.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g102",
+   "position": [
+    111.55,
+    -0.5,
+    53.68
+   ],
+   "yaw_deg": 58,
+   "taille": [
+    2.6,
+    2.6,
+    27.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g102_0",
+   "position": [
+    111.55,
+    -0.5,
+    53.68
+   ],
+   "yaw_deg": 83,
+   "taille": [
+    5.6,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g102_1",
+   "position": [
+    111.55,
+    -0.5,
+    53.68
+   ],
+   "yaw_deg": 173,
+   "taille": [
+    5.6,
+    0.7,
+    2.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g102",
+   "position": [
+    111.55,
+    25.8,
+    53.68
+   ],
+   "yaw_deg": 58,
+   "taille": [
+    9.8,
+    9.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g103",
+   "position": [
+    -110.69,
+    -0.5,
+    26.46
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    2.9,
+    2.9,
+    24.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g103_0",
+   "position": [
+    -110.69,
+    -0.5,
+    26.46
+   ],
+   "yaw_deg": 76,
+   "taille": [
+    6.4,
+    0.8,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g103_1",
+   "position": [
+    -110.69,
+    -0.5,
+    26.46
+   ],
+   "yaw_deg": 166,
+   "taille": [
+    6.4,
+    0.8,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g103",
+   "position": [
+    -110.69,
+    22.2,
+    26.46
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    11.3,
+    11.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g104",
+   "position": [
+    -99.04,
+    -0.5,
+    -99.58
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    2.3,
+    2.3,
+    24.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g104_0",
+   "position": [
+    -99.04,
+    -0.5,
+    -99.58
+   ],
+   "yaw_deg": 82,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g104_1",
+   "position": [
+    -99.04,
+    -0.5,
+    -99.58
+   ],
+   "yaw_deg": 172,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g104",
+   "position": [
+    -99.04,
+    22.5,
+    -99.58
+   ],
+   "yaw_deg": 57,
+   "taille": [
+    8.7,
+    8.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g105",
+   "position": [
+    -110.66,
+    -0.5,
+    48.92
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    2.2,
+    2.2,
+    32.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g105_0",
+   "position": [
+    -110.66,
+    -0.5,
+    48.92
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    4.9,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g105_1",
+   "position": [
+    -110.66,
+    -0.5,
+    48.92
+   ],
+   "yaw_deg": 170,
+   "taille": [
+    4.9,
+    0.6,
+    2.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g105",
+   "position": [
+    -110.66,
+    30.4,
+    48.92
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    8.6,
+    8.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g106",
+   "position": [
+    -109.72,
+    -0.5,
+    71.29
+   ],
+   "yaw_deg": 89,
+   "taille": [
+    3.6,
+    3.6,
+    29.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g106_0",
+   "position": [
+    -109.72,
+    -0.5,
+    71.29
+   ],
+   "yaw_deg": 114,
+   "taille": [
+    7.8,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g106_1",
+   "position": [
+    -109.72,
+    -0.5,
+    71.29
+   ],
+   "yaw_deg": 204,
+   "taille": [
+    7.8,
+    0.9,
+    3.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g106",
+   "position": [
+    -109.72,
+    27.3,
+    71.29
+   ],
+   "yaw_deg": 89,
+   "taille": [
+    13.6,
+    13.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g107",
+   "position": [
+    -115.68,
+    -0.5,
+    4.95
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    1.9,
+    1.9,
+    27.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g107_0",
+   "position": [
+    -115.68,
+    -0.5,
+    4.95
+   ],
+   "yaw_deg": 76,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g107_1",
+   "position": [
+    -115.68,
+    -0.5,
+    4.95
+   ],
+   "yaw_deg": 166,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g107",
+   "position": [
+    -115.68,
+    25.7,
+    4.95
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    7.1,
+    7.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g108",
+   "position": [
+    83.92,
+    -0.5,
+    14.39
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    2.9,
+    2.9,
+    28.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g108_0",
+   "position": [
+    83.92,
+    -0.5,
+    14.39
+   ],
+   "yaw_deg": 81,
+   "taille": [
+    6.4,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g108_1",
+   "position": [
+    83.92,
+    -0.5,
+    14.39
+   ],
+   "yaw_deg": 171,
+   "taille": [
+    6.4,
+    0.7,
+    2.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g108",
+   "position": [
+    83.92,
+    26.3,
+    14.39
+   ],
+   "yaw_deg": 56,
+   "taille": [
+    11.2,
+    11.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g109",
+   "position": [
+    -15.13,
+    -0.5,
+    -120.8
+   ],
+   "yaw_deg": 39,
+   "taille": [
+    1.9,
+    1.9,
+    27.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g109_0",
+   "position": [
+    -15.13,
+    -0.5,
+    -120.8
+   ],
+   "yaw_deg": 64,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g109_1",
+   "position": [
+    -15.13,
+    -0.5,
+    -120.8
+   ],
+   "yaw_deg": 154,
+   "taille": [
+    4.1,
+    0.5,
+    1.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g109",
+   "position": [
+    -15.13,
+    25.2,
+    -120.8
+   ],
+   "yaw_deg": 39,
+   "taille": [
+    7.2,
+    7.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g110",
+   "position": [
+    105.57,
+    -0.5,
+    101.43
+   ],
+   "yaw_deg": 72,
+   "taille": [
+    3.2,
+    3.2,
+    28.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g110_0",
+   "position": [
+    105.57,
+    -0.5,
+    101.43
+   ],
+   "yaw_deg": 97,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g110_1",
+   "position": [
+    105.57,
+    -0.5,
+    101.43
+   ],
+   "yaw_deg": 187,
+   "taille": [
+    7.0,
+    0.8,
+    3.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g110",
+   "position": [
+    105.57,
+    26.8,
+    101.43
+   ],
+   "yaw_deg": 72,
+   "taille": [
+    12.2,
+    12.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g111",
+   "position": [
+    16.27,
+    -0.5,
+    73.78
+   ],
+   "yaw_deg": 42,
+   "taille": [
+    3.5,
+    3.5,
+    33.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g111_0",
+   "position": [
+    16.27,
+    -0.5,
+    73.78
+   ],
+   "yaw_deg": 67,
+   "taille": [
+    7.6,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g111_1",
+   "position": [
+    16.27,
+    -0.5,
+    73.78
+   ],
+   "yaw_deg": 157,
+   "taille": [
+    7.6,
+    0.9,
+    3.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g111",
+   "position": [
+    16.27,
+    31.0,
+    73.78
+   ],
+   "yaw_deg": 42,
+   "taille": [
+    13.3,
+    13.3,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g112",
+   "position": [
+    -33.64,
+    -0.5,
+    130.71
+   ],
+   "yaw_deg": 38,
+   "taille": [
+    3.1,
+    3.1,
+    34.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g112_0",
+   "position": [
+    -33.64,
+    -0.5,
+    130.71
+   ],
+   "yaw_deg": 63,
+   "taille": [
+    6.7,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g112_1",
+   "position": [
+    -33.64,
+    -0.5,
+    130.71
+   ],
+   "yaw_deg": 153,
+   "taille": [
+    6.7,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g112",
+   "position": [
+    -33.64,
+    32.4,
+    130.71
+   ],
+   "yaw_deg": 38,
+   "taille": [
+    11.7,
+    11.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g113",
+   "position": [
+    -142.21,
+    -0.5,
+    -82.43
+   ],
+   "yaw_deg": 27,
+   "taille": [
+    2.5,
+    2.5,
+    33.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g113_0",
+   "position": [
+    -142.21,
+    -0.5,
+    -82.43
+   ],
+   "yaw_deg": 52,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g113_1",
+   "position": [
+    -142.21,
+    -0.5,
+    -82.43
+   ],
+   "yaw_deg": 142,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g113",
+   "position": [
+    -142.21,
+    31.8,
+    -82.43
+   ],
+   "yaw_deg": 27,
+   "taille": [
+    9.4,
+    9.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g114",
+   "position": [
+    -123.39,
+    -0.5,
+    116.51
+   ],
+   "yaw_deg": 9,
+   "taille": [
+    3.0,
+    3.0,
+    23.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g114_0",
+   "position": [
+    -123.39,
+    -0.5,
+    116.51
+   ],
+   "yaw_deg": 34,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g114_1",
+   "position": [
+    -123.39,
+    -0.5,
+    116.51
+   ],
+   "yaw_deg": 124,
+   "taille": [
+    6.6,
+    0.8,
+    3.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g114",
+   "position": [
+    -123.39,
+    21.7,
+    116.51
+   ],
+   "yaw_deg": 9,
+   "taille": [
+    11.6,
+    11.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g115",
+   "position": [
+    33.86,
+    -0.5,
+    30.72
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    2.0,
+    2.0,
+    25.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g115_0",
+   "position": [
+    33.86,
+    -0.5,
+    30.72
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    4.5,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g115_1",
+   "position": [
+    33.86,
+    -0.5,
+    30.72
+   ],
+   "yaw_deg": 130,
+   "taille": [
+    4.5,
+    0.5,
+    2.0
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g115",
+   "position": [
+    33.86,
+    23.5,
+    30.72
+   ],
+   "yaw_deg": 15,
+   "taille": [
+    7.8,
+    7.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g116",
+   "position": [
+    -96.8,
+    -0.5,
+    -28.47
+   ],
+   "yaw_deg": 86,
+   "taille": [
+    3.1,
+    3.1,
+    22.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g116_0",
+   "position": [
+    -96.8,
+    -0.5,
+    -28.47
+   ],
+   "yaw_deg": 111,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g116_1",
+   "position": [
+    -96.8,
+    -0.5,
+    -28.47
+   ],
+   "yaw_deg": 201,
+   "taille": [
+    6.8,
+    0.8,
+    3.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g116",
+   "position": [
+    -96.8,
+    20.5,
+    -28.47
+   ],
+   "yaw_deg": 86,
+   "taille": [
+    11.9,
+    11.9,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g117",
+   "position": [
+    70.65,
+    -0.5,
+    -52.2
+   ],
+   "yaw_deg": 50,
+   "taille": [
+    2.5,
+    2.5,
+    27.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g117_0",
+   "position": [
+    70.65,
+    -0.5,
+    -52.2
+   ],
+   "yaw_deg": 75,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g117_1",
+   "position": [
+    70.65,
+    -0.5,
+    -52.2
+   ],
+   "yaw_deg": 165,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g117",
+   "position": [
+    70.65,
+    25.8,
+    -52.2
+   ],
+   "yaw_deg": 50,
+   "taille": [
+    9.5,
+    9.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g118",
+   "position": [
+    4.42,
+    -0.5,
+    72.86
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    2.3,
+    2.3,
+    26.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g118_0",
+   "position": [
+    4.42,
+    -0.5,
+    72.86
+   ],
+   "yaw_deg": 41,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g118_1",
+   "position": [
+    4.42,
+    -0.5,
+    72.86
+   ],
+   "yaw_deg": 131,
+   "taille": [
+    5.0,
+    0.6,
+    2.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g118",
+   "position": [
+    4.42,
+    24.3,
+    72.86
+   ],
+   "yaw_deg": 16,
+   "taille": [
+    8.8,
+    8.8,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g119",
+   "position": [
+    11.83,
+    -0.5,
+    -50.75
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    1.8,
+    1.8,
+    22.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g119_0",
+   "position": [
+    11.83,
+    -0.5,
+    -50.75
+   ],
+   "yaw_deg": 105,
+   "taille": [
+    4.0,
+    0.5,
+    1.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g119_1",
+   "position": [
+    11.83,
+    -0.5,
+    -50.75
+   ],
+   "yaw_deg": 195,
+   "taille": [
+    4.0,
+    0.5,
+    1.8
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g119",
+   "position": [
+    11.83,
+    20.3,
+    -50.75
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    7.0,
+    7.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g120",
+   "position": [
+    77.56,
+    -0.5,
+    -135.05
+   ],
+   "yaw_deg": 54,
+   "taille": [
+    2.5,
+    2.5,
+    30.6
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g120_0",
+   "position": [
+    77.56,
+    -0.5,
+    -135.05
+   ],
+   "yaw_deg": 79,
+   "taille": [
+    5.5,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g120_1",
+   "position": [
+    77.56,
+    -0.5,
+    -135.05
+   ],
+   "yaw_deg": 169,
+   "taille": [
+    5.5,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g120",
+   "position": [
+    77.56,
+    28.6,
+    -135.05
+   ],
+   "yaw_deg": 54,
+   "taille": [
+    9.7,
+    9.7,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g121",
+   "position": [
+    73.56,
+    -0.5,
+    -71.33
+   ],
+   "yaw_deg": 23,
+   "taille": [
+    2.5,
+    2.5,
+    31.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g121_0",
+   "position": [
+    73.56,
+    -0.5,
+    -71.33
+   ],
+   "yaw_deg": 48,
+   "taille": [
+    5.5,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g121_1",
+   "position": [
+    73.56,
+    -0.5,
+    -71.33
+   ],
+   "yaw_deg": 138,
+   "taille": [
+    5.5,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g121",
+   "position": [
+    73.56,
+    29.7,
+    -71.33
+   ],
+   "yaw_deg": 23,
+   "taille": [
+    9.6,
+    9.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g122",
+   "position": [
+    36.98,
+    -0.5,
+    78.08
+   ],
+   "yaw_deg": 7,
+   "taille": [
+    2.1,
+    2.1,
+    27.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g122_0",
+   "position": [
+    36.98,
+    -0.5,
+    78.08
+   ],
+   "yaw_deg": 32,
+   "taille": [
+    4.6,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g122_1",
+   "position": [
+    36.98,
+    -0.5,
+    78.08
+   ],
+   "yaw_deg": 122,
+   "taille": [
+    4.6,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g122",
+   "position": [
+    36.98,
+    25.2,
+    78.08
+   ],
+   "yaw_deg": 7,
+   "taille": [
+    8.0,
+    8.0,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g123",
+   "position": [
+    26.52,
+    -0.5,
+    -93.59
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    2.5,
+    2.5,
+    33.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g123_0",
+   "position": [
+    26.52,
+    -0.5,
+    -93.59
+   ],
+   "yaw_deg": 96,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g123_1",
+   "position": [
+    26.52,
+    -0.5,
+    -93.59
+   ],
+   "yaw_deg": 186,
+   "taille": [
+    5.4,
+    0.6,
+    2.5
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g123",
+   "position": [
+    26.52,
+    31.5,
+    -93.59
+   ],
+   "yaw_deg": 71,
+   "taille": [
+    9.5,
+    9.5,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g124",
+   "position": [
+    142.46,
+    -0.5,
+    -92.59
+   ],
+   "yaw_deg": 69,
+   "taille": [
+    3.3,
+    3.3,
+    29.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g124_0",
+   "position": [
+    142.46,
+    -0.5,
+    -92.59
+   ],
+   "yaw_deg": 94,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g124_1",
+   "position": [
+    142.46,
+    -0.5,
+    -92.59
+   ],
+   "yaw_deg": 184,
+   "taille": [
+    7.2,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g124",
+   "position": [
+    142.46,
+    27.4,
+    -92.59
+   ],
+   "yaw_deg": 69,
+   "taille": [
+    12.6,
+    12.6,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g125",
+   "position": [
+    -50.99,
+    -0.5,
+    -27.06
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    2.1,
+    2.1,
+    25.2
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g125_0",
+   "position": [
+    -50.99,
+    -0.5,
+    -27.06
+   ],
+   "yaw_deg": 76,
+   "taille": [
+    4.7,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g125_1",
+   "position": [
+    -50.99,
+    -0.5,
+    -27.06
+   ],
+   "yaw_deg": 166,
+   "taille": [
+    4.7,
+    0.5,
+    2.1
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g125",
+   "position": [
+    -50.99,
+    23.2,
+    -27.06
+   ],
+   "yaw_deg": 51,
+   "taille": [
+    8.2,
+    8.2,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g126",
+   "position": [
+    -22.29,
+    -0.5,
+    137.56
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    3.7,
+    3.7,
+    32.9
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g126_0",
+   "position": [
+    -22.29,
+    -0.5,
+    137.56
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    8.1,
+    0.9,
+    3.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g126_1",
+   "position": [
+    -22.29,
+    -0.5,
+    137.56
+   ],
+   "yaw_deg": 170,
+   "taille": [
+    8.1,
+    0.9,
+    3.7
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g126",
+   "position": [
+    -22.29,
+    30.9,
+    137.56
+   ],
+   "yaw_deg": 55,
+   "taille": [
+    14.1,
+    14.1,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  },
+  {
+   "id": "tronc_g127",
+   "position": [
+    122.25,
+    -0.5,
+    131.5
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    3.3,
+    3.3,
+    32.4
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g127_0",
+   "position": [
+    122.25,
+    -0.5,
+    131.5
+   ],
+   "yaw_deg": 85,
+   "taille": [
+    7.1,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "racine_g127_1",
+   "position": [
+    122.25,
+    -0.5,
+    131.5
+   ],
+   "yaw_deg": 175,
+   "taille": [
+    7.1,
+    0.8,
+    3.3
+   ],
+   "couleur": "6a5846",
+   "solide": true
+  },
+  {
+   "id": "cime_g127",
+   "position": [
+    122.25,
+    30.4,
+    131.5
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    12.4,
+    12.4,
+    3.0
+   ],
+   "couleur": "4d6a2c",
+   "solide": false
+  }
+ ],
+ "hangings": [],
+ "zones": [],
+ "torches": []
+}

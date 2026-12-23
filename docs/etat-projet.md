@@ -31,6 +31,9 @@ aux crânes (`tools/region/ajuste_coiffes.py` : turban et bandeaux couvraient le
 mèches par `discard` : ALPHA_SCISSOR perdait le soleil près d'une lampe ; `ekondo_leaves` et `banner_sway` l'utilisent encore, à
 vérifier) ; **carte graphique** : le sol de la région ne lit que les matières visibles, image entière -25 à -31 % en rendu logiciel,
 même image, à mesurer sur S24. Question à Kevin : mode « économie » à 30 images/s ? prochaine région ?
+**Vitrine fusionnée dans `main`** (PR 419, 23/12). **Chapitre 8, Forêt des Racines, lot 1** (branche `claude/region-foret`) : région continue
+`foret_region` en volumes gris, bot de bout en bout, image d'ambiance Blender ; plan des lots dans `docs/tech/region.md`. Questions à
+Kevin : la direction visuelle ; la sève qui faiblit tant que la source est barrée ; les Racines-chemins comme raccourcis.
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
