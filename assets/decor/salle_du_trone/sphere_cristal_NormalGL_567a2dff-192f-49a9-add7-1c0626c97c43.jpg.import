@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3gthr0l3aodh"
-path.s3tc="res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.s3tc.ctex"
-path.etc2="res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.etc2.ctex"
+uid="uid://cen8xpe8cle5t"
+path.s3tc="res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-5eb6c4a722b47322e3d8336cb0239610.s3tc.ctex"
+path.etc2="res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-5eb6c4a722b47322e3d8336cb0239610.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "798a169ae8d53ecf465ab2aa2b27a6ab"
+"md5": "b6d897b278a33959f180b0da91b68573"
 }
 
 [deps]
 
-source_file="res://assets/decor/salle_du_trone/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png"
-dest_files=["res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.s3tc.ctex", "res://.godot/imported/trone_lions_NormalGL_e8605405-df03-4121-a273-aa24ab902f24.png-45601073e9fe972b0f03605565f005f3.etc2.ctex"]
+source_file="res://assets/decor/salle_du_trone/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.jpg"
+dest_files=["res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-5eb6c4a722b47322e3d8336cb0239610.s3tc.ctex", "res://.godot/imported/sphere_cristal_NormalGL_567a2dff-192f-49a9-add7-1c0626c97c43.jpg-5eb6c4a722b47322e3d8336cb0239610.etc2.ctex"]
 
 [params]
 

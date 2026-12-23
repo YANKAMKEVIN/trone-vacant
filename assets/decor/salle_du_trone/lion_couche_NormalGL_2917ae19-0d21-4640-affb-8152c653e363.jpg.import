@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3mebctuoivc6"
-path.s3tc="res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.png-c541751649197dc8e257cc3159d798c6.s3tc.ctex"
-path.etc2="res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.png-c541751649197dc8e257cc3159d798c6.etc2.ctex"
+uid="uid://ceetgi285aibw"
+path.s3tc="res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.jpg-08d97f52308cc69b048326cb167936e3.s3tc.ctex"
+path.etc2="res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.jpg-08d97f52308cc69b048326cb167936e3.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "f1fcddce0a8c68357d896cfe78f95e69"
+"md5": "dd7d43ae53edf2297defec59b2196e0e"
 }
 
 [deps]
 
-source_file="res://assets/decor/salle_du_trone/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.png"
-dest_files=["res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.png-c541751649197dc8e257cc3159d798c6.s3tc.ctex", "res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.png-c541751649197dc8e257cc3159d798c6.etc2.ctex"]
+source_file="res://assets/decor/salle_du_trone/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.jpg"
+dest_files=["res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.jpg-08d97f52308cc69b048326cb167936e3.s3tc.ctex", "res://.godot/imported/lion_couche_NormalGL_2917ae19-0d21-4640-affb-8152c653e363.jpg-08d97f52308cc69b048326cb167936e3.etc2.ctex"]
 
 [params]
 

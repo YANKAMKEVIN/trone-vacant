@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvvaf27lomxuf"
-path.s3tc="res://.godot/imported/vase_NormalGL_b1de7592-5fa6-404e-ae01-06a406479d54.png-417c581dc76e3bd134ebf70418afef70.s3tc.ctex"
-path.etc2="res://.godot/imported/vase_NormalGL_b1de7592-5fa6-404e-ae01-06a406479d54.png-417c581dc76e3bd134ebf70418afef70.etc2.ctex"
+uid="uid://cb23blu4vsaux"
+path.s3tc="res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-4bb8dc5f87d9a587db19af9cda50524f.s3tc.ctex"
+path.etc2="res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-4bb8dc5f87d9a587db19af9cda50524f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "c69336a7c820a0fe896563d563c50954"
+"md5": "8e413d7a5619dc2adf79a88883781619"
 }
 
 [deps]
 
-source_file="res://assets/decor/salle_du_trone/vase_NormalGL_b1de7592-5fa6-404e-ae01-06a406479d54.png"
-dest_files=["res://.godot/imported/vase_NormalGL_b1de7592-5fa6-404e-ae01-06a406479d54.png-417c581dc76e3bd134ebf70418afef70.s3tc.ctex", "res://.godot/imported/vase_NormalGL_b1de7592-5fa6-404e-ae01-06a406479d54.png-417c581dc76e3bd134ebf70418afef70.etc2.ctex"]
+source_file="res://assets/decor/salle_du_trone/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg"
+dest_files=["res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-4bb8dc5f87d9a587db19af9cda50524f.s3tc.ctex", "res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.jpg-4bb8dc5f87d9a587db19af9cda50524f.etc2.ctex"]
 
 [params]
 

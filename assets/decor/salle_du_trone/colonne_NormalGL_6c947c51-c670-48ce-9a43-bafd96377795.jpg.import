@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dosmln45ewkqf"
-path.s3tc="res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.png-d6fdcd5c2343d2db0e5926fd384f38ae.s3tc.ctex"
-path.etc2="res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.png-d6fdcd5c2343d2db0e5926fd384f38ae.etc2.ctex"
+uid="uid://b7o17egavkiin"
+path.s3tc="res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.jpg-8fab3f12059059c3dd083469678af4c6.s3tc.ctex"
+path.etc2="res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.jpg-8fab3f12059059c3dd083469678af4c6.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "1d0adf9e5f3b53c768a7816fd3fa0844"
+"md5": "e948c5b8cf0efc9de9eedb313183fac9"
 }
 
 [deps]
 
-source_file="res://assets/decor/salle_du_trone/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.png"
-dest_files=["res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.png-d6fdcd5c2343d2db0e5926fd384f38ae.s3tc.ctex", "res://.godot/imported/brasero_NormalGL_fbd15111-f5ab-4d40-acd2-7a2174a70db5.png-d6fdcd5c2343d2db0e5926fd384f38ae.etc2.ctex"]
+source_file="res://assets/decor/salle_du_trone/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.jpg"
+dest_files=["res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.jpg-8fab3f12059059c3dd083469678af4c6.s3tc.ctex", "res://.godot/imported/colonne_NormalGL_6c947c51-c670-48ce-9a43-bafd96377795.jpg-8fab3f12059059c3dd083469678af4c6.etc2.ctex"]
 
 [params]
 
