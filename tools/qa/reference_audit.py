@@ -13,7 +13,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 REGION_ROUTES = ("chapitre5_region", "chapitre5_region_vent", "chapitre5_kelenga",
-                 "chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier")
+                 "chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier", "chapitre5_assiatou")
 ROUTES = REGION_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
           "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
 ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script")

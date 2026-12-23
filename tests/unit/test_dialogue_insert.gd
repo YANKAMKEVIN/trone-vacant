@@ -129,3 +129,14 @@ func test_tribute_stacks_are_large_enough_to_read_without_blocking_the_aisle() -
 		assert_gt(stack.position.x - size.x / 2.0, 4.0, "allée centrale et chemin du bot dégagés")
 		assert_lte(stack.find_children("*", "MeshInstance3D", true, false).size(), 2,
 			"toile et détails regroupés, sans nœud de rendu par sac")
+
+
+func test_closeups_leave_the_mouth_above_the_dialogue_panel() -> void:
+	var face := Vector3(0, 1.65, 0)
+	var shot := DialogueFrame.frame("gros_plan", face, Vector3(0, 1.65, 2), 1.0, settings.plans)
+	var mouth := face - Vector3.UP * 0.16
+	var chin := face - Vector3.UP * 0.24
+	for point in [mouth, chin]:
+		var h := DialogueFrame.screen_height(shot.oeil, shot.vise, float(shot.fov), point)
+		assert_gt(h, -0.42, "la bouche et le menton restent au-dessus de la bande basse")
+	assert_gt((shot.oeil as Vector3).distance_to(face), 1.1, "le gros plan laisse respirer le visage")

@@ -1,0 +1,30 @@
+{
+  "_doc": "État construit pour contrôler les portraits de l’échange avec Assiatou, après le convoi. Ne remplace pas le parcours initial.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        {
+          "position": [
+            9.9,
+            -7
+          ],
+          "attendre": 1.5
+        }
+      ],
+      "agir": [
+        "assiatou"
+      ],
+      "attendre_voyage": false,
+      "run": true,
+      "arrive_radius": 0.5,
+      "timeout_s": 180,
+      "stuck_s": 6
+    }
+  ],
+  "timeout_s": 240,
+  "expect_flags": [
+    "recit.ch5_02_assiatou",
+    "ch5.etape=kelenga"
+  ]
+}

@@ -86,3 +86,11 @@ Vérification : 28 tests / 204 assertions, tous réussis. Le bot ciblé traverse
 ## Lecture des deux pistes et difficulté de l'épreuve
 
 Une réplique de route propre à la région signale explicitement les deux directions tant qu'aucune piste n'est résolue ; elle n'annonce pas un ordre libre dans les anciens lieux 2D. L'échantillon initial de 100 simulations donnait 64 % de victoires à l'épreuve des falaises, mais 500 graines donnent 71,4 % (cible 70–95 %), 48,9 tours globaux. Aucun ajustement de dégâts n'est déduit du petit échantillon initial. Ces simulations ne disent pas si l'apprentissage du Vent est réussi pour un joueur.
+
+## Relecture de l'arrivée corrigée
+
+Audit natif `51422084234`, commit **91b220fc** : réussi, **41 captures**, 691,87 secondes réelles, aucune erreur retenue par le banc. Assiatou fait face à Kamé et la tête ne prend plus les plages bleues de la tenue ; les mains de Kamé sont revenues au repos. Les sacs du convoi ont une teinte chaude, distincte du métal des roues. Le sol conserve encore beaucoup de détail : le travail de hiérarchie visuelle n'est pas achevé.
+
+La revue montre un autre défaut : bouche/menton parfois masqués par le panneau en gros plan. Distance de ces plans passée de 0,95 à 1,20 m et visage remonté dans l'image (cadrage 0,12 → 0,35). Les plans rapprochés et larges restent identiques. Vérification des caméras, inserts et dialogues : **34 tests / 148 assertions**, réussis, avec contrôle du menton et de la bouche au-dessus de la bande basse. Le rendu suivant doit confirmer ce résultat dans les portraits réels.
+
+Passage élargi avant ce dernier cadrage : **120 tests / 6342 assertions**, tous réussis ; puis 19 tests / 156 assertions pour la présence et la disparition de la garde de l'escalier. Contrôles de données, traductions, budgets, taille et personnages réussis. Les avertissements de fermeture sont suivis séparément du résultat fonctionnel.
