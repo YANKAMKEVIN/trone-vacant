@@ -8,7 +8,7 @@
     },
     {
       "dit": "kame",
-      "texte": "(Au sommet, la rafale le plaque contre la roche. Puis il comprend : on ne lutte pas contre le vent. On part avec lui.)",
+      "texte": "La rafale revient toujours du même côté. Si je cesse de la retenir…",
       "humeur": "surprise"
     },
     {
@@ -20,17 +20,28 @@
       "cinematique": false
     },
     {
-      "evenement": "combat",
-      "groupe": "falaises"
-    },
-    {
       "pose": {
         "deblocage.vent": true
       }
     },
     {
+      "dit": "kame",
+      "texte": "Je le sens. Dans la lance, jusque dans mes appuis.",
+      "humeur": "surprise"
+    },
+    {
+      "dit": "tiemoko",
+      "texte": "Accompagne la rafale. Ta lance portera plus loin que ton bras.",
+      "humeur": "solennel",
+      "interlocuteur": "kame"
+    },
+    {
       "notification": "Kamé apprend l'imprégnation Vent",
       "ton": "progres"
+    },
+    {
+      "evenement": "combat",
+      "groupe": "falaises"
     },
     {
       "aller": "camp_reste",
