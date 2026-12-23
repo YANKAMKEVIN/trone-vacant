@@ -11,6 +11,9 @@ const EASE: float = 7.0
 ## Images entre deux coups d'œil à la distance de la caméra.
 const LOOK: int = 12
 
+## Un œil hors du visage : la peinture n'en a pas de lisible, rien n'y bouge.
+const NOWHERE: Array = [9.0, 9.01, 9.0, 0.001]
+
 static var _data: Dictionary = {}
 
 ## Vrai tant que ses mots s'écrivent.
@@ -57,10 +60,13 @@ static func attach(model: Node, path: String) -> FaceLife:
 	if material == null:
 		return null
 	material.set_shader_parameter("visage_vivant", 2.0 if flat else 1.0)
-	material.set_shader_parameter("oeil_g", _vec(marks.oeil_g))
-	material.set_shader_parameter("oeil_d", _vec(marks.oeil_d))
+	material.set_shader_parameter("oeil_g", _vec(marks.get("oeil_g", NOWHERE)))
+	material.set_shader_parameter("oeil_d", _vec(marks.get("oeil_d", NOWHERE)))
 	material.set_shader_parameter("bouche", _vec(marks.bouche))
-	material.set_shader_parameter("sourcils_v", Vector2(marks.sourcils[0], marks.sourcils[1]))
+	if marks.has("paupiere"):
+		material.set_shader_parameter("paupiere_peau", Color(str(marks.paupiere)))
+	var brows: Array = marks.get("sourcils", [8.0, 8.0])
+	material.set_shader_parameter("sourcils_v", Vector2(brows[0], brows[1]))
 	var life := FaceLife.new()
 	life.name = NODE_NAME
 	life.mesh = face
@@ -105,7 +111,8 @@ func head_space() -> Transform3D:
 func _follow_head() -> void:
 	if not _near:
 		return
-	var t := head_space()
+	# Depuis le maillage, pas depuis le monde : une ruée ne décale pas le visage d'une image.
+	var t := head_space() * mesh.global_transform
 	for row in 3:
 		var line := Vector4(t.basis.x[row], t.basis.y[row], t.basis.z[row], t.origin[row])
 		mesh.set_instance_shader_parameter(["tete_x", "tete_y", "tete_z"][row], line)

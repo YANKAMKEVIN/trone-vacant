@@ -226,3 +226,32 @@ func test_winged_bodies_flap_and_dive() -> void:
 		body.player.advance(0.5)
 		assert_lt(_bone_point(body, "aile_racine").z, before.z - 0.05, id + " : le piqué part en avant")
 	assert_gt(seen, 0, "au moins un ailé déclaré")
+
+
+## Bonnet du berger étiré en pointe (23/12) : le rig avait accroché un bout de coiffe au bras.
+func test_nothing_on_the_skull_hangs_from_an_arm() -> void:
+	var models := DataFile.load_dict(CharacterModel.PATH)
+	var seen := {}
+	for id: String in models:
+		if not models[id] is Dictionary or not str(models[id].get("squelette", "mixamo")) == "mixamo" or seen.has(models[id].get("model")):
+			continue
+		seen[models[id].model] = true
+		var body := CharacterModel.create(id)
+		add_child_autofree(body)
+		var head := body.skeleton.get_bone_global_rest(DialoguePose.bone_of(body.skeleton, "Head")).origin
+		for mesh: MeshInstance3D in body.model.find_children("*", "MeshInstance3D", true, false):
+			if mesh.skin == null or not mesh.mesh is ArrayMesh:
+				continue
+			var arrays := mesh.mesh.surface_get_arrays(0)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			var per := bones.size() / maxi(1, points.size())
+			var lost := 0
+			for v in points.size():
+				if points[v].y < head.y + 0.07 or Vector2(points[v].x - head.x, points[v].z - head.z).length() > 0.3:
+					continue
+				for k in per:
+					if weights[v * per + k] > 0.3 and str(mesh.skin.get_bind_name(bones[v * per + k])).contains("Arm"):
+						lost += 1
+			assert_eq(lost, 0, id + " : points du crâne tenus par un bras")

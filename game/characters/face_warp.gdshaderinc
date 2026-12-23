@@ -8,13 +8,15 @@ uniform float visage_vivant = 0.0;
 uniform vec4 oeil_g = vec4(0.42, 0.46, 0.5, 0.02);  // coin gauche, coin droit, milieu (v), demi-ouverture
 uniform vec4 oeil_d = vec4(0.54, 0.58, 0.5, 0.02);
 uniform vec2 sourcils_v = vec2(0.45, 0.45);
+// Mode 2 : peau des paupières (tools/assets/visage/paupieres.py), posée au lieu d'être étirée.
+uniform vec3 paupiere_peau : source_color = vec3(0.4, 0.22, 0.14);
 uniform vec4 bouche = vec4(0.5, 0.05, 0.7, 0.03);   // milieu (u), demi-largeur, ligne des lèvres (v), demi-hauteur
 // x : paupières (0 ouvertes, 1 closes), y : sourcils (-1 à 1), z : colère (0 à 1), w : bouche ouverte (0 à 1).
 instance uniform vec4 mimique = vec4(0.0);
 instance uniform float sourire = 0.0;
 // Où vont les iris, en part de l'œil : x vers la gauche du personnage, y vers le bas.
 instance uniform vec2 regard = vec2(0.0);
-// Mode 2 : du monde vers la tête au repos (trois lignes d'une matrice).
+// Mode 2 : du maillage vers la tête au repos (trois lignes d'une matrice).
 instance uniform vec4 tete_x = vec4(0.0);
 instance uniform vec4 tete_y = vec4(0.0);
 instance uniform vec4 tete_z = vec4(0.0);
@@ -66,6 +68,23 @@ vec2 iris(vec2 uv, vec4 oeil) {
 	return uv - regard * vec2(wide, oeil.w) * (1.0 - x * x) * inside;
 }
 
+// Mode 2 : part de paupière posée sur l'œil (0 à 1), plus de 1 : la ligne sombre des cils.
+float voile(vec2 uv, vec4 oeil) {
+	float x = (uv.x - (oeil.x + oeil.y) * 0.5) / ((oeil.y - oeil.x) * 0.5);
+	if (abs(x) >= 1.0 || mimique.x <= 0.001) {
+		return 0.0;
+	}
+	float open = oeil.w * 1.12 * sqrt(1.0 - x * x);
+	float shut = oeil.z + open * 0.5;
+	float lid = mix(oeil.z - open, shut, mimique.x);
+	float under = mix(oeil.z + open, shut, mimique.x);
+	float soft = oeil.w * 0.16;
+	float over = smoothstep(oeil.z - open - soft, oeil.z - open + soft, uv.y) * (1.0 - smoothstep(lid - soft * 0.5, lid + soft * 0.5, uv.y));
+	float below = smoothstep(under - soft * 0.5, under + soft * 0.5, uv.y) * (1.0 - smoothstep(oeil.z + open - soft, oeil.z + open + soft, uv.y));
+	float lash = (1.0 - smoothstep(0.0, soft * 1.3, abs(uv.y - lid))) * smoothstep(0.0, 0.25, mimique.x);
+	return min(over + below, 1.0) + lash;
+}
+
 vec2 levres(vec2 uv, out float trou) {
 	trou = 0.0;
 	float x = (uv.x - bouche.x) / bouche.y;
@@ -102,8 +121,10 @@ vec2 levres(vec2 uv, out float trou) {
 vec2 visage(vec2 uv, out float trou) {
 	uv = sourcil(uv, oeil_g, sourcils_v.x, 1.0);
 	uv = sourcil(uv, oeil_d, sourcils_v.y, -1.0);
-	uv = paupiere(uv, oeil_g, sourcils_v.x);
-	uv = paupiere(uv, oeil_d, sourcils_v.y);
+	if (visage_vivant < 1.5) {
+		uv = paupiere(uv, oeil_g, sourcils_v.x);
+		uv = paupiere(uv, oeil_d, sourcils_v.y);
+	}
 	uv = iris(uv, oeil_g);
 	uv = iris(uv, oeil_d);
 	return levres(uv, trou);
@@ -111,9 +132,10 @@ vec2 visage(vec2 uv, out float trou) {
 
 // Mode 2 : le même mouvement calculé à plat devant la tête, reporté dans la carte UV du corps par la pente
 // de cette carte sous le pixel. Les glissements sont courts : ils restent dans leur morceau de peinture.
-vec2 visage_projete(vec2 uv, vec3 monde, out float trou) {
+vec2 visage_projete(vec2 uv, vec3 corps, out float trou, out float lid) {
 	trou = 0.0;
-	vec4 at = vec4(monde, 1.0);
+	lid = 0.0;
+	vec4 at = vec4(corps, 1.0);
 	vec2 flat_ = vec2(dot(tete_x, at), -dot(tete_y, at));
 	vec2 fx = dFdx(flat_);
 	vec2 fy = dFdy(flat_);
@@ -123,6 +145,7 @@ vec2 visage_projete(vec2 uv, vec3 monde, out float trou) {
 	if (dot(tete_z, at) < 0.03 || abs(det) < 1e-12) {
 		return uv;
 	}
+	lid = voile(flat_, oeil_g) + voile(flat_, oeil_d);
 	vec2 move = visage(flat_, trou) - flat_;
 	return uv + (ux * (move.x * fy.y - move.y * fy.x) + uy * (fx.x * move.y - fx.y * move.x)) / det;
 }

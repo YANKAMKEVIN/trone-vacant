@@ -68,6 +68,7 @@ varying float v_cheveux;
 varying float v_metal;
 varying float v_cuir;
 varying vec3 v_monde;
+varying vec3 v_corps;  // repère du maillage, après l'animation
 
 // Teinte, saturation, valeur d'une couleur (x : 0..1).
 vec3 teinte_sv(vec3 c) {
@@ -101,15 +102,17 @@ float bruit(vec2 p) {
 }
 
 void vertex() {
+	v_corps = VERTEX;
 	v_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
 	vec2 lu = UV;
 	float trou = 0.0;
+	float lid = 0.0;
 #ifndef CARTES
 	if (visage_vivant > 1.5) {
-		lu = visage_projete(UV, v_monde, trou);
+		lu = visage_projete(UV, v_corps, trou, lid);
 	} else if (visage_vivant > 0.5) {
 		lu = visage(UV, trou);
 	}
@@ -122,6 +125,12 @@ void fragment() {
 		vec2 pente_y = dFdy(UV);
 		base = textureGrad(albedo_texture, lu, pente_x, pente_y).rgb;
 		masque = textureGrad(masque_peau, lu, pente_x, pente_y).rg;
+#ifndef CARTES
+		if (lid > 0.001) {
+			base = mix(mix(base, paupiere_peau, min(lid, 1.0)), paupiere_peau * 0.22, clamp(lid - 1.0, 0.0, 1.0) * 0.8);
+			masque = mix(masque, vec2(1.0, 0.0), min(lid, 1.0));
+		}
+#endif
 	} else {
 		base = texture(albedo_texture, UV).rgb;
 		masque = texture(masque_peau, UV).rg;

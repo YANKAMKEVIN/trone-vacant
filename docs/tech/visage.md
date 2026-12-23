@@ -115,8 +115,18 @@ matériau des peaux, coupé quand `visage_vivant` vaut 0). [FaceLife] règle deu
 `data/personnages/mimiques.json` ; la bouche suit les mots qui s'écrivent ([DialogueStaging]).
 **Nouveau visage HD** : relever ses repères sur la texture `Visage` (test `test_face_life.gd`).
 **Regard** : les iris glissent vers l'interlocuteur (`FaceLife.look`), avec de petites saccades.
-**Corps d'un seul tenant** (`"projete": true`, essai sur le corps de Kouassi : Kouassi, Massamba, chef déserteur, vétéran) :
-la peinture du visage est en morceaux dans l'atlas, donc les repères sont donnés en mètres autour de l'os de la tête, et le
-glissement est reporté dans la carte UV par ses pentes (`visage_projete`). Aucun fichier ajouté. Relever les repères : rendu
-de face, squelette au repos. À étendre aux autres corps après accord de Kevin.
+**Corps d'un seul tenant** (`"projete": true`) : la peinture du visage est en morceaux dans l'atlas, donc les repères sont
+donnés en mètres autour de l'os de la tête, et le glissement est reporté dans la carte UV par ses pentes (`visage_projete`).
+Aucun fichier ajouté. Relever les repères : rendu de face, squelette au repos. Essai sur le corps de Kouassi approuvé sur
+capture par Kevin (23/12), puis étendu à 27 corps (leurs variantes de tenue en profitent) :
+- 17 complets (yeux, sourcils, bouche, regard) : garde, porte-brandon et capitaine d'Essomba, Seydou, Modou, Akissi, Bakary,
+  Mariam, Awa, Yao, Koffi, berger, marchand, Kamé, Alma, Nalé, Fatou ;
+- 10 à la bouche seule, yeux peints fermés ou flous : archer, élève, frère Tamo, collecteur, Coumba, Nanga, Ndèye, chasseur au
+  bouclier, Kalla, Tano. Leur peinture est à refaire (génération payante, à chiffrer) ;
+- sans mimique, visage illisible : chasseur aux pièges, Tchakounté, colosse de fer.
+
+**Paupières** : la peau n'est plus étirée sur l'œil, une paupière de couleur unie le couvre (`paupiere`, calculée par
+`tools/assets/visage/paupieres.py`).
+**Défauts trouvés au passage** : points du crâne accrochés à un bras (`tools/assets/tete_au_bras.py`, bonnet du berger) ; teinte de
+tenue qui débordait sur cheveux, barbe et lèvres (`tools/assets/tenue_tete.py`, à passer après `tenue.py`).
 Limite : la silhouette ne bouge pas (pas de mâchoire qui descend de profil).

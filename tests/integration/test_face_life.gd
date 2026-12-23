@@ -30,6 +30,19 @@ func test_every_hd_face_has_sane_marks() -> void:
 	assert_gte(seen, 14)
 
 
+func test_projected_marks_stay_on_the_face() -> void:
+	for id: String in FaceLife.data().visages:
+		var marks: Dictionary = FaceLife.data().visages[id]
+		assert_true(ResourceLoader.exists("res://assets/personnages/%s/%s.glb" % [id, id]), id)
+		if not marks.get("projete", false):
+			continue
+		assert_between(float(marks.bouche[2]), -0.1, 0.01, id + " : bouche près de l'os de la tête")
+		if marks.has("oeil_g"):
+			assert_lt(float(marks.oeil_g[2]), float(marks.bouche[2]) - 0.02, id + " : yeux au-dessus de la bouche")
+			assert_lt(float(marks.sourcils[0]), float(marks.oeil_g[2]) - 0.005, id)
+			assert_lt(float(marks.oeil_g[1]), float(marks.oeil_d[0]), id)
+
+
 func test_moods_match_the_staging() -> void:
 	for mood: String in DialogueCut.shared().humeurs:
 		assert_true((FaceLife.data().humeurs as Dictionary).has(mood), mood)
@@ -76,7 +89,7 @@ func test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it() -> void:
 
 
 func test_bodies_without_an_hd_face_keep_their_look() -> void:
-	var body := CharacterModel.create("bakary")
+	var body := CharacterModel.create("tchakounte")
 	add_child_autofree(body)
 	assert_null(FaceLife.of(body))
 
