@@ -109,7 +109,7 @@ func head_space() -> Transform3D:
 
 
 func _follow_head() -> void:
-	if not _near:
+	if not _near or not mesh.is_inside_tree():
 		return
 	# Depuis le maillage, pas depuis le monde : une ruée ne décale pas le visage d'une image.
 	var t := head_space() * mesh.global_transform

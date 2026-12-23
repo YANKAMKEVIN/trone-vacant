@@ -141,3 +141,15 @@ func test_headgear_rests_on_the_skull_above_the_eyes() -> void:
 						if at.z < eyes.z - 0.05 and absf(at.x) < 0.04:
 							lowest = minf(lowest, at.y)
 		assert_between(lowest, eyes.y + 0.008, eyes.y + 0.09, id + " : devant, au-dessus des yeux")
+
+
+## Entraînement relancé (23/12) : le corps retiré de la scène reçoit encore une mise à jour de son squelette.
+func test_a_body_taken_off_the_scene_asks_nothing_of_the_world() -> void:
+	var body := CharacterModel.create("berger")
+	add_child(body)
+	var life := FaceLife.of(body)
+	life._near = true
+	remove_child(body)
+	life.skeleton.skeleton_updated.emit()
+	assert_engine_error_count(0)
+	body.free()
