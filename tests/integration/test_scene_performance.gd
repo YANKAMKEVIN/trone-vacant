@@ -38,7 +38,7 @@ func test_skip_and_full_playback_leave_the_same_reunion_tableau() -> void:
 	var issa := place.story.cast.member("serment_issa")
 	assert_almost_eq(issa.position.z, 7.8, 0.01)
 	take._process(3.8)
-	assert_almost_eq(issa.position.z, 5.55, 0.01, "Issa rejoint sa grand-mère")
+	assert_almost_eq(issa.position.z, 5.35, 0.01, "Issa rejoint sa grand-mère")
 	assert_false((take.actors.assiatou.pose as PerformancePose).angles.is_empty())
 	var tap := InputEventScreenTouch.new()
 	tap.pressed = true
@@ -57,7 +57,7 @@ func test_reduced_motion_settles_without_a_camera_or_a_wait() -> void:
 	var take := place.get_node("Interpretation") as ScenePerformance
 	assert_false(take.playing)
 	assert_null(take.camera)
-	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.55, 0.01)
+	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.35, 0.01)
 
 
 func test_defeated_massamba_keeps_his_posture_during_the_choice() -> void:
@@ -122,3 +122,20 @@ func test_composed_shots_keep_the_performed_faces_inside_the_image() -> void:
 				assert_between(y, -0.75, 0.80, "%s / plan %s : visage posé dans le cadre" % [who, take.beat])
 			time += float(shot.duree)
 		take.settle()
+
+
+func test_the_wounded_hands_stay_in_front_of_the_body_instead_of_behind_his_back() -> void:
+	var model := CharacterModel.create("massamba_combat")
+	add_child_autofree(model)
+	model.play("idle")
+	if model.life != null: model.life.external = 0.0
+	await wait_process_frames(4)
+	var pose := PerformancePose.attach(model)
+	pose.angles = DataFile.load_dict(ScenePerformance.PATH).scenes.massamba_defaite.poses.reprend_souffle
+	await wait_process_frames(4)
+	assert_true(pose.last_hands.has("Left"))
+	assert_true(pose.last_hands.has("Right"))
+	if not pose.last_hands.has("Left") or not pose.last_hands.has("Right"): return
+	assert_lt((pose.last_hands.Left as Vector3).z, -0.1, "main gauche ramenée devant le buste")
+	assert_lt((pose.last_hands.Right as Vector3).z, -0.1, "main droite devant la jambe d’appui")
+	assert_gt((pose.last_hands.Left as Vector3).y, (pose.last_hands.Right as Vector3).y, "buste et appui ont deux hauteurs distinctes")

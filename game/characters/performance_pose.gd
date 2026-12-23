@@ -10,6 +10,7 @@ var clock: float = 0.0
 var last_foot_error: float = 0.0
 var last_hip_drop: float = 0.0
 var last_face: Vector3 = Vector3.INF
+var last_hands: Dictionary = {}
 
 
 static func attach(model: CharacterModel) -> PerformancePose:
@@ -58,6 +59,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
 		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
+	for side: String in ["Left", "Right"]:
+		var hand := DialoguePose.bone_of(skel, side + "Hand")
+		if hand >= 0:
+			last_hands[side] = frame.to_local(skel.global_transform * skel.get_bone_global_pose(hand).origin)
 
 
 func _feet_y(skel: Skeleton3D, feet: Array) -> float:
