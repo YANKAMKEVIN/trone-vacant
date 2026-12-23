@@ -103,6 +103,35 @@ func test_light_comes_back_as_a_wave() -> void:
 func test_the_dark_village_does_not_darken_other_places() -> void:
 	var place := _region_place({"ch5.etape": "kelenga"})
 	assert_lt(KitWind.energy, 0.3)
+	Graphics.apply_to_scene(place)
+	for halo: Node3D in place.get_node(VillageGlow.NODE_NAME).get_children():
+		assert_false(halo.is_visible_in_tree(), "les halos s'éteignent avec les cristaux")
 	remove_child(place)
 	assert_eq(KitWind.energy, 1.0)
 	add_child(place)
+
+
+func test_the_rope_ends_where_a_hero_can_stand_and_use_the_hatch() -> void:
+	var place := _region_place({"ch5.etape": "grenier", "ch5.pas": 9})
+	await wait_physics_frames(3)
+	var rope: Dictionary = layout.data.passages.filter(func(p: Dictionary) -> bool: return p.id == "corde_grenier")[0]
+	var at := Vector2(rope.b[0], rope.b[1])
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.35
+	shape.height = 1.5
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform.origin = Vector3(at.x, layout.ground_y(at.x, at.y) + 1.1, at.y)
+	query.exclude = [place.player.get_rid()]
+	assert_eq(place.get_world_3d().direct_space_state.intersect_shape(query), [], "le bout de la corde est dégagé")
+	var hatch: Dictionary = StoryCatalog.triggers(REGION).filter(func(t: Dictionary) -> bool: return t.id == "lucarne")[0]
+	assert_lt(at.distance_to(Vector2(hatch.position[0], hatch.position[1])), 2.7)
+
+
+## Bug vu au camp (23/12) : des cailloux flottaient à quatre mètres du sol.
+func test_pebbles_lie_on_the_ground() -> void:
+	var camp := Transform3D(Basis.IDENTITY, Vector3(106.5, 0, -47.6))
+	var list: Array[Transform3D] = [camp]
+	FootingDetail._seat(layout, list, 0.02)
+	assert_almost_eq(list[0].origin.y, layout.ground_y(106.5, -47.6) + 0.02, 0.001)
+	assert_lt(list[0].origin.y, -3.0, "le camp est dans un creux")

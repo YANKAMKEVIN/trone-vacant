@@ -3,6 +3,9 @@ extends Node
 ## Lumière et souffle des machines d'une région selon le récit ([RegionStory]) : presque éteintes quand
 ## le Tribut a pris les cristaux ; à leur retour, la lumière repart du grand arbre et gagne la plaine.
 
+## Force des halos quand le village est rallumé [D].
+const RELIT: float = 1.9
+
 var place: Place
 var story: Dictionary = {}
 var _poll: float = 0.0
@@ -32,6 +35,7 @@ func _ready() -> void:
 		_begin(awakening)
 	else:
 		_settle()
+		_glow(KitWind.energy > 0.5)
 
 
 func _exit_tree() -> void:
@@ -70,11 +74,16 @@ func _settle() -> void:
 		_glow(value > 0.5)
 
 
-## Halos peints au sol ([VillageGlow]) : éteints avec les machines.
+## Halos peints au sol ([VillageGlow]) : éteints avec les machines, plus larges de lumière une fois les
+## cristaux revenus. On règle les enfants : le nœud lui-même appartient au niveau de graphismes.
 func _glow(on: bool) -> void:
-	var lights := place.get_node_or_null(VillageGlow.NODE_NAME) as Node3D
-	if lights != null:
-		lights.visible = on
+	var lights := place.get_node_or_null(VillageGlow.NODE_NAME)
+	if lights == null:
+		return
+	var back := StoryScene.holds(str((story.get("eveil", {}) as Dictionary).get("si", "")), place.state.flags)
+	for node: MeshInstance3D in lights.get_children():
+		node.visible = on
+		(node.material_override as StandardMaterial3D).albedo_color = Color.WHITE * (RELIT if back else 1.0)
 
 
 func _centre(awakening: Dictionary) -> Vector3:

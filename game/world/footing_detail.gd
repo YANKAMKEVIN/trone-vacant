@@ -38,6 +38,9 @@ static func build(layout: RoomLayout, batisses: Node3D, root: Node3D, surfaces: 
 		contacts.append(_contact(body, size, spec))
 		if kind != "rocher":
 			_scatter_pebbles(body, size, spec, rng, pebbles)
+	if layout.region != null:
+		_seat(layout, contacts, float(spec.get("hauteur", 0.02)))
+		_seat(layout, pebbles, 0.0)
 	if not contacts.is_empty():
 		node.add_child(_shadow_instance(contacts, spec))
 	if not pebbles.is_empty():
@@ -45,6 +48,13 @@ static func build(layout: RoomLayout, batisses: Node3D, root: Node3D, surfaces: 
 		node.add_child(_pebble_instance(pebbles, materials.roche, layout.region != null))
 	node.add_to_group(TrailDressing.DENSE_GROUP)
 	return node
+
+
+## Sur le relief d'une région, ombres et cailloux se posent sur le sol, point par point.
+static func _seat(layout: RoomLayout, list: Array[Transform3D], lift: float) -> void:
+	for i in list.size():
+		var at := list[i].origin
+		list[i].origin.y = layout.ground_y(at.x, at.z) + lift
 
 
 static func _contact(body: Node3D, size: Vector3, spec: Dictionary) -> Transform3D:

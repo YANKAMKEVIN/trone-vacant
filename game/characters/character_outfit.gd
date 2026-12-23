@@ -4,6 +4,9 @@ extends RefCounted
 ## `modeles.json`) : une texture d'étoffes (tools/assets/tenue.py) et des pièces modelées dans Blender
 ## (tools/blender/coiffes.py) posées sur un os. Aucun corps en double dans l'application.
 
+## Matière des pièces modelées ([KitWind]), chargée à l'usage : les outils lancés seuls (planche des peaux)
+## compilent ce fichier avant que les autoloads n'existent.
+const KIT: String = "res://game/world/kit_wind.gd"
 const PIECES: String = "res://assets/personnages/variantes/acc_%s.glb"
 const BONE: String = "mixamorig_%s"
 ## Le corps porte ces étoffes ; un visage ou une coiffure en pièce à part garde les siennes.
@@ -46,7 +49,7 @@ static func wear(body: CharacterModel, pieces: Array) -> void:
 		piece.transform = frame.affine_inverse() \
 			* Transform3D(turn, frame.origin + Vector3(shift[0], shift[1], shift[2]))
 		for mesh: MeshInstance3D in piece.find_children("*", "MeshInstance3D", true, false):
-			mesh.material_override = KitWind.material()
+			mesh.material_override = (load(KIT) as GDScript).call("material")
 			mesh.set_layer_mask_value(CharacterModel.CHARACTER_LAYER, true)
 
 

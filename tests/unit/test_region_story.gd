@@ -33,9 +33,9 @@ func test_same_hour_in_the_region_is_walked() -> void:
 	assert_false(RegionStory.redirect(step, IN_REGION, "toit_tour", "jour").a_pied, "autre lieu")
 
 
-func test_the_oath_is_sworn_at_dusk() -> void:
+func test_the_oath_is_sworn_by_night() -> void:
 	var trip := RegionStory.redirect(_trip("kelenga", [0.0, 4.5]), IN_REGION, "toit_tour", "nuit")
-	assert_eq(str(trip.moment), "soir", "le retour des cristaux se voit mieux au couchant")
+	assert_eq(str(trip.moment), "nuit", "le retour des cristaux se voit dans le noir")
 
 
 func test_an_interrupted_scene_resumes_in_the_region() -> void:

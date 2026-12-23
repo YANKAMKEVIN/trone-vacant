@@ -34,7 +34,7 @@
     {"id": "grande_porte", "position": [0, -101.4], "rayon": 0.8, "recit": "ch5_porte_abords_grenier_grande_porte", "verbe": "OUVRIR", "si": "ch5.pas>=9 & !chapitre5.fini"},
     {"id": "caves", "position": [-31.4, -112], "rayon": 0.8, "recit": "ch5_porte_abords_grenier_caves", "verbe": "OUVRIR", "si": "ch5.choix=pardon & !chapitre5.fini | ch5.choix=mere & !chapitre5.fini"},
     {"id": "matin", "position": [7, 4], "rayon": 14.0, "auto": true, "recit": "ch5_03_matin", "si": "recit.ch5_03_feu & ch5.etape=piste & !recit.ch5_03_matin"},
-    {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "SE GLISSER", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"}
+    {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "OUVRIR", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"}
   ],
   "acteurs": [
     {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": -60, "si": "ch5.pas>=2"},

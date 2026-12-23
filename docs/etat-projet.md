@@ -7,13 +7,13 @@ _Mis à jour le 2026-12-23._
 Plan en six lots (vers 19/20) enchaînés sans crédit à la demande de Kevin ; méthode et fichiers dans `docs/tech/region.md`.
 **Fait** : 1 sols, herbe, mil, nature ; 2 lumière ; 3 vie (habitants à l'ouvrage, troupeaux, grand oiseau, sons placés) ;
 4 **chapitre 5 entier dans la région**, est et ouest dans l'ordre voulu, trois entrées au Grand Grenier, village presque éteint
-par le Tribut puis rallumé par une vague au soir du serment, 15 trouvailles, 14 répliques de route ; 5 huit personnages par
+par le Tribut puis rallumé par une vague la nuit du serment, 15 trouvailles, 14 répliques de route ; 5 huit personnages par
 retouche et accessoires ; 6 couches musicales, foulées selon le sol, vibrations. Bots `chapitre5_region` et
 `chapitre5_region_vent` réussis (CI : « Bot (région des Savanes) »).
 **À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
 (`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
-niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux au couchant.
+niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux de nuit.
 
 ## Bande-annonce Play Store — branche `claude/boutique-bande-annonce` (21/12, fin du point 49)
 

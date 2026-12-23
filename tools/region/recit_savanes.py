@@ -92,7 +92,7 @@ LINES = [
 # Déclencheurs propres à la région : la nuit passée au foyer, et la lucarne au bout de la corde des falaises.
 OWN = [
     {"id": "matin", "position": [7, 4], "rayon": 14.0, "auto": True, "recit": "ch5_03_matin", "si": "recit.ch5_03_feu & ch5.etape=piste & !recit.ch5_03_matin"},
-    {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "SE GLISSER", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"},
+    {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "OUVRIR", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"},
 ]
 
 
