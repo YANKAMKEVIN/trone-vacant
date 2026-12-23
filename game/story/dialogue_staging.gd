@@ -178,7 +178,7 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "") 
 		side = DialogueFrame.side_of(face, other, _current_eye())
 		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
 		pose = _unblocked(pose, face, kind, other, side)
-	if bool(move.get("garde", false)) and not shot.is_empty():
+	if bool(move.get("garde", false)) and not shot.is_empty() and camera != null and camera.current:
 		return
 	var entering := shot.is_empty()
 	shot = pose.merged({"plan": kind, "qui": who, "face": face}, true)

@@ -204,3 +204,15 @@ func test_insert_on_an_unknown_prop_falls_back_to_a_close_shot() -> void:
 	staging._on_started("essai")
 	staging._on_line({"dit": "alma", "texte": "Rien.", "plan": "insert", "objet": "absent"})
 	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "objet introuvable : plan rapproché")
+
+
+func test_held_dialogue_shot_reclaims_the_camera_after_a_battle() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var line := {"dit": "alma", "texte": "Écoute-moi.", "humeur": "colere", "plan": "gros_plan"}
+	staging._on_line(line)
+	place.camera_rig.camera.make_current()  # même retour d'exploration que la fin du combat
+	assert_false(staging.camera.current)
+	staging._on_line(line)  # même locutrice et même plan : le découpage demande de le garder
+	assert_true(staging.camera.current, "le plan conservé reprend réellement la caméra")
+	assert_eq(str(staging.shot.qui), "alma")

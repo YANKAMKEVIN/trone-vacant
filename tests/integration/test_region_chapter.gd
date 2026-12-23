@@ -291,9 +291,13 @@ func test_rescued_issa_has_a_body_for_his_line_after_the_rooftop_fight() -> void
 	add_child_autofree(place)
 	await wait_physics_frames(4)
 	assert_false(place.story.cast.shows("issa"), "Issa attend à l'abri pendant le combat")
-	state.flags["combat.massamba"] = true
-	place.story.cast.refresh()
-	assert_true(place.story.cast.shows("issa"), "sa demande de rentrer ne vient plus d'un corps absent")
+	var field := place.get_node("Rencontres") as EncounterField
+	field.engage(field.group("massamba"), "normal")
+	field.battle_scene.finished.emit({"resultat": "victoire"})
+	assert_true(place.story.cast.shows("issa"), "présent dès la reprise du récit, avant la fin de scène")
+	place.story.staging._on_started("ch5_11_massamba")
+	place.story.staging._on_line({"dit": "issa", "texte": "C’est fini ? On peut rentrer ?"})
+	assert_eq(str(place.story.staging.shot.get("qui", "")), "issa", "la caméra filme Issa, pas Kamé")
 
 
 func test_massamba_faces_the_hero_in_the_rooftop_arrival() -> void:

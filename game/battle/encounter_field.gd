@@ -235,8 +235,6 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 	battle_scene.queue_free()
 	battle_scene = null
 	record(place.state.flags, String(g["id"]), results)
-	if place.story != null and place.story.cast != null:
-		place.story.cast.restore_after_battle()
 	var drill := bool(results.get("entrainement", false))
 	if outcome == "defaite" and not drill:
 		if autoplay:
@@ -244,6 +242,8 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		# Mode histoire : pas de retour à la sauvegarde, la main revient sur place (comme une
 		# fuite) et un combat du récit se relance ([StoryBattle]).
 		if not BattleDifficulty.resumes_after(results):
+			if place.story != null and place.story.cast != null:
+				place.story.cast.restore_after_battle()
 			resolved.emit(String(g["id"]), outcome)
 			on_defeat.call()
 			return
@@ -262,6 +262,9 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		var flag := flag_of(String(g["id"]))
 		place.state.flags[flag] = true
 		place.flag_set.emit(flag)
+	# Les présences conditionnelles doivent lire le drapeau de victoire avant la reprise du récit.
+	if place.story != null and place.story.cast != null:
+		place.story.cast.restore_after_battle()
 	resolved.emit(String(g["id"]), outcome)
 
 
