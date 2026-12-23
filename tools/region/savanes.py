@@ -326,13 +326,15 @@ def main():
             glow.append([x, z, *spec])
     place = {
         "_doc": "Région continue des Hautes Savanes, en volumes gris (tools/region/savanes.py) : essai des distances, des chemins et des combats avant le décor. Hors de l'histoire. Valeurs [D].",
-        "id": "savanes_region", "nom": "Les Hautes Savanes", "contexte": "Essai de région", "plein_air": True,
+        "id": "savanes_region", "nom": "Les Hautes Savanes", "contexte": "Le pays du vent", "plein_air": True,
         "climat": climat, "lointain": {"origine": [0, 0], "altitude": 0, "cap_deg": 0, "reperes": False},
         "size": {"width": SIZE, "depth": SIZE, "height": 60.0}, "spawn": {"position": [0, 24, 141], "yaw": 0.0},
         "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "sol": "res://assets/decor/savanes/textures/savanes_sol.png", "semis_region": semis, "lueurs": {"moments": {"matin": .2, "soir": .5, "nuit": 1.0}, "couleur": "ffad5c", "maisons": [p["id"] for p in huts if p["type"] in HOUSES], "taches": glow},
         "props": [{"id": f"arbre_{i}", "model": "res://assets/decor/prologue/fromager.glb", "position": [x, -.2, z], "yaw_deg": i * 47,
                    "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)] + PROPS,
-        "trouvailles": FINDS, "feux_recit": [{"id": "foyer", "si": "!ch5.etape | ch5.pas>=3", "position": [6.2, .35, 3.4], "color": "e8a04a", "energy": 2.2, "range": 8.0}],
+        "trouvailles": FINDS, "feux_recit": [{"id": "foyer", "si": "!ch5.etape | ch5.pas>=3", "position": [6.2, .35, 3.4], "color": "e8a04a", "energy": 2.2, "range": 8.0},
+                                                 {"id": "grenier_brule", "si": "ch5.etape=grenier & !ch5.choix=justice", "position": [-33, 3.4, 14], "color": "ff7a2a", "energy": 5.0, "range": 16.0, "etincelles": True, "fumee": True}]
+                                                + [{"id": f"conseil_{k}", "si": "ch5.etape=serment | ch5.etape=nuit", "position": [x, 1.0, z], "color": "ffb066", "energy": 3.2, "range": 10.0} for k, (x, z) in enumerate(((-3.9, 5.6), (6.0, 6.9)))],
         "batisses": huts, "blocs": blocs + volumes, "hangings": [], "zones": [], "torches": [],
         "passages": [
             {"id": "ravin_sud", "geste": "descendre", "a": [66.5, 24], "b": [71, 25]},

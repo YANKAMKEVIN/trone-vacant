@@ -15,7 +15,7 @@ OPEN = "ch5.pas>=4 & !chapitre5.fini"  # après le feu de Pa Tiémoko : l'est et
 # id d'origine : (lieu, position, changements). Absent d'ici : la porte à écran noir disparaît.
 TRIGGERS = {
     "col": ("col_des_vents", "arrivee", [0, 141], {}),
-    "convoi": ("kelenga", "arrivee", [0, 46], {"arrivee": None, "auto": True, "rayon": 5.0}),
+    "convoi": ("kelenga", "arrivee", [0, 39], {"arrivee": None, "auto": True, "rayon": 3.2}),
     "conseil": ("kelenga", "conseil", [2, 7.5], {"arrivee": None, "auto": True, "rayon": 6.0}),
     "nuit": ("kelenga", "nuit", [2, 7.5], {}),
     "serment": ("kelenga", "serment", [2, 7.5], {}),
@@ -48,7 +48,7 @@ TRIGGERS = {
     "caves": ("abords_grenier", "caves", [-31.4, -112], {}),
 }
 ACTORS = {
-    "assiatou": ("kelenga", "assiatou", [11.0, -6.4], -60, {}),
+    "assiatou": ("kelenga", "assiatou", [11.0, -6.4], -60, {"si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment"}),
     "koffi": ("kelenga", "koffi", [-4.6, 9.8], 20, {}),
     "tiemoko": ("kelenga", "tiemoko", [8.4, 3.4], 90, {"si": "ch5.pas>=3 & !recit.ch5_03_feu"}),
     "enfant": ("kelenga", "enfant", [-3.0, -11.0], 0, {}),
@@ -91,9 +91,32 @@ LINES = [
 
 # Déclencheurs propres à la région : la nuit passée au foyer, et la lucarne au bout de la corde des falaises.
 OWN = [
+    # Entré par une autre porte : la scène se joue quand même.
+    {"id": "convoi_place", "position": [0, 0], "rayon": 33.0, "auto": True, "recit": "ch5_02_convoi", "si": "ch5.etape=col & !recit.ch5_02_convoi"},
     {"id": "matin", "position": [7, 4], "rayon": 14.0, "auto": True, "recit": "ch5_03_matin", "si": "recit.ch5_03_feu & ch5.etape=piste & !recit.ch5_03_matin"},
     {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "OUVRIR", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"},
 ]
+
+
+# Présents dans les grandes scènes : on voit qui parle. id : (qui, corps, position, orientation, si, geste).
+CROWD = {
+    "convoi_soldat": ("soldat_lance", "lancier_casque", [1.6, 35.4], 65, "ch5.etape=col", ""),
+    "convoi_ancien": ("ancien", "ancien_kelenga", [-.3, 34.6], -115, "ch5.etape=col", ""),
+    "feu_enfant": ("enfant_kelenga", "enfant_kelenga", [4.7, 4.9], -135, "ch5.etape=soir", ""),
+    "conseil_koffi": ("koffi", "koffi", [4.9, 5.0], 130, "ch5.etape=conseil", ""),
+    "conseil_ancien": ("ancien", "ancien_kelenga", [-1.4, 5.1], -145, "ch5.etape=conseil", ""),
+    "conseil_jeune": ("jeune", "vendeuse", [-2.7, 6.6], -100, "ch5.etape=conseil", ""),
+    "conseil_assiatou": ("assiatou", "assiatou", [1.7, 4.3], 180, "ch5.etape=conseil", ""),
+    "conseil_kadi": ("kadi", "kadi", [3.4, 4.0], 165, "ch5.etape=conseil & quete.potiere=finie", ""),
+    "conseil_chef": ("chef_deserteurs", "deserteur_chef", [6.3, 8.0], 85, "ch5.etape=conseil", ""),
+    "conseil_bouba": ("bouba", "deserteur_a", [6.9, 9.4], 70, "ch5.etape=conseil", ""),
+    "nuit_koffi": ("koffi", "koffi", [3.6, 5.4], 145, "ch5.etape=nuit", ""),
+    "serment_assiatou": ("assiatou", "assiatou", [1.7, 4.6], 180, "ch5.etape=serment", ""),
+    "serment_koffi": ("koffi", "koffi", [4.6, 5.2], 135, "ch5.etape=serment", ""),
+    "serment_tiemoko": ("tiemoko", "tiemoko", [-1.2, 5.2], -145, "ch5.etape=serment", ""),
+    "serment_issa": ("issa", "issa", [.7, 4.4], 180, "ch5.etape=serment & ch5.issa=delivre", ""),
+    "camp_bouba": ("bouba", "deserteur_a", [103.0, -49.0], -170, "ch5.deserteurs=pris & ch5.etape=camp", ""),
+}
 
 
 def load(path):
@@ -123,6 +146,8 @@ def main():
     find = lambda place, kind, name: next(e for e in old[place][kind] if e["id"] == name)
     triggers = [{**merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in TRIGGERS.items()] + OWN
     actors = [{**merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in ACTORS.items()]
+    for key, (who, body, at, turn, si, act) in CROWD.items():
+        actors.append({"id": key, "personnage": who, "corps": body, "position": at, "orientation_deg": turn, "si": si, **({"geste": act} if act else {})})
     lines = [{k: v for k, v in (("id", i), ("position", at), ("rayon", r), ("dit", who), ("texte", text), ("si", si)) if v != ""} for i, at, r, who, text, si in LINES]
     write("data/recit/declencheurs/savanes_region.json",
           "Écrit par tools/region/recit_savanes.py : le chapitre 5 posé dans la région, d'après les six lieux d'origine. Ordre libre entre l'est et l'ouest. en_marchant : répliques de route [D].",

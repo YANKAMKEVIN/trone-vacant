@@ -8,10 +8,11 @@ Les étoffes d'un corps sont ses groupes de couleurs hors de la peau et des chev
 Chaque groupe reçoit une teinte (`data/personnages/tenues.json`) et garde ses plis, sa trame et ses ombres."""
 import json
 import os
+import struct
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 DATA = os.path.join(ROOT, "data/personnages/tenues.json")
@@ -32,6 +33,28 @@ def load(base):
     mask = Image.open(os.path.join(folder, f"{base}_peau.png")).convert("RGB").resize(rgb.shape[1::-1], Image.BILINEAR)
     body = np.asarray(mask, float)[..., :2].max(-1) / 255
     return rgb, body
+
+
+def head(base, shape, level=.845):
+    """Zone de la texture portée par la tête (sommets au-dessus de `level` × la taille) : barbe et cheveux y restent."""
+    raw = open(os.path.join(ROOT, "assets/personnages", base, base + ".glb"), "rb").read()
+    size = struct.unpack("<I", raw[12:16])[0]
+    doc, data = json.loads(raw[20:20 + size]), raw[28 + size:]
+    def read(i):
+        a = doc["accessors"][i]
+        v = doc["bufferViews"][a["bufferView"]]
+        kind, wide = {5123: np.uint16, 5125: np.uint32, 5126: np.float32}[a["componentType"]], {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]
+        start, step = v.get("byteOffset", 0) + a.get("byteOffset", 0), v.get("byteStride", 0) or np.dtype(kind).itemsize * wide
+        return np.ndarray((a["count"], wide), kind, data, start, (step, np.dtype(kind).itemsize)).copy()
+    out = Image.new("L", shape[1::-1], 0)
+    draw = ImageDraw.Draw(out)
+    for part in (p for m in doc["meshes"] for p in m["primitives"]):
+        at, uv, ids = read(part["attributes"]["POSITION"]), read(part["attributes"]["TEXCOORD_0"]), read(part["indices"]).reshape(-1, 3)
+        up = int(np.argmax(np.ptp(at, 0)))
+        high = (at[:, up] - at[:, up].min()) / np.ptp(at[:, up])
+        for tri in ids[(high[ids] > level).all(1)]:
+            draw.polygon([(float(uv[k][0]) * shape[1], float(uv[k][1]) * shape[0]) for k in tri], fill=255)
+    return np.asarray(out.filter(ImageFilter.MaxFilter(5)), float) / 255
 
 
 def groups(rgb, body):
@@ -80,6 +103,8 @@ def dress(spec):
         painted = np.where(ratio > 1, target + (1 - target) * np.clip(ratio - 1, 0, 1) * .38, painted)
         out += w[..., k:k + 1] * painted
     keep = np.clip((body - .15) / .4, 0, 1)[..., None]
+    if spec.get("tete") == "garder":
+        keep = np.maximum(keep, head(spec["corps"], rgb.shape)[..., None])
     out = out * (1 - keep) + rgb * keep
     return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("u1"))
 

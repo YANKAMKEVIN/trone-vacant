@@ -8,11 +8,13 @@
     },
     {
       "dit": "kame",
-      "texte": "(Au sommet, la rafale le plaque contre la roche. Puis il comprend : on ne lutte pas contre le vent. On part avec lui.)"
+      "texte": "(Au sommet, la rafale le plaque contre la roche. Puis il comprend : on ne lutte pas contre le vent. On part avec lui.)",
+      "humeur": "surprise"
     },
     {
       "dit": "soldat_lance",
-      "texte": "Le voyageur du col ! Massamba paie bien pour les curieux."
+      "texte": "Le voyageur du col ! Massamba paie bien pour les curieux.",
+      "humeur": "vif"
     },
     {
       "cinematique": false

@@ -2,7 +2,7 @@
   "_doc": "Écrit par tools/region/recit_savanes.py : le chapitre 5 posé dans la région, d'après les six lieux d'origine. Ordre libre entre l'est et l'ouest. en_marchant : répliques de route [D].",
   "declencheurs": [
     {"id": "col", "position": [0, 141], "rayon": 1.0, "recit": "ch5_01_col", "si": "ch5.etape=col", "arrivee": true},
-    {"id": "convoi", "position": [0, 46], "recit": "ch5_02_convoi", "si": "ch5.etape=col", "auto": true, "rayon": 5.0},
+    {"id": "convoi", "position": [0, 39], "recit": "ch5_02_convoi", "si": "ch5.etape=col", "auto": true, "rayon": 3.2},
     {"id": "conseil", "position": [2, 7.5], "recit": "ch5_07_conseil", "si": "ch5.etape=conseil", "auto": true, "rayon": 6.0},
     {"id": "nuit", "position": [2, 7.5], "rayon": 1.0, "recit": "ch5_08_nuit", "si": "ch5.etape=nuit", "arrivee": true},
     {"id": "serment", "position": [2, 7.5], "rayon": 1.0, "recit": "ch5_12_serment", "si": "ch5.etape=serment", "arrivee": true},
@@ -33,11 +33,12 @@
     {"id": "abords", "position": [0, -82], "recit": "ch5_09_abords", "si": "ch5.etape=grenier", "auto": true, "rayon": 5.0},
     {"id": "grande_porte", "position": [0, -101.4], "rayon": 0.8, "recit": "ch5_porte_abords_grenier_grande_porte", "verbe": "OUVRIR", "si": "ch5.pas>=9 & !chapitre5.fini"},
     {"id": "caves", "position": [-31.4, -112], "rayon": 0.8, "recit": "ch5_porte_abords_grenier_caves", "verbe": "OUVRIR", "si": "ch5.choix=pardon & !chapitre5.fini | ch5.choix=mere & !chapitre5.fini"},
+    {"id": "convoi_place", "position": [0, 0], "rayon": 33.0, "auto": true, "recit": "ch5_02_convoi", "si": "ch5.etape=col & !recit.ch5_02_convoi"},
     {"id": "matin", "position": [7, 4], "rayon": 14.0, "auto": true, "recit": "ch5_03_matin", "si": "recit.ch5_03_feu & ch5.etape=piste & !recit.ch5_03_matin"},
     {"id": "lucarne", "position": [-15, -107], "rayon": 1.2, "verbe": "OUVRIR", "recit": "ch5_porte_region_lucarne", "si": "ch5.pas>=9 & !chapitre5.fini"}
   ],
   "acteurs": [
-    {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": -60, "si": "ch5.pas>=2"},
+    {"id": "assiatou", "personnage": "assiatou", "position": [11.0, -6.4], "orientation_deg": -60, "si": "ch5.pas>=2 & !ch5.etape=conseil & !ch5.etape=serment"},
     {"id": "koffi", "personnage": "koffi", "position": [-4.6, 9.8], "orientation_deg": 20, "si": "ch5.etape=kelenga"},
     {"id": "tiemoko", "personnage": "tiemoko", "position": [8.4, 3.4], "orientation_deg": 90, "si": "ch5.pas>=3 & !recit.ch5_03_feu"},
     {"id": "enfant", "personnage": "enfant_kelenga", "position": [-3.0, -11.0], "orientation_deg": 0, "si": "recit.ch5_03_feu & !ch5.pas>=10"},
@@ -45,7 +46,23 @@
     {"id": "femme_puits", "personnage": "femme_puits", "position": [-7.0, 7.4], "orientation_deg": 60, "si": "recit.ch5_03_feu & !chapitre5.fini"},
     {"id": "lamine", "personnage": "lamine", "position": [3.6, 13.4], "orientation_deg": 180, "si": "recit.ch5_03_feu & !chapitre5.fini"},
     {"id": "nafi", "personnage": "nafi", "position": [104.6, 10.4], "orientation_deg": 60, "si": "ch5.pas>=4 & !nafi.compagne"},
-    {"id": "tiemoko_falaises", "personnage": "tiemoko", "position": [-82.0, 25.6], "orientation_deg": -110, "si": "ch5.pas>=4 & !chapitre5.fini & recit.ch5_03_feu & !recit.ch5_06_epreuve"}
+    {"id": "tiemoko_falaises", "personnage": "tiemoko", "position": [-82.0, 25.6], "orientation_deg": -110, "si": "ch5.pas>=4 & !chapitre5.fini & recit.ch5_03_feu & !recit.ch5_06_epreuve"},
+    {"id": "convoi_soldat", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [1.6, 35.4], "orientation_deg": 65, "si": "ch5.etape=col"},
+    {"id": "convoi_ancien", "personnage": "ancien", "corps": "ancien_kelenga", "position": [-0.3, 34.6], "orientation_deg": -115, "si": "ch5.etape=col"},
+    {"id": "feu_enfant", "personnage": "enfant_kelenga", "corps": "enfant_kelenga", "position": [4.7, 4.9], "orientation_deg": -135, "si": "ch5.etape=soir"},
+    {"id": "conseil_koffi", "personnage": "koffi", "corps": "koffi", "position": [4.9, 5.0], "orientation_deg": 130, "si": "ch5.etape=conseil"},
+    {"id": "conseil_ancien", "personnage": "ancien", "corps": "ancien_kelenga", "position": [-1.4, 5.1], "orientation_deg": -145, "si": "ch5.etape=conseil"},
+    {"id": "conseil_jeune", "personnage": "jeune", "corps": "vendeuse", "position": [-2.7, 6.6], "orientation_deg": -100, "si": "ch5.etape=conseil"},
+    {"id": "conseil_assiatou", "personnage": "assiatou", "corps": "assiatou", "position": [1.7, 4.3], "orientation_deg": 180, "si": "ch5.etape=conseil"},
+    {"id": "conseil_kadi", "personnage": "kadi", "corps": "kadi", "position": [3.4, 4.0], "orientation_deg": 165, "si": "ch5.etape=conseil & quete.potiere=finie"},
+    {"id": "conseil_chef", "personnage": "chef_deserteurs", "corps": "deserteur_chef", "position": [6.3, 8.0], "orientation_deg": 85, "si": "ch5.etape=conseil"},
+    {"id": "conseil_bouba", "personnage": "bouba", "corps": "deserteur_a", "position": [6.9, 9.4], "orientation_deg": 70, "si": "ch5.etape=conseil"},
+    {"id": "nuit_koffi", "personnage": "koffi", "corps": "koffi", "position": [3.6, 5.4], "orientation_deg": 145, "si": "ch5.etape=nuit"},
+    {"id": "serment_assiatou", "personnage": "assiatou", "corps": "assiatou", "position": [1.7, 4.6], "orientation_deg": 180, "si": "ch5.etape=serment"},
+    {"id": "serment_koffi", "personnage": "koffi", "corps": "koffi", "position": [4.6, 5.2], "orientation_deg": 135, "si": "ch5.etape=serment"},
+    {"id": "serment_tiemoko", "personnage": "tiemoko", "corps": "tiemoko", "position": [-1.2, 5.2], "orientation_deg": -145, "si": "ch5.etape=serment"},
+    {"id": "serment_issa", "personnage": "issa", "corps": "issa", "position": [0.7, 4.4], "orientation_deg": 180, "si": "ch5.etape=serment & ch5.issa=delivre"},
+    {"id": "camp_bouba", "personnage": "bouba", "corps": "deserteur_a", "position": [103.0, -49.0], "orientation_deg": -170, "si": "ch5.deserteurs=pris & ch5.etape=camp"}
   ],
   "en_marchant": [
     {"id": "reg_col", "position": [-4, 128], "rayon": 5, "dit": "tidiane", "texte": "Regarde-moi ça. Tout le pays, d'un seul coup d'œil."},

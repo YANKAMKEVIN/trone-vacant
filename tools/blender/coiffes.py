@@ -120,18 +120,93 @@ def gourd(m, rng):
     band("calebasse_lien", .05, .015, .01, m["cuir"]).location = (.2, -.02, 0)
 
 
-PIECES = {"gele": gele, "cheche": cheche, "calotte": cap, "chapeau": straw_hat, "panier": head_basket, "jarre": head_jar, "chale": shawl, "calebasse": gourd}
+def headband(m, rng):
+    """Bandeau de guerre, deux pans noués sur la nuque."""
+    pts = lambda r, z: [Vector((math.cos(TAU * i / 26) * SKULL[0] * r, math.sin(TAU * i / 26) * SKULL[1] * r + .02, z + .012 * math.sin(TAU * i / 26))) for i in range(26)]
+    for k in range(3):
+        tube(f"bandeau_{k}", [pts(1.12, .135 + .016 * k)], .012, m["garance"], closed=True)
+    for s in (-1, 1):
+        verts = [Vector((s * (.01 + .02 * k) + w * .022, .155 + .018 * k, .14 - .055 * k)) for k in range(4) for w in (-1, 1)]
+        mesh(f"bandeau_pan_{s}", verts, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(3)], m["garance"], False)
+
+
+def helm(m, rng):
+    """Casque de la Lance : cuir bouilli, nervures de laiton, courte crête rouge."""
+    _dome("casque", m, "cuir", .12, .17, 1.2, .02)
+    ring = [Vector((math.cos(TAU * i / 30) * SKULL[0] * 1.22, math.sin(TAU * i / 30) * SKULL[1] * 1.22 + .02, .125)) for i in range(30)]
+    tube("casque_bord", [ring], .013, m["laiton"], closed=True)
+    arc = lambda turn: [Vector((math.sin(turn) * math.cos(b) * SKULL[0] * 1.22, -math.cos(turn) * math.cos(b) * SKULL[1] * 1.22 + .02, .12 + .175 * math.sin(b))) for b in [math.pi * i / 16 for i in range(17)]]
+    for turn in (0, math.pi / 3, -math.pi / 3):
+        tube(f"casque_nervure_{turn:.1f}", [arc(turn)], .008, m["laiton"])
+    back = arc(0)[4:15]
+    verts = [p + Vector((0, 0, h)) for p in back for h in (0, .065)]
+    mesh("casque_crete", verts, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(len(back) - 1)], m["garance"], False)
+    # Garde-nuque.
+    neck = [Vector((math.cos(a) * SKULL[0] * r, math.sin(a) * SKULL[1] * r + .02, z)) for a in [math.pi * (.1 + .8 * i / 10) for i in range(11)] for r, z in ((1.2, .125), (1.34, .0))]
+    mesh("casque_nuque", neck, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(10)], m["cuir"], False)
+
+
+def shield(m, rng):
+    """Bouclier ovale de cuir tendu, porté à l'avant-bras gauche (bras le long du corps au repos)."""
+    at = lambda u, v, lift: Vector((.055 + lift, v, -.10 + u))  # u : hauteur, v : largeur, lift : vers le dehors
+    rings, n, verts = 5, 28, []
+    for k in range(rings + 1):
+        r = k / rings
+        for i in range(n):
+            a = TAU * i / n
+            verts.append(at(math.cos(a) * .52 * r, math.sin(a) * .29 * r, .07 - .07 * r ** 2))
+    mesh("bouclier", verts, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(rings) for i in range(n)], m["garance"])
+    edge = lambda r, z: [at(math.cos(TAU * i / 34) * .52 * r, math.sin(TAU * i / 34) * .29 * r, z) for i in range(34)]
+    tube("bouclier_bord", [edge(1, .0)], .017, m["laiton"], closed=True)
+    tube("bouclier_cercle", [edge(.55, .054)], .009, m["laiton"], closed=True)
+    ob = lathe("bouclier_bosse", [(.075, 0), (.06, .035), (0, .06)], m["laiton"], 24)
+    ob.location, ob.rotation_euler = at(0, 0, .065), (0, math.pi / 2, 0)
+    for s in (-1, 1):
+        verts = [at(s * .24, -.05, .066), at(s * .40, 0, .04), at(s * .24, .05, .066), at(s * .17, 0, .072)]
+        mesh(f"bouclier_losange_{s}", [v + Vector((.008, 0, 0)) for v in verts], [(0, 1, 2, 3)], m["blanc"], False)
+
+
+def war_drum(m, rng):
+    """Tambour de guerre porté au ventre, sangle au cou (os des hanches)."""
+    lathe("tambour", [(.10, -.16), (.17, -.05), (.21, .08), (.2, .2), (.185, .205), (0, .21)], m["bois"], 34).location = (0, -.33, 0)
+    lathe("tambour_peau", [(.2, .19), (.19, .212), (0, .218)], m["toile"], 34).location = (0, -.33, 0)
+    band("tambour_cercle", .207, .03, .012, m["laiton"]).location = (0, -.33, .17)
+    cords = [[Vector((math.cos(TAU * i / 12) * .205, -.33 + math.sin(TAU * i / 12) * .205, .16)), Vector((math.cos(TAU * (i + .5) / 12) * .165, -.33 + math.sin(TAU * (i + .5) / 12) * .165, -.05))] for i in range(12)]
+    tube("tambour_cordes", cords, .006, m["corde"])
+    tube("tambour_sangle", [[Vector((s * .19, -.26, .18)), Vector((s * .17, -.16, .36)), Vector((s * .09, -.02, .52))] for s in (-1, 1)], .014, m["cuir"])
+
+
+def pelt(m, rng):
+    """Dépouille de hyène sur les épaules du chef des déserteurs (os du haut du dos)."""
+    rows, n, verts = 6, 26, []
+    for k in range(rows + 1):
+        t = k / rows
+        for i in range(n):
+            a = math.pi * (-.12 + 1.24 * i / (n - 1))
+            jag = .045 * (i % 3 == 0) * (k == rows)
+            verts.append(Vector((math.cos(a) * (.10 + .19 * t ** .6), math.sin(a) * (.08 + .13 * t ** .7) + .02, .19 - .52 * t * max(.25, math.sin(max(0, a))) - jag)))
+    mesh("depouille", verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(rows) for i in range(n - 1)], m["fourrure"])
+    for s in (-1, 1):
+        ob = lathe(f"depouille_patte_{s}", [(.045, 0), (.05, -.1), (.03, -.2), (0, -.24)], m["fourrure"], 14)
+        ob.location = (s * .15, -.12, .12)
+        tube(f"depouille_griffes_{s}", [[Vector((s * .15 + d, -.12, -.1)), Vector((s * .15 + d * 1.3, -.14, -.15))] for d in (-.022, 0, .022)], .006, m["blanc"])
+
+
+PIECES = {"bandeau": headband, "casque": helm, "bouclier": shield, "tambour": war_drum, "depouille": pelt, "gele": gele, "cheche": cheche, "calotte": cap, "chapeau": straw_hat, "panier": head_basket, "jarre": head_jar, "chale": shawl, "calebasse": gourd}
 
 
 def extra(m):
     m["soie"] = painted("soie", "2c2f78", "5157b4", .6, 9)
     m["laine"] = painted("laine", "553522", "86583a", .95, 12)
     m["paille"] = painted("paille", "a07a3e", "dcb96e", .9, 7)
+    m["garance"] = painted("garance", "6a1f1a", "a5392c", .85, 8)
+    m["fourrure"] = painted("fourrure", "4a3a28", "9a7c54", .98, 16)
     m["cuir"] = painted("cuir", "3a2418", "6a4329", .7, 8)
     return m
 
 
 if __name__ == "__main__":
     jeu_savanes.OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/personnages/variantes")
-    for name, build in PIECES.items():
+    import sys
+    for name, build in ((n, PIECES[n]) for n in (sys.argv[1:] or PIECES)):
         jeu_savanes.export("acc_" + name, lambda m, rng, b=build: b(extra(m), rng), 3, ("rien",), False, (("haut", ""),))

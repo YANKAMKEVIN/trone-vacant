@@ -2,7 +2,7 @@
  "_doc": "Région continue des Hautes Savanes, en volumes gris (tools/region/savanes.py) : essai des distances, des chemins et des combats avant le décor. Hors de l'histoire. Valeurs [D].",
  "id": "savanes_region",
  "nom": "Les Hautes Savanes",
- "contexte": "Essai de région",
+ "contexte": "Le pays du vent",
  "plein_air": true,
  "climat": {
   "region": "hautes_savanes",
@@ -2413,6 +2413,44 @@
    "color": "e8a04a",
    "energy": 2.2,
    "range": 8.0
+  },
+  {
+   "id": "grenier_brule",
+   "si": "ch5.etape=grenier & !ch5.choix=justice",
+   "position": [
+    -33,
+    3.4,
+    14
+   ],
+   "color": "ff7a2a",
+   "energy": 5.0,
+   "range": 16.0,
+   "etincelles": true,
+   "fumee": true
+  },
+  {
+   "id": "conseil_0",
+   "si": "ch5.etape=serment | ch5.etape=nuit",
+   "position": [
+    -3.9,
+    1.0,
+    5.6
+   ],
+   "color": "ffb066",
+   "energy": 3.2,
+   "range": 10.0
+  },
+  {
+   "id": "conseil_1",
+   "si": "ch5.etape=serment | ch5.etape=nuit",
+   "position": [
+    6.0,
+    1.0,
+    6.9
+   ],
+   "color": "ffb066",
+   "energy": 3.2,
+   "range": 10.0
   }
  ],
  "batisses": [

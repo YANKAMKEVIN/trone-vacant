@@ -8,15 +8,18 @@
     },
     {
       "dit": "koffi",
-      "texte": "La loi d'Essomba pend les déserteurs. Livrez-les-moi, et le Tribut de cette lune sera divisé par deux."
+      "texte": "La loi d'Essomba pend les déserteurs. Livrez-les-moi, et le Tribut de cette lune sera divisé par deux.",
+      "humeur": "fierte"
     },
     {
       "dit": "ancien",
-      "texte": "Un enfant est mort. Les Anciens demandent justice."
+      "texte": "Un enfant est mort. Les Anciens demandent justice.",
+      "humeur": "tristesse"
     },
     {
       "dit": "jeune",
-      "texte": "Ce sont des soldats. Ils connaissent le fort. Les Jeunes demandent qu'on les garde."
+      "texte": "Ce sont des soldats. Ils connaissent le fort. Les Jeunes demandent qu'on les garde.",
+      "humeur": "vif"
     },
     {
       "aller": "avec_mere",
@@ -24,7 +27,8 @@
     },
     {
       "dit": "assiatou",
-      "texte": "Le voyageur les a pris. Que le voyageur décide."
+      "texte": "Le voyageur les a pris. Que le voyageur décide.",
+      "humeur": "solennel"
     },
     {
       "cinematique": false
@@ -49,11 +53,13 @@
     },
     {
       "dit": "kadi",
-      "texte": "Il avait onze ans. Il gardait les chèvres. Dis-moi, prince, ce que vaut ta clémence pour lui."
+      "texte": "Il avait onze ans. Il gardait les chèvres. Dis-moi, prince, ce que vaut ta clémence pour lui.",
+      "humeur": "tristesse"
     },
     {
       "dit": "assiatou",
-      "texte": "Le voyageur les a pris. Que le voyageur décide, ou qu'il laisse décider la mère."
+      "texte": "Le voyageur les a pris. Que le voyageur décide, ou qu'il laisse décider la mère.",
+      "humeur": "solennel"
     },
     {
       "cinematique": false
@@ -93,11 +99,13 @@
     },
     {
       "dit": "koffi",
-      "texte": "Tu as respecté ta parole devant la Lance. Je m'en souviendrai."
+      "texte": "Tu as respecté ta parole devant la Lance. Je m'en souviendrai.",
+      "humeur": "neutre"
     },
     {
       "dit": "nafi",
-      "texte": "Sept hommes qui avaient faim. Tu les donnes à celui qui nous affame."
+      "texte": "Sept hommes qui avaient faim. Tu les donnes à celui qui nous affame.",
+      "humeur": "colere"
     },
     {
       "aller": "suite"
@@ -117,11 +125,13 @@
     },
     {
       "dit": "chef_deserteurs",
-      "texte": "Tu nous gardes ? Alors on te doit la vie. Le Grenier, on le connaît : il y a un passage par les caves."
+      "texte": "Tu nous gardes ? Alors on te doit la vie. Le Grenier, on le connaît : il y a un passage par les caves.",
+      "humeur": "surprise"
     },
     {
       "dit": "koffi",
-      "texte": "Je vais devoir mentir à Essomba. Je n'aime pas mentir, prince. Ça se paie."
+      "texte": "Je vais devoir mentir à Essomba. Je n'aime pas mentir, prince. Ça se paie.",
+      "humeur": "doute"
     },
     {
       "aller": "suite"
@@ -141,19 +151,23 @@
     },
     {
       "dit": "kadi",
-      "texte": "(Elle regarde Bouba longtemps.) Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui."
+      "texte": "(Elle regarde Bouba longtemps.) Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui.",
+      "humeur": "solennel"
     },
     {
       "dit": "bouba",
-      "texte": "(Il pleure sans bruit.) Oui, mère."
+      "texte": "(Il pleure sans bruit.) Oui, mère.",
+      "humeur": "tristesse"
     },
     {
       "dit": "chef_deserteurs",
-      "texte": "Les autres te suivront, prince. Et le Grenier a un passage par les caves."
+      "texte": "Les autres te suivront, prince. Et le Grenier a un passage par les caves.",
+      "humeur": "neutre"
     },
     {
       "dit": "koffi",
-      "texte": "Une mère a pardonné. Je devrai quand même mentir à Essomba."
+      "texte": "Une mère a pardonné. Je devrai quand même mentir à Essomba.",
+      "humeur": "doute"
     },
     {
       "aller": "suite"
