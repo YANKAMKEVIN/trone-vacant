@@ -1,0 +1,23 @@
+{
+  "_doc": "Région : la nuit au foyer de Kélenga ; la journée suivante s'ouvre sur les deux routes, l'est et l'ouest. [D]",
+  "lieu": "savanes_region",
+  "une_fois": true,
+  "id": "ch5_03_matin",
+  "etapes": [
+    {
+      "evenement": "carton",
+      "texte": "La nuit passe. Au matin, le feu fume encore.",
+      "duree": 2.0
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        7.2,
+        4.2
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    }
+  ]
+}

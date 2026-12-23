@@ -10,6 +10,8 @@
     "en": "English"
   },
   "fichiers_exclus": [
+    "monde/gestes_habitants.json",
+    "personnages/modeles.json",
     "i18n/*",
     "bot/*",
     "regions/*",

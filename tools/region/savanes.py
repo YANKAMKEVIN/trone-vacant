@@ -16,54 +16,11 @@ import numpy as np
 from scipy.ndimage import map_coordinates
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from forme import N, SIZE, X, Z, curve, near, noise, step  # noqa: E402
 from sol import Soil  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
-SIZE, N = 300, 301
-X, Z = np.meshgrid(np.arange(N) - SIZE / 2, np.arange(N) - SIZE / 2)
 HERBE, CHEMIN, ROCHE, CHAMP, LIT = range(5)
-
-
-def step(a, b, v):
-    t = np.clip((v - a) / (b - a), 0, 1)
-    return t * t * (3 - 2 * t)
-
-
-def noise(scale, seed):
-    rng = np.random.default_rng(seed)
-    g = rng.uniform(-1, 1, (int(SIZE / scale) + 4,) * 2)
-    u, v = (X + SIZE / 2) / scale, (Z + SIZE / 2) / scale
-    i, j = u.astype(int), v.astype(int)
-    fu, fv = u - i, v - j
-    fu, fv = fu * fu * (3 - 2 * fu), fv * fv * (3 - 2 * fv)
-    return (g[j, i] * (1 - fu) + g[j, i + 1] * fu) * (1 - fv) + (g[j + 1, i] * (1 - fu) + g[j + 1, i + 1] * fu) * fv
-
-
-def curve(points, pace=0.5):
-    """Courbe douce par les points (x, z, y), tous les demi-mètres."""
-    p = np.array([list(q) for q in points], float)
-    p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
-    out = []
-    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
-        n = max(2, int(np.hypot(*(c - b)[:2]) / pace))
-        for t in np.arange(n) / n:
-            out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
-    out.append(p[-2])
-    return np.array(out)
-
-
-def near(path):
-    """Distance de chaque case au chemin, et hauteur du chemin au point le plus proche."""
-    dist, high = np.full(X.shape, 1e9), np.zeros(X.shape)
-    for x, z, y in path[::2]:
-        i0, i1 = int(max(0, x + 150 - 16)), int(min(N, x + 150 + 17))
-        j0, j1 = int(max(0, z + 150 - 16)), int(min(N, z + 150 + 17))
-        s = np.s_[j0:j1, i0:i1]
-        d = np.hypot(X[s] - x, Z[s] - z)
-        m = d < dist[s]
-        dist[s] = np.where(m, d, dist[s])
-        high[s] = np.where(m, y, high[s])
-    return dist, high
 
 
 # --- chemins : (x, z, hauteur), largeur ------------------------------------------------------
@@ -85,7 +42,7 @@ PALIERS = {
     "arrivee": (0, 141, 6, 24), "belvedere_col": (-31, 111, 6, 16), "hyenes": (27, 82, 8, 9.8), "pied_col": (4, 55, 4, 3.4),
     "champ_bataille": (-97, 4, 9, 10.2), "sommet_vent": (-131, -12, 8, 22), "saut_vent": (-122, -58, 4, 18.5),
     "tour_guet": (100, 6, 9, .6), "camp": (100, -52, 11, -4), "taniere": (75, 40, 7, -3.6),
-    "parvis": (0, -93, 9, 9), "caves": (-31, -112, 5, .6),
+    "abri": (-74, 90, 7, 16), "gue": (117, -25, 7, .3), "parvis": (0, -93, 9, 9), "caves": (-31, -112, 5, .6),
 }
 RAVIN = [(56, 78, 0), (70, 52, 0), (75, 30, 0), (75, 0, 0), (80, -24, 0), (98, -50, 0), (128, -62, 0), (149, -66, 0)]
 
@@ -162,6 +119,7 @@ def village():
         out.append({"id": f"etal_{i}", "type": f"etal_{what}", "position": [x, 0, z], "yaw_deg": yaw, "taille": [3.9, 3.0, 3.2]})
     out.append({"id": "four_potieres", "type": "four_vent", "position": [-25, 0, 15], "yaw_deg": 40, "taille": [2.8, 2.8, 2.4]})
     out.append({"id": "puits", "type": "puits_vent", "position": [-9, 0, 6], "yaw_deg": 20, "taille": [2.6, 2.6, 2.6]})
+    out.append({"id": "mortier", "type": "mortier", "position": [-19, 0, 20.4], "yaw_deg": 0, "taille": [.7, .7, .8]})
     out.append({"id": "enclos_zebus", "type": "enclos", "position": [-20, 0, -22], "yaw_deg": 30, "taille": [8.0, 8.0, 1.1]})
     out.append({"id": "tour_vent", "type": "tour_voiles", "position": [-34, 0, 32], "yaw_deg": 20, "taille": [3.2, 3.2, 14.0]})
     # Portes dans l'axe de l'enceinte ; un quart d'enceinte entre deux portes, ses collisions en boîtes cachées.
@@ -265,6 +223,12 @@ MOMENTS = {
     "nuit": {"energie": .62, "ambiance": "#34458A", "soleil": "#7C98FF", "saturation": .85, "brouillard": {"densite": .0022, "couleur": "#31406B"},
              "brume_altitude": .5, "brume_basse": .10, "contre_jour": {"couleur": "#5E74C8", "energie": .15}},
 }
+PROPS = [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [6.2, 0, 3.4], "yaw_deg": 0, "height": .5, "collider": "box"},
+         {"id": "banc_foyer", "model": "res://assets/decor/marais/banc_bois.glb", "position": [7.6, 0, 1.4], "yaw_deg": 40, "height": .75, "collider": "box"}]
+FINDS = [{"id": k, "position": [x, z], **({"cauris": v} if isinstance(v, int) else {"objet": v, "modele": "res://assets/decor/prologue/jarre.glb", "hauteur": .6, "yaw_deg": 20})}
+         for k, x, z, v in (("belvedere_col", -36, 113, 40), ("crete", -91, 66, 60), ("abri_berger", -78, 93, "baume"), ("herbes", 72, 73.5, 45), ("ravin", 77.5, 22, 50),
+                            ("termitiere", 122, 1, 40), ("tour_guet", 111, 9, "baume"), ("bataille", -103.5, 2, 55), ("sommet", -135, -9, "tonique"), ("saut", -124, -60, 70),
+                            ("baobab_ouest", -52, 71, 35), ("baobab_nord", -48, -92, 50), ("caves", -35, -107, "baume"), ("retour", 60, -77, 45), ("tour_voiles", -36.5, 29.5, 30))]
 FIELDS = ((-34, -8, 47, 62), (12, 34, 44, 58), (34, 54, 14, 36), (-56, -44, 14, 40))
 WIDE = ("col", "est", "grenier", "falaises")
 
@@ -352,10 +316,10 @@ def main():
         "id": "savanes_region", "nom": "Les Hautes Savanes", "contexte": "Essai de région", "plein_air": True,
         "climat": climat, "lointain": {"origine": [0, 0], "altitude": 0, "cap_deg": 0, "reperes": False},
         "size": {"width": SIZE, "depth": SIZE, "height": 60.0}, "spawn": {"position": [0, 24, 141], "yaw": 0.0},
-        "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "sol": "res://assets/decor/savanes/textures/savanes_sol.png", "semis": semis, "faune": False,
-        "lueurs": {"moments": {"matin": .2, "soir": .5, "nuit": 1.0}, "couleur": "ffad5c", "maisons": [p["id"] for p in huts if p["type"] == "case_fleur"], "taches": glow},
+        "palette": base["palette"], "surfaces": base["surfaces"], "region": "savanes_region", "sol": "res://assets/decor/savanes/textures/savanes_sol.png", "semis_region": semis, "lueurs": {"moments": {"matin": .2, "soir": .5, "nuit": 1.0}, "couleur": "ffad5c", "maisons": [p["id"] for p in huts if p["type"] == "case_fleur"], "taches": glow},
         "props": [{"id": f"arbre_{i}", "model": "res://assets/decor/prologue/fromager.glb", "position": [x, -.2, z], "yaw_deg": i * 47,
-                   "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)],
+                   "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)] + PROPS,
+        "trouvailles": FINDS, "feux_recit": [{"id": "foyer", "si": "!ch5.etape | ch5.pas>=3", "position": [6.2, .35, 3.4], "color": "e8a04a", "energy": 2.2, "range": 8.0}],
         "batisses": huts, "blocs": blocs + volumes, "hangings": [], "zones": [], "torches": [],
         "passages": [
             {"id": "ravin_sud", "geste": "descendre", "a": [66.5, 24], "b": [71, 25]},
@@ -396,4 +360,5 @@ def main():
         im.save(sys.argv[1])
 
 
-main()
+if __name__ == "__main__":
+    main()

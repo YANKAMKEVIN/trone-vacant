@@ -19,6 +19,8 @@ var stick: TouchStick
 ## Couche de tension du passage discret (null hors passage).
 var tension: TensionLayer3D
 var _steps_sound: String = ""
+## Musique et foulées d'une région continue ; null ailleurs.
+var score: RegionScore
 var _step_phase: float = 0.0
 ## Récit du lieu : dialogues, choix, cinématiques, bouton contextuel ([StoryDirector]).
 var story: StoryDirector
@@ -58,6 +60,8 @@ var gestures: GestureLayer
 var coach: CoachLayer
 ## Faune ambiante d'un lieu en plein air ([FaunaLayer]) ; null en intérieur.
 var fauna: FaunaLayer
+## Habitants, troupeaux, voiliers et sons placés ([VillageLife]) ; null sans données.
+var life: VillageLife
 
 
 ## Construit le lieu de [param game_state] ; rend null si ses données sont absentes.
@@ -168,6 +172,9 @@ func _ready() -> void:
 	EncounterField.attach(self)
 	# Après les rencontres : une bête déjà postée en ennemi n'est pas reprise en faune.
 	fauna = FaunaLayer.attach(self)
+	life = VillageLife.attach(self)
+	RegionEnergy.attach(self)
+	score = RegionScore.attach(self)
 	coach = CoachLayer.attach(self)
 	_build_sounds()
 
@@ -248,4 +255,7 @@ func _play_steps() -> void:
 	_step_phase = phase
 	if crossed > 0 and not _steps_sound.is_empty() \
 			and player.ground_speed() >= Audio.catalog.steps_min_speed():
-		Audio.play_sound_at(_steps_sound, player)
+		var here := score.step_sound(player.global_position) if score != null else ""
+		Audio.play_sound_at(here if not here.is_empty() else _steps_sound, player)
+		if score != null:
+			score.stride(player.global_position, player.ground_speed())

@@ -8,6 +8,10 @@ uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
 // Énergie de la province : 1 = les machines vivent, 0 = tout est éteint.
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
+// Retour des cristaux ([RegionEnergy]) : la lumière gagne le pays en cercle depuis un centre.
+uniform float energie_repos = 0.0;
+uniform vec3 vague_centre = vec3(0.0);
+uniform float vague_rayon = 100000.0;
 // Ciel du moment ([method KitWind.set_sky]) : ce que le laiton reflète, sans sonde ni texture.
 uniform vec3 ciel_haut : source_color = vec3(0.35, 0.40, 0.55);
 uniform vec3 horizon : source_color = vec3(0.95, 0.68, 0.45);
@@ -24,10 +28,14 @@ vec3 mirror(vec3 r) {
 
 varying vec3 at;
 varying vec3 facing;
+varying float force;
 
 void vertex() {
 	at = VERTEX;
 	facing = abs(NORMAL);
+	float away = distance((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, vague_centre.xz);
+	force = mix(energie, energie_repos, smoothstep(vague_rayon - 6.0, vague_rayon, away));
+	force += 1.6 * smoothstep(vague_rayon - 14.0, vague_rayon - 5.0, away) * (1.0 - smoothstep(vague_rayon - 5.0, vague_rayon, away));
 }
 
 void fragment() {
@@ -43,7 +51,7 @@ void fragment() {
 	METALLIC = metal * 0.6;
 	ROUGHNESS = mix(0.93, 0.36, metal);
 	SPECULAR = 0.25;
-	EMISSION = base * glow * energie * eclat * breath * 1.5;
+	EMISSION = base * glow * force * eclat * breath * 1.5;
 	if (metal > 0.05) {
 		vec3 r = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
 		float edge = pow(1.0 - max(dot(NORMAL, VIEW), 0.0), 4.0);

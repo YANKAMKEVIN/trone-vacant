@@ -33,6 +33,8 @@ func test_every_model_has_its_height() -> void:
 		add_child_autofree(body)
 		var top := 0.0
 		for mesh: MeshInstance3D in body.model.find_children("*", "MeshInstance3D", true, false):
+			if mesh.get_parent().get_parent() is BoneAttachment3D or mesh.get_parent() is BoneAttachment3D:
+				continue  # une coiffe ou un panier ne compte pas dans la taille
 			var box := mesh.global_transform * mesh.get_aabb()
 			top = maxf(top, box.end.y)
 		assert_almost_eq(top, body.height(), body.height() * 0.06, id + " : taille")

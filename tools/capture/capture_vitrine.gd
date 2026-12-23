@@ -17,6 +17,13 @@ const VIEWS: Dictionary = {
 		"porte": [[3.0, 3.6, 54.0], [0.0, 7.0, 41.0]],
 		"etals": [[22.0, 3.7, 22.5], [16.5, 3.0, 17.0]],
 		"puits": [[-5.0, 3.8, 10.5], [-9.5, 3.4, 5.0]],
+		"pileuses": [[-16.0, 1.9, 24.4], [-19.0, 1.0, 20.4]],
+		"anciens": [[1.5, 1.8, 8.4], [5.4, 1.1, 4.0]],
+		"comptoir": [[20.4, 1.8, 20.6], [18.4, 1.3, 16.6]],
+		"troupeau": [[-12.0, 1.9, -15.0], [-20.0, 0.9, -21.5]],
+		"foyer": [[2.6, 1.9, 6.6], [7.4, 0.9, 3.2]],
+		"camp": [[108.0, 3.0, -42.0], [99.0, 1.0, -53.0]],
+		"lucarne": [[-24.0, 4.0, -101.0], [-13.0, 3.0, -108.0]],
 		"pont": [[60.5, 2.8, 4.5], [76.0, 0.8, 0.0]],
 	},
 	"kelenga": {
@@ -44,6 +51,10 @@ func _run() -> void:
 	state.place = place_id
 	state.moment = args[2] if args.size() > 2 else "soir"
 	state.flags = {"prologue.fini": true}
+	if not OS.get_environment("ETAPE").is_empty():  # étape du chapitre 5 : ETAPE=kelenga (Tribut), ETAPE=serment
+		state.flags.merge({"ch5.etape": OS.get_environment("ETAPE"), "ch5.pas": 5, "recit.ch5_03_feu": true})
+		if OS.get_environment("ETAPE") == "serment":
+			state.flags.merge({"recit.ch5_11_massamba": true, "region.savanes.rallume": true})
 	var graphics: Node = root.get_node("Graphics")
 	graphics.apply("haut")
 	var place: Node = load("res://game/world/place.gd").create(state)
@@ -65,6 +76,15 @@ func _run() -> void:
 		camera.global_position = Vector3(eye[0], eye[1] + place.layout.ground_y(eye[0], eye[2]), eye[2])
 		camera.look_at(Vector3(aim[0], aim[1] + place.layout.ground_y(aim[0], aim[2]), aim[2]))
 		camera.make_current()
+		# La vie du lieu suit le héros : il est là où l'on regarde, hors du cadre.
+		if place.layout.region != null and view != "depart":
+			place.player.global_position = Vector3(eye[0], place.layout.ground_y(eye[0], eye[2]), eye[2])
+			place.player.visible = false
+			if place.followers != null:
+				place.followers.visible = false
+			place.life.choose(Vector2(eye[0], eye[2]))
+			for i in 40:
+				await process_frame
 		var grass := place.get_node_or_null("Herbes")
 		if grass != null:
 			grass.hero = camera

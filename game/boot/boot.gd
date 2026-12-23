@@ -182,8 +182,12 @@ func travel(step: Dictionary) -> void:
 	if traveling:
 		_queued_travel.append(step.duplicate(true))
 		return
-	traveling = true
 	var state := Saves.state
+	step = RegionStory.redirect(step, state.flags, state.place, state.moment)
+	if step.get("a_pied", false):
+		Saves.save_now()
+		return
+	traveling = true
 	place.capture(state)
 	var at: Array = step.get("position", [0.0, 0.0])
 	var from_place := state.place

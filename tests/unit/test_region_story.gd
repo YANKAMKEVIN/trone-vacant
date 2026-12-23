@@ -1,0 +1,52 @@
+extends GutTest
+## Le chapitre 5 joué dans la région : voyages redirigés, marche sans écran noir, énergie des machines.
+
+const IN_REGION := {"region.savanes": true}
+
+
+func _trip(place: String, at: Array, moment := "jour") -> Dictionary:
+	return {"lieu": place, "position": at, "moment": moment}
+
+
+func test_a_game_begun_before_keeps_its_places() -> void:
+	var step := _trip("kelenga", [0.0, 4.5])
+	assert_eq(RegionStory.redirect(step, {}), step)
+
+
+func test_travels_lead_to_the_matching_spot() -> void:
+	var gate := RegionStory.redirect(_trip("abords_grenier", [0.0, -9.6]), IN_REGION)
+	var caves := RegionStory.redirect(_trip("abords_grenier", [-8.6, -9.0]), IN_REGION)
+	assert_eq(str(gate.lieu), "savanes_region")
+	assert_eq(Vector2(gate.position[0], gate.position[1]), Vector2(0, -96))
+	assert_eq(Vector2(caves.position[0], caves.position[1]), Vector2(-33.5, -112))
+
+
+func test_other_places_are_untouched() -> void:
+	var step := _trip("grand_grenier", [3.0, 11.5])
+	assert_eq(RegionStory.redirect(step, IN_REGION), step)
+
+
+func test_same_hour_in_the_region_is_walked() -> void:
+	var step := _trip("kelenga", [0.0, 4.5])
+	assert_true(RegionStory.redirect(step, IN_REGION, "savanes_region", "jour").a_pied)
+	assert_false(RegionStory.redirect(step, IN_REGION, "savanes_region", "soir").a_pied, "l'heure change")
+	assert_false(RegionStory.redirect(step, IN_REGION, "toit_tour", "jour").a_pied, "autre lieu")
+
+
+func test_the_oath_is_sworn_at_dusk() -> void:
+	var trip := RegionStory.redirect(_trip("kelenga", [0.0, 4.5]), IN_REGION, "toit_tour", "nuit")
+	assert_eq(str(trip.moment), "soir", "le retour des cristaux se voit mieux au couchant")
+
+
+func test_an_interrupted_scene_resumes_in_the_region() -> void:
+	assert_true(RegionStory.stands_for("savanes_region", "camp_deserteurs"))
+	assert_true(RegionStory.stands_for("kelenga", "kelenga"))
+	assert_false(RegionStory.stands_for("kelenga", "camp_deserteurs"))
+	assert_false(RegionStory.stands_for("savanes_region", "salle_du_trone"))
+
+
+func test_machines_die_with_the_tribute_and_wake_after_the_tower() -> void:
+	var story := RegionStory.of("savanes_region")
+	assert_eq(RegionStory.energy(story, {}), 1.0, "départ d'essai")
+	assert_lt(RegionStory.energy(story, {"ch5.etape": "kelenga"}), 0.3)
+	assert_eq(RegionStory.energy(story, {"ch5.etape": "serment", "recit.ch5_11_massamba": true}), 1.0)

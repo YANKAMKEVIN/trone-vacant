@@ -1,6 +1,6 @@
 class_name RegionScatter
 extends RefCounted
-## Semis d'une région (`semis` du lieu, écrits par tools/region/) : éboulis, termitières, buissons, bois
+## Semis d'une région (`semis_region` du lieu, écrits par tools/region/) : éboulis, termitières, buissons, bois
 ## mort. Un maillage de [KitWind] répété, un appel de dessin par case de [constant CELL] mètres.
 ##
 ## Champs : `piece`, `portee` (m), `points` [[x, z, tour (°), taille], …].

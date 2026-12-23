@@ -37,7 +37,8 @@ func _process(delta: float) -> void:
 		return
 	if camera.global_position.distance_to(body.global_position) > reach:
 		return
-	_time += delta
+	# Sans cristaux, les machines tournent à peine.
+	_time += delta * maxf(0.08, KitWind.energy)
 	advance(_time)
 
 

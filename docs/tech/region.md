@@ -42,5 +42,27 @@ souffle, champ de la caméra ouvert). Ses compagnons forcent l'allure. Réglages
 **Caméra** : départ à −14° dans une région, inclinaison jusqu'à +32° pour voir le ciel (le bras s'arrête à
 −6°, la caméra seule lève les yeux). Réglages : `data/player/camera.json`.
 
-**Reste à faire** : horaires des habitants, chargement par
-morceaux des objets, lumière cuite d'une région. Toutes les tailles et places sont [D].
+**Vie** : [VillageLife] (`data/monde/habitants/<région>.json`) pose habitants, troupeaux, voiliers et sons placés.
+Chaque habitant suit sa journée ([VillagerRoute] : matin, jour, soir, nuit), travaille ([WorkPose],
+`data/monde/gestes_habitants.json`) et salue Kamé. Bêtes modelées : [LivingPiece], [TowerBird].
+
+**Tenues** : un personnage nouveau = un `corps` existant + une `tenue` reteinte (`tools/assets/tenue.py`,
+`data/personnages/tenues.json`) + des `accessoires` (`tools/blender/coiffes.py`), portés par [CharacterOutfit].
+
+**Le chapitre 5 dans la région** (`--depart=chapitre5_region`) : `tools/region/recit_savanes.py` replace les
+déclencheurs, acteurs et combats des six petits lieux, sans recopier une scène. [RegionStory]
+(`data/regions/savanes_recit.json`) redirige les voyages du récit **seulement si la partie porte le drapeau
+`region.savanes`** : une partie commencée garde les anciens lieux, le format de sauvegarde ne change pas. À la même
+heure, on marche (clé `a_pied`) : l'écran noir ne reste que pour la nuit qui passe et les intérieurs. L'est (traces,
+camp) et l'ouest (falaises) se jouent dans l'ordre voulu ; le Grand Grenier se prend par la porte, les caves ou la
+lucarne au bout de la corde. Le guet suit l'histoire ([method EncounterField.follow_story]).
+
+**Cristaux** : [RegionEnergy] baisse lumière et machines à 12 % dès l'arrivée du Tribut ; après la tour, une vague
+part du grand arbre et rallume le pays en 11 s. **Musique** : [RegionScore], trois couches accordées sur les deux
+musiques de la région (`tools/audio/synth_region.py` : village, danger, réveil) ; foulées selon la matière du sol,
+vibrations légères en course (`tokens.json`).
+
+Bots : `tools/region/bots_savanes.py` écrit `chapitre5_region` (l'est d'abord) et `chapitre5_region_vent` (l'ouest
+d'abord), à lancer avec le départ du même nom (BOT_TIMEOUT=2400).
+
+**Reste à faire** : chargement par morceaux des objets, lumière cuite d'une région. Toutes les tailles et places sont [D].

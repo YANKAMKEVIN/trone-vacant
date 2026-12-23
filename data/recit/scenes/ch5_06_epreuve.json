@@ -31,6 +31,10 @@
       "ton": "progres"
     },
     {
+      "aller": "camp_reste",
+      "si": "!recit.ch5_05_camp"
+    },
+    {
       "dit": "tiemoko",
       "texte": "Le roi aussi, il est monté ici. Il est redescendu plus léger. Rentrons : le conseil t'attend."
     },
@@ -41,6 +45,9 @@
       }
     },
     {
+      "objectif": "Rejoindre le conseil sous le grand arbre de Kélenga"
+    },
+    {
       "lieu": "kelenga",
       "position": [
         0.0,
@@ -49,6 +56,19 @@
       "orientation": 0.0,
       "moment": "jour",
       "eclairage": ""
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "camp_reste"
+    },
+    {
+      "dit": "tiemoko",
+      "texte": "Le roi aussi, il est monté ici. Il est redescendu plus léger. Va, maintenant. Les pillards sont à l'est, et le conseil voudra une réponse."
+    },
+    {
+      "objectif": "Suivre les traces des pillards sur la piste des Termitières"
     }
   ]
 }

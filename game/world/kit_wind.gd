@@ -69,6 +69,8 @@ const FAR_REACH := {"autres": 40.0, "lampe_vent": 30.0, "grand_grenier": 95.0, "
 const FAR_SHARE_LIGHT: float = 0.65
 
 static var _material: ShaderMaterial
+## Énergie en cours (0 à 1) : elle règle aussi l'allure des anneaux ([WindMotion]).
+static var energy: float = 1.0
 
 
 static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary) -> void:
@@ -182,4 +184,22 @@ static func set_sky(profile: Dictionary) -> void:
 
 ## Énergie de la province : 1 = vivante, 0 = éteinte.
 static func set_energy(value: float) -> void:
-	material().set_shader_parameter("energie", clampf(value, 0.0, 1.0))
+	energy = clampf(value, 0.0, 1.0)
+	material().set_shader_parameter("energie", energy)
+
+
+## Hors de la vague de réveil, les machines gardent [param value].
+static func set_rest(value: float) -> void:
+	material().set_shader_parameter("energie_repos", clampf(value, 0.0, 1.0))
+
+
+## Vague de lumière : au-delà de [param radius] mètres de [param centre], l'énergie reste au repos.
+static func set_wave(centre: Vector3, radius: float) -> void:
+	material().set_shader_parameter("vague_centre", centre)
+	material().set_shader_parameter("vague_rayon", radius)
+
+
+## Tout est allumé, sans vague (à l'entrée et à la sortie d'un lieu : la matière est partagée).
+static func reset_energy() -> void:
+	set_energy(1.0)
+	set_wave(Vector3.ZERO, 100000.0)

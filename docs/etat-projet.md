@@ -1,10 +1,19 @@
 # État du projet
 
-_Mis à jour le 2026-12-22._
+_Mis à jour le 2026-12-23._
 
-## Vitrine 3D Kélenga — branche `claude/kelenga-vitrine` (22/12)
+## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 
-Une scène 3D au plus haut niveau avant de décider de la suite de la 3D : plan, [D] et limites dans `docs/tech/vitrine_kelenga.md`. **Étapes 1 et 2 validées par Kevin** (relief, horizon, cases rondes, cours). **Étape 3 faite** (soleil derrière le Grand Grenier, portes et feux allumés, poussière dorée, enclos, lumière recuite), **à juger par Kevin**. Prochaine : étape 4, les personnages. Fluidité non mesurée ; pas de fusion sans son accord.
+Plan en six lots (vers 19/20) enchaînés sans crédit à la demande de Kevin ; méthode et fichiers dans `docs/tech/region.md`.
+**Fait** : 1 sols, herbe, mil, nature ; 2 lumière ; 3 vie (habitants à l'ouvrage, troupeaux, grand oiseau, sons placés) ;
+4 **chapitre 5 entier dans la région**, est et ouest dans l'ordre voulu, trois entrées au Grand Grenier, village presque éteint
+par le Tribut puis rallumé par une vague au soir du serment, 15 trouvailles, 14 répliques de route ; 5 huit personnages par
+retouche et accessoires ; 6 couches musicales, foulées selon le sol, vibrations. Bots `chapitre5_region` et
+`chapitre5_region_vent` réussis (CI : « Bot (région des Savanes) »).
+**À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
+(`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
+vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
+niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux au couchant.
 
 ## Bande-annonce Play Store — branche `claude/boutique-bande-annonce` (21/12, fin du point 49)
 

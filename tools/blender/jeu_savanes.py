@@ -15,6 +15,7 @@ import bpy
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
+import betes_savanes as betes
 import brousse
 import grand_grenier
 import lieux_vent
@@ -78,8 +79,11 @@ def mover(ob):
     return None
 
 
-def export(name, build, seed, floats, ground=True):
-    for level, suffix in (("haut", "_haut"), ("leger", ""), ("loin", "_loin")):
+LEVELS = (("haut", "_haut"), ("leger", ""), ("loin", "_loin"))
+
+
+def export(name, build, seed, floats, ground=True, levels=LEVELS):
+    for level, suffix in levels:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         import addon_utils
         addon_utils.enable("io_scene_gltf2")
@@ -217,6 +221,8 @@ PIECES = {
     "eboulis": (nature.scree, 4, ("rien",)),
     "eboulis_b": (nature.scree, 23, ("rien",)),
     "termitiere": (nature.termite, 4, ("rien",)),
+    "voilier": (betes.sail_bird, 4, ("rien",), False),
+    "zebu": (betes.zebu, 4, ("rien",)),
     "bouche_caves": (nature.cave_mouth, 4, ("rien",)),
     "tour_guet": (brousse.watchtower, 4, ("guet_feu",)),
     "tente": (brousse.tent, 4, ("rien",)),

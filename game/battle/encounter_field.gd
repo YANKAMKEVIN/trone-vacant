@@ -54,6 +54,11 @@ static func flag_of(id: String) -> String:
 	return "combat." + id
 
 
+## Distance (m) au-delà de laquelle un groupe se poste ou s'en va pendant qu'on explore une région [D].
+const POST_AWAY: float = 30.0
+var _since_story: float = 0.0
+
+
 func _ready() -> void:
 	on_defeat = func() -> void: get_tree().reload_current_scene()
 	for path in files(place.layout.id):
@@ -65,11 +70,35 @@ func _ready() -> void:
 			_settings = data.get("guet", {})
 		for entry: Dictionary in data.get("rencontres", []):
 			_entries.append(entry)
-			if not place.state.flags.get(flag_of(String(entry["id"])), false) \
-					and not bool(entry.get("sur_demande", false)) \
-					and StoryScene.holds(String(entry.get("si", "")), place.state.flags) \
-					and at_moment(String(entry.get("moment", "")), place.state.moment):
+			if _wanted(entry):
 				guards.append(_post(entry))
+
+
+## Vrai si le groupe [param entry] doit se tenir là maintenant.
+func _wanted(entry: Dictionary) -> bool:
+	return not place.state.flags.get(flag_of(String(entry["id"])), false) \
+			and not bool(entry.get("sur_demande", false)) \
+			and StoryScene.holds(String(entry.get("si", "")), place.state.flags) \
+			and at_moment(String(entry.get("moment", "")), place.state.moment)
+
+
+## Dans une région, on ne quitte pas le lieu quand l'histoire avance : le guet suit le récit, un groupe
+## à la fois, et jamais sous les yeux du joueur ([constant POST_AWAY]).
+func follow_story(at: Vector2) -> void:
+	for entry in _entries:
+		var id := String(entry["id"])
+		var posted := guards.filter(func(g: Dictionary) -> bool: return String(g["id"]) == id)
+		var c: Array = entry["terrain"]["centre"]
+		if at.distance_to(Vector2(c[0], c[1])) < POST_AWAY or bool(entry.get("sur_demande", false)):
+			continue
+		if posted.is_empty() and _wanted(entry):
+			guards.append(_post(entry))
+			return
+		if not posted.is_empty() and not _wanted(entry):
+			for figure: Node3D in posted[0]["figures"]:
+				figure.queue_free()
+			guards.erase(posted[0])
+			return
 
 
 ## Vrai si le moment [param now] convient à la condition [param wanted] d'un groupe : vide
@@ -149,6 +178,10 @@ func _physics_process(delta: float) -> void:
 			or (place.shots != null and place.shots.playing):
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	_since_story += delta
+	if _since_story > 0.7 and place.layout.region != null:
+		_since_story = 0.0
+		follow_story(at)
 	for g in guards:
 		var watch: EncounterWatch = g["watch"]
 		if float(g["repit"]) > 0.0:

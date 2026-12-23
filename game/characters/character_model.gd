@@ -161,6 +161,12 @@ func _build() -> void:
 		mesh.set_layer_mask_value(CHARACTER_LAYER, true)
 	if String(entry.get("squelette", "mixamo")) == "mixamo":
 		CombatClips.attach(player, skeleton)
+	if entry.has("corps"):
+		# Corps partagé : même squelette, à la taille de celui qui le porte.
+		model.scale *= height() / float(entry_of(str(entry.corps)).get("taille", height()))
+	if entry.has("tenue"):
+		CharacterOutfit.dress(model, load(str(entry.tenue)))
+	CharacterOutfit.wear(self, entry.get("accessoires", []))
 	tissues = SecondaryMotion.attach(skeleton, model, id, SecondaryMotion.tier_allows())
 	skinned = SkinLook.apply(model, id) > 0
 	set_process(skinned)

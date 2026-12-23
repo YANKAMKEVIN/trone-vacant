@@ -1,85 +1,19 @@
 {
-  "_doc": "Région des Savanes en volumes gris : un combat par direction, sur un palier plat, tous évitables. Hors de l'histoire. Valeurs [D].",
+  "_doc": "Écrit par tools/region/recit_savanes.py : combats du chapitre 5 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
   "rencontres": [
-    {
-      "id": "reg_hyenes",
-      "rencontre": "ch5_hyenes_col",
-      "regard_deg": 150.0,
-      "terrain": {
-        "centre": [
-          27.0,
-          82.0
-        ],
-        "yaw_deg": 0.0,
-        "camera": {
-          "recul": 6.8,
-          "hauteur": 4.0
-        }
-      }
-    },
-    {
-      "id": "reg_lanciers",
-      "rencontre": "ch5_falaises",
-      "regard_deg": 90.0,
-      "terrain": {
-        "centre": [
-          -97.0,
-          4.0
-        ],
-        "yaw_deg": 90.0,
-        "camera": {
-          "recul": 6.8,
-          "hauteur": 4.0
-        }
-      }
-    },
-    {
-      "id": "reg_borgne",
-      "rencontre": "ch5_la_borgne",
-      "regard_deg": 0.0,
-      "terrain": {
-        "centre": [
-          75.0,
-          40.0
-        ],
-        "yaw_deg": 0.0,
-        "camera": {
-          "recul": 6.8,
-          "hauteur": 4.0
-        }
-      }
-    },
-    {
-      "id": "reg_camp",
-      "rencontre": "ch5_camp",
-      "regard_deg": 180.0,
-      "terrain": {
-        "centre": [
-          100.0,
-          -52.0
-        ],
-        "yaw_deg": 0.0,
-        "camera": {
-          "recul": 6.8,
-          "hauteur": 4.0
-        }
-      }
-    },
-    {
-      "id": "reg_abords",
-      "rencontre": "ch5_abords",
-      "regard_deg": 180.0,
-      "terrain": {
-        "centre": [
-          0.0,
-          -93.0
-        ],
-        "yaw_deg": 0.0,
-        "camera": {
-          "recul": 6.8,
-          "hauteur": 4.0
-        }
-      }
-    }
+    {"id": "hyenes_col", "rencontre": "ch5_hyenes_col", "regard_deg": 150.0, "terrain": {"centre": [27.0, 82.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch5.etape=col"},
+    {"id": "abri_hyenes", "rencontre": "ch5_abri_hyenes", "regard_deg": 120.0, "terrain": {"centre": [-74.0, 90.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch5.etape=col"},
+    {"id": "hyenes_piste", "rencontre": "ch5_hyenes_piste", "regard_deg": 180.0, "terrain": {"centre": [117.0, -25.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch5.etape=piste"},
+    {"id": "tour_de_guet", "rencontre": "ch5_tour_de_guet", "regard_deg": 180.0, "terrain": {"centre": [99.0, 4.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "la_borgne", "rencontre": "ch5_la_borgne", "regard_deg": 0.0, "terrain": {"centre": [75.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "camp", "rencontre": "ch5_camp", "regard_deg": 180.0, "terrain": {"centre": [100.0, -52.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "champ_lance", "rencontre": "ch5_champ_lance", "regard_deg": 90.0, "terrain": {"centre": [-97.0, 4.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch5.pas>=4 & !chapitre5.fini & !recit.ch5_06_epreuve"},
+    {"id": "falaises", "rencontre": "ch5_falaises", "regard_deg": 180.0, "terrain": {"centre": [-131.0, -12.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "abords", "rencontre": "ch5_abords", "regard_deg": 180.0, "terrain": {"centre": [0.0, -93.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch5.etape=grenier & ch5.choix=justice"},
+    {"id": "reg_hyenes", "rencontre": "ch5_hyenes_col", "regard_deg": 150.0, "terrain": {"centre": [27.0, 82.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch5.etape"},
+    {"id": "reg_lanciers", "rencontre": "ch5_champ_lance", "regard_deg": 90.0, "terrain": {"centre": [-97.0, 4.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch5.etape"},
+    {"id": "reg_borgne", "rencontre": "ch5_la_borgne", "regard_deg": 0.0, "terrain": {"centre": [75.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "si": "!ch5.etape"},
+    {"id": "reg_camp", "rencontre": "ch5_camp", "regard_deg": 180.0, "terrain": {"centre": [100.0, -52.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch5.etape"},
+    {"id": "reg_abords", "rencontre": "ch5_abords", "regard_deg": 180.0, "terrain": {"centre": [0.0, -93.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch5.etape"}
   ]
 }

@@ -137,7 +137,7 @@ func _arrive() -> void:
 	var pending: Variant = host.state.flags.get(StoryRunner.RESUME_FLAG, {})
 	if pending is Dictionary and catalog.has_scene(str(pending.get("scene", ""))):
 		var scene_id := str(pending.scene)
-		if catalog.scene(scene_id).place in ["", host.place_id()]:
+		if RegionStory.stands_for(host.place_id(), catalog.scene(scene_id).place):
 			play(scene_id)
 			return
 	for trigger in triggers:

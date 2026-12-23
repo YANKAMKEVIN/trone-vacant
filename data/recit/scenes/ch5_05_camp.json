@@ -39,6 +39,10 @@
       }
     },
     {
+      "aller": "vent_deja",
+      "si": "recit.ch5_06_epreuve"
+    },
+    {
       "pose": {
         "ch5.etape": "falaises",
         "ch5.pas": 6
@@ -46,6 +50,31 @@
     },
     {
       "objectif": "Ramener les prisonniers à Kélenga, puis suivre Pa Tiémoko aux falaises du Vent"
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    },
+    {
+      "fin": true
+    },
+    {
+      "etiquette": "vent_deja"
+    },
+    {
+      "pose": {
+        "ch5.etape": "conseil",
+        "ch5.pas": 7
+      }
+    },
+    {
+      "objectif": "Rejoindre le conseil sous le grand arbre de Kélenga"
     },
     {
       "lieu": "kelenga",
