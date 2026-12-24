@@ -149,16 +149,17 @@ func test_combat_fill_reaches_farther_than_the_exploration_fill() -> void:
 
 
 func test_granary_fill_keeps_the_dark_room_without_changing_other_arenas() -> void:
-	var placements := DataFile.load_dict("res://data/battle/placements/grand_grenier.json")
-	for encounter: Dictionary in placements.rencontres:
-		var camera := Camera3D.new()
-		add_child_autofree(camera)
-		SkinLook.widen_fill_for_combat(camera, encounter.terrain.camera.remplissage)
-		var fill := camera.get_node(SkinLook.FILL_NAME) as OmniLight3D
-		assert_almost_eq(fill.light_energy, 1.8, 0.001)
-		assert_eq(fill.light_cull_mask, 1 << (CharacterModel.CHARACTER_LAYER - 1),
-			"seuls les personnages reçoivent ce remplissage")
-		assert_false(fill.shadow_enabled, "aucune ombre supplémentaire sur mobile")
+	for room in ["grand_grenier", "chambre_foudre"]:
+		var placements := DataFile.load_dict("res://data/battle/placements/%s.json" % room)
+		for encounter: Dictionary in placements.rencontres:
+			var camera := Camera3D.new()
+			add_child_autofree(camera)
+			SkinLook.widen_fill_for_combat(camera, encounter.terrain.camera.remplissage)
+			var fill := camera.get_node(SkinLook.FILL_NAME) as OmniLight3D
+			assert_almost_eq(fill.light_energy, 1.8, 0.001)
+			assert_eq(fill.light_cull_mask, 1 << (CharacterModel.CHARACTER_LAYER - 1),
+				"seuls les personnages reçoivent ce remplissage")
+			assert_false(fill.shadow_enabled, "aucune ombre supplémentaire sur mobile")
 	var other := Camera3D.new()
 	add_child_autofree(other)
 	SkinLook.widen_fill_for_combat(other)

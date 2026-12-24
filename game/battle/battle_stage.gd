@@ -27,7 +27,7 @@ var gaze: BattleGaze
 func build(battle: Battle, own_world: bool = true) -> void:
 	if own_world:
 		_environment()
-	var spots := layout(battle)
+	var spots := layout(battle, self is BattleStage2D)
 	for c in battle.fighters:
 		var pos: Vector3 = spots[c.uid]
 		var profile: Dictionary = battle.catalog.fighters.get(c.base_id, {})
@@ -72,7 +72,7 @@ func _new_fx() -> BattleFx:
 
 ## Place de chaque combattant dans le repère du terrain (uid → position) : les alliés à gauche
 ## (−x), les ennemis à droite (+x) en deux rangs, l'arrière dans les trous de l'avant ; les remplaçants à la place du premier allié.
-static func layout(battle: Battle) -> Dictionary:
+static func layout(battle: Battle, for_2d: bool = false) -> Dictionary:
 	var field: Dictionary = BattleSettings.presentation().get("terrain", {})
 	var half := float(field.get("ecart_camps", 4.2)) / 2.0
 	var ranks := float(field.get("ecart_rangs", 1.6))
@@ -94,7 +94,9 @@ static func layout(battle: Battle) -> Dictionary:
 			spots[c.uid] = Vector3(half + echelon * i + (ranks if back else 0.0), 0, z)
 			counts[c.row] += 1
 	var encounter: Dictionary = battle.catalog.encounters.get(battle.encounter_id, {})
-	var positions: Dictionary = encounter.get("presentation", {}).get("positions", {})
+	var presentation: Dictionary = encounter.get("presentation", {})
+	var positions: Dictionary = presentation.get("positions", {}).duplicate(true)
+	if not for_2d: positions.merge(presentation.get("positions_3d", {}), true)
 	for uid: String in positions:
 		var at: Array = positions[uid]
 		if spots.has(uid) and at.size() == 3:

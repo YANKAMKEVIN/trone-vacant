@@ -55,3 +55,12 @@ func test_long_interception_hint_does_not_widen_the_plate_content() -> void:
 	await get_tree().process_frame
 	assert_lte(plate.get_child(0).size.x, plate.size.x)
 	assert_true(plate.clip_contents)
+
+
+func test_bile_is_separated_from_the_colossus_only_in_3d() -> void:
+	var b := Battle.create(BattleCatalog.shared(), "ch7_colosse", 17)
+	var three := BattleStage.layout(b)
+	var two := BattleStage.layout(b, true)
+	assert_gt(three.bile.distance_to(three.colosse_fer), 3.5)
+	assert_eq(two.bile, Vector3(3.7, 0, -0.15), "le placement peint garde sa disposition")
+	assert_eq(three.colosse_fer, two.colosse_fer)
