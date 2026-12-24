@@ -45,6 +45,7 @@ func run(target: SceneTree) -> void:
 		if arg.begins_with("--suite="):
 			for id in arg.get_slice("=", 1).split(",", false): following.append(id)
 		if arg.begins_with("--bot="): route_id = arg.get_slice("=", 1)
+		if arg.begins_with("--langue="): I18n.set_language(arg.get_slice("=", 1))
 	if not control and DisplayServer.get_name() == "headless":
 		push_error("Le film exige un rendu natif sous Xvfb distant")
 		tree.quit(1)
@@ -95,7 +96,7 @@ func _save(seconds: float) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var report := {"parcours_continu": true, "conducteur": "bot à lecture temporisée",
 		"essai_humain": false, "pause_photo": false, "cinematiques_passees": false,
-		"audio": "Dummy", "vitesse": 1, "vitesse_combat": 1, "cadence_fixe": 24,
+		"audio": "Dummy", "langue": I18n.language(), "vitesse": 1, "vitesse_combat": 1, "cadence_fixe": 24,
 		"intro_incluse": "--depart=prologue" in OS.get_cmdline_user_args(),
 		"depart_direct": true, "evaluation_menus_combat": false, "profilage": false, "controle_headless": control,
 		"secondes": seconds, "image_debut": frames,
