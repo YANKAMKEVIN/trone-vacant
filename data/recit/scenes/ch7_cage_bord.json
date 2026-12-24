@@ -1,0 +1,42 @@
+{
+  "_doc": "Région : la cage du chevalement relie le fond de la fosse et le bord ([D]).",
+  "lieu": "collines_region",
+  "une_fois": false,
+  "id": "ch7_cage_bord",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Vingt mètres de noir sous la cage.)"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Descendre au fond",
+          "aller": "va"
+        },
+        {
+          "texte": "Rester ici",
+          "aller": "fin"
+        }
+      ]
+    },
+    {
+      "etiquette": "va"
+    },
+    {
+      "lieu": "collines_region",
+      "position": [
+        105,
+        15
+      ],
+      "orientation": 0.0,
+      "sur_place": true
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

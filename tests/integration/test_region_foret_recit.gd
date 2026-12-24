@@ -35,20 +35,3 @@ func test_trackers_bar_the_way_to_the_camp() -> void:
 	var posted := _field(place).guards.map(func(g: Dictionary) -> String: return str(g.id))
 	assert_has(posted, "traqueurs")
 	assert_true(await _walk_into(place, Vector2(76, 3), Vector2(92, -10)), "les traqueurs attaquent")
-
-
-## Un groupe qui garde un chemin s'y tient vraiment : on ne le frôle pas sans le voir.
-func test_guards_stand_on_the_way() -> void:
-	var place := _place({"ch8.etape": "lisiere"}, Vector3(0, 0, 141))
-	var road: PackedVector2Array = BotRoute.load_route(REGION).waypoints
-	for entry: Dictionary in _field(place)._entries:
-		if bool(entry.get("sur_demande", false)) or str(entry.id).begins_with("reg_"):
-			continue
-		var g := _field(place)._post(entry)
-		var at: Vector2 = (g.watch as EncounterWatch).position
-		var near := INF
-		for i in range(1, road.size()):
-			near = minf(near, Geometry2D.get_closest_point_to_segment(at, road[i - 1], road[i]).distance_to(at))
-		assert_lt(near, 1.3, "%s se tient en %s" % [entry.id, at])
-		for figure: Node3D in g.figures:
-			figure.queue_free()

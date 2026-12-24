@@ -34,6 +34,9 @@ même image, à mesurer sur S24. Question à Kevin : mode « économie » à 30 
 éclairée, habitée, chapitre joué en entier par deux bots (`--depart=chapitre8_region`) ; détail et budget dans `docs/tech/region.md`. À juger par
 Kevin : la sève basse tant que la source est barrée, les Racines-chemins en raccourcis (deux idées faciles à retirer), l'image. Reste : ouvertures
 filmées, ennemis variés, mesure sur S24, sons écoutés. Dos des feuilles de la cour noir en plein soleil : corrigé ; bannières vérifiées.
+**Chapitre 7, Collines de fer** (branche `claude/region-collines`, 24/12) : même niveau, `--depart=chapitre7_region` ; fosse en spirale, crête aux six
+paratonnerres, Grand Fourneau, coulée de fonte, deux bots jusqu'au serment. Demande de Kevin du 24/12 : enchaîner une région après l'autre jusqu'à son arrêt.
+Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
 **À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`
 ou `region.foret` (`--depart=chapitre5_region`, `chapitre8_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et

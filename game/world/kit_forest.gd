@@ -22,6 +22,9 @@ const SHAPES := {
 	"tronc_couche": {"largeur": 6.0, "boites": [[0, 0, 0, 5.9, 1.0, 1.1]]},
 	"rocher_mousse": {"largeur": 2.4, "rayon": 1.0, "hauteur": 1.1},
 }
+## La forêt n'a pas de machines : ses feuilles bougent dans la matière.
+const MOVES: bool = false
+const LANDMARKS := {}
 ## Sans ombre de contact ni cailloux au pied ([FootingDetail]).
 const LIGHT: PackedStringArray = ["lampe_calebasse", "passerelle", "pont_racines", "barrage", "arche_racine", "grenier_cabosse",
 	"racine_terre", "tronc_couche", "rocher_mousse", "abri_feuilles", "gardien_sacre", "souche_brulee", "perchoir_calao"]
@@ -31,6 +34,3 @@ const LOOSE: PackedStringArray = ["fromager", "fromager_b", "fromager_c", "arbre
 	"fougere", "taro", "jeune_arbre"]
 const FAR_REACH := {"lampe_calebasse": 22.0, "passerelle": 55.0, "barrage": 60.0, "pont_racines": 55.0, "perchoir_calao": 60.0}
 
-
-static func knows(kind: String) -> bool:
-	return SHAPES.has(kind) or kind in LOOSE

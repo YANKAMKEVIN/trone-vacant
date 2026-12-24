@@ -102,16 +102,16 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		var straw := str(mesh.name).ends_with("paille")
 		if str(mesh.get_parent().name).begins_with("tourne_"):
 			mesh.add_to_group(TrailDressing.DENSE_GROUP)
-			if not LANDMARKS.has(kind):
+			if not LANDMARKS.has(kind) and RegionKits.reach(kind, "LANDMARKS", 0.0) <= 0.0:
 				mesh.visibility_range_end = DETAIL_REACH
 		if kind.begins_with("lampe_"):
 			mesh.visibility_range_end = DETAIL_REACH
 		mesh.material_override = straw_material(m.chaume) if straw else material()
-	# La forêt n'a pas de machines : ses feuilles bougent dans la matière.
-	if not KitForest.knows(kind):
+	var kit := RegionKits.of(kind)
+	if kit == null or kit.MOVES:
 		var motion := WindMotion.new()
 		motion.name = "Vent"
-		motion.reach = float(LANDMARKS.get(kind, WindMotion.REACH))
+		motion.reach = float(LANDMARKS.get(kind, RegionKits.reach(kind, "LANDMARKS", WindMotion.REACH)))
 		motion.setup(model, hash(body.name))
 		body.add_child(motion)
 	if kind.begins_with("lampe_"):
@@ -148,20 +148,21 @@ static func model_path(kind: String) -> String:
 
 ## Fichier d'une pièce, dans le dossier de sa région ; [param suffix] : « _loin », « _haut ».
 static func file(kind: String, suffix: String = "") -> String:
-	return (KitForest.DIR if KitForest.knows(kind) else DIR) % (kind + suffix)
+	var kit := RegionKits.of(kind)
+	return (str(kit.DIR) if kit != null else DIR) % (kind + suffix)
 
 
 ## Vrai si [param kind] est une pièce modelée posée comme une bâtisse.
 static func builds(kind: String) -> bool:
-	return kind in TYPES or KitForest.SHAPES.has(kind)
+	return kind in TYPES or RegionKits.builds(kind)
 
 
 static func shape_of(kind: String) -> Dictionary:
-	return SHAPES[kind] if SHAPES.has(kind) else KitForest.SHAPES[kind]
+	return SHAPES[kind] if SHAPES.has(kind) else RegionKits.of(kind).SHAPES[kind]
 
 
 static func is_light(kind: String) -> bool:
-	return kind in LIGHT or kind in KitForest.LIGHT
+	return kind in LIGHT or RegionKits.listed(kind, "LIGHT")
 
 
 ## Matière partagée par toutes les pièces : un seul réglage d'énergie pour tout le lieu.
@@ -192,12 +193,12 @@ static func add_far(houses: Node3D) -> void:
 		var kind := str(body.get_meta("kind", ""))
 		if not builds(kind):
 			continue
-		var reach := float(FAR_REACH.get(kind, KitForest.FAR_REACH.get(kind, FAR_REACH.autres))) * share
+		var reach := float(FAR_REACH.get(kind, RegionKits.reach(kind, "FAR_REACH", FAR_REACH.autres))) * share
 		for node in body.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			if mesh.visibility_range_end <= 0.0 or mesh.visibility_range_end > reach:
 				mesh.visibility_range_end = reach
-		thrifty_shadows(body, 0 if kind in NO_SHADOW or kind in KitForest.NO_SHADOW else 2)
+		thrifty_shadows(body, 0 if kind in NO_SHADOW or RegionKits.listed(kind, "NO_SHADOW") else 2)
 		var model := (load(file(kind, "_loin")) as PackedScene).instantiate() as Node3D
 		model.name = "Loin"
 		model.scale = (body.get_node("Piece") as Node3D).scale
