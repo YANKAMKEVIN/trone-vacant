@@ -23,7 +23,7 @@ def colors(m):
         "laiton": painted("laiton", "3f6a5e", "b98a48", .42, 3, .12, 60, metal=.75),
         "coque": painted("coque", "2b2622", "6a5140", .7, 3, .5, 20, stretch=(.2, 1, 1)),
         "coque_bleue": painted("coque_bleue", "1c3350", "3f6f8e", .7, 4, .4, 24, stretch=(.2, 1, 1)),
-        "roseau": painted("roseau", "6e6236", "c0a860", .95, 5, .5, 60, stretch=(1, 1, .1)),
+        "roseau": painted("roseau", "7e6636", "d2ac62", .95, 5, .5, 60, stretch=(1, 1, .1)),
         "filet": painted("filet", "6a6a58", "b8b49a", 1.0, 8, .3, 80),
         "racine": painted("racine", "4a3a30", "8c7462", .9, 3, .6, 18, stretch=(1, 1, .3)),
         "mangrove": painted("mangrove", "20402a", "5f8a42", .8, .7, .3),
@@ -35,7 +35,7 @@ def colors(m):
         "limon": painted("limon", "5a4430", "8b6b43", .9, 2, .5, 20),
         "fer": painted("fer", "2a2a2c", "66605c", .55, 4, .3, 40, metal=.5),
         "perle": glass("perle", "6fd8e0", "1c94a8", .6, .55),
-        "ambre": glow("ambre", "ffb04a", 2.4),
+        "ambre": glow("ambre", "ff9a34", 1.6),
     })
     return m
 
@@ -108,10 +108,14 @@ def stilt_house(m, rng, tall=2.5, mat="coque", high=False):
         box(f"case_marche_{i}", (0, -2.05 - .3 * i, base - (i + 1) * base / (steps + 1)), (1.3, .3, .08), m["bois_gris"])
     net = [Vector((1.2 + 1.5 * k / 6, -1.98, base + tall - .1 - .55 * math.sin(math.pi * k / 6))) for k in range(7)]
     mesh("case_filet", net + [p - Vector((0, 0, .8 + .2 * math.sin(i * 2.1))) for i, p in enumerate(net)], [(i, i + 1, i + 8, i + 7) for i in range(6)], m["filet"], False)
+    for x, y, turn in ((-1.2, 1.62, 0), (1.2, 1.62, 0), (2.5, .15, math.pi / 2), (-2.5, .15, math.pi / 2)):  # hublots : on les voit de l'eau
+        for part, line, mat_ in (("rond", [(0, .02), (.34, 0)], "foyer"), ("cercle", [(.34, -.05), (.44, 0), (.34, .06)], "laiton")):
+            ob = lathe(f"case_hublot_{part}_{x}_{y}", line, m[mat_], 20)
+            ob.location, ob.rotation_euler = (x, y, base + 1.35), (-math.pi / 2 if not turn else 0, turn if x > 0 else -turn, 0)
     vent.crystal("case_lampe", Vector((-1.25, -1.95, base + tall - .5)), .13, .4, m["ambre"])
 
 
-def quay(m, rng, long=8.0, wide=3.6, deep=2.6):
+def quay(m, rng, long=8.0, wide=5.0, deep=2.6):
     """Quai de rondins, huit mètres : planches dessus (z = 0), pieux serrés sur les flancs, bittes d'amarrage."""
     n = round(long / (.42 if F["tour"] > .15 else 1.3))
     verts, faces = [], []
@@ -166,7 +170,7 @@ def water_heart(m, rng):
 def lamp(m, rng):
     """Lampe de quai : un jonc de cuivre courbé, une perle d'eau qui éclaire."""
     _limb("lampe_jonc", [(0, 0, -.3), (-.06, 0, 1.3), (.12, 0, 2.35), (.52, 0, 2.62)], .055, .03, m["laiton"], 10)
-    lathe("lampe_perle", [(.17 * math.sin(math.pi * k / 6), 2.28 - .17 * math.cos(math.pi * k / 6)) for k in range(7)], m["ambre"], 14).location = (.55, 0, 0)
+    lathe("lampe_perle", [(.13 * math.sin(math.pi * k / 6), 2.28 - .13 * math.cos(math.pi * k / 6)) for k in range(7)], m["ambre"], 14).location = (.55, 0, 0)
     vent.ring("lampe_cercle", .22, .018, m["laiton"], 20).location = (.55, 0, 2.28)
 
 

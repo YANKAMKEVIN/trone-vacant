@@ -36,6 +36,9 @@ Kevin : la sève basse tant que la source est barrée, les Racines-chemins en ra
 filmées, ennemis variés, mesure sur S24, sons écoutés. Dos des feuilles de la cour noir en plein soleil : corrigé ; bannières vérifiées.
 **Chapitre 7, Collines de fer** (branche `claude/region-collines`, 24/12) : même niveau, `--depart=chapitre7_region` ; fosse en spirale, crête aux six
 paratonnerres, Grand Fourneau, coulée de fonte, deux bots jusqu'au serment. Demande de Kevin du 24/12 : enchaîner une région après l'autre jusqu'à son arrêt.
+**Chapitre 9, Grand Fleuve** (branche `claude/region-fleuve`, 24/12) : Itôndo sur ses terrasses de rondins, mangrove, gué, salines, péage et sa chaîne ;
+`--depart=chapitre9_region`, deux bots. Neuf personnages du chapitre sans corps jusque-là ont leur tenue (Ekwalla, Pa Eboa, Étondè, Akwa, Ndjock…). À mesurer sur S24 : le lac couvre
+toute la région, son eau est calculée à chaque pixel.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
 **À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`

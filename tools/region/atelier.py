@@ -56,7 +56,7 @@ def carve(h, routes, paliers, spans=(), soft=4.5):
     return h, kind
 
 
-def quays(kind_, routes, long=8.0, lift=.05):
+def quays(kind_, routes, long=8.0, lift=.03):
     """Tronçons d'un quai le long de ses routes : le relief porte le héros, les planches le cachent."""
     out = []
     for name, (_, pts) in routes.items():

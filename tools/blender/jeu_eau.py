@@ -19,6 +19,7 @@ def palette():
     for name, soft in (("mangrove", .5), ("papyrus", .8), ("filet", .25)):
         m[name]["souple"] = soft
     m["racine"]["fil"], m["racine"]["mousse"] = .3, "4f6a34"
+    m["ambre"]["lueur"] = .6
     return m
 
 
