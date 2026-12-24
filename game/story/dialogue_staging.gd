@@ -76,6 +76,8 @@ func _on_line(step: Dictionary) -> void:
 	var choosing := StoryScene.kind_of(step) == "choix"
 	var hero := place.player.hero
 	var speaker := hero if choosing else str(step.get("dit", ""))
+	var visual := str(step.get("cible_visuelle", ""))
+	var introduced := PartyFollowers.focus_in(place, visual if not visual.is_empty() else speaker)
 	var silent := StageDirection.covers(str(step.get("texte", "")))
 	var mood := DialogueCut.NEUTRAL if choosing else DialogueCut.mood_of(step, settings)
 	var who := speaker if not _body(speaker).is_empty() else ""
@@ -87,15 +89,16 @@ func _on_line(step: Dictionary) -> void:
 		# Voix hors champ : on filme celui qui écoute (le héros), sans geste.
 		who = partner if not partner.is_empty() else (hero if not _body(hero).is_empty() else "")
 		partner = ""
-	var visual := str(step.get("cible_visuelle", ""))
 	if not choosing and not visual.is_empty() and not _body(visual).is_empty():
 		who = visual
 		partner = ""
 	if who.is_empty():
 		_to_follow()
 		return
+	var plan := str(step.get("plan", ""))
+	if introduced and plan.is_empty(): plan = "rapproche"
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
-		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
+		cut.next_line(who, mood, not partner.is_empty(), plan)
 	for talking: String in _talk_until.keys():
 		if talking != who or silent:
 			_talk_until.erase(talking)
@@ -105,6 +108,9 @@ func _on_line(step: Dictionary) -> void:
 		var face := FaceLife.of(_body(who).get("frame"))
 		if face != null: face.feel(mood)
 	_film(who, partner, move, str(step.get("objet", "")), bool(step.get("garde_objet", false)))
+	if introduced and camera != null:
+		_glide = 0.0  # Une coupe cache le changement de suiveur entre les deux répliques.
+		_apply(shot)
 	if not partner.is_empty() and who == speaker and not silent:
 		_last_other[who] = partner
 		_last_other[partner] = who
@@ -250,6 +256,7 @@ func _on_finished(_scene_id: String) -> void:
 		if _talk_until.has(id):
 			DialogueGesture.rest(bodies[id])
 	_talk_until.clear()
+	PartyFollowers.focus_in(place, "")
 	_to_follow()
 
 
@@ -365,18 +372,7 @@ func _current_eye() -> Vector3:
 
 ## Corps parlant de [param id] (héros, compagnon qui suit, personnage posé), ou {}.
 func _body(id: String) -> Dictionary:
-	if id.is_empty():
-		return {}
-	if bodies.has(id):
-		var known: Dictionary = bodies[id]
-		return known if is_instance_valid(known.frame) and (known.frame as Node3D).is_visible_in_tree() else {}
-	var found := StagingCast.find(place, director.cast, id)
-	if found.is_empty() or not (found.frame as Node3D).is_visible_in_tree():
-		return {}
-	if found.get("skeleton") != null:
-		found["pose"] = DialoguePose.attach(found.skeleton, found.frame)
-	bodies[id] = found
-	return found
+	return StagingCast.cached(place, director.cast, bodies, id)
 
 
 func _visible_ids() -> Array[String]:

@@ -98,4 +98,4 @@ static func ray(place: Place, bodies: Dictionary, sight: DialogueSight, from: Ve
 		if body is CollisionObject3D:
 			skip.append((body as CollisionObject3D).get_rid())
 	query.exclude = skip
-	return sight.hit(place, from, to, space.intersect_ray(query), ignored)
+	return StagingCast.clear_ray(place, from, to, sight.hit(place, from, to, space.intersect_ray(query), ignored))

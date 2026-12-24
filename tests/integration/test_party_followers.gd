@@ -136,3 +136,91 @@ func test_first_recruitment_creates_followers_and_departure_removes_them() -> vo
 	await wait_process_frames(3)
 	assert_eq(place.followers.followers.size(), 0)
 	assert_false(is_instance_valid(departed), "le compagnon parti ne reste pas dans le décor")
+
+
+func test_a_speaking_fourth_companion_gets_a_body_and_the_party_order_returns_afterwards() -> void:
+	var flags := HeroNames.flags
+	var place := await _place(_state(["kame", "alma", "fatou", "tamo"] as Array[String]))
+	var follower: Node3D = place.followers.followers[0].body
+	var at := follower.global_position
+	var scene := StoryScene.new()
+	scene.id = "qa_compagnons_parlants"
+	scene.steps.assign([{"dit":"tamo", "texte":"Les vallées l’ont vu."}])
+	place.story.runner = StoryRunner.new(scene, place.state.flags)
+	place.story.scene_started.emit(scene.id)
+	for who in ["tamo", "fatou", "tamo"]:
+		place.story.line_presented.emit({"dit":who, "texte":"Je suis ici.", "cible_visuelle":""})
+		assert_eq(place.followers.followers.size(), 2, "la limite des suiveurs est conservée")
+		assert_false(StagingCast.find(place, place.story.cast, who).is_empty(), "%s a son corps parlant" % who)
+		assert_eq(place.story.staging.shot.get("qui", ""), who, "la caméra filme le locuteur")
+		assert_eq(place.story.staging.shot.get("plan", ""), "rapproche", "le nouveau locuteur est lisible")
+		assert_eq(place.story.staging._glide, 0.0, "coupe sur le locuteur, sans apparition dans la glissée")
+		assert_eq(place.followers.followers[0].body, follower, "le compagnon déjà présent reste le même")
+		assert_eq(follower.global_position, at, "il ne se téléporte pas pendant le changement")
+	place.story.scene_finished.emit(scene.id)
+	assert_eq(place.followers.followers.map(func(f: Dictionary) -> String: return str(f.id)), ["alma", "fatou"])
+	place.story.scene_started.emit(scene.id)
+	place.story.line_presented.emit({"dit":"tamo", "texte":"Je suis ici.", "plan":"large"})
+	assert_eq(place.story.staging.shot.get("plan", ""), "large", "un plan explicite reste respecté")
+	place.story.scene_finished.emit(scene.id)
+	HeroNames.flags = flags
+
+
+func test_a_close_shot_avoids_another_companions_animated_head() -> void:
+	var flags := HeroNames.flags
+	var place := await _place(_state(["kame", "alma", "fatou", "tamo"] as Array[String]))
+	var staging := place.story.staging
+	staging._on_started("qa_tete")
+	staging._on_line({"dit":"tamo", "texte":"Les vallées l’ont vu."})
+	var pose := staging.shot.duplicate()
+	var other := StagingCast.find(place, place.story.cast, "alma")
+	var follower: Node3D = place.followers.followers[0].body
+	follower.global_position += (pose.oeil as Vector3) - StagingCast.face_of(other, 1.48)
+	var face := StagingCast.face_of(other, 1.48)
+	var obstruction := staging._ray(pose.face, pose.oeil)
+	assert_false(obstruction.is_empty(), "la tête animée compte malgré l’absence de collider")
+	var solved := staging._unblocked(pose, pose.face, "rapproche", pose.face + Vector3.FORWARD, 1.0)
+	assert_true((solved.oeil as Vector3).distance_to(face) > 0.42, "la caméra sort du crâne voisin")
+	assert_true(float(solved.fov) <= 65.0, "le visage garde un champ raisonnable")
+	staging._on_finished("qa_tete")
+	HeroNames.flags = flags
+
+
+func test_followers_do_not_cross_the_dialogue_camera_and_resume_afterwards() -> void:
+	var flags := HeroNames.flags
+	var place := await _place(_state(["kame", "alma", "fatou"] as Array[String]))
+	place.story.catalog = StoryCatalog.new()
+	place.story.catalog._scenes["qa_pause"] = StoryScene.from_data({
+		"id":"qa_pause", "etapes":[{"dit":"alma", "texte":"Attends."}]})
+	var body: Node3D = place.followers.followers[0].body
+	body.global_position += Vector3(1.0, 0.0, 0.0)
+	var at := body.global_position
+	assert_true(place.story.play("qa_pause"))
+	await wait_physics_frames(30)
+	assert_eq(body.global_position, at, "le compagnon ne traverse pas le plan pendant la réplique")
+	place.story.panel.tap()
+	place.story.panel.tap()
+	await wait_physics_frames(60)
+	assert_true(body.global_position.distance_to(at) > 0.1, "le suivi reprend après la scène")
+	HeroNames.flags = flags
+
+
+func test_a_staged_speaker_does_not_create_a_duplicate_follower() -> void:
+	var flags := HeroNames.flags
+	var place := await _place(_state(["kame", "alma", "fatou", "tamo"] as Array[String]))
+	place.story.cast._add("qa_tamo", "tamo", {"position":[2, 0], "corps":"tamo"})
+	place.story.cast.refresh()
+	assert_true(place.story.cast.shows("tamo"))
+	PartyFollowers.focus_in(place, "tamo")
+	assert_eq(place.followers.followers.map(func(f: Dictionary) -> String: return str(f.id)), ["alma", "fatou"])
+	assert_false(StagingCast.find(place, place.story.cast, "tamo").is_empty())
+	HeroNames.flags = flags
+
+
+func test_an_unknown_or_departed_speaker_is_not_added_to_the_party() -> void:
+	var flags := HeroNames.flags
+	var place := await _place(_state(["kame", "alma", "fatou"] as Array[String]))
+	PartyFollowers.focus_in(place, "tamo")
+	assert_eq(place.followers.followers.map(func(f: Dictionary) -> String: return str(f.id)), ["alma", "fatou"])
+	assert_true(StagingCast.find(place, place.story.cast, "tamo").is_empty())
+	HeroNames.flags = flags

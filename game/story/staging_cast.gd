@@ -41,6 +41,21 @@ static func find(place: Place, cast: StoryCast, id: String) -> Dictionary:
 	return {}
 
 
+## Une réplique peut remplacer un suiveur : un ancien corps caché ne doit pas bloquer le nouveau.
+static func cached(place: Place, cast: StoryCast, bodies: Dictionary, id: String) -> Dictionary:
+	if id.is_empty(): return {}
+	if bodies.has(id):
+		var known: Dictionary = bodies[id]
+		if is_instance_valid(known.frame) and (known.frame as Node3D).is_visible_in_tree(): return known
+		bodies.erase(id)
+	var found := find(place, cast, id)
+	if found.is_empty() or not (found.frame as Node3D).is_visible_in_tree(): return {}
+	if found.get("skeleton") != null:
+		found["pose"] = DialoguePose.attach(found.skeleton, found.frame)
+	bodies[id] = found
+	return found
+
+
 ## Identifiants des corps visibles (héros, compagnons, personnages posés).
 static func visible_ids(place: Place, cast: StoryCast) -> Array[String]:
 	var ids: Array[String] = []
@@ -65,6 +80,21 @@ static func visible_ids(place: Place, cast: StoryCast) -> Array[String]:
 
 
 ## Identité narrative explicite d'un profil d'équipe ; aucun rapprochement par nom traduit.
+## Volumes de tête des autres acteurs : leurs triangles de repos ne suivent pas les os animés.
+static func clear_ray(place: Place, from: Vector3, to: Vector3, hit: Dictionary) -> Dictionary:
+	var nearest := from.distance_to(hit.position) if not hit.is_empty() else from.distance_to(to)
+	for id: String in visible_ids(place, place.story.cast):
+		var body := find(place, place.story.cast, id)
+		if body.is_empty(): continue
+		var face := face_of(body, 1.48)
+		if face.distance_to(from) < 0.4: continue  # Le locuteur est l’origine du rayon.
+		var points := Geometry3D.segment_intersects_sphere(from, to, face, 0.42)
+		if not points.is_empty() and from.distance_to(points[0]) < nearest:
+			nearest = from.distance_to(points[0])
+			hit = {"position":points[0], "collider":body.frame}
+	return hit
+
+
 static func _story_id(follower: Dictionary) -> String:
 	var profile: Dictionary = BattleCatalog.shared().fighters.get(str(follower.id), {})
 	return str(profile.get("personnage_recit", follower.id))
