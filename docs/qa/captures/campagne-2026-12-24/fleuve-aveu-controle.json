@@ -1,0 +1,125 @@
+{
+  "source": "a33516d1",
+  "essai_humain": false,
+  "audio": "Dummy",
+  "tests": {
+    "tests": 56,
+    "assertions": 865,
+    "ok": true
+  },
+  "avant": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "kame",
+        "dit": "etonde",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-00-etonde.png",
+        "texte": "Modou tient les Vannes, en amont. S'il apprenait par un autre que je t'avais nourri, il ouvrait en pleine crue. Les îles, les enfants, tout."
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "etonde",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-01-etonde.png",
+        "texte": "Alors je suis montée le lui dire moi-même. Il a répondu :"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "modou",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-02-modou.png",
+        "texte": "Tu as bien fait. Si tu avais attendu, j'aurais ouvert."
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "etonde",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-03-etonde.png",
+        "texte": "J'avais deux cents enfants sur les îles et un seul prince à ma table. J'ai compté. Que les ancêtres me pardonnent d'avoir su compter."
+      },
+      {
+        "camera_sur": "ndjock",
+        "dit": "ndjock",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-04-ndjock.png",
+        "texte": "Il faut passer le péage. Mes sauniers ont du sel : on paie, on entre par la maison de Yao, déguisés en marchands. Personne ne meurt."
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "pecheur",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-05-pecheur.png",
+        "texte": "Et la chaîne reste ? Les pêcheurs ont des pirogues. On attaque la tour par l'eau et on la fait tomber, ce soir."
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "pecheur",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-06-pecheur.png",
+        "texte": "Le fleuve est à nous ce soir. Demain, on verra."
+      },
+      {
+        "camera_sur": "ndjock",
+        "dit": "ndjock",
+        "image": "res://build/qa-campagne/fleuve-aveu/avant-07-ndjock.png",
+        "texte": "Tu as payé avec notre sel. On s'en souviendra, dans un sens ou dans l'autre."
+      }
+    ]
+  },
+  "apres": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "etonde",
+        "dit": "etonde",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-00-etonde.png",
+        "texte": "Modou tient les Vannes, en amont. S'il apprenait par un autre que je t'avais nourri, il ouvrait en pleine crue. Les îles, les enfants, tout."
+      },
+      {
+        "camera_sur": "etonde",
+        "dit": "etonde",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-01-etonde.png",
+        "texte": "Alors je suis montée le lui dire moi-même. Il a répondu :"
+      },
+      {
+        "camera_sur": "etonde",
+        "dit": "modou",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-02-modou.png",
+        "texte": "Tu as bien fait. Si tu avais attendu, j'aurais ouvert."
+      },
+      {
+        "camera_sur": "etonde",
+        "dit": "etonde",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-03-etonde.png",
+        "texte": "J'avais deux cents enfants sur les îles et un seul prince à ma table. J'ai compté. Que les ancêtres me pardonnent d'avoir su compter."
+      },
+      {
+        "camera_sur": "ndjock",
+        "dit": "ndjock",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-04-ndjock.png",
+        "texte": "Il faut passer le péage. Mes sauniers ont du sel : on paie, on entre par la maison de Yao, déguisés en marchands. Personne ne meurt."
+      },
+      {
+        "camera_sur": "pecheur",
+        "dit": "pecheur",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-05-pecheur.png",
+        "texte": "Et la chaîne reste ? Les pêcheurs ont des pirogues. On attaque la tour par l'eau et on la fait tomber, ce soir."
+      },
+      {
+        "camera_sur": "pecheur",
+        "dit": "pecheur",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-06-pecheur.png",
+        "texte": "Le fleuve est à nous ce soir. Demain, on verra."
+      },
+      {
+        "camera_sur": "ndjock",
+        "dit": "ndjock",
+        "image": "res://build/qa-campagne/fleuve-aveu/apres-07-ndjock.png",
+        "texte": "Tu as payé avec notre sel. On s'en souviendra, dans un sens ou dans l'autre."
+      }
+    ]
+  },
+  "limites": [
+    "état construit, extraits de répliques ; les deux réponses alternatives sont montrées successivement dans le banc comparatif seulement",
+    "la première copie QA manquait de .github : le test du workflow a été relancé après raccord du dossier, sans modifier le test",
+    "gestes du couteau, arrivée en pirogue, expressions et matériaux encore à améliorer"
+  ]
+}
