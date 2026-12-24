@@ -128,3 +128,18 @@ coulée de fonte jusqu'aux forges. Quatre boucles : câbles, aiguiseurs, haldes,
 Chapitre 7 : `--depart=chapitre7_region` et `chapitre7_region_fourneau` (l'autre choix), drapeau `region.collines`. Mine profonde, cœur du Fourneau et chambre de
 foudre restent des intérieurs. L'éclair captif dort tant que le gibet est debout ; décroché, le gibet tombe et la lumière gagne le pays.
 Budget : au plus 341 000 triangles au moyen, 403 000 au haut (la marge permet d'enrichir).
+
+## Quatrième région : le Grand Fleuve (chapitre 9)
+
+`fleuve_region` (`tools/region/fleuve.py`, `--depart=fleuve_region`, bot du même nom). **Science de l'eau** : l'eau monte seule, tient en perles, éclaire et porte. Toits en
+coques de pirogues retournées, quais de rondins, cuivre verdi, indigo, sel blanc. L'eau est à la hauteur zéro ; presque partout on a pied, on patauge et l'on remonte où
+l'on veut. Seul le chenal est profond, bordé de collisions cachées. Les quais et terrasses ont leur propre collision, le relief dessous est plus étroit (`QUAIS`,
+[atelier.quays]). `niveau` d'un semis : hauteur imposée (nénuphars).
+
+Itôndo au centre, la piste au sud, la mangrove à l'ouest (pirogue royale, racines d'Akwa), les îles et le gué au nord, les salines à l'est, la Pointe et sa chaîne au
+nord-est, la digue des Vannes au sud-est, l'île aux Palétuviers au sud-ouest. Chapitre 9 : `--depart=chapitre9_region` et `chapitre9_region_racheter`, drapeau
+`region.fleuve`. Les perles pâlissent tant que la chaîne barre le fleuve ; elle tombe avec la fin du péage et la lumière descend le courant. La salle du péage reste un
+intérieur. Budget : au plus 586 000 triangles au moyen (la mangrove), 758 000 au haut.
+
+**Gardes d'une région** : un groupe ne se poste qu'à plus de trente mètres du héros ; quand son étape commence plus près, son `si` s'élargit à l'étape d'avant
+(cinquième champ de `FIGHTS`). `SLIDES` glisse un terrain pour que le milieu du groupe barre le chemin.

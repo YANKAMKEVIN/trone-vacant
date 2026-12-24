@@ -126,7 +126,7 @@ static func _colliders(body: StaticBody3D, shape: Dictionary, ratio: float) -> v
 	for c: Array in rounds:
 		var cylinder := CylinderShape3D.new()
 		cylinder.radius = float(c[2]) * ratio
-		cylinder.height = float(c[3]) * ratio
+		cylinder.height = absf(float(c[3])) * ratio
 		_solid(body, cylinder, Vector3(c[0], float(c[3]) / 2.0, c[1]) * ratio)
 	for b: Array in shape.get("boites", []):
 		var box := BoxShape3D.new()
@@ -141,6 +141,7 @@ static func _solid(body: StaticBody3D, shape: Shape3D, at: Vector3) -> void:
 	body.add_child(collider)
 
 
+## (Un cylindre de hauteur négative descend sous l'origine : le dessous d'une terrasse.)
 ## Version détaillée au niveau haut, comme les personnages ([ModelVariants]).
 static func model_path(kind: String) -> String:
 	return ModelVariants.pick(file(kind), Graphics.model_detail())

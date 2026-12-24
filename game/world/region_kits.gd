@@ -6,7 +6,8 @@ extends RefCounted
 ## Constantes attendues : DIR, SHAPES, LIGHT, NO_SHADOW, LOOSE, FAR_REACH, MOVES (la pièce a des nœuds qui tournent ou flottent),
 ## LANDMARKS (repères dont les anneaux tournent encore de loin).
 
-const ALL: Array[GDScript] = [preload("res://game/world/kit_forest.gd"), preload("res://game/world/kit_iron.gd")]
+const ALL: Array[GDScript] = [preload("res://game/world/kit_forest.gd"), preload("res://game/world/kit_iron.gd"),
+	preload("res://game/world/kit_river.gd")]
 
 
 ## Classe qui connaît la pièce [param kind], ou null (pièce des Savanes, [KitWind]).

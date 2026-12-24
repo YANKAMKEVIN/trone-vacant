@@ -1,0 +1,28 @@
+{
+  "_doc": "Écrit par tools/region/recit_fleuve.py : combats du chapitre 9 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "crocos_berge", "rencontre": "ch9_crocos_berge", "regard_deg": 180.0, "terrain": {"centre": [19.6, 112.4], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=piste"},
+    {"id": "moustiques", "rencontre": "ch9_moustiques", "regard_deg": 180.0, "terrain": {"centre": [-6.8, 87.2], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=piste"},
+    {"id": "mangrove_1", "rencontre": "ch9_mangrove_1", "regard_deg": -90.0, "terrain": {"centre": [-72.0, 6.9], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=mangrove"},
+    {"id": "mangrove_2", "rencontre": "ch9_mangrove_2", "regard_deg": 180.0, "terrain": {"centre": [-98.9, -17.9], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=mangrove"},
+    {"id": "racines", "rencontre": "ch9_racines", "regard_deg": -90.0, "terrain": {"centre": [-112.5, -12.1], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=mangrove & !ch9.akwa_escorte"},
+    {"id": "akwa", "rencontre": "ch9_akwa", "regard_deg": -90.0, "terrain": {"centre": [-114.0, -10.0], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "iles_berge", "rencontre": "ch9_iles_berge", "regard_deg": 180.0, "terrain": {"centre": [-84.0, -52.3], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=iles"},
+    {"id": "grand_crocodile", "rencontre": "ch9_grand_crocodile", "regard_deg": 90.0, "terrain": {"centre": [-52.8, -79.7], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "si": "ch9.etape=iles"},
+    {"id": "hippos", "rencontre": "ch9_hippos", "regard_deg": 90.0, "terrain": {"centre": [-23.8, -96.3], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=iles | ch9.etape=gue"},
+    {"id": "silure", "rencontre": "ch9_silure", "regard_deg": 90.0, "terrain": {"centre": [-24.0, -98.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "gue_epreuve", "rencontre": "ch9_gue_epreuve", "regard_deg": 90.0, "terrain": {"centre": [-3.0, -92.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "embuscade", "rencontre": "ch9_embuscade", "regard_deg": 180.0, "terrain": {"centre": [-102.0, 70.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "sel_ndjock", "rencontre": "ch9_sel_ndjock", "regard_deg": 90.0, "terrain": {"centre": [80.0, 34.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ponton_1", "rencontre": "ch9_ponton_1", "regard_deg": 180.0, "terrain": {"centre": [83.9, 2.7], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "fleuve.choix=briser_chaine & !ch9.etape=tour & !ch9.etape=serment"},
+    {"id": "ponton_2", "rencontre": "ch9_ponton_2", "regard_deg": 180.0, "terrain": {"centre": [87.9, -28.1], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=peage & fleuve.choix=briser_chaine"},
+    {"id": "cour_yao", "rencontre": "ch9_cour_yao", "regard_deg": 180.0, "terrain": {"centre": [88.3, -33.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=peage & fleuve.choix=racheter_passage"},
+    {"id": "modou_tour", "rencontre": "ch9_modou_tour", "regard_deg": 90.0, "terrain": {"centre": [111.0, -37.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true},
+    {"id": "vannes_1", "rencontre": "ch9_vannes_1", "regard_deg": 0.0, "terrain": {"centre": [119.5, 60.5], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=salines & !fleuve.vannes=reprises"},
+    {"id": "vannes_2", "rencontre": "ch9_vannes_2", "regard_deg": 0.0, "terrain": {"centre": [124.0, 86.5], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=salines & !fleuve.vannes=reprises"},
+    {"id": "vannes", "rencontre": "ch9_vannes", "regard_deg": -90.0, "terrain": {"centre": [100.0, 112.0], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "reg_crocos_berge", "rencontre": "ch9_crocos_berge", "regard_deg": 180.0, "terrain": {"centre": [19.6, 112.4], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch9.etape"},
+    {"id": "reg_mangrove_1", "rencontre": "ch9_mangrove_1", "regard_deg": -90.0, "terrain": {"centre": [-72.0, 6.9], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch9.etape"},
+    {"id": "reg_iles_berge", "rencontre": "ch9_iles_berge", "regard_deg": 180.0, "terrain": {"centre": [-84.0, -52.3], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch9.etape"}
+  ]
+}

@@ -1,0 +1,224 @@
+{
+ "_doc": "Le chapitre 9 dans la région ([RegionStory]), écrit par tools/region/recit_fleuve.py ; mêmes champs que savanes_recit.json. Les perles d'eau pâlissent tant que la chaîne barre le fleuve ; elle tombe avec la fin du péage. Valeurs [D].",
+ "region": "fleuve_region",
+ "drapeau": "region.fleuve",
+ "arrivees": {
+  "piste_limon": [
+   [
+    [
+     0,
+     29.4
+    ],
+    [
+     0,
+     141
+    ]
+   ]
+  ],
+  "itondo": [
+   [
+    [
+     0,
+     19.4
+    ],
+    [
+     0,
+     18.6
+    ]
+   ]
+  ],
+  "mangrove": [
+   [
+    [
+     0,
+     27
+    ],
+    [
+     -42,
+     0.6
+    ]
+   ]
+  ],
+  "iles_basses": [
+   [
+    [
+     0,
+     24.6
+    ],
+    [
+     -89,
+     -38
+    ]
+   ]
+  ],
+  "gue_hippopotames": [
+   [
+    [
+     0,
+     25.6
+    ],
+    [
+     -39,
+     -92.4
+    ]
+   ]
+  ],
+  "ile_paletuviers": [
+   [
+    [
+     0,
+     22
+    ],
+    [
+     -97,
+     74
+    ],
+    true
+   ]
+  ],
+  "salines": [
+   [
+    [
+     0,
+     18.4
+    ],
+    [
+     63,
+     28.4
+    ]
+   ],
+   [
+    [
+     0,
+     -12
+    ],
+    [
+     96,
+     37.6
+    ],
+    true
+   ]
+  ],
+  "peage_pointe": [
+   [
+    [
+     0,
+     26
+    ],
+    [
+     85.4,
+     16
+    ]
+   ]
+  ],
+  "tour_chaine": [
+   [
+    [
+     0,
+     9
+    ],
+    [
+     104,
+     -35
+    ]
+   ]
+  ],
+  "vannes": [
+   [
+    [
+     0,
+     27
+    ],
+    [
+     105,
+     45.6
+    ]
+   ]
+  ]
+ },
+ "flammes": true,
+ "energie": [
+  {
+   "si": "!ch9.etape",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch9.etape=serment | chapitre9.fini",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch9.etape",
+   "valeur": 0.4
+  }
+ ],
+ "repos": {
+  "ch9.etape": "piste"
+ },
+ "eveil": {
+  "si": "ch9.etape=serment",
+  "drapeau": "region.fleuve.rallume",
+  "centre": [
+   112,
+   -66
+  ],
+  "rayon": 320,
+  "duree": 15.0
+ },
+ "eau": {
+  "si": "ch9.etape=serment",
+  "avant": [],
+  "apres": [],
+  "cede": "chaine",
+  "duree": 6.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    0,
+    6
+   ],
+   "plein": 24,
+   "rayon": 56
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    6
+   ],
+   "plein": 60,
+   "rayon": 150,
+   "si": "ch9.etape=serment"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_herbe",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_herbe",
+  "lit": "pas_eau"
+ },
+ "ponts": [
+  [
+   -29,
+   -41,
+   46,
+   47
+  ],
+  [
+   83,
+   -22,
+   94,
+   13
+  ]
+ ],
+ "heures": {}
+}

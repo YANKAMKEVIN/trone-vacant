@@ -4,7 +4,8 @@ extends RefCounted
 ## mort. Un maillage de [KitWind] répété, un appel de dessin par case de [constant CELL] mètres.
 ##
 ## Champs : `piece`, `portee` (m), `points` [[x, z, tour (°), taille], …] ; `loin` : au-delà, la version lointaine jusqu'à cette
-## distance ; `ombre` : la pièce projette une ombre de près ; `case` : côté des cases (m).
+## distance ; `ombre` : la pièce projette une ombre de près ; `case` : côté des cases (m) ;
+## `niveau` : hauteur imposée (ce qui flotte sur l'eau).
 
 const CELL: float = 60.0
 
@@ -28,13 +29,13 @@ static func build(specs: Array, map: RegionMap, root: Node3D) -> Node3D:
 			var title := "%s_%d_%d" % [spec.piece, key.x, key.y]
 			var share := 1.0 if far == null or Graphics.model_detail() == ModelVariants.HIGH else KitWind.FAR_SHARE_LIGHT
 			var reach := float(spec.portee) * share + side * 0.5
-			var near := _cell(mesh, cells[key], middle, map, title)
+			var near := _cell(mesh, cells[key], middle, map, title, spec.get("niveau"))
 			near.visibility_range_end = reach
 			if not bool(spec.get("ombre", true)):
 				near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			holder.add_child(near)
 			if far != null:
-				var away := _cell(far, cells[key], middle, map, title + "_loin")
+				var away := _cell(far, cells[key], middle, map, title + "_loin", spec.get("niveau"))
 				away.visibility_range_begin = reach
 				away.visibility_range_end = float(spec.loin)
 				away.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -60,7 +61,7 @@ static func _only_mesh(path: String) -> Mesh:
 
 
 static func _cell(mesh: Mesh, points: Array, middle: Vector2, map: RegionMap,
-		title: String) -> MultiMeshInstance3D:
+		title: String, level: Variant = null) -> MultiMeshInstance3D:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.mesh = mesh
@@ -69,7 +70,7 @@ static func _cell(mesh: Mesh, points: Array, middle: Vector2, map: RegionMap,
 		var p: Array = points[i]
 		var at := Vector2(p[0], p[1])
 		var basis := Basis(Vector3.UP, deg_to_rad(float(p[2]))).scaled(Vector3.ONE * float(p[3]))
-		multi.set_instance_transform(i, Transform3D(basis, Vector3(at.x - middle.x, map.height_at(at), at.y - middle.y)))
+		multi.set_instance_transform(i, Transform3D(basis, Vector3(at.x - middle.x, map.height_at(at) if level == null else float(level), at.y - middle.y)))
 	var node := MultiMeshInstance3D.new()
 	node.name = title
 	node.multimesh = multi
