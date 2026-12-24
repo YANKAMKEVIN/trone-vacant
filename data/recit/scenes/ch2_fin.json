@@ -61,6 +61,7 @@
     {
       "pose": {
         "heros": "sika",
+        "region.source": true,
         "ch3.etape": "reve"
       }
     },

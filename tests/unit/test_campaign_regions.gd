@@ -1,0 +1,57 @@
+extends GutTest
+## Les raccords du récit doivent rejoindre les régions livrées, pas seulement les départs debug.
+
+const ENTRIES := [
+	["ch2_fin", "source_region", "cour_novices"],
+	["ch6_00_raccord", "lacs_region", "chenal_roseaux"],
+	["ch7_00_raccord", "collines_region", "piste_scories"],
+	["ch8_00_raccord", "foret_region", "lisiere"],
+	["ch8_12_serment", "fleuve_region", "piste_limon"],
+	["ch9_12_serment", "terres_region", "sentier_falaises"],
+	["ch10_12_serment", "gue_region", "rive_est"],
+]
+
+
+func _travel(scene_id: String, flags: Dictionary) -> Dictionary:
+	var runner := StoryRunner.new(StoryCatalog.shared().scene(scene_id), flags)
+	var step := runner.start()
+	for i in 200:
+		if step.has("lieu"):
+			return step
+		if runner.finished: break
+		step = runner.choose(0) if step.has("choix") else runner.advance()
+	fail_test("aucun voyage dans " + scene_id)
+	return {}
+
+
+func test_each_new_chapter_enters_its_real_region() -> void:
+	for entry: Array in ENTRIES:
+		var flags := {}
+		var step := _travel(str(entry[0]), flags)
+		assert_eq(str(step.get("lieu", "")), str(entry[2]), "le récit garde son lieu logique")
+		assert_eq(str(RegionStory.redirect(step, flags).lieu), str(entry[1]), str(entry[0]))
+		assert_true(RoomLayout.load_place(str(entry[1])).data.has("region"))
+
+
+func test_older_saves_already_in_a_chapter_are_not_migrated_on_load() -> void:
+	for entry: Array in ENTRIES:
+		var trip := {"lieu": str(entry[2]), "position": [0, 0]}
+		assert_eq(RegionStory.redirect(trip, {"chapitre1.fini": true}), trip, str(entry[0]))
+
+
+func test_rallying_opens_capital_exteriors_but_keeps_palace_interiors() -> void:
+	var flags := {}
+	_travel("ch12_00_depart", flags)
+	assert_true(flags.get("region.capitale", false), "les missions du chapitre 12 entrent dans la Capitale")
+	assert_eq(str(RegionStory.redirect({"lieu": "jardins_fleuve", "position": [0, -9.6]}, flags).lieu), "capitale_region")
+	for room in ["antichambre_trone", "salle_du_trone", "chambre_scellee", "couloir_sans_lune"]:
+		var trip := {"lieu": room, "position": [0, 0]}
+		assert_eq(RegionStory.redirect(trip, flags), trip)
+
+
+func test_source_routes_wait_for_the_real_next_chapter() -> void:
+	var flags := {"chapitre4.fini": true}
+	var step := _travel("ch5_00_raccord", flags)
+	var arrival := str(RegionStory.redirect(step, flags).lieu)
+	for route in ["chapitre4_region"]:
+		assert_eq(BotJourney.load_journey(route).legs.back().place, arrival, route)

@@ -122,6 +122,7 @@
     {
       "pose": {
         "heros": "kame",
+        "region.gue": true,
         "ch11.etape": "rive_est"
       }
     },

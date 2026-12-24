@@ -14,7 +14,8 @@
     {
       "pose": {
         "heros": "kame",
-        "ch12.etape": "camp"
+        "ch12.etape": "camp",
+        "region.capitale": true
       }
     },
     {

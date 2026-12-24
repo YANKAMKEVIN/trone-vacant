@@ -92,6 +92,7 @@
     {
       "pose": {
         "heros": "sika",
+        "region.terres": true,
         "ch10.etape": "sentier"
       }
     },
