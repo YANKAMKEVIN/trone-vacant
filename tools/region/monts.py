@@ -147,6 +147,7 @@ def main():
         pieces.append(atelier.piece(f"lampe_place_{i}", "torchere", x, z, .6, 70 * i))
     ground_ = h > 6
     sows, blocs = atelier.scatter(decor.semis(ground_ & (FOREST > .5), ground_ & (FOREST < .3)), kind, np.where(ground_, slope, 9), solid, 8, False)
+    decor.clear_pass_camera(sows, blocs)
     s = Soil(SIZE)
     for width, pts in ROUTES.values():
         s.track([tuple(p[:2]) for p in curve(pts)[::4]], width * 1.15)

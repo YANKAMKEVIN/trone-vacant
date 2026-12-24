@@ -59,3 +59,25 @@ def semis(forest, ledge):
         dict(piece="fougere", nombre=700, mini=.9, portee=22, taille=(.6, 1.2), vue=9, loin=40, ombre=False, pente=.9, zone=forest),
         dict(piece="bruyere", nombre=520, mini=.9, portee=12, taille=(.5, 1.3), vue=9, loin=40, ombre=False, pente=.9, zone=ledge),
     ]
+
+
+# Deux pins entraient dans la caméra de Kamé lors du premier combat du défilé. [D]
+PASS_CAMERA_SHIFTS = {"pin_tordu": ((93.3, 64.1), (6.0, 0.0)),
+                      "pin_tordu_b": ((90.5, 59.7), (0.0, -5.0))}
+
+
+def clear_pass_camera(sows, blocs):
+    """Même déplacement du modèle et du tronc solide ; seuls ces deux arbres changent."""
+    for kind, (old, delta) in PASS_CAMERA_SHIFTS.items():
+        for row in sows:
+            if row["piece"] != kind:
+                continue
+            for point in row["points"]:
+                if math.hypot(point[0] - old[0], point[1] - old[1]) < .2:
+                    point[0] += delta[0]
+                    point[1] += delta[1]
+        for block in blocs:
+            point = block["position"]
+            if block["id"].startswith(kind + "_") and math.hypot(point[0] - old[0], point[2] - old[1]) < .2:
+                point[0] += delta[0]
+                point[2] += delta[1]
