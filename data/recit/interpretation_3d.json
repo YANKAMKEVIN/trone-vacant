@@ -262,6 +262,19 @@
         "pendant": "prologue_05",
         "si": "prologue.en_cours"
       }
+    ],
+    "salle_du_trone": [
+      {
+        "id": "awa_temoin",
+        "personnage": "awa",
+        "position": [
+          5.2,
+          1.0
+        ],
+        "orientation_deg": 35,
+        "pendant": "prologue_06",
+        "si": "eclairage=nuit"
+      }
     ]
   }
 }

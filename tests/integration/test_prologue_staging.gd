@@ -116,6 +116,12 @@ func test_the_king_falls_offscreen_without_any_strike_being_played() -> void:
 	assert_true(take.camera.is_position_in_frustum(fallen), "le plan final montre la conséquence")
 	take.settle()
 	assert_false(place.state.flags.get("recit.prologue_06", false), "la prise ne valide pas l'histoire à la place du récit")
+	var direction: Dictionary = place.story.catalog.scene("prologue_06").steps.filter(
+		func(step: Dictionary) -> bool: return step.has("cible_visuelle"))[0]
+	place.story.cast.refresh()
+	place.story.staging._on_line(direction)
+	assert_eq(place.story.staging.shot.get("qui", ""), "awa", "la témoin annoncée est réellement montrée")
+	assert_null(place.story.staging._voice, "une didascalie ne fait parler aucune bouche")
 
 
 func test_a_saved_tableau_restores_without_replaying_the_film_or_the_dialogue() -> void:

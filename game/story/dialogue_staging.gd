@@ -73,6 +73,7 @@ func _on_line(step: Dictionary) -> void:
 	var choosing := StoryScene.kind_of(step) == "choix"
 	var hero := place.player.hero
 	var speaker := hero if choosing else str(step.get("dit", ""))
+	var silent := StageDirection.covers(str(step.get("texte", "")))
 	var mood := DialogueCut.NEUTRAL if choosing else DialogueCut.mood_of(step, settings)
 	var who := speaker if not _body(speaker).is_empty() else ""
 	# Deux PNJ peuvent se parler sans s’adresser au héros témoin.
@@ -83,14 +84,21 @@ func _on_line(step: Dictionary) -> void:
 		# Voix hors champ : on filme celui qui écoute (le héros), sans geste.
 		who = partner if not partner.is_empty() else (hero if not _body(hero).is_empty() else "")
 		partner = ""
+	var visual := str(step.get("cible_visuelle", ""))
+	if not choosing and not visual.is_empty() and not _body(visual).is_empty():
+		who = visual
+		partner = ""
 	if who.is_empty():
 		_to_follow()
 		return
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
 		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
-	_act(who, partner, mood, step, who == speaker and not choosing)
+	_act(who, partner, mood, step, who == speaker and not choosing and not silent)
+	if who == visual and who != speaker:
+		var face := FaceLife.of(_body(who).get("frame"))
+		if face != null: face.feel(mood)
 	_film(who, partner, move, str(step.get("objet", "")), bool(step.get("garde_objet", false)))
-	if not partner.is_empty() and who == speaker:
+	if not partner.is_empty() and who == speaker and not silent:
 		_last_other[who] = partner
 		_last_other[partner] = who
 
