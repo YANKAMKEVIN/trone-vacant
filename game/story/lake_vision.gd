@@ -15,6 +15,8 @@ var canvas: CanvasLayer
 var cover: ColorRect
 var whisper: Label
 var time: float = 0.0
+var parent_place: Place
+var old_process_mode: int = Node.PROCESS_MODE_INHERIT
 var parent_view: Viewport
 var old_disabled: bool = false
 var restored: bool = false
@@ -26,6 +28,8 @@ static func play(d: StoryDirector, key: String) -> bool:
 		return false
 	var vision := LakeVision.new()
 	vision.name = "VisionDuLac"
+	vision.parent_place = d.place
+	vision.old_process_mode = d.place.process_mode
 	vision.parent_view = d.place.get_viewport()
 	vision.old_disabled = vision.parent_view.disable_3d
 	d.get_tree().root.add_child(vision)
@@ -71,6 +75,9 @@ func build(flags: Dictionary) -> void:
 	whisper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(whisper)
 	parent_view.disable_3d = true
+	# Les correcteurs de peau du village ne doivent pas réimposer leur brouillard
+	# et leur éclairage global au monde privé du rêve.
+	if is_instance_valid(parent_place): parent_place.process_mode = Node.PROCESS_MODE_DISABLED
 	Audio.set_duck("dialogue", true)
 	seek(0)
 
@@ -155,6 +162,7 @@ func _restore() -> void:
 	if restored: return
 	restored = true
 	if is_instance_valid(parent_view): parent_view.disable_3d = old_disabled
+	if is_instance_valid(parent_place): parent_place.process_mode = old_process_mode
 	Audio.set_duck("dialogue", false)
 
 

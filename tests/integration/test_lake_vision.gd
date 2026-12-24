@@ -38,10 +38,12 @@ func test_the_dream_uses_the_adult_figure_and_skip_restores_the_original_viewpor
 	var place := await _place(true)
 	var parent := place.get_viewport()
 	var previous := parent.disable_3d
+	var previous_process := place.process_mode
 	LakeVision.play(place.story, "lac_du_lien")
 	var vision := get_tree().root.get_node("VisionDuLac") as LakeVision
 	vision.set_process(false)
 	assert_true(parent.disable_3d)
+	assert_eq(place.process_mode, Node.PROCESS_MODE_DISABLED, "les lumières du village ne concurrencent pas celles du rêve")
 	assert_eq((vision.set_.figure as CharacterModel).id, "alma_adulte", "19 ans, sans révéler son nom à l'écran")
 	assert_true(vision.view.own_world_3d)
 	var figure := vision.set_.figure as CharacterModel
@@ -58,6 +60,7 @@ func test_the_dream_uses_the_adult_figure_and_skip_restores_the_original_viewpor
 	tap.pressed = true
 	vision._unhandled_input(tap)
 	assert_eq(parent.disable_3d, previous)
+	assert_eq(place.process_mode, previous_process, "le village reprend son activité après le passage de la scène")
 	await wait_process_frames(3)
 	assert_false(is_instance_valid(vision))
 
