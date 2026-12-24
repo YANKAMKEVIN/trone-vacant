@@ -19,7 +19,7 @@ TRIGGERS = {
     "vers_iles": ("mangrove", "vers_iles", [-90, -34], {"rayon": 3.0}),
     "iles": ("iles_basses", "arrivee", [-88, -40], {**AUTO, "rayon": 5.0}),
     "fromager": ("iles_basses", "fromager", [-85.4, -62.6], {"rayon": 1.8}),
-    "mere_akwa": ("iles_basses", "mere_akwa", [-69.4, -59.8], {"rayon": 1.8}),
+    "mere_akwa": ("iles_basses", "mere_akwa", [-69.4, -59.8], {"rayon": 1.8, "pnj": False}),
     "vers_gue": ("iles_basses", "vers_gue", [-42, -91], {"rayon": 3.0}),
     "gue": ("gue_hippopotames", "arrivee", [-37, -93.4], {**AUTO, "rayon": 4.0}),
     "silure": ("gue_hippopotames", "silure", [-19.6, -99.4], {"rayon": 1.6}),

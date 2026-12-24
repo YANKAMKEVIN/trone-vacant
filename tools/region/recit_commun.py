@@ -7,6 +7,29 @@ AUTO = {"arrivee": None, "auto": True}
 MOMENTS = {"m": "matin", "j": "jour", "s": "soir", "n": "nuit"}
 
 
+def flags_of(rule):
+    """Drapeaux les plus simples qui tiennent chaque cas de la condition [param rule]."""
+    cases = []
+    for case in str(rule or "").split("|"):
+        words = [w.strip() for w in case.split("&") if w.strip() and not w.strip().startswith("!")]
+        cases.append({w.split("=")[0]: w.split("=")[1] if "=" in w else "true" for w in words})
+    return cases
+
+
+def holds(rule, flags):
+    def one(word):
+        name, _, value = word.lstrip("!").partition("=")
+        return (name in flags and (not value or flags[name] == value)) != word.startswith("!")
+    return not rule or any(all(one(w.strip()) for w in case.split("&")) for case in rule.split("|"))
+
+
+def doubles(trigger, actor):
+    """Un déclencheur `pnj` pose déjà un corps : vrai si [param actor] est la même personne, tout près, au même moment."""
+    who = trigger["pnj"] if isinstance(trigger["pnj"], str) else trigger["id"]
+    gap = sum((a - b) ** 2 for a, b in zip(actor["position"], trigger["position"])) ** .5
+    return gap < 3.2 and (who == actor["personnage"] or actor["personnage"] == "villageois" or trigger["pnj"] is True) and any(holds(actor.get("si"), f) for f in flags_of(trigger.get("si")))
+
+
 def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None, trial_if=None):
     """triggers : id → (lieu, id d'origine, [x, z], changements) ; actors : id → (lieu, id, [x, z], orientation, changements) ;
     fights : id → (lieu, centre, orientation, regard[, changements]) : dans une région, un groupe se poste loin du héros ; son étape peut donc
@@ -22,6 +45,9 @@ def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), 
     out = [{**outil.merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in triggers.items()] + list(own)
     who = [{**outil.merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in actors.items()]
     who += [{"id": k, "personnage": name, "corps": body, "position": at, "orientation_deg": turn, "si": si} for k, (name, body, at, turn, si) in (crowd or {}).items()]
+    for t in out:
+        if t.get("pnj") and any(doubles(t, a) for a in who):
+            del t["pnj"]
     known = load("data/recit/personnages.json")
     known = known.get("personnages", known)
     strangers = {a["personnage"] for a in who} | {row[3] for row in lines}

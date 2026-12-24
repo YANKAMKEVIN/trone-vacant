@@ -21,7 +21,7 @@ from check_data_script import check_script
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Pièces Blender des Savanes : une pièce existe si son modèle est là (tools/blender/jeu_savanes.py).
-KIT_VENT = sorted(f[:-4] for region in ("savanes", "foret", "collines", "fleuve", "hautes_terres", "lacs", "monts") for f in os.listdir(os.path.join(ROOT, "assets/decor", region))
+KIT_VENT = sorted(f[:-4] for region in ("savanes", "foret", "collines", "fleuve", "hautes_terres", "lacs", "monts", "source") for f in os.listdir(os.path.join(ROOT, "assets/decor", region))
                   if f.endswith(".glb") and not f.endswith(("_haut.glb", "_loin.glb")))
 DATA = os.path.join(ROOT, "data")
 TIER_KEYS = {"label", "render_scale", "msaa", "fxaa", "shadow_size", "soft_shadows",

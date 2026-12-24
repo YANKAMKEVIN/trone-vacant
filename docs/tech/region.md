@@ -180,3 +180,18 @@ lumière de tout le pays ; le Feu de la Forge la porte au plein.
 
 **Creux sans retour** : `tools/region/pieges.py` cherche sur chaque relief les cases où l'on tombe sans pente pour remonter (0,6 m par mètre au plus) ; `atelier.write_map`
 les écrit (`pieges`), [RegionRescue] y ramène le héros au dernier chemin après 1,4 s. Rien à déclarer pour une région neuve.
+
+## Huitième région : la Source (chapitres 3 et 4)
+
+`source_region` (`tools/region/source.py`, `--depart=source_region`, bot du même nom). **Science de l'eau qui soigne** : les gouttes montent au-dessus du Bassin, l'eau
+éclaire les glyphes des piliers. D'après les images cibles CH3 et CH4 : cases ivoire à chaumes étagés, soubassement indigo, canaux, frangipaniers, ruches de paille ;
+à Kossa, terre, pilotis et osier. Massif à l'ouest (Cour à 26 m, Bassin au nord, Terrasses à l'ouest, Gorge au sud-ouest, Chemin au sud-est), vallée inondée à l'est
+(eau à 0), lac derrière la digue (eau à 1,5 m : une seconde nappe). Au plus 440 appels de dessin et 367 000 triangles au moyen : la plus chargée des régions en appels.
+
+Chapitres : `--depart=chapitre3_region`, `chapitre4_region`, drapeau `region.source`. Le pont est emporté ; un éboulement ferme le sentier d'en bas tout le chapitre 3
+et a cédé au chapitre 4 [D]. La brèche de la digue coule jusqu'à la réparation, puis des claies la ferment et la lumière revient dans toute la vallée [D].
+Maison des soins et chambre d'Aya restent des intérieurs, les Portes aussi.
+
+- `eau` ([RegionWater]) accepte une **liste** d'étapes, et `vient` : une pièce absente avant, posée après.
+- **Personne en double** : un déclencheur `pnj` pose déjà un corps. `recit_commun.pose` le retire quand la même personne est posée à moins de 3,2 m au même moment.
+- **Bot et bouton « parler »** : le héros doit faire face (60°) ; on arrête le bot en marchant vers la personne, jamais de côté.

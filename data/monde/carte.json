@@ -442,6 +442,7 @@
   "fleuve_region": "grand_fleuve",
   "terres_region": "hautes_terres",
   "lacs_region": "lacs_de_brume",
+  "source_region": "source",
   "monts_region": "monts_voiles",
   "lisiere": "foret_des_racines",
   "ekok": "foret_des_racines",
