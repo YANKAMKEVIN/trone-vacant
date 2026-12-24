@@ -33,6 +33,11 @@ var _story_wait: float = 0.0
 var _last_place_id: int = 0
 
 
+## Déplacement d'une image à l'autre au-delà duquel le héros n'a pas marché (m).
+const JUMP_M: float = 12.0
+var _last_at := Vector2.INF
+
+
 func setup(route_id: String, target: Place) -> void:
 	journey = BotJourney.load_journey(route_id)
 	route = journey.current()
@@ -63,6 +68,10 @@ func _physics_process(delta: float) -> void:
 	if _drive_story():
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	# Racines-chemins : le héros est ailleurs dans le même lieu, la pause d'avant est finie.
+	if _last_at != Vector2.INF and at.distance_to(_last_at) > JUMP_M:
+		route.on_travel()
+	_last_at = at
 	var direction := route.steer(at, delta)
 	_steer(BotRoute.to_stick(direction, place.camera_rig.yaw), route.run)
 	if route.status == BotRoute.Status.RUNNING:
@@ -81,6 +90,8 @@ func _physics_process(delta: float) -> void:
 func _follow_place() -> void:
 	var id := place.layout.id
 	var fresh := _last_place_id != place.get_instance_id()
+	if fresh:
+		_last_at = Vector2.INF
 	if _last_place_id != 0 and fresh and route.place == id:
 		# Un voyage vers le même lieu (la cour au couronnement) : l'étape suivante s'il y en a une.
 		if route.await_travel and route.at_end() and journey.arrive_next(id):

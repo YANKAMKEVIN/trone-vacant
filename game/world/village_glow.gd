@@ -50,7 +50,7 @@ static func lit_houses(layout: RoomLayout) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var wanted: Array = (layout.data.get("lueurs", {}) as Dictionary).get("maisons", [])
 	for house: Dictionary in layout.data.get("batisses", []):
-		if house.id in wanted and (str(house.type) == "case_ronde" or str(house.type) in KitWind.HOUSES):
+		if house.id in wanted and (str(house.type) == "case_ronde" or str(house.type) in KitWind.HOUSES or str(house.type) == "case_racine"):
 			out.append(house)
 	return out
 

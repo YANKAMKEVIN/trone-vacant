@@ -1,0 +1,27 @@
+{
+  "_doc": "Écrit par tools/region/recit_foret.py : combats du chapitre 8 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "singes", "rencontre": "ch8_singes", "regard_deg": 180.0, "terrain": {"centre": [19.0, 106.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=lisiere"},
+    {"id": "fourmis", "rencontre": "ch8_fourmis", "regard_deg": 180.0, "terrain": {"centre": [-11.0, 72.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=lisiere"},
+    {"id": "yande", "rencontre": "ch8_yande", "regard_deg": 90.0, "terrain": {"centre": [62.0, 7.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "traqueurs", "rencontre": "ch8_couvert_traqueurs", "regard_deg": 90.0, "terrain": {"centre": [91.0, -6.6], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=couvert | ch8.etape=camp"},
+    {"id": "serpents", "rencontre": "ch8_serpents", "regard_deg": 0.0, "terrain": {"centre": [87.4, 39.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=fromager"},
+    {"id": "calao", "rencontre": "ch8_calao", "regard_deg": 180.0, "terrain": {"centre": [44.0, -40.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "couleuvre", "rencontre": "ch8_couleuvre", "regard_deg": 0.0, "terrain": {"centre": [102.0, 67.0], "yaw_deg": 180.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true},
+    {"id": "poste", "rencontre": "ch8_ravin_poste", "regard_deg": -90.0, "terrain": {"centre": [-86.0, -2.8], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=ravin"},
+    {"id": "barrage", "rencontre": "ch8_barrage", "regard_deg": 90.0, "terrain": {"centre": [-122.0, -33.0], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "betes_nuit", "rencontre": "ch8_betes_nuit", "regard_deg": 180.0, "terrain": {"centre": [-86.0, -1.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "torches_bas", "rencontre": "ch8_montee_torches", "regard_deg": 180.0, "terrain": {"centre": [-8.4, -56.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=montee & ch8.choix=bois"},
+    {"id": "archers_haut", "rencontre": "ch8_montee_archers", "regard_deg": 180.0, "terrain": {"centre": [3.4, -88.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=montee & ch8.choix=bois"},
+    {"id": "archers_bas", "rencontre": "ch8_montee_archers", "regard_deg": 180.0, "terrain": {"centre": [-8.4, -56.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=montee & ch8.choix=paix"},
+    {"id": "torches_haut", "rencontre": "ch8_montee_torches", "regard_deg": 180.0, "terrain": {"centre": [3.4, -88.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch8.etape=montee & ch8.choix=paix"},
+    {"id": "zoa", "rencontre": "ch8_zoa_bois", "regard_deg": -90.0, "terrain": {"centre": [-56.0, -111.0], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true, "si": "ch8.choix=bois"},
+    {"id": "zoa_leurre", "rencontre": "ch8_zoa_bois_leurre", "regard_deg": -90.0, "terrain": {"centre": [-56.0, -111.0], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true, "si": "ch8.choix=bois"},
+    {"id": "bakary", "rencontre": "ch8_bakary", "regard_deg": 180.0, "terrain": {"centre": [-82.0, 104.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true},
+    {"id": "zoa", "rencontre": "ch8_zoa_clairiere", "regard_deg": 90.0, "terrain": {"centre": [60.0, -113.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true, "si": "ch8.choix=paix"},
+    {"id": "zoa_leurre", "rencontre": "ch8_zoa_clairiere_leurre", "regard_deg": 90.0, "terrain": {"centre": [60.0, -113.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true, "si": "ch8.choix=paix"},
+    {"id": "reg_singes", "rencontre": "ch8_singes", "regard_deg": 180.0, "terrain": {"centre": [19.0, 106.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch8.etape"},
+    {"id": "reg_traqueurs", "rencontre": "ch8_couvert_traqueurs", "regard_deg": 90.0, "terrain": {"centre": [91.0, -6.6], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch8.etape"},
+    {"id": "reg_poste", "rencontre": "ch8_ravin_poste", "regard_deg": -90.0, "terrain": {"centre": [-86.0, -2.8], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch8.etape"}
+  ]
+}

@@ -50,6 +50,9 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 	for id: String in light.get("meteo_visuelle", []):
 		if not shown.has(id):
 			shown.append(id)
+	# `meteo_masquee` : elle garde ses effets de jeu, mais ne se voit pas à ce moment-là.
+	for id: String in light.get("meteo_masquee", []):
+		shown.erase(id)
 	for id: String in shown:
 		var spec: Dictionary = (render.get("meteo", {}) as Dictionary).get(id, {})
 		if spec.is_empty():

@@ -378,13 +378,13 @@ jobs:
 
   bot_region_savanes:
     if: ((github.event_name != 'workflow_dispatch' || !inputs.audit_qualite) && !inputs.captures_seules) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
-    name: Bot (région des Savanes, ${{ matrix.parcours }})
+    name: Bot (régions, ${{ matrix.parcours }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        parcours: [chapitre5_region, chapitre5_region_vent]
+        parcours: [chapitre5_region, chapitre5_region_vent, foret_region, chapitre8_region, chapitre8_region_paix]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4

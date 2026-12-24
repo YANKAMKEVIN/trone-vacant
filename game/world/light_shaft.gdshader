@@ -8,6 +8,8 @@ render_mode blend_add, unshaded, cull_front, depth_test_disabled, depth_draw_nev
 uniform vec4 beam_color : source_color = vec4(0.62, 0.74, 1.0, 1.0);
 // Lumière par mètre de rayon traversé.
 uniform float intensity = 0.06;
+// Distance où le rayon a disparu (0 : jamais).
+uniform float reach = 0.0;
 uniform vec3 half_size = vec3(1.0, 1.8, 4.0);
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 
@@ -42,5 +44,6 @@ void fragment() {
 	vec2 side = abs(middle.xy / half_size.xy);
 	float soft = (1.0 - smoothstep(0.35, 1.0, side.x)) * (1.0 - smoothstep(0.35, 1.0, side.y));
 	float drift = 0.85 + 0.15 * sin(TIME * 0.4 + middle.y * 1.3 + middle.x * 0.7);
-	ALBEDO = beam_color.rgb * intensity * thickness * along * soft * drift;
+	float close = reach > 0.0 ? 1.0 - smoothstep(reach * 0.45, reach, enter) : 1.0;
+	ALBEDO = beam_color.rgb * close * intensity * thickness * along * soft * drift;
 }

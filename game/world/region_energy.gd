@@ -24,6 +24,7 @@ static func attach(target: Place) -> RegionEnergy:
 	var found := RegionStory.of(target.layout.id)
 	if found.is_empty():
 		return null
+	KitWind.set_free_flames(bool(found.get("flammes", false)))
 	var node := RegionEnergy.new()
 	node.name = "Energie"
 	node.place = target
@@ -39,7 +40,7 @@ func _ready() -> void:
 			and not bool(flags.get(str(awakening.drapeau), false)):
 		if place.shots_enabled:
 			# L'ouverture du serment ([SceneOpening]) choisit l'instant ; sans elle, on n'attend pas longtemps.
-			KitWind.set_energy(RegionStory.energy(story, {"ch5.etape": "tribut"}))
+			KitWind.set_energy(RegionStory.energy(story, _dim()))
 			_glow(false)
 			_hold = HOLD
 		else:
@@ -85,13 +86,21 @@ func _process(delta: float) -> void:
 	_poll += delta
 	if _poll > 0.5:
 		_poll = 0.0
-		_settle()
+		# Une étape franchie dans le lieu même (la source libérée) : la vague part aussitôt.
+		awaken()
+		if wave < 0.0:
+			_settle()
+
+
+## Drapeaux de la province éteinte : le fond sur lequel la vague avance.
+func _dim() -> Dictionary:
+	return story.get("repos", {"ch5.etape": "tribut"})
 
 
 func _begin(awakening: Dictionary) -> void:
 	wave = 0.0
 	KitWind.set_energy(1.0)
-	KitWind.set_rest(RegionStory.energy(story, {"ch5.etape": "tribut"}))
+	KitWind.set_rest(RegionStory.energy(story, _dim()))
 	KitWind.set_wave(_centre(awakening), 0.0)
 	_glow(false)
 	UiStyle.vibrate("machine")

@@ -17,7 +17,7 @@ static func create(piece: String, seed_value: int) -> LivingPiece:
 	living.name = piece.capitalize()
 	living._clock = float(absi(seed_value) % 997) * 0.11
 	var near := (load(KitWind.model_path(piece)) as PackedScene).instantiate() as Node3D
-	var far := (load(KitWind.DIR % (piece + "_loin")) as PackedScene).instantiate() as Node3D
+	var far := (load(KitWind.file(piece, "_loin")) as PackedScene).instantiate() as Node3D
 	# Modelées face à +z, comme toutes les pièces ; une bête avance vers −z.
 	near.rotation.y = PI
 	far.rotation.y = PI

@@ -52,14 +52,15 @@ def write(name, doc, legs, flags):
               open(os.path.join(ROOT, f"data/bot/{name}.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
-east, west = ["nafi", "traces"], ["lance_brisee", "inscription"]
-write("chapitre5_region", "l'est d'abord, la justice, la grande porte.", [
-    leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
-    leg(TO_EAST + EAST + EAST_BACK + FROM_EAST + TO_WEST + WEST + WEST_BACK + FROM_WEST + [stop(2, 7.5, 4)], east + west, [0, 0, 0], limit=1500.0),
-    leg(NIGHT + [stop(2.7, -92.6, 4), [0, -97], stop(0, -100.2)], ["grande_porte"]), *END,
-    leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=justice", "combat.abords"])
-write("chapitre5_region_vent", "les falaises d'abord, le pardon, les caves.", [
-    leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
-    leg(TO_WEST + WEST + WEST_BACK + FROM_WEST + TO_EAST + EAST + EAST_BACK + FROM_EAST + [stop(2, 7.5, 4)], west + east, [0, 1, 0], limit=1500.0),
-    leg([[-8, -3], [-24, -4], [-38, 0], [-46, -0.5], [-48, -14]] + walk("caves", start=3) + [[-31.4, -108.5], stop(-31.4, -111)], ["caves"]), *CAVES_END,
-    leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=pardon"])
+if __name__ == "__main__":
+    east, west = ["nafi", "traces"], ["lance_brisee", "inscription"]
+    write("chapitre5_region", "l'est d'abord, la justice, la grande porte.", [
+        leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
+        leg(TO_EAST + EAST + EAST_BACK + FROM_EAST + TO_WEST + WEST + WEST_BACK + FROM_WEST + [stop(2, 7.5, 4)], east + west, [0, 0, 0], limit=1500.0),
+        leg(NIGHT + [stop(2.7, -92.6, 4), [0, -97], stop(0, -100.2)], ["grande_porte"]), *END,
+        leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=justice", "combat.abords"])
+    write("chapitre5_region_vent", "les falaises d'abord, le pardon, les caves.", [
+        leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
+        leg(TO_WEST + WEST + WEST_BACK + FROM_WEST + TO_EAST + EAST + EAST_BACK + FROM_EAST + [stop(2, 7.5, 4)], west + east, [0, 1, 0], limit=1500.0),
+        leg([[-8, -3], [-24, -4], [-38, 0], [-46, -0.5], [-48, -14]] + walk("caves", start=3) + [[-31.4, -108.5], stop(-31.4, -111)], ["caves"]), *CAVES_END,
+        leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=pardon"])

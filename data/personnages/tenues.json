@@ -24,6 +24,12 @@
     "deserteur_b": {"corps": "tano", "etoffes": {"0": "9a8058", "2": "6b563c", "5": "50492f"}},
     "deserteur_c": {"corps": "modou", "etoffes": {"1": "4c4334", "2": "8d6f42", "4": "a5855a"}},
     "deserteur_chef": {"corps": "kouassi", "etoffes": {"3": "6d4a2c", "0": "7a5636", "1": "3a2c20"}},
-    "pileuse": {"corps": "fatou", "etoffes": {"3": "2f6f5a", "5": "1d4a3c", "4": "e6b04a"}}
+    "pileuse": {"corps": "fatou", "etoffes": {"3": "2f6f5a", "5": "1d4a3c", "4": "e6b04a"}},
+    "ma_ekobo": {"corps": "ahou", "etoffes": {"0": "4f6236", "1": "3a4a2a", "4": "c86a3c", "5": "8f4328"}},
+    "yande": {"corps": "ramata", "etoffes": {"1": "4c6b2f", "5": "2f4520", "0": "3a2c20", "4": "c99a54"}},
+    "kassoum": {"corps": "frere_tamo", "tete": "garder", "etoffes": {"1": "3f5a2c", "5": "2c4220", "2": "33291c", "4": "b0703a"}},
+    "guerisseuse": {"corps": "coumba", "etoffes": {"1": "d9c89a", "2": "7a3a24", "5": "54261a"}},
+    "jeune_ekok": {"corps": "modou", "tete": "garder", "etoffes": {"1": "3d5a2a", "2": "a8502c", "3": "2f4522", "4": "d8c08a"}},
+    "ancien_ekok": {"corps": "sekou", "tete": "garder", "etoffes": {"0": "5a4a30", "2": "3a4a28", "4": "8c3f26"}}
   }
 }

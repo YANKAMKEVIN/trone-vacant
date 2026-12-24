@@ -10,11 +10,14 @@ const VOLUME_GROUP := "rayon_volume"
 
 
 ## Ajoute les rayons sous [param parent] (nœud « Rayons ») ; rend ce nœud.
-static func build(shafts: Array, parent: Node3D) -> Node3D:
+## `moments` d'un rayon : il ne brille qu'à ces moments-là (un rai de soleil s'éteint la nuit).
+static func build(shafts: Array, parent: Node3D, moment: String = "") -> Node3D:
 	var root := Node3D.new()
 	root.name = "Rayons"
 	parent.add_child(root)
 	for shaft: Dictionary in shafts:
+		if not moment.is_empty() and shaft.has("moments") and not moment in shaft.moments:
+			continue
 		root.add_child(place(shaft))
 	return root
 
@@ -33,7 +36,10 @@ static func place(shaft: Dictionary) -> Node3D:
 	node.position = Vector3(from[0], from[1], from[2])
 	node.basis = Basis.looking_at(Vector3(dir[0], dir[1], dir[2]).normalized(), Vector3.UP)
 	var half := Vector3(size[0] / 2.0, size[1] / 2.0, length / 2.0)
-	node.add_child(_volume(half, color, float(shaft.get("intensity", 0.06))))
+	var volume := _volume(half, color, float(shaft.get("intensity", 0.06)))
+	# `portee` : au-delà, le rayon est éteint (il ignore le brouillard et percerait toute la forêt).
+	(volume.material_override as ShaderMaterial).set_shader_parameter("reach", float(shaft.get("portee", 0.0)))
+	node.add_child(volume)
 	var energy := float(shaft.get("light", 0.0))
 	if energy > 0.0:
 		node.add_child(_floor_light(length, energy, color, size))

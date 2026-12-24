@@ -58,7 +58,7 @@ static func place(spec: Dictionary, materials: Dictionary,
 		keep_bake_proxies: bool = true) -> StaticBody3D:
 	var kind := str(spec.get("type", ""))
 	var village := kind in KitVillage.TYPES
-	var wind := kind in KitWind.TYPES
+	var wind := KitWind.builds(kind)
 	if not kind in TYPES and not village and not wind:
 		push_error("Bâtisse de type inconnu : %s" % kind)
 		return null
@@ -89,7 +89,7 @@ static func place(spec: Dictionary, materials: Dictionary,
 		KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
 		if kind == "maison" and spec.has("motif"):
 			KitVillage.house_frieze(body, size, spec)
-	if not kind in KitVillage.LIGHT and not kind in KitWind.LIGHT:
+	if not kind in KitVillage.LIGHT and not KitWind.is_light(kind):
 		body.set_meta("size", size)
 	body.set_meta("kind", kind)
 	# `absolu` : un pont garde sa propre hauteur au lieu de descendre au fond du ravin.

@@ -1,0 +1,23 @@
+{
+  "_doc": "Région : la nuit au foyer d'Ekok, puis le couvert de jour. [D]",
+  "lieu": "foret_region",
+  "une_fois": true,
+  "id": "ch8_region_matin",
+  "etapes": [
+    {
+      "evenement": "carton",
+      "texte": "La nuit passe. Au matin, l'enfant dort, et sa mère aussi.",
+      "duree": 2.0
+    },
+    {
+      "lieu": "ekok",
+      "position": [
+        -2.4,
+        6.0
+      ],
+      "orientation": 0.0,
+      "moment": "jour",
+      "eclairage": ""
+    }
+  ]
+}

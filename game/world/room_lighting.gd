@@ -9,7 +9,7 @@ const FLAME: Texture2D = preload("res://assets/fx/flamme_2d.webp")
 
 ## [param outdoor] : le ciel, le soleil et l'ambiance viennent du climat ([ClimateSky]) ; la
 ## salle garde ses torches et ses feux.
-static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false) -> void:
+static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false, moment: String = "") -> void:
 	var root := Node3D.new()
 	root.name = "Lumieres"
 	parent.add_child(root)
@@ -46,7 +46,7 @@ static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false) -> 
 		moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		moon.directional_shadow_max_distance = 40.0
 		root.add_child(moon)
-	LightShafts.build(layout.data.get("light_shafts", []), root)
+	LightShafts.build(layout.data.get("light_shafts", []), root, moment)
 	# En plein air, le climat ([ClimateSky]) pose le ciel ; sinon le ciel peint du lieu
 	# (« ciel ») ou le fond sombre d'une salle.
 	if not outdoor:

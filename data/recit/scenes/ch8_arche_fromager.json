@@ -1,0 +1,42 @@
+{
+  "_doc": "Région : les Racines-chemins mènent d'une arche à l'autre, Ekok au centre ([D], idée validée par Kevin le 23/12).",
+  "lieu": "foret_region",
+  "une_fois": false,
+  "id": "ch8_arche_fromager",
+  "etapes": [
+    {
+      "dit": "sika",
+      "texte": "(La veine palpite sous sa main. Les racines attendent qu'elle dise où.)"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Ekok",
+          "aller": "ekok"
+        },
+        {
+          "texte": "Rester ici",
+          "aller": "fin"
+        }
+      ]
+    },
+    {
+      "etiquette": "ekok"
+    },
+    {
+      "lieu": "foret_region",
+      "position": [
+        -19,
+        -26
+      ],
+      "orientation": 0.0,
+      "sur_place": true
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

@@ -29,6 +29,19 @@ const VIEWS: Dictionary = {
 		"lucarne": [[-24.0, 4.0, -101.0], [-13.0, 3.0, -108.0]],
 		"pont": [[60.5, 2.8, 4.5], [76.0, 0.8, 0.0]],
 	},
+	"foret_region": {
+		"depart": [[0.0, 3.0, 146.0], [16.0, 2.0, 112.0]],
+		"village": [[6.0, 3.2, 38.0], [0.0, 5.0, -4.0]],
+		"fromager": [[88.0, 3.0, 50.0], [112.0, 14.0, 80.0]],
+		"ravin": [[-84.0, 3.0, 2.0], [-128.0, 2.0, -26.0]],
+		"sommet": [[2.0, 12.0, -108.0], [0.0, 0.0, 0.0]],
+		"place": [[13.0, 2.0, 22.0], [22.0, 1.4, 12.0]],
+		"travail": [[-15.0, 2.0, 9.5], [-19.0, 0.9, 13.0]],
+		"camp": [[104.0, 2.6, -18.0], [120.0, 1.4, -31.0]],
+		"bois": [[-42.0, 3.0, -106.0], [-58.0, 2.6, -112.0]],
+		"gue": [[-24.0, 3.6, 35.0], [-44.0, 0.0, 52.0]],
+		"haut": [[-60.0, 70.0, 120.0], [0.0, 0.0, 0.0]],
+	},
 	"kelenga": {
 		"arrivee": [[1.4, 2.7, 22.6], [-0.8, 2.2, 0.0]],
 		"place": [[9.5, 2.0, 9.0], [-3.0, 2.2, -6.0]],
@@ -58,6 +71,9 @@ func _run() -> void:
 		state.flags.merge({"ch5.etape": OS.get_environment("ETAPE"), "ch5.pas": 5, "recit.ch5_03_feu": true})
 		if OS.get_environment("ETAPE") == "serment":
 			state.flags.merge({"recit.ch5_11_massamba": true, "region.savanes.rallume": true})
+	for flag in OS.get_environment("DRAPEAUX").split(",", false):  # DRAPEAUX=ch8.source=liberee,region.foret.rallume
+		var pair := flag.split("=")
+		state.flags[pair[0]] = pair[1] if pair.size() > 1 else true
 	var graphics: Node = root.get_node("Graphics")
 	graphics.apply("haut")
 	var place: Node = load("res://game/world/place.gd").create(state)
@@ -67,6 +83,10 @@ func _run() -> void:
 		await process_frame
 	for layer in place.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
+	# Un combat qui s'ouvre sur le héros cacherait la vue.
+	for node: Node in place.get_children():
+		if node.get_script() != null and node.get_script().resource_path.ends_with("encounter_field.gd"):
+			node.set_physics_process(false)
 	var camera := Camera3D.new()
 	camera.fov = 50.0
 	place.add_child(camera)
@@ -85,7 +105,8 @@ func _run() -> void:
 			place.player.visible = false
 			if place.followers != null:
 				place.followers.visible = false
-			place.life.choose(Vector2(eye[0], eye[2]))
+			if place.life != null:
+				place.life.choose(Vector2(eye[0], eye[2]))
 			for i in 40:
 				await process_frame
 		var grass := place.get_node_or_null("Herbes")
