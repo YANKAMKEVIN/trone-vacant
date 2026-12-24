@@ -40,10 +40,11 @@ func test_training_and_scout_aliases_use_the_existing_2d_identity() -> void:
 		assert_eq(str(sprite.get_meta("figure", "")), str(aliases[id]), id)
 
 
-func test_a_painted_only_alias_does_not_declare_a_missing_3d_model() -> void:
+func test_scout_alias_uses_yandes_delivered_model_and_keeps_her_painting() -> void:
 	var profile: Dictionary = BattleCatalog.shared().fighters.yande_eclaireuse
 	assert_eq(str(profile.get("figure_2d", "")), "yande")
-	assert_false(profile.has("figure"), "la peinture ne déclare pas un modèle 3D inexistant")
+	assert_eq(str(profile.get("figure", "")), "yande")
+	assert_true(CharacterModel.has_model(str(profile.figure)), "le modèle de Yandé est livré")
 
 
 func test_allied_bakary_keeps_bakarys_identity_in_both_dimensions() -> void:
