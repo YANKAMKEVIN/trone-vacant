@@ -1,5 +1,7 @@
 # Session complète QA et direction artistique — prologue / chapitre 1
 
+> Historique de la première passe. La reprise sur main et l’extension au chapitre 2 sont suivies dans [QA 3D du prologue et des Monts](qa-3d-prologue-monts-18.md). Les statuts de tournage ci-dessous décrivent cette première passe.
+
 Commande de Kevin : examiner l’expérience en mouvement, y compris UI/UX, récit, cohérence, émotion et intrigue. Branche `codex/kelenga-arrivee-tribut`, sans fusion. Les notes précédentes sur captures (13 et 14/20) ne sont pas un verdict sur cette nouvelle session.
 
 ## Protocole et statut
