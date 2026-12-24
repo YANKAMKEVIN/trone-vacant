@@ -31,6 +31,8 @@ var _battle: Battle:
 var moments: Array[Dictionary] = []
 var unlosable: bool = false
 var training: bool = false
+## Le maître arrête explicitement cet exercice ; ce marqueur ne vaut pas pour les autres défaites.
+var training_stopped: bool = false
 ## Tours globaux à tenir (0 = combat ordinaire) et ce qu'on attend (« Jusqu'à l'aube »).
 var hold_turns: int = 0
 var hold_label: String = ""
@@ -140,6 +142,7 @@ func _play(m: Dictionary, events: Array[Dictionary]) -> void:
 	if id in played:
 		return
 	played.append(id)
+	training_stopped = training_stopped or (training and bool(m.get("arrete_entrainement", false)))
 	var rule := String(m.get("cible", "ennemi_premier"))
 	var target := _target(rule)
 	events.append({"type": "scripte", "id": id, "nom": String(m.get("nom", id)),

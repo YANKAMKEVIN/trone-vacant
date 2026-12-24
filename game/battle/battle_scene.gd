@@ -167,7 +167,9 @@ func _run() -> void:
 				if c.is_up():
 					stage.play_clip(c.uid, "victoire")
 		"defaite":
-			hud.banner(I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"), "BRAISE", 1.2)
+			var ended := battle.moments.training_stopped
+			var label := I18n.t("EXERCICE TERMINÉ") if ended else (I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"))
+			hud.banner(label, "OR" if ended else "BRAISE", 1.2)
 	await _wait(1.6)
 	var results := battle.results()
 	if party != null:
@@ -275,6 +277,8 @@ func _play(events: Array[Dictionary]) -> void:
 					battle.side_of(Combatant.ENEMY, true))
 				if shown > 0.0:
 					await _wait(shown)
+				elif battle.moments.training_stopped:
+					await _wait(0.8)  # laisser lire l’interruption avant le bilan
 				_show(group)
 			"paralyse":
 				hud.float_text(e["uid"], I18n.t("Paralysé"), "mot")

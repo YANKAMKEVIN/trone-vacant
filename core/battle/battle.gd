@@ -149,6 +149,9 @@ func next_turn() -> Array[Dictionary]:
 			events.append({"type": "tour", "uid": c.uid})
 			moments.on_turn(turn_count, events)
 			_rescale(speeds)
+			# Clore une fin effective sans prendre un tour aux épreuves à tenir.
+			if moments.lost or side_of(Combatant.ENEMY).all(func(f: Combatant) -> bool: return not f.is_up()):
+				_check_end(events)
 			return events
 		_rescale(speeds)
 		_check_end(events)

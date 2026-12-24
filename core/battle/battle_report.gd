@@ -21,6 +21,8 @@ static func results(battle: Battle) -> Dictionary:
 	var held := battle.outcome == "victoire" and battle.moments.held(battle.turn_count) \
 		and not battle.objective.won() and battle.side_of(Combatant.ENEMY).any(
 			func(c: Combatant) -> bool: return c.is_up())
+	if battle.moments.training_stopped:
+		out["entrainement_arrete"] = true
 	if held:
 		out["objectif_tenu"] = true
 		out["objectif_nom"] = battle.moments.hold_label

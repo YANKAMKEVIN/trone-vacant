@@ -80,6 +80,17 @@ Contrôle après les trois corrections UI : **24 tests / 427 assertions**, réus
 
 Preuves avant/après et journaux conservés localement dans `build/revue-session-complete/` (ignoré par Git). Ces images complémentaires ne remplacent pas les deux films de session encore en cours de rendu.
 
+## Sorties de combat : deux anomalies reproduites puis corrigées
+
+- **QA-01 — bloquant pour un joueur qui ne rate aucune défense** : le premier duel de Tidiane rend l’adversaire inabattable et attend la chute de Kamé. Avec chaque coup esquivé ou paré parfaitement, aucune issue ne peut arriver. Reproduction bornée échouée avant correction (`qa-session-training-before.log`). La leçon s’arrête désormais au tour global 18 si nécessaire, sur intervention explicite de Sékou. Elle conserve l’issue d’entraînement non gagnée attendue par le récit, mais ne fabrique ni perte de PV ni KO : « EXERCICE TERMINÉ », bilan neutre, aucun plan de chute. Le marqueur est propre à ce moment de cette rencontre ; il ne s’applique pas aux autres défaites scénarisées, notamment la fin Exil.
+- **QA-02 — majeur dans la variante où Alma intervient au début du tour** : le sauvetage pouvait mettre les ennemis à terre sans clore immédiatement le combat ; une commande supplémentaire restait attendue. La fin est maintenant traitée avant toute nouvelle décision. La pause de réplique et l’effet prévus se jouent encore avant le bilan. Les épreuves « tenir jusqu’à l’aube » conservent leur tour complet : le nouveau contrôle immédiat ne s’applique qu’à une défaite scriptée ou à l’absence d’ennemi encore debout.
+
+Après correction : **49 tests / 504 assertions**, réussis, sur les scripts, défenses, momentum, chapitre 1, fin du chapitre 14 et présentation des issues (`qa-session-training-regression.log`). Le test de présentation refuse « À TERRE » / « DÉFAITE » et le plan de chute pour l’exercice interrompu ; les autres défaites gardent leur présentation.
+
+L’enchaînement réel des deux chapitres est rejoué après correction : **1476,85 s simulées**, réussi, aucun problème signalé, retour avec le modèle adulte. Ces variantes rares sont des contrôles fonctionnels ; les films de référence `0ad60204` restent antérieurs aux corrections.
+
+**Point DA à vérifier dans le film** : le chemin dédié à l’éclair involontaire d’Alma appelle `StrayBolt2D.play`, qui ne dessine cet effet que sur `BattleStage2D`. Le chemin 3D conserve le bandeau, la réplique et un éclat sur l’ennemi, mais ne possède pas encore de décharge dédiée partant des mains d’Alma. Vérifier la lisibilité réelle de cette première manifestation du pouvoir ; ne pas confondre l’effet 2D et une réalisation 3D achevée.
+
 ## Résultats de la revue vidéo
 
 En attente. Ne pas présenter ce document préparatoire comme un audit visuel terminé, et ne pas augmenter une note à partir du nombre de tests.

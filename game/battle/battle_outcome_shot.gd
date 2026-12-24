@@ -8,6 +8,7 @@ extends RefCounted
 
 ## Plan et points (foyer, côté d'approche) pour l'issue [param outcome] ; {} si aucun.
 static func plan(stage: BattleStage, battle: Battle, outcome: String) -> Dictionary:
+	if battle.moments.training_stopped: return {}  # personne n’est tombé : pas de plan de chute
 	var allies := _spots(stage, battle.side_of(Combatant.ALLY), true)
 	var enemies := _spots(stage, battle.side_of(Combatant.ENEMY, true), false)
 	if allies.is_empty():

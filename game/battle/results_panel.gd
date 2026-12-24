@@ -53,9 +53,11 @@ func _build(catalog: BattleCatalog, enemies: Array) -> void:
 	var drill := bool(results.get("entrainement", false))
 	var held := won and bool(results.get("objectif_tenu", false))
 	var heading := I18n.t("OBJECTIF TENU") if held else I18n.t("VICTOIRE")
-	var title := UiStyle.label(heading if won else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
+	var stopped := bool(results.get("entrainement_arrete", false))
+	if stopped: heading = I18n.t("EXERCICE TERMINÉ")
+	var title := UiStyle.label(heading if won or stopped else (I18n.t("À TERRE") if drill else I18n.t("DÉFAITE")), "titre",
 		"titre_ecran")
-	if not won:
+	if not won and not stopped:
 		title.add_theme_color_override("font_color", UiTokens.color("BRAISE"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	outer.add_child(title)
