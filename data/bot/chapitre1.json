@@ -1,5 +1,5 @@
 {
- "_doc": "Le bot joue tout le chapitre 1 (dossier 01), une étape par visite d'un lieu : la montée, le foyer, la lance, les leçons, la désobéissance (éclaireurs sur le sentier de la Forêt), l'aveu, le Cercle des Rois (la veine, l'inscription), le marchand, l'épreuve de la brume (loups, léopard tenu jusqu'à l'aube à la torche, sans la lance), le saut de 7 ans. Lancer avec --depart=chapitre1. Points en mètres (x, z).",
+ "_doc": "Le bot joue tout le chapitre 1 (dossier 01), une étape par visite d'un lieu : la montée, le foyer, la lance, les leçons, la désobéissance (éclaireurs sur le sentier de la Forêt), l'aveu, le Cercle des Rois (la veine, l'inscription), le marchand, l'épreuve de la brume (loups, léopard tenu jusqu'à l'aube à la torche, sans la lance), le saut de 7 ans. Lancer avec --depart=chapitre1. Points en mètres (x, z). La dernière étape attend réellement le voyage après le carton afin de capturer le corps adulte au Sentier ; les drapeaux seuls ne valident pas ce raccord.",
  "expect_flags": [
   "chapitre1.fini",
   "recit.ch1_07_saut",
@@ -297,6 +297,11 @@
   },
   {
    "place": "ecole_monts",
+   "waypoints": [],
+   "attendre_voyage": true
+  },
+  {
+   "place": "sentier_brumes",
    "waypoints": []
   }
  ]

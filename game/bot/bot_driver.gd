@@ -243,6 +243,8 @@ func _finish(reason: String = "") -> void:
 		"status": route.status_name(),
 		"seconds": snappedf(elapsed, 0.01),
 		"position": [place.player.global_position.x, place.player.global_position.z],
+		"heros": place.player.hero,
+		"modele": place.player.model.model_path,
 		"places": places_seen,
 		"flags": place.state.flags.keys(),
 		"scenes": scenes_played,
