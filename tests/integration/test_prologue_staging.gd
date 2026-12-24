@@ -206,7 +206,7 @@ func test_nales_last_words_are_restrained_and_her_last_breath_precedes_the_annou
 	assert_gt(death, 0)
 	assert_gt(announcement, death)
 	var state := Boot.debug_state("prologue")
-	state.flags.merge({"eclairage": "nuit", "recit.prologue_06": true}, true)
+	state.flags.merge({"eclairage": "nuit", "recit.prologue_04": true, "recit.prologue_06": true}, true)
 	state.position = Vector3(0, 0, -3)
 	ChapterCards.mark_seen(state.flags)
 	HeroNames.flags = state.flags
@@ -222,3 +222,6 @@ func test_nales_last_words_are_restrained_and_her_last_breath_precedes_the_annou
 	assert_true(model.has_meta("garde_pose"))
 	assert_false(model.player.is_playing(), "le corps ne se relève pas pour la prochaine réplique")
 	assert_lt((take.actors.nale.pose as PerformancePose).last_face.y, 0.9, "le visage est bien au sol")
+	assert_eq(place.story.cast.members.filter(func(m: Dictionary) -> bool:
+		return m.who == "fatou" and (m.body as Node3D).visible).size(), 1)
+	assert_has(take.witnesses, "kame", "Kamé réagit sans créer un double de son corps")

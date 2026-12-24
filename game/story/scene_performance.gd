@@ -19,6 +19,7 @@ var beat_time: float = 0.0
 var playing: bool = false
 var actors: Dictionary = {}
 var instant: bool = false
+var witnesses: Dictionary = {}
 
 
 static func play(d: StoryDirector, key: String, restore_only: bool = false) -> void:
@@ -75,6 +76,10 @@ func run() -> void:
 		var weapon := str(spec.get("armes", {}).get(who, ""))
 		if not weapon.is_empty():
 			BattleEquipment.equip(body.body, weapon, who)
+	for who: String in spec.get("temoins", {}):
+		var witness := StagingCast.find(place, place.story.cast, who)
+		var face := FaceLife.of(witness.get("frame"))
+		if face != null: witnesses[who] = face
 	for who: String in actors:
 		var contacts: Dictionary = spec.get("contacts", {}).get(who, {})
 		for side: String in contacts:
@@ -163,6 +168,12 @@ func _apply(at: float) -> void:
 		# Allure de la foulée mesurée sur le clip existant, quand elle est connue.
 		normal_speed = maxf(0.1, float(spec.get("vitesses_marche", {}).get(who, normal_speed)))
 		(actor.model as CharacterModel).player.speed_scale = clampf(float(sample.vitesse) / normal_speed, 0.15, 2.0) if walking else 1.0
+	for who: String in witnesses:
+		var face := witnesses[who] as FaceLife
+		var mood: Dictionary = spec.temoins[who]
+		face.feel(str(mood.get("humeur", "")), 0.85)
+		var target := StagingCast.find(place, place.story.cast, str(mood.get("regard", "")))
+		if not target.is_empty(): face.look(StagingCast.face_of(target, 1.48))
 	if camera == null:
 		return
 	var elapsed := 0.0
@@ -255,6 +266,10 @@ func _scene_done(_key: String) -> void:
 
 
 func _exit_tree() -> void:
+	for face: FaceLife in witnesses.values():
+		if is_instance_valid(face):
+			face.look(Vector3.INF)
+			face.feel("")
 	for actor: Dictionary in actors.values():
 		if is_instance_valid(actor.pose): actor.pose.queue_free()
 		if is_instance_valid(actor.model):

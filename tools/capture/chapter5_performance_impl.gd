@@ -181,7 +181,7 @@ func _alma() -> void:
 
 func _nale() -> void:
 	var state := Boot.debug_state("prologue")
-	state.flags.merge({"eclairage": "nuit", "recit.prologue_06": true}, true)
+	state.flags.merge({"eclairage": "nuit", "recit.prologue_04": true, "recit.prologue_06": true}, true)
 	state.position = Vector3(0, 0, -3)
 	ChapterCards.mark_seen(state.flags)
 	HeroNames.flags = state.flags

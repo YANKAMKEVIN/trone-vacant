@@ -292,7 +292,7 @@
       },
       "plans": [
         {
-          "duree": 1.0,
+          "duree": 0.65,
           "de": [
             1.8,
             1.3,
@@ -305,14 +305,14 @@
           ],
           "acteur_vise": "nale",
           "decalage_oeil": [
-            2.2,
-            0.15,
-            0.8
+            1.2,
+            0.06,
+            0.5
           ],
-          "champ": 40
+          "champ": 32
         },
         {
-          "duree": 2.0,
+          "duree": 2.35,
           "de": [
             2.7,
             1.4,
@@ -345,7 +345,13 @@
           ],
           "champ": 42
         }
-      ]
+      ],
+      "temoins": {
+        "kame": {
+          "humeur": "tristesse",
+          "regard": "nale"
+        }
+      }
     }
   },
   "distribution": {
