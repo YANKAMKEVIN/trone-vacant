@@ -1,0 +1,157 @@
+{
+ "_doc": "Écrit par tools/region/recit_capitale.py : les toits (chapitre 12) et les jardins (chapitre 13) dans la région, jamais actifs ensemble. Valeurs [D].",
+ "passages": [
+  {
+   "si": "ch12.mariam=toits",
+   "vu": "Une sentinelle vous a vus. Retour au bord du toit.",
+   "voilee": "Voilés : l'équipe passe dans l'ombre d'Alma.",
+   "modele": "garde_essomba",
+   "voile": {
+    "duree": 8.0,
+    "recharge": 8.0
+   },
+   "gardes": [
+    {
+     "id": "sentinelle_sud",
+     "ronde": [
+      [
+       -63.0,
+       -58.4
+      ],
+      [
+       -45.0,
+       -58.4
+      ]
+     ],
+     "vitesse": 1.6,
+     "pause": 1.0,
+     "vue": 6.5,
+     "angle": 35.0
+    },
+    {
+     "id": "sentinelle_nord",
+     "ronde": [
+      [
+       -45.0,
+       -66.2
+      ],
+      [
+       -63.0,
+       -66.2
+      ]
+     ],
+     "vitesse": 1.6,
+     "pause": 1.0,
+     "vue": 6.5,
+     "angle": 35.0
+    }
+   ],
+   "cachettes": [
+    {
+     "id": "jarre_ouest",
+     "position": [
+      -62.6,
+      -61.6
+     ],
+     "rayon": 1.2
+    },
+    {
+     "id": "jarre_est",
+     "position": [
+      -45.4,
+      -68.6
+     ],
+     "rayon": 1.2
+    }
+   ],
+   "depart": [
+    -54.0,
+    -53.0
+   ],
+   "sortie": {
+    "position": [
+     -54.0,
+     -72.2
+    ],
+    "rayon": 2.0,
+    "drapeau": "ch12.toits_passes"
+   }
+  },
+  {
+   "si": "ch13.etape=porte",
+   "vu": "Une sentinelle lève sa torche. Retour à la porte du fleuve.",
+   "voilee": "Voilés : les jumeaux passent comme au soir du prologue.",
+   "modele": "garde_essomba",
+   "voile": {
+    "duree": 8.0,
+    "recharge": 8.0
+   },
+   "gardes": [
+    {
+     "id": "allee_nord",
+     "ronde": [
+      [
+       48.0,
+       -106.0
+      ],
+      [
+       64.0,
+       -106.0
+      ]
+     ],
+     "vitesse": 1.5,
+     "pause": 1.0,
+     "vue": 6.0,
+     "angle": 35.0
+    },
+    {
+     "id": "allee_sud",
+     "ronde": [
+      [
+       64.0,
+       -101.4
+      ],
+      [
+       48.0,
+       -101.4
+      ]
+     ],
+     "vitesse": 1.5,
+     "pause": 1.0,
+     "vue": 6.0,
+     "angle": 35.0
+    }
+   ],
+   "cachettes": [
+    {
+     "id": "manguier_ouest",
+     "position": [
+      49.6,
+      -110.6
+     ],
+     "rayon": 1.2
+    },
+    {
+     "id": "manguier_est",
+     "position": [
+      62.2,
+      -99.8
+     ],
+     "rayon": 1.2
+    }
+   ],
+   "depart": [
+    56.0,
+    -113.6
+   ],
+   "sortie": {
+    "position": [
+     56.0,
+     -93.8
+    ],
+    "rayon": 2.0,
+    "drapeau": "ch13.jardins_passes"
+   }
+  }
+ ]
+}

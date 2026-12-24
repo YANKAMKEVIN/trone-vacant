@@ -1,0 +1,199 @@
+{
+ "_doc": "Ce que les chapitres 12 à 14 jouent dehors, dans la région ([RegionStory]), écrit par tools/region/recit_capitale.py ; mêmes champs que savanes_recit.json. La science des rois dort depuis la nuit du coup d'État (anneau, monolithes, palais à peine visibles) ; à l'aube, après le duel, elle se rallume depuis la cour. Valeurs [D].",
+ "region": "capitale_region",
+ "drapeau": "region.capitale",
+ "arrivees": {
+  "faubourg_teinturiers": [
+   [
+    [
+     0,
+     17
+    ],
+    [
+     -99,
+     83
+    ]
+   ]
+  ],
+  "toits_ekondo": [
+   [
+    [
+     0,
+     9
+    ],
+    [
+     -54,
+     -53
+    ]
+   ]
+  ],
+  "jardins_fleuve": [
+   [
+    [
+     0,
+     8
+    ],
+    [
+     56,
+     -96
+    ]
+   ],
+   [
+    [
+     0,
+     -9.6
+    ],
+    [
+     56,
+     -113.6
+    ]
+   ]
+  ],
+  "plaine_siege": [
+   [
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     113
+    ]
+   ]
+  ],
+  "breche_sud": [
+   [
+    [
+     0,
+     12
+    ],
+    [
+     -42,
+     54
+    ],
+    true
+   ]
+  ],
+  "porte_fleuve": [
+   [
+    [
+     0,
+     9
+    ],
+    [
+     92,
+     -11.6
+    ],
+    true
+   ]
+  ],
+  "grande_cour": [
+   [
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     -65
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     -72
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     -66
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     -9
+    ],
+    [
+     0,
+     -90.4
+    ],
+    true
+   ]
+  ]
+ },
+ "flammes": true,
+ "energie": [
+  {
+   "si": "ch14.palais=aube | ch14.palais=epilogue | ch14.palais=fin | chapitre14.fini",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch12.etape | ch13.etape | ch14.etape",
+   "valeur": 0.1
+  }
+ ],
+ "repos": {
+  "ch14.etape": "plaine",
+  "ch12.etape": "rallier"
+ },
+ "eveil": {
+  "si": "ch14.palais=aube",
+  "drapeau": "region.capitale.rallume",
+  "centre": [
+   0,
+   -80
+  ],
+  "rayon": 340,
+  "duree": 18.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    0,
+    7
+   ],
+   "plein": 24,
+   "rayon": 64
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    -84
+   ],
+   "plein": 30,
+   "rayon": 110,
+   "si": "ch14.palais=aube | ch14.palais=epilogue | ch14.palais=fin | chapitre14.fini"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_herbe",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_herbe",
+  "lit": "pas_eau"
+ },
+ "ponts": [],
+ "heures": {}
+}

@@ -104,3 +104,12 @@ func test_every_destination_label_fits_the_frame_in_both_languages() -> void:
 			assert_true(left + width <= JourneyMap.MAP_SIZE.x * k - JourneyMap.LABEL_MARGIN + 0.01,
 				"%s (%s) : marge à droite" % [d.id, language])
 	I18n.set_language("fr")
+
+
+## Bug de la région du gué : la carte du camp proposait de partir… pour le camp.
+func test_a_region_stands_for_its_only_destination() -> void:
+	var flags := {"voyage.carte": true, "ch12.etape": "rallier"}
+	var camp := Journey.destinations(flags, "gue_region").filter(func(d: Dictionary) -> bool: return d.ici)
+	assert_eq(camp.size(), 1)
+	assert_false(camp[0].ouverte)
+	assert_eq(Journey.destinations(flags, "capitale_region").filter(func(d: Dictionary) -> bool: return d.ici).size(), 0)

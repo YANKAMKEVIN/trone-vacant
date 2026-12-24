@@ -205,3 +205,15 @@ nord-est, vieux bac au nord, tertre des passeurs au sud-ouest ; quatre boucles. 
 Chapitres : `--depart=chapitre11_region`, `chapitre12_region`, drapeau `region.gue`. Le changement de héros garde son fondu (arrivées marquées `true`) ; Kamé et Sika se
 voient d'une rive à l'autre avant le duel. Les bannières ([BannerPoles]) sont celles de `camp_aube.json`, reportées sur la nouvelle allée par `decor_gue.banners`. Les
 passages au camp des chapitres 13 et 14 y sont posés aussi, mais aucun bot ne les a joués dans la région.
+
+## Dixième région : Ekondo, la capitale (chapitres 12 à 14)
+
+`capitale_region` (`tools/region/capitale.py`, `--depart=capitale_region`, bot du même nom). **Science des rois** : un anneau de pierre royale de soixante mètres tourne
+au-dessus du palais, monolithes et arches portent les mêmes veines. D'après `DA_CAPITALE` : latérite gravée, chaume, laiton, pourpre et or. Plaine du siège au sud,
+rempart, grande porte, brèche au sud-ouest, ville basse (46 maisons tirées au sort le long des rues, porte vers la rue : `decor_capitale.houses`), marché, roues, escalier,
+cour, palais ; toits à l'ouest, jardins au nord-est, porte du fleuve à l'est, faubourg des teinturiers hors les murs. Au plus 450 appels au moyen, 471 au haut.
+
+Drapeau `region.capitale`. Dehors seulement : les intérieurs (appartements, geôles, couloirs, salle du trône) et tout le prologue gardent leurs lieux. Deux passages discrets
+(toits, jardins). Les bots des chapitres 12, 13 et 14 jouent avec le camp de l'Aube en région aussi (`region.gue`).
+
+- **Carte du voyage** : une région qui remplace une seule destination compte comme « ici » ([Journey]) ; la capitale en remplace deux, elles restent ouvertes.
