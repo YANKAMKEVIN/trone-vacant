@@ -20,7 +20,7 @@ func test_the_first_duel_ends_even_when_every_incoming_hit_is_defended() -> void
 				[b.find("tidiane_eleve").uid]) if c.is_ally() else ai.choose()
 			b.perform(action, _defense(b, action, grade))
 		assert_eq(b.outcome, "defaite", "la leçon se termine sans demander de rater une défense : " + grade)
-		assert_lte(b.turn_count, 12, "le maître arrête la leçon au plus tard au tour prévu")
+		assert_lte(b.turn_count, 8, "le maître arrête la leçon au plus tard au tour prévu")
 		assert_true(b.find("kame").is_up(), "aucun KO artificiel pour un joueur resté debout")
 		assert_true(b.results().get("entrainement_arrete", false))
 
