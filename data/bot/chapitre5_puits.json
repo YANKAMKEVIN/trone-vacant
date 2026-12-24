@@ -1,0 +1,32 @@
+{
+  "_doc": "État construit pour la revue 3D ciblée du puits et de son cristal. Ne remplace pas une quête jouée depuis son départ normal.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        {
+          "position": [
+            -7,
+            8.8
+          ],
+          "attendre": 2
+        }
+      ],
+      "agir": [
+        "puits_retour"
+      ],
+      "choix": [],
+      "attendre_voyage": false,
+      "run": false,
+      "arrive_radius": 0.35,
+      "timeout_s": 90,
+      "stuck_s": 6
+    }
+  ],
+  "timeout_s": 120,
+  "expect_flags": [
+    "quete.puits=finie",
+    "acte.hautes_savanes.puits_muet",
+    "recit.ch5_q_puits_2"
+  ]
+}

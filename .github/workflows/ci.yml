@@ -93,6 +93,11 @@ on:
         type: choice
         options: [les_deux, 2d, 3d]
         default: les_deux
+      audit_prise:
+        description: Prise ciblée du chapitre 5 avec kelenga_film_prises
+        type: choice
+        default: ensemble
+        options: [ensemble, defaite, retrouvailles, reve]
       audit_fps:
         description: Cadence fixe du banc (pas une mesure de fluidité)
         type: choice
@@ -101,7 +106,7 @@ on:
       audit_lot:
         description: Début, gué, chapitre 7 complet, Fourneau depuis le soir du choix, ou trois fins
         type: choice
-        options: [debut, gue, fourneau, fourneau_soir, palais, savanes, kelenga, savanes_moments, kelenga_portraits, kelenga_retour, kelenga_reliques, kelenga_grenier, savanes_personnages, savanes_combats, kelenga_climax, kelenga_epilogue, kelenga_film, kelenga_vision, kelenga_film_prises]
+        options: [debut, gue, fourneau, fourneau_soir, palais, savanes, kelenga, savanes_moments, kelenga_portraits, kelenga_retour, kelenga_reliques, kelenga_grenier, savanes_personnages, savanes_combats, kelenga_climax, kelenga_epilogue, kelenga_film, kelenga_vision, kelenga_film_prises, kelenga_puits]
         default: debut
 
 permissions:
@@ -1120,7 +1125,7 @@ jobs:
       max-parallel: 2
       matrix:
         dimension: ${{ fromJSON(inputs.audit_dimension == '2d' && '["2d"]' || inputs.audit_dimension == '3d' && '["3d"]' || '["2d", "3d"]') }}
-        route: ${{ fromJSON(inputs.audit_lot == 'kelenga_film_prises' && '["chapitre5_epilogue"]' || inputs.audit_lot == 'kelenga_film' && '["chapitre5_epilogue", "chapitre5_massamba"]' || inputs.audit_lot == 'kelenga_epilogue' && '["chapitre5_epilogue"]' || inputs.audit_lot == 'kelenga_climax' && '["chapitre5_massamba"]' || inputs.audit_lot == 'savanes_combats' && '["chapitre5_epreuve", "chapitre5_massamba"]' || inputs.audit_lot == 'savanes_personnages' && '["chapitre5_conseil", "chapitre5_retour"]' || inputs.audit_lot == 'kelenga_grenier' && '["chapitre5_grenier"]' || inputs.audit_lot == 'kelenga_reliques' && '["chapitre5_reliques"]' || (inputs.audit_lot == 'kelenga_retour' || inputs.audit_lot == 'kelenga_vision') && '["chapitre5_retour"]' || inputs.audit_lot == 'kelenga_portraits' && '["chapitre5_assiatou"]' || inputs.audit_lot == 'savanes_moments' && '["chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier"]' || inputs.audit_lot == 'kelenga' && '["chapitre5_kelenga"]' || inputs.audit_lot == 'savanes' && '["chapitre5_region", "chapitre5_region_vent"]' || inputs.audit_lot == 'gue' && '["chapitre11"]' || inputs.audit_lot == 'fourneau' && '["chapitre7"]' || inputs.audit_lot == 'fourneau_soir' && '["chapitre7_fourneau"]' || inputs.audit_lot == 'palais' && '["chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil"]' || '["prologue", "chapitre1"]') }}
+        route: ${{ fromJSON(inputs.audit_lot == 'kelenga_puits' && '["chapitre5_puits", "chapitre5_cristal"]' || inputs.audit_lot == 'kelenga_film_prises' && '["chapitre5_epilogue"]' || inputs.audit_lot == 'kelenga_film' && '["chapitre5_epilogue", "chapitre5_massamba"]' || inputs.audit_lot == 'kelenga_epilogue' && '["chapitre5_epilogue"]' || inputs.audit_lot == 'kelenga_climax' && '["chapitre5_massamba"]' || inputs.audit_lot == 'savanes_combats' && '["chapitre5_epreuve", "chapitre5_massamba"]' || inputs.audit_lot == 'savanes_personnages' && '["chapitre5_conseil", "chapitre5_retour"]' || inputs.audit_lot == 'kelenga_grenier' && '["chapitre5_grenier"]' || inputs.audit_lot == 'kelenga_reliques' && '["chapitre5_reliques"]' || (inputs.audit_lot == 'kelenga_retour' || inputs.audit_lot == 'kelenga_vision') && '["chapitre5_retour"]' || inputs.audit_lot == 'kelenga_portraits' && '["chapitre5_assiatou"]' || inputs.audit_lot == 'savanes_moments' && '["chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier"]' || inputs.audit_lot == 'kelenga' && '["chapitre5_kelenga"]' || inputs.audit_lot == 'savanes' && '["chapitre5_region", "chapitre5_region_vent"]' || inputs.audit_lot == 'gue' && '["chapitre11"]' || inputs.audit_lot == 'fourneau' && '["chapitre7"]' || inputs.audit_lot == 'fourneau_soir' && '["chapitre7_fourneau"]' || inputs.audit_lot == 'palais' && '["chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil"]' || '["prologue", "chapitre1"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -1149,7 +1154,7 @@ jobs:
           if [ "${{ matrix.route }}" = "chapitre5_massamba" ]; then
             xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/capture/chapter5_performance.gd -- --bot=chapitre5_massamba --depart=chapitre5_massamba > "$folder/film.log" 2>&1
           else
-            xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/capture/chapter5_performance.gd > "$folder/film.log" 2>&1
+            xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/capture/chapter5_performance.gd -- --prise=${{ inputs.audit_prise || 'ensemble' }} > "$folder/film.log" 2>&1
           fi
           ffmpeg -y -i "$folder/performance.avi" -an -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p "$folder/performance.mp4"
           rm "$folder/performance.avi"

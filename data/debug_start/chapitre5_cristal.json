@@ -1,0 +1,75 @@
+{
+  "_doc": "État construit pour la revue 3D ciblée du puits et de son cristal. Ne remplace pas une quête jouée depuis son départ normal.",
+  "place": "savanes_region",
+  "position": [
+    -118.6,
+    0,
+    -36
+  ],
+  "yaw": 0.0,
+  "moment": "jour",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "heros": "kame",
+    "ch5.etape": "falaises",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "region.savanes": true,
+    "cinematique.carton": true,
+    "ch5.pas": 6,
+    "recit.ch5_01_col": true,
+    "recit.ch5_02_convoi": true,
+    "recit.ch5_02_assiatou": true,
+    "recit.ch5_02_koffi": true,
+    "recit.ch5_03_feu": true,
+    "recit.ch5_03_matin": true,
+    "province.hautes_savanes": true,
+    "serments.ouverts": true,
+    "nafi.compagne": true,
+    "recit.ch5_05_camp": true,
+    "ch5.deserteurs": "pris",
+    "quete.potiere": "finie",
+    "combat.champ_lance": true,
+    "quete.puits": "en_cours"
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "ela",
+      "boue"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 10830
+      },
+      "tidiane_guerrier": {
+        "xp": 10830
+      },
+      "ela": {
+        "xp": 10830
+      },
+      "boue": {
+        "xp": 10830
+      }
+    },
+    "sac": {
+      "baume": 8
+    },
+    "cauris": 0
+  }
+}

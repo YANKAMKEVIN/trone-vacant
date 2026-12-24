@@ -3,6 +3,7 @@ extends RefCounted
 
 var tree: SceneTree
 var timeline: Array[Dictionary] = []
+var selection: String = "ensemble"
 
 
 func run(target: SceneTree) -> void:
@@ -11,10 +12,18 @@ func run(target: SceneTree) -> void:
 	I18n.set_language("fr")
 	Settings.values.set_switch("mouvements_reduits", false)
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--prise="): selection = arg.get_slice("=", 1)
 		if arg == "--bot=chapitre5_massamba":
 			await _route()
 			return
-	for pair in [["chapitre5_epilogue", "massamba_defaite"], ["chapitre5_retour", "retrouvailles_issa"]]:
+	if not selection in ["ensemble", "defaite", "retrouvailles", "reve"]:
+		push_error("Prise inconnue : " + selection)
+		tree.quit(1)
+		return
+	var pairs := [["chapitre5_epilogue", "massamba_defaite"], ["chapitre5_retour", "retrouvailles_issa"]]
+	if selection == "defaite": pairs = pairs.slice(0, 1)
+	elif selection != "ensemble": pairs = pairs.slice(1, 2)
+	for pair in pairs:
 		var state := Boot.debug_state(pair[0])
 		ChapterCards.mark_seen(state.flags)
 		state.flags["recit.ch5_11_massamba"] = true
@@ -28,12 +37,15 @@ func run(target: SceneTree) -> void:
 		var scene_id := "ch5_11_massamba" if pair[1] == "massamba_defaite" else "ch5_12_serment"
 		place.story.runner = StoryRunner.new(StoryCatalog.shared().scene(scene_id), state.flags)
 		place.story._set_exploring(false)
+		place.story.title.hide_now()
+		place.story.subtitle.hide_now()
 		if place.get_node_or_null("Energie") != null:
 			(place.get_node("Energie") as RegionEnergy).awaken()
 		var start := Engine.get_process_frames()
-		await ScenePerformance.play(place.story, pair[1])
-		timeline.append({"prise": pair[1], "image_debut": start, "image_fin": Engine.get_process_frames()})
-		if pair[1] == "retrouvailles_issa":
+		if selection != "reve":
+			await ScenePerformance.play(place.story, pair[1])
+			timeline.append({"prise": pair[1], "image_debut": start, "image_fin": Engine.get_process_frames()})
+		if pair[1] == "retrouvailles_issa" and selection in ["ensemble", "reve"]:
 			start = Engine.get_process_frames()
 			await LakeVision.play(place.story, "lac_du_lien")
 			timeline.append({"prise": "lac_du_lien", "image_debut": start, "image_fin": Engine.get_process_frames()})
@@ -43,7 +55,7 @@ func run(target: SceneTree) -> void:
 	var folder := "res://build/audit_reference/natif/3d/chapitre5_epilogue"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var report := {"etat_construit": true, "vitesse": 1, "cadence_fixe": 24, "profilage": false,
-		"audio": "Dummy", "prises": timeline, "moteur": Engine.get_version_info().string}
+		"audio": "Dummy", "selection": selection, "prises": timeline, "moteur": Engine.get_version_info().string}
 	var file := FileAccess.open(folder + "/performance.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  "))
 	print("FILM_CHAPITRE5 ", JSON.stringify(report))
