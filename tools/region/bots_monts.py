@@ -34,7 +34,7 @@ if __name__ == "__main__":
             leg(CLIMB), OLD["chapitre1"]["etapes"][1], leg([[35, 13]]),
             leg([[14, 17], stop(0, 20, 2)] + upto(WOOD, -110, 13) + [[-111.8, 4]]), leg(HOME, [], [0]),
             leg([[0, -56], stop(0, -61, 2), [2.4, -65], stop(4.2, -68.2, 2)], ["veine", "inscription"]), leg(HOME),
-            leg([[-36, 19.6]] + upto(after(WOOD, -44, 24), -100, 32) + [[-103, 27.6]]), {**leg([[27, -15.4]]), "attendre_voyage": False}]})
+            leg([[-36, 19.6]] + upto(after(WOOD, -44, 24), -100, 32) + [[-103, 27.6]]), leg([[27, -15.4]]), {**leg([]), "attendre_voyage": False}]})
     write("data/bot/chapitre2_region.json", {
         "_doc": "Écrit par tools/region/bots_monts.py : le chapitre 2 dans la région, du retour au départ des Monts.",
         "expect_flags": OLD["chapitre2"]["expect_flags"], "timeout_s": 3000.0, "etapes": [

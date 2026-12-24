@@ -96,3 +96,12 @@ func test_the_prologue_enters_the_new_monts_without_migrating_older_saves() -> v
 			return
 		step = runner.advance()
 	fail_test("la fin du prologue n'atteint pas les Monts")
+
+
+func test_seven_years_force_a_fade_even_when_the_morning_is_unchanged() -> void:
+	var step: Dictionary = StoryCatalog.shared().scene("ch1_07_saut").steps.back()
+	var flags := {"region.monts": true, "chapitre1.fini": true, "ch2.etape": "retour"}
+	var trip := RegionStory.redirect(step, flags, "monts_region", "matin")
+	assert_false(trip.a_pied, "l'ellipse reconstruit le héros adulte et l'arrivée sur le sentier")
+	assert_eq(str(trip.lieu), "monts_region")
+	assert_eq(Vector2(trip.position[0], trip.position[1]), Vector2(0, 141))

@@ -71,7 +71,7 @@ if __name__ == "__main__":
     write("data/regions/monts_recit.json", {
         "_doc": "Les chapitres 1 et 2 dans la région ([RegionStory]), écrit par tools/region/recit_monts.py ; mêmes champs que savanes_recit.json. Les stèles dorment jusqu'à ce que Kamé balaie le Cercle des Rois : la veine se réveille et le souffle gagne les Monts. Valeurs [D].",
         "region": monts.PLACE, "drapeau": "region.monts",
-        "arrivees": {S: [[[0, 27], [0, 141]]], R: [[[0, 8], [0, 22]], [[0, 10], [0, 22]], [[0, 11.5], [0, 22]], [[-6.5, -4], [-13, 6.2]], [[6, -4], [25, 13.6]], [[0, -11], [26, -15]]], C: [[[0, 7], [35, 13]]], K: [[[0, 6], [0, -51.4]]],
+        "arrivees": {S: [[[0, 27], [0, 141], True]], R: [[[0, 8], [0, 22]], [[0, 10], [0, 22]], [[0, 11.5], [0, 22]], [[-6.5, -4], [-13, 6.2]], [[6, -4], [25, 13.6]], [[0, -11], [26, -15]]], C: [[[0, 7], [35, 13]]], K: [[[0, 6], [0, -51.4]]],
                      F: [[[0, 22], [-36, 19.6]]], H: [[[0, 28], [54, 3.4]]], G: [[[0, 28], [-59.4, -57.6]]], P: [[[0, -28], [56.4, 25.2]], [[0, 26], [108, 131], True]]},
         "flammes": True, "energie": [{"si": "deblocage.feu | chapitre2.fini", "valeur": 1.0}, {"si": ON, "valeur": .75}, {"si": "!ch1.etape", "valeur": 1.0}, {"si": "ch1.etape", "valeur": .22}],
         "repos": {"ch1.etape": "montee", "ch2.etape": "retour"},
