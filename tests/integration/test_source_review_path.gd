@@ -1,5 +1,14 @@
 extends GutTest
 ## Le conducteur doit contourner les vraies lampes, sans les supprimer du décor.
+var _hero_flags: Dictionary
+
+
+func before_each() -> void:
+	_hero_flags = HeroNames.flags
+
+
+func after_each() -> void:
+	HeroNames.flags = _hero_flags
 
 
 func test_reading_route_has_room_for_the_child_capsule() -> void:

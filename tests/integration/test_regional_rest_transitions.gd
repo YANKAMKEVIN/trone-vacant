@@ -6,6 +6,15 @@ const CASES := [
 	["chapitre6_region", "lacs_region", 6, 7, "dormir_ch7", Vector2(-5.3, 11.4)],
 	["chapitre7_region", "collines_region", 7, 8, "dormir", Vector2(7.8, 9)],
 ]
+var _hero_flags: Dictionary
+
+
+func before_each() -> void:
+	_hero_flags = HeroNames.flags
+
+
+func after_each() -> void:
+	HeroNames.flags = _hero_flags
 
 
 func test_each_finished_region_offers_its_real_next_chapter_at_the_fire() -> void:

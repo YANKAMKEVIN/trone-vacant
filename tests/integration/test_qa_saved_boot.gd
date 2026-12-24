@@ -3,6 +3,11 @@ extends GutTest
 const BOT = preload("res://tools/qa/session_bot.gd")
 
 
+func after_each() -> void:
+	Saves.open("partie")
+	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
+
+
 func test_boot_reopens_actual_qa_save_instead_of_resetting_to_bot_start() -> void:
 	var slot := "qa_session_contract_%d" % Time.get_ticks_usec()
 	var state := Boot.debug_state("prologue")
