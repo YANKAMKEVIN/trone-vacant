@@ -199,14 +199,14 @@ func _physics_process(delta: float) -> void:
 ## Lance le combat du groupe [param g] avec [param opening] (avantage, normal, embuscade).
 func engage(g: Dictionary, opening: String) -> void:
 	busy = true
-	if place.story != null and place.story.cast != null:
-		place.story.cast.suspend_for_battle(g)
 	_set_exploring(false)
 	for figure: Node3D in g["figures"]:
 		figure.visible = false
 	var seed_ := 1 + int(bot_defeats.get(String(g["rencontre"]), 0)) if autoplay else randi()
 	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
+	if place.story != null and place.story.cast != null:
+		place.story.cast.suspend_for_battle(g, battle_scene.battle)
 	if autoplay and not battle_scene.battle.moments.training:
 		battle_scene.bot_defense = bot_defense
 	battle_scene.own_world = false

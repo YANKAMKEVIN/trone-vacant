@@ -135,12 +135,21 @@ func _on_line(_step: Dictionary) -> void:
 
 
 ## Le corps de récit cède sa place à son double de combat, puis revient après le bilan.
-func suspend_for_battle(group: Dictionary) -> void:
-	var enemies: Array = BattleCatalog.shared().encounters.get(str(group.get("rencontre", "")), {}).get("ennemis", [])
+func suspend_for_battle(group: Dictionary, battle: Battle = null) -> void:
+	var catalog := BattleCatalog.shared()
+	var participants: Array[String] = []
+	if battle != null:
+		for fighter in battle.fighters:
+			if fighter.active:
+				participants.append(str(catalog.fighters.get(fighter.base_id, {}).get("personnage_recit", fighter.base_id)))
+	else:
+		var encounter: Dictionary = catalog.encounters.get(str(group.get("rencontre", "")), {})
+		for entry: Dictionary in encounter.get("ennemis", []) + encounter.get("equipe", []):
+			var id := str(entry.get("id", ""))
+			participants.append(str(catalog.fighters.get(id, {}).get("personnage_recit", id)))
 	for member in members:
 		var participant := str(member.combat) == str(group.get("id", "")) and not str(member.combat).is_empty()
-		for enemy: Dictionary in enemies:
-			participant = participant or str(member.who) == str(enemy.id)
+		participant = participant or str(member.who) in participants
 		if participant and not (member.body as StaticBody3D) in _fighting:
 			_fighting.append(member.body)
 	refresh()
