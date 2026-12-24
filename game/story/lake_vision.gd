@@ -121,14 +121,14 @@ func seek(at: float) -> void:
 		if camera.global_position.distance_to(aim) > 0.01: camera.look_at(aim)
 		camera.fov = 34
 	else:
-		camera.position = Vector3(-0.9, 1.45, 1.1).lerp(Vector3(-0.75, 1.45, 0.9), smoothstep(9.5, 11.7, time))
-		camera.look_at(Vector3(0, 1.3, z))
+		camera.position = Vector3(1.6, 1.55, -3.4).lerp(Vector3(1.4, 1.5, -3.1), smoothstep(9.5, 11.7, time))
+		camera.look_at(Vector3(0, 1.15, z))
 		camera.fov = 38
 	var face := FaceLife.of(set_.figure)
 	if face != null:
 		face.feel("tendresse", 0.45)
 		face.talking = time >= 9.6 and time < 11.6
-		face.look(camera.global_position if time >= 9.5 else Vector3.INF)
+		face.look(Vector3.INF)
 	cover.modulate.a = 1.0 - smoothstep(0, 0.75, time) if time < 1.0 else smoothstep(11.7, DURATION, time)
 	whisper.modulate.a = smoothstep(9.6, 10.4, time) * (1.0 - smoothstep(11.6, DURATION, time))
 

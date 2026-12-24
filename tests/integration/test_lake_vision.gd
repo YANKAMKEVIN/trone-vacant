@@ -75,3 +75,22 @@ func test_the_original_dream_description_is_still_the_2d_and_accessible_fallback
 			assert_false("Sika" in str(steps[i + 1].texte), "le nom n'est pas révélé ici")
 			return
 	fail_test("le rêve ne doit pas rester seulement un paragraphe")
+
+
+func test_the_dream_never_reveals_a_recognizable_frontal_face() -> void:
+	var place := await _place(true)
+	LakeVision.play(place.story, "lac_du_lien")
+	var vision := get_tree().root.get_node("VisionDuLac") as LakeVision
+	vision.set_process(false)
+	for at: float in [0.0, 2.0, 4.5, 6.5, 8.0, 10.5]:
+		vision.seek(at)
+		await wait_process_frames(3)
+		vision.seek(at)
+		var figure := vision.set_.figure as CharacterModel
+		var head := PerformanceReach.point(figure.skeleton, DialoguePose.bone_of(figure.skeleton, "Head")) + Vector3.UP * 0.08
+		if vision.camera.is_position_in_frustum(head):
+			var front := -figure.global_basis.z.normalized()
+			var to_eye := (vision.camera.global_position - head).normalized()
+			assert_lt(front.dot(to_eye), -0.25, "visage caché par le dos de la silhouette, à %.1f s" % at)
+	vision.end()
+	await wait_process_frames(3)
