@@ -1,0 +1,14 @@
+{
+  "_doc": "Revue ciblée du travelling réel de la forêt, sans déplacement ni combat. Aucun succès de chapitre déduit de cet état construit.",
+  "expect_flags": [
+    "prologue.fini",
+    "recit.ch1_04_foret"
+  ],
+  "timeout_s": 30,
+  "etapes": [
+    {
+      "place": "foret_brumes",
+      "waypoints": []
+    }
+  ]
+}

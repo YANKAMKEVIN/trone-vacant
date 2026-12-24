@@ -1,0 +1,27 @@
+{
+  "_doc": "État construit : lit le don réel de la lance et ses portraits près du mur, puis vérifie la sortie vers la cour. La leçon de cour est désactivée dans cet état ; ne valide aucun combat.",
+  "expect_flags": [
+    "recit.ch1_03_lance",
+    "deblocage.lance"
+  ],
+  "timeout_s": 60,
+  "etapes": [
+    {
+      "place": "refuge_maitres",
+      "waypoints": [
+        {
+          "position": [
+            1.8,
+            2.2
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "attendre_voyage": true
+    },
+    {
+      "place": "cour_armes",
+      "waypoints": []
+    }
+  ]
+}
