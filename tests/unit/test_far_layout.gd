@@ -144,6 +144,9 @@ func test_cloud_sea_closes_every_view_below_the_horizon() -> void:
 		assert_lt(sea_y, -20.0, "%s : la mer est sous le lieu" % id)
 		for ring: Dictionary in region.anneaux:
 			assert_lt(FarLayout.ring_radius(far, ring), float(region.mer_nuages.rayon), "%s, %s" % [id, ring.id])
+			assert_lt(FarLayout.ring_radius(far, ring), float(region.mer_nuages.rayon)
+				* (1.0 - float(region.mer_nuages.get("fondu_bord", 0.0))),
+				"les pieds du relief restent couverts par la partie opaque : " + id)
 
 
 ## Chapitre 2 : de la Passe basse, l'École petite dans la brume au nord ; à la Forge du sommet, on

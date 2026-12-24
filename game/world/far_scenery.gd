@@ -11,6 +11,7 @@ extends Node3D
 ## aucun calcul par image hormis le suivi de la caméra par la mer et le panorama.
 
 const PANORAMA_SHADER: Shader = preload("res://game/world/far_panorama.gdshader")
+const CLOUD_SHADER: Shader = preload("res://game/world/far_cloud_sea.gdshader")
 ## Marge sous la mer de nuages où descendent les pieds des silhouettes.
 const FOOT_BELOW_SEA: float = 6.0
 ## Distance de vue de la caméra quand le lieu a un lointain.
@@ -202,6 +203,7 @@ static func _quad(verts: PackedVector3Array, colors: PackedColorArray, at: Array
 func _sea_mesh() -> MeshInstance3D:
 	var spec: Dictionary = far.region.get("mer_nuages", {})
 	var radius := float(spec.get("rayon", 1200.0))
+	var fade := clampf(float(spec.get("fondu_bord", 0.0)), 0.0, 0.6)
 	var verts := PackedVector3Array()
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
@@ -228,11 +230,20 @@ func _sea_mesh() -> MeshInstance3D:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
+	if fade > 0.0:
+		# Le shader reçoit des couleurs linéaires ; le matériau opaque faisait la conversion.
+		for i in colors.size(): colors[i] = colors[i].srgb_to_linear()
 	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var node := _add_mesh("MerDeNuages", mesh)
+	if fade > 0.0:
+		var material := ShaderMaterial.new()
+		material.shader = CLOUD_SHADER
+		material.set_shader_parameter("opaque_until", radius * (1.0 - fade))
+		material.set_shader_parameter("outer_radius", radius)
+		node.material_override = material
 	node.position.y = FarLayout.cloud_sea_y(far)
 	return node
 

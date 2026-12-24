@@ -164,6 +164,7 @@
   },
   "mer_nuages": {
     "altitude": -52.0,
+    "fondu_bord": 0.35,
     "rayon": 1400.0
   },
   "repere": {
