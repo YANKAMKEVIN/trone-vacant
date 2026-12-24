@@ -63,6 +63,7 @@ const CACHES: Array[String] = [
 
 ## `static var` qui ne gardent aucun texte du jeu (matériaux, polices, état, réglages techniques).
 const NO_TEXT: Array[String] = [
+	"res://game/story/lake_vision_set.gd:_reflections",
 	"res://core/world/region_story.gd:_all",
 	"res://game/characters/work_pose.gd:_data", "res://game/characters/face_life.gd:_data",
 	"res://game/world/kit_wind.gd:energy",
