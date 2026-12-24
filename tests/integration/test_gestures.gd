@@ -176,3 +176,26 @@ func test_forge_summit_has_its_grapple_shortcut_to_the_viewpoint() -> void:
 	assert_not_null(place.get_node_or_null("PointAccroche"), "anneau d'ancrage posé")
 	var tip := Vector2(15.8, -29.6)
 	assert_almost_eq(place.gestures.floor_at(tip), 3.0, 0.35, "l'arrivée est sur le belvédère")
+
+
+## Hauteur (m) du pied le plus bas au-dessus de l'origine du héros.
+func _lowest_foot(hero: Player) -> float:
+	var skeleton: Skeleton3D = hero.model.find_children("*", "Skeleton3D", true, false)[0]
+	var lowest := INF
+	for bone in ExplorationClips.FEET:
+		var at := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(bone))
+		lowest = minf(lowest, at.origin.y - hero.global_position.y)
+	return lowest
+
+
+func test_the_hero_does_not_float_above_the_ledge_he_climbs() -> void:
+	# Bug : le clip, pris en cours d'escalade, gardait les hanches hautes ; Kamé flottait
+	# au-dessus du rebord, puis tombait d'un coup à la fin du geste.
+	var place: Place = await _place()
+	var hero := place.player
+	await _stand(place, Vector2(-5, -1.4), Vector2(-5, -4))
+	var standing := _lowest_foot(hero)
+	assert_true(place.story.act(), "le bouton agit")
+	await wait_until(func() -> bool: return float(hero.gesture.get("t", 1.0)) > 0.8, 4.0)
+	assert_false(hero.gesture.is_empty(), "le geste joue encore")
+	assert_almost_eq(_lowest_foot(hero), standing, 0.1, "un pied posé sur le rebord")

@@ -109,6 +109,10 @@ propose le geste quand Kamé est à une extrémité, tourné vers l'autre.
 Réglages [D] : durées 0,65 à 1,1 s, arcs 0 à 0,55 m, rayon d'offre 1,1 m, offert si Kamé regarde
 à moins de ~78° de l'autre extrémité.
 
+**Montée sans flottement (24 décembre)** : pour un clip `montee`, les hanches sont posées afin que
+le pied le plus bas touche le sol au début et à la fin du geste ([ExplorationClips]). La PR 149
+(clip `Climbing`, mains posées) n'est pas reprise : ce clip s'arrête à mi-montée.
+
 Tests : `test_gesture_motion` (unitaire), `test_gestures` (banc d'essai : grimper, sauter le
 vide, offre de retour, dos tourné, se glisser, Alma qui monte, plané avec et sans Alma).
 
