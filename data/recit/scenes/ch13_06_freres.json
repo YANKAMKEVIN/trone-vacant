@@ -158,35 +158,51 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il entre au camp, appuyé sur son bâton, Éla et Boué derrière lui.) Les Monts n'oublient pas leurs élèves."
+      "texte": "(Il entre au camp, appuyé sur son bâton, Éla et Boué derrière lui.) Les Monts n'oublient pas leurs élèves.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "ela",
-      "texte": "Tu as grandi, Kamé. Moins que nous, mais tu as grandi."
+      "texte": "Tu as grandi, Kamé. Moins que nous, mais tu as grandi.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "boue",
-      "texte": "(Il rit et serre Alma dans ses bras.) Et voilà la sœur qu'il cherchait sous chaque pierre."
+      "texte": "(Il rit et serre Alma dans ses bras.) Et voilà la sœur qu'il cherchait sous chaque pierre.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "sekou",
-      "texte": "(Il sort un pli usé de sa tunique et le tend à Kamé sans attendre de question.) Ton père m'a confié la fin de sa lettre. Je devais te la donner quand tu serais prêt à la lire."
+      "texte": "(Il sort un pli usé de sa tunique et le tend à Kamé sans attendre de question.) Ton père m'a confié la fin de sa lettre. Je devais te la donner quand tu serais prêt à la lire.",
+      "plan": "gros_plan",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
-      "texte": "(Il lit à voix haute.) « Si je tombe, mon fils viendra. Apprends-lui les armes, mais pas la haine. Et dis-lui que j'ai été injuste avec son frère aîné, pour qu'il ne le soit pas à son tour. »"
+      "texte": "(Il lit à voix haute.) « Si je tombe, mon fils viendra. Apprends-lui les armes, mais pas la haine. Et dis-lui que j'ai été injuste avec son frère aîné, pour qu'il ne le soit pas à son tour. »",
+      "plan": "rapproche",
+      "interlocuteur": "sekou"
     },
     {
       "dit": "sika",
-      "texte": "(Doucement.) Il te demande de l'épargner."
+      "texte": "(Doucement.) Il te demande de l'épargner.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
-      "texte": "Il ne l'exige pas. (Il replie la lettre.) Il me laisse choisir."
+      "texte": "Il ne l'exige pas. (Il replie la lettre.) Il me laisse choisir.",
+      "plan": "rapproche",
+      "interlocuteur": "sekou"
     },
     {
       "dit": "sekou",
-      "texte": "C'est pour cela qu'il t'a choisi."
+      "texte": "C'est pour cela qu'il t'a choisi.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "pose": {

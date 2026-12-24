@@ -21,8 +21,8 @@
         0.0,
         7.4
       ],
-      "orientation_deg": 0,
-      "si": "ch13.sekou=revenu"
+      "orientation_deg": 180,
+      "si": "ch13.etape=sekou | ch13.sekou=revenu"
     },
     {
       "id": "koffi",
@@ -43,6 +43,28 @@
       ],
       "orientation_deg": 90,
       "si": "ch13.yao=rejoint"
+    },
+    {
+      "id": "ela_retour",
+      "personnage": "ela",
+      "position": [
+        -2,
+        7
+      ],
+      "orientation_deg": -141.3,
+      "si": "ch13.etape=sekou",
+      "pendant": "ch13_06_freres"
+    },
+    {
+      "id": "boue_retour",
+      "personnage": "boue",
+      "position": [
+        2,
+        7
+      ],
+      "orientation_deg": 141.3,
+      "si": "ch13.etape=sekou",
+      "pendant": "ch13_06_freres"
     }
   ]
 }
