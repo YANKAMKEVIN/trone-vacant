@@ -8,6 +8,7 @@ extends Node3D
 
 const NPC_HEIGHT: float = 1.6
 const NPC_RADIUS: float = 0.28
+const ACTING_PATH := "res://data/recit/interpretation_3d.json"
 
 var director: StoryDirector
 ## Personnages posés : {"si": condition, "body": StaticBody3D, "who": personnage}.
@@ -36,7 +37,9 @@ func _attach_later(parent_ref: WeakRef) -> void:
 
 func _ready() -> void:
 	var place := director.place
-	for actor in StoryCatalog.actors(place.layout.id):
+	var actors := StoryCatalog.actors(place.layout.id).duplicate()
+	actors.append_array(DataFile.load_dict(ACTING_PATH).get("distribution", {}).get(place.layout.id, []))
+	for actor: Dictionary in actors:
 		_add(str(actor.get("id", "")), str(actor.get("personnage", "")), actor)
 	for trigger in director.triggers:
 		var npc: Variant = trigger.get("pnj", false)
@@ -48,9 +51,12 @@ func _ready() -> void:
 
 ## Montre les personnages dont la condition tient, retire les autres (corps et collision).
 func refresh() -> void:
+	var scene_id := director.runner.scene.id if director.runner != null else ""
 	for member in members:
 		var body: StaticBody3D = member.body
-		var here := StoryScene.holds(str(member.si), director.place.state.flags) and not body in _fighting
+		var during := str(member.get("pendant", ""))
+		var here := StoryScene.holds(str(member.si), director.place.state.flags) and not body in _fighting \
+			and (during.is_empty() or during == scene_id)
 		body.visible = here
 		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
@@ -102,7 +108,8 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
-	members.append({"si": str(data.get("si", "")), "body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
+	members.append({"si": str(data.get("si", "")), "pendant": str(data.get("pendant", "")),
+		"body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 
 func _volume() -> MeshInstance3D:
@@ -121,6 +128,7 @@ func _volume() -> MeshInstance3D:
 
 ## Le travail s’interrompt quand une conversation commence, puis reprend à sa fin.
 func _on_line(_step: Dictionary) -> void:
+	refresh()
 	for member in members:
 		if member.get("pose") != null:
 			(member.pose as WorkPose).gesture = ""

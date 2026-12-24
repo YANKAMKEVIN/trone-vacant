@@ -184,5 +184,77 @@
         }
       ]
     }
+  },
+  "distribution": {
+    "appartements_aube": [
+      {
+        "id": "alma_trouvee_coffre",
+        "personnage": "alma",
+        "position": [
+          -3.4,
+          2.1
+        ],
+        "orientation_deg": -45,
+        "pendant": "prologue_01_coffre",
+        "si": "eclairage=fete"
+      },
+      {
+        "id": "alma_trouvee_rideau",
+        "personnage": "alma",
+        "position": [
+          3.2,
+          0.3
+        ],
+        "orientation_deg": 160,
+        "pendant": "prologue_01_rideau",
+        "si": "eclairage=fete"
+      },
+      {
+        "id": "alma_trouvee_lit",
+        "personnage": "alma",
+        "position": [
+          -3.4,
+          -1.3
+        ],
+        "orientation_deg": -90,
+        "pendant": "prologue_01_lit",
+        "si": "eclairage=fete"
+      },
+      {
+        "id": "nale_ajuste",
+        "personnage": "nale",
+        "position": [
+          -0.7,
+          -1
+        ],
+        "orientation_deg": 74,
+        "pendant": "prologue_01_lit",
+        "si": "eclairage=fete"
+      }
+    ],
+    "couloir_servantes": [
+      {
+        "id": "fatou_depart",
+        "personnage": "fatou",
+        "position": [
+          -0.8,
+          10.4
+        ],
+        "orientation_deg": 155,
+        "pendant": "prologue_05",
+        "si": "prologue.en_cours"
+      },
+      {
+        "id": "alma_depart",
+        "personnage": "alma",
+        "position": [
+          -1.4,
+          10.7
+        ],
+        "orientation_deg": 155,
+        "pendant": "prologue_05",
+        "si": "prologue.en_cours"
+      }
+    ]
   }
 }

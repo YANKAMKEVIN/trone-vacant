@@ -16,6 +16,70 @@ func after_each() -> void:
 	Settings.values.set_switch("mouvements_reduits", _reduced)
 
 
+func test_found_children_and_nale_have_their_bodies_only_after_the_discovery() -> void:
+	var state := Boot.debug_state("prologue")
+	state.flags["recit.prologue_01"] = true
+	state.flags["prologue.manche"] = 1
+	ChapterCards.mark_seen(state.flags)
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(5)
+	assert_false(place.story.cast.shows("nale"), "aucune mère à traverser pendant la recherche")
+	var map := MapLayout2D.load_place("appartements_aube")
+	var painted := map.place_actors(StoryCatalog.actors(map.id))
+	assert_false(painted.any(func(actor: Dictionary) -> bool: return actor.id == "nale_ajuste"),
+		"la distribution 3D ne rajoute aucun corps sur la carte 2D")
+	assert_false(place.story.cast.member("alma_trouvee_coffre").visible)
+	assert_true(place.story.play("prologue_01_coffre"))
+	assert_true(place.story.cast.member("alma_trouvee_coffre").visible)
+	assert_eq(place.story.staging.shot.get("qui", ""), "alma", "on ne filme plus Kamé quand Alma parle")
+	place.story._end(false)
+	assert_false(place.story.cast.member("alma_trouvee_coffre").visible)
+	assert_true(place.story.play("prologue_01_lit"))
+	assert_true(place.story.cast.shows("nale"), "la troisième découverte fait venir Nalé")
+	place.story.panel.tap()
+	place.story.panel.tap()
+	assert_eq(place.story.staging.shot.get("qui", ""), "nale")
+	place.story._end(false)
+	assert_false(place.story.cast.shows("nale"))
+
+
+func test_essomba_walks_to_the_door_and_resumes_from_his_saved_position() -> void:
+	var state := Boot.debug_state("prologue")
+	state.place = "salle_du_trone"
+	state.position = Vector3(-5.2, 0, 1)
+	ChapterCards.mark_seen(state.flags)
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(5)
+	var body := place.story.cast.member("essomba_fete")
+	var start := body.position
+	CastWalk3D.run(place, {"id": "essomba_fete", "vers": [0, 8.6], "vitesse": 2.4})
+	var motion := place.get_node("Marche_essomba_fete") as CastWalk3D
+	motion.set_process(false)
+	motion._process(1.0)
+	assert_gt(body.position.z, start.z + 1.0, "la marche ne reste plus une attente immobile")
+	assert_almost_eq(body.position.y, place.layout.ground_y(body.position.x, body.position.z), 0.001)
+	var at := body.position
+	var loaded := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	HeroNames.flags = loaded.flags
+	var resumed := Place.create(loaded)
+	resumed.child_entered_tree.connect(func(node: Node) -> void:
+		if node is CastWalk3D: node.process_mode = Node.PROCESS_MODE_DISABLED)
+	add_child_autofree(resumed)
+	# Vérifier la restauration avant la première image de déplacement supplémentaire.
+	await wait_physics_frames(4)
+	var restored := resumed.get_node("Marche_essomba_fete") as CastWalk3D
+	restored.set_process(false)
+	assert_almost_eq(restored.body.position.z, at.z, 0.001, "on ne repart pas du centre de la salle")
+	restored._process(10.0)
+	assert_almost_eq(restored.body.position.z, 8.6, 0.001)
+	CastWalk3D.forget(resumed.story, "prologue_03")
+	assert_false(loaded.flags.has(CastWalk3D.RESUME_FLAG))
+
+
 func test_the_king_falls_offscreen_without_any_strike_being_played() -> void:
 	var state := Boot.debug_state("prologue")
 	state.place = "salle_du_trone"
