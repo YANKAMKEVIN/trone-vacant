@@ -37,7 +37,7 @@ if __name__ == "__main__":
             SEE(6), leg([[-24, -31], stop(-21, -32)], ["porte_soins"]), SEE(8),
             leg([[-30, -33], [-38, -36], [-41, -39.6], stop(-36.8, -40), [-38, -36], [-50, -34], [-58, -24], [-58, -14]] + upto(walk("gorge"), -78, 32) + walk("fougeres")[:-1] + [stop(-58, 45)] + walk("fougeres", True) + upto(walk("gorge"), -78, 32)[::-1] + [[-58, -14], [-50, -20], [-38, -24], [-28, -30], stop(-21, -32)], ["eau_2", "fougeres", "porte_soins"]),
             SEE(12),
-            leg([[-28, -30], [-32, -18]] + upto(PATH, -13, 9) + walk("source_cachee") + walk("source_cachee", True)[1:] + after(PATH, -8, 13) [:-10] + [stop(24, 14, 2)] + walk("guet") + [[46, -8], stop(44.5, -11, 2)] + walk("guet", True)[1:] + upto(PATH, 22, 15)[::-1][1:] + [stop(-35, -13, 1), stop(-34.6, -22.4, 13.5), [-42, -45]], ["cachette_A"], [1]),
+            leg([[-28, -30], [-32, -18]] + upto(PATH, -13, 9) + walk("source_cachee") + walk("source_cachee", True)[1:] + after(PATH, -8, 13) [:-10] + [stop(24, 14, 2)] + walk("guet") + [[46, -8], stop(44.5, -11, 2)] + walk("guet", True)[1:] + upto(PATH, 22, 15)[::-1][1:] + [stop(-35, -13, 1), stop(-34.6, -22.4, 2.0), [-34.6, -41.0], [-35.0, -46.4], [-42.4, -46.4]], ["cachette_A"], [1]),
             leg([stop(-57, -30, 2)], travel=False)]})
     write("data/bot/chapitre4_region.json", {
         "_doc": "Écrit par tools/region/bots_source.py : le chapitre 4 dans la région, du retour au départ, avec les trois quêtes de Kossa.",

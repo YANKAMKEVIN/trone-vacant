@@ -87,3 +87,19 @@ func test_midwife_proof_stays_accessible_after_playing_the_lakes() -> void:
 	assert_eq(RegionStory.redirect(trip, flags), trip)
 	assert_true(StoryCatalog.triggers("mbanda").any(func(t: Dictionary) -> bool:
 		return str(t.get("recit", "")) == "ch13_01_preuve"))
+
+
+func test_source_review_route_does_not_depend_on_the_dialogue_reading_speed() -> void:
+	var data := DataFile.load_dict(StealthField.DIR + "source_region.json")
+	var stealth := Stealth.from_data(data.passages[0])
+	var leg: BotRoute = BotJourney.load_journey("chapitre3_region").legs[-2]
+	var path := leg.waypoints.slice(leg.waypoints.size() - 4)
+	assert_lt(path.back().distance_to(stealth.exit_at), stealth.exit_radius)
+	for guard: Patrol in stealth.guards:
+		var safe := true
+		for phase in 40:
+			for i in range(1, path.size()):
+				for sample in 20:
+					var at: Vector2 = path[i - 1].lerp(path[i], sample / 19.0)
+					if guard.sees(at, phase * guard.cycle() / 40.0): safe = false
+		assert_true(safe, "le chemin de revue reste légal quelle que soit la phase de la ronde")
