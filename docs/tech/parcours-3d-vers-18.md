@@ -76,3 +76,7 @@ Au Cercle, le récit de l'inscription bénéficie d'un insert sur la vraie stèl
 Le film royal haut **51488577330** (source 4bd8b13d) a réussi et a été relu à 2,42 et 2,73 s : visage dégagé, mais mains encore trop levées dans le clip source. Le nouveau repos des mains utilise des cibles proches de chaque épaule après la chute, par le correcteur de contact existant ; un premier placement trop éloigné du bras droit a été rejeté. Le contrôle final passe **5 tests / 50 assertions**, dont mains sous 0,50 m et erreur de contact inférieure à 8 cm. Ce repos reste à relire dans un nouveau film natif ; le seul changement de caméra ne suffit pas à valider l'ensemble.
 
 Rejeu du chapitre 5 après les composants partagés : **917,23 s simulées**, `quete.puits`, cristal, réparation, Massamba et `chapitre5.fini` présents, aucun problème signalé par le bot (`/private/tmp/kelenga-18-ch5-current.log`).
+
+### Revue complète des captures disponibles et nouvelle passe
+
+La revue des 228 captures disponibles (84 prologue, 116 chapitre 1 partiel, 28 fuite) est terminée par planches, ainsi que les temps clés du film royal 51489724695. Elle a révélé le mauvais héros aux Veilleuses et des portraits coupés au Refuge : corrections, contrôles et limites sont détaillés dans [la revue des captures du début](revue-captures-3d-debut.md). Le nouveau contrôle du chapitre 1 attend réellement le voyage après le saut et confirme le modèle adulte au Sentier. Aucun seuil 18 n'est déclaré acquis par les tests.
