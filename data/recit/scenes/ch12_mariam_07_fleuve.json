@@ -31,7 +31,9 @@
     },
     {
       "dit": "mariam",
-      "texte": "Sept ans que je n'ai pas vu le fleuve. Emmenez-moi à votre camp."
+      "texte": "Sept ans que je n'ai pas vu le fleuve. Emmenez-moi à votre camp.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "cinematique": false

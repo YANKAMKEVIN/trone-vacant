@@ -8,7 +8,9 @@
     },
     {
       "dit": "mariam",
-      "texte": "(Elle se redresse contre le mur.) Si c'est Essomba qui vous envoie, dites-lui que je n'ai toujours rien à dire."
+      "texte": "(Elle se redresse contre le mur.) Si c'est Essomba qui vous envoie, dites-lui que je n'ai toujours rien à dire.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "sika",
@@ -16,7 +18,9 @@
     },
     {
       "dit": "mariam",
-      "texte": "(Un long silence.) Les enfants de l'Aube. On m'a jetée ici pour avoir prononcé vos noms."
+      "texte": "(Un long silence.) Les enfants de l'Aube. On m'a jetée ici pour avoir prononcé vos noms.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",

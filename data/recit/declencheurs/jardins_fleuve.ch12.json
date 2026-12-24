@@ -13,5 +13,16 @@
       "arrivee": true
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "mariam_evasion",
+      "personnage": "mariam",
+      "position": [
+        -1.6,
+        6.2
+      ],
+      "orientation_deg": -138.4,
+      "pendant": "ch12_mariam_07_fleuve"
+    }
+  ]
 }

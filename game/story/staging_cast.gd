@@ -79,8 +79,8 @@ static func visible_ids(place: Place, cast: StoryCast) -> Array[String]:
 	return ids
 
 
-## Identité narrative explicite d'un profil d'équipe ; aucun rapprochement par nom traduit.
-## Volumes de tête des autres acteurs : leurs triangles de repos ne suivent pas les os animés.
+## Volumes des autres acteurs : tête, buste et bassin. Les triangles de repos ne suivent
+## pas les os animés ; un adulte ne doit pas masquer un interlocuteur plus petit.
 static func clear_ray(place: Place, from: Vector3, to: Vector3, hit: Dictionary) -> Dictionary:
 	var nearest := from.distance_to(hit.position) if not hit.is_empty() else from.distance_to(to)
 	for id: String in visible_ids(place, place.story.cast):
@@ -88,13 +88,21 @@ static func clear_ray(place: Place, from: Vector3, to: Vector3, hit: Dictionary)
 		if body.is_empty(): continue
 		var face := face_of(body, 1.48)
 		if face.distance_to(from) < 0.4: continue  # Le locuteur est l’origine du rayon.
-		var points := Geometry3D.segment_intersects_sphere(from, to, face, 0.42)
-		if not points.is_empty() and from.distance_to(points[0]) < nearest:
-			nearest = from.distance_to(points[0])
-			hit = {"position":points[0], "collider":body.frame}
+		var feet: Vector3 = (body.frame as Node3D).global_position
+		var height := maxf(.8, face.y - feet.y)
+		var volumes: Array[Dictionary] = [
+			{"center":face, "radius":.42},
+			{"center":feet.lerp(face,.58), "radius":clampf(height*.28,.24,.46)},
+			{"center":feet.lerp(face,.28), "radius":clampf(height*.22,.20,.36)}]
+		for volume: Dictionary in volumes:
+			var points := Geometry3D.segment_intersects_sphere(from, to, volume.center, volume.radius)
+			if not points.is_empty() and from.distance_to(points[0]) < nearest:
+				nearest = from.distance_to(points[0])
+				hit = {"position":points[0], "collider":body.frame}
 	return hit
 
 
+## Identité narrative explicite du profil ; aucun rapprochement par nom traduit.
 static func _story_id(follower: Dictionary) -> String:
 	var profile: Dictionary = BattleCatalog.shared().fighters.get(str(follower.id), {})
 	return str(profile.get("personnage_recit", follower.id))
