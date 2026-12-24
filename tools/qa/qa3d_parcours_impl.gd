@@ -23,6 +23,7 @@ var _lines: int = 0
 var _opening_frame: String = ""
 var _performance_frame: String = ""
 var _vision_frame: String = ""
+var _travel_frame: String = ""
 var _capturing: bool = false
 
 
@@ -86,6 +87,13 @@ func _poll(boot: Node) -> void:
 	if place == null or not is_instance_valid(place):
 		return
 	var id: String = str(place.layout.id)
+	if place.shots != null and place.shots.playing and place.shots.camera != null:
+		var progress: float = place.shots._time / maxf(place.shots._duration, 0.01)
+		var phase := 2 if progress >= 0.9 else (1 if progress >= 0.45 else 0)
+		var key := "%s_%d" % [place.get_instance_id(), phase]
+		if key != _travel_frame:
+			_travel_frame = key
+			_shot("voyage_%s_%d" % [id, phase])
 	if id != _last_place:
 		_last_place = id
 		_say("%03d lieu %s" % [_n, id])
