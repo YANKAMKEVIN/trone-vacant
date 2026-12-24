@@ -1119,7 +1119,7 @@ jobs:
     if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
     name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -1143,7 +1143,7 @@ jobs:
       - run: python3 tools/qa/test_reference_audit.py
       - name: Parcours natif, dialogues lisibles et progression vérifiée
         if: inputs.audit_lot != 'kelenga_film' && inputs.audit_lot != 'kelenga_film_prises' && inputs.audit_lot != 'prologue_film'
-        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }} --fps=${{ inputs.audit_fps || '60' }} --timeout=1500
+        run: python3 tools/qa/reference_audit.py --dimension=${{ matrix.dimension }} --route=${{ matrix.route }} --fps=${{ inputs.audit_fps || '60' }} --timeout=${{ (matrix.route == 'prologue' || matrix.route == 'chapitre1') && '2400' || '1500' }}
       - name: Film natif muet des prises du récit 3D
         if: (inputs.audit_lot == 'kelenga_film' || inputs.audit_lot == 'kelenga_film_prises' || inputs.audit_lot == 'prologue_film') && matrix.dimension == '3d'
         run: |

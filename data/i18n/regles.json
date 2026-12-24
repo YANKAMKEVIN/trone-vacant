@@ -28,6 +28,7 @@
     "personnages/armes_combat.json"
   ],
   "cles_exclues": [
+    "os",
     "id",
     "si",
     "verbe",
