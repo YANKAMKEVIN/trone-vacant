@@ -10,6 +10,8 @@ const COVER_SECONDS: float = 0.26
 const LEAVE_SECONDS: float = 0.42
 const SHADER: Shader = preload("res://game/deux_d/curtain_2d.gdshader")
 
+signal frame_ready
+
 var sheet: ColorRect = ColorRect.new()
 var calm: bool = false
 
@@ -50,7 +52,7 @@ func cover() -> void:
 func leave() -> void:
 	_set_amount(1.0)
 	for i in 2:
-		await get_tree().process_frame
+		await frame_ready
 	await _sweep(true, LEAVE_SECONDS)
 	queue_free()
 
@@ -71,3 +73,7 @@ func _set_amount(value: float) -> void:
 		(sheet.material as ShaderMaterial).set_shader_parameter("amount", value)
 	else:
 		sheet.color.a = value
+
+
+func _process(_delta: float) -> void:
+	frame_ready.emit()
