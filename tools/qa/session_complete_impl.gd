@@ -12,6 +12,8 @@ var control: bool
 var tree: SceneTree
 var chain: bool
 var phases: Array[Dictionary] = []
+var following: Array[String] = []
+var route_id := ""
 
 
 func _added(node: Node) -> void:
@@ -40,11 +42,16 @@ func run(target: SceneTree) -> void:
 		if arg.begins_with("--sortie="): folder = arg.get_slice("=", 1)
 		if arg == "--controle": control = true
 		if arg == "--enchainer": chain = true
+		if arg.begins_with("--suite="):
+			for id in arg.get_slice("=", 1).split(",", false): following.append(id)
+		if arg.begins_with("--bot="): route_id = arg.get_slice("=", 1)
 	if not control and DisplayServer.get_name() == "headless":
 		push_error("Le film exige un rendu natif sous Xvfb distant")
 		tree.quit(1)
 		return
-	if chain: limit = 3000.0
+	if chain and following.is_empty(): following = ["chapitre1_region", "chapitre2_region"]
+	chain = not following.is_empty()
+	limit = 6000.0 * (following.size() + 1)
 	Engine.set_meta("qa", true)
 	Engine.time_scale = 1.0
 	frames = Engine.get_process_frames()
@@ -57,19 +64,20 @@ func run(target: SceneTree) -> void:
 		layer.queue_free()
 	tree.node_added.connect(_added)
 	boot = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
-	boot.set("slot_override", "qa_session_" + ("prologue" if "--depart=prologue" in OS.get_cmdline_user_args() else "chapitre1"))
+	boot.set("slot_override", "qa_session_" + route_id)
 	tree.root.add_child(boot)
 	var elapsed := 0.0
 	while elapsed < limit:
 		await tree.physics_frame
 		elapsed += 1.0 / Engine.physics_ticks_per_second
 		if is_instance_valid(driver) and not driver.report.is_empty():
-			if chain and phases.is_empty() and bool(driver.report.get("ok", false)):
-				phases.append({"bot": driver.report.duplicate(true),
+			if not following.is_empty() and bool(driver.report.get("ok", false)):
+				phases.append({"parcours": route_id, "bot": driver.report.duplicate(true),
 					"flags": driver.place.state.flags.duplicate(true),
 					"equipe": driver.place.state.party.to_dict()})
 				driver.report = {}
-				driver.journey = BotJourney.load_journey("chapitre1")
+				route_id = following.pop_front()
+				driver.journey = BotJourney.load_journey(route_id)
 				driver.journey.timeout_s = limit
 				driver.route = driver.journey.current()
 				driver.elapsed = 0.0
@@ -93,7 +101,8 @@ func _save(seconds: float) -> void:
 		"secondes": seconds, "image_debut": frames,
 		"image_fin": Engine.get_process_frames(), "bot": driver.report if driver != null else {},
 		"reperes": driver.get("events") if driver != null else [],
-		"enchainement_sans_reinitialisation": chain, "phases_precedentes": phases}
+		"enchainement_sans_reinitialisation": chain, "phases_precedentes": phases,
+		"parcours_final": route_id, "suite_restante": following}
 	for event: Dictionary in report.reperes:
 		event["seconde_film"] = snappedf((int(event.image) - frames) / 24.0, 0.01)
 	var file := FileAccess.open(folder.path_join("session.json"), FileAccess.WRITE)
