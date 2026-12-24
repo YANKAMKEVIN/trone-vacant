@@ -1,0 +1,30 @@
+{
+  "audio": "Dummy",
+  "cadence_fixe": 24,
+  "comparaison": "stèle du défilé",
+  "controle_headless": false,
+  "etat_construit": true,
+  "graphismes": "haut",
+  "pause_photo": true,
+  "prises": [
+    {
+      "acteur": "kame",
+      "camera": "Transform3D(-0.35070062, -0.10739435, 0.9303094, -3.7252907e-09, 0.9934028, 0.11467781, -0.9364877, 0.04021758, -0.34838694, 92.26711, 19.425999, 63.08953)",
+      "correction": false,
+      "image_debut": 214,
+      "image_fin": 286,
+      "menu_visible": true,
+      "stele": "Vector3(89.6, 17.9, 63)"
+    },
+    {
+      "acteur": "kame",
+      "camera": "Transform3D(-0.35070062, -0.10739435, 0.9303094, -3.7252907e-09, 0.9934028, 0.11467781, -0.9364877, 0.04021758, -0.34838694, 92.26711, 19.425999, 63.08953)",
+      "correction": true,
+      "image_debut": 286,
+      "image_fin": 358,
+      "menu_visible": true,
+      "stele": "Vector3(93.6, 15.846002, 73)"
+    }
+  ],
+  "vitesse": 1
+}
