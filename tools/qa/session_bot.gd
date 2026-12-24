@@ -20,6 +20,9 @@ static func rebase(journey: BotJourney, id: String, entry: Dictionary) -> Array[
 		var parts := journey.expect_flags[i].split("=")
 		if parts.size() != 2 or not parts[0].begins_with("allegeance.") or not parts[1].is_valid_int(): continue
 		var key := str(parts[0])
+		# Sans valeur de départ explicite, le chapitre peut initialiser cette relation
+		# dans sa scène d'arrivée, déjà jouée avant la fin du parcours précédent.
+		if not reference.has(key): continue
 		var delta := int(entry.get(key, 0)) - int(reference.get(key, 0))
 		if delta == 0: continue
 		var expected := int(parts[1]) + delta
@@ -35,6 +38,21 @@ static func resume_problem(slot: String, debug_start: bool) -> String:
 	if not slot.begins_with("qa_session_") or not slot.is_valid_identifier():
 		return "La reprise est réservée à un emplacement qa_session_"
 	return "Ne pas réinitialiser un départ debug pendant une reprise" if debug_start else ""
+
+
+static func resume_options(args: PackedStringArray) -> LaunchOptions:
+	var game_args := PackedStringArray()
+	for arg in args:
+		if LaunchOptions.is_ours(arg): game_args.append(arg)
+	var options := LaunchOptions.parse(game_args)
+	options.debug_start = ""  # --bot seul prend normalement son propre départ debug.
+	return options
+
+
+static func bridge(journey: BotJourney, id: String, flags: Dictionary, place_id: String) -> void:
+	var entry: Dictionary = DataFile.load_dict("res://data/qa/transitions_campagne.json").get(id, {})
+	if entry.is_empty() or str(entry.route.place) != place_id or not StoryScene.holds(str(entry.si), flags): return
+	journey.legs.push_front(BotRoute.from_data(entry.route))
 
 
 func _physics_process(delta: float) -> void:

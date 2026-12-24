@@ -1,0 +1,74 @@
+{
+  "chapitre6_region": {
+    "si": "chapitre5.fini & !ch6.etape",
+    "route": {
+      "place": "savanes_region",
+      "waypoints": [
+        [
+          2.9000000000000004,
+          3.4
+        ],
+        [
+          4.9,
+          3.4
+        ]
+      ],
+      "agir": [
+        "dormir"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "arrive_radius": 0.25,
+      "timeout_s": 120,
+      "stuck_s": 6
+    }
+  },
+  "chapitre7_region": {
+    "si": "chapitre6.fini & !ch7.etape",
+    "route": {
+      "place": "lacs_region",
+      "waypoints": [
+        [
+          -3.3,
+          11.4
+        ],
+        [
+          -5.3,
+          11.4
+        ]
+      ],
+      "agir": [
+        "dormir_ch7"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "arrive_radius": 0.25,
+      "timeout_s": 120,
+      "stuck_s": 6
+    }
+  },
+  "chapitre8_region": {
+    "si": "chapitre7.fini & !ch8.etape",
+    "route": {
+      "place": "collines_region",
+      "waypoints": [
+        [
+          5.8,
+          9
+        ],
+        [
+          7.8,
+          9
+        ]
+      ],
+      "agir": [
+        "dormir"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "arrive_radius": 0.25,
+      "timeout_s": 120,
+      "stuck_s": 6
+    }
+  }
+}

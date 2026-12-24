@@ -31,3 +31,18 @@ func test_resume_cannot_open_player_slots_or_reset_a_save() -> void:
 	assert_ne(BOT.resume_problem("partie", false), "")
 	assert_ne(BOT.resume_problem("qa_session_../../partie", false), "")
 	assert_ne(BOT.resume_problem("qa_session_prologue", true), "")
+
+
+func test_a_relation_initialized_by_the_arrival_is_not_counted_twice() -> void:
+	var journey := BotJourney.load_journey("chapitre3_region")
+	BOT.rebase(journey, "chapitre3_region", {"allegeance.ndeye": 10})
+	assert_has(journey.expect_flags, "allegeance.ndeye=13", "l'arrivée appartient déjà au chapitre 3")
+
+
+func test_resume_does_not_infer_a_debug_start_from_the_bot() -> void:
+	var args := PackedStringArray(["--bot=chapitre5_region", "--reprendre=qa_session_prologue"])
+	assert_eq(LaunchOptions.parse(args).debug_start, "chapitre5_region", "comportement historique du bot")
+	var options: LaunchOptions = BOT.resume_options(args)
+	assert_eq(options.bot, "chapitre5_region")
+	assert_eq(options.debug_start, "", "la vraie sauvegarde doit être ouverte sans reset")
+	assert_eq(options.unknown, [] as Array[String], "les options QA ne polluent pas le lancement du jeu")

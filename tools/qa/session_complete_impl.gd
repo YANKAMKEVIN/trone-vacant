@@ -27,9 +27,10 @@ func _added(node: Node) -> void:
 		driver = SESSION_BOT.new()
 		driver.name = "SessionQA"
 		driver.journey = node.journey
+		SESSION_BOT.bridge(driver.journey, route_id, node.place.state.flags, node.place.layout.id)
 		if not resume.is_empty():
 			driver.set("adjustments", SESSION_BOT.rebase(driver.journey, route_id, node.place.state.flags))
-		driver.route = node.route
+		driver.route = driver.journey.current()
 		driver.place = node.place
 		driver.journey.timeout_s = limit
 		driver.quit_on_finish = false
@@ -79,6 +80,7 @@ func run(target: SceneTree) -> void:
 	tree.node_added.connect(_added)
 	boot = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
 	boot.set("slot_override", resume if not resume.is_empty() else "qa_session_" + route_id)
+	if not resume.is_empty(): boot.set("options_override", SESSION_BOT.resume_options(OS.get_cmdline_user_args()))
 	tree.root.add_child(boot)
 	var elapsed := 0.0
 	while elapsed < limit:
@@ -93,6 +95,7 @@ func run(target: SceneTree) -> void:
 				driver.report = {}
 				route_id = following.pop_front()
 				driver.journey = BotJourney.load_journey(route_id)
+				SESSION_BOT.bridge(driver.journey, route_id, driver.place.state.flags, driver.place.layout.id)
 				(driver.get("adjustments") as Array).append_array(
 					SESSION_BOT.rebase(driver.journey, route_id, driver.place.state.flags))
 				driver.journey.timeout_s = limit
@@ -126,6 +129,10 @@ func _save(seconds: float, complete := true) -> void:
 		event["seconde_film"] = snappedf((int(event.image) - frames) / 24.0, 0.01)
 	var file := FileAccess.open(folder.path_join("session.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  "))
+	if driver != null:
+		var source := ProjectSettings.globalize_path(Saves.system.path)
+		var destination := ProjectSettings.globalize_path(folder.path_join(route_id + "-save.json"))
+		if DirAccess.copy_absolute(source, destination) != OK: push_warning("Copie du point de reprise QA impossible")
 	if complete:
 		print("SESSION_COMPLETE ", JSON.stringify(report.get("bot", {})))
 	else:
