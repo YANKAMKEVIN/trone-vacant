@@ -2,6 +2,18 @@ extends GutTest
 ## La scène réelle conserve ses parcours et laisse les bords accueillir l'information.
 
 
+func test_fresh_commands_stay_inside_the_viewport_without_a_manual_layout_pass() -> void:
+	var scene := BattleScene.create("essai_gardes", 3, "avantage", false, 60.0)
+	add_child_autofree(scene)
+	assert_true(await wait_until(func() -> bool: return scene.hud.actions.visible, 10.0))
+	await wait_process_frames(8)
+	var bounds := Rect2(Vector2.ZERO, scene.hud.size)
+	assert_true(bounds.encloses(scene.hud.actions.get_global_rect()),
+		"le premier menu doit tenir sans appel correcteur du test à _layout")
+	for button: Button in scene.hud.actions.command_buttons() + [scene.hud.actions._defend]:
+		if button.is_visible_in_tree(): assert_true(bounds.encloses(button.get_global_rect()))
+
+
 func test_real_hud_keeps_side_portraits_clear_of_team_and_commands() -> void:
 	var scene := BattleScene.create("essai_gardes", 3, "avantage", false, 60.0)
 	add_child_autofree(scene)
