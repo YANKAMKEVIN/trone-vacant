@@ -39,11 +39,11 @@ DOOR = WAKE + [[1, 12], [9, 7.6], [16, 4.6], stop(23, 4.4)]
 MEADOW = [[106, 42], [107.6, 49]]
 CARE = [[104, 38], [107, 45], stop(111.4, 50)]
 SHEEP = via([[113, -17], [109, -23]], 104, -28)
-RIDGE = after(walk("cretes"), -36, 4)
+RIDGE = [[-34, 4]] + after(walk("cretes"), -39, 4)
 RAMP = [p for p in walk("falaises") if p[1] < -55]
 NORTH = walk("aigles")[1:] + [[13, -80]]
 DOWN = [[3, -74], [0, -65.4]]
-WEST = [[-3, 6], [-10, 4.6], stop(-20.8, 4)]
+GATE = [[1.4, -4], [1.2, -13], stop(-.2, -19.4)]
 STONE = [stop(0, -79.9)]
 
 
@@ -59,7 +59,7 @@ def far(points):
 
 if __name__ == "__main__":
     beacon = past(RIDGE, -98, 12, [[-101, 13.6], stop(-103.6, 16.2), [-101, 13.6]])
-    court = [[-108, -44], [-97.6, -54.2], [-93, -59.5], [-88, -67], [-85.5, -71]]
+    court = [[-108, -44], [-97.6, -54.2], [-93, -59.5], [-88, -67], [-85.5, -70.6], [-83.4, -72]]
     write("data/bot/chapitre10_region.json", {
         "_doc": "Écrit par tools/region/bots_terres.py : le chapitre 10 dans la région, l'Hospitalité, avec toutes les quêtes et la parole double.",
         "expect_flags": OLD["chapitre10"]["expect_flags"] + ["region.terres.rallume"], "timeout_s": 3000.0, "etapes": [
@@ -70,13 +70,14 @@ if __name__ == "__main__":
                 + [stop(3.2, -80.2), [0, -77], [-7, -81], stop(-11.4, -84.6), [-7, -80]] + DOWN, ["cavalier", "cairn", "pierre", "secret", "feu_1"]),
             leg([stop(0, 12, 1), [-1, 6], stop(-4, 2.6, 2), stop(-3.8, 2.4, 2), [0, -2], [2, -9], stop(5.6, -13.4), [2, -9], [-2, -4], [-7, -2], stop(-10.6, -2.4)], ["mvondo", "vision", "frere", "tour"], [0, 0]),
             OLD["chapitre10"]["etapes"][7], leg([[-8, 2], [-6, 7], stop(-6.8, 10)], ["ayissi"]), leg([stop(0, -75, 1)]),
-            leg([stop(0, 13, 1)] + WEST + beacon + court + [[-90, -76], stop(-93.4, -77), [-90, -76]] + far(walk("tour")[1:]) + [[-70, -95.6]], ["depart", "feu_2", "feu_3"], [0]),
+            leg([stop(0, 13, 1), [-2, 4]] + GATE, ["depart"], [0]),
+            leg(beacon + court + [[-90, -76], stop(-93.4, -77), [-90, -76]] + far(walk("tour")[1:]) + [[-70, -95.6]], ["feu_2", "feu_3"]),
             leg(WAKE + [[0, 10], [-2, 5], stop(-4, 2.4, 3)], ["serment_ayissi"]), OLD["chapitre10"]["etapes"][15]]})
     write("data/bot/chapitre10_region_renvoi.json", {
         "_doc": "Écrit par tools/region/bots_terres.py : le chapitre 10 dans la région, le Renvoi, l'histoire seule, le fort par la falaise.",
         "expect_flags": OLD["chapitre10_renvoi"]["expect_flags"] + ["region.terres.rallume"], "timeout_s": 3000.0, "etapes": [
             leg(CLIMB), leg(DOOR, ["porte"]), leg(CARE + [stop(118.2, 45.2)], ["soigner", "depart_vallee"], [0]),
             leg(SHEEP + [[98, -33], [93, -38.5], [88, -48]]), leg(via([[87, -53]] + RAMP, 84, -61) + [[57, -96], [51.6, -97]] + NORTH + [[5, -77]] + STONE + DOWN, ["pierre"]),
-            leg([stop(0, 12, 1), [-1, 6], stop(-4, 2.6, 2), [-7, 5]] + WEST[1:], ["mvondo", "depart"], [1, 1]),
+            leg([stop(0, 12, 1), [-1, 6], stop(-4, 2.6, 2)] + GATE, ["mvondo", "depart"], [1, 1]),
             leg(upto(RIDGE, -118, -24) + far(via(via(walk("falaise_fort"), -125, -46), -117, -80)) + [[-70, -95.6]]),
             leg(WAKE + [[0, 10], [-2, 5], stop(-4, 2.4, 3)], ["serment_mvondo"]), OLD["chapitre10_renvoi"]["etapes"][11]]})
