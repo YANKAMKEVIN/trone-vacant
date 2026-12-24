@@ -9,7 +9,8 @@
     {
       "dit": "assiatou",
       "texte": "Le convoi est passé. Qu’est-ce que tu viens prendre ?",
-      "humeur": "doute"
+      "humeur": "doute",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -19,7 +20,8 @@
     {
       "dit": "assiatou",
       "texte": "Et les cristaux du puits. Demain, il faudra choisir qui aura la force de remonter l’eau.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -29,7 +31,8 @@
     {
       "dit": "assiatou",
       "texte": "Massamba tient le Grenier. Koffi, l’envoyé d’Essomba, nous explique pourquoi nous devons le remercier. Il est sous l’arbre.",
-      "humeur": "colere"
+      "humeur": "colere",
+      "geste": "talk"
     },
     {
       "dit": "kame",
@@ -39,12 +42,14 @@
     {
       "dit": "assiatou",
       "texte": "Parle-lui. Puis reviens écouter ceux qui restent quand les envoyés repartent.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "assiatou",
       "texte": "On ne jure pas à un inconnu. Surtout quand il arrive les mains vides et la bouche pleine de promesses.",
-      "humeur": "doute"
+      "humeur": "doute",
+      "geste": ""
     },
     {
       "cinematique": false

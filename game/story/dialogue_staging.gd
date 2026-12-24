@@ -97,6 +97,10 @@ func _on_line(step: Dictionary) -> void:
 		return
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
 		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
+	for talking: String in _talk_until.keys():
+		if talking != who:
+			_talk_until.erase(talking)
+			DialogueGesture.rest(_body(talking))
 	_act(who, partner, mood, step, who == speaker and not choosing and not silent)
 	if who == visual and who != speaker:
 		var face := FaceLife.of(_body(who).get("frame"))
@@ -156,9 +160,12 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 			listener.feel(str(_moods.get(partner, "")), LISTENING)
 			listener.look(_face(who))
 	var model: CharacterModel = body.get("model")
-	var gesture := str(posture.get("geste", ""))
-	if speaking and model != null and not model.has_meta("garde_pose") and not model.has_meta("marche_scene3d") \
-			and gesture != "" and model.entry.get("clips", {}).has(gesture):
+	var gesture := str(step.get("geste", posture.get("geste", "")))
+	var animated := speaking and model != null and not model.has_meta("garde_pose") and not model.has_meta("marche_scene3d")
+	if animated and step.has("geste") and gesture.is_empty():
+		_talk_until.erase(who)
+		DialogueGesture.rest(body)
+	elif animated and gesture != "" and model.entry.get("clips", {}).has(gesture):
 		model.play(gesture)
 		_talk_until[who] = _time + clampf(str(step.get("texte", "")).length() / LETTERS_PER_S, 0.8, 6.0)
 
@@ -271,9 +278,7 @@ func _process(delta: float) -> void:
 	for id: String in _talk_until.keys():
 		if _time >= float(_talk_until[id]):
 			_talk_until.erase(id)
-			var model: CharacterModel = _body(id).get("model")
-			if model != null and not model.has_meta("garde_pose") and not model.has_meta("marche_scene3d"):
-				model.play("idle")
+			DialogueGesture.rest(_body(id))
 	if camera == null:
 		return
 	if _leaving:
