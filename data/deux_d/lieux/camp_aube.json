@@ -835,8 +835,8 @@
    1195
   ],
   "salle_du_trone": [
-   1045,
-   1195
+   1450,
+   1200
   ]
  },
  "declencheurs": {
@@ -886,9 +886,10 @@
  "acteurs": {
   "sekou": {
    "position": [
-    1045,
-    1105
-   ]
+    1340,
+    1040
+   ],
+   "orientation_deg": -152.7
   },
   "koffi": {
    "position": [
@@ -911,17 +912,17 @@
   },
   "ela_retour": {
    "position": [
-    1210,
-    1165
+    1380,
+    1120
    ],
-   "orientation_deg": 103.6
+   "orientation_deg": -146.7
   },
   "boue_retour": {
    "position": [
-    1144,
-    1079
+    1480,
+    1060
    ],
-   "orientation_deg": 147.4
+   "orientation_deg": 170.9
   }
  },
  "fond_combat": {
