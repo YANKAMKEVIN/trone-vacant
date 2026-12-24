@@ -12,6 +12,8 @@ const CROWD := {"haut": 16, "moyen": 9, "bas": 4}
 const NOTICE: float = 7.0
 const GREET: float = 3.4
 const CHASE_TIME: float = 11.0
+## Zone réservée aux combattants (m) ; les figurants restent visibles au-delà. [D]
+const BATTLE_CLEARANCE: float = 12.0
 
 var place: Place
 var spec: Dictionary = {}
@@ -88,6 +90,13 @@ func choose(hero: Vector2) -> void:
 	var near := people.filter(func(p: Dictionary) -> bool:
 		return ((p.at as Vector2).distance_to(hero) < float(REACH[tier]) and
 			StoryScene.holds(str((p.spec as Dictionary).get("si", "")), place.state.flags)))
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	var arena := Vector2.INF
+	if field != null and field.busy and is_instance_valid(field.battle_scene):
+		var origin := field.battle_scene.stage.global_position
+		arena = Vector2(origin.x, origin.z)
+		near = near.filter(func(p: Dictionary) -> bool:
+			return (p.at as Vector2).distance_to(arena) > BATTLE_CLEARANCE)
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a.at as Vector2).distance_squared_to(hero) < (b.at as Vector2).distance_squared_to(hero))
 	near = near.slice(0, int(CROWD[tier]))
@@ -102,7 +111,9 @@ func choose(hero: Vector2) -> void:
 		if body.visible != shown:
 			body.visible = shown
 			body.process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED
-		if not shown and person.route != null:
+		# Un figurant écarté du combat ne revient pas au tri suivant sur un autre point de sa ronde.
+		var cleared := arena != Vector2.INF and (person.at as Vector2).distance_to(arena) <= BATTLE_CLEARANCE
+		if not shown and person.route != null and not cleared:
 			person.at = (person.route as VillagerRoute).sample(_clock + float(person.shift)).position
 
 

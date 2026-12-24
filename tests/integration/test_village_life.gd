@@ -9,6 +9,39 @@ func after_each() -> void:
 	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
 
 
+func test_kossa_bystanders_clear_the_arena_and_return_after_the_fight() -> void:
+	Graphics.apply("haut")
+	var state := Boot.debug_state("chapitre4_region")
+	state.flags.merge({"ch4.etape": "rempart", "recit.ch4_05_rempart": true}, true)
+	state.position = Vector3(97, 0, 54)
+	ChapterCards.mark_seen(state.flags)
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(5)
+	var life := place.life
+	life.set_process(false)
+	var field := place.get_node("Rencontres") as EncounterField
+	field.set_physics_process(false)
+	var carrier: Dictionary = life.people.filter(func(p: Dictionary) -> bool: return p.id == "kossa_porteuse")[0]
+	var distant: Dictionary = life.people.filter(func(p: Dictionary) -> bool: return p.id == "kossa_pecheur")[0]
+	carrier.at = Vector2(97, 54)
+	distant.at = Vector2(115, 54)
+	life.choose(Vector2(97, 54))
+	assert_true(carrier.body.visible)
+	assert_true(distant.body.visible)
+	field.engage(field.group("soldats_kossa"), "normal")
+	await wait_process_frames(2)
+	life.choose(Vector2(97, 54))
+	assert_false(carrier.body.visible, "la porteuse ne traverse pas les attaques")
+	assert_eq(carrier.at, Vector2(97, 54), "sa ronde ne la fait pas réapparaître pendant le combat")
+	assert_true(distant.body.visible, "le village reste vivant en arrière-plan")
+	assert_true(place.story.cast.shows("cheffe_kossa"), "les personnages de la scène restent présents")
+	field.battle_scene.finished.emit({"resultat": "fuite"})
+	life.choose(Vector2(97, 54))
+	assert_false(field.busy)
+	assert_true(carrier.body.visible, "le choix normal de population reprend à la sortie")
+
+
 func _place(moment: String) -> Place:
 	var state := GameState.from_dict(DataFile.load_dict("res://data/debug_start/savanes_region.json"))
 	state.moment = moment

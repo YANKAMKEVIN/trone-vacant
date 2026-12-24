@@ -228,6 +228,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	battle_scene.stage.camera_override = g["camera"]
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)
 	add_child(battle_scene)
+	if place.life != null:
+		place.life.choose(Vector2(place.player.global_position.x, place.player.global_position.z))
 	var entry: Dictionary = BattleSettings.presentation().get("entree", {})
 	for c in battle_scene.battle.side_of(Combatant.ENEMY):
 		battle_scene.stage.flare(c.uid)
