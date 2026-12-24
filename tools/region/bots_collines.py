@@ -57,7 +57,7 @@ if __name__ == "__main__":
         "_doc": "Écrit par tools/region/bots_collines.py : le chapitre 7 dans la région, voie de la Lame fêlée, avec les trois quêtes, la cache, la plaque et le registre.",
         "expect_flags": OLD["expect_flags"] + ["region.collines.rallume"], "timeout_s": 3000.0, "etapes": [
             leg(via(via(walk("piste"), 28, 116), -19, 84) + [[0, 38]]), leg([]),
-            leg(pit() + [stop(CX - 5.4, CZ + 4.6, 2), [CX, CZ + 1], [CX, CZ - 4], MOUTH], ["eboulement", "mine_profonde"]),
+            leg(pit() + [stop(CX - 6.1, CZ + 5.2, 2), [CX, CZ + 1], [CX, CZ - 4], MOUTH], ["eboulement", "mine_profonde"]),
             inside(OLD, "mine_profonde"),
             leg(CREST, ["herbe", "minerai"]),
             leg([], choices=[0]),
