@@ -72,3 +72,7 @@ Dernière vérification locale : **25 tests / 233 assertions** sur herbes, distr
 La fuite ciblée a livré son diagnostic : `_hold_line` du banc convertissait un objet déjà libéré en `Node` avant le contrôle de validité. **4220105e** conserve la valeur brute jusqu'à ce contrôle. Nouvelle référence **51488829157** ; le parcours complet prologue + chapitre 1 **51488825206** remplace celui en attente à l'ancienne source. Film royal haut **51488577330**. Résultats natifs encore attendus.
 
 Au Cercle, le récit de l'inscription bénéficie d'un insert sur la vraie stèle `inscription`, puis revient sur « Père… ». Sa matière et la lisibilité physique de la gravure restent à apprécier sur les nouvelles images : l'insert n'invente pas de lettres absentes de l'asset.
+
+Le film royal haut **51488577330** (source 4bd8b13d) a réussi et a été relu à 2,42 et 2,73 s : visage dégagé, mais mains encore trop levées dans le clip source. Le nouveau repos des mains utilise des cibles proches de chaque épaule après la chute, par le correcteur de contact existant ; un premier placement trop éloigné du bras droit a été rejeté. Le contrôle final passe **5 tests / 50 assertions**, dont mains sous 0,50 m et erreur de contact inférieure à 8 cm. Ce repos reste à relire dans un nouveau film natif ; le seul changement de caméra ne suffit pas à valider l'ensemble.
+
+Rejeu du chapitre 5 après les composants partagés : **917,23 s simulées**, `quete.puits`, cristal, réparation, Massamba et `chapitre5.fini` présents, aucun problème signalé par le bot (`/private/tmp/kelenga-18-ch5-current.log`).

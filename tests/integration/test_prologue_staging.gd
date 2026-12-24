@@ -113,6 +113,10 @@ func test_the_king_falls_offscreen_without_any_strike_being_played() -> void:
 	take._apply(3.2)
 	var fallen: Vector3 = take.actors.ndoumbe.pose.last_face
 	assert_lt(fallen.y, 0.9, "le roi ne reste pas debout après la menace")
+	var royal_pose := take.actors.ndoumbe.pose as PerformancePose
+	for side: String in ["Left", "Right"]:
+		assert_lt(float(royal_pose.last_contact_error[side]), 0.08, "le bras atteint son repos sans étirement : " + side)
+		assert_lt((royal_pose.last_points[side + "Hand"] as Vector3).y, 0.5, "la main repose près du sol : " + side)
 	assert_true(take.camera.is_position_in_frustum(fallen), "le plan final montre la conséquence")
 	take.settle()
 	assert_false(place.state.flags.get("recit.prologue_06", false), "la prise ne valide pas l'histoire à la place du récit")
