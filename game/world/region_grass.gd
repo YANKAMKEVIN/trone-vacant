@@ -32,7 +32,8 @@ var _clumps := FastNoiseLite.new()
 var _tier: String = ""
 
 
-func setup(region: RegionMap, soil_map: Image, player: Node3D) -> void:
+## [param look] : couleurs des touffes propres au lieu (`herbes` : `pied`, `pointe`, `verte`).
+func setup(region: RegionMap, soil_map: Image, player: Node3D, look: Dictionary = {}) -> void:
 	name = "Herbes"
 	map = region
 	soil = soil_map
@@ -41,6 +42,8 @@ func setup(region: RegionMap, soil_map: Image, player: Node3D) -> void:
 	_clumps.frequency = 0.045
 	grass = ShaderMaterial.new()
 	grass.shader = SHADER
+	for key: String in look:
+		grass.set_shader_parameter(key, Color(str(look[key])))
 	mil = ShaderMaterial.new()
 	mil.shader = SHADER
 	mil.set_shader_parameter("pied", Color("7c7a38"))

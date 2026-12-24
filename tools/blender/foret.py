@@ -4,6 +4,7 @@ Fromager à contreforts, case tressée, cabosse-grenier, arche des Racines-chemi
 import math
 import random
 
+import contreforts
 from mathutils import Euler, Matrix, Vector, noise
 
 from pieces import F, TAU, Petal, glow, lathe, mesh, modifier, painted, petal_shell, polar, smooth_path, tube
@@ -18,12 +19,14 @@ def colors(m):
         "terre_rouge": painted("terre_rouge", "7c2f1d", "b45533", .92, 1.8, .45, 28),
         "feuille_toit": painted("feuille_toit", "2f4a24", "7d8f3e", .7, 3, .4, 30),
         "feuille_mure": painted("feuille_mure", "6b4a1e", "b98a3a", .75, 3, .4, 30),
-        "fougere": painted("fougere", "2d5a1f", "86a83a", .8, 2, .2),
-        "taro": painted("taro", "1f4d2a", "5f9a48", .5, 2, .2),
+        "fougere": painted("fougere", "264c1c", "6d8c33", .8, 2, .2),
+        "taro": painted("taro", "1b4226", "4d8040", .5, 2, .2),
         "litiere": painted("litiere", "3a1d12", "7d3f24", 1.0, .8, .9, 9),
-        "canopee": painted("canopee", "2f5a1e", "9ab53c", .8, .6, .3),
+        "canopee": painted("canopee", "24481a", "7c9a34", .8, .6, .3),
         "ambre": glow("ambre", "ff9a35", 5.0),
         "seve": glow("seve", "18cdb8", 2.6),
+        "vannerie": painted("vannerie", "7a5a30", "b8914f", .95, 5, .6, 50),
+        "cendre": painted("cendre", "17110f", "3b302b", 1.0, 3, .8, 20),
         "voile": glow("voile", "8fe6d8", .9),
         "champignon": glow("champignon", "7fe8d0", .9),
     })
@@ -41,29 +44,45 @@ class Fromager:
     """Tronc géant dont les contreforts sont une seule peau : rayon(angle, hauteur)."""
 
     def __init__(self, seed, r=1.7, tall=34.0, reach=5.2, fins=7, rise=7.0):
-        rng = random.Random(seed)
         self.seed, self.r, self.tall, self.reach, self.rise = seed, r, tall, reach, rise
-        self.fins = [(TAU * i / fins + rng.uniform(-.26, .26), rng.uniform(.62, 1.15), rng.uniform(-.25, .25), rng.uniform(.75, 1.25)) for i in range(fins)]
+        self.fins = contreforts.lames(seed, fins)
+
+    def turned(self, k, z):
+        at, _, twist, _ = self.fins[k]
+        return at + twist * min(max(z, 0) / self.rise, 1.25)
 
     def radius(self, a, z):
         t = max(z, 0) / self.rise
-        out = self.r * (1 - .45 * min(z / self.tall, 1)) + .12 * noise.noise(Vector((math.cos(a) * 2, math.sin(a) * 2, z * .22 + self.seed)))
-        for at, size, twist, high in self.fins:
-            d = math.remainder(a - at - twist * t, TAU)
+        out = self.r * (1 - .45 * min(z / self.tall, 1)) + .07 * self.r * noise.noise(Vector((math.cos(a) * 2, math.sin(a) * 2, z * .22 + self.seed)))
+        for k, (_, size, _, high) in enumerate(self.fins):
+            d = math.remainder(a - self.turned(k, z), TAU)
             foot = self.reach * size * max(0, 1 - t / high) ** 2.6
             # Une lame : mince au bout, large contre le tronc.
             out += foot * (.80 * math.exp(-abs(d) / .07) + .20 * math.exp(-(d / .24) ** 2))
         return out
 
     def mesh(self, name, m, at=(0, 0, 0), columns=300, rows=70):
-        columns = max(28, round(columns * F["tour"]))
-        rows = max(8, round(rows * F["tour"]))
-        # Colonnes serrées sur les lames.
-        angles = [TAU * i / columns for i in range(columns)]
+        """En film, colonnes régulières ; dans le jeu, colonnes serrées sur l'arête de chaque lame."""
+        if F["plein"] and F["tour"] == 1:
+            angles = lambda z: [TAU * i / columns for i in range(columns)]
+        else:
+            near = {.42: (-.34, -.18, -.09, -.035, 0, .035, .09, .18, .34), .2: (-.26, -.08, 0, .08, .26), .1: (-.14, 0, .14)}[F["tour"]]
+            order = sorted(range(len(self.fins)), key=lambda k: self.fins[k][0])
+            rows = {.42: 26, .2: 13, .1: 7}[F["tour"]]
+
+            def angles(z):
+                out = []
+                for i, k in enumerate(order):
+                    here, after = self.turned(k, z), self.turned(order[(i + 1) % len(order)], z)
+                    out += [here + d for d in near]
+                    gap = (after - here) % TAU
+                    out.append(here + gap / 2)
+                return out
         verts, faces = [], []
         for j in range(rows + 1):
-            z = self.tall * (j / rows) ** 2.1 - (.5 if j == 0 else 0)
-            verts += [polar(a, self.radius(a, z), z) for a in angles]
+            z = self.tall * (j / rows) ** 2.1 - (.6 if j == 0 else 0)
+            verts += [polar(a, self.radius(a, z), z) for a in angles(z)]
+        columns = len(verts) // (rows + 1)
         for j in range(rows):
             for i in range(columns):
                 k = (i + 1) % columns
@@ -74,8 +93,7 @@ class Fromager:
 
     def crest(self, k, z):
         """Point sur l'arête du contrefort k, à la hauteur z."""
-        at, _, twist, _ = self.fins[k]
-        a = at + twist * z / self.rise
+        a = self.turned(k, z)
         return polar(a, self.radius(a, z) + .02, z)
 
 
@@ -98,6 +116,8 @@ def liana(rng, a, b, sag):
 def braid(name, paths, m, thick, strands=3, turns=5, mat="racine"):
     """Racines tressées le long de chemins : le geste de toute la province."""
     out = []
+    if not F["plein"]:  # de près au S21 deux brins, au loin un seul
+        strands = 2 if F["tour"] > .1 else 1
     for path in paths:
         n = len(path)
         for s in range(strands):
@@ -107,14 +127,14 @@ def braid(name, paths, m, thick, strands=3, turns=5, mat="racine"):
                 u = ahead.orthogonal().normalized()
                 v = ahead.cross(u)
                 w = TAU * (s / strands + turns * i / n)
-                line.append(Vector(p) + (u * math.cos(w) + v * math.sin(w)) * thick * 1.05)
+                line.append(Vector(p) + (u * math.cos(w) + v * math.sin(w)) * thick * (1.05 if strands > 1 else 0))
             out.append(line)
-    return tube(name, out, thick * .72, m[mat], res=3)
+    return tube(name, out, thick * (.72 if strands > 2 else 1.0), m[mat], res=3)
 
 
 def leaf(m, name, length, width, mat, fold=.25, droop=.5):
     """Grande feuille à nervure, tige à l'origine, vers +X."""
-    n, verts, faces = 10, [], []
+    n, verts, faces = {1.0: 10, .42: 8, .2: 6, .1: 3}[F["tour"]], [], []
     for i in range(n + 1):
         t = i / n
         w = width * math.sin(math.pi * min(1, t * .93 + .07)) ** .8 * (1 - t * .35)
@@ -156,7 +176,7 @@ def hut(name, m, rng, at, turn, k=1.0):
         return 3.75 * (1 - t) ** .92 + .22 - low * 3, 2.35 + 2.75 * t ** 1.25 + low * 2.5
     shell = lathe(name + "_comble", [(*slope(i / 16),) for i in range(17)], m["feuille_mure"], 64)
     parts.append(shell)
-    rows = 7
+    rows = 7 if F["tour"] > .1 else 0  # au loin, le comble suffit
     for row in range(rows):
         t0 = row / rows * .9
         count = max(8, round(22 * (1 - t0) + 5))
@@ -164,7 +184,7 @@ def hut(name, m, rng, at, turn, k=1.0):
         for i in range(count):
             a = TAU * (i + .5 * (row % 2)) / count + rng.uniform(-.03, .03)
             wide, long = TAU / count * .72, .24
-            nu, nv, b = 4, 6, len(verts)
+            nu, nv, b = *((4, 6) if F["tour"] == 1 else (2, 4) if F["plein"] else (2, 2)), len(verts)
             for v in range(nv + 1):
                 q = v / nv
                 t = t0 + long * (1 - q) - .035
@@ -217,7 +237,7 @@ def pod(name, m, rng, at, k=1.0, hang=3.0):
     def r(z):
         t = z / 3.0
         return 1.15 * math.sin(math.pi * (.04 + .94 * t) ** .85) ** .75 + .02
-    parts = [lathe(name + "_panse", [(r(3 * i / 24), 3 * i / 24) for i in range(25)], m["chaume"], 64)]
+    parts = [lathe(name + "_panse", [(r(3 * i / 24), 3 * i / 24) for i in range(25)], m["vannerie"], 64)]
     lines = []
     for s in (-1, 1):  # vannerie en losanges
         for i in range(14):
@@ -303,7 +323,8 @@ def taro(name, m, rng, k=1.0):
         ob.rotation_euler = Euler((rng.uniform(-.2, .2), rng.uniform(.05, .5), a))
         parts.append(ob)
     stems = [smooth_path([(0, 0, 0), ob.location * .5 + Vector((0, 0, .15 * k)), ob.location], 8) for ob in parts]
-    parts.append(tube(name + "_tiges", stems, .018 * k, m["fougere"], res=1))
+    if F["tour"] > .1:
+        parts.append(tube(name + "_tiges", stems, .018 * k, m["fougere"], res=1))
     return parts
 
 

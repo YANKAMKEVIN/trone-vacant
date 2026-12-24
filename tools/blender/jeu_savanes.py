@@ -28,6 +28,7 @@ import toit_tour
 import vent
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/decor/savanes")
+PALETTE = pieces.palette  # une autre région donne la sienne (jeu_foret.py)
 STRAW = ("chaume", "brin_a", "brin_b", "brin_c")
 RAYS = 20
 TINY = ("case_pierre", "puits_pierre", "case_porte", "porte_dalle", "stele_caillou", "etal_frange", "case_arc_lumiere")
@@ -92,7 +93,7 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
         addon_utils.enable("io_scene_gltf2")
         pieces.finesse(level)
         rng = random.Random(seed)
-        m = pieces.palette()
+        m = PALETTE()
         build(m, rng)
         bpy.context.view_layer.update()
         parts = gather(bpy.context.evaluated_depsgraph_get())
@@ -134,7 +135,8 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
                 if level == "loin" and mat.name in STRAW:
                     # Sans sa texture, la paille garde le brun qu'elle a de près : aucun saut de couleur.
                     dark, light = linear("38220f"), linear("5f3d20")
-                metal, shine = mat.get("metal", 0.0), mat.get("lueur", 0.0)
+                metal, shine, still = mat.get("metal", 0.0), mat.get("lueur", 0.0), 1.0 - mat.get("souple", 0.0)
+                grain, moss = mat.get("fil", 1.0), linear(mat["mousse"]) if "mousse" in mat else None
                 cache = {}
                 for ids, ns, uv in tris:
                     f = []
@@ -148,20 +150,22 @@ def export(name, build, seed, floats, ground=True, levels=LEVELS):
                                 hit = sum(1 for d in dirs if tree.ray_cast(vs[i] + n * .02, q @ d, 1.4)[0] is not None)
                                 ao = 1.0 - .72 * hit / RAYS
                             cache[(i, tuple(round(c, 1) for c in n))] = ao
-                        t = min(1, max(0, .5 + .9 * noise.noise(vs[i] * 1.7)))
+                        t = min(1, max(0, .5 + .9 * noise.noise(Vector((vs[i].x, vs[i].y, vs[i].z * grain)) * 1.7)))
                         # Paille : la texture porte la couleur, le sommet ne garde que l'ombre et un peu de variété.
                         c = Vector((1, .97, .9)) * (.7 + .3 * t) * ao ** .6 if kind == "paille" else dark.lerp(light, t) * ao
+                        if moss:  # la mousse monte au pied des troncs et se couche sur le dessus des racines
+                            c = c.lerp(moss * ao, min(1, max(0, (1.5 - vs[i].z * .32 + 1.2 * noise.noise(vs[i] * .9)) * (.35 + .65 * max(0, n.z)))) * .85)
                         at = inv @ vs[i] if inv else vs[i]
                         out = (spin @ n).normalized() if inv else n
                         tex = uv[k] if uv else ((0.5, 0.5) if kind == "paille" else (metal, shine))
                         near = level != "loin"  # de loin, deux sommets presque pareils n'en font qu'un
                         same = (*(round(x, 4 if near else 2) for x in at), *(round(x, 2 if near else 0) for x in out),
-                                *(round(x, 3 if near else 1) for x in tex), round(c.x, 2 if near else 1))
+                                *(round(x, 3 if near else 1) for x in tex), round(c.x, 2 if near else 1), still)
                         if same not in seen:
                             seen[same] = len(pts)
                             pts.append(at)
                             norms.append(out)
-                            cols.append((c.x, c.y, c.z, 1.0))
+                            cols.append((c.x, c.y, c.z, still))
                             uvs.append(tex)
                         f.append(seen[same])
                     if len(set(f)) < 3:

@@ -16,5 +16,5 @@ void fragment() {
 	ALPHA = texel.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.4;
 	ROUGHNESS = 0.86;
-	if (!FRONT_FACING) NORMAL = -NORMAL;
+	// Pas de NORMAL = -NORMAL au dos : le moteur la retourne déjà (cull_disabled), le dos restait noir.
 }

@@ -168,4 +168,5 @@ def main():
     print(len(triggers), "déclencheurs,", len(actors), "acteurs,", len(fights), "combats,", len(lines), "répliques")
 
 
-main()
+if __name__ == "__main__":
+    main()

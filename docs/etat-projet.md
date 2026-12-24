@@ -28,14 +28,15 @@ fronts corrigé (matériau des peaux). Zéro crédit. À juger sur S24. **Suite 
 l'interlocuteur ; visages vivants étendus à 27 corps sans visage HD (17 complets, 10 à la bouche seule dont la peinture des yeux est à
 refaire, `docs/tech/visage.md`) ; bonnet du berger, barbes et sourcils bleus corrigés ; coiffes ajustées
 aux crânes (`tools/region/ajuste_coiffes.py` : turban et bandeaux couvraient les yeux) ; cheveux de Kamé éclairés (découpe des
-mèches par `discard` : ALPHA_SCISSOR perdait le soleil près d'une lampe ; `ekondo_leaves` et `banner_sway` l'utilisent encore, à
-vérifier) ; **carte graphique** : le sol de la région ne lit que les matières visibles, image entière -25 à -31 % en rendu logiciel,
+mèches par `discard` : ALPHA_SCISSOR perdait le soleil près d'une lampe) ; **carte graphique** : le sol de la région ne lit que les matières visibles, image entière -25 à -31 % en rendu logiciel,
 même image, à mesurer sur S24. Question à Kevin : mode « économie » à 30 images/s ? prochaine région ?
-**Vitrine fusionnée dans `main`** (PR 419, 23/12). **Chapitre 8, Forêt des Racines, lot 1** (branche `claude/region-foret`) : région continue
-`foret_region` en volumes gris, bot de bout en bout, image d'ambiance Blender ; plan des lots dans `docs/tech/region.md`. Questions à
-Kevin : la direction visuelle ; la sève qui faiblit tant que la source est barrée ; les Racines-chemins comme raccourcis.
-**À valider seul par Kevin (sauvegarde)** : la région ne remplace les petits lieux que si la partie porte `region.savanes`
-(`--depart=chapitre5_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
+**Vitrine fusionnée dans `main`** (PR 419, 23/12). **Chapitre 8, Forêt des Racines** (branche `claude/region-foret`, PR 420) : région habillée,
+éclairée, habitée, chapitre joué en entier par deux bots (`--depart=chapitre8_region`) ; détail et budget dans `docs/tech/region.md`. À juger par
+Kevin : la sève basse tant que la source est barrée, les Racines-chemins en raccourcis (deux idées faciles à retirer), l'image. Reste : ouvertures
+filmées, ennemis variés, mesure sur S24, sons écoutés. Dos des feuilles de la cour noir en plein soleil : corrigé ; bannières vérifiées.
+Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
+**À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`
+ou `region.foret` (`--depart=chapitre5_region`, `chapitre8_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
 niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux de nuit.
 

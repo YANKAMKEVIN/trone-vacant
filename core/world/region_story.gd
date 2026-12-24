@@ -5,7 +5,8 @@ extends RefCounted
 ## les scènes, écrites pour ces lieux, ne changent pas, et une partie commencée avant garde ses lieux.
 ## Logique pure.
 
-const PATHS: PackedStringArray = ["res://data/regions/savanes_recit.json"]
+const PATHS: PackedStringArray = ["res://data/regions/savanes_recit.json",
+	"res://data/regions/foret_recit.json"]
 
 static var _all: Array[Dictionary] = []
 
@@ -31,7 +32,8 @@ static func active(flags: Dictionary) -> bool:
 
 
 ## Étape de voyage [param step], menée dans la région si la partie s'y joue. Clé `a_pied` : le héros est déjà
-## dans la région [param place] et l'heure ne change pas ; il marche, sans écran noir.
+## dans la région [param place] et l'heure ne change pas ; il marche, sans écran noir. Une étape `sur_place`
+## (Racines-chemins) déplace le héros dans le lieu où il est, sous un fondu ([method Boot.travel]).
 static func redirect(step: Dictionary, flags: Dictionary, place := "", moment := "") -> Dictionary:
 	for story in all():
 		var arrivals: Array = (story.arrivees as Dictionary).get(str(step.get("lieu", "")), [])
@@ -49,7 +51,9 @@ static func redirect(step: Dictionary, flags: Dictionary, place := "", moment :=
 		var hours: Dictionary = story.get("heures", {})
 		if hours.has(place):
 			moved["moment"] = str(hours[place])
-		moved["a_pied"] = place == str(story.region) and moment == str(moved.get("moment", moment))
+		# Une arrivée marquée `true` garde son fondu : la scène suivante s'y joue tout de suite.
+		moved["a_pied"] = best.size() < 3 and place == str(story.region) \
+				and moment == str(moved.get("moment", moment))
 		return moved
 	return step
 

@@ -77,23 +77,34 @@ d'abord), à lancer avec le départ du même nom (BOT_TIMEOUT=2400).
 
 ## Deuxième région : la Forêt des Racines (chapitre 8)
 
-`foret_region`, écrite par `tools/region/foret.py [apercu.png]` (relief, volumes gris, trouvailles, parcours du bot ; signale
+`foret_region`, écrite par `tools/region/foret.py [apercu.png]` (relief, décor, trouvailles, parcours du bot ; signale
 tout volume solide posé sur un chemin). Essayer : `--depart=foret_region` ; bot : `BOT_TIMEOUT=560 tools/bot.sh foret_region
 --depart=foret_region` (tour complet en 6 min 12). Les dix petits lieux gardent leurs directions : lisière au sud, couvert, camp et vieux
 fromager à l'est, Ravin rouge et barrage à l'ouest, montée puis bois sacré et reddition au nord ; quatre boucles relient les bouts.
 L'eau va du barrage au gué d'Ekok.
 
-**Direction visuelle** (à valider par Kevin : `docs/tech/captures/style_foret_blender.jpg`, `tools/blender/planche_foret.py`, pièces
+**Direction visuelle** (validée par Kevin le 23/12 : `docs/tech/captures/style_foret_blender.jpg`, `tools/blender/planche_foret.py`, pièces
 `tools/blender/foret.py`) : les Savanes ont la science du vent, la forêt celle des racines, on ne bâtit pas, on fait pousser. Terre
 rouge, vert mousse, lumière en taches dorées ; ambre pour les foyers, turquoise pour la sève et les Racines-chemins.
 
+**Pièces** : 23, en trois finesses, `tools/blender/jeu_foret.py [pièce…]` (formes dans `foret.py`, `foret_jeu.py`, `contreforts.py`), déclarées
+par [KitForest]. L'alpha du sommet dit la souplesse : le vent berce les feuilles (`wind_kit.gdshader`). Posées par
+`tools/region/decor_foret.py` ; sous-bois en cases de 24 m, version légère à quelques pas (`SOUS_BOIS`). Sol propre : champ `matieres`.
+
+**Eau** : [RegionWater] garde le lit presque à sec et le lac plein tant que `ch8.source=liberee` manque ; l'eau descend ensuite au gué.
+**Sève** : [RegionEnergy] (`repos`) la tient basse pendant que la source est barrée ; la vague la rallume. Les foyers restent chauds.
+**Racines-chemins** : une arche emmène le héros à une autre, dans le même lieu, sans écran noir (étape `sur_place` de `boot.gd`, [method
+Place.put_hero]) ; le bot le voit au saut. **Lumière** : `LUMIERE` dans `foret.py` ; rais de soleil éteints la nuit et au-delà de 55 m (`moments`,
+`portee` de [LightShafts]) ; météo de la région retirée par `meteo_masquee`.
+
+**Le chapitre 8 dans la région** (`--depart=chapitre8_region`, drapeau `region.foret`) : `tools/region/recit_foret.py` replace déclencheurs, acteurs,
+combats et habitants. Bots (`bots_foret.py`) : `chapitre8_region` et `chapitre8_region_paix` (l'autre choix), BOT_TIMEOUT=2400.
+
+**Budget** (`test_region_foret.gd`, cinq points de vue) : au plus 599 000 triangles au moyen, 940 000 au haut. Au village, la marge du moyen
+est nulle : toute pièce neuve à Ekok se paie ailleurs. Vues : `capture_vitrine.gd -- foret_region <étiquette> <moment> [vue…]`, état du récit par
+`DRAPEAUX=ch8.source=liberee,region.foret.rallume`.
+
 | Lot | Contenu | État |
 |---|---|---|
-| 1 | Relief, chemins, volumes gris, bot ; image d'ambiance | fait, à valider |
-| 2 | Fromagers, cases tressées, cabosses, passerelles, arches, trois finesses ; sol, sous-bois, canopée | |
-| 3 | Lumière (rais, brume, pluie), habitants d'Ekok, bêtes, sons | |
-| 4 | Chapitre 8 posé dans la région (`region.foret`), deux bots | |
-| 5 | Mises en scène, ennemis variés, finitions, mesure sur S24 | |
-
-**À prévoir** : 10 à 15 Mo de pièces pour 2,4 Mo de marge (`check_budget`) ; textures en double des modèles à élaguer d'abord. Le sol du jeu lit
-encore les matières des Savanes ([RegionBuilder]) : à rendre propre à chaque région au lot 2.
+| 1 à 4 | Relief, décor, lumière, vie, chapitre 8 joué en entier par deux bots | fait, à juger par Kevin |
+| 5 | Ouvertures filmées des scènes, ennemis variés, mesure sur S24 | à faire |

@@ -134,12 +134,16 @@ func group(id: String) -> Dictionary:
 			return g
 	if place.state.flags.get(flag_of(id), false):
 		return {}
-	for entry in _entries:
-		if String(entry["id"]) == id and at_moment(String(entry.get("moment", "")), place.state.moment):
-			var g := _post(entry)
-			guards.append(g)
-			return g
-	return {}
+	var known := _entries.filter(func(entry: Dictionary) -> bool:
+		return String(entry["id"]) == id and at_moment(String(entry.get("moment", "")), place.state.moment))
+	if known.is_empty():
+		return {}
+	# Un même groupe peut attendre à deux endroits d'une région : le récit dit lequel (`si`).
+	var fitting := known.filter(func(entry: Dictionary) -> bool:
+		return StoryScene.holds(String(entry.get("si", "")), place.state.flags))
+	var g := _post(known[0] if fitting.is_empty() else fitting[0])
+	guards.append(g)
+	return g
 
 
 func _post(entry: Dictionary) -> Dictionary:
