@@ -6,7 +6,16 @@ extends GutTest
 const PLACES: Array[String] = ["sentier_brumes", "ecole_monts", "cour_armes", "cercle_rois", "foret_brumes"]
 
 
+var _reduced: bool
+
+
+func before_each() -> void:
+	_reduced = Settings.values.switch("mouvements_reduits")
+	Settings.values.switches["mouvements_reduits"] = false
+
+
 func after_each() -> void:
+	Settings.values.switches["mouvements_reduits"] = _reduced
 	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
 
 
@@ -86,7 +95,7 @@ func test_travel_shots_play_once_and_hand_back_the_camera() -> void:
 	assert_false(place.state.flags.has(ShotPlan.seen_flag("sentier_brumes")), "désactivé : rien ne se joue")
 	place.shots_enabled = true
 	place.shots.play_arrival()
-	await wait_process_frames(2)
+	await wait_until(func() -> bool: return place.shots.camera != null, 2.0)
 	assert_true(place.shots.playing, "le plan se joue")
 	assert_ne(get_viewport().get_camera_3d(), follow, "caméra du plan")
 	assert_eq(place.player.process_mode, Node.PROCESS_MODE_DISABLED, "Kamé attend")

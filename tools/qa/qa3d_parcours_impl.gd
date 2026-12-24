@@ -167,10 +167,7 @@ func _hold_line() -> void:
 			if layer is Curtain2D:
 				visuals[layer] = layer.process_mode
 				layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	# L'arrêt de marche doit atteindre le modèle avant de figer le monde : sinon les bras
-	# restent dans la foulée précédente et le dialogue paraît joué en courant.
-	await _tree.create_timer(0.25, true, false, true).timeout
-	if is_instance_valid(story) and story.staging != null:
+	if story is StoryDirector and story.staging != null:
 		for body: Dictionary in story.staging.bodies.values():
 			var frame: Variant = body.get("frame")
 			if is_instance_valid(frame):
@@ -179,6 +176,10 @@ func _hold_line() -> void:
 	# La lecture ne déplace pas les patrouilles pendant que le bot est arrêté.
 	_tree.paused = true
 	Engine.time_scale = 1.0
+	if story is StoryDirector:
+		story.place.player.model.animate(0.0, 0.0, 0.25)
+	# La pose se stabilise sans laisser les patrouilles marcher pendant la préparation.
+	await _tree.create_timer(0.25, true, false, true).timeout
 	await _tree.create_timer(1.3, true, false, true).timeout
 	if is_instance_valid(story) and story.panel != null and story.panel.is_visible_in_tree():
 		if not story.panel.is_waiting() and not story.choices.visible:
