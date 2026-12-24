@@ -16,6 +16,9 @@ func run(target: SceneTree) -> void:
 		if arg == "--bot=chapitre5_massamba":
 			await _route()
 			return
+	if selection == "passe":
+		await load("res://tools/capture/monts_passe_impl.gd").new().run(tree)
+		return
 	if selection == "fleuve":
 		await load("res://tools/capture/prologue_fleuve_impl.gd").new().run(tree)
 		return

@@ -41,7 +41,7 @@ def placed(peaks):
     out += [piece("stele_cretes", "grande_stele", 90, -115, 4.4, -20), piece("nid", "nid_aigle", 102.4, -104, 4.0, 0), piece("maison_cretes", "maison_monts", 66.6, -93.6, 6.0, 60), piece("anneau_cretes", "anneau_souffle", 77, -113.6, 7.0, 20), piece("mat_cretes_0", "mat_rubans", 82.4, -64, 1.0, 0), piece("mat_cretes_1", "mat_rubans", 73, -31, 1.0, 30), piece("mat_cretes_2", "mat_rubans", 95.6, -108, 1.0, -30)]
     # La Passe basse : le camp des chasseurs.
     out += [piece("tente_0", "tente", 116.6, 112, 4.6, -100), piece("tente_1", "tente", 115, 121.6, 4.6, -70), piece("mat_chasse_0", "mat_chasseurs", 102, 108, 1.6, 30), piece("mat_chasse_1", "mat_chasseurs", 103.4, 125, 1.6, -60), piece("pieux_0", "palissade_lance", 86, 83, 5.6, 60), piece("pieux_1", "palissade_lance", 98.6, 104, 5.6, -20)]
-    out += [piece(f"stele_passe_{i}", "stele_monts", x, z, 1.2, 40 * i) for i, (x, z) in enumerate([(68.6, 31), (79.6, 57.6), (89.6, 63), (102, 91.6)])]
+    out += [piece(f"stele_passe_{i}", "stele_monts", x, z, 1.2, 40 * i) for i, (x, z) in enumerate([(68.6, 31), (79.6, 57.6), (93.6, 73), (102, 91.6)])]
     # La Forêt des brumes.
     out += [piece("abri_foret", "abri_monts", -70, 22.6, 5.2, 10), piece("stele_foret_0", "stele_monts", -86, 44.6, 1.2, 160), piece("stele_foret_1", "stele_monts", -101, 24, 1.2, 60), piece("anneau_foret", "anneau_souffle", -60, 92.6, 7.0, 200)]
     out += [piece(f"cairn_{i}", "cairn", x, z, 1.4, 50 * i) for i, (x, z) in enumerate([(60.6, -9), (81.6, -33.4), (69, -80), (82, -94), (-24, -38.4), (-60, -52.6), (-121.6, -76), (-125.4, -44), (46, 102), (10, -34)])]
