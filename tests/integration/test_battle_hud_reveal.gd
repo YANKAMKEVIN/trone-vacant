@@ -21,7 +21,9 @@ func test_interface_fades_in_by_steps_then_stays_fully_visible() -> void:
 	assert_eq(items.size(), 3)
 	assert_lt(items[0].modulate.a, 1.0, "l'ordre des tours n'est pas encore là")
 	assert_lt(items[2].modulate.a, items[0].modulate.a + 0.001, "les fiches viennent en dernier")
-	await wait_seconds(1.0)
+	# Au choix du joueur : la mise en garde décale le premier tour, une durée fixe tombait dans son fondu.
+	assert_true(await wait_until(func() -> bool: return scene.hud.actions.visible, 20.0))
+	await wait_seconds(0.5)
 	for item in items:
 		assert_almost_eq(item.modulate.a, 1.0, 0.01, "%s posé" % item.name)
 

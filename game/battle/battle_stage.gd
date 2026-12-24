@@ -59,6 +59,7 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	fx.load = BattleStaging.shared().load_for(Graphics.tier)
 	add_child(fx)
 	fx.prewarm()
+	BattleThreatRing.prewarm(self, Vector3.ZERO)
 	gaze = BattleGaze.create(self, battle)
 	BattleMotionWarm.prepare(battle, _figures)
 	AuthoredDuel3D.initial(self, battle)
@@ -301,7 +302,8 @@ func play_hit(uid: String, strong: bool, source_uid: String = "") -> void:
 		var from := figure(source_uid)
 		beast.hit(from.global_position if from != null else Vector3.INF, strong, speed, reduced_motion)
 	else:
-		BattleHitReaction.legacy(self, uid, f, strong)
+		var from := figure(source_uid)
+		BattleHitReaction.legacy(self, uid, f, strong, from.global_position if from != null else Vector3.INF)
 	_flash(f, 0.09)
 
 

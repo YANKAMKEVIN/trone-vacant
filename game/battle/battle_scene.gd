@@ -148,6 +148,11 @@ func _run() -> void:
 		primer.name = "Primer"
 		_layer.add_child(primer)
 		await primer.closed
+	# Pas en entraînement (l'exercice commence tout de suite) ; attente portée par un tween de
+	# la scène, qui suit son mode de traitement (l'entraînement tourne sous l'arbre en pause).
+	var settle := BattleOpeningGuard.play(stage, battle) if not practice_mode else 0.0
+	if settle > 0.0:
+		await create_tween().tween_interval(settle).finished
 	await _play(battle.start())
 	while battle.outcome.is_empty():
 		await _play(battle.next_turn())
