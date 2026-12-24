@@ -65,6 +65,8 @@ ACTORS = {
     "bakary_brulee": ("lisiere_brulee", "bakary", [-82, 103], 0, {}),
 }
 CROWD = {
+    "rencontre_yande": ("yande", "yande", [60, 7], -110, "ch8.etape=couvert", "ch8_04_yande"),
+    "brulee_yande": ("yande", "yande", [-79, 109], -100, "ch8.etape=bakary", "ch8_12_bakary"),
     "ekok_lance_a": ("soldat_lance", "lancier_bandeau", [-6.4, 28.0], 40, "ch8.etape=lisiere", ""),
     "ekok_lance_b": ("soldat_lance", "lancier_casque", [3.6, 28.8], -30, "ch8.etape=lisiere", ""),
     "mere": ("mere_ekok", "guerisseuse", [-7.8, 11.6], 130, "ch8.pas>=3 & !ch8.pas>=5", ""),
@@ -124,7 +126,7 @@ def main():
     find = lambda place, kind, name: next(e for e in old[place][kind] if e["id"] == name)
     triggers = [{**outil.merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in TRIGGERS.items()] + OWN
     actors = [{**outil.merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in ACTORS.items()]
-    actors += [{"id": k, "personnage": who, "corps": body, "position": at, "orientation_deg": turn, "si": si} for k, (who, body, at, turn, si, _) in CROWD.items()]
+    actors += [{"id": k, "personnage": who, "corps": body, "position": at, "orientation_deg": turn, "si": si, **({"pendant": scene} if scene else {})} for k, (who, body, at, turn, si, scene) in CROWD.items()]
     lines = [{k: v for k, v in (("id", i), ("position", at), ("rayon", r), ("dit", who), ("texte", text), ("si", si)) if v != ""} for i, at, r, who, text, si in LINES]
     write("data/recit/declencheurs/foret_region.json",
           "Écrit par tools/region/recit_foret.py : le chapitre 8 posé dans la région, d'après les dix lieux d'origine. en_marchant : répliques de route [D].",

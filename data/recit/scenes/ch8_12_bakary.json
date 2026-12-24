@@ -12,7 +12,8 @@
     },
     {
       "dit": "yande",
-      "texte": "Celui-là, on ne le bat pas. On tient."
+      "texte": "Celui-là, on ne le bat pas. On tient.",
+      "plan": "rapproche"
     },
     {
       "dit": "bakary",
@@ -87,11 +88,13 @@
     },
     {
       "dit": "yande",
-      "texte": "Tu as perdu, Sika. Personne d'autre n'osera te le dire, alors je le dis."
+      "texte": "Tu as perdu, Sika. Personne d'autre n'osera te le dire, alors je le dis.",
+      "plan": "rapproche"
     },
     {
       "dit": "yande",
-      "texte": "… Et tu t'es relevée. Ça, ma grand-mère l'a vu aussi."
+      "texte": "… Et tu t'es relevée. Ça, ma grand-mère l'a vu aussi.",
+      "plan": "rapproche"
     },
     {
       "cinematique": false

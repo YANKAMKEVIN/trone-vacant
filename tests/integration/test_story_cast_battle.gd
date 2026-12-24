@@ -99,3 +99,28 @@ func test_capital_commanders_yield_to_their_siege_profiles() -> void:
 		var place := await _place("capitale_region", {"heros": "kame", "chapitre1.fini": true,
 			"ch14.etape": phase})
 		_yields(place, commander, [commander] as Array[String])
+
+
+func test_yande_has_a_body_for_her_meeting_and_bakary_replies() -> void:
+	for row: Array in [["foret_region", "couvert", "ch8_04_yande"],
+			["couvert", "couvert", "ch8_04_yande"],
+			["foret_region", "bakary", "ch8_12_bakary"],
+			["lisiere_brulee", "bakary", "ch8_12_bakary"]]:
+		var place := await _place(str(row[0]), {"heros": "sika", "chapitre3.fini": true,
+			"ch8.etape": str(row[1])})
+		place.story.set_process(false)
+		place.story.set_physics_process(false)
+		place.story.runner = null
+		place.story.cast.refresh()
+		assert_false(place.story.cast.shows("yande"), "pas de pose de scène pendant l’exploration")
+		place.story.runner = StoryRunner.new(place.story.catalog.scene(str(row[2])), place.state.flags)
+		place.story.cast.refresh()
+		assert_true(place.story.cast.shows("yande"), "%s : Yandé parle avec son propre corps" % row[0])
+		var visible := 0
+		for member: Dictionary in place.story.cast.members:
+			if member.who == "yande" and member.body.visible: visible += 1
+		assert_eq(visible, 1, "une seule Yandé dans le récit")
+		place.story.runner = null
+		place.story.cast.refresh()
+		assert_false(place.story.cast.shows("yande"), "la pose ne reste pas dans le passage")
+		place.free()

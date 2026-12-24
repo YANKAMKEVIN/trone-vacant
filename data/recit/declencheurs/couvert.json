@@ -57,5 +57,18 @@
       "si": "ch8.pas>=6 & !chapitre8.fini"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "rencontre_yande",
+      "personnage": "yande",
+      "corps": "yande",
+      "position": [
+        -4,
+        1.8
+      ],
+      "orientation_deg": -110,
+      "si": "ch8.etape=couvert",
+      "pendant": "ch8_04_yande"
+    }
+  ]
 }
