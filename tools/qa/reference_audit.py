@@ -15,15 +15,16 @@ ROOT = Path(__file__).resolve().parents[2]
 REGION_ROUTES = ("chapitre5_puits", "chapitre5_cristal", "chapitre5_epilogue", "chapitre5_region", "chapitre5_region_vent", "chapitre5_kelenga",
                  "chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier", "chapitre5_assiatou",
                  "chapitre5_epreuve", "chapitre5_massamba")
-ROUTES = REGION_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
+THREE_D_ROUTES = REGION_ROUTES + ("prologue_fuite",)
+ROUTES = THREE_D_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
           "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
 ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script", "CADRAGE_NOIR")
 
 
 def command(root: Path, dimension: str, route: str, control: bool, out: Path,
             env: dict[str, str], fps: int = 60) -> list[str]:
-    if dimension == "2d" and route in REGION_ROUTES:
-        raise RuntimeError("Les parcours des Hautes Savanes continues sont réservés à la 3D")
+    if dimension == "2d" and route in THREE_D_ROUTES:
+        raise RuntimeError("Ce parcours de revue est réservé à la 3D")
     engine = shutil.which(env.get("GODOT", "godot"))
     if engine is None:
         raise RuntimeError("Godot introuvable")
