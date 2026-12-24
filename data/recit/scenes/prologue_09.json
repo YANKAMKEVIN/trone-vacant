@@ -44,7 +44,8 @@
     },
     {
       "pose": {
-        "ch1.etape": "montee"
+        "ch1.etape": "montee",
+        "region.monts": true
       }
     },
     {

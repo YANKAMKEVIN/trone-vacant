@@ -78,3 +78,21 @@ func test_the_sap_fades_until_the_spring_is_freed() -> void:
 	assert_eq(RegionStory.energy(story, {}), 1.0, "départ d'essai")
 	assert_lt(RegionStory.energy(story, {"ch8.etape": "ekok"}), 0.3)
 	assert_eq(RegionStory.energy(story, {"ch8.etape": "montee", "ch8.source": "liberee"}), 1.0)
+
+
+func test_the_prologue_enters_the_new_monts_without_migrating_older_saves() -> void:
+	var flags := {}
+	var runner := StoryRunner.new(StoryCatalog.shared().scene("prologue_09"), flags)
+	var step := runner.start()
+	for i in 40:
+		if step.has("lieu"):
+			var trip := RegionStory.redirect(step, flags)
+			assert_eq(str(trip.lieu), "monts_region")
+			assert_eq(Vector2(trip.position[0], trip.position[1]), Vector2(0, 141))
+			assert_true(flags["prologue.fini"])
+			assert_eq(str(flags["ch1.etape"]), "montee")
+			var legacy := {"prologue.fini": true, "ch1.etape": "foret"}
+			assert_eq(str(RegionStory.redirect(_trip("ecole_monts", [0, 8]), legacy).lieu), "ecole_monts")
+			return
+		step = runner.advance()
+	fail_test("la fin du prologue n'atteint pas les Monts")
