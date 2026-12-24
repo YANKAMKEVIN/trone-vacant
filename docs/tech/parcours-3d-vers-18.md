@@ -80,3 +80,11 @@ Rejeu du chapitre 5 après les composants partagés : **917,23 s simulées**, `q
 ### Revue complète des captures disponibles et nouvelle passe
 
 La revue des 228 captures disponibles (84 prologue, 116 chapitre 1 partiel, 28 fuite) est terminée par planches, ainsi que les temps clés du film royal 51489724695. Elle a révélé le mauvais héros aux Veilleuses et des portraits coupés au Refuge : corrections, contrôles et limites sont détaillés dans [la revue des captures du début](revue-captures-3d-debut.md). Le nouveau contrôle du chapitre 1 attend réellement le voyage après le saut et confirme le modèle adulte au Sentier. Aucun seuil 18 n'est déclaré acquis par les tests.
+
+### Dernière revue native du début et passage à l’écoute
+
+Les parcours complets 51544460138 réussissent désormais : prologue 84 captures et chapitre 1 132, sans délai dépassé. La nouvelle fin du chapitre 1 et l’identité d’Alma ont été relues ; les petites routes 51549359356 confirment les portraits entiers du Refuge, les pins en volume et le vrai raccord adulte. Voir [la revue et ses limites](revue-captures-3d-debut.md). Cette source complète plus ancienne ne valide pas à elle seule chaque correction récente.
+
+Au chapitre 5, Assiatou cesse de gesticuler sur ses répliques calmes et les interlocuteurs repassent à l’écoute. Les captures 51549950652 sont relues ; le parcours complet de progression réussit en 917,23 s simulées. Les contrôles concernés passent (34 tests / 191 assertions). La coiffe coupée dans certains portraits et la finesse des mains restent à améliorer. Aucun passage à 18/20 n’est déclaré.
+
+La dernière itération dégage le premier portrait de Sékou au Refuge et réduit localement la densité de brouillard de l’École selon l’heure, sans changer le froid ni les conditions de jeu. Sa comparaison native reste à relire avant validation artistique.
