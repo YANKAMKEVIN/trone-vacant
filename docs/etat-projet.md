@@ -2226,3 +2226,6 @@ Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue
 
 
 **Alliés en réserve (24/12)** : `ae1d802a` permet aux alliés recrutés en réserve de parler avec leur propre corps, sans changer l’équipe de combat ; `9174250d` garde Awa au premier plan sur les toits. Prises Nafi/Coumba et Awa relues, 14 tests / 67 assertions réussis, preuves versionnées. Deux variantes du Grand Fleuve réussies avec le placement final (100,06 / 49,48 s). Trois fins rendues, revue artistique encore à faire. Prochain défaut prioritaire : combattants et caméras dans les murs du couloir au chapitre 13.
+
+
+**Suite chapitres 12–14 (24/12)** : `a4057234` donne au messager son propre plan ; `f2dc0f7c` place le combat dans l’axe du couloir pour éviter les murs et la tête du compagnon dans les plans d’Awa ; `fd344e96` remplace le marqueur de nom brut de la notification de jonction par le compagnon choisi, en FR et EN. Lot final : 49 tests / 483 assertions réussis ; combat natif de couloir construit de 438,583 s relu par fenêtres, 38 tours et victoire. La lumière orange, la densité des motifs et la chorégraphie serrée restent à améliorer. CI `51672658547` entièrement verte sur `999ec308`, antérieur à ces lots. Trois fins filmées et contrôlées ; revue artistique en cours. Aucun 18/20 revendiqué, aucun son évalué.

@@ -1,0 +1,90 @@
+{
+  "source_messager": "a4057234",
+  "source_couloir": "f2dc0f7c",
+  "source_notification": "fd344e96",
+  "essai_humain": false,
+  "audio": "Dummy",
+  "tests_lot": {
+    "tests": 49,
+    "assertions": 483,
+    "ok": true
+  },
+  "notification_test": {
+    "tests": 1,
+    "assertions": 12,
+    "ok": true,
+    "echecs_avant": 4
+  },
+  "messager": {
+    "actifs": [
+      "kame",
+      "sika",
+      "tidiane_guerrier",
+      "nafi"
+    ],
+    "audio": "Dummy",
+    "equipe_inchangee": true,
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "messager",
+        "dit": "messager",
+        "image": "res://build/qa-campagne/messager-ch12/messager-apres-00-messager.png"
+      },
+      {
+        "camera_sur": "messager",
+        "dit": "messager",
+        "image": "res://build/qa-campagne/messager-ch12/messager-apres-01-messager.png"
+      }
+    ],
+    "reserve": [
+      "abena",
+      "ekwalla",
+      "ndeye",
+      "coumba",
+      "yande"
+    ]
+  },
+  "notification": [
+    {
+      "audio": "Dummy",
+      "essai_humain": false,
+      "etat_construit": true,
+      "langue": "fr",
+      "texte_affiche": "Abena ne se relèvera pas. Les fronts se sont rejoints."
+    },
+    {
+      "audio": "Dummy",
+      "essai_humain": false,
+      "etat_construit": true,
+      "langue": "en",
+      "texte_affiche": "Abena will not rise again. The two fronts have joined."
+    }
+  ],
+  "couloir": {
+    "audio": "Dummy",
+    "cadence_fixe": 24,
+    "combat_entier": true,
+    "controle_headless": false,
+    "essai_humain": false,
+    "etat_construit": true,
+    "image_debut": 3,
+    "image_fin": 10523,
+    "pause_photo": false,
+    "resultat": {
+      "resultat": "victoire",
+      "tours": 38,
+      "tombes": []
+    },
+    "scene": "ch13_garde_couloir",
+    "vitesse_combat": 1
+  },
+  "duree_couloir": 438.5833333333333,
+  "limites": [
+    "combat construit, pas un essai humain ni le parcours complet du chapitre",
+    "le couloir reste très orange et ses motifs sont denses ; chorégraphie serrée et silhouettes encore à affiner",
+    "images du mur avant et du combat après prises à des temps différents",
+    "les ombres et avertissements de ressources à la fermeture restent à examiner"
+  ]
+}
