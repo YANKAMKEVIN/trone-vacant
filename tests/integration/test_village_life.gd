@@ -29,6 +29,7 @@ func test_kossa_bystanders_clear_the_arena_and_return_after_the_fight() -> void:
 	life.choose(Vector2(97, 54))
 	assert_true(carrier.body.visible)
 	assert_true(distant.body.visible)
+	assert_true(place.story.cast.shows("soldat_lance"), "les soldats du dialogue sont présents avant le combat")
 	field.engage(field.group("soldats_kossa"), "normal")
 	await wait_process_frames(2)
 	life.choose(Vector2(97, 54))
@@ -36,10 +37,12 @@ func test_kossa_bystanders_clear_the_arena_and_return_after_the_fight() -> void:
 	assert_eq(carrier.at, Vector2(97, 54), "sa ronde ne la fait pas réapparaître pendant le combat")
 	assert_true(distant.body.visible, "le village reste vivant en arrière-plan")
 	assert_true(place.story.cast.shows("cheffe_kossa"), "les personnages de la scène restent présents")
+	assert_false(place.story.cast.shows("soldat_lance"), "les corps du dialogue cèdent leur place aux combattants")
 	field.battle_scene.finished.emit({"resultat": "fuite"})
 	life.choose(Vector2(97, 54))
 	assert_false(field.busy)
 	assert_true(carrier.body.visible, "le choix normal de population reprend à la sortie")
+	assert_true(place.story.cast.shows("soldat_lance"), "le dialogue peut reprendre après une fuite")
 
 
 func _place(moment: String) -> Place:

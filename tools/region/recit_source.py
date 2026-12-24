@@ -32,7 +32,7 @@ ACTORS = {
     **{f"{n}_depart": (R4, f"{n}_depart", at, turn, A(body) if body else {}) for n, at, turn, body in (("aya", [-46.6, -25], 10, "mere_aya"), ("ndeye", [-43.2, -24], -10, ""), ("tano", [-47.6, -22.6], 60, ""), ("ahou", [-42.2, -22], -60, ""), ("nene", [-43.6, -20.4], -140, "nene"))},
     "veilleuse_terrasses": (T, "veilleuse_terrasses", [-91.4, -27], 170, A("veilleuse")), "ndeye_fond": (G4, "ndeye_gorge", [-96.4, 91.6], 200, {}), "tano_fond": (G4, "tano_gorge", [-99.6, 91.8], 160, {}),
     "ahou_siege": (P4, "ahou_siege", [-36, -8.4], 60, {}), "nene_siege": (P4, "nene_siege", [-31.4, -11.6], -30, A("nene")), "tano_siege": (P4, "tano_siege", [-33.4, -5.6], 30, {}), "ndeye_siege": (P4, "ndeye_siege", [-36.4, -11.6], 60, {}), "veilleuse_pont": (P, "veilleuse_pont", [40.6, 55.4], 90, A("veilleuse")),
-    "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, A("garde_essomba")), "soldat_2": (K, "soldat_2", [101, 57], 190, A("lancier_casque")), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
+    "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, (A("garde_essomba") | {"combat": "soldats_kossa"})), "soldat_2": (K, "soldat_2", [101, 57], 190, (A("lancier_casque") | {"combat": "soldats_kossa"})), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
 }
 SICK, OPEN = "ch4.etape=fievre_kossa | ch4.etape=digue", "recit.ch4_03_kossa & !recit.ch4_05_rempart"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
