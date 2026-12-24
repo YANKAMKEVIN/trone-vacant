@@ -72,7 +72,9 @@ func focus(who: String) -> bool:
 		_speaker_id = ""
 		refresh(false)
 		return false
-	if _shown_by_story(who): return false
+	if _shown_by_story(who):
+		refresh(false)
+		return false
 	var profiles := BattleCatalog.shared().fighters
 	for id: String in place.state.party.active + place.state.party.reserve:
 		if id == place.state.party.chief: continue
@@ -96,6 +98,8 @@ func refresh(snap_all: bool = true) -> void:
 		wanted.append(_speaker_id)
 	var current := followers.map(func(f: Dictionary) -> String: return str(f.id))
 	if current == wanted:
+		for f: Dictionary in followers:
+			(f.body as Node3D).visible = not _shown_by_story(str(f.figure))
 		return
 	for f: Dictionary in followers.duplicate():
 		if str(f.id) not in wanted:
@@ -302,4 +306,10 @@ static func natural_speed(model: CharacterModel, gait: String) -> float:
 ## Vrai si le récit montre déjà ce personnage dans le lieu (pas de double).
 func _shown_by_story(figure: String) -> bool:
 	var story := place.story
-	return story != null and story.cast != null and story.cast.shows(figure)
+	if story == null or story.cast == null: return false
+	if story.cast.shows(figure): return true
+	for f: Dictionary in followers:
+		if figure not in [str(f.id), str(f.figure)]: continue
+		var profile: Dictionary = BattleCatalog.shared().fighters.get(str(f.id), {})
+		if story.cast.shows(str(profile.get("personnage_recit", f.id))): return true
+	return false

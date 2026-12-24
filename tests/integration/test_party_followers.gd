@@ -246,3 +246,21 @@ func test_an_unknown_or_departed_speaker_is_not_added_to_the_party() -> void:
 	assert_eq(place.followers.followers.map(func(f: Dictionary) -> String: return str(f.id)), ["alma", "fatou"])
 	assert_true(StagingCast.find(place, place.story.cast, "tamo").is_empty())
 	HeroNames.flags = flags
+
+
+func test_a_staged_sika_replaces_her_alma_model_follower_before_the_camera_reads_it() -> void:
+	var flags := HeroNames.flags
+	var place := await _place(_state(["kame", "sika", "fatou"] as Array[String]))
+	var follower: Node3D = place.followers.followers[0].body
+	assert_true(follower.visible)
+	place.story.cast._add("qa_sika", "sika", {"position":[1, 0], "corps":"alma_adulte"})
+	place.story.cast.refresh()
+	assert_false(PartyFollowers.focus_in(place, "sika"), "le corps est déjà posé par le récit")
+	assert_false(follower.visible, "son modèle nommé Alma ne crée pas une deuxième Sika")
+	var frame: Node3D = StagingCast.find(place, place.story.cast, "sika").frame
+	assert_true(place.story.cast.is_ancestor_of(frame), "le cadrage choisit immédiatement le corps de scène")
+	place.story.cast.members.back().si = "absente"
+	place.story.cast.refresh()
+	PartyFollowers.focus_in(place, "")
+	assert_true(follower.visible, "le même corps d’exploration revient après la pose")
+	HeroNames.flags = flags
