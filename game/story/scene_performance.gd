@@ -97,6 +97,7 @@ func run() -> void:
 	fill.light_cull_mask = CharacterModel.CHARACTER_LAYER
 	fill.position = Vector3(0, 0.4, -0.5)
 	camera.add_child(fill)
+	if place.story.staging != null: place.story.staging.suspend_camera()
 	playing = true
 	_apply(0.0)
 	camera.make_current()

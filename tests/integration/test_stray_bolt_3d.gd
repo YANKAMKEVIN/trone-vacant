@@ -36,16 +36,21 @@ func test_the_borrowed_body_hands_and_camera_are_restored_on_cancellation() -> v
 	var old_life := (body.model as CharacterModel).life.external
 	var hp := battle.fighters.map(func(c: Combatant) -> int: return c.hp)
 	for reduced in [false, true]:
+		place.story.staging._ensure_camera()
+		place.story.staging._leaving = true
 		stage.reduced_motion = reduced
 		var take := StrayBolt3D.cast(stage, "etincelle_alma", battle.side_of(Combatant.ENEMY, true))
 		assert_not_null(take)
 		if take == null: continue
 		take.set_process(false)
 		assert_same(take.source, source)
+		assert_false(place.story.staging._leaving)
+		assert_true(stage.camera.current)
 		assert_eq(take.targets.size(), 2)
 		take._apply_pose(0.45)
 		await get_tree().physics_frame
 		await get_tree().physics_frame
+		assert_true(stage.camera.current, "le retour du dialogue ne vole pas la caméra de la prise")
 		take._strike()
 		assert_eq(take.hand_points.size(), 2, "les deux véritables mains alimentent la décharge")
 		for hand: Vector3 in take.hand_points:

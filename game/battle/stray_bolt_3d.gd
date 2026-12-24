@@ -50,6 +50,8 @@ static func cast(on: BattleStage, id: String, foes: Array[Combatant]) -> StrayBo
 
 
 func _begin(place: Place) -> void:
+	if place.story.staging != null: place.story.staging.suspend_camera()
+	stage.camera.make_current()
 	original = source.global_transform
 	old_camera = stage.camera.transform
 	old_fov = stage.camera.fov
@@ -156,3 +158,4 @@ func _restore() -> void:
 	if is_instance_valid(stage) and is_instance_valid(stage.camera):
 		stage.camera.transform = old_camera
 		stage.camera.fov = old_fov
+		stage.camera.make_current()

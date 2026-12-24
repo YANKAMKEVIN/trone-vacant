@@ -15,7 +15,6 @@ const VOLUME_FACE: float = 1.48
 const LETTERS_PER_S: float = 45.0
 ## Distance de recherche d'un interlocuteur proche (m) [D].
 const PARTNER_REACH: float = 8.0
-## Distance gardée entre la caméra et un mur qui la masquerait (m).
 ## Part de son humeur gardée par celui qui écoute [D].
 const LISTENING: float = 0.4
 
@@ -268,6 +267,13 @@ func _to_follow() -> void:
 	_glide = float((settings.get("transitions", {}) as Dictionary).get("sortie", 0.6))
 	_glide_t = 0.0
 	_leaving = true
+
+
+## Une prise ou un combat possède maintenant la caméra ; ne pas lui rendre l'exploration en fin de glissé.
+func suspend_camera() -> void:
+	_leaving = false
+	_glide = 0.0
+	if camera != null: camera.current = false
 
 
 func _process(delta: float) -> void:
