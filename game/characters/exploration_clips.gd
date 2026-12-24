@@ -11,6 +11,9 @@ extends RefCounted
 const PATH: String = "res://data/player/clips_exploration.json"
 const LIBRARY: String = "exploration"
 const HIPS: String = "mixamorig_Hips"
+## Os qui touchent le sol, pour poser le héros au début et à la fin d'une montée.
+const FEET: Array[String] = ["mixamorig_LeftFoot", "mixamorig_RightFoot",
+	"mixamorig_LeftToeBase", "mixamorig_RightToeBase"]
 ## Pas d'échantillonnage de l'avance des hanches (mode « racine »), en secondes.
 const ROOT_STEP: float = 1.0 / 30.0
 
@@ -137,7 +140,51 @@ static func retarget_clip(anim: Animation, retarget: Mapping, prefix: String,
 				out.set_meta("avance_part", _curve(anim, t, retarget, start, end, 2, true))
 			if rise:
 				out.set_meta("montee_part", _curve(anim, t, retarget, start, end, 1, true))
+	if bool(cfg.get("montee", false)):
+		_ground_hips(out, retarget.skeleton, prefix, hips_rest)
 	return out
+
+
+## Montée retirée du clip (le jeu élève le corps) : les hanches sont posées pour que le pied le
+## plus bas touche le sol au début et à la fin, et passent d'une hauteur à l'autre au rythme de la
+## montée. Sans cela, un clip pris en cours d'escalade gardait ses hanches hautes et le héros
+## flottait au-dessus du rebord, puis tombait à la fin du geste.
+static func _ground_hips(out: Animation, skeleton: Skeleton3D, prefix: String,
+		hips_rest: Vector3) -> void:
+	var k := out.find_track(NodePath("%s:%s" % [prefix, HIPS]), Animation.TYPE_POSITION_3D)
+	if k < 0:
+		return
+	var from := hips_rest.y - _lowest_foot(out, skeleton, prefix, 0.0)
+	var to := hips_rest.y - _lowest_foot(out, skeleton, prefix, out.length)
+	for i in out.track_get_key_count(k):
+		var time := out.track_get_key_time(k, i)
+		var part := clampf(curve_at(out, "montee_part", time, time / out.length), 0.0, 1.0)
+		var p: Vector3 = out.track_get_key_value(k, i)
+		p.y = lerpf(from, to, part)
+		out.track_set_key_value(k, i, p)
+
+
+## Écart au repos (unités du squelette) du pied le plus bas à l'instant [param time], hanches à
+## leur hauteur de repos : négatif si un pied descend sous le sol, positif s'il flotte.
+static func _lowest_foot(anim: Animation, skeleton: Skeleton3D, prefix: String,
+		time: float) -> float:
+	var lowest := INF
+	for bone: String in FEET:
+		var b := skeleton.find_bone(bone)
+		if b < 0:
+			continue
+		var rest_y := skeleton.get_bone_global_rest(b).origin.y
+		var posed := Transform3D.IDENTITY
+		while b >= 0:
+			var local := skeleton.get_bone_rest(b)
+			var t := anim.find_track(NodePath("%s:%s" % [prefix, skeleton.get_bone_name(b)]),
+				Animation.TYPE_ROTATION_3D)
+			if t >= 0:
+				local.basis = Basis(anim.rotation_track_interpolate(t, time))
+			posed = local * posed
+			b = skeleton.get_bone_parent(b)
+		lowest = minf(lowest, posed.origin.y - rest_y)
+	return lowest if lowest < INF else 0.0
 
 
 ## Déplacement des hanches sur l'axe [param axis] (1 : hauteur, 2 : avant), en mètres depuis le
