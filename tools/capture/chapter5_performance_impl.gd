@@ -16,6 +16,9 @@ func run(target: SceneTree) -> void:
 		if arg == "--bot=chapitre5_massamba":
 			await _route()
 			return
+	if selection == "alma":
+		await _alma()
+		return
 	if selection == "roi":
 		await _royal()
 		return
@@ -118,3 +121,51 @@ func _route() -> void:
 			return
 	push_error("Le film du parcours dépasse dix minutes simulées")
 	tree.quit(1)
+
+
+func _alma() -> void:
+	var state := Boot.debug_state("prologue")
+	state.place = "jardins_fleuve"
+	state.flags["eclairage"] = "nuit"
+	state.position = Vector3(0, 0, 10)
+	var place := Place.create(state)
+	tree.root.add_child(place)
+	place.story.set_process(false)
+	place.story.set_physics_process(false)
+	place.story.panel.hide()
+	place.story.title.hide_now()
+	place.story.subtitle.hide_now()
+	var field := place.get_node("Rencontres") as EncounterField
+	field.set_physics_process(false)
+	field._set_exploring(false)
+	for frame in 3: await tree.physics_frame
+	for group: Dictionary in field.guards:
+		for figure: Node3D in group.figures: figure.hide()
+	var battle := Battle.create(BattleCatalog.shared(), "prologue_jardins", 1)
+	place.story.cast.suspend_for_battle({"id": "soldats_porte"}, battle)
+	var stage := BattleStage.new()
+	place.add_child(stage)
+	stage.position = Vector3(0, 0, -1)
+	stage.build(battle, false)
+	var layer := CanvasLayer.new()
+	place.add_child(layer)
+	var hud := BattleHud.new()
+	layer.add_child(hud)
+	hud.setup(battle, stage)
+	hud.hide_actions()
+	await tree.create_timer(0.6).timeout
+	var start := Engine.get_process_frames()
+	var take := StrayBolt3D.cast(stage, "etincelle_alma", battle.side_of(Combatant.ENEMY, true))
+	if take == null:
+		push_error("Prise Alma impossible : témoin ou cibles absents")
+		tree.quit(1)
+		return
+	await take.tree_exited
+	timeline.append({"prise": "etincelle_alma", "image_debut": start, "image_fin": Engine.get_process_frames()})
+	for foe in battle.side_of(Combatant.ENEMY):
+		foe.hp = 0
+		stage.play_fall(foe.uid)
+	hud.refresh()
+	await tree.create_timer(2.0).timeout
+	_save_report("res://build/audit_reference/natif/3d/prologue_eclair")
+	tree.quit()

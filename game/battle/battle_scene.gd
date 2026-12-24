@@ -282,7 +282,10 @@ func _play(events: Array[Dictionary]) -> void:
 					battle.side_of(Combatant.ENEMY, true))
 				if shown > 0.0:
 					await _wait(shown)
-				elif battle.moments.training_stopped:
+				else:
+					var take := StrayBolt3D.cast(stage, String(e["id"]), battle.side_of(Combatant.ENEMY, true))
+					if take != null: await take.tree_exited
+				if shown == 0.0 and battle.moments.training_stopped:
 					await _wait(0.8)  # laisser lire l’interruption avant le bilan
 				_show(group)
 			"paralyse":
