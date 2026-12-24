@@ -91,7 +91,11 @@ func entries(c: Combatant, menu: String) -> Array[Dictionary]:
 					var effect := BagModel.effect_text(id, item, catalog)
 					var detail := I18n.t("Action rapide")
 					if not effect.is_empty(): detail = effect + " · " + detail
-					out.append(_row("objet", id, "%s ×%d" % [item.get("nom", id), _battle.items[id]], detail))
+					var row := _row("objet", id, "%s ×%d" % [item.get("nom", id), _battle.items[id]], detail)
+					if target_choices(c, "objet", id).is_empty():
+						row.enabled = false
+						row.reason = I18n.t("Aucune cible.") + (" · " + effect if not effect.is_empty() else "")
+					out.append(row)
 			for r in _battle.side_of(c.side, true):
 				if not r.active and r.is_up() and not _battle.is_locked("changer"):
 					out.append(_row("changer", r.uid, I18n.t("Changer avec ") + r.display_name, I18n.t("Prend sa place")))
