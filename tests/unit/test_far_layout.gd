@@ -30,6 +30,32 @@ func test_relief_is_the_same_every_time() -> void:
 		FarLayout.ring_profile(_far("ecole_monts"), region.anneaux[1]))
 
 
+func test_folded_mountains_keep_the_ridge_and_stay_outside_the_playable_ground() -> void:
+	var far := _far("sentier_brumes")
+	var scenery := FarScenery.new()
+	add_child_autofree(scenery)
+	for ring: Dictionary in region.anneaux:
+		if float(ring.get("plis", 0.0)) <= 0.0: continue
+		var profile := FarLayout.ring_profile(far, ring)
+		var ridge := scenery._folded_ridge(ring, profile, Color("283446"), -62.0)
+		var vertices: PackedVector3Array = ridge.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var outside := true
+		var finite := true
+		var nearest := INF
+		var farthest := 0.0
+		for p in vertices:
+			var radius := Vector2(p.x, p.z).length()
+			outside = outside and radius > float(far.rayon_lieu)
+			finite = finite and p.is_finite()
+			nearest = minf(nearest, radius)
+			farthest = maxf(farthest, radius)
+		assert_true(outside, "le relief ne peut pas recouvrir le sentier")
+		assert_true(finite)
+		assert_gt(farthest - nearest, 5.0, "les flancs ont une profondeur réelle")
+		assert_eq(vertices[0], profile[0], "le sommet conserve son repère régional")
+		assert_eq(ridge.mesh.get_surface_count(), 1, "un seul dessin par crête")
+
+
 func test_region_and_place_coordinates_are_inverse() -> void:
 	var far := _far("sentier_brumes")
 	far.cap = 0.7

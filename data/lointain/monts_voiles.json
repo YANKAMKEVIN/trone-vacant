@@ -134,7 +134,8 @@
       "couleur": "#3d4650",
       "pas": 7.0,
       "rugosite": 10.0,
-      "hausse": 0
+      "hausse": 0,
+      "plis": 12
     },
     {
       "id": "cretes",
@@ -143,7 +144,8 @@
       "couleur": "#46505c",
       "pas": 10.0,
       "rugosite": 24.0,
-      "hausse": 0
+      "hausse": 0,
+      "plis": 24
     }
   ],
   "voile": {

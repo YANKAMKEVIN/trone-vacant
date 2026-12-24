@@ -119,6 +119,8 @@ func _ring_mesh(ring: Dictionary) -> MeshInstance3D:
 	var sea_y := FarLayout.cloud_sea_y(far)
 	var band := sea_y + float(far.region.get("pied_brume", 30.0))
 	var foot := sea_y - FOOT_BELOW_SEA
+	if float(ring.get("plis", 0.0)) > 0.0 and trees.is_empty() and not snowy:
+		return _folded_ridge(ring, points, body, foot)
 	var verts := PackedVector3Array()
 	var colors := PackedColorArray()
 	var n := points.size()
@@ -150,6 +152,37 @@ func _ring_mesh(ring: Dictionary) -> MeshInstance3D:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return _add_mesh("Anneau_" + String(ring.get("id", "?")), mesh)
+
+
+## Une crête plissée porte ses flancs en volume : le contour ne devient pas un panneau bleu.
+## Le retrait reste inférieur à la distance libre de l'anneau, hors du terrain jouable.
+func _folded_ridge(ring: Dictionary, points: PackedVector3Array, base: Color, foot: float) -> MeshInstance3D:
+	var depth := minf(float(ring.plis), float(ring.distance) * 0.2)
+	var verts := PackedVector3Array()
+	var colors := PackedColorArray()
+	for i in points.size():
+		var top: Array[Vector3] = [points[i], points[(i + 1) % points.size()]]
+		var shoulder: Array[Vector3] = []
+		var bottom: Array[Vector3] = []
+		var tones: Array[Color] = []
+		for p in top:
+			var noise := FarLayout._value_noise(Vector2(p.x, p.z) / 55.0, 83)
+			var forward := Vector3(p.x, 0, p.z).normalized()
+			shoulder.append(p - forward * depth * (0.8 + noise * 0.3))
+			shoulder[-1].y = lerpf(foot, p.y, 0.5 + noise * 0.08)
+			bottom.append(Vector3(p.x, foot, p.z) - forward * depth * 1.3)
+			tones.append(base.darkened(0.18 + (noise + 1.0) * 0.10))
+		_quad(verts, colors, [top[0], top[1], shoulder[1], shoulder[0]],
+			[tones[0], tones[1], tones[1].darkened(0.12), tones[0].darkened(0.12)])
+		_quad(verts, colors, [shoulder[0], shoulder[1], bottom[1], bottom[0]],
+			[tones[0].darkened(0.12), tones[1].darkened(0.12), haze, haze])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return _add_mesh("Anneau_" + str(ring.id), mesh)
 
 
 ## Deux triangles a-b-c, a-c-d.
