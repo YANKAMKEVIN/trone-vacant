@@ -6,6 +6,7 @@ const SPOTS := {
 	"foret_region": [Vector2(0, 141), Vector2(0, 34), Vector2(96, 56), Vector2(-88, -2), Vector2(2, -102)],
 	"collines_region": [Vector2(0, 141), Vector2(0, 34), Vector2(62, 2), Vector2(-117, -14), Vector2(0, -74)],
 	"fleuve_region": [Vector2(0, 141), Vector2(0, 40), Vector2(-60, 12), Vector2(78, 34), Vector2(90, -20)],
+	"lacs_region": [Vector2(0, 141), Vector2(0, 46), Vector2(68, 14), Vector2(26, -99), Vector2(-65, -16), Vector2(-85, -94)],
 	"terres_region": [Vector2(0, 141), Vector2(0, 40), Vector2(70, 0), Vector2(0, -66), Vector2(-98, 12), Vector2(-70, -97)],
 }
 const MAX_SLOPE: float = 0.8

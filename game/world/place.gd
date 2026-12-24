@@ -130,6 +130,7 @@ func _ready() -> void:
 		grass.setup(layout.region, (load(str(layout.data.sol)) as Texture2D).get_image(), player, layout.data.get("herbes", {}))
 		add_child(grass)
 	followers = PartyFollowers.attach(self)
+	RegionRescue.attach(self)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
@@ -158,11 +159,7 @@ func _ready() -> void:
 	camp = CampLayer.attach(self)
 	journey = JourneyLayer.attach(self)
 	army = ArmyLayer.attach(self)
-	if StealthField.has_data(layout.id):
-		var field := StealthField.new()
-		field.name = "Discretion"
-		field.setup(self)
-		add_child(field)
+	if StealthField.attach(self):
 		tension = TensionLayer3D.attach(self)
 	_build_interactions()
 	FindSpots.attach(self)

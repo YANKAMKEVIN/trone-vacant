@@ -41,6 +41,8 @@ paratonnerres, Grand Fourneau, coulée de fonte, deux bots jusqu'au serment. Dem
 toute la région, son eau est calculée à chaque pixel.
 **Chapitre 10, Hautes Terres** (branche `claude/region-hautes-terres`, 24/12) : `--depart=chapitre10_region`, deux bots ; Grande Enceinte, vallée, falaises, Pierre du serment,
 pont de laine, crêtes enneigées, fort. Mvondo, Ayissi, Tamo, Bilong, Ngambi, Eyenga et la veuve ont un corps, d'après leurs figures peintes de la version 2D.
+**Chapitre 6, Lacs de brume** (branche `claude/region-lacs`, 24/12) : `--depart=chapitre6_region`, deux bots (Brume, Jour) ; cases-obus, puits de brume, rizières, camp, Grand Puits.
+Bintou, Owona, Sadio, le batelier, la riziculteuse, le passeur et la vieille des remèdes ont un corps. Deux passages discrets dans un même lieu.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
 **À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`

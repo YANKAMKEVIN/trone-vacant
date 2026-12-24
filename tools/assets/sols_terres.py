@@ -37,3 +37,6 @@ if __name__ == "__main__":
     tone("laterite", "terre_grise", (74, 68, 62), (172, 160, 146))
     tone("strates", "roche_ardoise", (44, 48, 56), (150, 154, 160))
     snow()
+    TO = f"{ROOT}/lacs/textures"  # berges d'argile moussue des Lacs
+    os.makedirs(TO, exist_ok=True)
+    tone("strates", "berge_argile", (78, 80, 48), (186, 172, 126))

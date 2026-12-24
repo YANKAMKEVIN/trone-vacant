@@ -104,8 +104,7 @@ func _follow_place() -> void:
 	if fresh:
 		if _field() != null:
 			_field().autoplay = true
-		var field := place.get_node_or_null("Discretion") as StealthField
-		if field != null:
+		for field: StealthField in place.find_children("Discretion*", "StealthField", false, false):
 			field.caught.connect(func() -> void: times_caught += 1)
 	if places_seen.is_empty() or places_seen.back() != id:
 		places_seen.append(id)

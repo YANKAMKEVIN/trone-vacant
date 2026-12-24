@@ -155,3 +155,14 @@ Mbéhla au milieu dans sa Grande Enceinte ; le sentier au sud, la vallée et les
 gorge et son pont de laine à l'ouest, les crêtes enneigées, le fort et la tour du Feu-signal au nord-ouest. Chapitre 10 : `--depart=chapitre10_region` et
 `chapitre10_region_renvoi` (fort par la falaise), drapeau `region.terres`. Les feux des rois dorment jusqu'à Ngambi ; rallumés, la lumière part de la tour. La tour de
 Mvondo reste un intérieur. Un même poste peut avoir deux rencontres, de jour et de nuit : [recit_commun.pose] garde les deux.
+
+## Sixième région : les Lacs de brume (chapitre 6)
+
+`lacs_region` (`tools/region/lacs.py`, `--depart=lacs_region`, bot du même nom). **Science de la brume** : on la cueille au filet, on la garde dans des puits vernissés,
+elle porte la lumière. Cases-obus de terre crue à côtes, vernis céladon, roseaux liés, cornes d'où la brume monte en rubans. L'eau est à zéro, on a pied partout ;
+Mbanda au centre, le chenal au sud, vingt-cinq casiers de rizière en terrasses à l'est (`paddies()` les pose à plat à côté des chemins), l'îlot des Pêcheurs au nord-est,
+les puits éteints au nord, le camp de la Lance à l'ouest et la butte du Grand Puits, vingt-quatre mètres, visible de tout le pays.
+
+Chapitre 6 : `--depart=chapitre6_region` (la Brume, quatre quêtes) et `chapitre6_region_jour` (l'assaut), drapeau `region.lacs`. Les puits soufflent à peine ; le choix de
+la Brume les rallume tous, celui du Jour attend le serment. **Plusieurs passages discrets par lieu** : `data/recit/discretion/<lieu>.json` accepte `passages`
+([StealthField.attach], [StealthField.of] rend celui qui est actif).

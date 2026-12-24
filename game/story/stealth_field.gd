@@ -25,14 +25,37 @@ var cones: Array[MeshInstance3D] = []
 var _veil_trigger: Dictionary = {}
 
 
+## Pose le ou les passages du lieu : une région en a plusieurs (`passages`), jamais actifs ensemble.
+static func attach(target: Place) -> bool:
+	if not has_data(target.layout.id):
+		return false
+	var record := DataFile.load_dict(DIR + target.layout.id + ".json")
+	var list: Array = record.get("passages", [record])
+	for i in list.size():
+		var field := StealthField.new()
+		field.name = "Discretion" if i == 0 else "Discretion%d" % (i + 1)
+		field.place = target
+		field.data = list[i]
+		field.stealth = Stealth.from_data(list[i])
+		target.add_child(field)
+	return true
+
+
+## Le passage en cours, sinon le premier du lieu ; nul s'il n'y en a pas.
+static func of(target: Place) -> StealthField:
+	var first := target.get_node_or_null("Discretion") as StealthField
+	var next := first
+	var i := 2
+	while next != null:
+		if next.is_active():
+			return next
+		next = target.get_node_or_null("Discretion%d" % i) as StealthField
+		i += 1
+	return first
+
+
 static func has_data(place_id: String) -> bool:
 	return FileAccess.file_exists(DIR + place_id + ".json")
-
-
-func setup(target: Place) -> void:
-	place = target
-	data = DataFile.load_dict(DIR + place.layout.id + ".json")
-	stealth = Stealth.from_data(data)
 
 
 ## Vrai tant que le passage est à faire : condition tenue et sortie pas encore atteinte.
@@ -110,7 +133,9 @@ func _on_caught() -> void:
 	# Cloche du lieu si la donnée en prévoit une (`declencheurs.json` › alerte) ; sinon rien.
 	SoundCues.play(SoundCues.guard_alert(place.layout.id))
 	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")
-	place.player.global_position = Vector3(stealth.start.x, place.player.global_position.y, stealth.start.y)
+	# Dans une région, le départ n'est pas à la hauteur où l'on a été pris.
+	place.player.global_position = Vector3(stealth.start.x,
+		place.layout.ground_y(stealth.start.x, stealth.start.y) + 0.05, stealth.start.y)
 	place.player.velocity = Vector3.ZERO
 	place.camera_rig.snap()
 	stealth.reset()
