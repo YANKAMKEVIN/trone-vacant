@@ -4,7 +4,7 @@ extends Node
 ## puis rendre le tableau au récit. Aucun double, aucune incantation, aucun changement de dégâts.
 
 const COLOR := Color("8ccfe7")
-const LENGTH := 2.2
+const LENGTH := 2.5
 var stage: BattleStage
 var source: Node3D
 var model: CharacterModel
@@ -18,6 +18,9 @@ var flashed := false
 var restored := false
 var life := -1.0
 var hand_points: Array[Vector3] = []
+var sparks: Array[MeshInstance3D] = []
+var target_uids: Array[String] = []
+var wide := false
 
 
 static func cast(on: BattleStage, id: String, foes: Array[Combatant]) -> StrayBolt3D:
@@ -39,6 +42,8 @@ static func cast(on: BattleStage, id: String, foes: Array[Combatant]) -> StrayBo
 	take.source = body.body
 	take.model = body.model
 	take.targets = shown
+	for foe in foes:
+		if on.figure(foe.uid) in shown: take.target_uids.append(foe.uid)
 	on.add_child(take)
 	take._begin(place)
 	return take
@@ -58,10 +63,17 @@ func _begin(place: Place) -> void:
 		model.life.external = 0.0
 	var face := FaceLife.of(model)
 	if face != null: face.feel("peur", 0.85)
-	# Coupe large : Alma à gauche, gardes à droite ; ni zoom brutal ni flash plein écran.
-	stage.camera.position = Vector3(-1.0, 2.4, 8.5)
-	stage.camera.look_at(stage.to_global(Vector3(-0.2, 0.9, 0.3)))
-	stage.camera.fov = 49.0
+	if stage.reduced_motion:
+		_wide_frame()
+	else:
+		stage.camera.position = stage.to_local(source.global_position) + Vector3(0, 1.1, 2.2)
+		stage.camera.look_at(source.global_position + Vector3.UP * model.height() * 0.7)
+		stage.camera.fov = 37.0
+	for side in 2:
+		var spark := stage.fx._orb("esprit", 0.045, Color(COLOR, 0.5))
+		stage.fx.add_child(spark)
+		spark.hide()
+		sparks.append(spark)
 	_apply_pose(0.0)
 
 
@@ -71,7 +83,14 @@ func _process(delta: float) -> void:
 		return
 	clock += delta * stage.speed
 	_apply_pose(clock)
-	if not flashed and clock >= 0.45:
+	_hands()
+	for i in sparks.size():
+		var envelope := smoothstep(0.1, 0.55, clock) * (1.0 - smoothstep(1.0, 1.6, clock))
+		sparks[i].visible = envelope > 0.01 and hand_points.size() > i
+		if hand_points.size() > i: sparks[i].position = hand_points[i]
+		sparks[i].scale = Vector3.ONE * maxf(0.01, envelope * (0.5 if stage.reduced_motion else 1.0))
+	if not wide and clock >= 0.65: _wide_frame()
+	if not flashed and clock >= 0.85:
 		flashed = true
 		_strike()
 	if clock >= LENGTH: queue_free()
@@ -79,7 +98,7 @@ func _process(delta: float) -> void:
 
 func _apply_pose(at: float) -> void:
 	if pose == null: return
-	var recoil := sin(PI * clampf((at - 0.45) / 0.85, 0.0, 1.0))
+	var recoil := sin(PI * clampf((at - 0.85) / 0.85, 0.0, 1.0))
 	var open := smoothstep(0.0, 0.3, at) * (1.0 - smoothstep(1.25, LENGTH, at))
 	# Réflexe de protection, mains ouvertes devant le corps ; le choc la fait reculer du buste.
 	pose.angles = {"Spine2": [-8.0 * recoil, 0, 0], "Head": [-6.0 * open, 0, 0],
@@ -87,8 +106,8 @@ func _apply_pose(at: float) -> void:
 		"LeftForeArm": [-48.0 * open, 0, 0], "RightForeArm": [-48.0 * open, 0, 0]}
 
 
-func _strike() -> void:
-	if model.skeleton == null or stage.fx == null: return
+func _hands() -> void:
+	if model.skeleton == null: return
 	hand_points.clear()
 	for side: String in ["Left", "Right"]:
 		var bone := DialoguePose.bone_of(model.skeleton, side + "Hand")
@@ -97,7 +116,20 @@ func _strike() -> void:
 		if point == Vector3.INF:
 			point = model.skeleton.global_transform * model.skeleton.get_bone_global_pose(bone).origin
 		hand_points.append(stage.to_local(point))
+
+
+func _wide_frame() -> void:
+	wide = true
+	stage.camera.position = Vector3(-0.2, 2.0, 6.6)
+	stage.camera.look_at(stage.to_global(Vector3(-0.2, 0.9, 0.3)))
+	stage.camera.fov = 45.0
+
+
+func _strike() -> void:
+	if stage.fx == null: return
+	_hands()
 	if hand_points.is_empty(): return
+	for uid in target_uids: stage.play_hit(uid, true)
 	for i in targets.size():
 		var figure := targets[i]
 		if not is_instance_valid(figure): continue
@@ -116,6 +148,8 @@ func _exit_tree() -> void:
 func _restore() -> void:
 	if restored: return
 	restored = true
+	for spark in sparks:
+		if is_instance_valid(spark): spark.queue_free()
 	if is_instance_valid(source): source.global_transform = original
 	if is_instance_valid(model) and model.life != null: model.life.external = life
 	if is_instance_valid(pose): pose.queue_free()

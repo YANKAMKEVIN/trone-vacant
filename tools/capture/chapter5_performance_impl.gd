@@ -142,6 +142,11 @@ func _alma() -> void:
 	field.set_physics_process(false)
 	field._set_exploring(false)
 	for frame in 3: await tree.physics_frame
+	if place.story.runner != null: place.story._end(false)
+	place.story.panel.hide()
+	place.story.title.hide_now()
+	place.story.subtitle.hide_now()
+	field._set_exploring(false)
 	for group: Dictionary in field.guards:
 		for figure: Node3D in group.figures: figure.hide()
 	var battle := Battle.create(BattleCatalog.shared(), "prologue_jardins", 1)
