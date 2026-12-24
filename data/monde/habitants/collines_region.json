@@ -1,0 +1,34 @@
+{
+  "_doc": "Écrit par tools/region/recit_collines.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "forgeron_a", "corps": "forgeron", "position": [-20.4, 6.0], "orientation_deg": 20, "geste": "reparer", "moments": ["matin", "jour", "soir"]},
+    {"id": "forgeron_b", "corps": "forgeronne", "position": [15.8, -14.8], "orientation_deg": 200, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "forgeron_c", "corps": "forgeron", "position": [-19.0, 25.6], "orientation_deg": 150, "geste": "reparer", "moments": ["jour", "soir"]},
+    {"id": "tresseuse", "corps": "mineuse", "position": [-10.8, 16.6], "orientation_deg": 40, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "vendeuse", "corps": "forgeronne", "position": [20.6, 8.6], "orientation_deg": 200, "geste": "vendre", "moments": ["matin", "jour", "soir"]},
+    {"id": "porteur", "corps": "porteuse", "trajet": [[10, 33, 4], [8, 20, 0], [-6, 12, 3], [-18, -2, 0], [-14, -14, 5], [-18, -2, 0], [-6, 12, 0], [8, 20, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "ouvrier", "corps": "mineur", "trajet": [[34, 3, 6], [22, 1, 0], [10, -6, 4], [0, -11, 6], [10, -6, 0], [22, 1, 0]], "allure": 1.05, "moments": ["matin", "jour", "soir"]},
+    {"id": "ancien", "corps": "ancien_kelenga", "position": [10.8, 7.4], "orientation_deg": 230, "geste": "parler", "moments": ["matin", "jour", "soir"]},
+    {"id": "ancienne", "corps": "guerisseuse", "position": [8.4, 10.6], "orientation_deg": 160, "geste": "parler", "moments": ["jour", "soir"]},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[-8, 18, 1.5], [-13, 8, 0], [-10, -2, 2], [-2, 14, 0], [6, 17, 1], [0, 21, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[-7, 19, 1], [-12, 9, 0], [-9, -1, 2.4], [-1, 15, 0], [7, 18, 1], [1, 22, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"]},
+    {"id": "garde_sud", "corps": "lancier_casque", "trajet": [[4.4, 38, 9], [-4.4, 38, 9]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!chapitre7.fini & !ch7.gibet=decroche"},
+    {"id": "garde_nord", "corps": "lancier_bandeau", "trajet": [[4.4, -24.5, 8], [-4.4, -24.5, 8]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!chapitre7.fini & !ch7.gibet=decroche"},
+    {"id": "garde_gibet", "corps": "lancier_veteran", "position": [4.2, 4.6], "orientation_deg": 0, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!chapitre7.fini & !ch7.gibet=decroche"},
+    {"id": "mineur_a", "corps": "mineur", "position": [66.5, -3.4], "orientation_deg": 210, "geste": "reparer", "moments": ["matin", "jour", "soir"]},
+    {"id": "mineur_b", "corps": "mineur", "trajet": [[58, 9, 5], [60, 1, 0], [66, -9, 6], [60, 1, 0]], "allure": 0.95, "moments": ["matin", "jour", "soir"]},
+    {"id": "mineuse_bord", "corps": "mineuse", "position": [57.4, 11.0], "orientation_deg": 70, "geste": "piler", "moments": ["matin", "jour"]},
+    {"id": "veilleur", "corps": "forgeron", "trajet": [[2, 20, 7], [-8, 4, 5], [2, -8, 7], [10, 6, 4]], "allure": 0.9, "geste": "veiller", "moments": ["nuit"]}
+  ],
+  "troupeaux": [
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_pilon", "position": [-20, 6], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_pilon", "position": [15, -14], "moments": ["matin", "jour"]},
+    {"son": "village_marche", "position": [20, 8], "moments": ["matin", "jour"]},
+    {"son": "village_cristal", "position": [-117, -13]},
+    {"son": "village_cristal", "position": [104, 1]}
+  ]
+}

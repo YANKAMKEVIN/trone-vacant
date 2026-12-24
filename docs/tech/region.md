@@ -108,3 +108,23 @@ est nulle : toute pièce neuve à Ekok se paie ailleurs. Vues : `capture_vitrine
 |---|---|---|
 | 1 à 4 | Relief, décor, lumière, vie, chapitre 8 joué en entier par deux bots | fait, à juger par Kevin |
 | 5 | Ouvertures filmées des scènes, ennemis variés, mesure sur S24 | à faire |
+
+## Faire une région nouvelle
+
+Le chemin est tracé, compter une séance. **1. Pièces** : `tools/blender/<style>.py` (formes) et `jeu_<style>.py` (palette, liste), puis une classe `Kit…`
+inscrite dans [RegionKits] ; contrôle à l'œil par `tools/capture/planche_pieces.gd`. **2. Relief et décor** : `tools/region/<region>.py` et `decor_<region>.py` sur
+[atelier.py] (chemins, paliers, semis, lampes, obstacles, aperçu). **3. Habitants** : `tools/assets/nouvelle_tenue.py`. **4. Récit** : tables données à
+[recit_commun.py], qui écrit déclencheurs, combats, habitants ; `data/regions/<region>_recit.json` inscrit dans [RegionStory]. **5. Bots** : `bots_<region>.py`.
+**6. Tests** : ajouter la région à `test_region_rules.gd` (budget, pentes, pièces) et `test_region_guards.gd` (les gardes barrent vraiment le chemin),
+et ses parcours à la CI.
+
+## Troisième région : les Collines de fer (chapitre 7)
+
+`collines_region` (`tools/region/collines.py`, `--depart=collines_region`, bot du même nom). **Science de la foudre** : le fer se laisse porter, la foudre court dans le
+cuivre. Terre noire scarifiée, tôles en écailles, braise dans les forges, éclair turquoise captif des anciens rois. Sombe au centre, la piste des scories au
+sud, la mine à l'est (une fosse en spirale de vingt mètres, une cage pour remonter), la crête aux six paratonnerres à l'ouest, le Grand Fourneau au nord et sa
+coulée de fonte jusqu'aux forges. Quatre boucles : câbles, aiguiseurs, haldes, voie de cuivre.
+
+Chapitre 7 : `--depart=chapitre7_region` et `chapitre7_region_fourneau` (l'autre choix), drapeau `region.collines`. Mine profonde, cœur du Fourneau et chambre de
+foudre restent des intérieurs. L'éclair captif dort tant que le gibet est debout ; décroché, le gibet tombe et la lumière gagne le pays.
+Budget : au plus 341 000 triangles au moyen, 403 000 au haut (la marge permet d'enrichir).

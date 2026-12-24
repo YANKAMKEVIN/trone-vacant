@@ -1,0 +1,42 @@
+{
+  "_doc": "Région : la cage du chevalement relie le fond de la fosse et le bord ([D]).",
+  "lieu": "collines_region",
+  "une_fois": false,
+  "id": "ch7_cage_fond",
+  "etapes": [
+    {
+      "dit": "kame",
+      "texte": "(Le câble vibre. Là-haut, la grande roue attend.)"
+    },
+    {
+      "choix": [
+        {
+          "texte": "Remonter au bord",
+          "aller": "va"
+        },
+        {
+          "texte": "Rester ici",
+          "aller": "fin"
+        }
+      ]
+    },
+    {
+      "etiquette": "va"
+    },
+    {
+      "lieu": "collines_region",
+      "position": [
+        60,
+        5
+      ],
+      "orientation": 0.0,
+      "sur_place": true
+    },
+    {
+      "aller": "fin"
+    },
+    {
+      "etiquette": "fin"
+    }
+  ]
+}

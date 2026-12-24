@@ -1,0 +1,21 @@
+{
+  "_doc": "Écrit par tools/region/recit_collines.py : combats du chapitre 7 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "hyenes_1", "rencontre": "ch7_hyenes_1", "regard_deg": 180.0, "terrain": {"centre": [28.0, 116.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=piste | ch7.etape=descente"},
+    {"id": "hyenes_2", "rencontre": "ch7_hyenes_2", "regard_deg": 180.0, "terrain": {"centre": [-21.4, 87.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=piste | ch7.etape=descente"},
+    {"id": "gardes_mines", "rencontre": "ch7_gardes_mines", "regard_deg": 120.0, "terrain": {"centre": [94.8, -18.4], "yaw_deg": 60.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=mines | ch7.etape=galeries"},
+    {"id": "lezards_1", "rencontre": "ch7_lezards_1", "regard_deg": 10.0, "terrain": {"centre": [132.0, 8.9], "yaw_deg": 170.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=mines | ch7.etape=galeries"},
+    {"id": "lezards_2", "rencontre": "ch7_lezards_2", "regard_deg": -80.0, "terrain": {"centre": [98.3, 27.2], "yaw_deg": -100.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=mines | ch7.etape=galeries"},
+    {"id": "mineurs", "rencontre": "ch7_mineurs", "regard_deg": -90.0, "terrain": {"centre": [104.0, 11.0], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "crete_1", "rencontre": "ch7_crete_1", "regard_deg": 180.0, "terrain": {"centre": [-73.4, -15.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=crete | ch7.etape=paratonnerres"},
+    {"id": "crete_2", "rencontre": "ch7_crete_2", "regard_deg": -90.0, "terrain": {"centre": [-94.0, -35.0], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch7.etape=crete | ch7.etape=paratonnerres"},
+    {"id": "crete_retour", "rencontre": "ch7_crete_retour", "regard_deg": 90.0, "terrain": {"centre": [-117.0, -13.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "convoi", "rencontre": "ch7_convoi", "regard_deg": 180.0, "terrain": {"centre": [0.0, -82.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "assaut_1", "rencontre": "ch7_assaut_1", "regard_deg": 180.0, "terrain": {"centre": [0.0, -82.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "assaut_2", "rencontre": "ch7_assaut_2", "regard_deg": 180.0, "terrain": {"centre": [0.0, -82.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "garnison", "rencontre": "ch7_garnison", "regard_deg": 180.0, "terrain": {"centre": [0.0, -92.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "reg_hyenes_1", "rencontre": "ch7_hyenes_1", "regard_deg": 180.0, "terrain": {"centre": [28.0, 116.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch7.etape"},
+    {"id": "reg_gardes_mines", "rencontre": "ch7_gardes_mines", "regard_deg": 120.0, "terrain": {"centre": [94.8, -18.4], "yaw_deg": 60.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch7.etape"},
+    {"id": "reg_crete_1", "rencontre": "ch7_crete_1", "regard_deg": 180.0, "terrain": {"centre": [-73.4, -15.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch7.etape"}
+  ]
+}

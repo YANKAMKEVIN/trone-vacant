@@ -384,7 +384,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parcours: [chapitre5_region, chapitre5_region_vent, foret_region, chapitre8_region, chapitre8_region_paix]
+        parcours: [chapitre5_region, chapitre5_region_vent, foret_region, chapitre8_region, chapitre8_region_paix, collines_region, chapitre7_region, chapitre7_region_fourneau]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4

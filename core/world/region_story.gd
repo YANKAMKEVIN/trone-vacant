@@ -6,7 +6,7 @@ extends RefCounted
 ## Logique pure.
 
 const PATHS: PackedStringArray = ["res://data/regions/savanes_recit.json",
-	"res://data/regions/foret_recit.json"]
+	"res://data/regions/foret_recit.json", "res://data/regions/collines_recit.json"]
 
 static var _all: Array[Dictionary] = []
 
