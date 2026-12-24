@@ -41,5 +41,11 @@ static func _clip(pose: Dictionary, face: Vector3, minimum: float, margin: float
 	if face.distance_to(at) - margin < minimum:
 		return {}
 	var eye := at + (face - at).normalized() * margin
-	var fov := float(pose.fov)
-	return {"oeil": eye, "vise": DialogueFrame.aim_for(eye, face, fov, 0.3), "fov": fov}
+	# Le recul raccourci par un mur ne doit pas agrandir le visage jusqu'à couper le crâne.
+	# Conserver son échelle projetée en ouvrant le champ ; sinon chercher un autre angle.
+	var original_fov := float(pose.fov)
+	var ratio := (pose.oeil as Vector3).distance_to(face) / maxf(eye.distance_to(face), 0.001)
+	var fov := rad_to_deg(2.0 * atan(tan(deg_to_rad(original_fov) * 0.5) * ratio))
+	if fov > 65.0: return {}
+	var framing := DialogueFrame.screen_height(pose.oeil, pose.vise, original_fov, face)
+	return {"oeil": eye, "vise": DialogueFrame.aim_for(eye, face, fov, framing), "fov": fov}

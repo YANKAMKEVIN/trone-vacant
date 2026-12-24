@@ -69,3 +69,19 @@ func test_a_prop_close_to_the_face_does_not_push_the_camera_inside_the_head() ->
 		"le nouvel axe reste dégagé")
 	assert_eq((body.frame as Node3D).global_transform, before)
 	assert_true(prop.visible)
+
+
+func test_a_wall_does_not_zoom_the_portrait_until_the_forehead_is_cut() -> void:
+	var face := Vector3(0, 1.65, 0)
+	var plans: Dictionary = DataFile.load_dict("res://data/recit/mise_en_scene.json").plans
+	var pose := DialogueFrame.frame("gros_plan", face, face + Vector3.FORWARD, 1.0, plans)
+	var wall := func(a: Vector3, b: Vector3) -> Dictionary:
+		return {"position": a.move_toward(b, 0.85)}
+	var shot := DialogueClearance.solve(pose, face, "gros_plan", face + Vector3.FORWARD,
+		1.0, DataFile.load_dict("res://data/recit/mise_en_scene.json"), wall)
+	assert_lt((shot.oeil as Vector3).distance_to(face), (pose.oeil as Vector3).distance_to(face))
+	assert_gt(float(shot.fov), float(pose.fov), "le mur ne produit pas un zoom involontaire")
+	var forehead := DialogueFrame.screen_height(shot.oeil, shot.vise, shot.fov, face + Vector3.UP * 0.16)
+	var chin := DialogueFrame.screen_height(shot.oeil, shot.vise, shot.fov, face - Vector3.UP * 0.14)
+	assert_lt(forehead, 0.95, "marge au-dessus du crâne")
+	assert_gt(chin, -0.35, "menton au-dessus du panneau")
