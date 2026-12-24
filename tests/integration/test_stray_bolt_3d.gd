@@ -34,24 +34,29 @@ func test_the_borrowed_body_hands_and_camera_are_restored_on_cancellation() -> v
 	var camera := stage.camera.transform
 	var members := place.story.cast.members.size()
 	var old_life := (body.model as CharacterModel).life.external
+	var overlay := Control.new()
+	add_child_autofree(overlay)
 	var hp := battle.fighters.map(func(c: Combatant) -> int: return c.hp)
 	for reduced in [false, true]:
 		place.story.staging._ensure_camera()
 		place.story.staging._leaving = true
 		stage.reduced_motion = reduced
-		var take := StrayBolt3D.cast(stage, "etincelle_alma", battle.side_of(Combatant.ENEMY, true))
+		var take := StrayBolt3D.cast(stage, "etincelle_alma", battle.side_of(Combatant.ENEMY, true), overlay)
 		assert_not_null(take)
 		if take == null: continue
 		take.set_process(false)
 		assert_same(take.source, source)
 		assert_false(place.story.staging._leaving)
 		assert_true(stage.camera.current)
+		assert_false(overlay.visible, "les plaques hors champ ne restent pas sur le visage en gros plan")
 		assert_eq(take.targets.size(), 2)
 		take._apply_pose(0.45)
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		assert_true(stage.camera.current, "le retour du dialogue ne vole pas la caméra de la prise")
 		take._strike()
+		assert_eq(take.paths.size(), 2)
+		for path: Array in take.paths: assert_gt((path[1] as Vector3).y, 2.0, "au-dessus des alliés")
 		assert_eq(take.hand_points.size(), 2, "les deux véritables mains alimentent la décharge")
 		for hand: Vector3 in take.hand_points:
 			assert_lt(stage.to_global(hand).distance_to(source.global_position), 2.0)
@@ -60,6 +65,7 @@ func test_the_borrowed_body_hands_and_camera_are_restored_on_cancellation() -> v
 		await get_tree().process_frame
 		assert_almost_eq(source.global_position, original.origin, Vector3.ONE * 0.001)
 		assert_eq(stage.camera.transform, camera)
+		assert_true(overlay.visible, "le HUD revient à la fin de la prise")
 		assert_eq(place.story.cast.members.size(), members, "aucun double ajouté")
 		assert_eq((body.model as CharacterModel).life.external, old_life, "le souffle automatique revient")
 	assert_null(StrayBolt3D.cast(stage, "un_autre_moment", battle.side_of(Combatant.ENEMY)))

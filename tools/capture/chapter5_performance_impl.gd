@@ -163,7 +163,7 @@ func _alma() -> void:
 	hud.hide_actions()
 	await tree.create_timer(0.6).timeout
 	var start := Engine.get_process_frames()
-	var take := StrayBolt3D.cast(stage, "etincelle_alma", battle.side_of(Combatant.ENEMY, true))
+	var take := StrayBolt3D.cast(stage, "etincelle_alma", battle.side_of(Combatant.ENEMY, true), hud)
 	if take == null:
 		push_error("Prise Alma impossible : témoin ou cibles absents")
 		tree.quit(1)

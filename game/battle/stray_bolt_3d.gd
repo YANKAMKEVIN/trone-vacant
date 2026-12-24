@@ -21,9 +21,12 @@ var hand_points: Array[Vector3] = []
 var sparks: Array[MeshInstance3D] = []
 var target_uids: Array[String] = []
 var wide := false
+var hud: Control
+var hud_visible := false
+var paths: Array[Array] = []
 
 
-static func cast(on: BattleStage, id: String, foes: Array[Combatant]) -> StrayBolt3D:
+static func cast(on: BattleStage, id: String, foes: Array[Combatant], overlay: Control = null) -> StrayBolt3D:
 	if on is BattleStage2D or id != "etincelle_alma": return null
 	var parent: Node = on.get_parent()
 	while parent != null and not parent is Place: parent = parent.get_parent()
@@ -39,6 +42,7 @@ static func cast(on: BattleStage, id: String, foes: Array[Combatant]) -> StrayBo
 	var take := StrayBolt3D.new()
 	take.name = "EtincelleAlma"
 	take.stage = on
+	take.hud = overlay
 	take.source = body.body
 	take.model = body.model
 	take.targets = shown
@@ -52,6 +56,9 @@ static func cast(on: BattleStage, id: String, foes: Array[Combatant]) -> StrayBo
 func _begin(place: Place) -> void:
 	if place.story.staging != null: place.story.staging.suspend_camera()
 	stage.camera.make_current()
+	if hud != null:
+		hud_visible = hud.visible
+		hud.hide()
 	original = source.global_transform
 	old_camera = stage.camera.transform
 	old_fov = stage.camera.fov
@@ -72,7 +79,10 @@ func _begin(place: Place) -> void:
 		stage.camera.look_at(source.global_position + Vector3.UP * model.height() * 0.7)
 		stage.camera.fov = 37.0
 	for side in 2:
-		var spark := stage.fx._orb("esprit", 0.045, Color(COLOR, 0.5))
+		var spark := stage.fx._orb("esprit", 0.028, COLOR)
+		var material := spark.material_override as StandardMaterial3D
+		material.albedo_color = Color(COLOR, 0.35)
+		material.emission = COLOR * 0.4
 		stage.fx.add_child(spark)
 		spark.hide()
 		sparks.append(spark)
@@ -102,7 +112,7 @@ func _apply_pose(at: float) -> void:
 	if pose == null: return
 	var recoil := sin(PI * clampf((at - 0.85) / 0.85, 0.0, 1.0))
 	var open := smoothstep(0.0, 0.3, at) * (1.0 - smoothstep(1.25, LENGTH, at))
-	# Réflexe de protection, mains ouvertes devant le corps ; le choc la fait reculer du buste.
+	# Réflexe de protection, mains devant le corps ; le choc la fait reculer du buste.
 	pose.angles = {"Spine2": [-8.0 * recoil, 0, 0], "Head": [-6.0 * open, 0, 0],
 		"LeftArm": [-32.0 * open, 0, -12.0 * open], "RightArm": [-32.0 * open, 0, 12.0 * open],
 		"LeftForeArm": [-48.0 * open, 0, 0], "RightForeArm": [-48.0 * open, 0, 0]}
@@ -136,8 +146,13 @@ func _strike() -> void:
 		var figure := targets[i]
 		if not is_instance_valid(figure): continue
 		var chest := figure.position + Vector3.UP * float(figure.get_meta("taille", 1.7)) * 0.6
-		stage.fx._bolt(hand_points[i % hand_points.size()], chest, COLOR,
-			0.0 if stage.reduced_motion else 0.45, 0.55, 0.045 if stage.reduced_motion else 0.065)
+		var from := hand_points[i % hand_points.size()]
+		# Monter avant de traverser le groupe : la décharge ne passe pas à travers Fatou et Kamé.
+		var path: Array[Vector3] = [from, from + Vector3.UP * 1.35, Vector3(-0.2, 2.45, 0.4), chest]
+		paths.append(path)
+		for k in path.size() - 1:
+			stage.fx._bolt(path[k], path[k + 1], COLOR,
+				0.0 if stage.reduced_motion else 0.3, 0.55, 0.045 if stage.reduced_motion else 0.065)
 		stage.fx.spawn("etincelles", figure.position, COLOR, 1.6)
 	if not stage.reduced_motion:
 		stage.fx._light(hand_points[0], COLOR, 0.35)
@@ -150,6 +165,7 @@ func _exit_tree() -> void:
 func _restore() -> void:
 	if restored: return
 	restored = true
+	if is_instance_valid(hud): hud.visible = hud_visible
 	for spark in sparks:
 		if is_instance_valid(spark): spark.queue_free()
 	if is_instance_valid(source): source.global_transform = original
