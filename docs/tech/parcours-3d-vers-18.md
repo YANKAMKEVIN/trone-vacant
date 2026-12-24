@@ -23,7 +23,7 @@ Les interventions humaines indispensables (retour de jeu, arbitrage d'histoire n
 
 ## État courant
 
-Palier du chapitre 5 estimé à **16/20 provisoires** après la revue native bacbc8ba (prises et raccords). Le travail continue vers 18 en autonomie ; la réparation du puits et les cadrages corporels constituent la passe suivante. Cette estimation n'est pas une validation externe ni un résultat de test humain.
+Palier du chapitre 5 estimé à **16/20 provisoires** après la revue des prises et raccords, avec correction canonique du rêve décrite ci-dessous. Le travail continue vers 18 en autonomie. Cette estimation n'est pas une validation externe ni un résultat de test humain ; 18 n'est pas déclaré acquis.
 
 ## Base vérifiée
 
@@ -31,4 +31,26 @@ Palier du chapitre 5 estimé à **16/20 provisoires** après la revue native bac
 
 Références fonctionnelles préparées pendant l'attente des rendus du chapitre 5 : prologue complet réussi (135,40 s simulées, sauvegarde relue) ; chapitre 1 complet réussi (215,34 s, sauvegarde relue), y compris premier entraînement perdu, aveu, secret, épreuve à tenir et saut de sept ans. Logs locaux `/private/tmp/kelenga-18-prologue-baseline.log` et `/private/tmp/kelenga-18-ch1-baseline.log`. Des UID de cartes de lumière locales retombent sur leurs chemins ; aucune validation artistique n'est déduite de ces deux succès. Le lot natif de référence est 51474690456, source bacbc8ba.
 
-Pistes préparées pour la passe suivante du chapitre 5, sans les confondre avec des travaux terminés : chronologie du puits (annonce de l'eau avant application du drapeau, « deux saisons » à rapprocher du Tribut récent), cadrage de sa remise en marche, preuve avant/après de la réparation locale et calibration des cadences de marche. Une sonde des clips existants estime environ 1,10 m/s pour Issa, 1,56 pour Assiatou et 1,26 pour Massamba ; la méthode observe la vitesse des pieds proches du sol, elle ne remplace pas une revue du déplacement. Aucun réglage de gameplay n'est déduit de ces mesures.
+### Passe autonome suivante
+
+- Chronologie du puits corrigée : panne depuis le passage du Tribut, application de l'état réparé avant l'annonce de l'eau. Le même insert est tenu entre les deux locuteurs ; récompense et reprise de sauvegarde sont contrôlées sans double gain.
+- Cristal présent dans le relief et retiré après collecte, dans la région et le lieu historique. La remise en marche reste locale : elle ne résout pas le Tribut. Références natives **51479165992**, source fe579248, réussies et relues ; l'aspect encore uniforme du cristal et le manque de mouvement immédiatement lisible du puits ont motivé une passe supplémentaire (83b42019), en attente de sa propre revue.
+- Nouveau parcours **chapitre5_region_puits** : demande réelle, collecte, retour au puits, conseil, Massamba, fin ; réussi en 917,23 s simulées, sauvegarde relue. Les deux petites routes de capture sont des états construits, pas cette preuve de progression continue.
+- Massamba commence déjà blessé ; son insert suit le visage réellement déformé et conserve les mains dans le champ. Prise native **51479169282**, source fe579248, relue sur les raccords initial et rapproché.
+- **Correction canonique** : l'ancien dernier regard frontal de bacbc8ba révélait le visage d'Alma, contrairement à `docs/design/vision.md`. Il est obsolète. Le film **51479909313**, source **738f43d1**, remplace le rêve : insert de clé conservé, dernier plan de dos, visage non reconnaissable. Fin relue à 9,5 / 10,5 / 11,5 s ; test de visibilité sur six instants. Copie locale `seuil16/reve-canonique-muet.mp4` et manifeste mis à jour. Aucun prétendu accord artistique sur l'ancien visage.
+
+La sonde de cadence des clips estime environ 1,10 m/s pour Issa, 1,56 pour Assiatou et 1,26 pour Massamba. Elle observe la vitesse des pieds proches du sol ; aucun réglage de gameplay n'en est encore déduit.
+
+La passe **a3ca78ff** utilise 1,10 m/s comme référence du seul clip d'Issa dans les retrouvailles ; la trajectoire et sa durée restent identiques. Les autres personnages conservent leur réglage. Film ciblé **51482219746** en cours. **d769f5b5** désature l'émission du cristal et ajoute un vernis discret, après refus de son bleu encore trop uniforme dans 51481128872. Ce dernier audit réussit pour les deux petites routes : eau visible après réparation, disparition du cristal vérifiée, mais le rendu de la matière reste une limite de cette version. Nouvelle comparaison **51482215695** en cours.
+
+Contrôle élargi après ces corrections et le raccord du soldat ci-dessous : **67 tests / 341 assertions**, zéro échec (`/private/tmp/kelenga-18-final-gut.log`). 1942 fichiers de données valides, 1528 fichiers de code sous 400 lignes ; neuf tests Python du banc réussis. Aucun gain de note n'est calculé à partir de ces nombres.
+
+### Références du début : échecs utiles, pas validation complète
+
+Le lot natif **51474690456** n'a pas terminé : prologue limité à 53 captures avant la limite réelle de 1500 s ; chapitre 1 bloqué au premier point pendant le travelling, puis délai du processus dépassé. Les succès headless précédents désactivaient ces plans et ne détectaient pas ce défaut.
+
+**84d4b3e6** laisse trois images physiques au bras et à sa recherche d'angle avant de relever la caméra de raccord, en gardant Kamé verrouillé. Le bot attend ce plan au lieu de déclarer un faux blocage après trois secondes. Contrôle du véritable lieu de départ : raccord à plus de deux mètres du héros, cinq secondes d'attente sans épuisement du parcours, reprise des commandes ; six tests / 41 assertions avec les plans unitaires, réussis. Nouvelle référence distante **51480887675** à 15 images/s fixes en cours ; ce n'est pas du profilage.
+
+Les planches partielles du prologue révèlent aussi la réplique « Halte ! » cadrée sur Kamé : le locuteur n'était pas recherché parmi les vrais ennemis déjà présents. **56f880e9** utilise la première sentinelle visible portant l'identifiant exact du combattant, après recherche des acteurs de récit, sans créer un troisième soldat. Les corps cachés ou retirés après le combat sont exclus. Le premier essai continu a révélé des références devenues invalides dans la caméra de dialogue ; elles ont été corrigées avant livraison. Rejeu ciblé réussi en **70,32 s simulées**, sauvegarde relue (`/private/tmp/kelenga-18-prologue-fuite2.log`), sans erreur de script ; arrêt avec 20 objets / 5 ressources encore retenus, donc aucun bilan mémoire sans réserve. Quatorze tests de cadrage / 61 assertions réussis.
+
+**eabefb57** fournit `prologue_fuite`, un état construit juste avant les jardins, puis joue réellement le combat, la forêt, la séparation aux Veilleuses et l'arrivée aux Monts. Il ne valide pas les scènes antérieures. Le banc refuse de le lancer en 2D faute de parcours 2D correspondant. Revue native ciblée **51481943795** en cours ; le reste du prologue et le chapitre 1 ne sont pas déclarés au niveau 18.
