@@ -108,8 +108,13 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 	var first := targets[0] if not targets.is_empty() else actor
 	var gesture := String(plan["geste"])
 	var close_in := gesture in ["melee", "estoc", "charge_longue", "bond"] and first != actor
+	var defender_camera := close_in and targets.size() == 1 and gesture != "bond" \
+		and not stage is BattleStage2D and not battle.find(actor).is_ally() \
+		and not AdultSpearDuel3D.matches(stage, battle, first)
 	if storm != null:
 		await storm.charge()
+	if defender_camera:
+		cam.turn_to(stage.contact_frame(first, actor, battle))
 	await BattleApproach.close(self, actor, first, gesture)
 	if not close_in:
 		cam.aim(String(plan["camera"]), SpearProjection3D.focus(self, actor, targets,
@@ -142,7 +147,9 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 		if _wound > 0.0:
 			await _wait(_wound)
 			approach -= _wound
-		if partition != null and not battle.find(actor).is_ally():
+		if defender_camera:
+			pass  # Le plan couvre déjà toute l’approche ; aucun gros plan tardif au contact.
+		elif partition != null and not battle.find(actor).is_ally():
 			# Tour ennemi défendable : la caméra se met derrière les défenseurs, face à l'attaquant.
 			cam.turn_to(AdultSpearDuel3D.defense_frame(stage, battle, first))
 		else:

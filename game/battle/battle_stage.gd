@@ -146,6 +146,13 @@ func aspect() -> float:
 	return rect.x / rect.y if rect.y > 0.0 else 16.0 / 9.0
 
 
+func contact_frame(defender: String, attacker: String, battle: Battle) -> Transform3D:
+	var lead := _body(defender)
+	var spec := AuthoredDuel3D.framing(self, battle, camera_spec())
+	var xf := BattleFraming.contact(lead, _body(attacker), spec, aspect())
+	return clear_of_walls(xf, (lead.pieds as Vector3) + Vector3.UP * 0.9)
+
+
 func _body(uid: String) -> Dictionary:
 	var f: Node3D = _figures[uid]
 	return BattleFraming.body((_home[uid] as Transform3D).origin, float(f.get_meta("taille", 1.6)))

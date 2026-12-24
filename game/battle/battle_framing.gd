@@ -28,6 +28,19 @@ static func turn(actor: Dictionary, enemies: Array, spec: Dictionary, aspect: fl
 	return fit(actor, [], enemies, s, aspect)
 
 
+## Le contact ennemi reste lisible depuis le défenseur, y compris au terme de l’approche.
+static func contact(defender: Dictionary, attacker: Dictionary, spec: Dictionary,
+		aspect: float) -> Transform3D:
+	var s := spec.duplicate(true)
+	s.merge(spec.get("tour", {}) as Dictionary, true)
+	s.merge(spec.get("contact", {}) as Dictionary, true)
+	s["pieds_dans_cadre"] = true
+	var bounds: Dictionary = s.get("cadre", {}).duplicate()
+	bounds["bas"] = minf(float(bounds.get("bas", 0.84)), 0.84)
+	s["cadre"] = bounds
+	return fit(defender, [], [attacker], s, aspect)
+
+
 ## Recule depuis `recul` par pas de `pas` jusqu'à `recul_max` : le premier plan où tout tient.
 static func fit(lead: Dictionary, others: Array, enemies: Array, spec: Dictionary,
 		aspect: float) -> Transform3D:
