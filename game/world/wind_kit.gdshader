@@ -10,6 +10,8 @@ uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap;
 instance uniform float secours = 0.0;
 // Teinte locale des matières mates, sans modifier laiton et cristaux.
 instance uniform vec4 teinte_mate : source_color = vec4(1.0);
+// Patine réservée au dallage du toit : les cristaux, voiles et métaux gardent leur éclat.
+instance uniform float patine_sol : hint_range(0.0, 1.0) = 0.0;
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
 // Retour des cristaux ([RegionEnergy]) : la lumière gagne le pays en cercle depuis un centre.
@@ -50,7 +52,10 @@ void fragment() {
 	vec2 uv = facing.y > max(facing.x, facing.z) ? at.xz : side;
 	float g = dot(texture(grain, uv * 0.55).rgb, vec3(0.333));
 	float rough = (1.0 - metal) * (1.0 - glow);
-	vec3 base = COLOR.rgb * mix(teinte_mate.rgb, vec3(1.0), clamp(metal + glow, 0.0, 1.0)) * mix(1.0, 0.62 + g * 1.15, rough);
+	float wear = patine_sol * step(at.y, 0.1) * smoothstep(0.85, 0.98, facing.y) * rough;
+	float value = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+	vec3 pigment = mix(COLOR.rgb, vec3(value) * vec3(0.72, 0.67, 0.59), wear);
+	vec3 base = pigment * mix(teinte_mate.rgb, vec3(1.0), clamp(metal + glow, 0.0, 1.0)) * mix(1.0, 0.62 + g * 1.15, rough);
 	float breath = 0.86 + 0.14 * sin(TIME * 1.3 + at.y * 1.7);
 	ALBEDO = base * mix(1.0, 0.35, glow);
 	METALLIC = metal * 0.6;
