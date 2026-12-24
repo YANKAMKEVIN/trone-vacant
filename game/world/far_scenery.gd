@@ -55,6 +55,8 @@ func apply_profile(profile: Dictionary) -> void:
 	haze = profile.get("brouillard_couleur", haze)
 	haze_density = float(profile.get("brouillard_densite", haze_density))
 	moment = String(profile.get("moment", "jour"))
+	haze *= float((spec.get("brume_moments", {}) as Dictionary).get(moment, 1.0))
+	haze.a = 1.0
 	var ambient: Color = profile.get("ambiance", Color.GRAY)
 	var sun: Color = profile.get("soleil_couleur", Color.WHITE)
 	var sun_energy := float(profile.get("soleil_energie", 1.0))

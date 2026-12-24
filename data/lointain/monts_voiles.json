@@ -156,7 +156,8 @@
   "lumiere": {
     "ambiance": 0.9,
     "soleil": 0.35,
-    "moments": {"nuit": 0.7}
+    "moments": {"nuit": 0.45},
+    "brume_moments": {"nuit": 0.68}
   },
   "mer_nuages": {
     "altitude": -52.0,
@@ -197,6 +198,8 @@
       "altitude": 9,
       "distance_min": 30,
       "surfaces_de": "ecole_monts",
+      "teinte": "b8aea0",
+      "voile": {"matin": 0.25, "jour": 0.35, "soir": 0.22, "nuit": 0.18},
       "eperon": {
         "rayon_haut": 30,
         "rayon_bas": 90,
