@@ -1,0 +1,188 @@
+{
+  "_doc": "Prises 3D du récit, avec les corps et clips existants. roi_hors_champ : sursaut, réaction de Kamé, conséquence ; aucune animation de frappe ni contact montré. Prototype à relire en natif avant toute appréciation artistique. La 2D conserve son récit et sa pause.",
+  "scenes": {
+    "roi_hors_champ": {
+      "duree": 3.2,
+      "armes": {
+        "essomba": "sabre"
+      },
+      "poses": {
+        "arme_levee": {
+          "Spine2": [
+            8,
+            0,
+            -5
+          ],
+          "RightArm": [
+            -118,
+            0,
+            18
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -8
+          ]
+        },
+        "sursaut": {
+          "Spine2": [
+            -8,
+            0,
+            0
+          ],
+          "Neck": [
+            -8,
+            0,
+            0
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "ndoumbe": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -7
+            ],
+            "yaw": 180,
+            "pose": "sursaut",
+            "clip": "",
+            "regard": "essomba",
+            "humeur": "peur"
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              0,
+              -7
+            ],
+            "yaw": 180,
+            "pose": "",
+            "clip": "chute",
+            "regard": "",
+            "humeur": "peur"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              0,
+              -7
+            ],
+            "yaw": 180,
+            "pose": "",
+            "clip": "chute",
+            "regard": "",
+            "humeur": "tristesse"
+          }
+        ],
+        "essomba": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -4.5
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "ndoumbe",
+            "humeur": "colere"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0.25,
+              -5.6
+            ],
+            "yaw": 0,
+            "pose": "arme_levee",
+            "regard": "ndoumbe",
+            "humeur": "colere"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              0.25,
+              -5.6
+            ],
+            "yaw": 0,
+            "pose": "arme_levee",
+            "regard": "ndoumbe",
+            "humeur": "colere"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 0.8,
+          "de": [
+            0.7,
+            1.55,
+            -5.7
+          ],
+          "a": [
+            0.65,
+            1.52,
+            -5.75
+          ],
+          "regard": [
+            0,
+            1.4,
+            -7
+          ],
+          "acteur_vise": "ndoumbe",
+          "champ": 37
+        },
+        {
+          "duree": 1.4,
+          "de": [
+            -4,
+            1.3,
+            -0.2
+          ],
+          "a": [
+            -4.05,
+            1.3,
+            -0.15
+          ],
+          "regard": [
+            -5.2,
+            1.15,
+            1
+          ],
+          "champ": 38
+        },
+        {
+          "duree": 1.0,
+          "de": [
+            -1.8,
+            0.85,
+            -6
+          ],
+          "a": [
+            -1.75,
+            0.85,
+            -6.05
+          ],
+          "regard": [
+            0,
+            0.4,
+            -7
+          ],
+          "champ": 46,
+          "acteur_vise": "ndoumbe"
+        }
+      ]
+    }
+  }
+}

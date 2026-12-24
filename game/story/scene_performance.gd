@@ -7,6 +7,8 @@ extends Node
 signal finished
 
 const PATH := "res://data/regions/savanes_interpretation.json"
+const STORY_PATH := "res://data/recit/interpretation_3d.json"
+const TABLEAU_FLAG := "recit.tableau3d"
 var place: Place
 var spec: Dictionary
 var id: String
@@ -16,12 +18,17 @@ var beat: int = -1
 var beat_time: float = 0.0
 var playing: bool = false
 var actors: Dictionary = {}
+var instant: bool = false
 
 
-static func play(d: StoryDirector, key: String) -> void:
-	if not d.host.casts_3d() or not RegionStory.active(d.host.state.flags):
+static func play(d: StoryDirector, key: String, restore_only: bool = false) -> void:
+	if not d.host.casts_3d():
 		return
 	var data: Dictionary = DataFile.load_dict(PATH).get("scenes", {}).get(key, {})
+	if data.is_empty():
+		data = DataFile.load_dict(STORY_PATH).get("scenes", {}).get(key, {})
+	elif not RegionStory.active(d.host.state.flags):
+		return
 	if data.is_empty():
 		return
 	var take := ScenePerformance.new()
@@ -29,8 +36,22 @@ static func play(d: StoryDirector, key: String) -> void:
 	take.place = d.place
 	take.spec = data
 	take.id = key
+	take.instant = restore_only
 	d.place.add_child(take)
 	await take.run()
+
+
+## Une sauvegarde après le geste reprend son tableau, sans rejouer la prise ni ses effets.
+static func restore(d: StoryDirector, scene_id: String) -> void:
+	var saved: Variant = d.host.state.flags.get(TABLEAU_FLAG, {})
+	if saved is Dictionary and str(saved.get("scene", "")) == scene_id:
+		ScenePerformance.play(d, str(saved.get("prise", "")), true)
+
+
+static func forget(d: StoryDirector, scene_id: String) -> void:
+	var saved: Variant = d.host.state.flags.get(TABLEAU_FLAG, {})
+	if saved is Dictionary and str(saved.get("scene", "")) == scene_id:
+		d.host.state.flags.erase(TABLEAU_FLAG)
 
 
 func run() -> void:
@@ -51,12 +72,15 @@ func run() -> void:
 		model.play("idle")
 		if model.life != null:
 			model.life.external = 0.0
+		var weapon := str(spec.get("armes", {}).get(who, ""))
+		if not weapon.is_empty():
+			BattleEquipment.equip(body.body, weapon, who)
 	for who: String in actors:
 		var contacts: Dictionary = spec.get("contacts", {}).get(who, {})
 		for side: String in contacts:
 			(actors[who].pose as PerformancePose).contacts[side] = _binding(contacts[side])
 	place.story.scene_finished.connect(_scene_done, CONNECT_ONE_SHOT)
-	if not place.shots_enabled or Settings.values.switch("mouvements_reduits"):
+	if instant or not place.shots_enabled or Settings.values.switch("mouvements_reduits"):
 		settle()
 		return
 	camera = Camera3D.new()
@@ -100,6 +124,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func settle() -> void:
 	_apply(float(spec.duree))
+	if place.story.runner != null:
+		place.state.flags[TABLEAU_FLAG] = {"scene": place.story.runner.scene.id, "prise": id}
 	var was_playing := playing
 	playing = false
 	beat = -1
@@ -130,7 +156,8 @@ func _apply(at: float) -> void:
 			face.feel(str(sample.get("humeur", "")), float(sample.get("expression", 0.75)))
 			if pose.focus_point != Vector3.INF: face.look(pose.focus_point)
 		var walking := bool(sample.get("marche", false)) and at < float(spec.duree)
-		(actor.model as CharacterModel).play("walk" if walking else "idle")
+		if not _clip(actor.model, sample):
+			(actor.model as CharacterModel).play("walk" if walking else "idle")
 		var normal_speed := 1.25 * (actor.model as CharacterModel).height() / 1.74
 		# Allure de la foulée mesurée sur le clip existant, quand elle est connue.
 		normal_speed = maxf(0.1, float(spec.get("vitesses_marche", {}).get(who, normal_speed)))
@@ -150,6 +177,19 @@ func _apply(at: float) -> void:
 			camera.fov = float(shot.get("champ", 40.0))
 			break
 		elapsed += float(shot.duree)
+
+
+## Réemploie un clip du dépôt au temps de la prise, sans le rejouer entre deux images.
+func _clip(model: CharacterModel, sample: Dictionary) -> bool:
+	var usage := str(sample.get("clip", ""))
+	if usage.is_empty(): return false
+	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
+	if not model.player.has_animation(clip): return false
+	if model.player.current_animation != clip: model.player.play(clip, 0.0)
+	model.player.seek(minf(float(sample.clip_time), model.player.get_animation(clip).length), true)
+	model.player.advance(0.0)
+	model.player.pause()
+	return true
 
 
 func _focus(shot: Dictionary, k: float) -> Vector3:
@@ -190,6 +230,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"contact": lerpf(float(from.get("contact", 0.0)), float(to.get("contact", 0.0)), k),
 		"humeur": str(to.get("humeur", "")), "expression": float(to.get("expression", 0.75)),
 		"regard": str(from.get("regard", to.get("regard", ""))),
+		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
 		"marche": speed > 0.1, "vitesse": speed}
 
 

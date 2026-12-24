@@ -20,6 +20,10 @@
       "humeur": "peur"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "roi_hors_champ"
+    },
+    {
       "attendre": 2.0
     },
     {

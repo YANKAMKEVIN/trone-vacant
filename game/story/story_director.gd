@@ -169,6 +169,7 @@ func play(scene_id: String) -> bool:
 	_set_exploring(false)
 	scene_started.emit(scene_id)
 	var first := runner.start()
+	ScenePerformance.restore(self, scene_id)
 	bars.set_shown(runner.cinematic)
 	_waiting_event = host.play_opening(scene_id, _open.bind(first))
 	if not _waiting_event:
@@ -262,6 +263,7 @@ func _on_event(event: String, step: Dictionary) -> void:
 
 func _end(save: bool = true) -> void:
 	var finished_id := runner.scene.id
+	ScenePerformance.forget(self, finished_id)
 	runner = null
 	panel.visible = false
 	choices.visible = false

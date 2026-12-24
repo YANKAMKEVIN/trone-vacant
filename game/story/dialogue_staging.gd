@@ -259,7 +259,7 @@ func _process(delta: float) -> void:
 		if _time >= float(_talk_until[id]):
 			_talk_until.erase(id)
 			var model: CharacterModel = _body(id).get("model")
-			if model != null:
+			if model != null and not model.has_meta("garde_pose"):
 				model.play("idle")
 	if camera == null:
 		return

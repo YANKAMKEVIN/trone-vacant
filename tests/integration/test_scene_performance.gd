@@ -20,12 +20,37 @@ func _place(start: String, filmed: bool = false) -> Place:
 	ChapterCards.mark_seen(state.flags)
 	state.flags["recit.ch5_11_massamba"] = true
 	state.flags["recit.ch5_12_serment"] = true
+	state.flags.erase(StoryRunner.RESUME_FLAG)
 	HeroNames.flags = state.flags
 	var place := Place.create(state)
 	place.shots_enabled = filmed
 	add_child_autofree(place)
 	await wait_physics_frames(4)
 	return place
+
+
+func test_reloading_the_judgment_restores_massambas_wounded_body_without_replaying_victory() -> void:
+	var state := Boot.debug_state("chapitre5_epilogue")
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(5)
+	place.story.panel.tap()
+	place.story.panel.tap()
+	assert_true(place.story.choices.visible)
+	var loaded := GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+	HeroNames.flags = loaded.flags
+	var resumed := Place.create(loaded)
+	resumed.shots_enabled = true
+	add_child_autofree(resumed)
+	await wait_physics_frames(6)
+	var take := resumed.get_node("Interpretation") as ScenePerformance
+	assert_false(take.playing)
+	assert_null(take.camera)
+	assert_true(resumed.story.choices.visible, "on reprend le jugement, pas l'arrivée des gardes")
+	assert_gt(float(take.actors.massamba.pose.last_hip_drop), 0.04)
+	assert_eq(int(loaded.flags.get("acte.hautes_savanes.massamba_vaincu", 0)), 1)
+	assert_false(loaded.flags.has("ch5.massamba"), "aucun choix fait par la restauration du corps")
 
 
 func test_skip_and_full_playback_leave_the_same_reunion_tableau() -> void:
