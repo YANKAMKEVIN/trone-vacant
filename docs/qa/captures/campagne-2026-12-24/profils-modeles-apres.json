@@ -1,0 +1,41 @@
+{
+  "audio": "Dummy",
+  "avant": false,
+  "banc_neutre": true,
+  "controle_headless": false,
+  "personnages": [
+    {
+      "figure": "nene",
+      "id": "nene",
+      "modeles": 1
+    },
+    {
+      "figure": "ekwalla",
+      "id": "ekwalla",
+      "modeles": 1
+    },
+    {
+      "figure": "pa_eboa",
+      "id": "pa_eboa",
+      "modeles": 1
+    },
+    {
+      "figure": "tamo",
+      "id": "tamo",
+      "modeles": 1
+    },
+    {
+      "figure": "yande",
+      "id": "yande",
+      "modeles": 1
+    },
+    {
+      "figure": "yande",
+      "id": "yande_eclaireuse",
+      "modeles": 1
+    }
+  ],
+  "profils_source": "54b2534f",
+  "essai_humain": false,
+  "combat_joue": false
+}

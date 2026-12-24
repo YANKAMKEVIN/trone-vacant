@@ -1,0 +1,35 @@
+{
+  "acteur": "kame",
+  "arrivees_ignorees_dans_le_banc": true,
+  "audio": "Dummy",
+  "cas": "jumeaux_kame",
+  "controle_headless": false,
+  "corps_avant": {
+    "ndeye": true,
+    "sika": true
+  },
+  "corps_pendant": {
+    "ndeye": false,
+    "sika": false
+  },
+  "estimation_a_distance_camera": {
+    "draw_calls": 420,
+    "shadow_lights": 1,
+    "triangles": 578801
+  },
+  "etat_construit": true,
+  "mesure_telephone": false,
+  "modeles": {
+    "abena": 1,
+    "kame": 0,
+    "nafi": 1,
+    "ndeye_adverse": 1,
+    "sika_adverse": 1,
+    "tidiane_guerrier": 1
+  },
+  "pause_photo": true,
+  "source": "54b2534f",
+  "essai_humain": false,
+  "cadence_fixe": null,
+  "comptage_modeles": "CharacterModel uniquement ; Kamé utilise KameModel"
+}
