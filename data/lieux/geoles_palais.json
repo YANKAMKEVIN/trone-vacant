@@ -1,5 +1,5 @@
 {
- "_doc": "Les geôles du palais (chapitre 12, quête de Mariam) : le geôlier et sa garde, Mariam au fond. En volumes neutres [D] : forme reprise de la salle du péage.",
+ "_doc": "Les geôles du palais, chapitre 12 : maçonnerie froide, sol minéral, cages latérales hors du passage de Mariam. Pièces existantes réemployées ; lumière indirecte à recuire après toute modification.",
  "id": "geoles_palais",
  "nom": "Les geôles du palais",
  "contexte": "La capitale",
@@ -104,16 +104,16 @@
    "tint": "8c9294"
   },
   "floor": {
-   "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
-   "tile_m": 2.5,
-   "roughness": 0.95,
-   "tint": "a9c97f"
+   "albedo": "res://assets/decor/prologue/textures/couloir_sol.jpg",
+   "tile_m": 2.8,
+   "roughness": 0.92,
+   "tint": "89939c"
   },
   "stone": {
-   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
-   "tile_m": 3.0,
-   "roughness": 0.95,
-   "tint": "8c9294"
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 3.2,
+   "roughness": 0.96,
+   "tint": "939ba4"
   },
   "chemin": {
    "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
@@ -172,45 +172,6 @@
    "collider_scale": 0.8
   },
   {
-   "id": "ballots_1",
-   "model": "res://assets/decor/prologue/paniers.glb",
-   "position": [
-    -9.0,
-    0,
-    -6.0
-   ],
-   "yaw_deg": 0,
-   "height": 0.8,
-   "collider": "box",
-   "collider_scale": 0.8
-  },
-  {
-   "id": "ballots_2",
-   "model": "res://assets/decor/prologue/paniers.glb",
-   "position": [
-    9.0,
-    0,
-    -6.0
-   ],
-   "yaw_deg": 40,
-   "height": 0.8,
-   "collider": "box",
-   "collider_scale": 0.8
-  },
-  {
-   "id": "ballots_3",
-   "model": "res://assets/decor/prologue/paniers.glb",
-   "position": [
-    -9.0,
-    0,
-    6.0
-   ],
-   "yaw_deg": 80,
-   "height": 0.8,
-   "collider": "box",
-   "collider_scale": 0.8
-  },
-  {
    "id": "jarres_sel",
    "model": "res://assets/decor/prologue/jarre.glb",
    "position": [
@@ -236,14 +197,90 @@
    "collider": "cylinder",
    "collider_scale": 0.4,
    "tint": "6a2420"
+  },
+  {
+   "id": "cellule_ouest",
+   "model": "res://assets/decor/lacs/cage_otages.glb",
+   "position": [
+    -7.5,
+    0,
+    -8.8
+   ],
+   "yaw_deg": 0,
+   "height": 3.0,
+   "collider": "box",
+   "collider_scale": 0.85,
+   "tint": "a0a9b5"
+  },
+  {
+   "id": "cellule_est",
+   "model": "res://assets/decor/lacs/cage_otages.glb",
+   "position": [
+    7.5,
+    0,
+    -8.8
+   ],
+   "yaw_deg": 180,
+   "height": 3.0,
+   "collider": "box",
+   "collider_scale": 0.85,
+   "tint": "a0a9b5"
+  },
+  {
+   "id": "brasero_geole_0",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    -8,
+    0,
+    -8
+   ],
+   "height": 1.3,
+   "collider": "cylinder",
+   "collider_scale": 0.65
+  },
+  {
+   "id": "brasero_geole_1",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    8,
+    0,
+    -8
+   ],
+   "height": 1.3,
+   "collider": "cylinder",
+   "collider_scale": 0.65
+  },
+  {
+   "id": "brasero_geole_2",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    -8,
+    0,
+    8
+   ],
+   "height": 1.3,
+   "collider": "cylinder",
+   "collider_scale": 0.65
+  },
+  {
+   "id": "brasero_geole_3",
+   "model": "res://assets/decor/prologue/brasero_pied.glb",
+   "position": [
+    8,
+    0,
+    8
+   ],
+   "height": 1.3,
+   "collider": "cylinder",
+   "collider_scale": 0.65
   }
  ],
  "batisses": [],
  "hangings": [],
  "ambient": {
-  "color": "5a4434",
-  "energy": 1.4,
-  "exposure": 1.4
+  "color": "66798b",
+  "energy": 1.1,
+  "exposure": 1.3
  },
  "lumiere_cuite": {
   "fichier": "res://assets/lumiere/geoles_palais/base.lmbake",
