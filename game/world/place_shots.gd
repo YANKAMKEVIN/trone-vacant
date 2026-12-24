@@ -38,6 +38,13 @@ func play_arrival() -> void:
 	if shot.is_empty() or not can_play():
 		return
 	place.state.flags[ShotPlan.seen_flag(place.layout.id)] = true
+	# Le bras à ressort et sa recherche d'angle se règlent en physique. Au
+	# chargement, sa caméra est encore au pivot : ne pas y terminer le plan.
+	playing = true
+	place.player.process_mode = Node.PROCESS_MODE_DISABLED
+	for frame in 3:
+		await get_tree().physics_frame
+	await get_tree().process_frame
 	var rest := _follow_pose()
 	await _play(_world(shot.depuis), _world(shot.vise), rest.oeil, rest.vise, float(shot.duree))
 
@@ -76,7 +83,7 @@ func _play(from_eye: Vector3, from_aim: Vector3, to_eye: Vector3, to_aim: Vector
 
 
 func _process(delta: float) -> void:
-	if not playing:
+	if not playing or camera == null:
 		return
 	_time += delta
 	_apply(_time / _duration)
@@ -85,7 +92,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not playing:
+	if not playing or camera == null:
 		return
 	var tap := (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed) \
 		or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) \

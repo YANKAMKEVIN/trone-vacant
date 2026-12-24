@@ -50,8 +50,11 @@ func _field() -> EncounterField:
 func _physics_process(delta: float) -> void:
 	if route == null or not report.is_empty() or place == null or place.player == null:
 		return
-	elapsed += delta
 	_follow_place()
+	if place.shots != null and place.shots.playing:
+		_stop()
+		return
+	elapsed += delta
 	if elapsed > journey.timeout_s:
 		_finish("délai dépassé (%d s)" % journey.timeout_s)
 		return
