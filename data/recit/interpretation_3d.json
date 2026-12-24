@@ -181,12 +181,17 @@
             0.4,
             -7
           ],
-          "champ": 36,
+          "champ": 42,
           "acteur_vise": "ndoumbe",
           "decalage_oeil": [
-            0.45,
-            0.24,
-            0.68
+            0.0,
+            1.05,
+            0.18
+          ],
+          "decalage_vise": [
+            0,
+            0,
+            0
           ]
         }
       ]
