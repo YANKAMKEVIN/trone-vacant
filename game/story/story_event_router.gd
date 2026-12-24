@@ -63,7 +63,9 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		d.resume_later()
 		return
 	if PartyEvents.handles(event):
-		PartyEvents.apply(d.host.state.party, event, step)
+		var changed := PartyEvents.apply(d.host.state.party, event, step)
+		if changed and event in ["rejoint", "quitte"]:
+			d.host.party_changed()
 		d.resume_later()
 		return
 	if d.story_event.get_connections().is_empty():

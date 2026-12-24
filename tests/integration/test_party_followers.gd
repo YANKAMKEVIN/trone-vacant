@@ -95,3 +95,44 @@ func test_hero_turning_back_does_not_walk_through_companions() -> void:
 		closest = minf(closest, Vector2(body.global_position.x - hero.global_position.x,
 			body.global_position.z - hero.global_position.z).length())
 	assert_true(closest > 0.4, "le compagnon s'écarte (au plus près %.2f m)" % closest)
+
+
+func test_recruited_companion_is_present_for_the_next_line_without_a_reload() -> void:
+	var place: Place = await _place(_state(["kame", "ndeye"] as Array[String]))
+	var previous: Node3D = place.followers.followers[0].body
+	place.story.catalog = StoryCatalog.new()
+	place.story.catalog._scenes["qa_recrutement"] = StoryScene.from_data({
+		"id": "qa_recrutement", "etapes": [
+			{"evenement": "rejoint", "combattant": "coumba"},
+			{"dit": "coumba", "texte": "Je viens."}]})
+	assert_true(place.story.play("qa_recrutement"))
+	await wait_process_frames(3)
+	assert_eq(place.followers.followers.size(), 2, "Coumba rejoint aussi l’exploration")
+	var body := StagingCast.find(place, place.story.cast, "coumba")
+	assert_false(body.is_empty(), "son vrai corps existe pour sa prochaine réplique")
+	assert_eq(str(place.story.staging.shot.get("qui", "")), "coumba",
+		"on filme celle qui parle, sans attendre un changement de carte")
+	assert_same(place.followers.followers[0].body, previous,
+		"Ndèye garde son corps et sa position de suivi")
+
+
+func test_first_recruitment_creates_followers_and_departure_removes_them() -> void:
+	var place: Place = await _place(_state(["kame"] as Array[String]))
+	place.story.catalog = StoryCatalog.new()
+	place.story.catalog._scenes["qa_arrivee_depart"] = StoryScene.from_data({
+		"id": "qa_arrivee_depart", "etapes": [
+			{"evenement": "rejoint", "combattant": "coumba"},
+			{"dit": "coumba", "texte": "Je viens."},
+			{"evenement": "quitte", "combattant": "coumba"},
+			{"dit": "kame", "texte": "À bientôt."}]})
+	place.story.play("qa_arrivee_depart")
+	await wait_process_frames(3)
+	assert_not_null(place.followers, "le héros était seul dans ce lieu")
+	if place.followers == null: return
+	assert_eq(place.followers.followers.size(), 1)
+	var departed: Node3D = place.followers.followers[0].body
+	place.story.panel.tap()
+	place.story.panel.tap()
+	await wait_process_frames(3)
+	assert_eq(place.followers.followers.size(), 0)
+	assert_false(is_instance_valid(departed), "le compagnon parti ne reste pas dans le décor")

@@ -53,6 +53,34 @@ static func companions(party: PartyState, fighters: Dictionary, limit: int) -> A
 	return result
 
 
+## La région reste chargée après un recrutement : ses corps suivent la nouvelle équipe.
+static func refresh_in(target: Place) -> void:
+	if target.followers == null:
+		target.followers = attach(target)
+	else:
+		target.followers.refresh()
+
+
+func refresh() -> void:
+	var wanted := companions(place.state.party, BattleCatalog.shared().fighters, trail.max_followers)
+	var current := followers.map(func(f: Dictionary) -> String: return str(f.id))
+	if current == wanted:
+		return
+	for f: Dictionary in followers.duplicate():
+		if str(f.id) not in wanted:
+			(f.body as Node3D).hide()
+			(f.body as Node).queue_free()
+			followers.erase(f)
+	for id: String in wanted:
+		if not followers.any(func(f: Dictionary) -> bool: return str(f.id) == id):
+			_add(id)
+	followers.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return wanted.find(str(a.id)) < wanted.find(str(b.id)))
+	snap()
+	for f: Dictionary in followers:
+		(f.body as Node3D).visible = not _shown_by_story(str(f.figure))
+
+
 func _ready() -> void:
 	var data := DataFile.load_dict(FollowTrail.PATH)
 	_turn = float(data.get("virage", _turn))
