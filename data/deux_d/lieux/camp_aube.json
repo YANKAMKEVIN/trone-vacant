@@ -901,6 +901,27 @@
     1025,
     935
    ]
+  },
+  "messager_fin": {
+   "position": [
+    1430,
+    1050
+   ],
+   "orientation_deg": -30.3
+  },
+  "ela_retour": {
+   "position": [
+    1210,
+    1165
+   ],
+   "orientation_deg": 103.6
+  },
+  "boue_retour": {
+   "position": [
+    1144,
+    1079
+   ],
+   "orientation_deg": 147.4
   }
  },
  "fond_combat": {
