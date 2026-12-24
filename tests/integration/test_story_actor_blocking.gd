@@ -43,3 +43,34 @@ func test_new_dialogue_actors_face_their_partner_and_leave_the_arrival_clear() -
 				"%s/%s regarde son interlocuteur"%[row.place,who])
 		place.free()
 	HeroNames.flags=flags
+
+
+func test_the_fleuve_confession_leaves_space_for_the_arriving_companions() -> void:
+	var flags:=HeroNames.flags
+	var state:=Boot.debug_state("chapitre9_region")
+	state.flags["ch9.etape"]="aveu"
+	var arrival:=RegionStory.redirect({"lieu":"salines","position":[0,18.4],"orientation":0.0},state.flags)
+	assert_eq(str(arrival.lieu),"fleuve_region")
+	state.place=str(arrival.lieu)
+	state.position=Vector3(float(arrival.position[0]),0,float(arrival.position[1]))
+	state.yaw=float(arrival.orientation)
+	for trigger:Dictionary in StoryCatalog.triggers(state.place):
+		if trigger.get("arrivee",false):state.flags[StoryDirector.runner_flag(str(trigger.recit))]=true
+	ChapterCards.mark_seen(state.flags)
+	var place:=Place.create(state)
+	add_child_autofree(place)
+	place.story.set_process(false)
+	place.story.set_physics_process(false)
+	place.player.set_physics_process(false)
+	(place.get_node("Rencontres") as EncounterField).set_physics_process(false)
+	await wait_physics_frames(3)
+	place.story.runner=StoryRunner.new(place.story.catalog.scene("ch9_09_aveu"),state.flags)
+	place.story.cast.refresh()
+	for member:Dictionary in place.story.cast.members:
+		if not member.body.visible:continue
+		for follower:Dictionary in place.followers.followers:
+			if not follower.body.visible:continue
+			var gap:Vector3=member.body.global_position-follower.body.global_position
+			assert_gt(Vector2(gap.x,gap.z).length(),.8,"%s laisse sa place à %s"%[member.who,follower.id])
+	place.free()
+	HeroNames.flags=flags

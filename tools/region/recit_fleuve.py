@@ -36,7 +36,7 @@ TRIGGERS = {
 ACTORS = {
     "etonde_aveu": ("salines", "etonde_aveu", [65, 26.8], 128.7, {}),
     "ndjock_aveu": ("salines", "ndjock_aveu", [66.4, 31], 52.6, {}),
-    "pecheur_aveu": ("salines", "pecheur_aveu", [61.5, 31], -30.0, {}),
+    "pecheur_aveu": ("salines", "pecheur_aveu", [61, 26.8], -128.7, {}),
     "pecheur_assaut": ("peage_pointe", "pecheur_assaut", [88, 14.4], 121.6, {}),
 }
 SOIR, NUIT, SERMENT = "ch9.etape=soir", "ch9.etape=nuit", "ch9.etape=serment"
