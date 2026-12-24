@@ -14,7 +14,7 @@
     {"id": "ayissi", "position": [-7.4, 11], "rayon": 1.4, "recit": "ch10_q_parole_ayissi", "verbe": "PARLER", "pnj": "ayissi", "orientation_deg": 90, "si": "ch10.etape=nuit & hautes_terres.lettres & !seconde_trahison_dejouee"},
     {"id": "tour", "position": [-11.6, -2.7], "rayon": 1.6, "recit": "ch10_q_tour", "verbe": "VOILE", "si": "ch10.etape=nuit & peur.hautes_terres.soupcon & deblocage.voie.voile & !hautes_terres.lettres"},
     {"id": "frere", "position": [6.4, -14.4], "rayon": 2.0, "recit": "ch10_q_frere", "verbe": "PARLER", "pnj": "frere_tamo", "orientation_deg": -60, "si": "ch10.etape=nuit & tamo.compagnon & !recit.ch10_q_frere"},
-    {"id": "depart", "position": [-21.6, 4], "recit": "ch10_08_depart", "verbe": "PARTIR", "si": "ch10.etape=nuit & recit.ch10_08_jurer", "rayon": 2.0},
+    {"id": "depart", "position": [-0.4, -20], "recit": "ch10_08_depart", "verbe": "PARTIR", "si": "ch10.etape=nuit & recit.ch10_08_jurer", "rayon": 2.0},
     {"id": "serment_mvondo", "position": [-5, 2], "rayon": 1.4, "recit": "ch10_12_serment", "verbe": "PARLER", "pnj": "mvondo", "orientation_deg": 90, "si": "ch10.etape=aube & !seconde_trahison_dejouee"},
     {"id": "serment_ayissi", "position": [-5, 2], "rayon": 1.4, "recit": "ch10_12_serment", "verbe": "PARLER", "pnj": "ayissi", "orientation_deg": 90, "si": "ch10.etape=aube & seconde_trahison_dejouee"},
     {"id": "tribut", "position": [102, 33], "recit": "ch10_03_tribut", "si": "ch10.etape=vallee", "auto": true, "rayon": 5.0},
