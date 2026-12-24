@@ -2211,3 +2211,6 @@ Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue
 
 
 **Deuxième passe campagne (24/12)** : `e3d1de55` corrige le chargement régional dans l’éditeur, `b506ac13` remplace les abris génériques de la mine par les pièces des Collines et recuit sa lumière, `8ce01d7d` donne un corps et des plans rapprochés à Yandé lors de la rencontre et après Bakary. Prises natives avant/après relues ; 30 tests / 24 941 assertions réussis et chapitre 7 fonctionnel complet réussi, sauvegarde relue. Cuisson avec avertissements Metal, prises avec avertissements de ressources : limites conservées dans le journal QA. La CI récente signale deux anciens bots à leur limite de temps (9 et 11), diagnostic en cours, aucun succès global anticipé. Films locaux 9–14 en production sur code figé `39325383`.
+
+
+**Délais QA (24/12)** : anciens chapitres 9 et 11 rejoués avec succès, 1528,37/808,87 s simulées ; seules leurs marges passent à 1800/1000 s, aucune attente retirée. Le film régional 9 coupait à 6000 s : contrôle temporisé réussi jusqu’à 6066 s avec limite explicite 6600. Le rapport d’un film interrompu indique désormais correctement `terminee=false`. 10 tests / 44 assertions GUT et 3 tests Python réussis. Le film natif incomplet reste invalide ; nouveau rendu et CI complète à suivre.
