@@ -37,7 +37,7 @@ if __name__ == "__main__":
     steps[6] = camp_leg([stop(92, -74, 8)], travel=False)
     write("data/bot/chapitre13_region.json", {"_doc": DOC + "le chapitre 13, camp et jardins du fleuve en régions.", "expect_flags": OLD["chapitre13"]["expect_flags"], "timeout_s": 1800.0, "etapes": steps})
     steps = [dict(e) for e in OLD["chapitre14"]["etapes"]]
-    steps[0] = {**camp_leg([stop(92, -73, 2)], [], [0]), "armee": steps[0]["armee"]}
+    steps[0] = {**camp_leg([[86, -76], [80, -75], [77, -74.6], stop(77, -72.6, 2)], ["conseil"], [0]), "armee": steps[0]["armee"]}
     for i, at in ((1, (0, 112)), (2, (-42, 53)), (3, (92, -12.4)), (4, (0, -66))):
         steps[i] = {**steps[i], "place": PLACE, "waypoints": [stop(*at, 3)]}
     write("data/bot/chapitre14_region.json", {"_doc": DOC + "le siège : conseil au camp, plaine, brèche, porte du fleuve, jonction dans la cour.", "expect_flags": OLD["chapitre14"]["expect_flags"], "timeout_s": 2400.0, "etapes": steps})

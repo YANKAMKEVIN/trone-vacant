@@ -30,6 +30,25 @@ static func rebase(journey: BotJourney, id: String, entry: Dictionary) -> Array[
 		changes.append({"parcours": id, "cle": key, "entree": entry.get(key, 0),
 			"reference_debug": reference.get(key, 0), "gain_attendu": int(parts[1]) - int(reference.get(key, 0)),
 			"attendu_continu": expected})
+	if id == "chapitre13_region": changes.append_array(_brothers(journey, entry))
+	return changes
+
+
+## Le départ debug suppose deux loyautés qui ne sont pas celles d'une vraie partie.
+## Vérifier la décision écrite par le récit sans changer la loyauté ou supprimer l'attente.
+static func _brothers(journey: BotJourney, entry: Dictionary) -> Array[Dictionary]:
+	var changes: Array[Dictionary] = []
+	for step: Dictionary in StoryCatalog.shared().scene("ch13_06_freres").steps:
+		if step.get("evenement", "") != "choix_frere": continue
+		var key := str(step.drapeau)
+		var province := ProvinceAllegiance.load_province(str(step.province))
+		var expected := key + "=" + province.brother_choice(entry, str(step.proche))
+		for i in journey.expect_flags.size():
+			if not journey.expect_flags[i].begins_with(key + "=") or journey.expect_flags[i] == expected: continue
+			changes.append({"parcours": "chapitre13_region", "cle": key,
+				"reference_debug": journey.expect_flags[i], "attendu_continu": expected,
+				"loyaute_entree": province.close_value(entry, str(step.proche))})
+			journey.expect_flags[i] = expected
 	return changes
 
 

@@ -46,3 +46,20 @@ func test_resume_does_not_infer_a_debug_start_from_the_bot() -> void:
 	assert_eq(options.bot, "chapitre5_region")
 	assert_eq(options.debug_start, "", "la vraie sauvegarde doit être ouverte sans reset")
 	assert_eq(options.unknown, [] as Array[String], "les options QA ne polluent pas le lancement du jeu")
+
+
+func test_brothers_follow_the_saved_loyalty_without_becoming_optional_assertions() -> void:
+	var flags := {"allegeance.koffi": 3, "allegeance.yao": -25}
+	var before := flags.duplicate(true)
+	var journey := BotJourney.load_journey("chapitre13_region")
+	var changes: Array[Dictionary] = BOT.rebase(journey, "chapitre13_region", flags)
+	assert_eq(flags, before)
+	assert_has(journey.expect_flags, "ch13.koffi=ecart")
+	assert_has(journey.expect_flags, "ch13.yao=essomba")
+	assert_has(journey.expect_flags, "chapitre13.fini")
+	assert_eq(changes.size(), 2)
+	assert_false(StoryScene.holds("ch13.yao=essomba", {"ch13.yao": "rejoint"}), "une mauvaise branche reste un échec")
+	var loyal := BotJourney.load_journey("chapitre13_region")
+	BOT.rebase(loyal, "chapitre13_region", {"allegeance.koffi": 40, "allegeance.yao": 0})
+	assert_has(loyal.expect_flags, "ch13.koffi=rejoint")
+	assert_has(loyal.expect_flags, "ch13.yao=ecart")
