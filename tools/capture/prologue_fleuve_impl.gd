@@ -4,6 +4,7 @@ extends RefCounted
 func run(tree: SceneTree) -> void:
 	Engine.set_meta("qa", true)
 	I18n.set_language("fr")
+	Graphics.setup("haut")
 	Saves.open("qa_capture_fleuve")
 	var state := Boot.debug_state("prologue")
 	state.place = "foret_fleuve"
@@ -17,7 +18,7 @@ func run(tree: SceneTree) -> void:
 	tree.root.add_child(place)
 	place.story.set_process(false)
 	place.story.set_physics_process(false)
-	for frame in 5: await tree.physics_frame
+	for frame in 12: await tree.process_frame
 	place.player.set_physics_process(false)
 	place.story.title.hide_now()
 	place.story.subtitle.hide_now()
@@ -43,7 +44,8 @@ func run(tree: SceneTree) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var file := FileAccess.open(folder.path_join("performance.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify({"etat_construit": true, "audio": "Dummy", "cadence_fixe": 24,
-		"vitesse": 1, "prises": takes, "selection": "fleuve"}, "  "))
+		"vitesse": 1, "prises": takes, "selection": "fleuve", "graphismes": Graphics.tier,
+		"comparaison": "placement du fromager"}, "  "))
 	place.queue_free()
 	await tree.process_frame
 	tree.quit()

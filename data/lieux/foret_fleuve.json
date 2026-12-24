@@ -35,7 +35,7 @@
     },
     {
       "position": [
-        -3.1,
+        -1.6,
         2.0,
         -13.0
       ],
@@ -287,7 +287,7 @@
       "id": "torche_2",
       "model": "res://assets/decor/prologue/torche.glb",
       "position": [
-        -3.1,
+        -1.6,
         0.0,
         -13.0
       ],
