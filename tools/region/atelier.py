@@ -56,6 +56,21 @@ def carve(h, routes, paliers, spans=(), soft=4.5):
     return h, kind
 
 
+def quays(kind_, routes, long=8.0, lift=.05):
+    """Tronçons d'un quai le long de ses routes : le relief porte le héros, les planches le cachent."""
+    out = []
+    for name, (_, pts) in routes.items():
+        c = curve(pts)
+        far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(c[:, :2], axis=0).T))])
+        count = max(1, round(far[-1] / (long - .15)))
+        for i in range(count):
+            s = far[-1] * (i + .5) / count
+            k = int(np.searchsorted(far, s))
+            a, b = c[max(k - 7, 0)], c[min(k + 7, len(c) - 1)]
+            out.append(piece(f"quai_{name}_{i}", kind_, c[k][0], c[k][1], long, math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0])), c[k][2] + lift, absolu=True))
+    return out
+
+
 def slopes(h, kind, cliff=.75):
     gy, gx = np.gradient(h)
     slope = np.hypot(gx, gy)
@@ -74,7 +89,7 @@ def scatter(kinds, kind, slope, solid, seed=8, wet=True):
     """Semis (`semis_region`) et collisions : kinds = [dict(piece, nombre, mini, portee, taille, vue, …)].
 
     mini et portee : distance au chemin où la pièce commence, et sur laquelle elle se raréfie ; loin : distance de la version légère ;
-    corps : (rayon, hauteur) d'une collision ; pente : pente maximale ; roche : aussi sur la roche ; grappe : autour des semis de ce nom."""
+    corps : (rayon, hauteur) d'une collision ; zone : masque des cases permises ; niveau : hauteur imposée (ce qui flotte) ; pente : pente maximale ; roche : aussi sur la roche ; grappe : autour des semis de ce nom."""
     away, bed = distance_transform_edt(kind != CHEMIN), distance_transform_edt(kind != LIT)
     rng, sows, blocs, spots = np.random.default_rng(seed), [], [], {}
     taken = []
@@ -96,6 +111,8 @@ def scatter(kinds, kind, slope, solid, seed=8, wet=True):
             d = away[j, i]
             if d < k["mini"] + r or rng.random() > math.exp(-(d - k["mini"]) / k["portee"]) or (wet and bed[j, i] < 1 + r) or slope[j, i] > k.get("pente", .55):
                 continue
+            if "zone" in k and not k["zone"][j, i]:
+                continue
             if any((x - a) ** 2 + (z - b) ** 2 < (c + r) ** 2 for a, b, c in solid) or body and any((x - a) ** 2 + (z - b) ** 2 < (c + r + k.get("ecart", 0)) ** 2 for a, b, c in taken):
                 continue
             yaw = rng.uniform(0, 360)
@@ -104,7 +121,7 @@ def scatter(kinds, kind, slope, solid, seed=8, wet=True):
                 taken.append((x, z, r))
                 blocs.append(hidden(f"{k['piece']}_{len(points)}", x, z, r * 1.7, r * 1.7, body[1] * size, yaw))
         spots[k["piece"]] = points
-        sows.append({"piece": k["piece"], "portee": k["vue"], "points": points, **({} if k.get("ombre", True) else {"ombre": False}),
+        sows.append({"piece": k["piece"], "portee": k["vue"], "points": points, **({} if k.get("ombre", True) else {"ombre": False}), **({"niveau": k["niveau"]} if "niveau" in k else {}),
                      **({"loin": k["loin"], "case": k.get("case", 24)} if "loin" in k else {})})
     return sows, blocs
 

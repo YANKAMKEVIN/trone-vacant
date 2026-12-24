@@ -51,7 +51,7 @@ ACTORS = {
 }
 CROWD = {
     "apprenti": ("apprenti", "mineur", [-4.6, 27.6], 60, "ch7.etape=descente"),
-    "garde_bile": ("garde", "lancier_casque", [-0.2, 27.4], -10, "ch7.etape=descente"),
+    "garde_bile": ("garde_lance", "lancier_casque", [-0.2, 27.4], -10, "ch7.etape=descente"),
     "doyen_place": ("tchakounte", "tchakounte", [4.4, 27.0], -40, "ch7.etape=descente"),
     "doyen_nuit": ("tchakounte", "tchakounte", [-4.4, -9.8], 0, "ch7.etape=nuit"),
     "abena_nuit": ("abena", "abena", [4.4, -9.8], 0, "ch7.etape=nuit"),
@@ -64,7 +64,7 @@ CROWD = {
 WEST, EAST, NORTH = (-90, -90), (90, 90), (0, 180)
 FIGHTS = {
     "hyenes_1": ("piste_scories", [28, 116], *NORTH), "hyenes_2": ("piste_scories", [-21.4, 87], *NORTH),
-    "gardes_mines": ("mines_pente", PIT(.2), 60, 120), "lezards_1": ("mines_pente", moved(PIT(.52), 2, 0), 170, 10), "lezards_2": ("mines_pente", moved(PIT(.8), 2, -1.8), -100, -80), "mineurs": ("mines_pente", [CX, CZ + 1], -90, -90),
+    "gardes_mines": ("mines_pente", moved(PIT(.2), 0, 1.4), 60, 120), "lezards_1": ("mines_pente", moved(PIT(.52), 2, 0), 170, 10), "lezards_2": ("mines_pente", moved(PIT(.8), 2, -1.8), -100, -80), "mineurs": ("mines_pente", [CX, CZ + 1], -90, -90),
     "crete_1": ("crete_paratonnerres", [-73.4, -15], *NORTH), "crete_2": ("crete_paratonnerres", [-94, -35], *WEST), "crete_retour": ("crete_paratonnerres", [-117, -13], 90, 90),
     "convoi": ("grand_fourneau", [0, -82], *NORTH), "assaut_1": ("grand_fourneau", [0, -82], *NORTH), "assaut_2": ("grand_fourneau", [0, -82], *NORTH), "garnison": ("grand_fourneau", [0, -92], *NORTH),
 }

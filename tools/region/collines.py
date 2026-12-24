@@ -22,15 +22,18 @@ PLACE = "collines_region"
 CX, CZ, RIM, DEEP, HIGH, LOW = decor.FOSSE
 
 
-def spiral(turns=1.2, first=195.0, n=22):
+TURNS = 1.0
+
+
+def spiral(turns=TURNS, first=195.0, n=22):
     """La route de la fosse : du bord ouest au fond, en tournant dans le sens des aiguilles."""
     out = []
     for i in range(n + 1):
         t = i / n
         a = math.radians(first + 360 * turns * t)
-        r = RIM - 4 + (DEEP - 4 - RIM + 4) * t
+        r = RIM - 4 + (DEEP + 3.5 - RIM + 4) * t
         out.append((round(CX + r * math.cos(a), 1), round(CZ + r * math.sin(a), 1), round(HIGH + (LOW - HIGH) * min(1, t * 1.04), 2)))
-    return out
+    return out + [(CX - 10, CZ - 2.5, LOW)]
 
 
 SPIRALE = spiral()
@@ -61,7 +64,7 @@ def bench(t, size):
 # Paliers plats : centre, rayon, hauteur. Tout combat et toute scène se tient sur un palier.
 PALIERS = {
     "arrivee": (0, 141, 6, 24), "hyenes_1": (28, 116, 6.5, 19.2), "hyenes_2": (-20, 84, 6.5, 11.6), "sombe": (0, 4, 33, 6), "bord": (64, 2, 6, 5.6),
-    "gardes_mines": bench(.2, 5.5), "lezards_1": bench(.52, 5.0), "lezards_2": bench(.8, 4.4), "fond": (CX, CZ, DEEP - 1.5, LOW),
+    "gardes_mines": bench(.2, 5.5), "lezards_1": bench(.52, 5.0), "lezards_2": bench(.8, 4.4), "fond": (CX, CZ, DEEP - 2.5, LOW),
     "crete_1": (-70, -13, 5.2, 18.2), "crete_2": (-94, -35, 6.5, 29.6), "sommet": (-117, -13, 7.5, 34), "cour": (0, -88, 18, 13), "belvedere": (-112, 34, 6, 29.5), "haldes": (66, 86, 6, 13.8),
 }
 PONT = (23, -62, 16.0, 11.62)
@@ -101,8 +104,8 @@ def relief():
     q = np.hypot(X - CX, Z - CZ)
     turn = (np.degrees(np.arctan2(Z - CZ, X - CX)) - 195) % 360 / 360
     t = np.clip((RIM - 4 - q) / (RIM - DEEP), 0, 1)
-    level = np.floor(t * 1.2 - turn + 1.0) + turn - 1.0 + .0
-    floor_ = HIGH + (LOW - HIGH) * np.clip(level / 1.2 + .1, 0, 1)
+    level = np.floor(t * TURNS - turn + 1.0) + turn - 1.0 + .0
+    floor_ = HIGH + (LOW - HIGH) * np.clip(level / TURNS + .1, 0, 1)
     h = np.where(q < RIM + 8, h * step(RIM - 2, RIM + 8, q) + HIGH * (1 - step(RIM - 2, RIM + 8, q)), h)
     h = np.where(q < RIM, np.minimum(h, floor_), h)
     # Tranchée de la coulée.
