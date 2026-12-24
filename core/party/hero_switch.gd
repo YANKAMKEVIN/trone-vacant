@@ -1,6 +1,7 @@
 class_name HeroSwitch
 extends RefCounted
-## Le héros joué : Kamé, ou Sika dans ses chapitres (dossier 02). Logique pure, sans écran.
+## Le héros joué : Kamé, ou Sika dans ses chapitres et le bref passage d’Alma aux Veilleuses.
+## Logique pure, sans écran ; le nom temporaire du prologue relève de HeroNames.
 ##
 ## L'histoire choisit le héros par un drapeau ([constant FLAG] = "sika") ; la partie suit :
 ## l'équipe du héros qu'on quitte (compagnons, sac, Cauris) est rangée dans
