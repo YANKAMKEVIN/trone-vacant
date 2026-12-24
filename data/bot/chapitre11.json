@@ -23,7 +23,7 @@
     "combat.grenier_chacals",
     "combat.abri_chacals"
   ],
-  "timeout_s": 800.0,
+  "timeout_s": 1000.0,
   "etapes": [
     {
       "place": "rive_est",
