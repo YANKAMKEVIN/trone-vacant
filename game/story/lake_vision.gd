@@ -117,6 +117,11 @@ func seek(at: float) -> void:
 		camera.position = Vector3(-0.9, 1.45, 1.1).lerp(Vector3(-0.75, 1.45, 0.9), smoothstep(9.5, 11.7, time))
 		camera.look_at(Vector3(0, 1.3, z))
 		camera.fov = 38
+	var face := FaceLife.of(set_.figure)
+	if face != null:
+		face.feel("tendresse", 0.45)
+		face.talking = time >= 9.6 and time < 11.6
+		face.look(camera.global_position if time >= 9.5 else Vector3.INF)
 	cover.modulate.a = 1.0 - smoothstep(0, 0.75, time) if time < 1.0 else smoothstep(11.7, DURATION, time)
 	whisper.modulate.a = smoothstep(9.6, 10.4, time) * (1.0 - smoothstep(11.6, DURATION, time))
 

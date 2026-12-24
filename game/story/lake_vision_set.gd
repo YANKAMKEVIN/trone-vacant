@@ -153,7 +153,7 @@ static func _key(figure: CharacterModel) -> Node3D:
 	holder.add_child(root)
 	var frame := CharacterOutfit._relative(figure.skeleton, figure) * figure.skeleton.get_bone_global_rest(neck)
 	# Repère réel du cou, puis poitrine : ne jamais supposer une taille de corps adulte.
-	var chest := frame.origin + Vector3(0, -0.20, -0.09)
+	var chest := frame.origin + Vector3(0, -0.07, -0.23)
 	root.transform = frame.affine_inverse() * Transform3D(Basis().scaled(Vector3.ONE * 0.55), chest)
 	return root
 

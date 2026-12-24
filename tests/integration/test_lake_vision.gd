@@ -47,8 +47,8 @@ func test_the_dream_uses_the_adult_figure_and_skip_restores_the_original_viewpor
 	var figure := vision.set_.figure as CharacterModel
 	var neck := PerformanceReach.point(figure.skeleton, DialoguePose.bone_of(figure.skeleton, "Neck"))
 	var pendant := (vision.set_.key as Node3D).global_position
-	assert_gt(neck.y - pendant.y, 0.12, "le pendentif reste sur la poitrine, jamais devant la bouche")
-	assert_lt(neck.y - pendant.y, 0.32)
+	assert_gt(neck.y - pendant.y, 0.04, "le pendentif reste sur la poitrine, jamais devant la bouche")
+	assert_lt(neck.y - pendant.y, 0.16)
 	await wait_process_frames(4)
 	vision.seek(8.7)
 	await wait_process_frames(3)
