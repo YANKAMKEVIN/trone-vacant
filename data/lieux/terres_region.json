@@ -1707,11 +1707,11 @@
    "id": "case_fort_1",
    "type": "case_pierre",
    "position": [
-    -92.5,
+    -98,
     0.0,
-    -70.5
+    -66
    ],
-   "yaw_deg": 112.4,
+   "yaw_deg": 119.7,
    "taille": [
     4.6,
     4.6,

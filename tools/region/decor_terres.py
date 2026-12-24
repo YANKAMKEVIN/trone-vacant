@@ -50,7 +50,7 @@ def placed():
     out += [piece("bergerie_0", "bergerie", 110.5, -44, 8.4, -35), piece("bergerie_1", "bergerie", 87.5, -21.5, 8.4, 40), piece("bergerie_2", "bergerie", 81, -36, 8.0, 95)]
     out += fold("enclos_e", 113, -30, 8, 8, 10, 3) + fold("enclos_o", 97, -17, 8, 8, -10, 0) + [piece("jarres_b", "jarres_terres", 101, -46.5, 2.6, 10), piece("metier_b", "metier_laine", 86.5, -29.5, 4.2, 90)]
     # Le fort du col.
-    out += [piece("porte_fort", "porte_fort", -93, -59.5, 9.4, 143), piece("case_fort_0", "case_pierre", -76, -65.5, 5.0, toward(-76, -65.5, -84, -74)), piece("case_fort_1", "case_pierre", -92.5, -70.5, 4.6, toward(-92.5, -70.5, -84, -74)), piece("jarres_f", "jarres_terres", -74, -72.5, 2.6, -90)]
+    out += [piece("porte_fort", "porte_fort", -93, -59.5, 9.4, 143), piece("case_fort_0", "case_pierre", -76, -65.5, 5.0, toward(-76, -65.5, -84, -74)), piece("case_fort_1", "case_pierre", -98, -66, 4.6, toward(-98, -66, -84, -74)), piece("jarres_f", "jarres_terres", -74, -72.5, 2.6, -90)]
     for i, (x, z, yaw) in enumerate([(-101, -66, -73), (-84.5, -54.6, 2), (-75, -57.5, 36), (-69, -65, 69), (-102, -75.5, -105)]):
         out.append(piece(f"rempart_{i}", "grande_enceinte", x, z, 10, yaw))
     out += [piece(f"mat_{i}", "mat_laine", x, z, 1.0, yaw) for i, (x, z, yaw) in enumerate([(-6.5, 19, 20), (6.5, 19, -10), (-12.5, 8.6, 60), (12.5, -2, 30), (-5.5, -11, 0), (4.6, 40, 15), (-4.6, 40, 40), (-37, 8, 0), (-67, 7.4, 20), (102, 44, 50), (104, -41, 10), (-9, -73, 0), (10, -72, 40), (-100.5, -47.5, 30),
