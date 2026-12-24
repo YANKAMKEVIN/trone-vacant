@@ -22,6 +22,8 @@ Fenêtre et son autorisés si nécessaires par Kevin lors de cette reprise ; ren
 
 Suite du 25/12 : pardon d’Aya et Alma cadré face à face, double suiveur supprimé immédiatement ; orientations des interlocuteurs et espacement du pêcheur/Nafi corrigés. Les poses limitées à un récit sont maintenant respectées aussi en 2D ; parcours 2D 4/9/12 réussis. Six combats adultes de la nef orientés dans sa longueur ; comparaisons natives relues, nouveaux films complets et rejeux des fins en production. Régression élargie 45 tests / 268 assertions avant les deux derniers correctifs, puis placement 2 tests / 33 assertions et lieu 2D 9 tests / 29 assertions réussis. Détails et limites dans le dossier QA. Objectif artistique 18/20 toujours ouvert.
 
+Retour de Sékou, Éla et Boué au chapitre 13 : corps présents dès leurs répliques et plans dédiés. Sékou cadré aussi dans les deux couronnements, sans l’ajouter à l’exil. Régression commune 63 tests / 518 assertions réussis ; chapitre 13 et trois fins rejoués avec succès. Nouveau film complet du 12 revu par douze vues, celui du 13 en revue. Passe artistique des geôles en cours (matières et lumière), non encore validée.
+
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 
 Plan en six lots (vers 19/20) enchaînés sans crédit à la demande de Kevin ; méthode et fichiers dans `docs/tech/region.md`.
