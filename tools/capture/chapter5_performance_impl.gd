@@ -33,6 +33,10 @@ func run(target: SceneTree) -> void:
 		var start := Engine.get_process_frames()
 		await ScenePerformance.play(place.story, pair[1])
 		timeline.append({"prise": pair[1], "image_debut": start, "image_fin": Engine.get_process_frames()})
+		if pair[1] == "retrouvailles_issa":
+			start = Engine.get_process_frames()
+			await LakeVision.play(place.story, "lac_du_lien")
+			timeline.append({"prise": "lac_du_lien", "image_debut": start, "image_fin": Engine.get_process_frames()})
 		place.queue_free()
 		await tree.process_frame
 		await tree.process_frame

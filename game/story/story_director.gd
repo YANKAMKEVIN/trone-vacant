@@ -190,6 +190,18 @@ func resume() -> void:
 		_next()
 
 
+## Une vision montre la didascalie suivante. Le runner la consigne dans l'historique, sans
+## l'afficher une deuxième fois sur le village. La 2D et les mouvements réduits la lisent normalement.
+func resume_visualized() -> void:
+	if not _waiting_event or runner == null:
+		return
+	_waiting_event = false
+	var step := runner.advance()
+	if StoryScene.kind_of(step) == "dit" and StageDirection.covers(str(step.get("texte", ""))):
+		step = runner.advance()
+	_present(step)
+
+
 ## Reprend la scène à la prochaine image, après un point de reprise (utilisé par [StoryEventRouter]).
 func resume_later() -> void:
 	runner.checkpoint_after_event()

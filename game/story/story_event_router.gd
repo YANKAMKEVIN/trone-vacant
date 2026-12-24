@@ -21,6 +21,12 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		await ScenePerformance.play(d, str(step.get("id", "")))
 		d.resume()
 		return
+	if event == "vision3d":
+		if await LakeVision.play(d, str(step.get("id", ""))):
+			d.resume_visualized()
+		else:
+			d.resume()
+		return
 	if event == "son":
 		SoundCues.play(str(step.get("id", "")))
 		d.resume_later()

@@ -138,6 +138,10 @@
       "duree": 2.5
     },
     {
+      "evenement": "vision3d",
+      "id": "lac_du_lien"
+    },
+    {
       "dit": "kame",
       "texte": "(Une fille marche sur l'eau d'un lac de brume. Elle se retourne. Elle a sa moitié de clé au cou, et elle l'appelle par un nom qu'il a oublié.)",
       "humeur": "surprise"

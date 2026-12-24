@@ -22,6 +22,7 @@ var _pending: Dictionary = {}
 var _lines: int = 0
 var _opening_frame: String = ""
 var _performance_frame: String = ""
+var _vision_frame: String = ""
 var _capturing: bool = false
 
 
@@ -97,6 +98,13 @@ func _poll(boot: Node) -> void:
 			_opening_frame = key
 			_shot("ouverture_%d_%s" % [opening._shot, "milieu" if half else "debut"])
 	var story: StoryDirector = place.story
+	var vision := _tree.root.get_node_or_null("VisionDuLac") as LakeVision
+	if vision != null and not vision.restored:
+		var mid := (float(LakeVision.BEATS[vision.beat]) + float(LakeVision.BEATS[vision.beat + 1])) * 0.5
+		var key := "%s_%d" % [vision.get_instance_id(), vision.beat]
+		if vision.time >= mid and key != _vision_frame:
+			_vision_frame = key
+			_shot("vision_lac_%d" % vision.beat)
 	var performance := place.get_node_or_null("Interpretation") as ScenePerformance
 	if performance != null and performance.playing and performance.beat >= 0:
 		var shot: Dictionary = performance.spec.plans[performance.beat]
@@ -245,7 +253,7 @@ func _shot(tag: String) -> void:
 	_capturing = true
 	var img: Image = await _render_image()
 	var black := _is_black(img)
-	if not black or tag.begins_with("dlg_") or tag.begins_with("jeu_"):
+	if not black or tag.begins_with("dlg_") or tag.begins_with("jeu_") or tag.begins_with("vision_"):
 		img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
 		_n += 1
 		if black:
