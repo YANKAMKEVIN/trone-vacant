@@ -34,10 +34,10 @@ TRIGGERS = {
     "digue": ("vannes", "arrivee", [107, 47.6], {**AUTO, "rayon": 5.0}), "glyphes": ("vannes", "glyphes", [102, 112.4], {"rayon": 3.0}),
 }
 ACTORS = {
-    "etonde_aveu": ("salines", "etonde_aveu", [65, 26.8], 20, {}),
-    "ndjock_aveu": ("salines", "ndjock_aveu", [69.5, 30.5], -110, {}),
-    "pecheur_aveu": ("salines", "pecheur_aveu", [63.4, 28.5], 65, {}),
-    "pecheur_assaut": ("peage_pointe", "pecheur_assaut", [88, 14.4], -90, {}),
+    "etonde_aveu": ("salines", "etonde_aveu", [65, 26.8], 128.7, {}),
+    "ndjock_aveu": ("salines", "ndjock_aveu", [66.4, 31], 52.6, {}),
+    "pecheur_aveu": ("salines", "pecheur_aveu", [61.5, 31], -30.0, {}),
+    "pecheur_assaut": ("peage_pointe", "pecheur_assaut", [88, 14.4], 121.6, {}),
 }
 SOIR, NUIT, SERMENT = "ch9.etape=soir", "ch9.etape=nuit", "ch9.etape=serment"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide. Ils ont leur tenue ici.

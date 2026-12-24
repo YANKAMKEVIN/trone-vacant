@@ -59,7 +59,7 @@
         -1,
         15.6
       ],
-      "orientation_deg": 20,
+      "orientation_deg": -160.3,
       "pendant": "ch9_09_aveu"
     },
     {
@@ -70,7 +70,7 @@
         3.5,
         19.3
       ],
-      "orientation_deg": -110,
+      "orientation_deg": 75.6,
       "pendant": "ch9_09_aveu"
     },
     {
@@ -81,7 +81,7 @@
         -2.6,
         17.3
       ],
-      "orientation_deg": 65,
+      "orientation_deg": -112.9,
       "pendant": "ch9_09_aveu"
     }
   ]
