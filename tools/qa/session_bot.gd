@@ -8,6 +8,33 @@ var reading: Dictionary = {}
 var presenter: StoryDirector
 var events: Array[Dictionary] = []
 var page := ""
+var adjustments: Array[Dictionary] = []
+
+
+## Une égalité d'allégeance du départ debug encode un gain précis, pas les choix antérieurs.
+## Garder ce gain sans réinitialiser la relation accumulée dans la vraie sauvegarde.
+static func rebase(journey: BotJourney, id: String, entry: Dictionary) -> Array[Dictionary]:
+	var reference: Dictionary = DataFile.load_dict("res://data/debug_start/%s.json" % id).get("flags", {})
+	var changes: Array[Dictionary] = []
+	for i in journey.expect_flags.size():
+		var parts := journey.expect_flags[i].split("=")
+		if parts.size() != 2 or not parts[0].begins_with("allegeance.") or not parts[1].is_valid_int(): continue
+		var key := str(parts[0])
+		var delta := int(entry.get(key, 0)) - int(reference.get(key, 0))
+		if delta == 0: continue
+		var expected := int(parts[1]) + delta
+		journey.expect_flags[i] = key + "=" + str(expected)
+		changes.append({"parcours": id, "cle": key, "entree": entry.get(key, 0),
+			"reference_debug": reference.get(key, 0), "gain_attendu": int(parts[1]) - int(reference.get(key, 0)),
+			"attendu_continu": expected})
+	return changes
+
+
+static func resume_problem(slot: String, debug_start: bool) -> String:
+	if slot.is_empty(): return ""
+	if not slot.begins_with("qa_session_") or not slot.is_valid_identifier():
+		return "La reprise est réservée à un emplacement qa_session_"
+	return "Ne pas réinitialiser un départ debug pendant une reprise" if debug_start else ""
 
 
 func _physics_process(delta: float) -> void:

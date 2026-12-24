@@ -14,6 +14,7 @@ var chain: bool
 var phases: Array[Dictionary] = []
 var following: Array[String] = []
 var route_id := ""
+var resume := ""
 
 
 func _added(node: Node) -> void:
@@ -26,6 +27,8 @@ func _added(node: Node) -> void:
 		driver = SESSION_BOT.new()
 		driver.name = "SessionQA"
 		driver.journey = node.journey
+		if not resume.is_empty():
+			driver.set("adjustments", SESSION_BOT.rebase(driver.journey, route_id, node.place.state.flags))
 		driver.route = node.route
 		driver.place = node.place
 		driver.journey.timeout_s = limit
@@ -45,7 +48,17 @@ func run(target: SceneTree) -> void:
 		if arg.begins_with("--suite="):
 			for id in arg.get_slice("=", 1).split(",", false): following.append(id)
 		if arg.begins_with("--bot="): route_id = arg.get_slice("=", 1)
+		if arg.begins_with("--reprendre="): resume = arg.get_slice("=", 1)
 		if arg.begins_with("--langue="): I18n.set_language(arg.get_slice("=", 1))
+	var problem: String = SESSION_BOT.resume_problem(resume, Array(OS.get_cmdline_user_args()).any(
+		func(arg: String) -> bool: return arg.begins_with("--depart=")))
+	if not resume.is_empty() and problem.is_empty():
+		var saved := SaveSystem.new(Saves.slot_path(resume)).read()
+		if saved.is_empty(): problem = "Sauvegarde QA absente ou illisible"
+	if not problem.is_empty():
+		push_error(problem)
+		tree.quit(1)
+		return
 	if not control and DisplayServer.get_name() == "headless":
 		push_error("Le film exige un rendu natif sous Xvfb distant")
 		tree.quit(1)
@@ -65,7 +78,7 @@ func run(target: SceneTree) -> void:
 		layer.queue_free()
 	tree.node_added.connect(_added)
 	boot = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
-	boot.set("slot_override", "qa_session_" + route_id)
+	boot.set("slot_override", resume if not resume.is_empty() else "qa_session_" + route_id)
 	tree.root.add_child(boot)
 	var elapsed := 0.0
 	while elapsed < limit:
@@ -80,6 +93,8 @@ func run(target: SceneTree) -> void:
 				driver.report = {}
 				route_id = following.pop_front()
 				driver.journey = BotJourney.load_journey(route_id)
+				(driver.get("adjustments") as Array).append_array(
+					SESSION_BOT.rebase(driver.journey, route_id, driver.place.state.flags))
 				driver.journey.timeout_s = limit
 				driver.route = driver.journey.current()
 				driver.elapsed = 0.0
@@ -99,7 +114,9 @@ func _save(seconds: float, complete := true) -> void:
 		"essai_humain": false, "pause_photo": false, "cinematiques_passees": false,
 		"audio": "Dummy", "langue": I18n.language(), "vitesse": 1, "vitesse_combat": 1, "cadence_fixe": 24,
 		"intro_incluse": "--depart=prologue" in OS.get_cmdline_user_args(),
-		"depart_direct": true, "evaluation_menus_combat": false, "profilage": false, "controle_headless": control,
+		"depart_direct": resume.is_empty(), "reprise_sauvegarde_qa": resume,
+		"attentes_allegeance": driver.get("adjustments") if driver != null else [],
+		"evaluation_menus_combat": false, "profilage": false, "controle_headless": control,
 		"secondes": seconds, "image_debut": frames,
 		"image_fin": Engine.get_process_frames(), "bot": driver.report if driver != null else {},
 		"reperes": driver.get("events") if driver != null else [],
