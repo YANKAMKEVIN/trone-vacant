@@ -2214,3 +2214,6 @@ Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue
 
 
 **Délais QA (24/12)** : anciens chapitres 9 et 11 rejoués avec succès, 1528,37/808,87 s simulées ; seules leurs marges passent à 1800/1000 s, aucune attente retirée. Le film régional 9 coupait à 6000 s : contrôle temporisé réussi jusqu’à 6066 s avec limite explicite 6600. Le rapport d’un film interrompu indique désormais correctement `terminee=false`. 10 tests / 44 assertions GUT et 3 tests Python réussis. Le film natif incomplet reste invalide ; nouveau rendu et CI complète à suivre.
+
+
+**Colosse et suite (24/12)** : `11550ed1` dégage Bilé en 3D et rend les matières du boss plus lisibles ; `999ec308` conserve la caméra de défense pendant le retrait. 30 tests / 541 assertions sur placement et lumière, puis 28 / 1110 sur les caméras, réussis (recouvrements). Combat construit complet filmé et prise précise du retrait relus, preuves versionnées. Rejeux fonctionnels chapitres 7 et 8 réussis. GUT de la CI `51667500973` réussi sur source antérieure ; les deux anciens délais restent ses seuls échecs connus. Nouvelle CI et nouveau film chapitre 9 lancés. Film 10 terminé et survolé ; locuteur Tamo et végétation masquant une parade à reprendre. Objectif artistique 18/20 toujours ouvert.

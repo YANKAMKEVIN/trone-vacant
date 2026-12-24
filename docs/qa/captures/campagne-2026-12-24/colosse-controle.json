@@ -1,0 +1,46 @@
+{
+  "etat_construit": true,
+  "audio": "Dummy",
+  "audio_ecoute": false,
+  "essai_humain": false,
+  "cadence_fixe": 24,
+  "combat_complet_avant_correctif_retour": {
+    "duree": 378.875,
+    "tours": 62,
+    "resultat": "victoire",
+    "limite": "équipe du départ direct chapitre 7, pas une traversée humaine"
+  },
+  "apres_correctif_retour": {
+    "duree": 16.625,
+    "action_rejouee": "poing_de_fer",
+    "cible": "abena",
+    "degats_appliques": false,
+    "revue_secondes": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ]
+  },
+  "comparaison_menu": {
+    "energie_avant": 0.55,
+    "energie_apres": 1.8,
+    "bile_apres": [
+      4.1,
+      0,
+      -2.5
+    ],
+    "prototype_equivalent_aux_donnees_livrees": true,
+    "position_2d_preservee": true
+  },
+  "limites": [
+    "images de retour issues de deux prises distinctes, sans synchronisation temporelle exacte",
+    "ressources encore signalées à la fermeture de certaines prises natives",
+    "pas de validation téléphone"
+  ]
+}
