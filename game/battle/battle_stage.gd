@@ -62,6 +62,8 @@ func build(battle: Battle, own_world: bool = true) -> void:
 	gaze = BattleGaze.create(self, battle)
 	BattleMotionWarm.prepare(battle, _figures)
 	AuthoredDuel3D.initial(self, battle)
+	if not own_world:
+		BattleFoliage.attach(self, battle)
 ## Effets du combat (le 2D a les siens).
 func _new_fx() -> BattleFx:
 	return BattleFx.new()

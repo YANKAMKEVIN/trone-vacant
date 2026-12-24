@@ -32,8 +32,8 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> voi
 	holder.name = "Habillage"
 	root.add_child(holder)
 	var palette: Dictionary = layout.data.get("palette", {})
-	var material := grass_material(Color(str(palette.get("herbe_pied", GRASS_ROOT))),
-		Color(str(palette.get("herbe_pointe", GRASS_TIP))))
+	var material := grass_material(Color(str(palette.get("herbe_pied", GRASS_ROOT))).srgb_to_linear(),
+		Color(str(palette.get("herbe_pointe", GRASS_TIP))).srgb_to_linear())
 	var tuft := tuft_mesh()
 	holder.add_child(_tall_grass(layout, tuft, material))
 	var meadow := Meadow.build(layout)
@@ -90,6 +90,7 @@ static func _quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vect
 static func grass_material(root_color: Color, tip_color: Color) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = load(GRASS_SHADER)
+	material.set_shader_parameter("specular_value", 0.06)
 	# Le dégradé est dans les sommets ; la teinte du lieu s'y applique par un second matériau.
 	material.set_meta("pied", root_color)
 	material.set_meta("pointe", tip_color)
@@ -120,6 +121,8 @@ static func _multimesh(name: String, mesh: Mesh, transforms: Array[Transform3D])
 	var instance := MultiMeshInstance3D.new()
 	instance.name = name
 	instance.multimesh = multi
+	# Source CPU : le serveur sans rendu ne restitue pas les transformations MultiMesh.
+	instance.set_meta("positions_herbes", transforms.duplicate())
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return instance
 
