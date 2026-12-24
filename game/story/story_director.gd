@@ -245,7 +245,9 @@ func _present(step: Dictionary) -> void:
 			banner.announce_objective(I18n.shown(str(step["objectif"])))
 			_next()
 		"notification":
-			banner.notify(str(step["notification"]), str(step.get("ton", "info")))
+			var text := StoryText.fill(str(step["notification"]), host.state.flags,
+				func(id: String) -> String: return StoryText.person(id, catalog))
+			banner.notify(text, str(step.get("ton", "info")))
 			_next()
 		"cinematique":
 			bars.set_shown(bool(step["cinematique"]))
