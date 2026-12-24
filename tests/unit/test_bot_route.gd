@@ -144,3 +144,14 @@ func test_rest_planned_until_the_bot_has_rested() -> void:
 	assert_eq(route.next_camp(), "reposer")
 	assert_false(route.rest_planned())
 	assert_false(_route([[0, -2]]).rest_planned())
+
+
+func test_fleuve_first_travel_can_finish_on_entering_the_itondo_trigger() -> void:
+	for id in ["chapitre9_region", "chapitre9_region_racheter"]:
+		var route := BotJourney.load_journey(id).current()
+		# Déclencheur automatique centré en (0, 50), rayon 3 : il peut partir avant (0, 49).
+		for i in route.waypoints.size() - 1:
+			route.steer(route.waypoints[i], DT)
+		assert_eq(route.steer(Vector2(0, 52.9), DT).length(), 1.0)
+		assert_true(route.at_end(), "la scène peut voyager dès l’entrée du rayon, sans retour sur la piste")
+		assert_true(route.await_travel)

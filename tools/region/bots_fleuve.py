@@ -27,7 +27,7 @@ OLD = {n: json.load(open(os.path.join(ROOT, f"data/bot/{n}.json"), encoding="utf
 WAKE = [stop(0, 16, 1)]
 TO_BOAT = [[4.4, 14.6], [8.4, 10.4], [17, 11.5]]
 ROUND = [[-4, 13], [-7, 6], [-6, -1.6], [0, -2.4], [6, -1.4], [9, -.5]]  # la place, par l'ouest de la grande perle
-PISTE = walk("piste") + [[0, 49]]
+PISTE = walk("piste")  # finit déjà à [0, 49] : le voyage doit viser le dernier point
 MANGROVE = walk("mangrove")
 SPLIT_R = min(range(len(MANGROVE)), key=lambda i: abs(MANGROVE[i][0] + 60) + abs(MANGROVE[i][1] - 12))
 SPLIT_A = min(range(len(MANGROVE)), key=lambda i: abs(MANGROVE[i][0] + 92) + abs(MANGROVE[i][1] + 4))
