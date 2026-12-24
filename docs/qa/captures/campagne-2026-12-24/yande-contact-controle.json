@@ -1,0 +1,187 @@
+{
+  "etat_construit": true,
+  "audio": "Dummy",
+  "audio_ecoute": false,
+  "essai_humain": false,
+  "cadence_fixe": 24,
+  "duree_secondes": 103.5,
+  "images_extraites_a": 80,
+  "resultats_identiques": true,
+  "resultat": {
+    "bestiaire": {},
+    "decisions": [
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "frapper_baton",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "yande_eclaireuse",
+        "id": "frapper_dagues",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "frapper_perche",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "aile_de_brume",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "yande_eclaireuse",
+        "id": "frapper_dagues",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "remous",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "frapper_baton",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "yande_eclaireuse",
+        "id": "frapper_dagues",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "frapper_perche",
+        "kind": "technique",
+        "targets": [
+          "yande_eclaireuse"
+        ]
+      }
+    ],
+    "difficulte": "normale",
+    "ennemis": [
+      {
+        "id": "yande_eclaireuse",
+        "vaincu": true
+      }
+    ],
+    "entrainement": false,
+    "equipe": [
+      {
+        "id": "sika",
+        "pv": 477,
+        "pv_max": 558
+      },
+      {
+        "id": "ndeye",
+        "pv": 437,
+        "pv_max": 521
+      },
+      {
+        "id": "coumba",
+        "pv": 600,
+        "pv_max": 600
+      }
+    ],
+    "experience": 400,
+    "objets": {
+      "baume": 14,
+      "remede": 4,
+      "sel_de_reveil": 2,
+      "tonique": 2
+    },
+    "progression": [
+      {
+        "apres": 30,
+        "avant": 30,
+        "gain": 400,
+        "id": "sika",
+        "stats": {}
+      },
+      {
+        "apres": 30,
+        "avant": 30,
+        "gain": 400,
+        "id": "ndeye",
+        "stats": {}
+      },
+      {
+        "apres": 30,
+        "avant": 30,
+        "gain": 400,
+        "id": "coumba",
+        "stats": {}
+      }
+    ],
+    "rendus": [
+      "yande_eclaireuse"
+    ],
+    "resultat": "victoire",
+    "sac_utilise": {},
+    "tombes": [],
+    "tours": 13
+  },
+  "avant_source": "2b91211e",
+  "apres_source": "39325383",
+  "revue_contact_secondes": [
+    76,
+    78,
+    80,
+    82,
+    84
+  ],
+  "limite": "Fenêtre du contact examinée ; pas une validation de toutes les attaques du jeu."
+}
