@@ -688,6 +688,9 @@
             ]
           }
         }
+      },
+      "vitesses_marche": {
+        "issa": 1.1
       }
     }
   }

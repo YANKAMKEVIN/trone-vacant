@@ -132,6 +132,8 @@ func _apply(at: float) -> void:
 		var walking := bool(sample.get("marche", false)) and at < float(spec.duree)
 		(actor.model as CharacterModel).play("walk" if walking else "idle")
 		var normal_speed := 1.25 * (actor.model as CharacterModel).height() / 1.74
+		# Allure de la foulée mesurée sur le clip existant, quand elle est connue.
+		normal_speed = maxf(0.1, float(spec.get("vitesses_marche", {}).get(who, normal_speed)))
 		(actor.model as CharacterModel).player.speed_scale = clampf(float(sample.vitesse) / normal_speed, 0.15, 2.0) if walking else 1.0
 	if camera == null:
 		return
