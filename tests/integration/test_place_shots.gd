@@ -24,7 +24,9 @@ func test_arrival_settles_outside_the_hero_and_does_not_exhaust_the_route() -> v
 	var place := Place.create(state)
 	place.shots_enabled = true
 	add_child_autofree(place)
-	await wait_physics_frames(8)
+	var started := await wait_until(func() -> bool: return place.shots.camera != null, 2.0)
+	assert_true(started, "attendre les trois images de physique puis l’image de rendu du raccord")
+	if not started: return
 	assert_true(place.shots.playing, "le plan réel de 3,5 s est en cours")
 	assert_not_null(place.shots.camera)
 	assert_gt(place.shots._to_eye.distance_to(place.player.global_position), 2.0,
