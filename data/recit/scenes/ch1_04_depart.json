@@ -9,7 +9,9 @@
     {
       "dit": "kame",
       "texte": "Il a dit personne.",
-      "humeur": "colere"
+      "humeur": "colere",
+      "interlocuteur": "tidiane",
+      "plan": "rapproche"
     },
     {
       "attendre": 0.8
@@ -17,7 +19,8 @@
     {
       "dit": "kame",
       "texte": "Il n'a pas vu ce qu'ils ont fait.",
-      "humeur": "colere"
+      "humeur": "colere",
+      "interlocuteur": "tidiane"
     },
     {
       "dit": "tidiane",
