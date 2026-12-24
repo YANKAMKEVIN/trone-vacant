@@ -143,3 +143,15 @@ intérieur. Budget : au plus 586 000 triangles au moyen (la mangrove), 758 000 a
 
 **Gardes d'une région** : un groupe ne se poste qu'à plus de trente mètres du héros ; quand son étape commence plus près, son `si` s'élargit à l'étape d'avant
 (cinquième champ de `FIGHTS`). `SLIDES` glisse un terrain pour que le milieu du groupe barre le chemin.
+
+## Cinquième région : les Hautes Terres (chapitre 10)
+
+`terres_region` (`tools/region/terres.py`, `--depart=terres_region`, bot du même nom). **Science de la pierre** : posée sans mortier, elle tient ; accordée, elle sonne et
+flotte ; en haut des tours, elle renvoie la lumière d'une crête à l'autre. Murs en assises et en chevrons, coupoles d'ardoise, laine teinte, miroirs. Le massif suit ses
+chemins (`between()`, moyenne des hauteurs pesée par la distance), taillé en terrasses autour de Mbéhla ; neige au-dessus de quarante mètres (canal bleu de la carte du
+sol, matière `sable` remplacée : `matieres` accepte ses propres textures, `tools/assets/sols_terres.py`).
+
+Mbéhla au milieu dans sa Grande Enceinte ; le sentier au sud, la vallée et les bergeries à l'est, les falaises des Aigles au nord-est, la Pierre du serment au nord, la
+gorge et son pont de laine à l'ouest, les crêtes enneigées, le fort et la tour du Feu-signal au nord-ouest. Chapitre 10 : `--depart=chapitre10_region` et
+`chapitre10_region_renvoi` (fort par la falaise), drapeau `region.terres`. Les feux des rois dorment jusqu'à Ngambi ; rallumés, la lumière part de la tour. La tour de
+Mvondo reste un intérieur. Un même poste peut avoir deux rencontres, de jour et de nuit : [recit_commun.pose] garde les deux.

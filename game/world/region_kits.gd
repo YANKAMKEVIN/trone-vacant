@@ -7,7 +7,7 @@ extends RefCounted
 ## LANDMARKS (repères dont les anneaux tournent encore de loin).
 
 const ALL: Array[GDScript] = [preload("res://game/world/kit_forest.gd"), preload("res://game/world/kit_iron.gd"),
-	preload("res://game/world/kit_river.gd")]
+	preload("res://game/world/kit_river.gd"), preload("res://game/world/kit_slate.gd")]
 
 
 ## Classe qui connaît la pièce [param kind], ou null (pièce des Savanes, [KitWind]).

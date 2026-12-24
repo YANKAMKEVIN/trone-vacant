@@ -2,7 +2,8 @@ extends GutTest
 ## Un groupe qui garde un chemin s'y tient vraiment : on ne le frôle pas sans le voir. Trouvé par les bots dans la forêt (traqueurs)
 ## et sur la crête des Collines (porteurs de foudre). Le milieu du groupe n'est pas le centre du terrain de combat.
 
-const STARTS := {"foret_region": "chapitre8_region", "collines_region": "chapitre7_region", "fleuve_region": "chapitre9_region"}
+const STARTS := {"foret_region": "chapitre8_region", "collines_region": "chapitre7_region", "fleuve_region": "chapitre9_region",
+	"terres_region": "chapitre10_region"}
 
 
 func test_guards_stand_on_the_way() -> void:

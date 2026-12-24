@@ -39,6 +39,8 @@ paratonnerres, Grand Fourneau, coulée de fonte, deux bots jusqu'au serment. Dem
 **Chapitre 9, Grand Fleuve** (branche `claude/region-fleuve`, 24/12) : Itôndo sur ses terrasses de rondins, mangrove, gué, salines, péage et sa chaîne ;
 `--depart=chapitre9_region`, deux bots. Neuf personnages du chapitre sans corps jusque-là ont leur tenue (Ekwalla, Pa Eboa, Étondè, Akwa, Ndjock…). À mesurer sur S24 : le lac couvre
 toute la région, son eau est calculée à chaque pixel.
+**Chapitre 10, Hautes Terres** (branche `claude/region-hautes-terres`, 24/12) : `--depart=chapitre10_region`, deux bots ; Grande Enceinte, vallée, falaises, Pierre du serment,
+pont de laine, crêtes enneigées, fort. Mvondo, Ayissi, Tamo, Bilong, Ngambi, Eyenga et la veuve ont un corps, d'après leurs figures peintes de la version 2D.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
 **À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`
