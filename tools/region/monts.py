@@ -129,7 +129,7 @@ LUMIERE = {
              "contre_jour": {"couleur": "#90B4E0", "energie": .28}},
     "soir": {"energie": 1.7, "elevation": 9, "azimut": 238, "soleil": "#FF9C60", "ambiance": "#6C74A0", "brouillard": {"densite": .0044, "couleur": "#C89A96"}, "contraste": 1.08, "brume_altitude": 7, "brume_basse": .2,
              "contre_jour": {"couleur": "#7898E8", "energie": .42}, "meteo_masquee": ["brume_froide"]},
-    "nuit": {"energie": 1.15, "elevation": 40, "azimut": 196, "soleil": "#A0C0F8", "ambiance": "#5878A8", "brouillard": {"densite": .0046, "couleur": "#20304E"}, "brume_altitude": 7, "brume_basse": .2, "exposition": 1.25,
+    "nuit": {"ciel_energie": 2.2, "energie": 1.15, "elevation": 40, "azimut": 196, "soleil": "#A0C0F8", "ambiance": "#5878A8", "brouillard": {"densite": .0036, "couleur": "#121C34"}, "brume_altitude": 7, "brume_basse": .2, "exposition": 1.25,
              "contre_jour": {"couleur": "#FFA868", "energie": .22}, "meteo_masquee": ["brume_froide"]},
 }
 FEET = {"maison_monts": .8, "maison_etage": .85, "grande_maison": .62, "stele_monts": 1.0, "grande_stele": .8, "poteau_exercice": 1.0, "forge_sommet": .85, "tas_charbon": .8, "mat_rubans": 1.0, "torchere": 1.0, "jarres_monts": .9, "ratelier": .9, "nid_aigle": 1.0, "mat_chasseurs": .8, "tente": .95, "cairn": .9, "palissade_lance": .7}
