@@ -44,14 +44,26 @@ func test_repairing_the_well_does_not_restore_the_other_machines() -> void:
 	var place := await _place("cristal")
 	var energy := place.get_node("Energie") as RegionEnergy
 	var well := place.get_node("Salle/Batisses/puits/Vent") as WindMotion
+	var water := place.get_node("Salle/Batisses/puits/Piece/EauRetrouvee") as WellFlow
 	energy._settle()
+	water._process(0.5)
+	assert_false(water.visible, "aucune eau soulevée avant la réparation")
 	var province_before := KitWind.energy
 	assert_almost_eq(well.local_energy, 0.0, 0.001)
 	place.state.flags["quete.puits"] = "finie"
 	energy._settle()
+	water._process(0.5)
+	assert_true(water.visible, "l'eau rend la remise en marche immédiatement lisible")
 	assert_almost_eq(well.local_energy, 0.85, 0.001)
 	assert_almost_eq(KitWind.energy, province_before, 0.001, "le Tribut n'est pas résolu par cette quête")
 	assert_false(place.state.flags.get("region.savanes.rallume", false))
+	var reduced := Settings.values.switch("mouvements_reduits")
+	Settings.values.set_switch("mouvements_reduits", true)
+	water._process(0.5)
+	var still := water.drops.get_instance_transform(4)
+	water._process(0.5)
+	assert_eq(water.drops.get_instance_transform(4), still, "eau présente mais fixe en mouvements réduits")
+	Settings.values.set_switch("mouvements_reduits", reduced)
 
 
 func test_the_repair_keeps_the_same_view_before_and_after_the_water_returns() -> void:

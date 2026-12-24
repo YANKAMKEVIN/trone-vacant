@@ -11,6 +11,7 @@ var _poll: float = 0.0
 func _init() -> void:
 	_stone = StandardMaterial3D.new()
 	_stone.albedo_color = Color("81bed1")
+	_stone.vertex_color_use_as_albedo = true
 	_stone.metallic = 0.1
 	_stone.roughness = 0.28
 	_stone.emission_enabled = true
@@ -20,8 +21,8 @@ func _init() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface.set_material(_stone)
 	for spec: Array in [[Vector3(0, 0.05, 0), 0.065, 0.34, -0.10],
-			[Vector3(-0.08, 0.02, 0.03), 0.040, 0.19, 0.28],
-			[Vector3(0.08, 0.02, -0.03), 0.035, 0.16, -0.35]]:
+			[Vector3(-0.10, 0.02, 0.04), 0.040, 0.23, 0.28],
+			[Vector3(0.095, 0.02, -0.03), 0.035, 0.18, -0.35]]:
 		_shard(surface, spec[0], spec[1], spec[2], spec[3])
 	var crystal := MeshInstance3D.new()
 	crystal.name = "Facettes"
@@ -70,10 +71,14 @@ static func _shard(surface: SurfaceTool, origin: Vector3, radius: float, tall: f
 		ring.append(Vector3(cos(angle) * radius, tall * 0.72, sin(angle) * radius))
 	for i in 6:
 		var next := (i + 1) % 6
+		# Des faces minérales froides et claires, au lieu d'un aplat bleu.
+		var tint := Color("b9dfd5").lerp(Color("477d99"), float(i % 3) / 2.0)
+		surface.set_color(tint)
 		var a := Vector3(ring[i].x, 0, ring[i].z)
 		var b := Vector3(ring[next].x, 0, ring[next].z)
 		_tri(surface, origin, turn, a, ring[next], b)
 		_tri(surface, origin, turn, a, ring[i], ring[next])
+		surface.set_color(tint.lerp(Color("e1f3eb"), 0.45))
 		_tri(surface, origin, turn, ring[i], Vector3(0.01, tall, -0.005), ring[next])
 
 

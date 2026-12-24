@@ -118,6 +118,8 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 	motion.reach = float(LANDMARKS.get(kind, WindMotion.REACH))
 	motion.setup(model, hash(body.name))
 	body.add_child(motion)
+	if kind == "puits_vent":
+		WellFlow.attach(model, motion)
 	if kind == "lampe_vent":
 		body.add_to_group(TrailDressing.DENSE_GROUP)
 	_colliders(body, shape, ratio)
