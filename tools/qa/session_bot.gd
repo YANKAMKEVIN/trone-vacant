@@ -137,3 +137,13 @@ static func movie_fps(args: PackedStringArray) -> int:
 			var value := arg.get_slice("=", 1)
 			if value in ["8", "24"]: return int(value)
 	return 24
+
+
+## Limite explicite pour les chapitres longs, sans accélérer le film ni masquer un échec.
+static func movie_limit(args: PackedStringArray) -> float:
+	for arg in args:
+		if arg.begins_with("--limite-film="):
+			var value := arg.get_slice("=", 1)
+			if value.is_valid_float() and float(value) > 0.0:
+				return clampf(float(value), 1.0, 14400.0)
+	return 6000.0

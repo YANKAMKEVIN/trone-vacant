@@ -91,3 +91,11 @@ func test_capture_options_keep_the_real_start_and_do_not_leak_qa_arguments() -> 
 		"--bot=chapitre2_region", "--depart=chapitre2_region", "--controle", "--cadence-film=8", "--sortie=build/qa"]))
 	assert_eq(options.debug_start, "chapitre2_region")
 	assert_eq(options.unknown, [] as Array[String])
+
+
+func test_explicit_movie_deadline_is_bounded_and_keeps_default_on_invalid_input() -> void:
+	assert_eq(BOT.movie_limit(PackedStringArray()), 6000.0)
+	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=6600"])), 6600.0)
+	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=0"])), 6000.0)
+	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=incorrect"])), 6000.0)
+	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=999999"])), 14400.0)

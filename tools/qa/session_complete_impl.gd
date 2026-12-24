@@ -67,7 +67,7 @@ func run(target: SceneTree) -> void:
 		return
 	if chain and following.is_empty(): following = ["chapitre1_region", "chapitre2_region"]
 	chain = not following.is_empty()
-	limit = 6000.0 * (following.size() + 1)
+	limit = SESSION_BOT.movie_limit(OS.get_cmdline_user_args()) * (following.size() + 1)
 	Engine.set_meta("qa", true)
 	Engine.time_scale = 1.0
 	# Une seconde du film peut coûter plusieurs secondes de rendu logiciel.
@@ -115,7 +115,7 @@ func run(target: SceneTree) -> void:
 			await _quit(0 if driver.report.get("ok", false) else 1)
 			return
 	push_error("SESSION_INCOMPLETE : délai du film dépassé")
-	_save(elapsed)
+	_save(elapsed, false)
 	await _quit(1)
 
 
