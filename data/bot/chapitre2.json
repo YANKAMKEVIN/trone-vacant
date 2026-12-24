@@ -725,7 +725,7 @@
    "attendre_voyage": true
   },
   {
-   "place": "cour_novices",
+   "place": "source_region",
    "waypoints": []
   }
  ]

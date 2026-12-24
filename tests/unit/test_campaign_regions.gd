@@ -55,3 +55,13 @@ func test_source_routes_wait_for_the_real_next_chapter() -> void:
 	var arrival := str(RegionStory.redirect(step, flags).lieu)
 	for route in ["chapitre4_region"]:
 		assert_eq(BotJourney.load_journey(route).legs.back().place, arrival, route)
+
+
+func test_bot_boundaries_follow_the_same_redirect_as_the_story() -> void:
+	for pair: Array in [["ch2_fin", "chapitre2"], ["ch8_12_serment", "chapitre8_bois"],
+			["ch9_12_serment", "chapitre9"], ["ch10_12_serment", "chapitre10"]]:
+		var flags := {}
+		var step := _travel(str(pair[0]), flags)
+		var arrival := RegionStory.redirect(step, flags)
+		var last: BotRoute = BotJourney.load_journey(str(pair[1])).legs.back()
+		assert_eq(last.place, str(arrival.lieu), str(pair[1]))

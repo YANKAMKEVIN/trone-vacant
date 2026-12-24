@@ -1150,14 +1150,14 @@
       ]
     },
     {
-      "place": "rive_est",
+      "place": "gue_region",
       "attendre_voyage": false,
       "run": false,
       "waypoints": [
         {
           "position": [
-            0.0,
-            29.4
+            121,
+            137
           ],
           "attendre": 0.5
         }

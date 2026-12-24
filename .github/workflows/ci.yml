@@ -1196,11 +1196,11 @@ jobs:
           python3 - <<'PY'
           import json, os
           chapter = os.environ['CHAPITRE']
-          main = ['prologue'] + [f'chapitre{i}_region' for i in range(1, 15)] + ['chapitre14_palais_region']
+          main = ['prologue'] + ['chapitre12_capitale' if i == 12 else f'chapitre{i}_region' for i in range(1, 15)] + ['chapitre14_palais_region']
           special = {'tous': main, 'prologue': ['prologue'], 'palais': ['chapitre14_palais_region'],
                      'fins': ['chapitre14_palais_region', 'chapitre14_palais_couronnement', 'chapitre14_palais_exil']}
           assert chapter in special or chapter in map(str, range(1, 15)), 'Chapitre inconnu'
-          routes = special[chapter] if chapter in special else [f'chapitre{chapter}_region']
+          routes = special[chapter] if chapter in special else ['chapitre12_capitale' if chapter == '12' else f'chapitre{chapter}_region']
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('routes=' + json.dumps(routes) + '\n')
           PY

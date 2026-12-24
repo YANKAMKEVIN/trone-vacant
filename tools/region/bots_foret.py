@@ -61,7 +61,7 @@ def write(name, doc, legs, flags, limit):
               open(os.path.join(foret.ROOT, f"data/bot/{name}.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
-END = [leg([]), leg([]), {"place": "piste_limon", "waypoints": [], "timeout_s": 90.0}]
+END = [leg([]), leg([]), {"place": "fleuve_region", "waypoints": [], "timeout_s": 90.0}]
 if __name__ == "__main__":
     write("chapitre8_region", "l'histoire seule, par le bois sacré.", [
         leg(ARRIVEE + EKOBO, ["ma_ekobo"]), leg(SOIR, ["enfant"]),

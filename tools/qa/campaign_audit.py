@@ -11,7 +11,7 @@ import os
 
 import reference_audit as audit
 
-MAIN = ("prologue",) + tuple(f"chapitre{i}_region" for i in range(1, 15)) + ("chapitre14_palais_region",)
+MAIN = ("prologue",) + tuple("chapitre12_capitale" if i == 12 else f"chapitre{i}_region" for i in range(1, 15)) + ("chapitre14_palais_region",)
 BRANCHES = ("chapitre5_region_vent", "chapitre6_region_jour", "chapitre7_region_fourneau",
             "chapitre8_region_paix", "chapitre9_region_racheter", "chapitre10_region_renvoi",
             "chapitre14_palais_couronnement", "chapitre14_palais_exil")
