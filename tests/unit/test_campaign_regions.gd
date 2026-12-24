@@ -93,7 +93,10 @@ func test_source_review_route_does_not_depend_on_the_dialogue_reading_speed() ->
 	var data := DataFile.load_dict(StealthField.DIR + "source_region.json")
 	var stealth := Stealth.from_data(data.passages[0])
 	var leg: BotRoute = BotJourney.load_journey("chapitre3_region").legs[-2]
-	var path := leg.waypoints.slice(leg.waypoints.size() - 4)
+	var start: int = leg.waypoints.find(Vector2(-34.6, -22.4))
+	assert_gte(start, 0)
+	if start < 0: return
+	var path := leg.waypoints.slice(start)
 	assert_lt(path.back().distance_to(stealth.exit_at), stealth.exit_radius)
 	for guard: Patrol in stealth.guards:
 		var safe := true
