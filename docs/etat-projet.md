@@ -2223,3 +2223,6 @@ Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue
 
 
 **Suite Grand Fleuve (24/12)** : `a33516d1` rend l’aveu d’Étondè et les arguments du choix visibles sur leurs vrais interlocuteurs, puis donne un corps au pêcheur lors de l’assaut. Comparaison native relue, 56 tests / 865 assertions réussis ; deux variantes fonctionnelles réussies pendant la mise au point, rejeu final en cours. Le survol du chapitre 12 confirme des locuteurs encore absents et la chambre d’Aya trop noire ; suite sur les alliés en réserve et les poses du messager. Première fin Prix fort filmée et contrôlée sur `64ddcec8`, revue à faire. Objectif artistique 18/20 toujours ouvert.
+
+
+**Alliés en réserve (24/12)** : `ae1d802a` permet aux alliés recrutés en réserve de parler avec leur propre corps, sans changer l’équipe de combat ; `9174250d` garde Awa au premier plan sur les toits. Prises Nafi/Coumba et Awa relues, 14 tests / 67 assertions réussis, preuves versionnées. Deux variantes du Grand Fleuve réussies avec le placement final (100,06 / 49,48 s). Trois fins rendues, revue artistique encore à faire. Prochain défaut prioritaire : combattants et caméras dans les murs du couloir au chapitre 13.
