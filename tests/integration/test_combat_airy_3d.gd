@@ -70,3 +70,10 @@ func test_four_allies_clear_commands_and_both_lists_at_standard_and_wide_sizes()
 					if label.visible:
 						assert_true(card.get_global_rect().encloses(label.get_global_rect()), label.text)
 			assert_true(Rect2(Vector2.ZERO, hud.size).encloses(visible_menu), mode)
+			if mode != "commandes":
+				var back := hud._back.get_global_rect()
+				assert_gt(back.position.x, hud.size.x * 0.75, "retour près des choix à droite")
+				assert_true(Rect2(Vector2.ZERO, hud.size).encloses(back))
+				assert_false(back.intersects(visible_menu), "ligne de retour distincte de la liste")
+				for card: TeamCard in hud._cards.values():
+					assert_false(back.intersects(card.get_global_rect()))
