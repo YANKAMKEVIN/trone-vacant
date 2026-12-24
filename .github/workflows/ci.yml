@@ -93,6 +93,11 @@ on:
         type: choice
         options: [les_deux, 2d, 3d]
         default: les_deux
+      audit_chapitre:
+        description: Avec audit_lot=campagne, chapitre à filmer intégralement et sans son
+        type: choice
+        default: '3'
+        options: [prologue, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', palais, fins, tous]
       audit_prise:
         description: Prise ciblée du chapitre 5 avec kelenga_film_prises
         type: choice
@@ -106,7 +111,7 @@ on:
       audit_lot:
         description: Début, gué, chapitre 7 complet, Fourneau depuis le soir du choix, ou trois fins
         type: choice
-        options: [debut, session_complete, prologue_fuite, prologue_film, prologue_eclair, prologue_nale, monts_arrivee, monts_cadrages, gue, fourneau, fourneau_soir, palais, savanes, kelenga, savanes_moments, kelenga_portraits, kelenga_retour, kelenga_reliques, kelenga_grenier, savanes_personnages, savanes_combats, kelenga_climax, kelenga_epilogue, kelenga_film, kelenga_vision, kelenga_film_prises, kelenga_puits]
+        options: [debut, campagne, session_complete, prologue_fuite, prologue_film, prologue_eclair, prologue_nale, monts_arrivee, monts_cadrages, gue, fourneau, fourneau_soir, palais, savanes, kelenga, savanes_moments, kelenga_portraits, kelenga_retour, kelenga_reliques, kelenga_grenier, savanes_personnages, savanes_combats, kelenga_climax, kelenga_epilogue, kelenga_film, kelenga_vision, kelenga_film_prises, kelenga_puits]
         default: debut
 
 permissions:
@@ -1116,7 +1121,7 @@ jobs:
 
 
   audit_qualite:
-    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite) && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
+    if: (github.event_name == 'workflow_dispatch' && inputs.audit_qualite && inputs.audit_lot != 'campagne') && !inputs.diagnostic_trone && !inputs.premieres_minutes && !inputs.boutique_captures && !inputs.bande_annonce
     name: Référence ${{ matrix.dimension }} / ${{ matrix.route }} (muet)
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.audit_lot == 'session_complete' && 360 || 50 }}
@@ -1177,3 +1182,66 @@ jobs:
           name: audit-${{ matrix.dimension }}-${{ matrix.route }}
           path: build/audit_reference/natif/${{ matrix.dimension }}/${{ matrix.route }}/
           retention-days: 30
+
+  campagne_plan:
+    if: github.event_name == 'workflow_dispatch' && inputs.audit_qualite && inputs.audit_lot == 'campagne'
+    runs-on: ubuntu-latest
+    outputs:
+      routes: ${{ steps.routes.outputs.routes }}
+    steps:
+      - id: routes
+        env:
+          CHAPITRE: ${{ inputs.audit_chapitre }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          chapter = os.environ['CHAPITRE']
+          main = ['prologue'] + [f'chapitre{i}_region' for i in range(1, 15)] + ['chapitre14_palais_region']
+          special = {'tous': main, 'prologue': ['prologue'], 'palais': ['chapitre14_palais_region'],
+                     'fins': ['chapitre14_palais_region', 'chapitre14_palais_couronnement', 'chapitre14_palais_exil']}
+          assert chapter in special or chapter in map(str, range(1, 15)), 'Chapitre inconnu'
+          routes = special[chapter] if chapter in special else [f'chapitre{chapter}_region']
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('routes=' + json.dumps(routes) + '\n')
+          PY
+
+  campagne_film:
+    needs: campagne_plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        route: ${{ fromJSON(needs.campagne_plan.outputs.routes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: qa-campagne-import-${{ runner.os }}-${{ hashFiles('assets/**', 'project.godot') }}
+          restore-keys: qa-campagne-import-${{ runner.os }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - name: Film natif complet, muet, horloge du jeu à vitesse normale
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          folder="build/qa-campagne-film/$ROUTE"
+          mkdir -p "$folder"
+          git rev-parse HEAD > "$folder/source.txt"
+          xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot="$ROUTE" --depart="$ROUTE" --langue=fr --sortie="$folder" > "$folder/film.log" 2>&1
+          python3 tools/qa/check_session.py "$folder"
+          ffmpeg -y -i "$folder/performance.avi" -an -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p "$folder/performance.mp4"
+          rm "$folder/performance.avi"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campagne-film-${{ matrix.route }}
+          path: |
+            build/qa-campagne-film/${{ matrix.route }}/*.mp4
+            build/qa-campagne-film/${{ matrix.route }}/*.json
+            build/qa-campagne-film/${{ matrix.route }}/*.log
+            build/qa-campagne-film/${{ matrix.route }}/source.txt
+          retention-days: 14
