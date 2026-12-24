@@ -1,25 +1,33 @@
 {
-  "_doc": "Chapitre 5 : quête du puits muet ; la pompe se réveille, l'eau revient : la seule lueur turquoise du village, faible et rare. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 5 : réparer le puits ne rallume que sa pompe. L'état est appliqué et le mécanisme cadré avant l'annonce du retour de l'eau. Le coût et l'acte d'Allégeance sont inchangés.",
   "id": "ch5_q_puits_2",
   "lieu": "kelenga",
   "etapes": [
     {
       "dit": "kame",
-      "texte": "Le logement est intact. Essayons avec ce cristal."
-    },
-    {
-      "dit": "femme_puits",
-      "texte": "L'eau ! … Elle est froide. Elle est froide comme avant."
-    },
-    {
-      "evenement": "acte",
-      "province": "hautes_savanes",
-      "acte": "puits_muet"
+      "texte": "Le logement est intact. Essayons avec ce cristal.",
+      "plan": "insert",
+      "objet": "puits"
     },
     {
       "pose": {
         "quete.puits": "finie"
       }
+    },
+    {
+      "attendre": 0.7
+    },
+    {
+      "dit": "femme_puits",
+      "texte": "L'eau ! … Elle est froide. Elle est froide comme avant.",
+      "plan": "insert",
+      "objet": "puits",
+      "garde_objet": true
+    },
+    {
+      "evenement": "acte",
+      "province": "hautes_savanes",
+      "acte": "puits_muet"
     }
   ]
 }
