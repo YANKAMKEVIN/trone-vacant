@@ -4,9 +4,9 @@ uniform float vision_temps = 0.0;
 varying vec3 monde;
 void vertex() { monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
- float wave = sin(monde.x * 5.0 + monde.z * 2.3 + vision_temps * 0.5)
-  * sin(monde.z * 7.5 - vision_temps * 0.7);
- float gleam = pow(max(0.0, sin(monde.x * 13.0 + wave * 2.0)), 18.0);
+ float wave = sin(dot(monde.xz, vec2(1.3, 1.9)) + vision_temps * 0.23)
+  + 0.45 * sin(dot(monde.xz, vec2(-3.1, 1.7)) - vision_temps * 0.31);
+ float gleam = pow(max(0.0, sin(dot(monde.xz, vec2(4.1, 6.7)) + wave)), 18.0);
  float path = exp(-pow(monde.x * 0.55, 2.0));
  float ripple = 0.0;
  for (int i = 0; i < 6; i++) {
@@ -20,6 +20,6 @@ void fragment() {
  EMISSION = vec3(0.18, 0.40, 0.47) * (gleam * path * 0.055 + ripple * 0.18);
  ROUGHNESS = 0.65;
  SPECULAR = 0.12;
- NORMAL_MAP = vec3(0.5 + wave * 0.025, 0.5 + cos(monde.z * 6.0) * 0.018, 1.0);
+ NORMAL_MAP = vec3(0.5 + wave * 0.008, 0.5 + cos(monde.z * 1.9 + wave) * 0.008, 1.0);
  ALPHA = 0.67;
 }

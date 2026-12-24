@@ -27,7 +27,7 @@ static func build(root: Node3D, flags: Dictionary) -> Dictionary:
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.fog_enabled = true
 	env.fog_light_color = Color("1d354a")
-	env.fog_density = 0.018
+	env.fog_density = 0.025
 	env.fog_sky_affect = 0.65
 	world.environment = env
 	root.add_child(world)
@@ -40,7 +40,7 @@ static func build(root: Node3D, flags: Dictionary) -> Dictionary:
 	var water := ShaderMaterial.new()
 	water.shader = WATER
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(90, 90)
+	plane.size = Vector2(500, 500)
 	var lake := MeshInstance3D.new()
 	lake.mesh = plane
 	lake.material_override = water
@@ -49,18 +49,7 @@ static func build(root: Node3D, flags: Dictionary) -> Dictionary:
 	var stone := StandardMaterial3D.new()
 	stone.albedo_color = Color("122632")
 	stone.roughness = 0.95
-	for i in 9:
-		var pillar := CylinderMesh.new()
-		pillar.top_radius = 0.30 + float(i % 3) * 0.1
-		pillar.bottom_radius = pillar.top_radius * 1.3
-		pillar.height = 1.8 + float(i % 4) * 0.6
-		pillar.radial_segments = 5
-		var block := MeshInstance3D.new()
-		block.mesh = pillar
-		block.material_override = stone
-		block.position = Vector3(-12 + i * 3.0, pillar.height * 0.15 - 0.5, -12 - float(i % 3) * 2)
-		block.rotation.z = float(i % 3 - 1) * 0.10
-		root.add_child(block)
+	_ruins(root, stone)
 	# Roseaux réunis dans un seul maillage, de part et d'autre du passage sur l'eau.
 	var reeds := SurfaceTool.new()
 	reeds.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -167,3 +156,41 @@ static func _key(figure: CharacterModel) -> Node3D:
 	var chest := frame.origin + Vector3(0, -0.20, -0.09)
 	root.transform = frame.affine_inverse() * Transform3D(Basis().scaled(Vector3.ONE * 0.55), chest)
 	return root
+
+
+static func _ruins(root: Node3D, stone: StandardMaterial3D) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_material(stone)
+	for i in 9:
+		var center := Vector3(-12 + i * 3.0, -0.5, -12 - float(i % 3) * 2)
+		var tall := 1.8 + float(i % 4) * 0.6
+		var rings: Array[PackedVector3Array] = []
+		for level in 3:
+			var ring := PackedVector3Array()
+			for side in 7:
+				var angle := TAU * float(side) / 7.0 + 0.13 * i
+				var radius := (0.34 + float(i % 3) * 0.12) * (1.25 - level * 0.16)
+				radius *= 1.0 + 0.12 * sin(side * 4.7 + i)
+				var y := level * tall * 0.5
+				if level == 2: y += 0.19 * sin(side * 2.4 + i)
+				ring.append(center + Vector3(cos(angle) * radius + level * 0.06, y, sin(angle) * radius))
+			rings.append(ring)
+		for level in 2:
+			for side in 7:
+				var next := (side + 1) % 7
+				var a := rings[level][side]
+				var b := rings[level][next]
+				var c := rings[level + 1][next]
+				var d := rings[level + 1][side]
+				var normal := (d - a).cross(b - a).normalized()
+				for vertex: Vector3 in [a, c, b, a, d, c]:
+					surface.set_normal(normal)
+					surface.add_vertex(vertex)
+		for side in range(1, 6):
+			for vertex: Vector3 in [rings[2][0], rings[2][side + 1], rings[2][side]]:
+				surface.set_normal(Vector3.UP)
+				surface.add_vertex(vertex)
+	var blocks := MeshInstance3D.new()
+	blocks.mesh = surface.commit()
+	root.add_child(blocks)

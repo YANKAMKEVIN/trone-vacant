@@ -54,7 +54,7 @@ func build(flags: Dictionary) -> void:
 	set_ = LakeVisionSet.build(world, flags)
 	camera = Camera3D.new()
 	camera.near = 0.03
-	camera.far = 90
+	camera.far = 250
 	world.add_child(camera)
 	camera.make_current()
 	cover = ColorRect.new()
