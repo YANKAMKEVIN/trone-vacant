@@ -1,0 +1,59 @@
+{
+  "_doc": "Départ normal du chapitre 5 continu, identique à chapitre5_region ; la variante du bot joue aussi la quête facultative du puits.",
+  "place": "savanes_region",
+  "position": [
+    0.0,
+    24.0,
+    141.0
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "heros": "kame",
+    "ch5.etape": "col",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "region.savanes": true
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "ela",
+      "boue"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 10830
+      },
+      "tidiane_guerrier": {
+        "xp": 10830
+      },
+      "ela": {
+        "xp": 10830
+      },
+      "boue": {
+        "xp": 10830
+      }
+    },
+    "sac": {
+      "baume": 8
+    },
+    "cauris": 0
+  }
+}
