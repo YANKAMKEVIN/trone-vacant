@@ -152,7 +152,12 @@ static func _solid(body: StaticBody3D, shape: Shape3D, at: Vector3) -> void:
 ## (Un cylindre de hauteur négative descend sous l'origine : le dessous d'une terrasse.)
 ## Version détaillée au niveau haut, comme les personnages ([ModelVariants]).
 static func model_path(kind: String) -> String:
-	return ModelVariants.pick(file(kind), Graphics.model_detail())
+	return ModelVariants.pick(file(kind), _model_detail())
+
+
+## En cuisson, l’autoload Graphics reste une instance de remplacement sans méthodes actives.
+static func _model_detail() -> String:
+	return ModelVariants.LIGHT if Engine.is_editor_hint() else Graphics.model_detail()
 
 
 ## Fichier d'une pièce, dans le dossier de sa région ; [param suffix] : « _loin », « _haut ».
@@ -197,7 +202,7 @@ static func straw_material(thatch: StandardMaterial3D) -> StandardMaterial3D:
 ## Dans une région, remplace chaque pièce par sa version `_loin` (un seul maillage, immobile) au-delà de
 ## [constant FAR_REACH] : le détail reste entier de près et ne coûte rien à 200 m.
 static func add_far(houses: Node3D) -> void:
-	var share := 1.0 if Graphics.model_detail() == ModelVariants.HIGH else FAR_SHARE_LIGHT
+	var share := 1.0 if _model_detail() == ModelVariants.HIGH else FAR_SHARE_LIGHT
 	for body in houses.get_children():
 		var kind := str(body.get_meta("kind", ""))
 		if not builds(kind):
