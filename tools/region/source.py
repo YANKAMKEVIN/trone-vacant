@@ -66,11 +66,12 @@ def path_mask():
     return mask
 
 
-def between():
-    top, low = np.zeros(X.shape), np.zeros(X.shape)
-    for name, (_, pts) in ROUTES.items():
+def between_of(routes, x_, z_):
+    """Hauteur portée par les chemins : la moyenne de leurs points, pesée par la distance."""
+    top, low = np.zeros(x_.shape), np.zeros(x_.shape)
+    for _, pts in routes.values():
         for x, z, y in curve(pts)[::10]:
-            w = 1 / ((X - x) ** 2 + (Z - z) ** 2 + 24) ** 1.9
+            w = 1 / ((x_ - x) ** 2 + (z_ - z) ** 2 + 24) ** 1.9
             top, low = top + w * y, low + w
     return top / low
 
@@ -87,7 +88,7 @@ def edge_of_hills():
 def relief():
     away = distance_transform_edt(~path_mask())
     hills = step(9, -9, X - edge_of_hills())
-    h = between() + 1.3 * noise(17, 73) + .6 * noise(7, 74)
+    h = between_of(ROUTES, X, Z) + 1.3 * noise(17, 73) + .6 * noise(7, 74)
     h += 13 * hills * step(7, 26, away) * (.8 + .5 * noise(21, 75)) * (1 - GORGE)                      # le massif monte derrière les chemins
     h += GORGE * 17 * step(4.5, 10.5, away + 2 * noise(9, 76))                                          # la gorge : un couloir de falaises
     h += 9 * step(14, 24, np.hypot(X + 45, Z + 92)) * step(-88, -100, Z) * hills                        # le cirque du Bassin

@@ -48,6 +48,8 @@ de nuages, l'École, le Cercle des Rois, les ponts, la Forge, la Forêt, la Pass
 **Chapitres 3 et 4, la Source** (branche `claude/region-source`, 24/12) : `--depart=chapitre3_region` et `chapitre4_region`, deux bots ; sanctuaire ivoire et indigo, Bassin
 et sa cascade, terrasses aux ruches, gorge, Chemin des pèlerins, Kossa sur pilotis, marais, digue et lac. Mère Aya, Sœur Néné, les Veilleuses, la cheffe et le messager ont un
 corps. **Bug corrigé dans cinq régions** : un habitant posé à côté d'un déclencheur « parler » apparaissait deux fois (deux Bintou) ; test `test_region_doubles.gd`.
+**Chapitres 11 et 12, Gué des Deux Rives et camp de l'Aube** (branche `claude/region-gue`, 24/12) : `--depart=chapitre11_region` et `chapitre12_region`, deux bots. Un anneau royal
+brisé, une moitié sur chaque rive ; quand la clé est entière, un arc de lumière le referme au-dessus du gué (idée [D], à juger par Kevin). Les bannières du camp se lèvent comme avant.
 **Tomber sans retour** : [RegionRescue] ramène au dernier chemin ; valait déjà pour la gorge des Hautes Terres, où l'on restait bloqué.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.

@@ -1,0 +1,31 @@
+{
+  "_doc": "Écrit par tools/region/recit_gue.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "camp_cuisine", "corps": "pileuse", "position": [86, -86.6], "orientation_deg": 230, "geste": "piler", "moments": ["matin", "jour", "soir"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_couture", "corps": "tisserande", "position": [104.6, -99], "orientation_deg": -60, "geste": "tisser", "moments": ["matin", "jour", "soir"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_forge", "corps": "forgeron", "position": [84.4, -106], "orientation_deg": 40, "geste": "reparer", "moments": ["matin", "jour"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_ancien", "corps": "ancien_kelenga", "position": [80, -86], "orientation_deg": 100, "geste": "parler", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_ancienne", "corps": "guerisseuse", "position": [80.6, -91], "orientation_deg": 60, "geste": "parler", "moments": ["jour", "soir"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_recrue_a", "corps": "eleve_ecole", "position": [104, -88], "orientation_deg": 90, "geste": "veiller", "moments": ["matin", "jour"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_recrue_b", "corps": "jeune_kelenga", "position": [102, -85], "orientation_deg": 60, "geste": "veiller", "moments": ["matin", "jour"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_garde_a", "corps": "deserteur_a", "position": [88.6, -68], "orientation_deg": 10, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_garde_b", "corps": "deserteur_b", "position": [95.4, -68], "orientation_deg": -10, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_porteuse", "corps": "porteuse", "trajet": [[104, -72, 4], [92, -78, 0], [84, -84, 3], [86, -98, 4], [84, -84, 0], [92, -78, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_marche", "corps": "batelier", "trajet": [[78, -74, 5], [90, -78, 0], [106, -90, 4], [101, -104, 5], [106, -90, 0], [90, -78, 0]], "allure": 1.1, "moments": ["matin", "jour", "soir"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[86, -78, 1.5], [98, -80, 0], [100, -90, 2], [96, -97, 0], [87, -92, 1]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[85, -79, 1], [97, -81, 0], [101, -91, 2.4], [97, -98, 0], [86, -93, 1]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"], "si": "ch12.etape | !ch11.etape"},
+    {"id": "camp_guet", "corps": "deserteur_c", "trajet": [[127, -44, 8], [130, -38, 8]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape | !ch11.etape"}
+  ],
+  "troupeaux": [
+    {"id": "herons_nord", "piece": "heron", "nombre": 4, "centre": [-30, -70], "rayon": 6},
+    {"id": "herons_sud", "piece": "heron", "nombre": 4, "centre": [30, 74], "rayon": 6}
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_pilon", "position": [86, -86], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_marche", "position": [96, -84], "moments": ["matin", "jour"]},
+    {"son": "village_cristal", "position": [31, 0]},
+    {"son": "village_cristal", "position": [-31, 0]}
+  ]
+}

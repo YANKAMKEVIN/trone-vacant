@@ -195,3 +195,13 @@ Maison des soins et chambre d'Aya restent des intérieurs, les Portes aussi.
 - `eau` ([RegionWater]) accepte une **liste** d'étapes, et `vient` : une pièce absente avant, posée après.
 - **Personne en double** : un déclencheur `pnj` pose déjà un corps. `recit_commun.pose` le retire quand la même personne est posée à moins de 3,2 m au même moment.
 - **Bot et bouton « parler »** : le héros doit faire face (60°) ; on arrête le bot en marchant vers la personne, jamais de côté.
+
+## Neuvième région : le Gué des Deux Rives et le camp de l'Aube (chapitres 11 et 12)
+
+`gue_region` (`tools/region/gue.py`, `--depart=gue_region`, bot du même nom). **Science de l'aube** : pierre ivoire, laiton, deux moitiés d'un anneau de seize mètres, une
+par rive. Le fleuve coule du nord au sud, à 4 m de fond : hors du gué, [RegionRescue] ramène au chemin. Rive est (Kamé), rive ouest (Sika), camp sur sa butte au
+nord-est, vieux bac au nord, tertre des passeurs au sud-ouest ; quatre boucles. Au plus 319 appels de dessin et 365 000 triangles au haut.
+
+Chapitres : `--depart=chapitre11_region`, `chapitre12_region`, drapeau `region.gue`. Le changement de héros garde son fondu (arrivées marquées `true`) ; Kamé et Sika se
+voient d'une rive à l'autre avant le duel. Les bannières ([BannerPoles]) sont celles de `camp_aube.json`, reportées sur la nouvelle allée par `decor_gue.banners`. Les
+passages au camp des chapitres 13 et 14 y sont posés aussi, mais aucun bot ne les a joués dans la région.

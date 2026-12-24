@@ -8,6 +8,7 @@ const SPOTS := {
 	"fleuve_region": [Vector2(0, 141), Vector2(0, 40), Vector2(-60, 12), Vector2(78, 34), Vector2(90, -20)],
 	"monts_region": [Vector2(0, 141), Vector2(0, 40), Vector2(36, 12), Vector2(0, -50), Vector2(-64, 30), Vector2(78, -32), Vector2(-79, -77)],
 	"source_region": [Vector2(-58, -30), Vector2(-45, -80), Vector2(-92, -30), Vector2(-83, 46), Vector2(-98, 92), Vector2(24, 14), Vector2(97, 86), Vector2(99, 4)],
+	"gue_region": [Vector2(121, 137), Vector2(69, 65), Vector2(35, 8), Vector2(0, 5), Vector2(92, -76), Vector2(-86, -82), Vector2(-72, 108)],
 	"lacs_region": [Vector2(0, 141), Vector2(0, 46), Vector2(68, 14), Vector2(26, -99), Vector2(-65, -16), Vector2(-85, -94)],
 	"terres_region": [Vector2(0, 141), Vector2(0, 40), Vector2(70, 0), Vector2(0, -66), Vector2(-98, 12), Vector2(-70, -97)],
 }

@@ -1,0 +1,13 @@
+{
+  "_doc": "Écrit par tools/region/recit_gue.py : combats du chapitres 11 et 12 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "eclaireurs_est", "rencontre": "ch11_eclaireurs_est", "regard_deg": 180.0, "terrain": {"centre": [87.7, 96.4], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch11.etape=rive_est"},
+    {"id": "chacals_est", "rencontre": "ch11_chacals_est", "regard_deg": 180.0, "terrain": {"centre": [67.7, 66.2], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch11.etape=rive_est"},
+    {"id": "grenier_chacals", "rencontre": "ch11_grenier_chacals", "regard_deg": 90.0, "terrain": {"centre": [107.0, 91.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch11.etape=rive_est"},
+    {"id": "eclaireurs_ouest", "rencontre": "ch11_eclaireurs_ouest", "regard_deg": 0.0, "terrain": {"centre": [-83.0, -82.5], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch11.etape=rive_ouest"},
+    {"id": "abri_chacals", "rencontre": "ch11_abri_chacals", "regard_deg": -90.0, "terrain": {"centre": [-106.0, -73.2], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch11.etape=rive_ouest"},
+    {"id": "jumeaux_kame", "rencontre": "ch11_jumeaux_kame", "regard_deg": -90.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "jumeaux_sika", "rencontre": "ch11_jumeaux_sika", "regard_deg": 90.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "kouassi", "rencontre": "ch11_kouassi", "regard_deg": 90.0, "terrain": {"centre": [0.0, 4.6], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true}
+  ]
+}
