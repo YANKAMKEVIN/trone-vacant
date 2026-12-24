@@ -15,6 +15,7 @@ var phases: Array[Dictionary] = []
 var following: Array[String] = []
 var route_id := ""
 var resume := ""
+var cadence := 24
 
 
 func _added(node: Node) -> void:
@@ -74,6 +75,7 @@ func run(target: SceneTree) -> void:
 	SoundCaptions.reset()
 	SoundCaptions.clock = func() -> float:
 		return float(driver.get("clock")) if is_instance_valid(driver) else 0.0
+	cadence = SESSION_BOT.movie_fps(OS.get_cmdline_user_args())
 	frames = Engine.get_process_frames()
 	if "--depart=prologue" in OS.get_cmdline_user_args():
 		var layer := CanvasLayer.new()
@@ -85,7 +87,8 @@ func run(target: SceneTree) -> void:
 	tree.node_added.connect(_added)
 	boot = (load("res://game/boot/boot.tscn") as PackedScene).instantiate()
 	boot.set("slot_override", resume if not resume.is_empty() else "qa_session_" + route_id)
-	if not resume.is_empty(): boot.set("options_override", SESSION_BOT.resume_options(OS.get_cmdline_user_args()))
+	boot.set("options_override", SESSION_BOT.resume_options(OS.get_cmdline_user_args()) if not resume.is_empty()
+		else SESSION_BOT.start_options(OS.get_cmdline_user_args()))
 	tree.root.add_child(boot)
 	var elapsed := 0.0
 	while elapsed < limit:
@@ -120,7 +123,7 @@ func _save(seconds: float, complete := true) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var report := {"parcours_continu": true, "terminee": complete, "conducteur": "bot à lecture temporisée",
 		"essai_humain": false, "pause_photo": false, "cinematiques_passees": false,
-		"audio": "Dummy", "langue": I18n.language(), "vitesse": 1, "vitesse_combat": 1, "cadence_fixe": 24,
+		"audio": "Dummy", "langue": I18n.language(), "vitesse": 1, "vitesse_combat": 1, "cadence_fixe": cadence,
 		"intro_incluse": "--depart=prologue" in OS.get_cmdline_user_args(),
 		"depart_direct": resume.is_empty(), "reprise_sauvegarde_qa": resume,
 		"attentes_allegeance": driver.get("adjustments") if driver != null else [],
@@ -131,7 +134,7 @@ func _save(seconds: float, complete := true) -> void:
 		"enchainement_sans_reinitialisation": chain, "phases_precedentes": phases,
 		"parcours_final": route_id, "suite_restante": following}
 	for event: Dictionary in report.reperes:
-		event["seconde_film"] = snappedf((int(event.image) - frames) / 24.0, 0.01)
+		event["seconde_film"] = snappedf((int(event.image) - frames) / float(cadence), 0.01)
 	var file := FileAccess.open(folder.path_join("session.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  "))
 	if driver != null:

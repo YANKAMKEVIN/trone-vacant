@@ -73,11 +73,15 @@ static func resume_problem(slot: String, debug_start: bool) -> String:
 	return "Ne pas réinitialiser un départ debug pendant une reprise" if debug_start else ""
 
 
-static func resume_options(args: PackedStringArray) -> LaunchOptions:
+static func start_options(args: PackedStringArray) -> LaunchOptions:
 	var game_args := PackedStringArray()
 	for arg in args:
 		if LaunchOptions.is_ours(arg): game_args.append(arg)
-	var options := LaunchOptions.parse(game_args)
+	return LaunchOptions.parse(game_args)
+
+
+static func resume_options(args: PackedStringArray) -> LaunchOptions:
+	var options := start_options(args)
 	options.debug_start = ""  # --bot seul prend normalement son propre départ debug.
 	return options
 
@@ -125,3 +129,11 @@ func _line(step: Dictionary) -> void:
 		"lieu": place.layout.id, "scene": presenter.runner.scene.id,
 		"qui": step.get("dit", "choix"), "texte": step.get("texte", ""),
 		"choix": step.get("choix", [])})
+
+
+static func movie_fps(args: PackedStringArray) -> int:
+	for arg in args:
+		if arg.begins_with("--cadence-film="):
+			var value := arg.get_slice("=", 1)
+			if value in ["8", "24"]: return int(value)
+	return 24

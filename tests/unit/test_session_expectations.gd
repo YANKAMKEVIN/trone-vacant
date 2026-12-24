@@ -78,3 +78,16 @@ func test_the_price_keeps_the_actual_recruited_companion_and_still_requires_the_
 	assert_has(journey.expect_flags, "fin.issue=prix_fort")
 	assert_false(StoryScene.holds("mort.abena", {}), "le décès attendu n'est pas retiré du test")
 	assert_false(StoryScene.holds("fin.etre_cher=abena", {"fin.etre_cher": "ndeye"}))
+
+
+func test_movie_markers_use_the_actual_fixed_render_cadence() -> void:
+	assert_eq(BOT.movie_fps(PackedStringArray(["--bot=chapitre2_region", "--cadence-film=8"])), 8)
+	assert_eq(BOT.movie_fps(PackedStringArray(["--cadence-film=24"])), 24)
+	assert_eq(BOT.movie_fps(PackedStringArray()), 24)
+
+
+func test_capture_options_keep_the_real_start_and_do_not_leak_qa_arguments() -> void:
+	var options: LaunchOptions = BOT.start_options(PackedStringArray([
+		"--bot=chapitre2_region", "--depart=chapitre2_region", "--controle", "--cadence-film=8", "--sortie=build/qa"]))
+	assert_eq(options.debug_start, "chapitre2_region")
+	assert_eq(options.unknown, [] as Array[String])

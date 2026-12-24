@@ -97,7 +97,7 @@ on:
         description: Avec audit_lot=campagne, chapitre à filmer intégralement et sans son
         type: choice
         default: '3'
-        options: [prologue, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', palais, fins, suite, tous]
+        options: [prologue, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', palais, fins, suite, restant, tous]
       audit_prise:
         description: Prise ciblée du chapitre 5 avec kelenga_film_prises
         type: choice
@@ -108,6 +108,11 @@ on:
         type: choice
         options: ['60', '30', '15']
         default: '60'
+      audit_film_fps:
+        description: Cadence des films de campagne (8 pour diagnostic, 24 pour animation)
+        type: choice
+        options: ['24', '8']
+        default: '24'
       audit_lot:
         description: Début, gué, chapitre 7 complet, Fourneau depuis le soir du choix, ou trois fins
         type: choice
@@ -1157,7 +1162,7 @@ jobs:
           mkdir -p "$folder"
           git rev-parse HEAD > "$folder/source.txt"
           if [ "${{ inputs.audit_lot }}" = "session_complete" ]; then
-            xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot=${{ matrix.route }} --depart=${{ matrix.route }} --langue=fr --sortie="$folder" > "$folder/film.log" 2>&1
+            xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps ${{ inputs.audit_film_fps || '24' }} --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot=${{ matrix.route }} --depart=${{ matrix.route }} --langue=fr --cadence-film=${{ inputs.audit_film_fps || '24' }} --sortie="$folder" > "$folder/film.log" 2>&1
           elif [ "${{ matrix.route }}" = "chapitre5_massamba" ]; then
             xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/capture/chapter5_performance.gd -- --bot=chapitre5_massamba --depart=chapitre5_massamba > "$folder/film.log" 2>&1
           elif [ "${{ matrix.route }}" = "prologue_fleuve" ]; then
@@ -1199,7 +1204,7 @@ jobs:
           import json, os
           chapter = os.environ['CHAPITRE']
           main = ['prologue'] + ['chapitre12_capitale' if i == 12 else f'chapitre{i}_region' for i in range(1, 15)] + ['chapitre14_palais_region']
-          special = {'tous': main, 'suite': main[3:] + ['chapitre14_palais_couronnement', 'chapitre14_palais_exil'],
+          special = {'tous': main, 'restant': main[2:] + ['chapitre14_palais_couronnement', 'chapitre14_palais_exil'], 'suite': main[3:] + ['chapitre14_palais_couronnement', 'chapitre14_palais_exil'],
                      'prologue': ['prologue'], 'palais': ['chapitre14_palais_region'],
                      'fins': ['chapitre14_palais_region', 'chapitre14_palais_couronnement', 'chapitre14_palais_exil']}
           assert chapter in special or chapter in map(str, range(1, 15)), 'Chapitre inconnu'
@@ -1214,7 +1219,7 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         route: ${{ fromJSON(needs.campagne_plan.outputs.routes) }}
     steps:
@@ -1234,10 +1239,15 @@ jobs:
           folder="build/qa-campagne-film/$ROUTE"
           mkdir -p "$folder"
           git rev-parse HEAD > "$folder/source.txt"
-          xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot="$ROUTE" --depart="$ROUTE" --langue=fr --sortie="$folder" > "$folder/film.log" 2>&1
+          capture_status=0
+          xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps ${{ inputs.audit_film_fps || '24' }} --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot="$ROUTE" --depart="$ROUTE" --langue=fr --cadence-film=${{ inputs.audit_film_fps || '24' }} --sortie="$folder" > "$folder/film.log" 2>&1 || capture_status=$?
+          # Une progression échouée garde son film pour la revue ; elle reste rouge.
+          if [ -s "$folder/performance.avi" ]; then
+            ffmpeg -y -i "$folder/performance.avi" -an -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p "$folder/performance.mp4"
+            rm "$folder/performance.avi"
+          fi
           python3 tools/qa/check_session.py "$folder"
-          ffmpeg -y -i "$folder/performance.avi" -an -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p "$folder/performance.mp4"
-          rm "$folder/performance.avi"
+          exit "$capture_status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
