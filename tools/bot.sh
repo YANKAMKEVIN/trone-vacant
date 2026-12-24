@@ -13,7 +13,7 @@ ROUTE="${1:-salle_du_trone}"
 source tools/ci/bot_journal.sh
 journal_init "3d-$ROUTE$(printf '%s' "${*:2}" | tr -c 'A-Za-z0-9' '_')"
 set +e
-${LIMITE:+"$LIMITE" "${BOT_TIMEOUT:-300}"} "$GODOT" --headless --fixed-fps 60 --path . -- "--bot=$ROUTE" "${@:2}" 2>&1 | tee "$LOG"
+${LIMITE:+"$LIMITE" "${BOT_TIMEOUT:-300}"} "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path . -- "--bot=$ROUTE" "${@:2}" 2>&1 | tee "$LOG"
 CODE=${PIPESTATUS[0]}
 JOURNAL_CODE=$CODE
 set -e

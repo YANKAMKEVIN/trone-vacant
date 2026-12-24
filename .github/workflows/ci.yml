@@ -389,7 +389,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parcours: [chapitre5_region, chapitre5_region_vent]
+        parcours: [chapitre5_region, chapitre5_region_vent, chapitre5_region_puits]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
