@@ -13,7 +13,7 @@ var adjustments: Array[Dictionary] = []
 
 ## Une égalité d'allégeance du départ debug encode un gain précis, pas les choix antérieurs.
 ## Garder ce gain sans réinitialiser la relation accumulée dans la vraie sauvegarde.
-static func rebase(journey: BotJourney, id: String, entry: Dictionary) -> Array[Dictionary]:
+static func rebase(journey: BotJourney, id: String, entry: Dictionary, members: Array = []) -> Array[Dictionary]:
 	var reference: Dictionary = DataFile.load_dict("res://data/debug_start/%s.json" % id).get("flags", {})
 	var changes: Array[Dictionary] = []
 	for i in journey.expect_flags.size():
@@ -31,6 +31,20 @@ static func rebase(journey: BotJourney, id: String, entry: Dictionary) -> Array[
 			"reference_debug": reference.get(key, 0), "gain_attendu": int(parts[1]) - int(reference.get(key, 0)),
 			"attendu_continu": expected})
 	if id == "chapitre13_region": changes.append_array(_brothers(journey, entry))
+	if id == "chapitre14_region" and not members.is_empty():
+		var dear := SiegeEnding.dear_one(entry, members)
+		var reference_dear := ""
+		for expected in journey.expect_flags:
+			if expected.begins_with("fin.etre_cher="): reference_dear = expected.get_slice("=", 1)
+		for i in journey.expect_flags.size():
+			var before := journey.expect_flags[i]
+			var expected := before
+			if before.begins_with("fin.etre_cher="): expected = "fin.etre_cher=" + dear
+			if not reference_dear.is_empty() and before == "mort." + reference_dear: expected = "mort." + dear
+			if before == expected: continue
+			changes.append({"parcours": id, "cle": "etre_cher", "reference_debug": before,
+				"attendu_continu": expected, "membres_entree": members.duplicate()})
+			journey.expect_flags[i] = expected
 	return changes
 
 

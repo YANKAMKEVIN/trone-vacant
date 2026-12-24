@@ -29,7 +29,7 @@ func _added(node: Node) -> void:
 		driver.journey = node.journey
 		SESSION_BOT.bridge(driver.journey, route_id, node.place.state.flags, node.place.layout.id)
 		if not resume.is_empty():
-			driver.set("adjustments", SESSION_BOT.rebase(driver.journey, route_id, node.place.state.flags))
+			driver.set("adjustments", SESSION_BOT.rebase(driver.journey, route_id, node.place.state.flags, node.place.state.party.members.keys()))
 		driver.route = driver.journey.current()
 		driver.place = node.place
 		driver.journey.timeout_s = limit
@@ -102,18 +102,18 @@ func run(target: SceneTree) -> void:
 				driver.journey = BotJourney.load_journey(route_id)
 				SESSION_BOT.bridge(driver.journey, route_id, driver.place.state.flags, driver.place.layout.id)
 				(driver.get("adjustments") as Array).append_array(
-					SESSION_BOT.rebase(driver.journey, route_id, driver.place.state.flags))
+					SESSION_BOT.rebase(driver.journey, route_id, driver.place.state.flags, driver.place.state.party.members.keys()))
 				driver.journey.timeout_s = limit
 				driver.route = driver.journey.current()
 				driver.elapsed = 0.0
 				driver.set("_story_wait", 0.0)
 				continue
 			_save(elapsed)
-			tree.quit(0 if driver.report.get("ok", false) else 1)
+			await _quit(0 if driver.report.get("ok", false) else 1)
 			return
 	push_error("SESSION_INCOMPLETE : délai du film dépassé")
 	_save(elapsed)
-	tree.quit(1)
+	await _quit(1)
 
 
 func _save(seconds: float, complete := true) -> void:
@@ -142,3 +142,13 @@ func _save(seconds: float, complete := true) -> void:
 		print("SESSION_COMPLETE ", JSON.stringify(report.get("bot", {})))
 	else:
 		print("SESSION_POINT ", route_id, " réussi, ", seconds, " s simulées ; suite : ", following)
+
+
+func _quit(code: int) -> void:
+	SoundCaptions.clock = Callable()
+	# Laisser l'arbre et ses ressources de rendu se libérer avant la fermeture du moteur.
+	# Une fin immédiate à chaud provoquait un abort natif de mutex sur le banc macOS.
+	if is_instance_valid(boot): boot.queue_free()
+	await tree.process_frame
+	await tree.process_frame
+	tree.quit(code)

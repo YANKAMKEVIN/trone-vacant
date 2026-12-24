@@ -63,3 +63,18 @@ func test_brothers_follow_the_saved_loyalty_without_becoming_optional_assertions
 	BOT.rebase(loyal, "chapitre13_region", {"allegeance.koffi": 40, "allegeance.yao": 0})
 	assert_has(loyal.expect_flags, "ch13.koffi=rejoint")
 	assert_has(loyal.expect_flags, "ch13.yao=ecart")
+
+
+func test_the_price_keeps_the_actual_recruited_companion_and_still_requires_the_loss() -> void:
+	var flags := {"allegeance.abena": 12, "allegeance.ndeye": 16}
+	var before := flags.duplicate(true)
+	var journey := BotJourney.load_journey("chapitre14_region")
+	journey.expect_flags.append("mort.essomba")
+	BOT.rebase(journey, "chapitre14_region", flags, ["kame", "sika", "abena", "ndeye"])
+	assert_eq(flags, before)
+	assert_has(journey.expect_flags, "fin.etre_cher=abena")
+	assert_has(journey.expect_flags, "mort.abena")
+	assert_has(journey.expect_flags, "mort.essomba", "aucune autre mort ne devient interchangeable")
+	assert_has(journey.expect_flags, "fin.issue=prix_fort")
+	assert_false(StoryScene.holds("mort.abena", {}), "le décès attendu n'est pas retiré du test")
+	assert_false(StoryScene.holds("fin.etre_cher=abena", {"fin.etre_cher": "ndeye"}))
