@@ -46,8 +46,8 @@ static func insert_pose(place: Place, settings: Dictionary, id: String, face: Ve
 	var target: Node3D
 	for branch in ["Salle/Objets/", "Salle/Batisses/"]:
 		var object := place.get_node_or_null(branch + id) as Node3D
-		if object != null and object.has_meta("size"):
-			focus = DialogueInsert.live_focus(object)
+		if object != null:
+			focus = _object_focus(object)
 			target = object
 			break
 	if focus.is_empty():
@@ -58,6 +58,16 @@ static func insert_pose(place: Place, settings: Dictionary, id: String, face: Ve
 	return DialogueInsert.clear_pose(focus.centre, float(focus.hauteur), face,
 		(settings.get("plans", {}) as Dictionary).get("insert", {}),
 		func(a: Vector3, b: Vector3) -> Dictionary: return _insert_ray(place, target, a, b))
+
+
+## Les pièces régionales légères n'ont pas la boîte de décoration « size » ; mesurer leur vrai modèle.
+static func _object_focus(object: Node3D) -> Dictionary:
+	if object.has_meta("size"):
+		return DialogueInsert.live_focus(object)
+	var bounds := PropPlacer.bounds(object)
+	if bounds.size.y <= 0.001: return {}
+	return {"centre": object.to_global(bounds.get_center()),
+		"hauteur": bounds.size.y * object.global_basis.y.length()}
 
 
 static func _insert_ray(place: Place, target: Node3D, from: Vector3, to: Vector3) -> Dictionary:

@@ -33,7 +33,7 @@ def placed(peaks):
     out += [piece("cercle", "cercle_rois", 0, -62, 16.6, 0, .02), piece("stele_rois", "grande_stele", 0, -72.4, 4.4, 0)]
     for i, a in enumerate((35, 75, 112, 148, 212, 248, 285, 325)):
         t = math.radians(a)
-        out.append(piece(f"stele_cercle_{i}", "stele_monts", 10.4 * math.sin(t), -62 + 10.4 * math.cos(t), 1.5, a + 180))
+        out.append(piece("inscription" if i == 3 else f"stele_cercle_{i}", "stele_monts", 10.4 * math.sin(t), -62 + 10.4 * math.cos(t), 1.5, a + 180))
     # La forge du sommet et ses ravines.
     out += [piece("forge", "forge_sommet", -80, -84, 6.8, 20), piece("maison_forge", "maison_monts", -84.5, -67.4, 6.4, toward(-84.5, -67.4, -78, -78)), piece("abri_forge", "abri_monts", -68.4, -78.6, 5.2, -70), piece("anneau_forge", "anneau_souffle", -93.5, -67, 7.0, 40), piece("mat_forge", "mat_rubans", -73.4, -67.6, 1.0, 0)]
     out += [piece(f"charbon_{i}", "tas_charbon", x, z, 2.0, 60 * i) for i, (x, z) in enumerate([(-107.4, -95.4), (-55, -105.6), (-50.4, -32.4), (-83.6, -89), (-85.4, -87.6)])]
