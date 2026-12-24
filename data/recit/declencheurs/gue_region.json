@@ -33,7 +33,8 @@
     {"id": "tidiane_rive", "personnage": "tidiane", "corps": "tidiane_adulte", "position": [11, 6.8], "orientation_deg": -90, "si": "ch11.etape=duel_sika"},
     {"id": "kouassi", "personnage": "kouassi", "corps": "kouassi", "position": [15, 4.6], "orientation_deg": -90, "si": "ch11.etape=kouassi"},
     {"id": "lance_a", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [18, 6.4], "orientation_deg": -90, "si": "ch11.etape=kouassi"},
-    {"id": "lance_b", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [18, 2.6], "orientation_deg": -90, "si": "ch11.etape=kouassi"}
+    {"id": "lance_b", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [18, 2.6], "orientation_deg": -90, "si": "ch11.etape=kouassi"},
+    {"id": "messager_fin", "personnage": "messager", "corps": "messager", "position": [90.6, -84.4], "orientation_deg": 25, "pendant": "ch12_fin"}
   ],
   "en_marchant": [
     {"id": "gue_piste", "position": [104, 116], "rayon": 6, "dit": "tidiane", "texte": "Un homme qui court pour de l'argent et qui n'a pas de poussière aux pieds. Garde ça en tête.", "si": "ch11.etape=rive_est"},

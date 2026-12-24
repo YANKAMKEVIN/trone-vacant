@@ -143,3 +143,21 @@ func test_fleuve_confession_and_assault_have_their_speaking_bodies() -> void:
 			assert_eq(actors.size(), 1, "%s : un seul corps pour %s" % [row[0], who])
 			assert_false(StagingCast.find(place, place.story.cast, who).is_empty(), "la caméra peut filmer %s" % who)
 		place.free()
+
+
+func test_the_chapter12_messenger_is_present_only_for_his_report() -> void:
+	for id in ["gue_region", "camp_aube"]:
+		var place := await _place(id, {"heros":"kame", "chapitre1.fini":true, "ch12.etape":"rallier"})
+		place.story.set_process(false)
+		place.story.set_physics_process(false)
+		place.story.runner = null
+		place.story.cast.refresh()
+		assert_false(place.story.cast.shows("messager"), "pas de messager figé dans le passage")
+		place.story.runner = StoryRunner.new(place.story.catalog.scene("ch12_fin"), place.state.flags)
+		place.story.cast.refresh()
+		assert_true(place.story.cast.shows("messager"), "%s : le messager annonce lui-même la fermeture d’Ekondo" % id)
+		assert_false(StagingCast.find(place, place.story.cast, "messager").is_empty())
+		place.story.runner = null
+		place.story.cast.refresh()
+		assert_false(place.story.cast.shows("messager"), "il cède le passage après la scène")
+		place.free()
