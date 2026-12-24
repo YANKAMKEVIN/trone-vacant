@@ -35,7 +35,8 @@ static func _shapes(far: Dictionary, spec: Dictionary) -> Dictionary:
 	var tables := FarMesa.build(far, spec)
 	if tables != null:
 		out["Tables"] = tables
-	var trees: Dictionary = spec.get("arbres", {})
+	var trees: Dictionary = (spec.get("arbres", {}) as Dictionary).duplicate(true)
+	trees["lobes"] = int(trees.get("lobes_par_niveau", {}).get(Graphics.tier, 9))
 	if not trees.is_empty():
 		out["Acacias"] = FarTrees.mesh(tree_spots(far, trees), trees)
 	return out
@@ -72,6 +73,9 @@ static func tree_spots(far: Dictionary, spec: Dictionary) -> PackedVector4Array:
 
 
 static func _ground(far: Dictionary, spec: Dictionary) -> ArrayMesh:
+	var grid: Array = spec.get("maillage_par_niveau", {}).get(Graphics.tier, [RINGS, SECTORS])
+	var rings := maxi(4, int(grid[0]))
+	var sectors := maxi(12, int(grid[1]))
 	var grass := Color(str(spec.get("herbe", "#b08a4a")))
 	var earth := Color(str(spec.get("terre", "#9a5a38")))
 	var green := Color(str(spec.get("verdure", "#6b7a3a")))
@@ -80,11 +84,11 @@ static func _ground(far: Dictionary, spec: Dictionary) -> ArrayMesh:
 	var outer := float(spec.get("rayon", 1500.0))
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for r in RINGS:
-		var t := float(r) / float(RINGS - 1)
+	for r in rings:
+		var t := float(r) / float(rings - 1)
 		var away := lerpf(inner, outer, pow(t, TIGHTEN))
-		for s in SECTORS:
-			var at := Vector2.UP.rotated(TAU * float(s) / float(SECTORS)) * away
+		for s in sectors:
+			var at := Vector2.UP.rotated(TAU * float(s) / float(sectors)) * away
 			var y := height(far, at)
 			# Normale tirée du relief lui-même : juste même là où la grille est large.
 			var h := maxf(away * 0.02, 2.0)
@@ -98,11 +102,11 @@ static func _ground(far: Dictionary, spec: Dictionary) -> ArrayMesh:
 			tool.set_color(Color(tone.r, tone.g, tone.b, cliff))
 			tool.set_normal(normal)
 			tool.add_vertex(Vector3(at.x, y, at.y))
-	for r in RINGS - 1:
-		for s in SECTORS:
-			var a := r * SECTORS + s
-			var b := r * SECTORS + (s + 1) % SECTORS
-			for k in [a, a + SECTORS, b + SECTORS, a, b + SECTORS, b]:
+	for r in rings - 1:
+		for s in sectors:
+			var a := r * sectors + s
+			var b := r * sectors + (s + 1) % sectors
+			for k in [a, a + sectors, b + sectors, a, b + sectors, b]:
 				tool.add_index(k)
 	return tool.commit()
 

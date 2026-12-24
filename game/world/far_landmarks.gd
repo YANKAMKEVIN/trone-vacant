@@ -96,6 +96,7 @@ func _build_buildings(group: Dictionary) -> void:
 		var offset := Vector2(float(spec.position[0]), float(spec.position[2])).rotated(-cap)
 		placed["position"] = [at.x + offset.x, ground + float(spec.position[1]), at.y + offset.y]
 		placed["yaw_deg"] = float(spec.get("yaw_deg", 0.0)) - rad_to_deg(cap)
+		placed["silhouette_lointaine"] = true
 		var body := KitBuildings.place(placed, materials)
 		if body == null:
 			continue

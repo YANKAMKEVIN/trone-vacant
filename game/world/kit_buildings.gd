@@ -86,7 +86,8 @@ static func place(spec: Dictionary, materials: Dictionary,
 		if kind == "linge":
 			body.add_to_group(TrailDressing.DENSE_GROUP)
 	else:
-		KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
+		if not bool(spec.get("silhouette_lointaine", false)):
+			KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
 		if kind == "maison" and spec.has("motif"):
 			KitVillage.house_frieze(body, size, spec)
 	if not kind in KitVillage.LIGHT and not KitWind.is_light(kind):

@@ -18,12 +18,12 @@ static func mesh(spots: PackedVector4Array, spec: Dictionary) -> ArrayMesh:
 	rng.seed = 19
 	for spot in spots:
 		_tree(tool, Vector3(spot.x, spot.y - 0.3, spot.z), spot.w, leaf.lerp(
-			Color(leaf.r * 1.5, leaf.g * 1.2, leaf.b), rng.randf() * 0.6), bark, rng)
+			Color(leaf.r * 1.5, leaf.g * 1.2, leaf.b), rng.randf() * 0.6), bark, rng, int(spec.get("lobes", LOBES)))
 	return tool.commit()
 
 
 static func _tree(tool: SurfaceTool, foot: Vector3, tall: float, leaf: Color, bark: Color,
-		rng: RandomNumberGenerator) -> void:
+		rng: RandomNumberGenerator, lobes: int) -> void:
 	var lean := Vector3(rng.randf_range(-0.12, 0.12), 0.0, rng.randf_range(-0.12, 0.12)) * tall
 	var fork := foot + lean + Vector3.UP * tall * rng.randf_range(0.32, 0.45)
 	_limb(tool, foot, fork, tall * 0.035, bark)
@@ -33,7 +33,7 @@ static func _tree(tool: SurfaceTool, foot: Vector3, tall: float, leaf: Color, ba
 		var tip := fork + side * tall * rng.randf_range(0.22, 0.42) \
 			+ Vector3.UP * tall * rng.randf_range(0.32, 0.5)
 		_limb(tool, fork, tip, tall * 0.02, bark)
-		_crown(tool, tip, tall * rng.randf_range(0.34, 0.5), leaf, rng)
+		_crown(tool, tip, tall * rng.randf_range(0.34, 0.5), leaf, rng, lobes)
 
 
 ## Branche : deux lames croisées, effilées vers le bout.
@@ -49,18 +49,18 @@ static func _limb(tool: SurfaceTool, from: Vector3, to: Vector3, width: float, c
 
 ## Plateau de feuillage : dessus bombé clair, dessous presque plat et sombre, bord dentelé.
 static func _crown(tool: SurfaceTool, at: Vector3, radius: float, leaf: Color,
-		rng: RandomNumberGenerator) -> void:
+		rng: RandomNumberGenerator, lobes: int) -> void:
 	var rim: Array[Vector3] = []
 	var mid: Array[Vector3] = []
-	for i in LOBES:
-		var out := Vector3.RIGHT.rotated(Vector3.UP, TAU * float(i) / LOBES)
+	for i in lobes:
+		var out := Vector3.RIGHT.rotated(Vector3.UP, TAU * float(i) / lobes)
 		var r := radius * rng.randf_range(0.72, 1.12)
 		rim.append(at + out * r + Vector3.UP * radius * rng.randf_range(-0.06, 0.05))
 		mid.append(at + out * r * 0.62 + Vector3.UP * radius * rng.randf_range(0.14, 0.26))
 	var top := at + Vector3.UP * radius * 0.27
 	var dark := Color(leaf.r * 0.35, leaf.g * 0.38, leaf.b * 0.4)
-	for i in LOBES:
-		var j := (i + 1) % LOBES
+	for i in lobes:
+		var j := (i + 1) % lobes
 		var tone := leaf * rng.randf_range(0.8, 1.15)
 		var out := (rim[i] - at).normalized()
 		_face(tool, [top, mid[j], mid[i]], tone, (Vector3.UP * 2.0 + out).normalized())
