@@ -5,6 +5,7 @@ import os
 
 import bots_savanes as outil
 import gue
+import capitale
 from atelier import ROOT, write
 from bots_foret import stop, via
 from bots_terres import after, upto
@@ -37,4 +38,8 @@ if __name__ == "__main__":
     steps[0] = leg([[44, 20], stop(41, 23)], ["vers_camp"])
     steps[1] = leg([stop(92, -73, 2), [92, -84], stop(92, -98.6)], ["table_carte"], destinations=steps[1]["destinations"])
     steps[-1] = leg([stop(92, -74, 2), stop(92, -83, 4)], travel=False)
-    write("data/bot/chapitre12_region.json", {"_doc": "Écrit par tools/region/bots_gue.py : le chapitre 12, avec le camp de l'Aube dans la région.", "expect_flags": OLD["chapitre12"]["expect_flags"], "timeout_s": 2400.0, "etapes": steps})
+    # Le raccord régional ouvre aussi la Capitale ; conserver les quêtes de la route complète.
+    steps[9] = {**outil.leg([stop(-99.4, 83, 3), [-104, 82], stop(-110.6, 82, 3), [-104, 83], stop(-100.4, 84.6, 3)], ["awa", "carte"], place=capitale.PLACE), "destinations": steps[9]["destinations"]}
+    steps[10] = outil.moved(steps[10], capitale.T[0], capitale.T[1], capitale.PLACE)
+    steps[13] = outil.moved(steps[13], capitale.J[0], capitale.J[1], capitale.PLACE)
+    write("data/bot/chapitre12_region.json", {"_doc": "Écrit par tools/region/bots_gue.py : le chapitre 12 entier, camp et Capitale dans les régions récentes.", "expect_flags": OLD["chapitre12"]["expect_flags"], "timeout_s": 2400.0, "etapes": steps})

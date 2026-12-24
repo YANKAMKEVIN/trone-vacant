@@ -28,6 +28,14 @@ def leg(points, act=(), choices=(), travel=True, place="savanes_region", limit=6
             "run": True, "arrive_radius": 0.5, "timeout_s": limit, "stuck_s": 6.0}
 
 
+def moved(step, dx, dz, place):
+    """Replacer un ancien lieu ; une étape déjà régionale garde ses coordonnées."""
+    if step.get("place") == place:
+        return dict(step)
+    move = lambda p: {**p, "position": [round(p["position"][0] + dx, 1), round(p["position"][1] + dz, 1)]} if isinstance(p, dict) else [round(p[0] + dx, 1), round(p[1] + dz, 1)]
+    return {**step, "place": place, "waypoints": [move(p) for p in step["waypoints"]]}
+
+
 TO_EAST = [[8, 8], [14, 3], [24, -4], [38, 0]]
 FROM_EAST = [[38, 0], [24, -4], [12, 2]]
 TO_WEST = [[0, 9], [-8, -3], [-24, -4], [-38, 0]]

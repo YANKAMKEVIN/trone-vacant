@@ -20,9 +20,7 @@ def leg(points, act=(), choices=(), limit=600.0, **more):
 
 
 def moved(step, dx, dz):
-    """Une étape d'un petit lieu, déplacée d'un bloc dans la région."""
-    move = lambda p: {**p, "position": [round(p["position"][0] + dx, 1), round(p["position"][1] + dz, 1)]} if isinstance(p, dict) else [round(p[0] + dx, 1), round(p[1] + dz, 1)]
-    return {**step, "place": PLACE, "waypoints": [move(p) for p in step["waypoints"]]}
+    return outil.moved(step, dx, dz, PLACE)
 
 
 OLD = {n: json.load(open(os.path.join(ROOT, f"data/bot/{n}.json"), encoding="utf-8")) for n in ("chapitre12", "chapitre13", "chapitre14", "chapitre14_palais")}

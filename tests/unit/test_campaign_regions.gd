@@ -40,7 +40,7 @@ func test_older_saves_already_in_a_chapter_are_not_migrated_on_load() -> void:
 
 
 func test_rallying_opens_capital_exteriors_but_keeps_palace_interiors() -> void:
-	var flags := {}
+	var flags := {"region.gue": true}
 	_travel("ch12_00_depart", flags)
 	assert_true(flags.get("region.capitale", false), "les missions du chapitre 12 entrent dans la Capitale")
 	assert_eq(str(RegionStory.redirect({"lieu": "jardins_fleuve", "position": [0, -9.6]}, flags).lieu), "capitale_region")
@@ -106,3 +106,11 @@ func test_source_review_route_does_not_depend_on_the_dialogue_reading_speed() ->
 					var at: Vector2 = path[i - 1].lerp(path[i], sample / 19.0)
 					if guard.sees(at, phase * guard.cycle() / 40.0): safe = false
 		assert_true(safe, "le chemin de revue reste légal quelle que soit la phase de la ronde")
+
+
+func test_legacy_rallying_does_not_switch_maps_beneath_its_quests() -> void:
+	var flags := {}
+	_travel("ch12_00_depart", flags)
+	assert_false(flags.get("region.capitale", false))
+	var trip := {"lieu": "faubourg_teinturiers", "position": [0, 17]}
+	assert_eq(RegionStory.redirect(trip, flags), trip)

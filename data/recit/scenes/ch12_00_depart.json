@@ -14,9 +14,20 @@
     {
       "pose": {
         "heros": "kame",
-        "ch12.etape": "camp",
+        "ch12.etape": "camp"
+      }
+    },
+    {
+      "aller": "camp_regional_pret",
+      "si": "!region.gue"
+    },
+    {
+      "pose": {
         "region.capitale": true
       }
+    },
+    {
+      "etiquette": "camp_regional_pret"
     },
     {
       "cinematique": false
