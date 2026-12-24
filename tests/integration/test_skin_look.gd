@@ -148,6 +148,26 @@ func test_combat_fill_reaches_farther_than_the_exploration_fill() -> void:
 	assert_eq(camera.get_children().filter(func(n: Node) -> bool: return n is OmniLight3D).size(), 1)
 
 
+func test_granary_fill_keeps_the_dark_room_without_changing_other_arenas() -> void:
+	var placements := DataFile.load_dict("res://data/battle/placements/grand_grenier.json")
+	for encounter: Dictionary in placements.rencontres:
+		var camera := Camera3D.new()
+		add_child_autofree(camera)
+		SkinLook.widen_fill_for_combat(camera, encounter.terrain.camera.remplissage)
+		var fill := camera.get_node(SkinLook.FILL_NAME) as OmniLight3D
+		assert_almost_eq(fill.light_energy, 1.8, 0.001)
+		assert_eq(fill.light_cull_mask, 1 << (CharacterModel.CHARACTER_LAYER - 1),
+			"seuls les personnages reçoivent ce remplissage")
+		assert_false(fill.shadow_enabled, "aucune ombre supplémentaire sur mobile")
+	var other := Camera3D.new()
+	add_child_autofree(other)
+	SkinLook.widen_fill_for_combat(other)
+	var default_fill := other.get_node(SkinLook.FILL_NAME) as OmniLight3D
+	var common: Dictionary = SkinLook.data().lumieres.remplissage.combat
+	assert_almost_eq(default_fill.light_energy, float(common.energy), 0.001,
+		"le réglage local ne modifie pas la charte partagée")
+
+
 ## Cheveux de Kamé noirs (23/12) : découpées par ALPHA_SCISSOR, les mèches perdaient le soleil près d'une lampe.
 func test_hair_cards_are_cut_without_the_transparency_that_lost_the_sun() -> void:
 	var code := FileAccess.get_file_as_string("res://game/characters/character_skin.gdshaderinc")

@@ -111,7 +111,7 @@ func _ready() -> void:
 	stage.name = "Scene"
 	add_child(stage)
 	stage.build(battle, own_world)
-	SkinLook.widen_fill_for_combat(stage.camera)
+	SkinLook.widen_fill_for_combat(stage.camera, stage.camera_override.get("remplissage", {}))
 	director = BattleDirector.new(stage, battle)
 	_layer = CanvasLayer.new()
 	_layer.name = "Interface"

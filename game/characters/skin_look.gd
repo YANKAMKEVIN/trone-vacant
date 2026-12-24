@@ -220,10 +220,11 @@ static func ensure_rig(camera: Camera3D) -> void:
 
 ## Élargit le remplissage de [param camera] pour le combat (`remplissage.combat`) : les
 ## combattants du fond de scène sont loin de la caméra et restaient des silhouettes noires.
-static func widen_fill_for_combat(camera: Camera3D) -> void:
+static func widen_fill_for_combat(camera: Camera3D, local: Dictionary = {}) -> void:
 	ensure_rig(camera)
 	var fill := camera.get_node_or_null(FILL_NAME) as OmniLight3D
-	var wide: Dictionary = data().get("lumieres", {}).get("remplissage", {}).get("combat", {})
+	var wide: Dictionary = data().get("lumieres", {}).get("remplissage", {}).get("combat", {}).duplicate()
+	wide.merge(local, true)
 	if fill == null or wide.is_empty():
 		return
 	fill.light_energy = maxf(fill.light_energy, float(wide.get("energy", fill.light_energy)))
