@@ -64,3 +64,18 @@ func test_the_lesson_acknowledges_a_hero_who_never_fell() -> void:
 		assert_eq(lines.has("(Il tend une gourde.) Bois. Personne ne gagne son premier duel ici."), not stopped)
 		assert_true(flags["deblocage.defendre"])
 		assert_true(flags["deblocage.objets"])
+
+
+func test_tidiane_hears_the_chosen_memory_without_changing_allegiance() -> void:
+	var memories := {"nale": "Sa main. C'est ça qui me revient : sa main dans la mienne.",
+		"alma": "Sa voix. Elle me demandait de protéger Alma. Et moi, je serrais la main de ma sœur.",
+		"": "Oui. Surtout sa voix."}
+	for hand: String in memories:
+		var flags := {"allegeance.tidiane": 18}
+		if not hand.is_empty(): flags["prologue.main"] = hand
+		var lines := _play("ch2_tidiane_1", flags)
+		for variant: String in memories:
+			assert_eq(lines.has(memories[variant]), hand == variant)
+		assert_true(lines.has("Moi, rien. Sékou dit qu'on m'a trouvé devant la porte. Comme toi, en somme."))
+		assert_true(flags["indice.tidiane_1"])
+		assert_eq(flags["allegeance.tidiane"], 18, "le souvenir intime n'est pas une récompense stratégique")
