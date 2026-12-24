@@ -1,0 +1,24 @@
+{
+  "acteur": "kame",
+  "audio": "Dummy",
+  "camera": "Transform3D(0.45916486, 0.098950244, -0.88282305, 2.1416694e-05, 0.99377596, 0.11139742, 0.88835114, -0.05116868, 0.45630485, -2.6964445, 1.526, -0.7923739)",
+  "energie_production": 1.79999995231628,
+  "etat_construit": true,
+  "pause_photo": true,
+  "prises": [
+    {
+      "calque": 2,
+      "energie": 0.55,
+      "image": "grenier-tour-avant.png"
+    },
+    {
+      "calque": 2,
+      "energie": 1.79999995231628,
+      "image": "grenier-tour-apres.png"
+    }
+  ],
+  "rencontre": "tour",
+  "source": "5e8c41dc",
+  "controle_headless": false,
+  "essai_humain": false
+}

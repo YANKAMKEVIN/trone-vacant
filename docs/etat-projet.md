@@ -2192,3 +2192,10 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
+
+### QA campagne, suite du 24 décembre — Grenier et Lacs
+
+Sur `codex/kelenga-arrivee-tribut`, sans fusion : les personnages des deux combats du Grand Grenier bénéficient d’un remplissage local de 1,8, sans changer l’ambiance de la salle ni les autres arènes (**5e8c41dc**). Deux comparaisons natives avant/après relues dans `docs/qa/captures/campagne-2026-12-24/`. Lot lié : 21 tests / 420 assertions. Test exact de caméra d’arrivée : 1 test / 10 assertions ; correctif typé **1b0030ad** poussé, CI générale `51660603527` attendue. La CI précédente avait 2 965/2 966 réussites, son dernier rouge concerne ce plan ; les trois rouges initiaux sont résolus. Une suite GUT locale complète tourne sur la version incluant le Grenier.
+
+Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue et gestes à inspecter plus finement avant correction. Les films suivants restent en production distante. La traversée fonctionnelle du jeu est vérifiée séparément ; **la revue artistique et l’objectif 18/20 restent ouverts**. Détails et limites : `docs/tech/qa-campagne-3d.md`. Aucun son jugé, aucun test téléphone.
