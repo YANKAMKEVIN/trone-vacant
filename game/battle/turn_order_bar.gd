@@ -16,6 +16,8 @@ const DEFAULT_DISC: float = 0.86
 
 static var _mask_material: ShaderMaterial
 
+## Opacité au repos : [BattleHudPhase] la baisse pendant une action, et un nouvel ordre des tours la respecte.
+var rest_alpha: float = 1.0
 var airy: bool = false
 var _shown: Array[String] = []
 var _current: String = "-"
@@ -39,7 +41,7 @@ func show_order(battle: Battle, order: Array[String], current: String) -> void:
 		var c := battle.find(order[i])
 		add_child(_medallion(c, i == 0 and order[i] == current))
 	modulate.a = 0.0
-	create_tween().tween_property(self, "modulate:a", 1.0, UiTokens.duration("micro_max"))
+	create_tween().tween_property(self, "modulate:a", rest_alpha, UiTokens.duration("micro_max"))
 	queue_redraw()
 
 

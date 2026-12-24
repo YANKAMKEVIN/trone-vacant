@@ -10,8 +10,9 @@ static func mark(d: BattleDirector, actor: String, targets: Array[String], beat:
 	AdultSpearReactions3D.mark(d, actor, targets)
 	d.impact_reached.emit(actor, targets, beat, Time.get_ticks_usec())
 	if d.impact_gate.is_valid() and d.battle.find(actor).is_ally():
+		var wave := BattleHitStagger.delays(d.stage, actor, targets)
 		for uid in targets:
-			d.stage.play_hit(uid, false, actor)
+			BattleHitStagger.play_hit(d.stage, uid, false, actor, float(wave.get(uid, 0.0)))
 		# Chaque technique a son poids : secousse et arrêt d'image différents.
 		var rhythm: Dictionary = ReactionFeedback.data().rythme
 		var weight: Dictionary = (rhythm.poids as Dictionary).get(d._motion_id, rhythm.poids.defaut)

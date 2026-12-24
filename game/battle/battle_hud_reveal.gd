@@ -24,6 +24,7 @@ static func groups(hud: BattleHud) -> Array[CanvasItem]:
 
 ## Lance l'apparition ; rend la durée totale (s, vitesse comptée), 0 si rien n'est animé.
 static func play(hud: BattleHud) -> float:
+	BattleHudPhase.cancel(hud)  # sinon deux fondus se disputent les mêmes opacités
 	var data := settings()
 	var items := groups(hud)
 	if hud.stage == null or hud.stage.reduced_motion or not bool(data.get("actif", true)):
@@ -47,13 +48,23 @@ static func play(hud: BattleHud) -> float:
 	return total
 
 
+## Vrai tant que l'apparition se joue encore.
+static func running(hud: BattleHud) -> bool:
+	if not hud.has_meta(META):
+		return false
+	return (hud.get_meta(META) as Array).any(func(t: Tween) -> bool: return t != null and t.is_valid())
+
+
 ## Termine l'apparition sur-le-champ (une réaction de défense prend la main sur les opacités).
 static func settle(hud: BattleHud) -> void:
 	if not hud.has_meta(META):
 		return
+	var cut := running(hud)
 	for t: Tween in hud.get_meta(META):
 		if t != null and t.is_valid():
 			t.kill()
 	hud.remove_meta(META)
+	if not cut:
+		return  # déjà finie : la phase du combat règle les opacités
 	for item in groups(hud):
 		item.modulate.a = 1.0

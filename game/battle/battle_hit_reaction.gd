@@ -57,9 +57,13 @@ static func stop(figure: Node3D, terminal: bool = false) -> void:
 		reaction.last_angle = 0.0
 
 
-## Bêtes, objets et 2D : conserve leur clip et leur secousse existants.
-static func legacy(stage: BattleStage, uid: String, figure: Node3D, strong: bool) -> void:
+## Bêtes, objets et 2D : leur clip, puis le recul de [BeastHitReaction] en 3D, la secousse en 2D.
+static func legacy(stage: BattleStage, uid: String, figure: Node3D, strong: bool,
+		source: Vector3 = Vector3.INF) -> void:
 	stage.play_clip(uid, "coup_recu")
+	if not stage is BattleStage2D:
+		BeastHitReaction.play(stage, figure, source, strong)
+		return
 	var home := stage.home_of(uid).origin if stage is BattleStage2D else figure.position
 	var amp := 0.16 if strong else 0.08
 	var tw := stage.create_tween()

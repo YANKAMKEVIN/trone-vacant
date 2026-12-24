@@ -1,0 +1,11 @@
+{
+  "_doc": "Point 72, [D] : explications contextuelles temporaires du combat. La première fois qu'un événement arrive dans la partie (combats du récit seulement, pas en démonstration ni en entraînement), sa phrase s'affiche en bas de l'écran « duree » s puis s'efface ; « drapeau » la marque comme vue dans la sauvegarde. Une à la fois : une astuce déjà à l'écran n'est pas remplacée.",
+  "duree": 3.6,
+  "fondu": 0.25,
+  "astuces": {
+    "faiblesse": {"drapeau": "aide.combat.faiblesse", "texte": "Faiblesse ! Cet ennemi craint ce coup : il encaisse davantage."},
+    "esquive": {"drapeau": "aide.combat.esquive", "texte": "Esquivé : ni dégât ni effet."},
+    "parade": {"drapeau": "aide.combat.parade", "texte": "Paré : aucun dégât, et ton Énergie remonte."},
+    "parade_parfaite": {"drapeau": "aide.combat.parade_parfaite", "texte": "Parade parfaite : aucun dégât, plus d'Énergie, puis tu contre-attaques."}
+  }
+}
