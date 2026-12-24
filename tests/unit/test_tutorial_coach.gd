@@ -138,6 +138,26 @@ func test_seen_hint_is_learned_when_read_to_the_end() -> void:
 	assert_true(flags.get("aide.sauvegarde", false))
 
 
+func test_save_explanation_keeps_visible_reading_time_across_scenes_and_travel() -> void:
+	var flags := {}
+	var hint := {"id": "sauvegarde", "texte": "Sauvé.", "ancre": "sceau",
+		"quand": "sauvegarde", "duree": 4.5, "acquis": "vu"}
+	var fresh := {"occupe": false, "sauvegarde": true}
+	var coach := _coach([hint], flags)
+	assert_eq(coach.step(0.1, fresh), {"montre": "sauvegarde"})
+	_run(coach, 2.5, FREE)
+	assert_eq(coach.step(0.1, {"occupe": true}), {"cache": "sauvegarde"})
+	_run(coach, 20.0, {"occupe": true})
+	assert_false(coach.is_learned("sauvegarde"), "une scène ne compte pas comme lecture")
+	# Un autre lieu reconstruit le coach depuis les drapeaux réellement sauvegardables.
+	var reread: Dictionary = JSON.parse_string(JSON.stringify(flags))
+	var next_place := _coach([hint], reread)
+	assert_eq(next_place.step(0.1, fresh), {"montre": "sauvegarde"})
+	assert_eq(_run(next_place, 2.1, FREE), [{"acquis": "sauvegarde"}] as Array[Dictionary])
+	assert_eq(_run(next_place, 20.0, fresh), [] as Array[Dictionary], "l'aide ne revient plus")
+	assert_false(reread.has(TutorialCoach.READ_PREFIX + "sauvegarde"))
+
+
 func test_disabled_coach_shows_nothing_but_still_learns() -> void:
 	var flags := {}
 	var coach := _coach([_walk_hint()], flags)
