@@ -75,7 +75,7 @@ def placed():
     # La porte du fleuve : la tour de la chaîne, au-dessus du port.
     x, z, _ = TOUR
     out += [piece("chaine", "tour_chaine", x + 13, z - 6, 9.0, -90)] + [piece(f"quai_{i}", "parapet_ekondo", x + a, z + b, 8.0, yaw) for i, (a, b, yaw) in enumerate([(-9.4, -11.4, 0), (11.4, 4, 90), (-8, 11.4, 0), (4, 11.4, 0)])]
-    out += [piece("port_jarres_0", "jarres_fleuve", x - 9, z + 8.6, 2.6, 30), piece("port_jarres_1", "jarres_fleuve", x + 8.6, z + 8.8, 2.6, 200), piece("port_filets", "sechoir_filets", x - 9.6, z - 6.4, 4.4, 70), piece("port_charrette", "charrette", x + 3, z + 9, 3.4, 160)]
+    out += [piece("port_jarres_0", "jarres_fleuve", x - 9, z + 8.6, 2.6, 30), piece("port_jarres_1", "jarres_fleuve", x + 8.6, z + 8.8, 2.6, 200), piece("port_filets", "sechoir_filets", x - 9.6, z - 6.4, 4.4, 70), piece("port_charrette", "charrette", x + 8, z - 7, 3.4, 160)]
     out += [on(f"pirogue_{i}", "pirogue_roseaux", a, b, 5.0, yaw, .02) for i, (a, b, yaw) in enumerate([(104, -98, 60), (110, -82, 80), (108.6, -64, 100), (84, -126, 20), (70, -130, 10), (113, -40, 90)])]
     # Le faubourg des teinturiers, hors les murs.
     out += [piece(f"cuves_{i}", "cuves_teinture", x, z, 5.6, 40 * i) for i, (x, z) in enumerate([(-118, 74), (-108, 92), (-99, 71.6)])] + [piece(f"etendoir_{i}", "etendoir", x, z, 9.6, yaw) for i, (x, z, yaw) in enumerate([(-122, 84, 80), (-101, 63.6, 10), (-114, 97.6, -20), (-92, 95, 40)])]

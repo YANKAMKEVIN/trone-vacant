@@ -6,7 +6,10 @@ func test_region_cart_volumes_do_not_contain_the_combat_camera() -> void:
  for row:Dictionary in [
   {"room":"gue_region","start":"chapitre11_region","group":"grenier_chacals","carts":["charrette_sel"]},
   {"room":"capitale_region","start":"chapitre14_region","group":"plaine_centre","carts":["chariot","chariot_1"]},
-  {"room":"capitale_region","start":"chapitre14_region","group":"modou","carts":["chariot","chariot_1"]}]:
+  {"room":"capitale_region","start":"chapitre14_region","group":"modou","carts":["chariot","chariot_1"]},
+  {"room":"capitale_region","start":"chapitre14_region","group":"montee","carts":["port_charrette"]},
+  {"room":"capitale_region","start":"chapitre14_region","group":"kouassi","carts":["port_charrette"]},
+  {"room":"capitale_region","start":"chapitre14_region","group":"kouassi_seule","carts":["port_charrette"]}]:
   var state:=Boot.debug_state(row.start)
   state.place=row.room
   for trigger:Dictionary in StoryCatalog.triggers(state.place):
