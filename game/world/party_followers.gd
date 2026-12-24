@@ -28,7 +28,7 @@ static var _natural: Dictionary = {}
 static func attach(target: Place) -> PartyFollowers:
 	var ids := companions(target.state.party, BattleCatalog.shared().fighters,
 		FollowTrail.load_default().max_followers)
-	if ids.is_empty():
+	if ids.is_empty() and target.state.party.reserve.is_empty():
 		return null
 	var node := PartyFollowers.new()
 	node.name = "Compagnons"
@@ -74,7 +74,7 @@ func focus(who: String) -> bool:
 		return false
 	if _shown_by_story(who): return false
 	var profiles := BattleCatalog.shared().fighters
-	for id: String in place.state.party.active:
+	for id: String in place.state.party.active + place.state.party.reserve:
 		if id == place.state.party.chief: continue
 		var profile: Dictionary = profiles.get(id, {})
 		var figure := str(profile.get("figure", ""))
@@ -90,7 +90,8 @@ func focus(who: String) -> bool:
 
 func refresh(snap_all: bool = true) -> void:
 	var wanted := companions(place.state.party, BattleCatalog.shared().fighters, trail.max_followers)
-	if _speaker_id in place.state.party.active and _speaker_id not in wanted and trail.max_followers > 0:
+	var travelling := place.state.party.active + place.state.party.reserve
+	if _speaker_id in travelling and _speaker_id not in wanted and trail.max_followers > 0:
 		if wanted.size() >= trail.max_followers: wanted.resize(trail.max_followers - 1)
 		wanted.append(_speaker_id)
 	var current := followers.map(func(f: Dictionary) -> String: return str(f.id))

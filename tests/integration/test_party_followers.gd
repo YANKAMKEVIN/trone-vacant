@@ -166,6 +166,28 @@ func test_a_speaking_fourth_companion_gets_a_body_and_the_party_order_returns_af
 	HeroNames.flags = flags
 
 
+func test_a_reserve_companion_can_speak_without_changing_the_combat_party() -> void:
+	var state := _state(["kame", "alma", "fatou"] as Array[String])
+	state.party.reserve = ["tamo"] as Array[String]
+	var active := state.party.active.duplicate()
+	var reserve := state.party.reserve.duplicate()
+	var place := await _place(state)
+	assert_true(PartyFollowers.focus_in(place, "tamo"))
+	assert_false(StagingCast.find(place, place.story.cast, "tamo").is_empty())
+	assert_eq(state.party.active, active, "le dialogue ne remplace aucun combattant actif")
+	assert_eq(state.party.reserve, reserve, "le recrutement et la réserve restent intacts")
+	PartyFollowers.focus_in(place, "")
+	assert_eq(place.followers.followers.map(func(f: Dictionary) -> String: return str(f.id)), ["alma", "fatou"])
+	var alone := _state(["kame"] as Array[String])
+	alone.party.reserve = ["tamo"] as Array[String]
+	var solo := await _place(alone)
+	assert_eq(solo.followers.followers.size(), 0, "la réserve ne suit pas en exploration")
+	assert_true(PartyFollowers.focus_in(solo, "tamo"))
+	assert_eq(solo.followers.followers.size(), 1)
+	PartyFollowers.focus_in(solo, "")
+	assert_eq(solo.followers.followers.size(), 0, "le héros repart seul")
+
+
 func test_a_close_shot_avoids_another_companions_animated_head() -> void:
 	var flags := HeroNames.flags
 	var place := await _place(_state(["kame", "alma", "fatou", "tamo"] as Array[String]))
