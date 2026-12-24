@@ -172,7 +172,7 @@ func _hold_line() -> void:
 	await _tree.create_timer(0.25, true, false, true).timeout
 	if is_instance_valid(story) and story.staging != null:
 		for body: Dictionary in story.staging.bodies.values():
-			var frame := body.get("frame") as Node
+			var frame: Variant = body.get("frame")
 			if is_instance_valid(frame):
 				visuals[frame] = frame.process_mode
 				frame.process_mode = Node.PROCESS_MODE_ALWAYS
