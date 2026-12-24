@@ -8,6 +8,9 @@ import sys
 def check(folder: Path) -> None:
     report = json.loads((folder / 'session.json').read_text())
     log = (folder / 'film.log').read_text(errors='replace')
+    assert report.get('terminee', True), 'point intermédiaire, pas une session terminée'
+    assert not report.get('suite_restante', []), 'chapitres encore à parcourir'
+    assert all(phase['bot'].get('ok') for phase in report.get('phases_precedentes', [])), 'phase antérieure en échec'
     assert report['bot'].get('ok'), report['bot'].get('problems')
     assert report['bot'].get('cinematiques') == [], 'cinématique passée'
     assert report['vitesse'] == report['vitesse_combat'] == 1, 'film accéléré'

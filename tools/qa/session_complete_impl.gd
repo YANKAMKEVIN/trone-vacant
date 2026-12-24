@@ -76,6 +76,7 @@ func run(target: SceneTree) -> void:
 				phases.append({"parcours": route_id, "bot": driver.report.duplicate(true),
 					"flags": driver.place.state.flags.duplicate(true),
 					"equipe": driver.place.state.party.to_dict()})
+				_save(elapsed, false)
 				driver.report = {}
 				route_id = following.pop_front()
 				driver.journey = BotJourney.load_journey(route_id)
@@ -92,9 +93,9 @@ func run(target: SceneTree) -> void:
 	tree.quit(1)
 
 
-func _save(seconds: float) -> void:
+func _save(seconds: float, complete := true) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
-	var report := {"parcours_continu": true, "conducteur": "bot à lecture temporisée",
+	var report := {"parcours_continu": true, "terminee": complete, "conducteur": "bot à lecture temporisée",
 		"essai_humain": false, "pause_photo": false, "cinematiques_passees": false,
 		"audio": "Dummy", "langue": I18n.language(), "vitesse": 1, "vitesse_combat": 1, "cadence_fixe": 24,
 		"intro_incluse": "--depart=prologue" in OS.get_cmdline_user_args(),
@@ -108,4 +109,7 @@ func _save(seconds: float) -> void:
 		event["seconde_film"] = snappedf((int(event.image) - frames) / 24.0, 0.01)
 	var file := FileAccess.open(folder.path_join("session.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  "))
-	print("SESSION_COMPLETE ", JSON.stringify(report.get("bot", {})))
+	if complete:
+		print("SESSION_COMPLETE ", JSON.stringify(report.get("bot", {})))
+	else:
+		print("SESSION_POINT ", route_id, " réussi, ", seconds, " s simulées ; suite : ", following)
