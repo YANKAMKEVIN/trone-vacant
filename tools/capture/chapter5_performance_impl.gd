@@ -16,6 +16,9 @@ func run(target: SceneTree) -> void:
 		if arg == "--bot=chapitre5_massamba":
 			await _route()
 			return
+	if selection == "nale":
+		await _nale()
+		return
 	if selection == "alma":
 		await _alma()
 		return
@@ -168,4 +171,31 @@ func _alma() -> void:
 	hud.refresh()
 	await tree.create_timer(2.0).timeout
 	_save_report("res://build/audit_reference/natif/3d/prologue_eclair")
+	tree.quit()
+
+
+func _nale() -> void:
+	var state := Boot.debug_state("prologue")
+	state.flags.merge({"eclairage": "nuit", "recit.prologue_06": true}, true)
+	state.position = Vector3(0, 0, -3)
+	ChapterCards.mark_seen(state.flags)
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	place.shots_enabled = true
+	tree.root.add_child(place)
+	place.story.set_process(false)
+	place.story.set_physics_process(false)
+	for frame in 4: await tree.physics_frame
+	place.story.play("prologue_07")
+	await tree.create_timer(0.7).timeout
+	place.story.panel.hide()
+	var start := Engine.get_process_frames()
+	await ScenePerformance.play(place.story, "nale_dernier_souffle")
+	timeline.append({"prise": "nale_dernier_souffle", "image_debut": start, "image_fin": Engine.get_process_frames()})
+	var step: Dictionary = StoryCatalog.shared().scene("prologue_07").steps.filter(
+		func(s: Dictionary) -> bool: return s.get("dit") == "fatou")[0]
+	place.story.staging._on_line(step)
+	place.story.panel.show_line("Fatou", str(step.texte))
+	await tree.create_timer(1.7).timeout
+	_save_report("res://build/audit_reference/natif/3d/prologue_nale")
 	tree.quit()

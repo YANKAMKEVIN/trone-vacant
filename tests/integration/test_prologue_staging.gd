@@ -192,3 +192,33 @@ func test_the_guard_is_filmed_without_a_duplicate_and_disappears_after_the_fight
 	assert_eq(place.story.staging.shot.get("qui", ""), "fatou", "le dialogue reprend après le retrait des soldats")
 	place.story.staging._on_finished("prologue_08")
 	assert_true(place.story.staging._talk_until.is_empty(), "fin de scène sans référence au soldat détruit")
+
+
+func test_nales_last_words_are_restrained_and_her_last_breath_precedes_the_announcement() -> void:
+	var scene := StoryCatalog.shared().scene("prologue_07")
+	var death := -1
+	var announcement := -1
+	for i in scene.steps.size():
+		var step: Dictionary = scene.steps[i]
+		if step.get("dit") == "nale": assert_eq(str(step.get("geste", "absent")), "")
+		if step.get("id") == "nale_dernier_souffle": death = i
+		if step.get("dit") == "fatou": announcement = i
+	assert_gt(death, 0)
+	assert_gt(announcement, death)
+	var state := Boot.debug_state("prologue")
+	state.flags.merge({"eclairage": "nuit", "recit.prologue_06": true}, true)
+	state.position = Vector3(0, 0, -3)
+	ChapterCards.mark_seen(state.flags)
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	add_child_autofree(place)
+	place.story.set_process(false)
+	place.story.set_physics_process(false)
+	await wait_physics_frames(4)
+	await ScenePerformance.play(place.story, "nale_dernier_souffle")
+	await wait_physics_frames(3)
+	var take := place.get_node("Interpretation") as ScenePerformance
+	var model: CharacterModel = take.actors.nale.model
+	assert_true(model.has_meta("garde_pose"))
+	assert_false(model.player.is_playing(), "le corps ne se relève pas pour la prochaine réplique")
+	assert_lt((take.actors.nale.pose as PerformancePose).last_face.y, 0.9, "le visage est bien au sol")
