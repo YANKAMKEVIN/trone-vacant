@@ -287,6 +287,8 @@ func chapter() -> int:
 ## Drapeaux du bilan : issue du combat, alliés tombés, ennemis rendus (lus par les scènes).
 static func record(flags: Dictionary, id: String, results: Dictionary) -> void:
 	flags["issue." + id] = String(results.get("resultat", ""))
+	if bool(results.get("entrainement_arrete", false)):
+		flags["entrainement_arrete." + id] = true
 	for who: String in results.get("tombes", []):
 		flags["tombe.%s.%s" % [id, who]] = true
 	if not (results.get("rendus", []) as Array).is_empty():

@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec un éclair involontaire d'Alma au deuxième tour (décision de Kevin du 16 décembre : elle découvre un pouvoir qu'elle ignorait, ni incantation ni visée), puis la séparation (répliques de Fatou et d'Alma du dossier 00). Le combat se joue sur place (data/battle/placements/jardins_fleuve.json) ; l'étincelle porte une réplique d'Alma. [D] réplique provisoire, à retravailler avec Kevin.",
+  "_doc": "Prologue, scène 8 : deux soldats barrent la porte du fleuve, premier combat (Kamé et Fatou, rencontre prologue_jardins, imperdable) avec un éclair involontaire d'Alma quand la fuite tourne mal, au plus tard au sixième tour global (décision de Kevin du 16 décembre : elle découvre un pouvoir qu'elle ignorait, ni incantation ni visée), puis la séparation (répliques de Fatou et d'Alma du dossier 00). Le combat se joue sur place (data/battle/placements/jardins_fleuve.json) ; l'étincelle porte une réplique d'Alma. [D] réplique provisoire, à retravailler avec Kevin.",
   "id": "prologue_08",
   "lieu": "jardins_fleuve",
   "etapes": [

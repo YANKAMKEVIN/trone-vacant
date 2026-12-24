@@ -52,3 +52,15 @@ func test_mercy_changes_the_last_exchange_but_both_paths_reach_adulthood() -> vo
 		assert_eq(lines.has("Il est reparti. Je l'ai frappé, pourtant."), not mercy)
 		assert_true(flags["chapitre1.fini"])
 		assert_eq(flags["ch2.etape"], "retour")
+
+
+func test_the_lesson_acknowledges_a_hero_who_never_fell() -> void:
+	for stopped in [false, true]:
+		var flags := {}
+		EncounterField.record(flags, "tidiane_1", {"resultat": "defaite", "entrainement_arrete": stopped})
+		var lines := _play("ch1_03_cour", flags)
+		assert_eq(lines.has("(Il tend une gourde.) Tu ne lâches rien, toi. Bois."), stopped)
+		assert_eq(lines.has("Tes appuis tiennent. Maintenant, apprends quand garder ton souffle."), stopped)
+		assert_eq(lines.has("(Il tend une gourde.) Bois. Personne ne gagne son premier duel ici."), not stopped)
+		assert_true(flags["deblocage.defendre"])
+		assert_true(flags["deblocage.objets"])

@@ -37,6 +37,10 @@
       "groupe": "tidiane_1"
     },
     {
+      "aller": "duel_interrompu",
+      "si": "entrainement_arrete.tidiane_1"
+    },
+    {
       "dit": "tidiane",
       "texte": "(Il tend une gourde.) Bois. Personne ne gagne son premier duel ici.",
       "humeur": "tendresse"
@@ -45,6 +49,25 @@
       "dit": "sekou",
       "texte": "Tu frappes comme si chaque coup était le dernier. Apprends à te garder : celui qui se garde reprend son souffle.",
       "humeur": "solennel"
+    },
+    {
+      "aller": "apprendre_garde"
+    },
+    {
+      "etiquette": "duel_interrompu"
+    },
+    {
+      "dit": "tidiane",
+      "texte": "(Il tend une gourde.) Tu ne lâches rien, toi. Bois.",
+      "humeur": "fierte"
+    },
+    {
+      "dit": "sekou",
+      "texte": "Tes appuis tiennent. Maintenant, apprends quand garder ton souffle.",
+      "humeur": "fierte"
+    },
+    {
+      "etiquette": "apprendre_garde"
     },
     {
       "pose": {
