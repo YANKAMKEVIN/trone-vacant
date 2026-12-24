@@ -166,3 +166,17 @@ les puits éteints au nord, le camp de la Lance à l'ouest et la butte du Grand 
 Chapitre 6 : `--depart=chapitre6_region` (la Brume, quatre quêtes) et `chapitre6_region_jour` (l'assaut), drapeau `region.lacs`. Les puits soufflent à peine ; le choix de
 la Brume les rallume tous, celui du Jour attend le serment. **Plusieurs passages discrets par lieu** : `data/recit/discretion/<lieu>.json` accepte `passages`
 ([StealthField.attach], [StealthField.of] rend celui qui est actif).
+
+## Septième région : les Monts Voilés (chapitres 1 et 2)
+
+`monts_region` (`tools/region/monts.py`, `--depart=monts_region`, bot du même nom). **Science du souffle** : des anneaux de pierre et de bronze écartaient les nuages,
+les stèles respirent. D'après les images cibles CH1 et CH2 : terre ocre, chaume épais, bannières indigo, dalles, pins tordus. Le relief n'est pas une vallée mais un
+archipel : au-delà d'une largeur donnée autour des chemins, le sol plonge à -3 m sous une mer de nuages (`brume_altitude` 7) ; la forêt et le défilé ont leur propre
+largeur ; vingt-six pics se dressent dans le vide. École au centre, Sentier au sud, Cour d'armes à l'est, Forêt des brumes à l'ouest, Cercle des Rois au nord, Crêtes au
+nord-est, Forge au nord-ouest, Passe basse au sud-est ; quatre boucles, deux ponts de cordes. Budget léger : au plus 283 000 triangles au moyen, 313 000 au haut.
+
+Chapitres : `--depart=chapitre1_region`, `chapitre2_region`, drapeau `region.monts`. Le Refuge reste un intérieur. La veine du Cercle, balayée par Kamé, réveille la
+lumière de tout le pays ; le Feu de la Forge la porte au plein.
+
+**Creux sans retour** : `tools/region/pieges.py` cherche sur chaque relief les cases où l'on tombe sans pente pour remonter (0,6 m par mètre au plus) ; `atelier.write_map`
+les écrit (`pieges`), [RegionRescue] y ramène le héros au dernier chemin après 1,4 s. Rien à déclarer pour une région neuve.

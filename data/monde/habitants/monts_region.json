@@ -1,0 +1,27 @@
+{
+  "_doc": "Écrit par tools/region/recit_monts.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "eleve_a", "corps": "eleve_ecole", "position": [47, 8.6], "orientation_deg": 130, "geste": "veiller", "moments": ["matin", "jour"]},
+    {"id": "eleve_b", "corps": "eleve_ecole", "position": [38.6, 17], "orientation_deg": 60, "geste": "veiller", "moments": ["matin", "jour"]},
+    {"id": "cuisiniere", "corps": "pileuse", "position": [12.6, 25], "orientation_deg": 230, "geste": "piler", "moments": ["matin", "jour", "soir"]},
+    {"id": "tisserande", "corps": "tisserande", "position": [-13.4, 26.4], "orientation_deg": 130, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "ancien", "corps": "ancien_kelenga", "position": [-22, 6.8], "orientation_deg": 60, "geste": "parler", "moments": ["matin", "jour", "soir"]},
+    {"id": "ancienne", "corps": "guerisseuse", "position": [-21.8, 9.6], "orientation_deg": 110, "geste": "parler", "moments": ["jour", "soir"]},
+    {"id": "veilleur", "corps": "eleve_ecole", "trajet": [[1, 38, 8], [-1, 48, 8]], "allure": 0.9, "geste": "veiller", "moments": ["soir", "nuit"]},
+    {"id": "porteuse", "corps": "porteuse", "trajet": [[0, 38, 3], [0, 26, 0], [9, 21, 4], [15, 9, 4], [9, 21, 0], [0, 26, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "eleve_c", "corps": "jeune_kelenga", "trajet": [[-16, 20, 4], [-6, 24, 0], [6, 24, 3], [12, 12, 4], [0, 8, 2]], "allure": 1.2, "moments": ["matin", "jour"]},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[5, 26, 1.5], [-5, 25, 0], [-9, 18, 2], [-5, 10, 0], [5, 10, 1], [9, 18, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[6, 25, 1], [-4, 26, 0], [-9, 19, 2.4], [-4, 9, 0], [6, 11, 1], [9, 19, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"]}
+  ],
+  "troupeaux": [
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_pilon", "position": [12, 25], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_marche", "position": [0, 20], "moments": ["matin", "jour"]},
+    {"son": "village_cristal", "position": [0, -62]},
+    {"son": "village_cristal", "position": [36, -21]},
+    {"son": "village_cristal", "position": [88, -114]}
+  ]
+}

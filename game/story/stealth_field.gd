@@ -20,6 +20,8 @@ var place: Place
 var stealth: Stealth
 var data: Dictionary = {}
 var guards: Array[Node3D] = []
+## Où le héros a été vu la dernière fois (rapport du bot).
+var caught_at := Vector2.ZERO
 var cones: Array[MeshInstance3D] = []
 ## Déclencheur du bouton VOILE, recollé chaque image sous les pieds de Sika.
 var _veil_trigger: Dictionary = {}
@@ -130,6 +132,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_caught() -> void:
+	caught_at = _player_at()
 	# Cloche du lieu si la donnée en prévoit une (`declencheurs.json` › alerte) ; sinon rien.
 	SoundCues.play(SoundCues.guard_alert(place.layout.id))
 	place.story.banner.notify(str(data.get("vu", I18n.t("Un soldat t'a vu."))), "perte")

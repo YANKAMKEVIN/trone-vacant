@@ -384,7 +384,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parcours: [chapitre5_region, chapitre5_region_vent, foret_region, chapitre8_region, chapitre8_region_paix, collines_region, chapitre7_region, chapitre7_region_fourneau, fleuve_region, chapitre9_region, chapitre9_region_racheter, terres_region, chapitre10_region, chapitre10_region_renvoi, lacs_region, chapitre6_region, chapitre6_region_jour]
+        parcours: [chapitre5_region, chapitre5_region_vent, foret_region, chapitre8_region, chapitre8_region_paix, collines_region, chapitre7_region, chapitre7_region_fourneau, fleuve_region, chapitre9_region, chapitre9_region_racheter, terres_region, chapitre10_region, chapitre10_region_renvoi, lacs_region, chapitre6_region, chapitre6_region_jour, monts_region, chapitre1_region, chapitre2_region]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4

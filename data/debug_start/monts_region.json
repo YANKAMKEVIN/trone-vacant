@@ -1,0 +1,43 @@
+{
+  "_doc": "Départ direct (--depart=monts_region) : la région des Monts Voilés, hors de l'histoire (chapitre 2 fini). Valeurs [D].",
+  "place": "monts_region",
+  "position": [
+    0.0,
+    14.0,
+    141.0
+  ],
+  "yaw": 0.3,
+  "moment": "jour",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "ch1.etape": "fin",
+    "deblocage.lance": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.assaut": true,
+    "allegeance.tidiane": 18,
+    "ch1.aveu": true,
+    "ch1.tidiane": "sauve",
+    "trace.misericorde": true,
+    "secret.roi_01": true,
+    "chapitre2.fini": true,
+    "region.monts": true
+  },
+  "party": {
+    "actifs": [
+      "kame"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 1080
+      }
+    },
+    "sac": {
+      "baume": 3
+    },
+    "cauris": 0
+  }
+}

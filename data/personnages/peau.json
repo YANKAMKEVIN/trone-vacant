@@ -154,6 +154,7 @@
     "passeur_lacs": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "ebene", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
     "vieille_remedes": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
     "bintou": {"masque": "res://assets/personnages/fatou/fatou_peau.png", "mesuree": "905532", "correction": 0.6, "cible": "ebene"},
+    "ngando": {"masque": "res://assets/personnages/koffi/koffi_peau.png", "mesuree": "8d5237", "correction": 0.6, "cible": "ebene"},
     "jeune_kelenga": {"masque": "res://assets/personnages/modou/modou_peau.png", "mesuree": "894d2f", "correction": 0.6, "cible": "cacao"},
     "ancien_kelenga": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "cacao", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
     "berger_kelenga": {"masque": "res://assets/personnages/berger/berger_peau.png", "mesuree": "7c4b33", "correction": 0.6, "cible": "acajou"},

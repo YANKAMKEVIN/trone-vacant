@@ -81,8 +81,8 @@ def stealth():
     old = lambda p: {k: v for k, v in json.load(open(os.path.join(ROOT, f"data/recit/discretion/{p}.json"), encoding="utf-8")).items() if k != "_doc"}
     ilot, camp = old("ilot_pecheurs"), old("grand_puits")
     for passage, rounds, hides, start, end in (
-            (ilot, [[[84, -104], [84, -91]], [[76, -91], [76, -103]]], [[91.4, -101], [79.8, -102.6]], [98, -93.6], [67, -99]),
-            (camp, [[[-85, -16], [-85, -26]], [[-95, -31], [-95, -20]]], [[-79, -23], [-90, -20]], [-63, -13.4], [-102, -32])):
+            (ilot, [[[85.4, -104], [85.4, -91]], [[79, -91], [79, -103]]], [[91.8, -101], [82, -102.8]], [98, -93.6], [67, -99]),
+            (camp, [[[-85, -16], [-85, -26]], [[-91, -30], [-91, -19]]], [[-79, -23], [-90, -20]], [-63, -13.4], [-98.6, -28.8])):
         for guard, walk in zip(passage["gardes"], rounds):
             guard["ronde"] = walk
         for spot, at in zip(passage["cachettes"], hides):

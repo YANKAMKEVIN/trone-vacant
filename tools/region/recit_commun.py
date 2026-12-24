@@ -7,7 +7,7 @@ AUTO = {"arrivee": None, "auto": True}
 MOMENTS = {"m": "matin", "j": "jour", "s": "soir", "n": "nuit"}
 
 
-def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None):
+def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None, trial_if=None):
     """triggers : id → (lieu, id d'origine, [x, z], changements) ; actors : id → (lieu, id, [x, z], orientation, changements) ;
     fights : id → (lieu, centre, orientation, regard[, changements]) : dans une région, un groupe se poste loin du héros ; son étape peut donc
     commencer sous ses yeux, d'où un `si` élargi à l'étape d'avant ; twins : combats posés à deux endroits, id → (condition, (lieu, centre, orientation, regard, condition)) ;
@@ -46,7 +46,7 @@ def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), 
         met.append({**fight(key, *spec[:4]), "si": spec[4]})
     base = {f["id"]: f for f in met}
     stage = chapter.split()[-1]
-    met += [{**{k: v for k, v in base[name].items() if k != "sur_demande"}, "id": "reg_" + name, "si": f"!ch{stage}.etape"} for name in trial]
+    met += [{**{k: v for k, v in base[name].items() if k != "sur_demande"}, "id": "reg_" + name, "si": trial_if or f"!ch{stage}.etape"} for name in trial]
     write(f"data/battle/placements/{place}.json", words + f"combats du {chapter} sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].", {"rencontres": met})
     folk = []
     for name, body, at, turn, act, when in people:

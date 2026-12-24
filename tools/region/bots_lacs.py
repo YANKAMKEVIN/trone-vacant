@@ -50,7 +50,7 @@ if __name__ == "__main__":
             leg([stop(-11, -9.6, 1), [-4, -9], stop(4, -7.8), [-2, -4], [-5, 2], [-3.6, 17], stop(-9.6, 20.6), [-3.6, 17], [4, 16.4], [14, 19], stop(21.8, 21.6), [27, 27], stop(29.2, 28.4), [27, 27], [19, 19.6], [4, 16.4], [-6.4, 17], stop(-13, 13.8), [-6.4, 17], [4, 16.4], [7, 1], [11, -5], stop(16, -8), [11, -5], [2, -5], [-6, -8], stop(-7.4, -13.2)] + PIER[:2]
                 + [stop(-23.6, -16.6), [-26, -18], [-32, -23], stop(-34.8, -25), [-32, -23]] + PIER[::-1][1:] + [[-8, -8], [-5, -1], stop(-9.8, 1.8), [-5, -1], [2, -5], [11, -5], stop(19, -9), stop(14, -6), [8, -8], [2, -13], stop(0, -20.4)],
                 ["cache_1", "cache_a", "passeur_2", "pecheur", "remedes_2", "grenier_q2", "tunique", "cache_b", "lampe", "nanga", "cache_c", "cache_voile", "depart_camp"]),
-            leg([stop(-62, -11.6, 1), [-65, -16]] + [stop(-78, -19.6, 1)] + after(walk("roseaux"), -84, -21)[:-1] + [[-100.8, -47], [-92, -48.6], [-97, -57]] + HILL, ["voile_exploration"], [0, 0]),
+            leg([[-62, -11.6], [-65, -16]] + [stop(-78, -19.6, 1)] + after(walk("roseaux"), -84, -21)[:-1] + [[-100.8, -47], [-92, -48.6], [-97, -57]] + HILL, ["voile_exploration"], [0, 0]),
             leg([stop(-11, -9.6, 1)] + PIER, travel=False)]})
     write("data/bot/chapitre6_region_jour.json", {
         "_doc": "Écrit par tools/region/bots_lacs.py : le chapitre 6 dans la région, le Jour, l'histoire seule, l'assaut du camp.",

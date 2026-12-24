@@ -24,6 +24,7 @@ var scenes_played: Array[String] = []
 ## Lieux traversés, dans l'ordre.
 var places_seen: Array[String] = []
 var times_caught: int = 0
+var caught_where: String = ""
 ## Cinématiques passées (cartons de chapitre, générique), par id.
 var motions_skipped: Array[String] = []
 ## Gestes du foyer ou de la forge qui n'ont pas pu se faire.
@@ -105,7 +106,9 @@ func _follow_place() -> void:
 		if _field() != null:
 			_field().autoplay = true
 		for field: StealthField in place.find_children("Discretion*", "StealthField", false, false):
-			field.caught.connect(func() -> void: times_caught += 1)
+			field.caught.connect(func() -> void:
+				times_caught += 1
+				caught_where += " %s" % field.caught_at)
 	if places_seen.is_empty() or places_seen.back() != id:
 		places_seen.append(id)
 	if route.place != id and journey.arrive(id):
@@ -223,7 +226,7 @@ func _finish(reason: String = "") -> void:
 		problems.append("parcours inachevé : étape %d sur %d (%s)" % [journey.index + 1,
 			journey.legs.size(), route.place])
 	if times_caught > 0:
-		problems.append("vu %d fois par un garde" % times_caught)
+		problems.append("vu %d fois par un garde%s" % [times_caught, caught_where])
 	problems.append_array(camp_problems)
 	problems.append_array(journey.party_problems(place.state.party))
 	for flag in journey.expect_flags + route.expect_flags:
