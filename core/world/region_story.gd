@@ -9,7 +9,7 @@ const PATHS: PackedStringArray = ["res://data/regions/savanes_recit.json",
 	"res://data/regions/foret_recit.json", "res://data/regions/collines_recit.json",
 	"res://data/regions/fleuve_recit.json", "res://data/regions/terres_recit.json",
 	"res://data/regions/lacs_recit.json", "res://data/regions/monts_recit.json",
-	"res://data/regions/source_recit.json"]
+	"res://data/regions/source_recit.json", "res://data/regions/gue_recit.json"]
 
 static var _all: Array[Dictionary] = []
 

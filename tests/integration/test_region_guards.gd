@@ -4,7 +4,7 @@ extends GutTest
 
 const STARTS := {"foret_region": "chapitre8_region", "collines_region": "chapitre7_region", "fleuve_region": "chapitre9_region",
 	"terres_region": "chapitre10_region", "lacs_region": "chapitre6_region",
-	"monts_region": "chapitre2_region", "source_region": "chapitre4_region"}
+	"monts_region": "chapitre2_region", "source_region": "chapitre4_region", "gue_region": "chapitre11_region"}
 
 
 func test_guards_stand_on_the_way() -> void:
