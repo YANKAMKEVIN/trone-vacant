@@ -75,7 +75,7 @@ CROWD = {
     "serment_ekobo": ("ma_ekobo", "ma_ekobo", [2.4, 4.6], 170, "ch8.etape=serment", ""),
     "serment_yande": ("yande", "yande", [4.8, 6.8], -110, "ch8.etape=serment", ""),
     "serment_ancien": ("ancien", "ancien_ekok", [-2.4, 5.4], 130, "ch8.etape=serment", ""),
-    "camp_blesse": ("rebelle", "jeune_ekok", [113.8, -21.6], -120, "ch8.pas>=5 & !ch8.pas>=8", ""),
+    "camp_blesse": ("jeune_rebelle", "jeune_ekok", [113.8, -21.6], -120, "ch8.pas>=5 & !ch8.pas>=8", ""),
 }
 FIGHTS = {  # lieu d'origine, centre, orientation, regard
     "singes": ("lisiere", [19, 106], 0, 180), "fourmis": ("lisiere", [-11, 72], 0, 180),
