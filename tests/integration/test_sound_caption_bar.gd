@@ -45,3 +45,16 @@ func test_repetition_renews_visibility_until_the_new_expiry() -> void:
 	renewed.custom_step(0.3)
 	await wait_process_frames(2)
 	assert_eq(bar.stack.get_child_count(), 0)
+
+
+func test_evicting_an_old_row_does_not_leave_its_animation_alive() -> void:
+	var bar := SoundCaptionBar.new()
+	add_child_autofree(bar)
+	var first := bar.show_caption("Première indication", 2.0)
+	var tween: Tween = first.get_parent().get_meta("caption_tween")
+	bar.show_caption("Deuxième indication", 2.0)
+	bar.show_caption("Troisième indication", 2.0)
+	await wait_process_frames(2)
+	assert_eq(bar.stack.get_child_count(), 2)
+	assert_false(is_instance_valid(first))
+	assert_false(tween.is_valid(), "le Tween est lié à la ligne supprimée")

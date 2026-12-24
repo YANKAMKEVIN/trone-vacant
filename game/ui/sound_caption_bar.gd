@@ -89,7 +89,7 @@ func _hold(row: Node, panel: PanelContainer, seconds: float, enter: bool) -> voi
 	var fade := float(SoundCaptions.data().get("fondu_s", 0.2))
 	if enter and not calm:
 		panel.modulate.a = 0.0
-	var tween := create_tween()
+	var tween := row.create_tween()
 	row.set_meta("caption_tween", tween)
 	if enter and not calm:
 		tween.tween_property(panel, "modulate:a", 1.0, fade)
