@@ -3,7 +3,7 @@ extends GutTest
 const BOT = preload("res://tools/qa/session_bot.gd")
 const CASES := [
 	["chapitre5_region", "savanes_region", 5, 6, "dormir", Vector2(4.9, 3.4)],
-	["chapitre6_region", "lacs_region", 6, 7, "dormir_ch7", Vector2(-5.3, 11.4)],
+	["chapitre6_region", "lacs_region", 6, 7, "dormir_ch7", Vector2(-4.9, 11.4)],
 	["chapitre7_region", "collines_region", 7, 8, "dormir", Vector2(7.8, 9)],
 ]
 var _hero_flags: Dictionary
@@ -56,3 +56,31 @@ func test_continuous_driver_walks_to_rest_but_direct_starts_keep_their_route() -
 		var direct := BotJourney.load_journey(next_id)
 		BOT.bridge(direct, next_id, flags, direct.current().place)
 		assert_eq(direct.current().place, first.place, "pas de retour arrière au départ direct")
+
+
+func test_return_from_the_lakes_pier_keeps_the_character_clear_of_obstacles() -> void:
+	var state := Boot.debug_state("chapitre6_region")
+	state.flags["chapitre6.fini"] = true
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(5)
+	place.story.set_process(false)
+	var route: Dictionary = DataFile.load_dict("res://data/qa/transitions_campagne.json")["chapitre7_region"].route
+	var points: Array = [[-32, -23]] + route.waypoints
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.35
+	shape.height = 1.5
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.collision_mask = 1
+	query.exclude = [place.player.get_rid()]
+	var space := place.get_world_3d().direct_space_state
+	for i in range(1, points.size()):
+		var clear := true
+		var a := Vector2(points[i - 1][0], points[i - 1][1])
+		var b := Vector2(points[i][0], points[i][1])
+		for sample in 40:
+			var at := a.lerp(b, sample / 39.0)
+			query.transform.origin = Vector3(at.x, place.layout.ground_y(at.x, at.y) + 1.0, at.y)
+			if not space.intersect_shape(query).is_empty(): clear = false
+		assert_true(clear, "retour du ponton : segment " + str(i))

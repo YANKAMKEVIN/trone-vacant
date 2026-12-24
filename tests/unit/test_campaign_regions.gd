@@ -104,7 +104,8 @@ func test_source_review_route_does_not_depend_on_the_dialogue_reading_speed() ->
 			for i in range(1, path.size()):
 				for sample in 20:
 					var at: Vector2 = path[i - 1].lerp(path[i], sample / 19.0)
-					if guard.sees(at, phase * guard.cycle() / 40.0): safe = false
+					for drift in [Vector2.ZERO, Vector2(0.3, 0), Vector2(-0.3, 0), Vector2(0, 0.3), Vector2(0, -0.3)]:
+						if guard.sees(at + drift, phase * guard.cycle() / 40.0): safe = false
 		assert_true(safe, "le chemin de revue reste légal quelle que soit la phase de la ronde")
 
 

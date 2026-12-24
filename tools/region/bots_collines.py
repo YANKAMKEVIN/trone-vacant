@@ -44,7 +44,10 @@ def crest():
         far = lambda p: math.hypot(p[0] - x, p[1] - z)
         k = min(range(1, len(points)), key=lambda i: far(points[i - 1]) + far(points[i]) - math.dist(points[i - 1], points[i]))
         points = points[:k] + [points[k - 1 if far(points[k - 1]) < far(points[k]) else k], [x, z]] + points[k:]
-    return [stop(*p) if p in ([-67.8, -25.2], [-90, -37.9]) else p for p in points[:-1]] + [[-117, -13]]
+    result = [stop(*p) if p in ([-67.8, -25.2], [-90, -37.9]) else p for p in points[:-1]]
+    index = next(i for i, p in enumerate(result) if isinstance(p, dict) and p.get("position") == [-67.8, -25.2])
+    result.insert(index, [-69.8, -24.2])  # Revenir face à l’herbe, pas dos au bouton.
+    return result + [[-117, -13]]
 
 
 CREST = crest()
