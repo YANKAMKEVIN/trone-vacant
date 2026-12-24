@@ -234,7 +234,8 @@ MOMENTS = {
 }
 PROPS = [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [6.2, 0, 3.4], "yaw_deg": 0, "height": .5, "collider": "box"},
          {"id": "banc_foyer", "model": "res://assets/decor/marais/banc_bois.glb", "position": [7.6, 0, 1.4], "yaw_deg": 40, "height": .75, "collider": "box"},
-         {"id": "lance_brisee", "model": "res://assets/decor/savanes/lance_brisee.tscn", "position": [-93.0, 0, -4.8], "yaw_deg": 25, "height": 1.25, "collider": "none"}]
+         {"id": "lance_brisee", "model": "res://assets/decor/savanes/lance_brisee.tscn", "position": [-93.0, 0, -4.8], "yaw_deg": 25, "height": 1.25, "collider": "none"},
+         {"id": "cristal_puits", "model": "res://assets/decor/savanes/cristal_falaises.tscn", "position": [-118.85, 0, -39.15], "yaw_deg": 25, "height": 0.4, "collider": "none"}]
 FINDS = [{"id": k, "position": [x, z], **({"cauris": v} if isinstance(v, int) else {"objet": v, "modele": "res://assets/decor/prologue/jarre.glb", "hauteur": .6, "yaw_deg": 20})}
          for k, x, z, v in (("belvedere_col", -36, 113, 40), ("crete", -91, 66, 60), ("abri_berger", -78, 93, "baume"), ("herbes", 72, 73.5, 45), ("ravin", 77.5, 22, 50),
                             ("termitiere", 122, 1, 40), ("tour_guet", 111, 9, "baume"), ("bataille", -103.5, 2, 55), ("sommet", -135, -9, "tonique"), ("saut", -124, -60, 70),

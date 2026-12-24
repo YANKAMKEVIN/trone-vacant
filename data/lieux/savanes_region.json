@@ -2277,6 +2277,18 @@
    "yaw_deg": 25,
    "height": 1.25,
    "collider": "none"
+  },
+  {
+   "id": "cristal_puits",
+   "model": "res://assets/decor/savanes/cristal_falaises.tscn",
+   "position": [
+    -118.85,
+    0,
+    -39.15
+   ],
+   "yaw_deg": 25,
+   "height": 0.4,
+   "collider": "none"
   }
  ],
  "trouvailles": [

@@ -1,11 +1,13 @@
 {
-  "_doc": "Chapitre 5 : quête du puits muet ; le cristal, au fond de la grotte. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 5 : le cristal est cadré dans les falaises avant sa collecte. Le modèle de la région disparaît quand il est pris, sans nouveau coût ni drapeau.",
   "id": "ch5_q_cristal",
   "lieu": "falaises_vent",
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(Une pierre claire, froide, qui s'allume d'un bleu très pâle quand la rafale passe.)"
+      "texte": "(Une pierre claire, froide, qui s'allume d'un bleu très pâle quand la rafale passe.)",
+      "plan": "insert",
+      "objet": "cristal_puits"
     },
     {
       "pose": {

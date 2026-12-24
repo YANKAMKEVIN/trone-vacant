@@ -458,6 +458,18 @@
       "height": 0.8,
       "collider": "none",
       "cast_shadow": false
+    },
+    {
+      "id": "cristal_puits",
+      "model": "res://assets/decor/savanes/cristal_falaises.tscn",
+      "position": [
+        17,
+        0,
+        -12.1
+      ],
+      "yaw_deg": 25,
+      "height": 0.4,
+      "collider": "none"
     }
   ],
   "batisses": [
