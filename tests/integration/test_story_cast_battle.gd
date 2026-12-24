@@ -161,3 +161,26 @@ func test_the_chapter12_messenger_is_present_only_for_his_report() -> void:
 		place.story.cast.refresh()
 		assert_false(place.story.cast.shows("messager"), "il cède le passage après la scène")
 		place.free()
+
+
+func test_aya_is_present_for_the_pardon_but_absent_from_the_chapter4_chamber() -> void:
+	var place := await _place("chambre_aya", {"heros":"sika", "chapitre1.fini":true,
+		"ch4.etape":"chambre"})
+	place.story.set_process(false)
+	place.story.set_physics_process(false)
+	place.story.runner = StoryRunner.new(place.story.catalog.scene("ch4_06_porte_aya"), place.state.flags)
+	place.story.cast.refresh()
+	assert_false(place.story.cast.shows("mere_aya"), "au chapitre 4, Aya veille au Bassin")
+	place.state.flags["ch12.aya"] = "chambre"
+	place.story.runner = StoryRunner.new(place.story.catalog.scene("ch12_aya_02_chambre"), place.state.flags)
+	place.story.cast.refresh()
+	assert_true(place.story.cast.shows("mere_aya"), "Aya reçoit Alma en personne pour le pardon")
+	assert_false(StagingCast.find(place, place.story.cast, "mere_aya").is_empty())
+	place.story.staging._on_started("ch12_aya_02_chambre")
+	place.story.staging._on_line({"dit":"mere_aya", "texte":"Tu as grandi depuis hier.", "plan":"rapproche"})
+	assert_eq(place.story.staging.shot.get("qui", ""), "mere_aya", "le dialogue ne filme plus le héros à sa place")
+	place.story.staging._on_finished("ch12_aya_02_chambre")
+	place.story.runner = null
+	place.story.cast.refresh()
+	assert_false(place.story.cast.shows("mere_aya"), "la pose de scène ne bloque pas le coffre")
+	place.free()
