@@ -93,69 +93,8 @@ static func build(root: Node3D, flags: Dictionary) -> Dictionary:
 				material.set_shader_parameter("albedo_texture", tex)
 				_reflections[id] = material
 			mesh.set_surface_override_material(surface, _reflections[id])
-	var key := _key(figure)
+	var key := LakeVisionKey.create(figure)
 	return {"figure": figure, "mirror": mirror, "key": key, "water": water, "environment": env}
-
-
-static func _key(figure: CharacterModel) -> Node3D:
-	var root := Node3D.new()
-	root.name = "MoitieCle"
-	var gold := StandardMaterial3D.new()
-	gold.albedo_color = Color("e4bb68")
-	gold.metallic = 0.65
-	gold.roughness = 0.30
-	gold.emission_enabled = true
-	gold.emission = Color("c48c36")
-	gold.emission_energy_multiplier = 0.12
-	var points := PackedVector2Array([Vector2(-0.045, 0.060), Vector2(0.008, 0.065),
-		Vector2(-0.005, 0.022), Vector2(0.012, 0), Vector2(-0.008, -0.025), Vector2(0.006, -0.065), Vector2(-0.045, -0.055)])
-	var indices := Geometry2D.triangulate_polygon(points)
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	surface.set_material(gold)
-	for depth: float in [-0.004, 0.004]:
-		for i in indices:
-			surface.set_normal(Vector3(0, 0, signf(depth)))
-			surface.add_vertex(Vector3(points[i].x, points[i].y, depth))
-	for i in points.size():
-		var a := Vector3(points[i].x, points[i].y, -0.004)
-		var b := Vector3(points[(i + 1) % points.size()].x, points[(i + 1) % points.size()].y, -0.004)
-		var thick := Vector3(0, 0, 0.008)
-		for vertex: Vector3 in [a, b, b + thick, a, b + thick, a + thick]:
-			surface.set_normal((b - a).cross(thick).normalized())
-			surface.add_vertex(vertex)
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = surface.commit()
-	gold.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mesh.material_override = gold
-	root.add_child(mesh)
-	var cord := StandardMaterial3D.new()
-	cord.albedo_color = Color("503e28")
-	cord.roughness = 0.9
-	for side: float in [-1.0, 1.0]:
-		var from := Vector3(side * 0.055, 0.13, 0.02)
-		var to := Vector3(0, 0.025, 0)
-		var thread := CylinderMesh.new()
-		thread.top_radius = 0.0017
-		thread.bottom_radius = 0.0017
-		thread.height = from.distance_to(to)
-		thread.radial_segments = 5
-		var strand := MeshInstance3D.new()
-		strand.mesh = thread
-		strand.material_override = cord
-		strand.position = (from + to) * 0.5
-		strand.quaternion = Quaternion(Vector3.UP, (to - from).normalized())
-		root.add_child(strand)
-	var neck := DialoguePose.bone_of(figure.skeleton, "Neck")
-	var holder := BoneAttachment3D.new()
-	holder.bone_idx = neck
-	figure.skeleton.add_child(holder)
-	holder.add_child(root)
-	var frame := CharacterOutfit._relative(figure.skeleton, figure) * figure.skeleton.get_bone_global_rest(neck)
-	# Repère réel du cou, puis poitrine : ne jamais supposer une taille de corps adulte.
-	var chest := frame.origin + Vector3(0, -0.07, -0.23)
-	root.transform = frame.affine_inverse() * Transform3D(Basis().scaled(Vector3.ONE * 0.55), chest)
-	return root
 
 
 static func _ruins(root: Node3D, stone: StandardMaterial3D) -> void:
