@@ -49,6 +49,10 @@ static func attach(target: StoryDirector) -> DialogueStaging:
 	staging.name = "MiseEnScene"
 	staging.director = target
 	staging.place = target.place
+	var lighting: Dictionary = target.place.layout.data.get("dialogue_lumiere", {})
+	if not lighting.is_empty():
+		staging.settings = staging.settings.duplicate(true)
+		(staging.settings.lumiere as Dictionary).merge(lighting, true)
 	target.add_child(staging)
 	target.scene_started.connect(staging._on_started)
 	target.scene_finished.connect(staging._on_finished)
