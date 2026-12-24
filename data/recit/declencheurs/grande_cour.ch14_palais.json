@@ -107,6 +107,17 @@
       ],
       "orientation_deg": 120,
       "si": "ch14.palais=epilogue & fin.issue=couronnement & awa.rejoint"
+    },
+    {
+      "id": "sekou_couronnement",
+      "personnage": "sekou",
+      "position": [
+        2,
+        6
+      ],
+      "orientation_deg": 146.3,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement",
+      "pendant": "ch14_palais_06_couronnement"
     }
   ]
 }

@@ -46,7 +46,9 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul."
+      "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "sika",
