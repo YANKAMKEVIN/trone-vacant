@@ -97,7 +97,7 @@ on:
         description: Avec audit_lot=campagne, chapitre à filmer intégralement et sans son
         type: choice
         default: '3'
-        options: [prologue, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', palais, fins, tous]
+        options: [prologue, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', palais, fins, suite, tous]
       audit_prise:
         description: Prise ciblée du chapitre 5 avec kelenga_film_prises
         type: choice
@@ -1197,7 +1197,8 @@ jobs:
           import json, os
           chapter = os.environ['CHAPITRE']
           main = ['prologue'] + ['chapitre12_capitale' if i == 12 else f'chapitre{i}_region' for i in range(1, 15)] + ['chapitre14_palais_region']
-          special = {'tous': main, 'prologue': ['prologue'], 'palais': ['chapitre14_palais_region'],
+          special = {'tous': main, 'suite': main[3:] + ['chapitre14_palais_couronnement', 'chapitre14_palais_exil'],
+                     'prologue': ['prologue'], 'palais': ['chapitre14_palais_region'],
                      'fins': ['chapitre14_palais_region', 'chapitre14_palais_couronnement', 'chapitre14_palais_exil']}
           assert chapter in special or chapter in map(str, range(1, 15)), 'Chapitre inconnu'
           routes = special[chapter] if chapter in special else ['chapitre12_capitale' if chapter == '12' else f'chapitre{chapter}_region']
