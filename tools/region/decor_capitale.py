@@ -81,7 +81,7 @@ def placed():
     out += [piece(f"cuves_{i}", "cuves_teinture", x, z, 5.6, 40 * i) for i, (x, z) in enumerate([(-118, 74), (-108, 92), (-99, 71.6)])] + [piece(f"etendoir_{i}", "etendoir", x, z, 9.6, yaw) for i, (x, z, yaw) in enumerate([(-122, 84, 80), (-101, 63.6, 10), (-114, 97.6, -20), (-92, 95, 40)])]
     out += [piece(f"faubourg_{i}", kind, x, z, size, toward(x, z, -108, 80)) for i, (kind, size, x, z) in enumerate([("maison_ekondo_claire", 6.2, -126, 68), ("maison_ekondo", 6.8, -128, 94), ("maison_ekondo_claire", 6.2, -104, 104), ("maison_ekondo", 6.8, -84, 72), ("maison_ekondo_claire", 6.2, -121, 57)])]
     # La plaine du siège : les tentes de l'Aube, un chariot renversé, des palissades.
-    out += [piece("tente_o", "toile_aube", -14, 122, 4.6, 10), piece("tente_e", "toile_aube", 15, 121, 4.6, -10), piece("tente_conseil", "tente_conseil", 24, 108, 9.2, -70), piece("chariot", "charrette", -13, 92, 3.6, 40), piece("chariot_1", "charrette", 17, 84, 3.6, 200)]
+    out += [piece("tente_o", "toile_aube", -14, 122, 4.6, 10), piece("tente_e", "toile_aube", 15, 121, 4.6, -10), piece("tente_conseil", "tente_conseil", 24, 108, 9.2, -70), piece("chariot", "charrette", -22, 92, 3.6, 40), piece("chariot_1", "charrette", 17, 84, 3.6, 200)]
     out += [piece(f"palissade_{i}", "palissade_lance", x, z, 6.0, yaw) for i, (x, z, yaw) in enumerate([(-22, 70, 10), (-14, 66, -6), (15, 67, 8), (24, 72, -12), (-34, 76, 20), (38, 78, -10)])]
     out += [piece(f"eboulis_{i}", "rocher_monts", BRECHE[0] + a, BRECHE[1] + b, s, 70 * i) for i, (a, b, s) in enumerate([(-6.6, 1, 3.6), (6.8, -1, 3.8), (-5.6, -4, 2.6), (6, 5, 2.4)])]
     return out
