@@ -255,3 +255,16 @@ func test_nothing_on_the_skull_hangs_from_an_arm() -> void:
 					if weights[v * per + k] > 0.3 and str(mesh.skin.get_bind_name(bones[v * per + k])).contains("Arm"):
 						lost += 1
 			assert_eq(lost, 0, id + " : points du crâne tenus par un bras")
+
+
+func test_recent_companions_use_their_existing_body_instead_of_a_capsule() -> void:
+	var fighters := BattleCatalog.shared().fighters
+	for id in ["nene", "ekwalla", "pa_eboa", "tamo", "yande", "yande_eclaireuse"]:
+		var profile: Dictionary = fighters[id]
+		var figure := BattleFigure.pick(id, profile)
+		assert_false(figure.is_empty(), id + " : son modèle existe déjà dans le jeu")
+		var combatant := Combatant.from_profile(id, profile, Combatant.ALLY, 0)
+		var body := BattleStage.make_figure(combatant, profile)
+		add_child_autofree(body)
+		assert_eq(body.find_children("*", "CharacterModel", true, false).size(), 1,
+			id + " doit montrer son vrai corps, pas un volume neutre")

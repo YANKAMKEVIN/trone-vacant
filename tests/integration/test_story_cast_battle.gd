@@ -49,3 +49,53 @@ func test_fatou_yields_to_her_ally_body_while_alma_remains_at_the_gate() -> void
 	assert_true(place.story.cast.shows("alma"), "Alma reste témoin de son éclair involontaire")
 	var ally := field.battle_scene.battle.find("fatou")
 	assert_not_null(field.battle_scene.stage.figure(ally.uid))
+
+
+func _yields(place: Place, group_id: String, people: Array[String]) -> void:
+	var field := place.get_node("Rencontres") as EncounterField
+	var group := field.group(group_id)
+	assert_false(group.is_empty(), group_id + " : rencontre réelle")
+	if group.is_empty(): return
+	for who in people:
+		assert_true(place.story.cast.shows(who), who + " présent avant le combat")
+	place.story.cast.suspend_for_battle(group)
+	for who in people:
+		assert_false(place.story.cast.shows(who), who + " ne doit pas rester en double")
+	place.story.cast.restore_after_battle()
+	for who in people:
+		assert_true(place.story.cast.shows(who), who + " revient pour la suite du récit")
+
+
+func test_source_training_profiles_yield_their_actual_story_bodies() -> void:
+	var place := await _place("source_region", {"heros": "sika", "ch3.etape": "exercice"})
+	for who in ["ndeye", "tano", "ahou"]:
+		_yields(place, who, [who] as Array[String])
+
+
+func test_adult_tidiane_yields_during_the_commandment_exercise() -> void:
+	var place := await _place("monts_region", {"prologue.fini": true, "chapitre1.fini": true,
+		"ch2.etape": "commandement"})
+	_yields(place, "exercice", ["tidiane"] as Array[String])
+
+
+func test_both_perspectives_of_the_twins_duel_have_one_body_per_opponent() -> void:
+	for hero in ["kame", "sika"]:
+		var place := await _place("gue_region", {"heros": hero, "chapitre1.fini": true,
+			"chapitre3.fini": true, "ch11.etape": "duel_" + hero})
+		var people: Array[String] = []
+		people.assign(["sika", "ndeye"] if hero == "kame" else ["kame", "tidiane"])
+		_yields(place, "jumeaux_" + hero, people)
+
+
+func test_yande_yields_to_the_scout_encounter() -> void:
+	var place := await _place("foret_region", {"heros": "sika", "chapitre3.fini": true,
+		"ch8.etape": "nuit"})
+	_yields(place, "yande", ["yande"] as Array[String])
+
+
+func test_capital_commanders_yield_to_their_siege_profiles() -> void:
+	for commander in ["modou", "kouassi"]:
+		var phase := "plaine" if commander == "modou" else "porte"
+		var place := await _place("capitale_region", {"heros": "kame", "chapitre1.fini": true,
+			"ch14.etape": phase})
+		_yields(place, commander, [commander] as Array[String])
