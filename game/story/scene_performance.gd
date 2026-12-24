@@ -143,11 +143,21 @@ func _apply(at: float) -> void:
 			beat_time = at - elapsed
 			var k := smoothstep(0.0, float(shot.duree), beat_time)
 			camera.position = _world(shot.de).lerp(_world(shot.get("a", shot.de)), k)
-			var aim := _world(shot.regard).lerp(_world(shot.get("regard_fin", shot.regard)), k)
+			var aim := _focus(shot, k)
 			camera.look_at(aim)
 			camera.fov = float(shot.get("champ", 40.0))
 			break
 		elapsed += float(shot.duree)
+
+
+func _focus(shot: Dictionary, k: float) -> Vector3:
+	var who := str(shot.get("acteur_vise", ""))
+	if actors.has(who):
+		var face := (actors[who].pose as PerformancePose).last_face
+		if face != Vector3.INF:
+			var shift: Array = shot.get("decalage_vise", [0, -0.08, 0])
+			return place.to_local(face) + Vector3(shift[0], shift[1], shift[2])
+	return _world(shot.regard).lerp(_world(shot.get("regard_fin", shot.regard)), k)
 
 
 func _sample(frames: Array, at: float) -> Dictionary:

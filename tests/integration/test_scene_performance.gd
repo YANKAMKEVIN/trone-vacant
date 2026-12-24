@@ -199,3 +199,31 @@ func test_the_walk_clock_follows_the_movement_instead_of_sliding_at_constant_pac
 	assert_eq(str(take.actors.issa.model.player.current_animation), str(take.actors.issa.model.entry.clips.idle))
 	assert_almost_eq(float(take.actors.issa.model.player.speed_scale), 1.0, 0.001)
 	take.settle()
+
+
+func test_the_wounded_portrait_tracks_the_actual_face_and_keeps_both_hands_in_frame() -> void:
+	var place := await _place("chapitre5_epilogue", true)
+	ScenePerformance.play(place.story, "massamba_defaite")
+	var take := place.get_node("Interpretation") as ScenePerformance
+	take.set_process(false)
+	take._apply(2.5)
+	await wait_process_frames(16)
+	take._apply(2.5)
+	var pose := take.actors.massamba.pose as PerformancePose
+	var y := take.camera.unproject_position(pose.last_face).y / get_viewport().get_visible_rect().size.y
+	assert_between(y, 0.28, 0.55, "le visage abaissé reste au centre du portrait")
+	for side: String in ["Left", "Right"]:
+		assert_true(take.camera.is_position_in_frustum(pose.last_points[side + "Hand"]), "la main " + side + " raconte aussi la blessure")
+	take.settle()
+
+
+func test_the_first_after_battle_frame_does_not_restore_a_healthy_body() -> void:
+	var place := await _place("chapitre5_epilogue", true)
+	ScenePerformance.play(place.story, "massamba_defaite")
+	var take := place.get_node("Interpretation") as ScenePerformance
+	take.set_process(false)
+	await wait_process_frames(4)
+	var pose := take.actors.massamba.pose as PerformancePose
+	assert_gt(pose.last_hip_drop, 0.04, "Massamba est déjà blessé au raccord, avant toute nouvelle animation")
+	assert_lt(pose.last_hands.Left.z, -0.02, "la main reste devant le corps dès l'entrée")
+	take.settle()

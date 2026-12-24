@@ -158,8 +158,8 @@
               -4
             ],
             "yaw": 180,
-            "pose": "",
-            "souffle": 0,
+            "pose": "blesse",
+            "souffle": 1.8,
             "regard": "kame",
             "humeur": "doute",
             "expression": 0.8
@@ -228,9 +228,9 @@
         {
           "duree": 2.5,
           "de": [
-            0.9,
-            1.28,
-            -2.4
+            0.95,
+            1.25,
+            -2.05
           ],
           "regard": [
             0,
@@ -239,9 +239,15 @@
           ],
           "champ": 38,
           "a": [
-            0.85,
+            0.9,
             1.25,
-            -2.5
+            -2.15
+          ],
+          "acteur_vise": "massamba",
+          "decalage_vise": [
+            0,
+            -0.08,
+            0
           ]
         }
       ]
