@@ -16,6 +16,9 @@ func run(target: SceneTree) -> void:
 		if arg == "--bot=chapitre5_massamba":
 			await _route()
 			return
+	if selection == "roi":
+		await _royal()
+		return
 	if not selection in ["ensemble", "defaite", "retrouvailles", "reve"]:
 		push_error("Prise inconnue : " + selection)
 		tree.quit(1)
@@ -53,13 +56,41 @@ func run(target: SceneTree) -> void:
 		await tree.process_frame
 		await tree.process_frame
 	var folder := "res://build/audit_reference/natif/3d/chapitre5_epilogue"
+	_save_report(folder)
+	tree.quit()
+
+
+func _royal() -> void:
+	var state := Boot.debug_state("prologue")
+	state.place = "salle_du_trone"
+	state.position = Vector3(-5.2, 0, 1)
+	state.flags["eclairage"] = "nuit"
+	ChapterCards.mark_seen(state.flags)
+	HeroNames.flags = state.flags
+	var place := Place.create(state)
+	place.shots_enabled = true
+	tree.root.add_child(place)
+	for frame in 3: await tree.physics_frame
+	place.story.set_process(false)
+	place.story.panel.hide()
+	place.story.title.hide_now()
+	place.story.subtitle.hide_now()
+	var start := Engine.get_process_frames()
+	await ScenePerformance.play(place.story, "roi_hors_champ")
+	timeline.append({"prise": "roi_hors_champ", "image_debut": start, "image_fin": Engine.get_process_frames()})
+	_save_report("res://build/audit_reference/natif/3d/prologue_roi")
+	place.queue_free()
+	await tree.process_frame
+	tree.quit()
+
+
+func _save_report(folder: String) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var report := {"etat_construit": true, "vitesse": 1, "cadence_fixe": 24, "profilage": false,
 		"audio": "Dummy", "selection": selection, "prises": timeline, "moteur": Engine.get_version_info().string}
 	var file := FileAccess.open(folder + "/performance.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  "))
-	print("FILM_CHAPITRE5 ", JSON.stringify(report))
-	tree.quit()
+	print("FILM_RECIT_3D ", JSON.stringify(report))
 
 
 func _route() -> void:
