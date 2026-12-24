@@ -1,0 +1,34 @@
+{
+  "_doc": "Écrit par tools/region/recit_fleuve.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "pecheuse_a", "corps": "pecheuse", "position": [-18.4, 20.6], "orientation_deg": 20, "geste": "tisser", "moments": ["matin", "jour", "soir"]},
+    {"id": "pecheur_a", "corps": "pecheur", "position": [25.4, -11.8], "orientation_deg": 150, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "vendeuse_a", "corps": "vendeuse", "position": [-24.0, 12.0], "orientation_deg": 30, "geste": "vendre", "moments": ["matin", "jour", "soir"]},
+    {"id": "vendeuse_b", "corps": "pecheuse", "position": [-19.0, 11.2], "orientation_deg": -20, "geste": "vendre", "moments": ["matin", "jour"]},
+    {"id": "pileuse", "corps": "pileuse", "position": [-24.6, -4.0], "orientation_deg": 90, "geste": "piler", "moments": ["matin", "jour", "soir"]},
+    {"id": "conteur", "corps": "ancien_kelenga", "position": [6.6, 13.2], "orientation_deg": 230, "geste": "parler", "moments": ["soir", "nuit"]},
+    {"id": "aine", "corps": "guerisseuse", "position": [7.0, 9.8], "orientation_deg": 300, "geste": "parler", "moments": ["matin", "jour", "soir"]},
+    {"id": "porteuse", "corps": "porteuse", "trajet": [[0, 44, 4], [0, 30, 0], [-4, 14, 3], [-14, 14, 0], [-20, 14, 5], [-14, 14, 0], [-4, 14, 0], [0, 30, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "passant", "corps": "pecheur", "trajet": [[24, 10, 6], [15, 10.8, 0], [6, 1, 4], [0, -9, 0], [0, -20, 6], [0, -9, 0], [6, 1, 0], [15, 10.8, 0]], "allure": 1.1, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[4, 14, 1.5], [-5, 12, 0], [-7, 5, 2], [-4, -1, 0], [5, 0, 1], [7, 7, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[5, 13, 1], [-4, 13, 0], [-6, 6, 2.4], [-3, 0, 0], [6, 1, 1], [8, 8, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"]},
+    {"id": "saunier_a", "corps": "saunier", "position": [73.8, 36.2], "orientation_deg": 60, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "sauniere", "corps": "sauniere", "position": [89.6, 45.0], "orientation_deg": 200, "geste": "piler", "moments": ["matin", "jour"]},
+    {"id": "saunier_b", "corps": "saunier", "trajet": [[66, 32, 5], [78, 30, 0], [90, 36, 6], [78, 30, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "sauniere_b", "corps": "sauniere", "position": [98.6, 34.8], "orientation_deg": 130, "geste": "tisser", "moments": ["jour", "soir"]},
+    {"id": "veilleur", "corps": "pecheur", "trajet": [[1, 26, 8], [-1, 40, 8]], "allure": 0.9, "geste": "veiller", "moments": ["soir", "nuit"]},
+    {"id": "garde_chaine_a", "corps": "lancier_casque", "trajet": [[104, -33, 8], [96, -26, 8]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!ch9.etape=peage & !ch9.etape=tour & !ch9.etape=salle & !ch9.etape=serment & !chapitre9.fini"},
+    {"id": "garde_chaine_b", "corps": "lancier_bandeau", "position": [84.6, -28.6], "orientation_deg": 30, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!ch9.etape=peage & !ch9.etape=tour & !ch9.etape=salle & !ch9.etape=serment & !chapitre9.fini"}
+  ],
+  "troupeaux": [
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_marche", "position": [-21, 14], "moments": ["matin", "jour"]},
+    {"son": "village_pilon", "position": [-24, -4], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_cristal", "position": [0, 6]},
+    {"son": "village_cristal", "position": [111, -44]},
+    {"son": "village_pilon", "position": [89, 45], "moments": ["matin", "jour"]}
+  ]
+}

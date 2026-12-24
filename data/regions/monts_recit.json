@@ -1,0 +1,247 @@
+{
+ "_doc": "Les chapitres 1 et 2 dans la région ([RegionStory]), écrit par tools/region/recit_monts.py ; mêmes champs que savanes_recit.json. Les stèles dorment jusqu'à ce que Kamé balaie le Cercle des Rois : la veine se réveille et le souffle gagne les Monts. Valeurs [D].",
+ "region": "monts_region",
+ "drapeau": "region.monts",
+ "arrivees": {
+  "sentier_brumes": [
+   [
+    [
+     0,
+     27
+    ],
+    [
+     0,
+     141
+    ]
+   ]
+  ],
+  "ecole_monts": [
+   [
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     22
+    ]
+   ],
+   [
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     22
+    ]
+   ],
+   [
+    [
+     0,
+     11.5
+    ],
+    [
+     0,
+     22
+    ]
+   ],
+   [
+    [
+     -6.5,
+     -4
+    ],
+    [
+     -13,
+     6.2
+    ]
+   ],
+   [
+    [
+     6,
+     -4
+    ],
+    [
+     25,
+     13.6
+    ]
+   ],
+   [
+    [
+     0,
+     -11
+    ],
+    [
+     26,
+     -15
+    ]
+   ]
+  ],
+  "cour_armes": [
+   [
+    [
+     0,
+     7
+    ],
+    [
+     35,
+     13
+    ]
+   ]
+  ],
+  "cercle_rois": [
+   [
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     -51.4
+    ]
+   ]
+  ],
+  "foret_brumes": [
+   [
+    [
+     0,
+     22
+    ],
+    [
+     -36,
+     19.6
+    ]
+   ]
+  ],
+  "cretes": [
+   [
+    [
+     0,
+     28
+    ],
+    [
+     54,
+     3.4
+    ]
+   ]
+  ],
+  "forge_sommet": [
+   [
+    [
+     0,
+     28
+    ],
+    [
+     -59.4,
+     -57.6
+    ]
+   ]
+  ],
+  "passe_basse": [
+   [
+    [
+     0,
+     -28
+    ],
+    [
+     56.4,
+     25.2
+    ]
+   ],
+   [
+    [
+     0,
+     26
+    ],
+    [
+     108,
+     131
+    ],
+    true
+   ]
+  ]
+ },
+ "flammes": true,
+ "energie": [
+  {
+   "si": "deblocage.feu | chapitre2.fini",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch1.veine | chapitre1.fini",
+   "valeur": 0.75
+  },
+  {
+   "si": "!ch1.etape",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch1.etape",
+   "valeur": 0.22
+  }
+ ],
+ "repos": {
+  "ch1.etape": "montee",
+  "ch2.etape": "retour"
+ },
+ "eveil": {
+  "si": "ch1.veine",
+  "drapeau": "region.monts.rallume",
+  "centre": [
+   0,
+   -62
+  ],
+  "rayon": 320,
+  "duree": 14.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    0,
+    16
+   ],
+   "plein": 24,
+   "rayon": 56
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    -62
+   ],
+   "plein": 30,
+   "rayon": 120,
+   "si": "ch1.veine | chapitre1.fini"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_herbe",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_herbe",
+  "lit": "pas_pierre"
+ },
+ "ponts": [
+  [
+   76.6,
+   -60,
+   79.4,
+   -36
+  ],
+  [
+   22,
+   -81.4,
+   46,
+   -78.6
+  ]
+ ],
+ "heures": {}
+}

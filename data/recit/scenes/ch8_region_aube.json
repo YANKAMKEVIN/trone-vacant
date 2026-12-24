@@ -1,0 +1,23 @@
+{
+  "_doc": "Région : après la nuit du conseil, on descend au ravin à l'aube. [D]",
+  "lieu": "foret_region",
+  "une_fois": true,
+  "id": "ch8_region_aube",
+  "etapes": [
+    {
+      "evenement": "carton",
+      "texte": "Avant l'aube, personne ne dort plus.",
+      "duree": 2.0
+    },
+    {
+      "lieu": "ekok",
+      "position": [
+        0.0,
+        6.5
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "eclairage": ""
+    }
+  ]
+}

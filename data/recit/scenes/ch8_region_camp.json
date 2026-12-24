@@ -1,0 +1,23 @@
+{
+  "_doc": "Région : la nuit au camp rebelle, puis le vieux fromager de jour. [D]",
+  "lieu": "foret_region",
+  "une_fois": true,
+  "id": "ch8_region_camp",
+  "etapes": [
+    {
+      "evenement": "carton",
+      "texte": "Au matin, la forêt fume. Yandé est déjà debout.",
+      "duree": 2.0
+    },
+    {
+      "lieu": "camp_rebelle",
+      "position": [
+        0.0,
+        12.5
+      ],
+      "orientation": 0.0,
+      "moment": "matin",
+      "eclairage": ""
+    }
+  ]
+}

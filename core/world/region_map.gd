@@ -13,6 +13,8 @@ var side: int = 0
 var step: float = 1.0
 var heights: PackedFloat32Array = PackedFloat32Array()
 var matters: PackedByteArray = PackedByteArray()
+## Creux sans retour, un bit par case (`tools/region/pieges.py`) ; vide : aucun.
+var traps: PackedByteArray = PackedByteArray()
 
 
 static func load_region(region_id: String) -> RegionMap:
@@ -27,6 +29,7 @@ static func from_data(data: Dictionary) -> RegionMap:
 	map.step = float(data.get("pas", 1.0))
 	var raw := Marshalls.base64_to_raw(str(data.get("hauteurs", "")))
 	map.matters = Marshalls.base64_to_raw(str(data.get("matieres", "")))
+	map.traps = Marshalls.base64_to_raw(str(data.get("pieges", "")))
 	var count := map.side * map.side
 	if count == 0 or raw.size() != count * 2 or map.matters.size() != count:
 		push_error("Région illisible : %s" % map.id)
@@ -48,6 +51,25 @@ func at(column: int, row: int) -> float:
 
 func matter(column: int, row: int) -> int:
 	return matters[clampi(row, 0, side - 1) * side + clampi(column, 0, side - 1)]
+
+
+## Matière sous le point (x, z).
+func matter_at(point: Vector2) -> int:
+	var g := (point + Vector2.ONE * half()) / step
+	return matter(roundi(g.x), roundi(g.y))
+
+
+func has_traps() -> bool:
+	return not traps.is_empty()
+
+
+## Vrai si, de (x, z), aucune pente ne ramène à un chemin.
+func trapped(point: Vector2) -> bool:
+	if traps.is_empty():
+		return false
+	var g := (point + Vector2.ONE * half()) / step
+	var i := clampi(roundi(g.y), 0, side - 1) * side + clampi(roundi(g.x), 0, side - 1)
+	return (traps[i >> 3] >> (7 - (i & 7))) & 1 == 1
 
 
 ## Hauteur du sol en (x, z), interpolée entre les quatre points voisins.

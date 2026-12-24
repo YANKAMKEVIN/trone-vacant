@@ -26,7 +26,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	var d := layout.size.z
 	# Lieu tracé : un terrain qui suit les voies (talus, ravins, montées) à la place du sol plat.
 	if layout.region != null:
-		RegionBuilder.build(layout.region, root, layout.data.get("blocs", []), str(layout.data.sol))
+		RegionBuilder.build(layout.region, root, layout.data.get("blocs", []), str(layout.data.sol),
+			layout.data.get("matieres", {}))
 		RegionScatter.build(layout.data.get("semis_region", []), layout.region, root)
 	elif layout.trail != null:
 		TrailBuilder.build(layout, root, floor_material, surfaces)

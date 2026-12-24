@@ -1,0 +1,252 @@
+{
+ "_doc": "Le chapitre 8 dans la région ([RegionStory]), écrit à la main ; mêmes champs que savanes_recit.json. flammes : les feux ne dépendent pas de l'énergie, seule la sève faiblit tant que la source est barrée. eau ([RegionWater]) : lignes d'eau montrées avant et après `si`, et la pièce qui cède. repos : drapeaux dont l'énergie sert de fond à la vague. Valeurs [D].",
+ "region": "foret_region",
+ "drapeau": "region.foret",
+ "arrivees": {
+  "lisiere": [
+   [
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     141
+    ]
+   ],
+   [
+    [
+     0,
+     -28.5
+    ],
+    [
+     0,
+     46
+    ]
+   ]
+  ],
+  "ekok": [
+   [
+    [
+     0,
+     4.5
+    ],
+    [
+     1,
+     9
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     6.5
+    ],
+    [
+     1,
+     10
+    ]
+   ],
+   [
+    [
+     -2.4,
+     6
+    ],
+    [
+     -4,
+     9
+    ]
+   ],
+   [
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     37
+    ]
+   ]
+  ],
+  "couvert": [
+   [
+    [
+     -29.5,
+     0
+    ],
+    [
+     38,
+     4
+    ]
+   ]
+  ],
+  "camp_rebelle": [
+   [
+    [
+     0,
+     12.5
+    ],
+    [
+     106,
+     -21
+    ]
+   ]
+  ],
+  "vieux_fromager": [
+   [
+    [
+     0,
+     15.5
+    ],
+    [
+     98,
+     58
+    ]
+   ]
+  ],
+  "ravin_rouge": [
+   [
+    [
+     29.5,
+     0
+    ],
+    [
+     -46,
+     0
+    ]
+   ]
+  ],
+  "montee": [
+   [
+    [
+     0,
+     29.5
+    ],
+    [
+     0,
+     -32
+    ]
+   ]
+  ],
+  "bois_sacre": [
+   [
+    [
+     0,
+     12.5
+    ],
+    [
+     -47,
+     -108
+    ]
+   ]
+  ],
+  "clairiere_armes": [
+   [
+    [
+     0,
+     12.5
+    ],
+    [
+     51,
+     -110
+    ]
+   ]
+  ],
+  "lisiere_brulee": [
+   [
+    [
+     0,
+     12.5
+    ],
+    [
+     -82,
+     113
+    ]
+   ]
+  ]
+ },
+ "flammes": true,
+ "energie": [
+  {
+   "si": "!ch8.etape",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch8.source=liberee",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch8.etape",
+   "valeur": 0.16
+  }
+ ],
+ "repos": {
+  "ch8.etape": "ekok"
+ },
+ "eveil": {
+  "si": "ch8.source=liberee",
+  "drapeau": "region.foret.rallume",
+  "centre": [
+   -134,
+   -20
+  ],
+  "rayon": 300,
+  "duree": 15.0
+ },
+ "eau": {
+  "si": "ch8.source=liberee",
+  "avant": [
+   "retenue",
+   "filet"
+  ],
+  "apres": [
+   "riviere"
+  ],
+  "cede": "barrage",
+  "duree": 5.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    0,
+    4
+   ],
+   "plein": 24,
+   "rayon": 54
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    4
+   ],
+   "plein": 60,
+   "rayon": 150,
+   "si": "ch8.source=liberee"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_herbe",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_herbe",
+  "lit": "pas_boue"
+ },
+ "ponts": [
+  [
+   -58.5,
+   113.5,
+   -34.5,
+   116.5
+  ]
+ ],
+ "heures": {}
+}

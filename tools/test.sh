@@ -22,8 +22,23 @@ REPORT="${JUNIT:-build/junit.xml}"
 mkdir -p "$(dirname "$REPORT")"
 set +e
 "$GODOT" --headless --audio-driver Dummy --path . -s addons/gut/gut_cmdln.gd -gconfig= "${SELECT[@]}" \
-	-gjunit_xml_file="$REPORT" -gexit -glog=1 2>&1 | tee "$LOG"
-CODE=${PIPESTATUS[0]}
+	-gjunit_xml_file="$REPORT" -gexit -glog=1 > >(tee "$LOG") 2>&1 &
+PID=$!
+# Vu une fois le 23/12 : tous les tests passés, puis Godot figé en se fermant jusqu'à la limite de la CI. Le bilan
+# écrit, il a 90 s pour partir ; ensuite on l'arrête et c'est le bilan qui décide.
+STUCK=0
+while kill -0 "$PID" 2>/dev/null; do
+	if grep -q "Passing Tests" "$LOG"; then STUCK=$((STUCK + 1)); fi
+	if [ "$STUCK" -ge "${EXIT_GRACE:-90}" ]; then
+		echo "Godot figé à la fermeture : arrêté, le bilan des tests fait foi" | tee -a "$LOG"
+		kill -9 "$PID"
+		break
+	fi
+	sleep 1
+done
+wait "$PID"
+CODE=$?
+if [ "$STUCK" -ge "${EXIT_GRACE:-90}" ]; then grep -q "Failing Tests" "$LOG" && CODE=1 || CODE=0; fi
 set -e
 if grep -qE "Parse Error|Ignoring script|Failed to load script|SCRIPT ERROR" "$LOG"; then
 	echo "Erreur de script dans les tests" >&2

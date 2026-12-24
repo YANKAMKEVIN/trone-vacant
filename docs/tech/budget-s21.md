@@ -200,3 +200,8 @@ le S24 passe sous 60 images/s, l'ombre redescend d'abord à 2048.
 Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+S21+5G+(Exynos+2100)+review),
 [UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),
 [nanoreview, S24 contre S21](https://nanoreview.net/ru/phone-compare/samsung-galaxy-s24-vs-samsung-galaxy-s21).
+
+## Modèles quantifiés (24/12)
+
+`tools/assets/quantifier_glb.py` range normales, UV et poids d'os sur 16 bits (écart ≤ 0,00013), indices sur 16 et numéros d'os sur 8 : 38,8 Mo libérés
+sur 386 modèles, sans changement visible. À passer sur tout modèle neuf qui ne vient pas de `tools/blender/jeu_*.py`.

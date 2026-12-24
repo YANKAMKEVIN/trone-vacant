@@ -24,6 +24,7 @@ var scenes_played: Array[String] = []
 ## Lieux traversés, dans l'ordre.
 var places_seen: Array[String] = []
 var times_caught: int = 0
+var caught_where: String = ""
 ## Cinématiques passées (cartons de chapitre, générique), par id.
 var motions_skipped: Array[String] = []
 ## Gestes du foyer ou de la forge qui n'ont pas pu se faire.
@@ -31,6 +32,11 @@ var camp_problems: Array[String] = []
 var _story_wait: float = 0.0
 ## Lieu (instance) de l'image précédente : un voyage dans le même lieu en recrée un.
 var _last_place_id: int = 0
+
+
+## Déplacement d'une image à l'autre au-delà duquel le héros n'a pas marché (m).
+const JUMP_M: float = 12.0
+var _last_at := Vector2.INF
 
 
 func setup(route_id: String, target: Place) -> void:
@@ -66,6 +72,10 @@ func _physics_process(delta: float) -> void:
 	if _drive_story():
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	# Racines-chemins : le héros est ailleurs dans le même lieu, la pause d'avant est finie.
+	if _last_at != Vector2.INF and at.distance_to(_last_at) > JUMP_M:
+		route.on_travel()
+	_last_at = at
 	var direction := route.steer(at, delta)
 	_steer(BotRoute.to_stick(direction, place.camera_rig.yaw), route.run)
 	if route.status == BotRoute.Status.RUNNING:
@@ -84,6 +94,8 @@ func _physics_process(delta: float) -> void:
 func _follow_place() -> void:
 	var id := place.layout.id
 	var fresh := _last_place_id != place.get_instance_id()
+	if fresh:
+		_last_at = Vector2.INF
 	if _last_place_id != 0 and fresh and route.place == id:
 		# Un voyage vers le même lieu (la cour au couronnement) : l'étape suivante s'il y en a une.
 		if route.await_travel and route.at_end() and journey.arrive_next(id):
@@ -96,9 +108,10 @@ func _follow_place() -> void:
 	if fresh:
 		if _field() != null:
 			_field().autoplay = true
-		var field := place.get_node_or_null("Discretion") as StealthField
-		if field != null:
-			field.caught.connect(func() -> void: times_caught += 1)
+		for field: StealthField in place.find_children("Discretion*", "StealthField", false, false):
+			field.caught.connect(func() -> void:
+				times_caught += 1
+				caught_where += " %s" % field.caught_at)
 	if places_seen.is_empty() or places_seen.back() != id:
 		places_seen.append(id)
 	if route.place != id and journey.arrive(id):
@@ -216,7 +229,7 @@ func _finish(reason: String = "") -> void:
 		problems.append("parcours inachevé : étape %d sur %d (%s)" % [journey.index + 1,
 			journey.legs.size(), route.place])
 	if times_caught > 0:
-		problems.append("vu %d fois par un garde" % times_caught)
+		problems.append("vu %d fois par un garde%s" % [times_caught, caught_where])
 	problems.append_array(camp_problems)
 	problems.append_array(journey.party_problems(place.state.party))
 	for flag in journey.expect_flags + route.expect_flags:

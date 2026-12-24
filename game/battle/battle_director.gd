@@ -209,7 +209,9 @@ func _zone(kinds: Array, targets: Array[String], color: Color) -> void:
 ## Cinématique d'une attaque liée : chaque temps à son instant, l'affichage au temps « impact ».
 func _cinematic(plan: Dictionary, actor: String, partner: String, targets: Array[String],
 		show: Callable) -> void:
+	BattleLetterbox.open(stage)
 	await LinkedPlay.play(self, plan, actor, partner, targets, show)
+	BattleLetterbox.close(stage)
 
 
 ## Plan d'un temps de cinématique : chaque plan regarde ce qu'il nomme (le duo, la cible, la

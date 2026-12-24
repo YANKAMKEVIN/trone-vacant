@@ -60,3 +60,11 @@ func test_organic_path_preserves_ends_and_smooth_radial_normals() -> void:
 	assert_ne(normals[0], normals[1], "normales interpolées autour des branches")
 	for p: Vector3 in mesh.get_faces():
 		assert_true(p.is_finite())
+
+
+## Le moteur retourne déjà la normale au dos d'une matière à deux faces : la retourner encore
+## laissait noire toute feuille vue de dos, même en plein soleil.
+func test_leaf_backs_are_not_flipped_twice() -> void:
+	var code: String = load("res://game/world/ekondo_leaves.gdshader").code
+	var body := code.substr(code.find("void fragment"))
+	assert_false(body.contains("\tNORMAL = -NORMAL") or body.contains(") NORMAL = -NORMAL"))

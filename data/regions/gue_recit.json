@@ -1,0 +1,214 @@
+{
+ "_doc": "Les chapitres 11 et 12, et les passages au camp des chapitres 13 et 14, dans la région ([RegionStory]), écrit par tools/region/recit_gue.py ; mêmes champs que savanes_recit.json. L'anneau royal dort, brisé, une moitié sur chaque rive ; quand la clé est entière, l'arc d'aube le referme au-dessus du gué. Valeurs [D].",
+ "region": "gue_region",
+ "drapeau": "region.gue",
+ "arrivees": {
+  "rive_est": [
+   [
+    [
+     0,
+     29.4
+    ],
+    [
+     121,
+     137
+    ]
+   ],
+   [
+    [
+     0.2,
+     -26.6
+    ],
+    [
+     44,
+     26
+    ]
+   ]
+  ],
+  "rive_ouest": [
+   [
+    [
+     0,
+     31
+    ],
+    [
+     -119,
+     -137
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     -29
+    ],
+    [
+     -42,
+     -6
+    ]
+   ]
+  ],
+  "gue_deux_rives": [
+   [
+    [
+     0,
+     -24
+    ],
+    [
+     -42,
+     -6
+    ]
+   ],
+   [
+    [
+     0,
+     6
+    ],
+    [
+     8,
+     4.6
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     -6
+    ],
+    [
+     -8,
+     4.6
+    ],
+    true
+   ],
+   [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4.6
+    ],
+    true
+   ],
+   [
+    [
+     -4.2,
+     15.6
+    ],
+    [
+     40,
+     21.6
+    ]
+   ],
+   [
+    [
+     0,
+     24.6
+    ],
+    [
+     38,
+     12
+    ]
+   ]
+  ],
+  "camp_aube": [
+   [
+    [
+     0,
+     12
+    ],
+    [
+     92,
+     -72
+    ]
+   ],
+   [
+    [
+     0,
+     9.5
+    ],
+    [
+     92,
+     -72
+    ]
+   ]
+  ]
+ },
+ "flammes": true,
+ "energie": [
+  {
+   "si": "alma.nommee | !ch11.etape",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch11.etape",
+   "valeur": 0.2
+  }
+ ],
+ "repos": {
+  "ch11.etape": "rive_est"
+ },
+ "eveil": {
+  "si": "alma.nommee",
+  "drapeau": "region.gue.rallume",
+  "centre": [
+   0,
+   4
+  ],
+  "rayon": 320,
+  "duree": 14.0
+ },
+ "eau": {
+  "si": "alma.nommee | !ch11.etape",
+  "avant": [],
+  "apres": [],
+  "vient": "arc_aube",
+  "duree": 5.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    92,
+    -90
+   ],
+   "plein": 20,
+   "rayon": 52
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    4
+   ],
+   "plein": 30,
+   "rayon": 110,
+   "si": "alma.nommee | !ch11.etape"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_herbe",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_herbe",
+  "lit": "pas_eau"
+ },
+ "ponts": [
+  [
+   -40,
+   -102,
+   40,
+   -97
+  ]
+ ],
+ "heures": {}
+}

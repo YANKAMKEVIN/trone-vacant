@@ -200,12 +200,12 @@ func is_running() -> bool:
 
 
 func is_sneaking() -> bool:
-	var field := place.get_node_or_null("Discretion") as StealthField
+	var field := StealthField.of(place)
 	return field != null and field.is_active()
 
 
 func is_hidden() -> bool:
-	var field := place.get_node_or_null("Discretion") as StealthField
+	var field := StealthField.of(place)
 	return field != null and field.stealth != null and field.stealth.is_hidden()
 
 

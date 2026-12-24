@@ -1,0 +1,140 @@
+{
+  "_doc": "Départ direct (--depart=chapitre11_region) : d'après chapitre11, dans la région continue du gué (drapeau region.gue). Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "gue_region",
+  "position": [
+    121.0,
+    8.0,
+    137.0
+  ],
+  "yaw": 0.5,
+  "moment": "soir",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "chapitre8.fini": true,
+    "chapitre9.fini": true,
+    "chapitre10.fini": true,
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.vent": true,
+    "deblocage.foudre": true,
+    "deblocage.eau": true,
+    "deblocage.maitrise": true,
+    "deblocage.maitrise.voies": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "deblocage.garde_lointaine": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.voie.voile": true,
+    "deblocage.voie.appel": true,
+    "deblocage.voie.lien": true,
+    "deblocage.etreinte": true,
+    "nafi.compagne": true,
+    "ndeye.compagne": true,
+    "coumba.compagne": true,
+    "yande.compagne": true,
+    "heros": "kame",
+    "ch11.etape": "rive_est",
+    "ch7.choix": "lame_felee",
+    "allegeance.ndeye": 17,
+    "tamo.compagnon": true,
+    "ch10.etape": "fin",
+    "region.gue": true
+  },
+  "party": {
+    "chef": "kame",
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "nafi",
+      "abena"
+    ],
+    "reserve": [
+      "ekwalla"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "impregnation": "foudre",
+        "xp": 41070
+      },
+      "tidiane_guerrier": {
+        "arme": "lance_courte",
+        "xp": 41070
+      },
+      "nafi": {
+        "arme": "fronde",
+        "xp": 41070
+      },
+      "abena": {
+        "arme": "marteau",
+        "xp": 41070
+      },
+      "ekwalla": {
+        "arme": "pagaie",
+        "xp": 41070
+      }
+    },
+    "sac": {
+      "baume": 6,
+      "remede": 2,
+      "sel_de_reveil": 1
+    },
+    "cauris": 600
+  },
+  "equipes": {
+    "sika": {
+      "chef": "sika",
+      "actifs": [
+        "sika",
+        "ndeye",
+        "coumba",
+        "yande"
+      ],
+      "membres": {
+        "sika": {
+          "arme": "baton",
+          "xp": 41070
+        },
+        "ndeye": {
+          "arme": "arc",
+          "xp": 41070
+        },
+        "coumba": {
+          "arme": "perche",
+          "xp": 41070
+        },
+        "yande": {
+          "arme": "dagues",
+          "xp": 41070
+        },
+        "tamo": {
+          "arme": "baton_ferre",
+          "xp": 41070
+        }
+      },
+      "sac": {
+        "baume": 6,
+        "remede": 2
+      },
+      "cauris": 500,
+      "reserve": [
+        "tamo"
+      ]
+    }
+  }
+}

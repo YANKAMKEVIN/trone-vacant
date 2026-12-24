@@ -16,6 +16,8 @@ instance uniform float reflet_local : hint_range(0.0, 1.0) = 1.0;
 instance uniform float eclat_local : hint_range(0.0, 1.0) = 1.0;
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
+// 1 : une lueur chaude (rouge plus fort que bleu) reste allumée quand l'énergie baisse.
+uniform float feux_libres = 0.0;
 // Retour des cristaux ([RegionEnergy]) : la lumière gagne le pays en cercle depuis un centre.
 uniform float energie_repos = 0.0;
 uniform vec3 vague_centre = vec3(0.0);
@@ -37,10 +39,19 @@ vec3 mirror(vec3 r) {
 varying vec3 at;
 varying vec3 facing;
 varying float force;
+varying float soft;
 
 void vertex() {
 	at = VERTEX;
 	facing = abs(NORMAL);
+	// Feuilles (alpha du sommet sous 1, tools/blender/jeu_foret.py) : le vent les berce, plus fort en hauteur.
+	soft = 1.0 - COLOR.a;
+	if (soft > 0.02) {
+		vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float gust = 0.6 + 0.4 * sin(TIME * 0.37 + w.x * 0.03);
+		VERTEX.xz += vec2(sin(TIME * 1.1 + w.x * 0.45 + w.y * 0.3), cos(TIME * 0.9 + w.z * 0.5)) * soft * gust * min(VERTEX.y * 0.035, 0.24);
+		VERTEX.y += sin(TIME * 1.7 + w.x + w.z) * soft * 0.03;
+	}
 	float away = distance((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, vague_centre.xz);
 	force = mix(energie, energie_repos, smoothstep(vague_rayon - 6.0, vague_rayon, away));
 	force = max(force, secours);
@@ -48,12 +59,17 @@ void vertex() {
 }
 
 void fragment() {
+	float lit = mix(force, max(force, 1.0), feux_libres * step(COLOR.b * 1.3, COLOR.r));
+	// Une feuille éclairée par-dessus brille aussi par-dessous.
+	if (soft > 0.02 && !FRONT_FACING) {
+		NORMAL = -NORMAL;
+	}
 	float metal = UV.x;
 	float glow = 1.0 - UV.y; // le format glTF retourne V
 	vec2 side = facing.x > facing.z ? at.zy : at.xy;
 	vec2 uv = facing.y > max(facing.x, facing.z) ? at.xz : side;
 	float g = dot(texture(grain, uv * 0.55).rgb, vec3(0.333));
-	float rough = (1.0 - metal) * (1.0 - glow);
+	float rough = (1.0 - metal) * (1.0 - glow) * (1.0 - step(0.02, soft));
 	float wear = patine_sol * step(at.y, 0.1) * smoothstep(0.85, 0.98, facing.y) * rough;
 	float value = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
 	vec3 pigment = mix(COLOR.rgb, vec3(value) * vec3(0.72, 0.67, 0.59), wear);
@@ -62,8 +78,8 @@ void fragment() {
 	ALBEDO = base * mix(1.0, 0.35, glow);
 	METALLIC = metal * 0.6;
 	ROUGHNESS = mix(0.93, 0.36, metal);
-	SPECULAR = 0.25;
-	EMISSION = base * glow * force * eclat * eclat_local * breath * 1.5;
+	SPECULAR = 0.25 * (1.0 - step(0.02, soft)); // une fougère à contre-jour virait au blanc
+	EMISSION = base * glow * lit * eclat * eclat_local * breath * 1.5;
 	if (metal > 0.05) {
 		vec3 r = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
 		float edge = pow(1.0 - max(dot(NORMAL, VIEW), 0.0), 4.0);

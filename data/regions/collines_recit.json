@@ -1,0 +1,250 @@
+{
+ "_doc": "Le chapitre 7 dans la région ([RegionStory]), écrit par tools/region/recit_collines.py ; mêmes champs que savanes_recit.json. La foudre captive (turquoise) dort tant que le gibet est debout ; les forges, elles, ne s'éteignent jamais. eau.cede : le gibet tombe. Valeurs [D].",
+ "region": "collines_region",
+ "drapeau": "region.collines",
+ "arrivees": {
+  "piste_scories": [
+   [
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     141
+    ]
+   ],
+   [
+    [
+     0,
+     -28.5
+    ],
+    [
+     0,
+     48
+    ]
+   ]
+  ],
+  "sombe": [
+   [
+    [
+     6,
+     4.6
+    ],
+    [
+     10,
+     9
+    ]
+   ],
+   [
+    [
+     0,
+     -6
+    ],
+    [
+     0,
+     -6
+    ],
+    true
+   ],
+   [
+    [
+     2.5,
+     4
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   [
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     36
+    ]
+   ],
+   [
+    [
+     -17,
+     -3
+    ],
+    [
+     -32,
+     2
+    ]
+   ],
+   [
+    [
+     17,
+     -3
+    ],
+    [
+     32,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     -17
+    ],
+    [
+     0,
+     -25
+    ]
+   ]
+  ],
+  "mines_pente": [
+   [
+    [
+     0,
+     -29.5
+    ],
+    [
+     59,
+     3
+    ]
+   ],
+   [
+    [
+     0,
+     29.5
+    ],
+    [
+     104,
+     7
+    ]
+   ]
+  ],
+  "crete_paratonnerres": [
+   [
+    [
+     29.5,
+     0
+    ],
+    [
+     -38,
+     3
+    ]
+   ]
+  ],
+  "grand_fourneau": [
+   [
+    [
+     0,
+     13.5
+    ],
+    [
+     0,
+     -73
+    ]
+   ],
+   [
+    [
+     -8.6,
+     -9
+    ],
+    [
+     -9.6,
+     -97
+    ]
+   ],
+   [
+    [
+     0,
+     -9.6
+    ],
+    [
+     0,
+     -98
+    ]
+   ]
+  ]
+ },
+ "flammes": true,
+ "energie": [
+  {
+   "si": "!ch7.etape",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch7.gibet=decroche | chapitre7.fini",
+   "valeur": 1.0
+  },
+  {
+   "si": "ch7.etape",
+   "valeur": 0.22
+  }
+ ],
+ "repos": {
+  "ch7.etape": "piste"
+ },
+ "eveil": {
+  "si": "ch7.gibet=decroche",
+  "drapeau": "region.collines.rallume",
+  "centre": [
+   0,
+   3
+  ],
+  "rayon": 300,
+  "duree": 14.0
+ },
+ "eau": {
+  "si": "ch7.gibet=decroche",
+  "avant": [],
+  "apres": [],
+  "cede": "gibet",
+  "duree": 6.0
+ },
+ "couches": [
+  {
+   "son": "region_village",
+   "centre": [
+    0,
+    4
+   ],
+   "plein": 24,
+   "rayon": 56
+  },
+  {
+   "son": "region_danger",
+   "gardes": [
+    12,
+    34
+   ]
+  },
+  {
+   "son": "region_reveil",
+   "centre": [
+    0,
+    4
+   ],
+   "plein": 60,
+   "rayon": 150,
+   "si": "ch7.gibet=decroche"
+  }
+ ],
+ "pas": {
+  "herbe": "pas_terre",
+  "chemin": "pas_terre",
+  "roche": "pas_pierre",
+  "champ": "pas_terre",
+  "lit": "pas_pierre"
+ },
+ "ponts": [
+  [
+   15,
+   -63.6,
+   31,
+   -60.4
+  ]
+ ],
+ "heures": {
+  "mine_profonde": "jour",
+  "coeur_fourneau": "nuit"
+ }
+}

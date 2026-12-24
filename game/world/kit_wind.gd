@@ -91,7 +91,7 @@ static var energy: float = 1.0
 
 
 static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary) -> void:
-	var shape: Dictionary = SHAPES[kind]
+	var shape := shape_of(kind)
 	var ratio := size.x / float(shape.largeur)
 	var model := (load(model_path(kind)) as PackedScene).instantiate() as Node3D
 	model.name = "Piece"
@@ -102,9 +102,9 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		var straw := str(mesh.name).ends_with("paille")
 		if str(mesh.get_parent().name).begins_with("tourne_"):
 			mesh.add_to_group(TrailDressing.DENSE_GROUP)
-			if not LANDMARKS.has(kind):
+			if not LANDMARKS.has(kind) and RegionKits.reach(kind, "LANDMARKS", 0.0) <= 0.0:
 				mesh.visibility_range_end = DETAIL_REACH
-		if kind == "lampe_vent":
+		if kind.begins_with("lampe_"):
 			mesh.visibility_range_end = DETAIL_REACH
 		mesh.material_override = straw_material(m.chaume) if straw else material()
 		if kind == "toit_vent":
@@ -113,14 +113,16 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 			mesh.set_instance_shader_parameter("eclat_local", 0.65)
 		if kind == "charrette":
 			mesh.set_instance_shader_parameter("teinte_mate", Color("e4cda6"))
-	var motion := WindMotion.new()
-	motion.name = "Vent"
-	motion.reach = float(LANDMARKS.get(kind, WindMotion.REACH))
-	motion.setup(model, hash(body.name))
-	body.add_child(motion)
-	if kind == "puits_vent":
-		WellFlow.attach(model, motion)
-	if kind == "lampe_vent":
+	var kit := RegionKits.of(kind)
+	if kit == null or kit.MOVES:
+		var motion := WindMotion.new()
+		motion.name = "Vent"
+		motion.reach = float(LANDMARKS.get(kind, RegionKits.reach(kind, "LANDMARKS", WindMotion.REACH)))
+		motion.setup(model, hash(body.name))
+		body.add_child(motion)
+		if kind == "puits_vent":
+			WellFlow.attach(model, motion)
+	if kind.begins_with("lampe_"):
 		body.add_to_group(TrailDressing.DENSE_GROUP)
 	_colliders(body, shape, ratio)
 
@@ -132,7 +134,7 @@ static func _colliders(body: StaticBody3D, shape: Dictionary, ratio: float) -> v
 	for c: Array in rounds:
 		var cylinder := CylinderShape3D.new()
 		cylinder.radius = float(c[2]) * ratio
-		cylinder.height = float(c[3]) * ratio
+		cylinder.height = absf(float(c[3])) * ratio
 		_solid(body, cylinder, Vector3(c[0], float(c[3]) / 2.0, c[1]) * ratio)
 	for b: Array in shape.get("boites", []):
 		var box := BoxShape3D.new()
@@ -147,9 +149,29 @@ static func _solid(body: StaticBody3D, shape: Shape3D, at: Vector3) -> void:
 	body.add_child(collider)
 
 
+## (Un cylindre de hauteur négative descend sous l'origine : le dessous d'une terrasse.)
 ## Version détaillée au niveau haut, comme les personnages ([ModelVariants]).
 static func model_path(kind: String) -> String:
-	return ModelVariants.pick(DIR % kind, Graphics.model_detail())
+	return ModelVariants.pick(file(kind), Graphics.model_detail())
+
+
+## Fichier d'une pièce, dans le dossier de sa région ; [param suffix] : « _loin », « _haut ».
+static func file(kind: String, suffix: String = "") -> String:
+	var kit := RegionKits.of(kind)
+	return (str(kit.DIR) if kit != null else DIR) % (kind + suffix)
+
+
+## Vrai si [param kind] est une pièce modelée posée comme une bâtisse.
+static func builds(kind: String) -> bool:
+	return kind in TYPES or RegionKits.builds(kind)
+
+
+static func shape_of(kind: String) -> Dictionary:
+	return SHAPES[kind] if SHAPES.has(kind) else RegionKits.of(kind).SHAPES[kind]
+
+
+static func is_light(kind: String) -> bool:
+	return kind in LIGHT or RegionKits.listed(kind, "LIGHT")
 
 
 ## Matière partagée par toutes les pièces : un seul réglage d'énergie pour tout le lieu.
@@ -178,15 +200,15 @@ static func add_far(houses: Node3D) -> void:
 	var share := 1.0 if Graphics.model_detail() == ModelVariants.HIGH else FAR_SHARE_LIGHT
 	for body in houses.get_children():
 		var kind := str(body.get_meta("kind", ""))
-		if not kind in TYPES:
+		if not builds(kind):
 			continue
-		var reach := float(FAR_REACH.get(kind, FAR_REACH.autres)) * share
+		var reach := float(FAR_REACH.get(kind, RegionKits.reach(kind, "FAR_REACH", FAR_REACH.autres))) * share
 		for node in body.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			if mesh.visibility_range_end <= 0.0 or mesh.visibility_range_end > reach:
 				mesh.visibility_range_end = reach
-		thrifty_shadows(body, 0 if kind in NO_SHADOW else 2)
-		var model := (load(DIR % (kind + "_loin")) as PackedScene).instantiate() as Node3D
+		thrifty_shadows(body, 0 if kind in NO_SHADOW or RegionKits.listed(kind, "NO_SHADOW") else 2)
+		var model := (load(file(kind, "_loin")) as PackedScene).instantiate() as Node3D
 		model.name = "Loin"
 		model.scale = (body.get_node("Piece") as Node3D).scale
 		body.add_child(model)
@@ -227,6 +249,11 @@ static func set_energy(value: float) -> void:
 	material().set_shader_parameter("energie", energy)
 
 
+## Vrai : les feux et les lampes ne dépendent pas de l'énergie de la province, seule la sève (forêt).
+static func set_free_flames(on: bool) -> void:
+	material().set_shader_parameter("feux_libres", 1.0 if on else 0.0)
+
+
 ## Hors de la vague de réveil, les machines gardent [param value].
 static func set_rest(value: float) -> void:
 	material().set_shader_parameter("energie_repos", clampf(value, 0.0, 1.0))
@@ -240,5 +267,6 @@ static func set_wave(centre: Vector3, radius: float) -> void:
 
 ## Tout est allumé, sans vague (à l'entrée et à la sortie d'un lieu : la matière est partagée).
 static func reset_energy() -> void:
+	set_free_flames(false)
 	set_energy(1.0)
 	set_wave(Vector3.ZERO, 100000.0)

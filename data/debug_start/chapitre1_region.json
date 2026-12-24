@@ -1,0 +1,16 @@
+{
+  "_doc": "Le chapitre 1 joué dans la région continue (--depart=chapitre1_region) : drapeau region.monts. Mêmes réglages que chapitre1. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "monts_region",
+  "position": [
+    0.0,
+    14.0,
+    141.0
+  ],
+  "yaw": 0.0,
+  "moment": "nuit",
+  "flags": {
+    "prologue.fini": true,
+    "ch1.etape": "montee",
+    "region.monts": true
+  }
+}

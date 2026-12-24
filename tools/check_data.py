@@ -21,7 +21,7 @@ from check_data_script import check_script
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Pièces Blender des Savanes : une pièce existe si son modèle est là (tools/blender/jeu_savanes.py).
-KIT_VENT = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, "assets/decor/savanes"))
+KIT_VENT = sorted(f[:-4] for region in ("savanes", "foret", "collines", "fleuve", "hautes_terres", "lacs", "monts", "source", "gue", "capitale") for f in os.listdir(os.path.join(ROOT, "assets/decor", region))
                   if f.endswith(".glb") and not f.endswith(("_haut.glb", "_loin.glb")))
 DATA = os.path.join(ROOT, "data")
 TIER_KEYS = {"label", "render_scale", "msaa", "fxaa", "shadow_size", "soft_shadows",
@@ -250,6 +250,10 @@ def check_battle_staging(errors: list[str], encounters: dict) -> None:
             # jour (« moment » : « nuit » / « !nuit », chapitre 10) : la clé est l'identifiant
             # et le moment, et les moments d'un même identifiant doivent s'exclure.
             moment = r.get("moment", "")
+            # Deux places pour un même groupe (région) : la condition `si`, différente, choisit.
+            twins = [q.get("si", "") for q in load(rel, errors).get("rencontres", []) if q.get("id") == r.get("id")]
+            if len(twins) > 1 and all(twins) and len(set(twins)) == len(twins):
+                continue
             if moment not in ("", "nuit", "!nuit"):
                 errors.append(f"{rel} : {r.get('id')} → moment « {moment} » inconnu")
             if (r.get("id"), moment) in ids or (moment == "" and any(i == r.get("id") for i, _ in ids)) \

@@ -1,0 +1,50 @@
+{
+  "_doc": "Écrit par tools/region/recit_gue.py : chapitres 11 et 12 posé dans la région, d'après les lieux d'origine. en_marchant : répliques de route [D].",
+  "declencheurs": [
+    {"id": "message", "position": [121, 137], "rayon": 1.0, "recit": "ch11_01_message", "si": "ch11.etape=rive_est", "arrivee": true},
+    {"id": "bascule", "position": [45, 29], "recit": "ch11_02_bascule", "verbe": "OUVRIR", "si": "ch11.etape=rive_est & recit.ch11_01_message", "auto": true, "rayon": 5.0},
+    {"id": "rumeur", "position": [-119, -137], "rayon": 1.0, "recit": "ch11_02_rumeur", "si": "ch11.etape=rive_ouest", "arrivee": true},
+    {"id": "gue_porte", "position": [-46, -16], "recit": "ch11_03_gue_porte", "verbe": "OUVRIR", "si": "ch11.etape=rive_ouest & recit.ch11_02_rumeur", "auto": true, "rayon": 5.0},
+    {"id": "gue", "position": [-36, 8], "recit": "ch11_03_gue", "si": "ch11.etape=gue", "auto": true, "rayon": 6.0},
+    {"id": "duel_kame", "position": [8, 4.6], "rayon": 1.0, "recit": "ch11_04_kame", "si": "ch11.etape=duel_kame", "arrivee": true},
+    {"id": "duel_sika", "position": [-8, 4.6], "rayon": 1.0, "recit": "ch11_04_sika", "si": "ch11.etape=duel_sika", "arrivee": true},
+    {"id": "kouassi", "position": [2, 4.6], "rayon": 1.0, "recit": "ch11_07_kouassi", "si": "ch11.etape=kouassi", "arrivee": true},
+    {"id": "nuit", "position": [40, 21.6], "rayon": 1.0, "recit": "ch11_08_nuit", "si": "ch11.etape=nuit", "arrivee": true},
+    {"id": "vers_camp", "position": [40, 25], "recit": "ch12_00_depart", "verbe": "PARTIR", "si": "chapitre11.fini & !ch12.etape", "rayon": 2.6},
+    {"id": "camp", "position": [92, -72], "rayon": 1.2, "recit": "ch12_01_camp", "si": "ch12.etape=camp", "arrivee": true},
+    {"id": "table_carte", "position": [92, -101.4], "recit": "ch12_carte", "verbe": "PARTIR", "si": "voyage.carte", "rayon": 2.4},
+    {"id": "bakary", "position": [92, -72], "rayon": 1.2, "recit": "ch12_bakary_camp", "si": "ch12.mariam=faite", "arrivee": true},
+    {"id": "mariam_ratee", "position": [92, -72], "rayon": 1.2, "recit": "ch12_mariam_ratee", "si": "ch12.mariam=ratee", "arrivee": true},
+    {"id": "fin", "position": [92, -82], "recit": "ch12_fin", "auto": true, "si": "ch12.aya=faite & ch12.awa=faite & recit.ch12_bakary_camp & !chapitre12.fini | ch12.aya=faite & ch12.awa=faite & recit.ch12_mariam_ratee & !chapitre12.fini", "rayon": 5.0},
+    {"id": "ch13", "position": [92, -90], "recit": "ch13_00_camp", "si": "chapitre12.fini & !ch13.etape", "auto": true, "rayon": 4.0},
+    {"id": "freres", "position": [92, -72], "rayon": 1.2, "recit": "ch13_06_freres", "si": "ch13.etape=freres", "arrivee": true},
+    {"id": "conseil_arrivee", "position": [92, -72], "rayon": 1.2, "recit": "ch14_01_conseil", "si": "chapitre13.fini & !ch14.etape", "arrivee": true},
+    {"id": "conseil", "position": [77, -70.4], "recit": "ch14_01_conseil", "si": "chapitre13.fini & !ch14.etape", "verbe": "OUVRIR", "rayon": 3.0}
+  ],
+  "acteurs": [
+    {"id": "sekou_camp", "personnage": "sekou", "position": [90, -76.4], "orientation_deg": 180, "si": "ch13.sekou=revenu"},
+    {"id": "koffi_camp", "personnage": "koffi", "position": [95.6, -80], "orientation_deg": 200, "si": "ch13.koffi=rejoint"},
+    {"id": "yao_camp", "personnage": "yao", "position": [88.4, -80.4], "orientation_deg": 160, "si": "ch13.yao=rejoint"},
+    {"id": "messager", "personnage": "messager", "corps": "messager", "position": [119, 134.6], "orientation_deg": 30, "si": "ch11.etape=rive_est & !recit.ch11_01_message"},
+    {"id": "refugie", "personnage": "refugie", "corps": "berger_terres", "position": [-117, -134.6], "orientation_deg": 210, "si": "ch11.etape=rive_ouest & !recit.ch11_02_rumeur"},
+    {"id": "sika_rive", "personnage": "sika", "corps": "alma_adulte", "position": [-8, 4.6], "orientation_deg": 90, "si": "ch11.etape=gue | ch11.etape=duel_kame"},
+    {"id": "ndeye_rive", "personnage": "ndeye", "corps": "ndeye", "position": [-11, 6.8], "orientation_deg": 90, "si": "ch11.etape=duel_kame"},
+    {"id": "kame_rive", "personnage": "kame", "corps": "kame_adulte", "position": [8, 4.6], "orientation_deg": -90, "si": "ch11.etape=duel_sika"},
+    {"id": "tidiane_rive", "personnage": "tidiane", "corps": "tidiane_adulte", "position": [11, 6.8], "orientation_deg": -90, "si": "ch11.etape=duel_sika"},
+    {"id": "kouassi", "personnage": "kouassi", "corps": "kouassi", "position": [15, 4.6], "orientation_deg": -90, "si": "ch11.etape=kouassi"},
+    {"id": "lance_a", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [18, 6.4], "orientation_deg": -90, "si": "ch11.etape=kouassi"},
+    {"id": "lance_b", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [18, 2.6], "orientation_deg": -90, "si": "ch11.etape=kouassi"}
+  ],
+  "en_marchant": [
+    {"id": "gue_piste", "position": [104, 116], "rayon": 6, "dit": "tidiane", "texte": "Un homme qui court pour de l'argent et qui n'a pas de poussière aux pieds. Garde ça en tête.", "si": "ch11.etape=rive_est"},
+    {"id": "gue_anneau", "position": [60, 56], "rayon": 6, "dit": "nafi", "texte": "Ces deux cornes de pierre, là-bas… C'est une porte ?", "si": "ch11.etape=rive_est"},
+    {"id": "gue_anneau_2", "position": [52, 44], "rayon": 5, "dit": "kame", "texte": "C'était un anneau. Mon père disait qu'il attend toujours son autre moitié.", "si": "ch11.etape=rive_est"},
+    {"id": "gue_descente", "position": [-104, -114], "rayon": 6, "dit": "coumba", "texte": "L'orage tourne et ne tombe pas. Les bêtes n'aiment pas ça. Moi non plus.", "si": "ch11.etape=rive_ouest"},
+    {"id": "gue_vue", "position": [-70, -56], "rayon": 6, "dit": "sika", "texte": "(L'autre moitié de l'anneau est restée en face. Comme la mienne.)", "si": "ch11.etape=rive_ouest"},
+    {"id": "gue_arc", "position": [-20, 5], "rayon": 8, "dit": "sika", "texte": "Regarde. Il s'est refermé. Personne ne l'a touché.", "si": "alma.nommee"},
+    {"id": "gue_montee", "position": [64, -32], "rayon": 6, "dit": "kame", "texte": "Père chassait sur cette butte. On voit la capitale quand le ciel est propre.", "si": "alma.nommee"},
+    {"id": "gue_bac", "position": [0, -99], "rayon": 8, "dit": "tidiane", "texte": "Le vieux bac. Les planches tiennent parce qu'elles n'ont pas le choix."},
+    {"id": "gue_tertre", "position": [-74, 108], "rayon": 6, "dit": "sika", "texte": "Des pierres de passeurs. Un nom par crue. La dernière n'est pas finie."},
+    {"id": "gue_crete", "position": [126, -30], "rayon": 6, "dit": "kame", "texte": "D'ici, on les verra venir une journée avant.", "si": "alma.nommee"}
+  ]
+}

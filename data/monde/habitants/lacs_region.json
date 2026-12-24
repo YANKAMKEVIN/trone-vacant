@@ -1,0 +1,37 @@
+{
+  "_doc": "Écrit par tools/region/recit_lacs.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "fileuse", "corps": "tisserande", "position": [-22.4, 24.6], "orientation_deg": 120, "geste": "tisser", "moments": ["matin", "jour", "soir"]},
+    {"id": "pecheuse_a", "corps": "pecheuse", "position": [10.6, 24.0], "orientation_deg": 40, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "pileuse", "corps": "pileuse", "position": [-9.8, 16.4], "orientation_deg": 60, "geste": "piler", "moments": ["matin", "jour", "soir"]},
+    {"id": "riz_a", "corps": "riziculteuse", "position": [19.4, -14.6], "orientation_deg": 100, "geste": "piler", "moments": ["matin", "jour"]},
+    {"id": "blesse", "corps": "batelier", "position": [14.6, 9.6], "orientation_deg": 200, "geste": "parler", "moments": ["matin", "jour", "soir", "nuit"], "si": "!ch6.etape | ch6.etape=soins | ch6.etape=nuit"},
+    {"id": "aine", "corps": "guerisseuse", "position": [-5.4, 13.2], "orientation_deg": 200, "geste": "parler", "moments": ["soir", "nuit"]},
+    {"id": "ancien", "corps": "ancien_ekok", "position": [-8.8, 9.4], "orientation_deg": 60, "geste": "parler", "moments": ["matin", "jour", "soir", "nuit"]},
+    {"id": "porteuse", "corps": "porteuse", "trajet": [[0, 40, 4], [0, 26, 0], [6, 15, 3], [8, 0, 0], [14, -8, 5], [8, 0, 0], [6, 15, 0], [0, 26, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "passant", "corps": "batelier", "trajet": [[30, 8, 5], [16, 9.6, 0], [7, 14, 3], [-6, 15, 0], [-22, 8, 5], [-6, 15, 0], [7, 14, 0], [16, 9.6, 0]], "allure": 1.1, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[4, 19, 1.5], [-5, 17, 0], [-6, 5, 2], [0, 2, 0], [6, 4, 1], [7, 13, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_b", "corps": "sadio", "trajet": [[5, 18, 1], [-4, 18, 0], [-6, 6, 2.4], [1, 2, 0], [6, 5, 1], [8, 14, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"]},
+    {"id": "veilleur", "corps": "batelier", "trajet": [[1, 30, 8], [-1, 48, 8]], "allure": 0.9, "geste": "veiller", "moments": ["soir", "nuit"]},
+    {"id": "riz_b", "corps": "riziculteuse", "position": [77, 14.6], "orientation_deg": 200, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "riz_c", "corps": "riziculteuse", "position": [99, -9], "orientation_deg": 60, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "riz_d", "corps": "batelier", "trajet": [[92, 13, 5], [103, 14, 0], [111, 8, 6], [103, 14, 0]], "allure": 0.9, "moments": ["matin", "jour", "soir"]},
+    {"id": "pecheur_i", "corps": "pecheur", "position": [75.6, -104.4], "orientation_deg": 160, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "pecheuse_i", "corps": "pecheuse", "position": [89, -90], "orientation_deg": 200, "geste": "tisser", "moments": ["matin", "jour", "soir"]},
+    {"id": "garde_a", "corps": "lancier_casque", "trajet": [[-70, -24, 8], [-76, -35, 8]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir"], "si": "!ch6.etape=camp & !ch6.etape=colonne & !ch6.etape=serment & !chapitre6.fini"},
+    {"id": "garde_b", "corps": "lancier_bandeau", "position": [-84, -37.6], "orientation_deg": 30, "geste": "veiller", "moments": ["matin", "jour", "soir"], "si": "!ch6.etape=camp & !ch6.etape=colonne & !ch6.etape=serment & !chapitre6.fini"}
+  ],
+  "troupeaux": [
+    {"id": "herons_sud", "piece": "heron", "nombre": 4, "centre": [-30, 82], "rayon": 9},
+    {"id": "herons_est", "piece": "heron", "nombre": 4, "centre": [66, 40], "rayon": 9},
+    {"id": "herons_nord", "piece": "heron", "nombre": 3, "centre": [-30, -74], "rayon": 6}
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_pilon", "position": [-10, 17], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_marche", "position": [12, 10], "moments": ["matin", "jour"]},
+    {"son": "village_cristal", "position": [0, 9]},
+    {"son": "village_cristal", "position": [-98, -94]}
+  ]
+}

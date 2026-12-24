@@ -52,36 +52,37 @@ def write(name, doc, legs, flags):
               open(os.path.join(ROOT, f"data/bot/{name}.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
-east, west = ["nafi", "traces"], ["lance_brisee", "inscription"]
-write("chapitre5_region", "l'est d'abord, la justice, la grande porte.", [
-    leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
-    leg(TO_EAST + EAST + EAST_BACK + FROM_EAST + TO_WEST + WEST + WEST_BACK + FROM_WEST + [stop(2, 7.5, 4)], east + west, [0, 0, 0], limit=1500.0),
-    leg(NIGHT + [stop(2.7, -92.6, 4), [0, -97], stop(0, -100.2)], ["grande_porte"]), *END,
-    leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=justice", "combat.abords"])
-write("chapitre5_region_vent", "les falaises d'abord, le pardon, les caves.", [
-    leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
-    leg(TO_WEST + WEST + WEST_BACK + FROM_WEST + TO_EAST + EAST + EAST_BACK + FROM_EAST + [stop(2, 7.5, 4)], west + east, [0, 1, 0], limit=1500.0),
-    leg([[-8, -3], [-24, -4], [-38, 0], [-46, -0.5], [-48, -14]] + walk("caves", start=3) + [[-31.4, -108.5], stop(-31.4, -111)], ["caves"]), *CAVES_END,
-    leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=pardon"])
+if __name__ == "__main__":
+    east, west = ["nafi", "traces"], ["lance_brisee", "inscription"]
+    write("chapitre5_region", "l'est d'abord, la justice, la grande porte.", [
+        leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
+        leg(TO_EAST + EAST + EAST_BACK + FROM_EAST + TO_WEST + WEST + WEST_BACK + FROM_WEST + [stop(2, 7.5, 4)], east + west, [0, 0, 0], limit=1500.0),
+        leg(NIGHT + [stop(2.7, -92.6, 4), [0, -97], stop(0, -100.2)], ["grande_porte"]), *END,
+        leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=justice", "combat.abords"])
+    write("chapitre5_region_vent", "les falaises d'abord, le pardon, les caves.", [
+        leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
+        leg(TO_WEST + WEST + WEST_BACK + FROM_WEST + TO_EAST + EAST + EAST_BACK + FROM_EAST + [stop(2, 7.5, 4)], west + east, [0, 1, 0], limit=1500.0),
+        leg([[-8, -3], [-24, -4], [-38, 0], [-46, -0.5], [-48, -14]] + walk("caves", start=3) + [[-31.4, -108.5], stop(-31.4, -111)], ["caves"]), *CAVES_END,
+        leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)], ["ch5.choix=pardon"])
 
 
-# Variante continue : la pierre a été demandée, trouvée puis rendue avant le conseil.
-crystal_at = min(range(len(WEST)), key=lambda i: sum((float(a) - b) ** 2 for a, b in zip(
-    WEST[i].get("position", []) if isinstance(WEST[i], dict) else WEST[i], [-118.6, -37.8])))
-west_well = WEST[:crystal_at] + [[-118.6, -36], stop(-118.6, -37.8, 2)] + WEST[crystal_at:]
-write("chapitre5_region_puits", "quête du puits depuis le col, falaises d'abord, pardon, caves. --depart=chapitre5_region.", [
-    leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
-    leg([[0, 12], [-7, 12], [-7, 10.5], stop(-7, 8.8, 2)] + TO_WEST + west_well + WEST_BACK + FROM_WEST
-        + [[-5.5, 10.5], [-7, 10.5], stop(-7, 8.8, 2)] + TO_EAST + EAST + EAST_BACK + FROM_EAST + [stop(2, 7.5, 4)],
-        ["puits"] + west + ["cristal", "puits_retour"] + east, [0, 1, 0], limit=1500.0),
-    leg([[-8, -3], [-24, -4], [-38, 0], [-46, -0.5], [-48, -14]] + walk("caves", start=3)
-        + [[-31.4, -108.5], stop(-31.4, -111)], ["caves"]), *CAVES_END,
-    leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)],
-    ["ch5.choix=pardon", "quete.puits=finie", "acte.hautes_savanes.puits_muet",
-     "recit.ch5_q_puits_1", "recit.ch5_q_cristal", "recit.ch5_q_puits_2"])
+    # Variante continue : la pierre a été demandée, trouvée puis rendue avant le conseil.
+    crystal_at = min(range(len(WEST)), key=lambda i: sum((float(a) - b) ** 2 for a, b in zip(
+        WEST[i].get("position", []) if isinstance(WEST[i], dict) else WEST[i], [-118.6, -37.8])))
+    west_well = WEST[:crystal_at] + [[-118.6, -36], stop(-118.6, -37.8, 2)] + WEST[crystal_at:]
+    write("chapitre5_region_puits", "quête du puits depuis le col, falaises d'abord, pardon, caves. --depart=chapitre5_region.", [
+        leg(START, ["assiatou", "koffi"]), leg([stop(8.4, 4.6, 2)], ["tiemoko"]),
+        leg([[0, 12], [-7, 12], [-7, 10.5], stop(-7, 8.8, 2)] + TO_WEST + west_well + WEST_BACK + FROM_WEST
+            + [[-5.5, 10.5], [-7, 10.5], stop(-7, 8.8, 2)] + TO_EAST + EAST + EAST_BACK + FROM_EAST + [stop(2, 7.5, 4)],
+            ["puits"] + west + ["cristal", "puits_retour"] + east, [0, 1, 0], limit=1500.0),
+        leg([[-8, -3], [-24, -4], [-38, 0], [-46, -0.5], [-48, -14]] + walk("caves", start=3)
+            + [[-31.4, -108.5], stop(-31.4, -111)], ["caves"]), *CAVES_END,
+        leg([], choices=[0], place="toit_tour", limit=240.0), leg([], travel=False)],
+        ["ch5.choix=pardon", "quete.puits=finie", "acte.hautes_savanes.puits_muet",
+         "recit.ch5_q_puits_1", "recit.ch5_q_cristal", "recit.ch5_q_puits_2"])
 
-with open(os.path.join(ROOT, "data/debug_start/chapitre5_region.json"), encoding="utf-8") as source:
-    well_start = json.load(source)
-well_start["_doc"] = "Départ normal du chapitre 5 continu ; variante de bot jouant aussi la quête du puits."
-with open(os.path.join(ROOT, "data/debug_start/chapitre5_region_puits.json"), "w", encoding="utf-8") as target:
-    json.dump(well_start, target, ensure_ascii=False, indent=2)
+    with open(os.path.join(ROOT, "data/debug_start/chapitre5_region.json"), encoding="utf-8") as source:
+        well_start = json.load(source)
+    well_start["_doc"] = "Départ normal du chapitre 5 continu ; variante de bot jouant aussi la quête du puits."
+    with open(os.path.join(ROOT, "data/debug_start/chapitre5_region_puits.json"), "w", encoding="utf-8") as target:
+        json.dump(well_start, target, ensure_ascii=False, indent=2)

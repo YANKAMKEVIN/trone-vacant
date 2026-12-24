@@ -98,6 +98,14 @@
     "vitesse": 4.0,
     "hauteur_visee": 0.9
   },
+  "reaction_betes": {
+    "_doc": "Point 19, [D] : une bête touchée en 3D recule de « recul » m (« recul_fort » sur un coup fort) dans le sens du coup, pour une taille de « taille_reference » m (moins si plus grande, plus si plus petite, entre ×0,4 et ×1,6), se tasse de « tassement », puis revient en « duree » s. Mouvements réduits : moitié du recul, sans tassement.",
+    "recul": 0.12,
+    "recul_fort": 0.24,
+    "taille_reference": 1.6,
+    "tassement": 0.08,
+    "duree": 0.22
+  },
   "residus": {
     "_doc": "Points 37-38, [D] : trace au sol d'un impact lourd, qui tient « tenue » s puis s'éteint en « extinction » s (vitesse du combat comptée). « par_impact » : effet → style ; « teinte » : part de la couleur de la technique ; au plus « max » traces à la fois. Absent en 2D et au niveau bas.",
     "actif": true,
@@ -113,5 +121,78 @@
     "actif": true,
     "fondu": 0.3,
     "decalage": 0.12
+  },
+  "menace_au_sol": {
+    "actif": true,
+    "couleur": "e0533d",
+    "rayon": 0.7,
+    "opacite": 0.75,
+    "apparition": 0.12,
+    "tenue": 0.15,
+    "extinction": 0.25,
+    "pulsation": 0.12,
+    "battement": 0.4
+  },
+  "signature_defense": {
+    "_doc": "Point 43, [D] : trace propre à chaque défense réussie, en plus du mot, du son et du geste. « par_defense » : type → effets de BattleFx (« hauteur » : taille du corps, 1,6 par défaut). Absent en 2D.",
+    "actif": true,
+    "par_defense": {
+      "parade": [{"effet": "etincelles", "couleur": "f2d58a"}],
+      "parade_parfaite": [{"effet": "etincelles", "couleur": "ffe7a3"}, {"effet": "onde", "couleur": "f2d58a"}],
+      "esquive": [{"effet": "poussiere", "couleur": "d8ccb4"}],
+      "saut": [{"effet": "poussiere", "couleur": "d8ccb4"}]
+    }
+  },
+  "chiffres_flottants": {
+    "_doc": "Point 73, [D] : au plus « par_combattant » chiffres ou mots flottants par combattant et « total » à l'écran ; les plus anciens s'effacent en « effacement » s (vitesse du combat comptée).",
+    "actif": true,
+    "par_combattant": 3,
+    "total": 8,
+    "effacement": 0.12
+  },
+  "marqueur_tour": {
+    "_doc": "Point 71, [D] : anneau doré au sol sous le héros dont le joueur choisit l'action ; respire en « respiration » s (± « amplitude »), immobile avec les mouvements réduits. Absent en 2D.",
+    "actif": true,
+    "couleur": "e8c66a",
+    "rayon": 0.62,
+    "opacite": 0.8,
+    "respiration": 1.6,
+    "amplitude": 0.06
+  },
+  "mise_en_garde": {
+    "_doc": "Point 79, [D] : avant le premier tour, chaque combattant part d'un pas en retrait (« recul » m) et avance à sa place avec ses appuis, en « duree » s, l'un après l'autre (« decalage » s), vitesse du combat comptée. Absent en 2D et avec les mouvements réduits ; les objets plantés ne bougent pas.",
+    "actif": true,
+    "recul": 0.3,
+    "duree": 0.45,
+    "decalage": 0.08
+  },
+  "reactions_groupe": {
+    "_doc": "Point 44, [D] : un coup sur plusieurs cibles fait réagir chacune à son tour, du plus proche de l'attaquant au plus loin, « pas » s l'une après l'autre (« max » s au plus), vitesse du combat comptée ; tous ensemble avec les mouvements réduits.",
+    "actif": true,
+    "pas": 0.04,
+    "max": 0.16
+  },
+  "allies_presents": {
+    "_doc": "Point 48, [D] : quand un allié encaisse un coup, ses voisins à moins de « rayon » m reculent de « recul » m (loin de l'attaquant) après « delai » s, en « aller » s, puis reviennent en « retour » s ; vitesse du combat comptée. Ni en 2D ni en mouvement réduit.",
+    "actif": true,
+    "rayon": 3.5,
+    "recul": 0.07,
+    "delai": 0.06,
+    "aller": 0.12,
+    "retour": 0.28
+  },
+  "interface_phases": {
+    "_doc": "Points 69 et 75, [D] : pendant qu'une action se joue, fiches de l'équipe et ordre des tours passent à « attenuation » d'opacité en « fondu » s ; ils reviennent en entier quand le joueur choisit. Plaques ennemies inchangées ; sans fondu avec les mouvements réduits.",
+    "actif": true,
+    "attenuation": 0.6,
+    "fondu": 0.2
+  },
+  "bandes_cinema": {
+    "_doc": "Point 40, [D] : une attaque liée (cinématique en plusieurs temps) s'ouvre sur deux bandes noires de « hauteur » de l'écran chacune, qui glissent en « entree » s et repartent en « sortie » s (vitesse du combat comptée) ; fondu sans glissement avec les mouvements réduits ; sous l'interface ; absent en 2D.",
+    "actif": true,
+    "couleur": "05040a",
+    "hauteur": 0.1,
+    "entree": 0.25,
+    "sortie": 0.3
   }
 }

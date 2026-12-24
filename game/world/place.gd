@@ -86,7 +86,7 @@ func _ready() -> void:
 		push_warning("Climat de %s : %s" % [layout.id, problem])
 	var outdoor := not climate.is_empty() and not bool(climate.interieur)
 	RoomBuilder.build(layout, self)
-	RoomLighting.build(layout, self, outdoor)
+	RoomLighting.build(layout, self, outdoor, str(climate.get("moment", "")))
 	VillageGlow.build(layout, self, str(climate.get("moment", "")))
 	BakedLight.attach(layout, self, str(climate.get("moment", "")))
 	RoomReflections.attach(layout, self, outdoor)
@@ -127,9 +127,10 @@ func _ready() -> void:
 		add_child(ground)
 	if layout.region != null:
 		var grass := RegionGrass.new()
-		grass.setup(layout.region, (load(str(layout.data.sol)) as Texture2D).get_image(), player)
+		grass.setup(layout.region, (load(str(layout.data.sol)) as Texture2D).get_image(), player, layout.data.get("herbes", {}))
 		add_child(grass)
 	followers = PartyFollowers.attach(self)
+	RegionRescue.attach(self)
 	camera_rig = FollowCamera.new()
 	camera_rig.name = "CameraSuiveuse"
 	camera_rig.target = player
@@ -158,11 +159,7 @@ func _ready() -> void:
 	camp = CampLayer.attach(self)
 	journey = JourneyLayer.attach(self)
 	army = ArmyLayer.attach(self)
-	if StealthField.has_data(layout.id):
-		var field := StealthField.new()
-		field.name = "Discretion"
-		field.setup(self)
-		add_child(field)
+	if StealthField.attach(self):
 		tension = TensionLayer3D.attach(self)
 	_build_interactions()
 	FindSpots.attach(self)
@@ -174,9 +171,20 @@ func _ready() -> void:
 	fauna = FaunaLayer.attach(self)
 	life = VillageLife.attach(self)
 	RegionEnergy.attach(self)
+	RegionWater.attach(self)
 	score = RegionScore.attach(self)
 	coach = CoachLayer.attach(self)
 	_build_sounds()
+
+
+## Pose le héros, ses compagnons et la caméra en [param at] (x, z), dans le même lieu.
+func put_hero(at: Vector2, yaw: float) -> void:
+	player.global_position = Vector3(at.x, layout.ground_y(at.x, at.y) + 0.02, at.y)
+	player.velocity = Vector3.ZERO
+	player.set_facing(yaw)
+	camera_rig.snap()
+	if followers != null:
+		followers.snap()
 
 
 func _physics_process(delta: float) -> void:

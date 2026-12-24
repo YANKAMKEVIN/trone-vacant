@@ -64,3 +64,17 @@ func test_a_new_chapter_five_enters_the_region_but_an_old_save_is_not_migrated()
 			return
 		step = runner.advance()
 	fail_test("le raccord n'atteint pas les Savanes")
+
+
+## Trouvé par le bot : après Bakary, la même heure faisait croire à une marche, et le serment ne venait jamais.
+func test_the_forest_oath_follows_the_burnt_edge_at_once() -> void:
+	var there := {"region.foret": true}
+	assert_false(RegionStory.redirect(_trip("ekok", [0.0, 4.5], "soir"), there, "foret_region", "soir").a_pied)
+	assert_true(RegionStory.redirect(_trip("ekok", [0.0, 17.0], "soir"), there, "foret_region", "soir").a_pied)
+
+
+func test_the_sap_fades_until_the_spring_is_freed() -> void:
+	var story := RegionStory.of("foret_region")
+	assert_eq(RegionStory.energy(story, {}), 1.0, "départ d'essai")
+	assert_lt(RegionStory.energy(story, {"ch8.etape": "ekok"}), 0.3)
+	assert_eq(RegionStory.energy(story, {"ch8.etape": "montee", "ch8.source": "liberee"}), 1.0)

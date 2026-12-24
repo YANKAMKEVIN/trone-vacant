@@ -14,6 +14,7 @@ static func readable_windup(d: BattleDirector, actor: String, target: String, le
 	var goal := d.stage.home_of(target).origin if d.stage.figure(target) != null and not d.stage.rooted(actor) else home
 	if not d.battle.find(actor).is_ally():
 		if not BattleWeaponTell3D.show(d.stage, actor, lead): d.stage.flare(actor)
+		BattleThreatRing.show(d.stage, d.impact_targets if not d.impact_targets.is_empty() else [target], lead)
 	var feet := BattleFootwork.of(f) if not d.stage is BattleStage2D else null
 	var from := f.position if feet != null else home
 	var reach := float(BattleMotions.data().appuis.retrait_annonce_m) if feet != null else 0.35

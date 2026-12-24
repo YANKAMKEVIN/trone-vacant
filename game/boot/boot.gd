@@ -187,6 +187,9 @@ func travel(step: Dictionary) -> void:
 	if step.get("a_pied", false):
 		Saves.save_now()
 		return
+	if step.get("sur_place", false) and str(step["lieu"]) == state.place:
+		await _slip(step)
+		return
 	traveling = true
 	place.capture(state)
 	var at: Array = step.get("position", [0.0, 0.0])
@@ -225,6 +228,19 @@ func travel(step: Dictionary) -> void:
 	menu_layer.visible = true
 	if not _queued_travel.is_empty():
 		travel.call_deferred(_queued_travel.pop_front())
+
+
+## Passage à l'intérieur du même lieu (Racines-chemins) : fondu, le héros est de l'autre côté.
+func _slip(step: Dictionary) -> void:
+	traveling = true
+	place.player.forced_input = Vector2.ZERO
+	place.stick.set_enabled(false)
+	await _fade(1.0)
+	place.put_hero(Vector2(step.position[0], step.position[1]), float(step.get("orientation", 0.0)))
+	Saves.save_now()
+	await _fade(0.0)
+	place.stick.set_enabled(true)
+	traveling = false
 
 
 func _fade(alpha: float) -> void:

@@ -1,0 +1,47 @@
+{
+  "_doc": "Écrit par tools/region/recit_capitale.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "ville_etal_a", "corps": "vendeuse", "position": [-16.4, 6], "orientation_deg": 90, "geste": "parler", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_etal_b", "corps": "marchand", "position": [16.4, 6], "orientation_deg": -90, "geste": "parler", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_etal_c", "corps": "saunier", "position": [14.4, -3], "orientation_deg": -120, "geste": "parler", "moments": ["matin", "jour"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_etal_d", "corps": "vendeuse", "position": [-10.4, 22.4], "orientation_deg": 30, "geste": "parler", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_client_a", "corps": "porteuse", "position": [-12, 5], "orientation_deg": -90, "geste": "parler", "moments": ["matin", "jour"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_client_b", "corps": "paysan", "position": [11.6, 7], "orientation_deg": 90, "geste": "parler", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_porteuse", "corps": "porteuse", "trajet": [[0, 44, 3], [0, 26, 0], [-6, 12, 4], [0, -8, 0], [0, -20, 4], [0, -8, 0], [6, 12, 0], [0, 26, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_passant_a", "corps": "batelier", "trajet": [[-8, 4, 3], [-34, 3, 0], [-56, -3, 5], [-34, 3, 0]], "allure": 1.1, "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_passant_b", "corps": "marchand", "trajet": [[8, 4, 3], [38, 1, 0], [70, -12, 5], [38, 1, 0]], "allure": 1.1, "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_ancien", "corps": "ancien_kelenga", "position": [-7, 0.4], "orientation_deg": 60, "geste": "parler", "moments": ["matin", "jour", "soir", "nuit"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_ancienne", "corps": "guerisseuse", "position": [-4.6, -0.6], "orientation_deg": -60, "geste": "parler", "moments": ["jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_forge", "corps": "forgeron", "position": [44, 6], "orientation_deg": 200, "geste": "reparer", "moments": ["matin", "jour"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_tisse", "corps": "tisserande", "position": [-40, 8.4], "orientation_deg": 160, "geste": "tisser", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "ville_pile", "corps": "pileuse", "position": [-60, 17], "orientation_deg": 200, "geste": "piler", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "teint_a", "corps": "tisserande", "position": [-115, 77], "orientation_deg": 230, "geste": "tisser", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "teint_b", "corps": "pecheuse", "position": [-104.6, 90], "orientation_deg": 150, "geste": "piler", "moments": ["matin", "jour"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "teint_c", "corps": "ma_ekobo", "position": [-102, 74.4], "orientation_deg": 60, "geste": "piler", "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[-6, 12, 1.5], [6, 14, 0], [9, 2, 2], [0, -4, 0], [-8, 3, 1]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[-7, 11, 1], [5, 13.4, 0], [9.6, 1, 2.4], [1, -5, 0], [-7, 2, 1]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"], "si": "!ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "garde_a", "corps": "lancier_casque", "position": [-4.4, 52.4], "orientation_deg": 0, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape & !ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "garde_b", "corps": "lancier_casque", "position": [4.4, 52.4], "orientation_deg": 0, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape & !ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "garde_c", "corps": "garde_essomba", "position": [-5, -92], "orientation_deg": 0, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape & !ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "garde_d", "corps": "garde_essomba", "position": [5, -92], "orientation_deg": 0, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape & !ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "garde_e", "corps": "lancier_tambour", "trajet": [[86, -26, 8], [98, -14, 8]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "ch12.etape & !ch14.etape=plaine & !ch14.etape=breche & !ch14.etape=porte & !ch14.etape=jonction & !ch14.etape=palais & !ch14.palais=aube"},
+    {"id": "aube_a", "corps": "deserteur_a", "position": [-7, 108], "orientation_deg": 180, "geste": "veiller", "moments": ["jour", "soir", "nuit"], "si": "ch14.etape=plaine"},
+    {"id": "aube_b", "corps": "deserteur_b", "position": [7, 108], "orientation_deg": 180, "geste": "veiller", "moments": ["jour", "soir", "nuit"], "si": "ch14.etape=plaine"},
+    {"id": "aube_c", "corps": "eleve_ecole", "position": [-10, 105], "orientation_deg": 180, "geste": "veiller", "moments": ["jour", "soir", "nuit"], "si": "ch14.etape=plaine"},
+    {"id": "aube_d", "corps": "garde_terres", "position": [10, 105], "orientation_deg": 180, "geste": "veiller", "moments": ["jour", "soir", "nuit"], "si": "ch14.etape=plaine"},
+    {"id": "aube_e", "corps": "veilleuse", "position": [-13, 110], "orientation_deg": 170, "geste": "veiller", "moments": ["jour", "soir", "nuit"], "si": "ch14.etape=plaine"},
+    {"id": "aube_f", "corps": "deserteur_c", "position": [13, 110], "orientation_deg": 190, "geste": "veiller", "moments": ["jour", "soir", "nuit"], "si": "ch14.etape=plaine"}
+  ],
+  "troupeaux": [
+    {"id": "herons_port", "piece": "heron", "nombre": 4, "centre": [106, -52], "rayon": 5}
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_marche", "position": [0, 7], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_pilon", "position": [-60, 17], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_cristal", "position": [0, -92]},
+    {"son": "village_cristal", "position": [-17, -25]},
+    {"son": "village_cristal", "position": [17, -25]}
+  ]
+}

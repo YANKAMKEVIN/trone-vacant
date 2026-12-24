@@ -186,3 +186,7 @@ Tailles, positions et orientations de tous les lieux, cases, greniers, abris et 
 et rayons des paliers ; trouvailles (baume, 60 et 40 cauris, tonique, 70 cauris) ; teintes
 (vert mousse `5e7d3a`, terre rouge `9c3f26`) ; moments par défaut (bois sacré au soir, montée au
 soir, camp au soir, clairière au matin) ; Ekok sans Pénombre (clairière du dossier, section 9).
+
+### Dans la région continue (24/12)
+
+Même récit, mêmes scènes, un seul lieu : voir `docs/tech/region.md`, deuxième région. Le jeu normal garde les dix petits lieux.

@@ -1,0 +1,65 @@
+{
+  "_doc": "Le chapitre 8 joué dans la région continue (--depart=chapitre8_region_paix) : drapeau region.foret, voir core/world/region_story.gd. Même équipe que chapitre8_bois. Partie neuve, sauvegarde du joueur intacte. Valeurs [D].",
+  "place": "foret_region",
+  "position": [
+    0.0,
+    9.0,
+    141.0
+  ],
+  "yaw": 0.0,
+  "moment": "jour",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "chapitre5.fini": true,
+    "chapitre6.fini": true,
+    "chapitre7.fini": true,
+    "heros": "sika",
+    "ch8.etape": "lisiere",
+    "ndeye.compagne": true,
+    "coumba.compagne": true,
+    "allegeance.ndeye": 17,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.changer": true,
+    "deblocage.maitrise.voies": true,
+    "deblocage.voie.soin": true,
+    "deblocage.voie.vision": true,
+    "deblocage.voie.rempart": true,
+    "deblocage.voie.voile": true,
+    "deblocage.voie.appel": true,
+    "region.foret": true
+  },
+  "party": {
+    "chef": "sika",
+    "actifs": [
+      "sika",
+      "ndeye",
+      "coumba"
+    ],
+    "membres": {
+      "sika": {
+        "arme": "baton",
+        "xp": 25230
+      },
+      "ndeye": {
+        "arme": "arc",
+        "xp": 25230
+      },
+      "coumba": {
+        "arme": "perche",
+        "xp": 25230
+      }
+    },
+    "sac": {
+      "baume": 10,
+      "remede": 3,
+      "sel_de_reveil": 2,
+      "tonique": 2
+    },
+    "cauris": 400
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_doc": "Écrit par tools/region/recit_lacs.py : combats du chapitre 6 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "anguilles_1", "rencontre": "ch6_anguilles_1", "regard_deg": 180.0, "terrain": {"centre": [17.0, 111.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=chenal"},
+    {"id": "sanglier", "rencontre": "ch6_sanglier", "regard_deg": 180.0, "terrain": {"centre": [-15.9, 81.4], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=chenal"},
+    {"id": "terrasse_1", "rencontre": "ch6_terrasse_1", "regard_deg": 90.0, "terrain": {"centre": [82.7, 12.1], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=sadio"},
+    {"id": "terrasse_2", "rencontre": "ch6_terrasse_2", "regard_deg": -90.0, "terrain": {"centre": [94.5, -16.0], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=sadio"},
+    {"id": "coumba", "rencontre": "ch6_coumba", "regard_deg": 90.0, "terrain": {"centre": [108.0, -44.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ilot_archers", "rencontre": "ch6_ilot_archers", "regard_deg": -90.0, "terrain": {"centre": [30.2, -103.6], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=ilot & recit.ch6_05_fragment | ch6.etape=puits"},
+    {"id": "puits_anguilles", "rencontre": "ch6_puits_anguilles", "regard_deg": -90.0, "terrain": {"centre": [10.3, -98.9], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=ilot | ch6.etape=puits"},
+    {"id": "silure", "rencontre": "ch6_silure", "regard_deg": -90.0, "terrain": {"centre": [-27.0, -108.1], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=ilot | ch6.etape=puits"},
+    {"id": "heron", "rencontre": "ch6_heron", "regard_deg": -90.0, "terrain": {"centre": [-6.0, -98.6], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "camp_torches", "rencontre": "ch6_camp_torches", "regard_deg": 180.0, "terrain": {"centre": [-73.7, -27.9], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=camp & lacs.choix=jour"},
+    {"id": "camp_palissade", "rencontre": "ch6_camp_palissade", "regard_deg": -90.0, "terrain": {"centre": [-78.8, -42.5], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=camp & lacs.choix=jour"},
+    {"id": "enclos", "rencontre": "ch6_enclos", "regard_deg": -90.0, "terrain": {"centre": [-95.0, -50.4], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "palier_1", "rencontre": "ch6_palier_1", "regard_deg": 180.0, "terrain": {"centre": [-124.3, -75.6], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=colonne"},
+    {"id": "palier_2", "rencontre": "ch6_palier_2", "regard_deg": 90.0, "terrain": {"centre": [-111.8, -114.8], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=colonne"},
+    {"id": "palier_3", "rencontre": "ch6_palier_3", "regard_deg": 0.0, "terrain": {"centre": [-74.5, -110.9], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch6.etape=colonne"},
+    {"id": "owona_brume", "rencontre": "ch6_owona_brume", "regard_deg": -90.0, "terrain": {"centre": [-84.0, -94.0], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true},
+    {"id": "owona_jour", "rencontre": "ch6_owona_jour", "regard_deg": -90.0, "terrain": {"centre": [-84.0, -94.0], "yaw_deg": -90.0, "camera": {"recul": 7.4, "hauteur": 4.6}}, "sur_demande": true},
+    {"id": "reg_anguilles_1", "rencontre": "ch6_anguilles_1", "regard_deg": 180.0, "terrain": {"centre": [17.0, 111.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch6.etape"},
+    {"id": "reg_terrasse_1", "rencontre": "ch6_terrasse_1", "regard_deg": 90.0, "terrain": {"centre": [82.7, 12.1], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch6.etape"},
+    {"id": "reg_silure", "rencontre": "ch6_silure", "regard_deg": -90.0, "terrain": {"centre": [-27.0, -108.1], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "!ch6.etape"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_doc": "Écrit par tools/region/recit_source.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "novice_a", "corps": "novice", "position": [-38, -33], "orientation_deg": 200, "geste": "parler", "moments": ["matin", "jour"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "novice_b", "corps": "novice", "position": [-39.6, -35], "orientation_deg": 40, "geste": "parler", "moments": ["matin", "jour"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "novice_c", "corps": "novice", "position": [-52, -39], "orientation_deg": 100, "geste": "piler", "moments": ["matin", "jour"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "veilleuse_a", "corps": "veilleuse", "position": [-33.6, -21], "orientation_deg": 200, "geste": "veiller", "moments": ["matin", "jour", "soir"]},
+    {"id": "veilleuse_b", "corps": "veilleuse", "position": [-49.4, -78.4], "orientation_deg": 20, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"]},
+    {"id": "veilleuse_c", "corps": "veilleuse", "trajet": [[-60, -34, 4], [-45, -46, 3], [-30, -34, 4], [-45, -22, 0]], "allure": 0.8, "moments": ["matin", "jour", "soir"]},
+    {"id": "veilleuse_d", "corps": "nene", "trajet": [[-22, -34, 6], [-30, -30, 0], [-38, -30, 3], [-30, -30, 0]], "allure": 0.9, "moments": ["matin", "jour"]},
+    {"id": "jardiniere_a", "corps": "veilleuse", "position": [-88, -36], "orientation_deg": 180, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "jardiniere_b", "corps": "novice", "position": [-104, -13], "orientation_deg": 90, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "jardiniere_c", "corps": "novice", "position": [-109, -20.4], "orientation_deg": 200, "geste": "reparer", "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_a", "corps": "novice", "trajet": [[-52, -24, 1.5], [-46, -20, 0], [-38, -26, 2], [-44, -34, 0], [-52, -32, 1]], "allure": 2.0, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[-51, -23, 1], [-45, -19.6, 0], [-37.4, -27, 2.4], [-44, -35, 0], [-53, -31, 1]], "allure": 2.0, "suit": true, "poli": false, "moments": ["matin", "jour"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "pelerin_a", "corps": "pelerin", "trajet": [[-34, -10, 6], [-27, 1, 0], [-17, 7.6, 8], [-27, 1, 0]], "allure": 0.8, "moments": ["matin", "jour", "soir"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "pelerin_b", "corps": "pelerin", "position": [22, 11], "orientation_deg": -40, "geste": "parler", "moments": ["matin", "jour", "soir"], "si": "!ch3.etape=fouille & !ch4.etape=siege"},
+    {"id": "kossa_pileuse", "corps": "pileuse", "position": [106.8, 72], "orientation_deg": 60, "geste": "piler", "moments": ["matin", "jour", "soir"]},
+    {"id": "kossa_tisse", "corps": "pecheuse", "position": [89.6, 80], "orientation_deg": 200, "geste": "tisser", "moments": ["matin", "jour", "soir"]},
+    {"id": "kossa_ancien", "corps": "ancien_ekok", "position": [93.4, 64], "orientation_deg": 90, "geste": "parler", "moments": ["matin", "jour", "soir", "nuit"]},
+    {"id": "kossa_ancienne", "corps": "guerisseuse", "position": [102.6, 64.4], "orientation_deg": -90, "geste": "parler", "moments": ["matin", "jour", "soir"]},
+    {"id": "kossa_pecheur", "corps": "pecheur", "position": [108, 86], "orientation_deg": 150, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "kossa_porteuse", "corps": "porteuse", "trajet": [[97, 88, 4], [91, 78, 0], [90, 62, 3], [97, 50, 4], [90, 62, 0], [91, 78, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "kossa_riz_a", "corps": "riziculteuse", "position": [66, 100.6], "orientation_deg": 200, "geste": "reparer", "moments": ["matin", "jour"], "si": "!ch4.etape"},
+    {"id": "kossa_riz_b", "corps": "riziculteuse", "position": [36, 107.4], "orientation_deg": 160, "geste": "reparer", "moments": ["matin", "jour"], "si": "!ch4.etape"},
+    {"id": "kossa_riz_c", "corps": "batelier", "position": [133.6, 40], "orientation_deg": 90, "geste": "reparer", "moments": ["matin", "jour"], "si": "!ch4.etape"},
+    {"id": "enfant_k1", "corps": "enfant_place", "trajet": [[93, 74, 1.5], [104, 81, 0], [109, 71, 2], [107, 60, 0], [92, 59, 1]], "allure": 2.0, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"], "si": "!ch4.etape=rempart"},
+    {"id": "enfant_k2", "corps": "enfant_bleu", "trajet": [[92, 73, 1], [103, 82, 0], [110, 72, 2.4], [106, 59, 0], [91, 60, 1]], "allure": 2.0, "suit": true, "poli": false, "moments": ["matin", "jour"], "si": "!ch4.etape=rempart"},
+    {"id": "kossa_veilleur", "corps": "batelier", "trajet": [[97, 47, 8], [98, 34, 8]], "allure": 0.9, "geste": "veiller", "moments": ["soir", "nuit"]}
+  ],
+  "troupeaux": [
+    {"id": "herons_sud", "piece": "heron", "nombre": 4, "centre": [30, 96], "rayon": 8},
+    {"id": "herons_marais", "piece": "heron", "nombre": 4, "centre": [74, 8], "rayon": 8},
+    {"id": "herons_lac", "piece": "heron", "nombre": 3, "centre": [90, -76], "rayon": 5}
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_pilon", "position": [106, 72], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_marche", "position": [96, 76], "moments": ["matin", "jour"]},
+    {"son": "village_cristal", "position": [-45, -92]},
+    {"son": "village_cristal", "position": [-108, 97]}
+  ]
+}

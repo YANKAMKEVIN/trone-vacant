@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image
 
 TYPES = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
-DTYPES = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
+DTYPES = {5120: np.int8, 5122: np.int16, 5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 
 
 def read_glb(path: str) -> tuple[dict, bytes]:
@@ -53,7 +53,15 @@ class Writer:
 
 
 def accessor_array(gltf: dict, blob: bytes, index: int) -> np.ndarray:
+    """Les valeurs d'un accesseur ; les entiers normalisés (`quantifier_glb.py`) reviennent en réels."""
     acc = gltf["accessors"][index]
+    arr = _raw_array(gltf, blob, acc)
+    if acc.get("normalized") and arr.dtype.kind in "iu":
+        return np.maximum(arr.astype(np.float32) / np.iinfo(arr.dtype).max, -1.0)
+    return arr
+
+
+def _raw_array(gltf: dict, blob: bytes, acc: dict) -> np.ndarray:
     view = gltf["bufferViews"][acc["bufferView"]]
     width = TYPES[acc["type"]]
     dtype = DTYPES[acc["componentType"]]
