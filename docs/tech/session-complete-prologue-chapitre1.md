@@ -71,12 +71,14 @@ Source : les six captures natives ci-dessus, état construit. Les constats de pl
 
 | Identifiant | Gravité | Observé | Correction / état |
 |---|---|---|---|
-| UI-01 | Modéré | Retour placé près des fiches de gauche alors que les choix sont à droite ; annuler impose de chercher ailleurs à l’écran | `8d63d21d` le garde à droite sur une ligne sous la liste. Contrôles 1920 et 2340 × 1080 avec quatre alliés : ni recouvrement des fiches ni de la liste. Comparaison native après correction en attente. |
-| UI-02 | Majeur pour l’apprentissage | Baume, Sel de réveil et Tonique affichent seulement « Action rapide » : le joueur ne connaît pas leur effet avant de choisir | `f297e676` affiche les effets numériques réels, traduits, en réutilisant les descriptions du sac et les valeurs du catalogue de la bataille. Pas de changement d’équilibrage. Comparaison native après correction en attente. |
-| UI-03 | Modéré | Sel de réveil actif alors qu’aucun allié n’est tombé : sélection vide | `325e3a2e` désactive les objets sans cible disponible avec une raison ; le Sel redevient actif lorsqu’un allié tombe. Aucun objet consommé par la consultation du menu. |
+| UI-01 | Modéré | Retour placé près des fiches de gauche alors que les choix sont à droite ; annuler impose de chercher ailleurs à l’écran | `8d63d21d` le garde à droite sur une ligne sous la liste. Contrôles 1920 et 2340 × 1080 avec quatre alliés : ni recouvrement des fiches ni de la liste. Comparaison native 51571883180, source 325e3a2e : validée sur les quatre sous-menus FR/EN. |
+| UI-02 | Majeur pour l’apprentissage | Baume, Sel de réveil et Tonique affichent seulement « Action rapide » : le joueur ne connaît pas leur effet avant de choisir | `f297e676` affiche les effets numériques réels, traduits, en réutilisant les descriptions du sac et les valeurs du catalogue de la bataille. Pas de changement d’équilibrage. Comparaison native 51571883180, source 325e3a2e : validée sur les quatre sous-menus FR/EN. |
+| UI-03 | Modéré | Sel de réveil actif alors qu’aucun allié n’est tombé : sélection vide | `325e3a2e` désactive les objets sans cible disponible avec une raison ; le Sel redevient actif lorsqu’un allié tombe. Aucun objet consommé par la consultation du menu. Grisé et explication confirmés dans la comparaison native 51571883180. |
 | DA-01 | Modéré | Portrait de garde coiffé d’un casque or/turquoise, modèle 3D de garde tête découverte ; le visage et l’équipement ne se répondent pas | Vérifié dans les captures et les assets `garde_essomba.webp` / modèle `garde_essomba`. Le portrait `soldat_lance.webp` est lui aussi casqué : ne pas le substituer arbitrairement. Harmonisation artistique à faire. |
 
 Contrôle après les trois corrections UI : **24 tests / 427 assertions**, réussis, avec avertissements de dix objets et deux ressources retenus à la fermeture. Pas de bilan mémoire sans réserve. Les quatre scripts contrôlés recoupent les suites précédentes : ne pas additionner ces résultats comme un total unique.
+
+Preuves avant/après et journaux conservés localement dans `build/revue-session-complete/` (ignoré par Git). Ces images complémentaires ne remplacent pas les deux films de session encore en cours de rendu.
 
 ## Résultats de la revue vidéo
 
