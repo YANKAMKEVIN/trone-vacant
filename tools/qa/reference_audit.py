@@ -52,9 +52,9 @@ def source(root: Path) -> str:
 
 
 def run(root: Path, dimension: str, route: str, control: bool = False,
-        timeout: int = 900, env: dict[str, str] | None = None, fps: int = 60) -> dict:
+        timeout: int = 900, env: dict[str, str] | None = None, fps: int = 60, output: Path | None = None) -> dict:
     environment = dict(os.environ if env is None else env)
-    folder = root / "build/audit_reference" / ("controle" if control else "natif") / dimension / route
+    folder = output if output is not None else root / "build/audit_reference" / ("controle" if control else "natif") / dimension / route
     # Vérifier le garde-fou avant d'effacer une éventuelle preuve précédente.
     args = command(root, dimension, route, control, folder, environment, fps)
     folder.mkdir(parents=True, exist_ok=True)
