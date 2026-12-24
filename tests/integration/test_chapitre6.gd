@@ -103,3 +103,21 @@ func test_places_fit_every_tier_budget() -> void:
 			var stats := SceneStats.collect(place)
 			assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s, %s : %s" % [id, tier, stats])
 		place.free()
+
+
+func test_owona_has_one_body_during_each_version_of_his_lake_battle() -> void:
+	var state := Boot.debug_state("chapitre6_region")
+	state.flags["ch6.etape"] = "colonne"
+	state.position = Vector3(-82, 0, -96)
+	ChapterCards.mark_seen(state.flags)
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(4)
+	var cast := place.story.cast
+	var field := place.get_node("Rencontres") as EncounterField
+	for id in ["owona_brume", "owona_jour"]:
+		assert_true(cast.shows("owona"), "Owona est là pour parler avant le combat")
+		cast.suspend_for_battle(field.group(id))
+		assert_false(cast.shows("owona"), id + " : pas de second Owona immobile dans l’arène")
+		cast.restore_after_battle()
+		assert_true(cast.shows("owona"), "son corps revient pour l’échange après le combat")
