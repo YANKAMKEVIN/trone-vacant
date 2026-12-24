@@ -8,7 +8,13 @@ Reprise de main `535814e8`. Liste priorisée et lots par chapitre : [dossier QA 
 Contrôles des 16 segments principaux et 8 variantes ; reprises ciblées de la Source, scènes et objectifs traduits.
 Raccords normaux vers les régions, ellipse adulte, retour aux quêtes tardives et trois repos de transition corrigés.
 Les retours tardifs en province conservent leurs anciens lieux tant que leurs quêtes ne sont pas adaptées aux régions.
-Films muets distants : Monts en cours, puis chapitres 3–14 et fins. **Revue artistique globale non terminée ; 18/20 non validé.**
+Continuité prologue → palais vérifiée : 16 segments, trois reprises de sauvegardes identiques, fin « prix fort », sortie 0.
+Quêtes des Collines, vraie ouverture du conseil, objectifs et attentes selon les choix de la partie vérifiés.
+Légendes visuelles sans doublons ; fromager du fleuve et torche dégagés, comparaison native finale revue.
+Dernière régression ciblée : 44 tests / 238 assertions. Suite GUT locale incomplète à 600 s ; CI générale à confirmer ; avertissements de ressources à la fermeture ouverts.
+Chapitre 1 : film de 16 min 26 s revu par échantillonnage et fenêtres ciblées ; première leçon bornée à huit tours.
+Budgets Monts/Savanes et passage du Grand Grenier corrigés : 35 tests / 28 334 assertions.
+Films muets distants : seize rendus relancés sur `b087516f` à cadence diagnostique 8, après rejeux complets réussis des chapitres 2 et 3. Contraste des plaques 3D renforcé, comparaison native en attente. **Revue artistique globale non terminée ; 18/20 non validé.**
 Tests locaux sans fenêtre ni son ; aucune validation téléphone incluse dans cette passe.
 
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
