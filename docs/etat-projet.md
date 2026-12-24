@@ -20,6 +20,8 @@ Chapitre 2 : borne et deux pins retirés du cadrage du défilé ; collisions dé
 Chapitre 3 : échange Aya–Sika dégagé des enfants figurants. Chapitre 4 : figurants écartés de l’arène et soldats de dialogue liés à leur combat, captures natives relues ; chapitres 3 et 4 rejoués entièrement avec succès. Lot population : 10 tests / 1 668 assertions. Chapitre 5 : premier survol du film effectué, lisibilité nocturne du Grenier à examiner.
 Fenêtre et son autorisés si nécessaires par Kevin lors de cette reprise ; rendus locaux brefs réalisés sans son. Aucune validation téléphone incluse dans cette passe.
 
+Suite du 25/12 : pardon d’Aya et Alma cadré face à face, double suiveur supprimé immédiatement ; orientations des interlocuteurs et espacement du pêcheur/Nafi corrigés. Les poses limitées à un récit sont maintenant respectées aussi en 2D ; parcours 2D 4/9/12 réussis. Six combats adultes de la nef orientés dans sa longueur ; comparaisons natives relues, nouveaux films complets et rejeux des fins en production. Régression élargie 45 tests / 268 assertions avant les deux derniers correctifs, puis placement 2 tests / 33 assertions et lieu 2D 9 tests / 29 assertions réussis. Détails et limites dans le dossier QA. Objectif artistique 18/20 toujours ouvert.
+
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 
 Plan en six lots (vers 19/20) enchaînés sans crédit à la demande de Kevin ; méthode et fichiers dans `docs/tech/region.md`.
