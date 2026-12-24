@@ -1,0 +1,83 @@
+name: QA campagne 3D muette
+
+on:
+  workflow_dispatch:
+    inputs:
+      chapitre:
+        description: Film continu à produire, sans écoute ni fenêtre locale
+        type: choice
+        default: '3'
+        options: [prologue, '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', palais, fins, tous]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-campagne-${{ github.ref }}-${{ inputs.chapitre }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      routes: ${{ steps.routes.outputs.routes }}
+    steps:
+      - id: routes
+        env:
+          CHAPITRE: ${{ inputs.chapitre }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          chapter = os.environ['CHAPITRE']
+          main = ['prologue'] + [f'chapitre{i}_region' for i in range(1, 15)] + ['chapitre14_palais_region']
+          special = {'tous': main, 'prologue': ['prologue'], 'palais': ['chapitre14_palais_region'],
+                     'fins': ['chapitre14_palais_region', 'chapitre14_palais_couronnement', 'chapitre14_palais_exil']}
+          assert chapter in special or chapter in map(str, range(1, 15)), 'Chapitre inconnu'
+          routes = special[chapter] if chapter in special else [f'chapitre{chapter}_region']
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('routes=' + json.dumps(routes) + '\n')
+          PY
+
+  film:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        route: ${{ fromJSON(needs.plan.outputs.routes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: qa-campagne-import-${{ runner.os }}-${{ hashFiles('assets/**', 'project.godot') }}
+          restore-keys: qa-campagne-import-${{ runner.os }}-
+      - run: tools/ci/install_godot.sh ~/godot && echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* && sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers xvfb ffmpeg
+      - run: godot --headless --audio-driver Dummy --path . --import
+      - name: Film natif complet, muet, horloge du jeu à vitesse normale
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          folder="build/qa-campagne-film/$ROUTE"
+          mkdir -p "$folder"
+          git rev-parse HEAD > "$folder/source.txt"
+          xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot="$ROUTE" --depart="$ROUTE" --langue=fr --sortie="$folder" > "$folder/film.log" 2>&1
+          python3 tools/qa/check_session.py "$folder"
+          ffmpeg -y -i "$folder/performance.avi" -an -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p "$folder/performance.mp4"
+          rm "$folder/performance.avi"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campagne-film-${{ matrix.route }}
+          path: |
+            build/qa-campagne-film/${{ matrix.route }}/*.mp4
+            build/qa-campagne-film/${{ matrix.route }}/*.json
+            build/qa-campagne-film/${{ matrix.route }}/*.log
+            build/qa-campagne-film/${{ matrix.route }}/source.txt
+          retention-days: 14
