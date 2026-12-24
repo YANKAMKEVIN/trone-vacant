@@ -1,0 +1,15 @@
+{
+  "acteur": "sika",
+  "audio": "Dummy",
+  "controle_headless": false,
+  "ennemis": [
+    "owona_brume",
+    "chercheur_lacs"
+  ],
+  "etat_construit": true,
+  "owona_narratif_visible": false,
+  "pause_photo": true,
+  "variante": "brume",
+  "source": "b3da9829",
+  "essai_humain": false
+}
