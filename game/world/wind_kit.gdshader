@@ -12,6 +12,8 @@ instance uniform float secours = 0.0;
 instance uniform vec4 teinte_mate : source_color = vec4(1.0);
 // Patine réservée au dallage du toit : les cristaux, voiles et métaux gardent leur éclat.
 instance uniform float patine_sol : hint_range(0.0, 1.0) = 0.0;
+instance uniform float reflet_local : hint_range(0.0, 1.0) = 1.0;
+instance uniform float eclat_local : hint_range(0.0, 1.0) = 1.0;
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
 // Retour des cristaux ([RegionEnergy]) : la lumière gagne le pays en cercle depuis un centre.
@@ -61,10 +63,10 @@ void fragment() {
 	METALLIC = metal * 0.6;
 	ROUGHNESS = mix(0.93, 0.36, metal);
 	SPECULAR = 0.25;
-	EMISSION = base * glow * force * eclat * breath * 1.5;
+	EMISSION = base * glow * force * eclat * eclat_local * breath * 1.5;
 	if (metal > 0.05) {
 		vec3 r = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
 		float edge = pow(1.0 - max(dot(NORMAL, VIEW), 0.0), 4.0);
-		EMISSION += mix(COLOR.rgb * 1.25, vec3(1.0), edge * 0.4) * mirror(r) * metal * reflet;
+		EMISSION += mix(COLOR.rgb * 1.25, vec3(1.0), edge * 0.4) * mirror(r) * metal * reflet * reflet_local;
 	}
 }

@@ -109,6 +109,8 @@ static func build(body: StaticBody3D, kind: String, size: Vector3, m: Dictionary
 		mesh.material_override = straw_material(m.chaume) if straw else material()
 		if kind == "toit_vent":
 			mesh.set_instance_shader_parameter("patine_sol", 0.55)
+			mesh.set_instance_shader_parameter("reflet_local", 0.55)
+			mesh.set_instance_shader_parameter("eclat_local", 0.65)
 		if kind == "charrette":
 			mesh.set_instance_shader_parameter("teinte_mate", Color("e4cda6"))
 	var motion := WindMotion.new()
