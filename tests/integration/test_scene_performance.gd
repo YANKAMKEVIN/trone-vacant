@@ -38,7 +38,7 @@ func test_skip_and_full_playback_leave_the_same_reunion_tableau() -> void:
 	var issa := place.story.cast.member("serment_issa")
 	assert_almost_eq(issa.position.z, 7.8, 0.01)
 	take._process(3.8)
-	assert_almost_eq(issa.position.z, 5.2, 0.01, "Issa rejoint sa grand-mère")
+	assert_almost_eq(issa.position.z, 5.05, 0.01, "Issa rejoint sa grand-mère")
 	assert_false((take.actors.assiatou.pose as PerformancePose).angles.is_empty())
 	var tap := InputEventScreenTouch.new()
 	tap.pressed = true
@@ -57,7 +57,7 @@ func test_reduced_motion_settles_without_a_camera_or_a_wait() -> void:
 	var take := place.get_node("Interpretation") as ScenePerformance
 	assert_false(take.playing)
 	assert_null(take.camera)
-	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.2, 0.01)
+	assert_almost_eq(place.story.cast.member("serment_issa").position.z, 5.05, 0.01)
 
 
 func test_defeated_massamba_keeps_his_posture_during_the_choice() -> void:
@@ -171,12 +171,15 @@ func test_reunion_contacts_reach_the_child_without_stretching_the_arms() -> void
 	for side: String in ["Left", "Right"]:
 		assert_true(mother.last_contact_error.has(side))
 		assert_lt(float(mother.last_contact_error.get(side, INF)), 0.035, side + " au contact de l'épaule")
-		var rig := mother.get_skeleton()
-		var shoulder := PerformanceReach.point(rig, DialoguePose.bone_of(rig, side + "Arm"))
-		var elbow := PerformanceReach.point(rig, DialoguePose.bone_of(rig, side + "ForeArm"))
-		var hand := PerformanceReach.point(rig, DialoguePose.bone_of(rig, side + "Hand"))
+		var shoulder: Vector3 = mother.last_points[side + "Arm"]
+		var elbow: Vector3 = mother.last_points[side + "ForeArm"]
+		var hand: Vector3 = mother.last_points[side + "Hand"]
 		var flex := 180.0 - rad_to_deg((shoulder - elbow).angle_to(hand - elbow))
 		assert_gt(flex, 20.0, side + " : coude souple, pas de bras verrouillé")
+	var child := take.actors.issa.pose as PerformancePose
+	for side: String in ["Left", "Right"]:
+		assert_lt(float(child.last_contact_error.get(side, INF)), 0.04, "Issa répond au geste, main " + side)
+	assert_lt(child.last_foot_error, 0.003)
 	assert_lt(mother.last_foot_error, 0.003)
 	assert_lt(mother.last_gaze_error, 10.0, "Assiatou regarde Issa quand elle s'abaisse")
 	take.settle()

@@ -416,59 +416,78 @@
             "souffle": 0,
             "regard": "assiatou",
             "humeur": "joie",
-            "expression": 0.55
+            "expression": 0.55,
+            "contact": 0
           },
           {
             "temps": 2.6,
             "position": [
               1.7,
-              5.2
+              5.05
             ],
             "yaw": 0,
             "pose": "",
             "souffle": 0,
             "regard": "assiatou",
             "humeur": "joie",
-            "expression": 0.55
+            "expression": 0.55,
+            "contact": 0
           },
           {
             "temps": 3.8,
             "position": [
               1.7,
-              5.2
+              5.05
             ],
             "yaw": 0,
             "pose": "enfant",
             "souffle": 0,
             "regard": "assiatou",
             "humeur": "joie",
-            "expression": 0.55
+            "expression": 0.55,
+            "contact": 1
           },
           {
             "temps": 5.5,
             "position": [
               1.7,
-              5.2
+              5.05
             ],
             "yaw": 0,
             "pose": "enfant",
             "souffle": 0,
             "regard": "assiatou",
             "humeur": "joie",
-            "expression": 0.55
+            "expression": 0.55,
+            "contact": 1
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              1.7,
+              5.05
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0,
+            "regard": "assiatou",
+            "humeur": "joie",
+            "expression": 0.55,
+            "contact": 0
           },
           {
             "temps": 7.4,
             "position": [
               1.7,
-              5.2
+              5.05
             ],
             "yaw": -12,
             "pose": "",
             "souffle": 0,
             "regard": "assiatou",
             "humeur": "joie",
-            "expression": 0.55
+            "expression": 0.55,
+            "contact": 0
           }
         ],
         "assiatou": [
@@ -640,6 +659,26 @@
               0,
               0,
               -0.09
+            ]
+          }
+        },
+        "issa": {
+          "Left": {
+            "acteur": "assiatou",
+            "os": "RightForeArm",
+            "decalage": [
+              0,
+              -0.02,
+              0.04
+            ]
+          },
+          "Right": {
+            "acteur": "assiatou",
+            "os": "LeftForeArm",
+            "decalage": [
+              0,
+              -0.02,
+              0.04
             ]
           }
         }

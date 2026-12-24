@@ -11,6 +11,8 @@ var last_foot_error: float = 0.0
 var last_hip_drop: float = 0.0
 var last_face: Vector3 = Vector3.INF
 var last_hands: Dictionary = {}
+## Les poses modifiées sont temporaires dans Godot : exporter leurs points réels pour les partenaires.
+var last_points: Dictionary = {}
 var contacts: Dictionary = {}
 var contact_weight: float = 0.0
 var focus: Dictionary = {}
@@ -73,10 +75,12 @@ func _process_modification_with_delta(delta: float) -> void:
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
 		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
+	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand"]:
+		var bone := DialoguePose.bone_of(skel, bone_name)
+		if bone >= 0: last_points[bone_name] = PerformanceReach.point(skel, bone)
 	for side: String in ["Left", "Right"]:
-		var hand := DialoguePose.bone_of(skel, side + "Hand")
-		if hand >= 0:
-			last_hands[side] = frame.to_local(skel.global_transform * skel.get_bone_global_pose(hand).origin)
+		if last_points.has(side + "Hand"):
+			last_hands[side] = frame.to_local(last_points[side + "Hand"])
 
 
 func _feet_y(skel: Skeleton3D, feet: Array) -> float:
@@ -95,4 +99,6 @@ func _target(binding: Dictionary) -> Vector3:
 	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
 	if str(binding.get("os", "Head")) == "Head" and performed != null and performed.last_face != Vector3.INF:
 		return performed.last_face + (binding.get("decalage", Vector3.ZERO) as Vector3)
-	return PerformanceReach.point(skel, bone) + (binding.get("decalage", Vector3.ZERO) as Vector3)
+	var point: Vector3 = performed.last_points.get(str(binding.get("os", "Head")), Vector3.INF) if performed != null else Vector3.INF
+	if point == Vector3.INF: point = PerformanceReach.point(skel, bone)
+	return point + (binding.get("decalage", Vector3.ZERO) as Vector3)
