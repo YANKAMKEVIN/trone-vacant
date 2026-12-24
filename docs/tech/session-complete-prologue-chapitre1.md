@@ -15,6 +15,14 @@ Films natifs continus lancés dans [51568352273](https://github.com/YANKAMKEVIN/
 
 Les répétitions headless préparatoires passent : prologue avec intro et lecture par page, **520,12 s de parcours après l’intro, 59 repères** ; chapitre 1 **975,02 s, 68 repères**, modèle adulte et drapeaux attendus. Ces nombres ne prouvent aucun rendu artistique.
 
+## Enchaînement fonctionnel sans remise à zéro
+
+Le mode `--controle --enchainer` joue d’abord le prologue, puis charge le parcours du chapitre 1 sur **la même partie vivante** : aucune nouvelle `GameState`, aucun `Saves.reset` entre les deux. Il conserve les drapeaux et l’équipe, et attend le vrai retour adulte.
+
+Contrôle réussi : **1477,60 s simulées après l’introduction, 123 repères**, deux bilans de progression réussis, aucun problème signalé. Au passage : `prologue.main=alma` et `objet.demi_cle_aube=true` ; à la fin, les drapeaux du prologue sont toujours présents et le modèle chargé est `res://assets/personnages/kame_adulte/kame_adulte.glb`. Journal `/private/tmp/qa-session-chain.log`, rapport `/private/tmp/qa-session-chain/session.json`. Six objets restent retenus à la fermeture ; aucune prétention de contrôle mémoire sans réserve.
+
+C’est une preuve fonctionnelle headless, pas un film et pas un essai humain. Les deux films distincts restent nécessaires à la revue visuelle.
+
 ## Écart détecté avant tournage
 
 La première répétition à lecture normale atteignait la fin du chapitre 1 sans `combat.loups`. Les ennemis sont évitables : le trajet passait en bordure du cône de détection et son balayage dépend du temps écoulé. La variante de trajet de nuit passe maintenant physiquement par le poste des loups (`[-6.1, -1.7]`). Aucun combat injecté et aucun critère de réussite supprimé. La répétition suivante réussit avec le combat attendu. Ce n’est pas déclaré bug du jeu : les rencontres visibles sont évitables selon la vision du projet.
@@ -51,7 +59,24 @@ Quatre nouveaux tests rejouent les vraies scènes et leurs sauts : **4 tests / 4
 
 **Écart éditorial vérifié dans les données** : `prologue.main` est posé et conservé, mais aucune scène ultérieure ne le lit actuellement, alors que le commentaire de `prologue_07` annonce une réplique plus tard. Ce n’est ni une sauvegarde perdue ni un blocage. C’est une promesse de rappel émotionnel non livrée. Prévoir un retour bref et distinct aux retrouvailles ou à l’approche du palais, sans transformer rétrospectivement ce geste intime en piège stratégique. Ne pas annoncer une conséquence dans les fins avant de l’avoir réellement écrite et intégrée.
 
-**Complément UI natif** : [51568969977](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/51568969977), aperçu des vrais menus FR/EN dans la cour. État construit, Kamé adulte ; ne pas le présenter comme une session du prologue ni comme une évaluation tactile. Revue de ses images encore attendue.
+**Complément UI natif** : [51568969977](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/51568969977), aperçu des vrais menus FR/EN dans la cour. État construit, Kamé adulte ; ne pas le présenter comme une session du prologue ni comme une évaluation tactile. Six images de menus relues (deux vues principales, Techniques et Objets FR/EN). Les deux images de raccord du décor ne sont pas incluses dans cette revue UI.
+
+**Question de continuité matérielle vérifiée dans la configuration** : `rencontres.json / prologue_jardins / equipe` équipe déjà Kamé d’une `lance`. Or `ch1_03_lance` présente le don de la lance du père et pose `deblocage.lance`. Ce n’est pas encore déclaré anomalie visuelle : vérifier la présence réelle de l’arme dans le film et la différence éventuelle entre arme d’urgence et héritage. Si l’intention est une arme empruntée, sa provenance et sa différence doivent être lisibles ; si le premier maniement est réservé au chapitre 1, revoir la participation de Kamé au combat du prologue. Aucun remplacement improvisé de combattant ou d’arme n’est appliqué pendant le tournage de référence.
+
+**Fenêtres de rythme à examiner** : la répétition donne environ 80,6 secondes d’introduction avant la première réplique du cache-cache ; les trois répliques retardent encore le premier déplacement. La durée du seul film d’intro respecte le plafond numérique de 90 s, mais le délai réel avant la première action reste à mesurer sur le film complet (la vision dit aussi « jouer dès la première minute »). La séquence `prologue_08` commence vers 356,8 s et sa dernière réplique vers 514,9 s dans la répétition : environ 158 s, combat inclus. Ce sont des repères de répétition pour une question de rythme, pas une mesure de performance ni encore un jugement visuel.
+
+## Défauts UI constatés et corrections
+
+Source : les six captures natives ci-dessus, état construit. Les constats de placement et de contenu concernent les composants réels ; ils ne sont pas présentés comme une vidéo du prologue.
+
+| Identifiant | Gravité | Observé | Correction / état |
+|---|---|---|---|
+| UI-01 | Modéré | Retour placé près des fiches de gauche alors que les choix sont à droite ; annuler impose de chercher ailleurs à l’écran | `8d63d21d` le garde à droite sur une ligne sous la liste. Contrôles 1920 et 2340 × 1080 avec quatre alliés : ni recouvrement des fiches ni de la liste. Comparaison native après correction en attente. |
+| UI-02 | Majeur pour l’apprentissage | Baume, Sel de réveil et Tonique affichent seulement « Action rapide » : le joueur ne connaît pas leur effet avant de choisir | `f297e676` affiche les effets numériques réels, traduits, en réutilisant les descriptions du sac et les valeurs du catalogue de la bataille. Pas de changement d’équilibrage. Comparaison native après correction en attente. |
+| UI-03 | Modéré | Sel de réveil actif alors qu’aucun allié n’est tombé : sélection vide | `325e3a2e` désactive les objets sans cible disponible avec une raison ; le Sel redevient actif lorsqu’un allié tombe. Aucun objet consommé par la consultation du menu. |
+| DA-01 | Modéré | Portrait de garde coiffé d’un casque or/turquoise, modèle 3D de garde tête découverte ; le visage et l’équipement ne se répondent pas | Vérifié dans les captures et les assets `garde_essomba.webp` / modèle `garde_essomba`. Le portrait `soldat_lance.webp` est lui aussi casqué : ne pas le substituer arbitrairement. Harmonisation artistique à faire. |
+
+Contrôle après les trois corrections UI : **24 tests / 427 assertions**, réussis, avec avertissements de dix objets et deux ressources retenus à la fermeture. Pas de bilan mémoire sans réserve. Les quatre scripts contrôlés recoupent les suites précédentes : ne pas additionner ces résultats comme un total unique.
 
 ## Résultats de la revue vidéo
 
