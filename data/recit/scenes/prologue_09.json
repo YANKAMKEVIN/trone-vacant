@@ -48,6 +48,12 @@
       }
     },
     {
+      "pose": {
+        "heros": "kame",
+        "prologue.alma_jouee": false
+      }
+    },
+    {
       "lieu": "sentier_brumes",
       "moment": "nuit",
       "eclairage": "",

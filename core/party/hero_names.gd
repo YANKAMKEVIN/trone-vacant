@@ -15,7 +15,11 @@ static var flags: Dictionary = {}
 
 ## Le renommage de [param id] s'il est en vigueur avec [param with_flags], sinon {}.
 static func renaming(id: String, with_flags: Dictionary = flags) -> Dictionary:
-	var raw: Variant = HeroSwitch.hero(id).get("renommage")
+	var hero := HeroSwitch.hero(id)
+	var first: Dictionary = hero.get("renommage_prologue", {})
+	if not first.is_empty() and bool(with_flags.get(str(first.get("drapeau", "")), false)):
+		return first
+	var raw: Variant = hero.get("renommage")
 	if not raw is Dictionary:
 		return {}
 	var flag := String((raw as Dictionary).get("drapeau", ""))

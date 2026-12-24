@@ -17,6 +17,12 @@
       "duree": 3.0
     },
     {
+      "pose": {
+        "heros": "sika",
+        "prologue.alma_jouee": true
+      }
+    },
+    {
       "lieu": "portes_veilleuses",
       "eclairage": "aube",
       "position": [

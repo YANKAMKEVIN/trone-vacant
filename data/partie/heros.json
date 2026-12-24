@@ -9,10 +9,18 @@
       "locomotion": "res://data/player/locomotion_sika.json",
       "locomotion_adulte": "res://data/player/locomotion_alma_adulte.json",
       "equipe": {
-        "actifs": ["sika"],
+        "actifs": [
+          "sika"
+        ],
         "reserve": [],
-        "membres": {"sika": {"arme": "baton"}},
-        "sac": {"baume": 2},
+        "membres": {
+          "sika": {
+            "arme": "baton"
+          }
+        },
+        "sac": {
+          "baume": 2
+        },
         "cauris": 0
       },
       "menu": {
@@ -24,7 +32,20 @@
       "renommage": {
         "drapeau": "alma.nommee",
         "nom": "Alma",
-        "menu": {"nom": "Alma", "maison": "Maison de l'Aube", "objet_histoire": "La clé réunie, au cou"}
+        "menu": {
+          "nom": "Alma",
+          "maison": "Maison de l'Aube",
+          "objet_histoire": "La clé réunie, au cou"
+        }
+      },
+      "renommage_prologue": {
+        "drapeau": "prologue.alma_jouee",
+        "nom": "Alma",
+        "menu": {
+          "nom": "Alma",
+          "maison": "Maison de l'Aube",
+          "objet_histoire": "Demi-clé, sous la tunique"
+        }
       }
     }
   }
