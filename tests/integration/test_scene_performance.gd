@@ -171,6 +171,12 @@ func test_reunion_contacts_reach_the_child_without_stretching_the_arms() -> void
 	for side: String in ["Left", "Right"]:
 		assert_true(mother.last_contact_error.has(side))
 		assert_lt(float(mother.last_contact_error.get(side, INF)), 0.035, side + " au contact de l'épaule")
+		var rig := mother.get_skeleton()
+		var shoulder := PerformanceReach.point(rig, DialoguePose.bone_of(rig, side + "Arm"))
+		var elbow := PerformanceReach.point(rig, DialoguePose.bone_of(rig, side + "ForeArm"))
+		var hand := PerformanceReach.point(rig, DialoguePose.bone_of(rig, side + "Hand"))
+		var flex := 180.0 - rad_to_deg((shoulder - elbow).angle_to(hand - elbow))
+		assert_gt(flex, 20.0, side + " : coude souple, pas de bras verrouillé")
 	assert_lt(mother.last_foot_error, 0.003)
 	assert_lt(mother.last_gaze_error, 10.0, "Assiatou regarde Issa quand elle s'abaisse")
 	take.settle()
