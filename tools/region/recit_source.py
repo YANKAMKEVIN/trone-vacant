@@ -95,7 +95,7 @@ if __name__ == "__main__":
     DRY = "kossa.digue_reparee | !ch4.etape"
     write("data/regions/source_recit.json", {
         "_doc": "Les chapitres 3 et 4 dans la région ([RegionStory]), écrit par tools/region/recit_source.py ; mêmes champs que savanes_recit.json. eau : l'éboulement du sentier d'en bas tient tout le chapitre 3 ; la brèche de la digue coule jusqu'à la réparation, puis les claies la ferment et les glyphes reprennent. Valeurs [D].",
-        "region": source.PLACE, "drapeau": "region.source",
+        "region": source.PLACE, "drapeau": "region.source", "chapitre_max": 4,
         "arrivees": {R: [[[0, -10], [-45, -44]], [[-7, 0], [-57, -30]], [[12, 4], [-23, -31]], [[0, 6.4], [-45, -22]], [[2, 12.5], [-35, -13]]], B: [[[0, 8.5], [-45, -80]]], T: [[[12, 8], [-64, -32]]], G: [[[0, 28], [-59, -11]], [[.5, -24], [-98, 95]]],
                      P: [[[0, 30], [-34, -10]]], K: [[[0, 16], [97, 87]], [[0, -14], [97, 47]], [[0, -15.6], [97, 47]]], D: [[[0, 27.6], [98, 34]]]},
         "flammes": True, "energie": [{"si": DRY, "valeur": 1.0}, {"si": "ch4.etape", "valeur": .35}],

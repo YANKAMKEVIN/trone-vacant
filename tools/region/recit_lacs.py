@@ -97,7 +97,7 @@ if __name__ == "__main__":
     write("data/recit/discretion/lacs_region.json", {"_doc": "Écrit par tools/region/recit_lacs.py : les deux passages discrets du chapitre 6 dans la région, jamais actifs ensemble. Valeurs [D].", "passages": stealth()}, 1)
     write("data/regions/lacs_recit.json", {
         "_doc": "Le chapitre 6 dans la région ([RegionStory]), écrit par tools/region/recit_lacs.py ; mêmes champs que savanes_recit.json. Les puits soufflent à peine ; le choix de la Brume les rallume tous, celui du Jour les laisse dormir jusqu'au serment. Valeurs [D].",
-        "region": lacs.PLACE, "drapeau": "region.lacs",
+        "region": lacs.PLACE, "drapeau": "region.lacs", "chapitre_max": 6,
         "arrivees": {"chenal_roseaux": [[[0, 26.4], [0, 141]]], "mbanda": [[[0, 20.4], [0, 25]], [[0, 6], [0, 18]], [[-1.6, -5], [-11, -9.6]], [[-1.6, -3], [-11, -9.6]]], "rizieres_terrasses": [[[0, 27.6], [48, 8.4]]], "ilot_pecheurs": [[[0, 24], [98, -93.6]]],
                      "puits_eteints": [[[0, 25.6], [23, -98.4]]], "grand_puits": [[[0, 26.6], [-62, -11.6]]], "colonne_puits": [[[0, 23.6], [-98, -59.4]]]},
         "flammes": True, "energie": [{"si": "!ch6.etape", "valeur": 1.0}, {"si": "lacs.puits_rallumes | ch6.etape=serment | chapitre6.fini", "valeur": 1.0}, {"si": "ch6.etape", "valeur": .32}],

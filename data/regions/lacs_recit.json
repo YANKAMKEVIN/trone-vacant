@@ -2,6 +2,7 @@
  "_doc": "Le chapitre 6 dans la région ([RegionStory]), écrit par tools/region/recit_lacs.py ; mêmes champs que savanes_recit.json. Les puits soufflent à peine ; le choix de la Brume les rallume tous, celui du Jour les laisse dormir jusqu'au serment. Valeurs [D].",
  "region": "lacs_region",
  "drapeau": "region.lacs",
+ "chapitre_max": 6,
  "arrivees": {
   "chenal_roseaux": [
    [

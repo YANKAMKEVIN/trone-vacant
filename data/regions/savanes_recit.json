@@ -2,6 +2,7 @@
  "_doc": "Le chapitre 5 dans la région ([RegionStory]). drapeau : la partie joue ce chapitre dans la région ; sans lui, les petits lieux d'origine restent (parties déjà commencées). arrivees : un voyage du récit vers un ancien lieu mène à cette place de la région ; la plus proche de la position demandée. energie : première règle tenue ; éveil : la lumière revient en vague depuis le grand arbre la première fois que `si` tient. Valeurs [D]. couches : boucles posées par-dessus la musique ([RegionScore]) ; plein puis rayon (m) depuis un centre, ou gardes : distances au groupe ennemi le plus proche. pas : son des pas par matière du relief ; ponts : rectangles de bois. heures : heure imposée en revenant d'un intérieur (le serment se tient de nuit, quand la lumière revient).",
  "region": "savanes_region",
  "drapeau": "region.savanes",
+ "chapitre_max": 5,
  "arrivees": {
   "col_des_vents": [
    [

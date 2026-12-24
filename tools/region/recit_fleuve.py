@@ -91,7 +91,7 @@ if __name__ == "__main__":
     pose(fleuve.PLACE, "recit_fleuve", "chapitre 9", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, slides=SLIDES, trial=("crocos_berge", "mangrove_1", "iles_berge"), folk_if={"garde_": "!ch9.etape=peage & !ch9.etape=tour & !ch9.etape=salle & !ch9.etape=serment & !chapitre9.fini"})
     write("data/regions/fleuve_recit.json", {
         "_doc": "Le chapitre 9 dans la région ([RegionStory]), écrit par tools/region/recit_fleuve.py ; mêmes champs que savanes_recit.json. Les perles d'eau pâlissent tant que la chaîne barre le fleuve ; elle tombe avec la fin du péage. Valeurs [D].",
-        "region": fleuve.PLACE, "drapeau": "region.fleuve",
+        "region": fleuve.PLACE, "drapeau": "region.fleuve", "chapitre_max": 9,
         "arrivees": {"piste_limon": [[[0, 29.4], [0, 141]]], "itondo": [[[0, 19.4], [0, 18.6]]],
                      "mangrove": [[[0, 27], [-42, 0.6]]], "iles_basses": [[[0, 24.6], [-89, -38]]], "gue_hippopotames": [[[0, 25.6], [-39, -92.4]]],
                      "ile_paletuviers": [[[0, 22], [-97, 74], TRUE]], "salines": [[[0, 18.4], [63, 28.4]], [[0, -12], [96, 37.6], TRUE]],

@@ -2,6 +2,7 @@
  "_doc": "Le chapitre 9 dans la région ([RegionStory]), écrit par tools/region/recit_fleuve.py ; mêmes champs que savanes_recit.json. Les perles d'eau pâlissent tant que la chaîne barre le fleuve ; elle tombe avec la fin du péage. Valeurs [D].",
  "region": "fleuve_region",
  "drapeau": "region.fleuve",
+ "chapitre_max": 9,
  "arrivees": {
   "piste_limon": [
    [

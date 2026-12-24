@@ -43,6 +43,10 @@ static func redirect(step: Dictionary, flags: Dictionary, place := "", moment :=
 		var arrivals: Array = (story.arrivees as Dictionary).get(str(step.get("lieu", "")), [])
 		if arrivals.is_empty() or not StoryScene.holds(str(story.drapeau), flags):
 			continue
+		# Les retours tardifs ont encore leurs scènes dans les lieux d'origine.
+		# Un ancien drapeau ne doit pas les envoyer sur une carte sans ces quêtes.
+		if int(Chapters.current(flags).get("numero", 0)) > int(story.get("chapitre_max", 14)):
+			continue
 		var wanted: Array = step.get("position", [0.0, 0.0])
 		var from := Vector2(wanted[0], wanted[1])
 		var best: Array = arrivals[0]

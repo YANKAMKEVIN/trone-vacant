@@ -65,3 +65,25 @@ func test_bot_boundaries_follow_the_same_redirect_as_the_story() -> void:
 		var arrival := RegionStory.redirect(step, flags)
 		var last: BotRoute = BotJourney.load_journey(str(pair[1])).legs.back()
 		assert_eq(last.place, str(arrival.lieu), str(pair[1]))
+
+
+func test_late_recruitment_keeps_the_places_that_have_its_actual_scenes() -> void:
+	var flags := Boot.debug_state("chapitre12_capitale").flags
+	for story: Dictionary in RegionStory.all(): flags[str(story.drapeau)] = true
+	for destination in ["cercle", "paratonnerres", "lisiere"]:
+		var step := Journey.travel_step(destination)
+		assert_false(step.is_empty(), destination)
+		assert_eq(RegionStory.redirect(step, flags), step, destination + " conserve sa quête de retour")
+		assert_true(StoryCatalog.triggers(str(step.lieu)).any(func(t: Dictionary) -> bool:
+			return str(t.get("recit", "")).begins_with("ch12_")), destination)
+	var capital := Journey.travel_step("faubourgs")
+	assert_eq(str(RegionStory.redirect(capital, flags).lieu), "capitale_region", "la Capitale adaptée reste active")
+
+
+func test_midwife_proof_stays_accessible_after_playing_the_lakes() -> void:
+	var flags := Boot.debug_state("chapitre13_region").flags
+	flags["region.lacs"] = true
+	var trip := {"lieu": "mbanda", "position": [0, 20.4]}
+	assert_eq(RegionStory.redirect(trip, flags), trip)
+	assert_true(StoryCatalog.triggers("mbanda").any(func(t: Dictionary) -> bool:
+		return str(t.get("recit", "")) == "ch13_01_preuve"))
