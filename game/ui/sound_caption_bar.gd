@@ -52,6 +52,11 @@ func _layout() -> void:
 
 ## Montre [param text] pendant [param seconds] ; rend le panneau posé.
 func show_caption(text: String, seconds: float) -> PanelContainer:
+	for existing in stack.get_children():
+		if existing.is_queued_for_deletion() or existing.get_meta("caption_text", "") != text: continue
+		var panel := existing.get_child(0) as PanelContainer
+		_hold(existing, panel, seconds, false)
+		return panel
 	var limit := maxi(1, int(SoundCaptions.data().get("max", 2)))
 	while stack.get_child_count() >= limit:
 		var oldest := stack.get_child(0)
@@ -71,15 +76,24 @@ func show_caption(text: String, seconds: float) -> PanelContainer:
 	panel.add_child(label)
 	row.add_child(panel)
 	stack.add_child(row)
+	row.set_meta("caption_text", text)
+	_hold(row, panel, seconds, true)
+	return panel
+
+
+func _hold(row: Node, panel: PanelContainer, seconds: float, enter: bool) -> void:
+	var previous: Tween = row.get_meta("caption_tween") if row.has_meta("caption_tween") else null
+	if previous != null: previous.kill()
+	panel.modulate.a = 1.0
 	var calm := Settings.values.switch("mouvements_reduits")
 	var fade := float(SoundCaptions.data().get("fondu_s", 0.2))
-	if not calm:
+	if enter and not calm:
 		panel.modulate.a = 0.0
 	var tween := create_tween()
-	if not calm:
+	row.set_meta("caption_tween", tween)
+	if enter and not calm:
 		tween.tween_property(panel, "modulate:a", 1.0, fade)
 	tween.tween_interval(seconds)
 	if not calm:
 		tween.tween_property(panel, "modulate:a", 0.0, fade)
 	tween.tween_callback(row.queue_free)
-	return panel

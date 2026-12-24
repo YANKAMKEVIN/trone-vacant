@@ -69,6 +69,11 @@ func run(target: SceneTree) -> void:
 	limit = 6000.0 * (following.size() + 1)
 	Engine.set_meta("qa", true)
 	Engine.time_scale = 1.0
+	# Une seconde du film peut coûter plusieurs secondes de rendu logiciel.
+	# Le délai des légendes suit le temps joué, pas le temps de calcul du runner.
+	SoundCaptions.reset()
+	SoundCaptions.clock = func() -> float:
+		return float(driver.get("clock")) if is_instance_valid(driver) else 0.0
 	frames = Engine.get_process_frames()
 	if "--depart=prologue" in OS.get_cmdline_user_args():
 		var layer := CanvasLayer.new()
