@@ -10,13 +10,16 @@ var _poll: float = 0.0
 
 func _init() -> void:
 	_stone = StandardMaterial3D.new()
-	_stone.albedo_color = Color("81bed1")
+	_stone.albedo_color = Color("d2e3dd")
 	_stone.vertex_color_use_as_albedo = true
-	_stone.metallic = 0.1
-	_stone.roughness = 0.28
+	_stone.metallic = 0.0
+	_stone.roughness = 0.34
+	_stone.clearcoat_enabled = true
+	_stone.clearcoat = 0.35
+	_stone.clearcoat_roughness = 0.22
 	_stone.emission_enabled = true
-	_stone.emission = Color("327d9a")
-	_stone.emission_energy_multiplier = 0.35
+	_stone.emission = Color("aec6bb")
+	_stone.emission_energy_multiplier = 0.08
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface.set_material(_stone)
@@ -55,7 +58,7 @@ func _process(delta: float) -> void:
 	if not visible: return
 	var reduced := Settings.values.switch("mouvements_reduits")
 	var breeze := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.001 * TAU / 5.2)
-	_stone.emission_energy_multiplier = 0.35 if reduced else 0.18 + 0.35 * pow(breeze, 3.0)
+	_stone.emission_energy_multiplier = 0.08 if reduced else 0.04 + 0.12 * pow(breeze, 3.0)
 
 
 func _sync() -> void:
@@ -72,7 +75,7 @@ static func _shard(surface: SurfaceTool, origin: Vector3, radius: float, tall: f
 	for i in 6:
 		var next := (i + 1) % 6
 		# Des faces minérales froides et claires, au lieu d'un aplat bleu.
-		var tint := Color("b9dfd5").lerp(Color("477d99"), float(i % 3) / 2.0)
+		var tint := Color("d6e7dc").lerp(Color("759b9b"), float(i % 3) / 2.0)
 		surface.set_color(tint)
 		var a := Vector3(ring[i].x, 0, ring[i].z)
 		var b := Vector3(ring[next].x, 0, ring[next].z)
