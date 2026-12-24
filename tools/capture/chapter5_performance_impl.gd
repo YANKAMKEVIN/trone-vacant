@@ -61,6 +61,13 @@ func run(target: SceneTree) -> void:
 
 
 func _royal() -> void:
+	var mask := CanvasLayer.new()
+	mask.layer = 120
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mask.add_child(black)
+	tree.root.add_child(mask)
 	var state := Boot.debug_state("prologue")
 	state.place = "salle_du_trone"
 	state.position = Vector3(-5.2, 0, 1)
@@ -76,6 +83,7 @@ func _royal() -> void:
 	place.story.title.hide_now()
 	place.story.subtitle.hide_now()
 	var start := Engine.get_process_frames()
+	mask.hide()
 	await ScenePerformance.play(place.story, "roi_hors_champ")
 	timeline.append({"prise": "roi_hors_champ", "image_debut": start, "image_fin": Engine.get_process_frames()})
 	_save_report("res://build/audit_reference/natif/3d/prologue_roi")

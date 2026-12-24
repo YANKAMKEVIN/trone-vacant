@@ -173,6 +173,9 @@ func _apply(at: float) -> void:
 			var k := smoothstep(0.0, float(shot.duree), beat_time)
 			camera.position = _world(shot.de).lerp(_world(shot.get("a", shot.de)), k)
 			var aim := _focus(shot, k)
+			var offset: Array = shot.get("decalage_oeil", [])
+			if offset.size() == 3:
+				camera.position = aim + Vector3(offset[0], offset[1], offset[2])
 			camera.look_at(aim)
 			camera.fov = float(shot.get("champ", 40.0))
 			break
@@ -186,7 +189,7 @@ func _clip(model: CharacterModel, sample: Dictionary) -> bool:
 	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
 	if not model.player.has_animation(clip): return false
 	if model.player.current_animation != clip: model.player.play(clip, 0.0)
-	model.player.seek(minf(float(sample.clip_time), model.player.get_animation(clip).length), true)
+	model.player.seek(minf(float(sample.clip_time) * float(sample.clip_speed), model.player.get_animation(clip).length), true)
 	model.player.advance(0.0)
 	model.player.pause()
 	return true
@@ -231,6 +234,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"humeur": str(to.get("humeur", "")), "expression": float(to.get("expression", 0.75)),
 		"regard": str(from.get("regard", to.get("regard", ""))),
 		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
+		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
 		"marche": speed > 0.1, "vitesse": speed}
 
 

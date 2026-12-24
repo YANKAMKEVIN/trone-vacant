@@ -71,7 +71,8 @@
             "pose": "",
             "clip": "chute",
             "regard": "",
-            "humeur": "peur"
+            "humeur": "peur",
+            "clip_vitesse": 1.6
           },
           {
             "temps": 3.2,
@@ -83,7 +84,8 @@
             "pose": "",
             "clip": "chute",
             "regard": "",
-            "humeur": "tristesse"
+            "humeur": "tristesse",
+            "clip_vitesse": 1.6
           }
         ],
         "essomba": [
@@ -179,8 +181,13 @@
             0.4,
             -7
           ],
-          "champ": 46,
-          "acteur_vise": "ndoumbe"
+          "champ": 36,
+          "acteur_vise": "ndoumbe",
+          "decalage_oeil": [
+            0.45,
+            0.24,
+            0.68
+          ]
         }
       ]
     }
