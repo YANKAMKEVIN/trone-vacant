@@ -124,3 +124,22 @@ func test_yande_has_a_body_for_her_meeting_and_bakary_replies() -> void:
 		place.story.cast.refresh()
 		assert_false(place.story.cast.shows("yande"), "la pose ne reste pas dans le passage")
 		place.free()
+
+
+func test_fleuve_confession_and_assault_have_their_speaking_bodies() -> void:
+	for row: Array in [["fleuve_region", "aveu", "ch9_09_aveu", ["etonde", "ndjock", "pecheur"]],
+			["salines", "aveu", "ch9_09_aveu", ["etonde", "ndjock", "pecheur"]],
+			["fleuve_region", "peage", "ch9_10_assaut", ["pecheur"]],
+			["peage_pointe", "peage", "ch9_10_assaut", ["pecheur"]]]:
+		var place := await _place(str(row[0]), {"heros":"kame", "chapitre1.fini":true,
+			"ch9.etape":str(row[1]), "fleuve.choix":"briser_chaine"})
+		place.story.set_process(false)
+		place.story.set_physics_process(false)
+		place.story.runner = StoryRunner.new(place.story.catalog.scene(str(row[2])), place.state.flags)
+		place.story.cast.refresh()
+		for who: String in row[3]:
+			var actors := place.story.cast.members.filter(func(m: Dictionary) -> bool:
+				return m.who == who and m.body.visible)
+			assert_eq(actors.size(), 1, "%s : un seul corps pour %s" % [row[0], who])
+			assert_false(StagingCast.find(place, place.story.cast, who).is_empty(), "la caméra peut filmer %s" % who)
+		place.free()

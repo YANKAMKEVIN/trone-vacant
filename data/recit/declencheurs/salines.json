@@ -49,5 +49,40 @@
       "verbe": "PARTIR",
       "si": "ch9.etape=salines"
     }
+  ],
+  "acteurs": [
+    {
+      "id": "etonde_aveu",
+      "personnage": "etonde",
+      "corps": "etonde",
+      "position": [
+        -1,
+        15.6
+      ],
+      "orientation_deg": 20,
+      "pendant": "ch9_09_aveu"
+    },
+    {
+      "id": "ndjock_aveu",
+      "personnage": "ndjock",
+      "corps": "ndjock",
+      "position": [
+        3.5,
+        19.3
+      ],
+      "orientation_deg": -110,
+      "pendant": "ch9_09_aveu"
+    },
+    {
+      "id": "pecheur_aveu",
+      "personnage": "pecheur",
+      "corps": "pecheur",
+      "position": [
+        -2.6,
+        17.3
+      ],
+      "orientation_deg": 65,
+      "pendant": "ch9_09_aveu"
+    }
   ]
 }

@@ -45,5 +45,18 @@
       "si": "ch9.etape=peage & fleuve.choix=racheter_passage & combat.cour_yao",
       "auto": true
     }
+  ],
+  "acteurs": [
+    {
+      "id": "pecheur_assaut",
+      "personnage": "pecheur",
+      "corps": "pecheur",
+      "position": [
+        2,
+        24.4
+      ],
+      "orientation_deg": -40,
+      "pendant": "ch9_10_assaut"
+    }
   ]
 }

@@ -57,10 +57,14 @@
     {"id": "ekwalla_ile", "personnage": "ekwalla", "corps": "ekwalla", "position": [-98.6, 75.4], "orientation_deg": 100, "si": "ch9.etape=embuscade"},
     {"id": "eboa_ile", "personnage": "pa_eboa", "corps": "pa_eboa", "position": [-99.4, 76.4], "orientation_deg": 130, "si": "ch9.etape=embuscade"},
     {"id": "ekwalla_sel", "personnage": "ekwalla", "corps": "ekwalla", "position": [68.4, 27.4], "orientation_deg": 100, "si": "ch9.etape=aveu"},
-    {"id": "ndjock", "personnage": "ndjock", "corps": "ndjock", "position": [84.6, 34.4], "orientation_deg": -140, "si": "ch9.etape=aveu | ch9.etape=salines"},
+    {"id": "ndjock", "personnage": "ndjock", "corps": "ndjock", "position": [84.6, 34.4], "orientation_deg": -140, "si": "ch9.etape=salines"},
     {"id": "ekwalla_vannes", "personnage": "ekwalla", "corps": "ekwalla", "position": [100.2, 38.6], "orientation_deg": -100, "si": "ch9.etape=salines"},
     {"id": "yao_cour", "personnage": "yao", "corps": "yao", "position": [91.8, -42.6], "orientation_deg": 180, "si": "ch9.etape=peage"},
-    {"id": "yao_tour", "personnage": "yao", "corps": "yao", "position": [108.6, -42.2], "orientation_deg": 150, "si": "ch9.etape=tour"}
+    {"id": "yao_tour", "personnage": "yao", "corps": "yao", "position": [108.6, -42.2], "orientation_deg": 150, "si": "ch9.etape=tour"},
+    {"id": "etonde_aveu", "personnage": "etonde", "corps": "etonde", "position": [65, 26.8], "orientation_deg": 20, "pendant": "ch9_09_aveu"},
+    {"id": "ndjock_aveu", "personnage": "ndjock", "corps": "ndjock", "position": [69.5, 30.5], "orientation_deg": -110, "pendant": "ch9_09_aveu"},
+    {"id": "pecheur_aveu", "personnage": "pecheur", "corps": "pecheur", "position": [63.4, 28.5], "orientation_deg": 65, "pendant": "ch9_09_aveu"},
+    {"id": "pecheur_assaut", "personnage": "pecheur", "corps": "pecheur", "position": [88, 14.4], "orientation_deg": -90, "pendant": "ch9_10_assaut"}
   ],
   "en_marchant": [
     {"id": "fle_vue", "position": [16, 126], "rayon": 6, "dit": "tidiane", "texte": "Des coques de pirogues sur les toits. Ils dorment sous leurs bateaux."},
