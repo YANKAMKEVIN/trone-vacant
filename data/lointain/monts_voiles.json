@@ -126,6 +126,8 @@
       "pas": 3.0,
       "cimes": 9.0,
       "couronnes_etagees": true,
+      "lisiere_irreguliere": 12.0,
+      "ecart_rangs": 2.5,
       "rangs": 3
     },
     {

@@ -191,3 +191,18 @@ func test_layered_pines_have_depth_without_exceeding_the_distant_forest_budget()
 			outside = outside and Vector2(point.x, point.z).length() > float(far.rayon_lieu)
 		assert_true(finite)
 		assert_true(outside, "les couronnes ne recouvrent jamais le terrain jouable : " + id)
+
+
+func test_the_forest_edge_is_irregular_repeatable_and_keeps_its_safety_margin() -> void:
+	var far := _far("foret_brumes")
+	var ring: Dictionary = region.anneaux[0]
+	var profile := FarLayout.ring_profile(far, ring)
+	assert_eq(profile, FarLayout.ring_profile(far, ring), "la lisière ne change pas à chaque chargement")
+	var closest := INF
+	var farthest := 0.0
+	for point in profile:
+		var radius := Vector2(point.x, point.z).length()
+		closest = minf(closest, radius)
+		farthest = maxf(farthest, radius)
+	assert_gt(farthest - closest, 5.0, "la forêt ne forme plus un cercle parfait")
+	assert_gt(closest, float(far.rayon_lieu) + 25.0, "marge conservée devant la lisière")

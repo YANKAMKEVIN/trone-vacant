@@ -116,7 +116,6 @@ static func ring_samples(far: Dictionary, ring: Dictionary) -> int:
 ## se posent dessus ([method forest_trees]).
 static func ring_profile(far: Dictionary, ring: Dictionary) -> PackedVector3Array:
 	var region: Dictionary = far.region
-	var radius := ring_radius(far, ring)
 	var n := ring_samples(far, ring)
 	var under := float(ring.get("cimes", 0.0)) * 0.35 if _is_forest(ring) else 0.0
 	under += float(ring.get("hausse", 0.0))
@@ -125,7 +124,7 @@ static func ring_profile(far: Dictionary, ring: Dictionary) -> PackedVector3Arra
 	var points := PackedVector3Array()
 	for i in n:
 		var angle := TAU * float(i) / float(n)
-		var local := Vector2(sin(angle), -cos(angle)) * radius
+		var local := Vector2(sin(angle), -cos(angle)) * _forest_radius(far, ring, angle)
 		var y := relief(region, to_region(far, local)) - float(far.altitude) + under
 		# Arêtes : bruit fin le long de l'anneau, aiguisé (valeur absolue) pour des crêtes vives.
 		y += rough * (1.0 - absf(_value_noise(Vector2(float(i) * 0.35, 0.5), seed)) * 1.6)
@@ -139,7 +138,6 @@ static func forest_trees(far: Dictionary, ring: Dictionary) -> PackedVector4Arra
 	var trees := PackedVector4Array()
 	if not _is_forest(ring):
 		return trees
-	var radius := ring_radius(far, ring)
 	var n := ring_samples(far, ring)
 	var crowns := float(ring.get("cimes", 6.0))
 	var step := float(ring.get("pas", 4.0))
@@ -149,11 +147,23 @@ static func forest_trees(far: Dictionary, ring: Dictionary) -> PackedVector4Arra
 		for i in n:
 			var k := i + row * 7919
 			var angle := TAU * (float(i) + 0.5 * float(row) + _hash(k, seed + 3) * 0.6) / float(n)
-			var r := radius + float(row) * step * 1.3 + (_hash(k, seed + 5) - 0.5) * step
+			var r := _forest_radius(far, ring, angle) + float(row) * step * float(ring.get("ecart_rangs", 1.3)) \
+				+ (_hash(k, seed + 5) - 0.5) * step
 			var local := Vector2(sin(angle), -cos(angle)) * r
 			var y := relief(far.region, to_region(far, local)) - float(far.altitude)
 			trees.append(Vector4(local.x, y, local.y, crowns * (0.7 + 0.6 * _hash(k, seed))))
 	return trees
+
+
+## Une lisière ondulée, partagée par les pieds du sous-bois et les rangs de pins.
+## Sa marge est bornée pour ne jamais ramener les couronnes sur le terrain jouable.
+static func _forest_radius(far: Dictionary, ring: Dictionary, angle: float) -> float:
+	var radius := ring_radius(far, ring)
+	if not _is_forest(ring): return radius
+	var amplitude := clampf(float(ring.get("lisiere_irreguliere", 0.0)), 0.0, float(ring.get("distance", 50.0)) * 0.35)
+	var at := Vector2(sin(angle), -cos(angle)) * radius / 40.0
+	var seed := int(far.region.get("relief", {}).get("graine", 0)) + 317
+	return radius + _value_noise(at, seed) * amplitude
 
 
 static func _is_forest(ring: Dictionary) -> bool:
