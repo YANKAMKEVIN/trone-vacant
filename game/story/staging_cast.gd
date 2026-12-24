@@ -27,6 +27,17 @@ static func find(place: Place, cast: StoryCast, id: String) -> Dictionary:
 					var model := child as CharacterModel
 					return {"frame": model, "skeleton": model.skeleton, "model": model, "body": body}
 			return {"frame": body, "skeleton": null, "model": null, "body": body}
+	# Une sentinelle déjà posée par la rencontre peut parler avant le combat.
+	# Utiliser ce corps réel évite de filmer Kamé à sa place ou de créer un double.
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	if field != null:
+		for group: Dictionary in field.guards:
+			for figure: Node3D in group.figures:
+				if not figure.is_visible_in_tree() or str(figure.get_meta("combattant", "")) != id:
+					continue
+				for child in figure.get_children():
+					if child is CharacterModel:
+						return {"frame": child, "skeleton": child.skeleton, "model": child, "body": null}
 	return {}
 
 
@@ -43,6 +54,13 @@ static func visible_ids(place: Place, cast: StoryCast) -> Array[String]:
 		for m: Dictionary in cast.members:
 			if (m.body as Node3D).is_visible_in_tree() and not ids.has(str(m.get("who", ""))):
 				ids.append(str(m.get("who", "")))
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	if field != null:
+		for group: Dictionary in field.guards:
+			for figure: Node3D in group.figures:
+				var id := str(figure.get_meta("combattant", ""))
+				if figure.is_visible_in_tree() and not id.is_empty() and not ids.has(id):
+					ids.append(id)
 	return ids
 
 

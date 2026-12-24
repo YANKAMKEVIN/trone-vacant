@@ -218,6 +218,9 @@ func _on_finished(_scene_id: String) -> void:
 	_set_voice(null)
 	for id: String in bodies:
 		var frame: Variant = (bodies[id] as Dictionary).get("frame")
+		# Une rencontre peut avoir retiré un acteur entre deux répliques.
+		if not is_instance_valid(frame):
+			continue
 		var face := FaceLife.of(frame) if is_instance_valid(frame) else null
 		if face != null:
 			face.feel("")

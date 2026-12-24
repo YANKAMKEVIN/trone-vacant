@@ -22,6 +22,7 @@ static func make(c: Combatant, profile: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
+	root.set_meta("combattant", c.base_id)
 	if figure_id == "kame":
 		var kame := KameModel.new()
 		kame.loco = Locomotion.load_hero("kame")

@@ -80,7 +80,10 @@ static func ray(place: Place, bodies: Dictionary, sight: DialogueSight, from: Ve
 	var skip: Array[RID] = [place.player.get_rid()]
 	var ignored: Array[Node3D] = [place.player]
 	for id: String in bodies:
-		ignored.append((bodies[id] as Dictionary).frame)
+		var frame: Variant = (bodies[id] as Dictionary).get("frame")
+		if not is_instance_valid(frame):
+			continue
+		ignored.append(frame)
 		var body: Variant = (bodies[id] as Dictionary).get("body")
 		if body is CollisionObject3D:
 			skip.append((body as CollisionObject3D).get_rid())
