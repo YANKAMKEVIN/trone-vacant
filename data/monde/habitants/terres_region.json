@@ -1,0 +1,37 @@
+{
+  "_doc": "Écrit par tools/region/recit_terres.py : la vie de la région ([VillageLife]). Valeurs [D].",
+  "habitants": [
+    {"id": "fileuse_a", "corps": "fileuse", "position": [-10.6, 14.2], "orientation_deg": 210, "geste": "tisser", "moments": ["matin", "jour", "soir"]},
+    {"id": "fileuse_b", "corps": "vendeuse", "position": [16.6, 12.0], "orientation_deg": 60, "geste": "tisser", "moments": ["matin", "jour"]},
+    {"id": "fileuse_c", "corps": "fileuse", "position": [20.2, 7.6], "orientation_deg": -60, "geste": "tisser", "moments": ["jour", "soir"]},
+    {"id": "pileuse", "corps": "pileuse", "position": [-18.8, 5.4], "orientation_deg": 90, "geste": "piler", "moments": ["matin", "jour", "soir"]},
+    {"id": "ancien_a", "corps": "ancien_ekok", "position": [8.2, 5.2], "orientation_deg": 230, "geste": "parler", "moments": ["matin", "jour", "soir", "nuit"]},
+    {"id": "ancien_b", "corps": "guerisseuse", "position": [8.6, 1.6], "orientation_deg": 290, "geste": "parler", "moments": ["soir", "nuit"]},
+    {"id": "macon", "corps": "berger_terres", "position": [22.6, -13.4], "orientation_deg": 130, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "porteuse", "corps": "porteuse", "trajet": [[0, 40, 4], [0, 28, 0], [-3, 12, 3], [-9, -1.6, 5], [-3, 12, 0], [0, 28, 0]], "allure": 1.0, "moments": ["matin", "jour", "soir"]},
+    {"id": "passant", "corps": "berger_terres", "trajet": [[24, 4, 5], [12, 4.6, 0], [0, -6, 3], [0, -22, 5], [0, -6, 0], [12, 4.6, 0]], "allure": 1.1, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_a", "corps": "enfant_place", "trajet": [[3, 13, 1.5], [-5, 11, 0], [-8, 3, 2], [-3, -7, 0], [4, -5, 1], [9, 8, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour", "soir"]},
+    {"id": "enfant_b", "corps": "enfant_bleu", "trajet": [[4, 12, 1], [-4, 12, 0], [-7, 4, 2.4], [-2, -6, 0], [4, -4, 1], [8, 9, 0]], "allure": 2.1, "suit": true, "poli": false, "moments": ["matin", "jour"]},
+    {"id": "veilleur", "corps": "berger_terres", "trajet": [[1, 24, 8], [-1, 37, 8]], "allure": 0.9, "geste": "veiller", "moments": ["soir", "nuit"]},
+    {"id": "bergere_v", "corps": "fileuse", "position": [110.6, 65.4], "orientation_deg": 200, "geste": "tisser", "moments": ["matin", "jour", "soir"]},
+    {"id": "berger_v", "corps": "berger_terres", "trajet": [[98, 50, 6], [108, 47, 4], [116, 55, 6], [108, 60, 0]], "allure": 0.9, "moments": ["matin", "jour", "soir"]},
+    {"id": "berger_b", "corps": "berger_terres", "position": [103.4, -43.4], "orientation_deg": 200, "geste": "reparer", "moments": ["matin", "jour"]},
+    {"id": "bergere_b", "corps": "fileuse", "position": [86, -31.4], "orientation_deg": 80, "geste": "tisser", "moments": ["jour", "soir"]},
+    {"id": "garde_a", "corps": "garde_terres", "trajet": [[-90, -64, 8], [-80, -72, 8]], "allure": 0.9, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!ch10.etape=cretes & !ch10.etape=fort & !ch10.etape=tour & !feu_signal.rallume"},
+    {"id": "garde_b", "corps": "garde_terres", "position": [-92.4, -54.8], "orientation_deg": -40, "geste": "veiller", "moments": ["matin", "jour", "soir", "nuit"], "si": "!ch10.etape=cretes & !ch10.etape=fort & !ch10.etape=tour & !feu_signal.rallume"}
+  ],
+  "troupeaux": [
+    {"id": "moutons_vallee", "piece": "mouton", "nombre": 7, "centre": [88, 68], "rayon": 6, "moments": {"soir": [98, 72, 2.6], "nuit": [98, 72, 2.6]}},
+    {"id": "moutons_bergerie", "piece": "mouton", "nombre": 5, "centre": [113, -30], "rayon": 2.8},
+    {"id": "moutons_mbehla", "piece": "mouton", "nombre": 5, "centre": [18, 48], "rayon": 6}
+  ],
+  "voiliers": [
+  ],
+  "sons": [
+    {"son": "village_pilon", "position": [-18, 6], "moments": ["matin", "jour", "soir"]},
+    {"son": "village_marche", "position": [10, 12], "moments": ["matin", "jour"]},
+    {"son": "village_cristal", "position": [9, -8]},
+    {"son": "village_cristal", "position": [0, -86]},
+    {"son": "village_cristal", "position": [-70, -104]}
+  ]
+}

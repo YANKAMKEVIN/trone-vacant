@@ -39,6 +39,13 @@ paratonnerres, Grand Fourneau, coulée de fonte, deux bots jusqu'au serment. Dem
 **Chapitre 9, Grand Fleuve** (branche `claude/region-fleuve`, 24/12) : Itôndo sur ses terrasses de rondins, mangrove, gué, salines, péage et sa chaîne ;
 `--depart=chapitre9_region`, deux bots. Neuf personnages du chapitre sans corps jusque-là ont leur tenue (Ekwalla, Pa Eboa, Étondè, Akwa, Ndjock…). À mesurer sur S24 : le lac couvre
 toute la région, son eau est calculée à chaque pixel.
+**Chapitre 10, Hautes Terres** (branche `claude/region-hautes-terres`, 24/12) : `--depart=chapitre10_region`, deux bots ; Grande Enceinte, vallée, falaises, Pierre du serment,
+pont de laine, crêtes enneigées, fort. Mvondo, Ayissi, Tamo, Bilong, Ngambi, Eyenga et la veuve ont un corps, d'après leurs figures peintes de la version 2D.
+**Chapitre 6, Lacs de brume** (branche `claude/region-lacs`, 24/12) : `--depart=chapitre6_region`, deux bots (Brume, Jour) ; cases-obus, puits de brume, rizières, camp, Grand Puits.
+Bintou, Owona, Sadio, le batelier, la riziculteuse, le passeur et la vieille des remèdes ont un corps. Deux passages discrets dans un même lieu.
+**Chapitres 1 et 2, Monts Voilés** (branche `claude/region-monts`, 24/12) : `--depart=chapitre1_region` et `chapitre2_region`, deux bots ; un archipel de crêtes sur une mer
+de nuages, l'École, le Cercle des Rois, les ponts, la Forge, la Forêt, la Passe, d'après les images cibles. Balayer le Cercle réveille les stèles de tout le pays (idée [D]).
+**Tomber sans retour** : [RegionRescue] ramène au dernier chemin ; valait déjà pour la gorge des Hautes Terres, où l'on restait bloqué.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
 **À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`

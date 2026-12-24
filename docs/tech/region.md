@@ -143,3 +143,40 @@ intérieur. Budget : au plus 586 000 triangles au moyen (la mangrove), 758 000 a
 
 **Gardes d'une région** : un groupe ne se poste qu'à plus de trente mètres du héros ; quand son étape commence plus près, son `si` s'élargit à l'étape d'avant
 (cinquième champ de `FIGHTS`). `SLIDES` glisse un terrain pour que le milieu du groupe barre le chemin.
+
+## Cinquième région : les Hautes Terres (chapitre 10)
+
+`terres_region` (`tools/region/terres.py`, `--depart=terres_region`, bot du même nom). **Science de la pierre** : posée sans mortier, elle tient ; accordée, elle sonne et
+flotte ; en haut des tours, elle renvoie la lumière d'une crête à l'autre. Murs en assises et en chevrons, coupoles d'ardoise, laine teinte, miroirs. Le massif suit ses
+chemins (`between()`, moyenne des hauteurs pesée par la distance), taillé en terrasses autour de Mbéhla ; neige au-dessus de quarante mètres (canal bleu de la carte du
+sol, matière `sable` remplacée : `matieres` accepte ses propres textures, `tools/assets/sols_terres.py`).
+
+Mbéhla au milieu dans sa Grande Enceinte ; le sentier au sud, la vallée et les bergeries à l'est, les falaises des Aigles au nord-est, la Pierre du serment au nord, la
+gorge et son pont de laine à l'ouest, les crêtes enneigées, le fort et la tour du Feu-signal au nord-ouest. Chapitre 10 : `--depart=chapitre10_region` et
+`chapitre10_region_renvoi` (fort par la falaise), drapeau `region.terres`. Les feux des rois dorment jusqu'à Ngambi ; rallumés, la lumière part de la tour. La tour de
+Mvondo reste un intérieur. Un même poste peut avoir deux rencontres, de jour et de nuit : [recit_commun.pose] garde les deux.
+
+## Sixième région : les Lacs de brume (chapitre 6)
+
+`lacs_region` (`tools/region/lacs.py`, `--depart=lacs_region`, bot du même nom). **Science de la brume** : on la cueille au filet, on la garde dans des puits vernissés,
+elle porte la lumière. Cases-obus de terre crue à côtes, vernis céladon, roseaux liés, cornes d'où la brume monte en rubans. L'eau est à zéro, on a pied partout ;
+Mbanda au centre, le chenal au sud, vingt-cinq casiers de rizière en terrasses à l'est (`paddies()` les pose à plat à côté des chemins), l'îlot des Pêcheurs au nord-est,
+les puits éteints au nord, le camp de la Lance à l'ouest et la butte du Grand Puits, vingt-quatre mètres, visible de tout le pays.
+
+Chapitre 6 : `--depart=chapitre6_region` (la Brume, quatre quêtes) et `chapitre6_region_jour` (l'assaut), drapeau `region.lacs`. Les puits soufflent à peine ; le choix de
+la Brume les rallume tous, celui du Jour attend le serment. **Plusieurs passages discrets par lieu** : `data/recit/discretion/<lieu>.json` accepte `passages`
+([StealthField.attach], [StealthField.of] rend celui qui est actif).
+
+## Septième région : les Monts Voilés (chapitres 1 et 2)
+
+`monts_region` (`tools/region/monts.py`, `--depart=monts_region`, bot du même nom). **Science du souffle** : des anneaux de pierre et de bronze écartaient les nuages,
+les stèles respirent. D'après les images cibles CH1 et CH2 : terre ocre, chaume épais, bannières indigo, dalles, pins tordus. Le relief n'est pas une vallée mais un
+archipel : au-delà d'une largeur donnée autour des chemins, le sol plonge à -3 m sous une mer de nuages (`brume_altitude` 7) ; la forêt et le défilé ont leur propre
+largeur ; vingt-six pics se dressent dans le vide. École au centre, Sentier au sud, Cour d'armes à l'est, Forêt des brumes à l'ouest, Cercle des Rois au nord, Crêtes au
+nord-est, Forge au nord-ouest, Passe basse au sud-est ; quatre boucles, deux ponts de cordes. Budget léger : au plus 283 000 triangles au moyen, 313 000 au haut.
+
+Chapitres : `--depart=chapitre1_region`, `chapitre2_region`, drapeau `region.monts`. Le Refuge reste un intérieur. La veine du Cercle, balayée par Kamé, réveille la
+lumière de tout le pays ; le Feu de la Forge la porte au plein.
+
+**Creux sans retour** : `tools/region/pieges.py` cherche sur chaque relief les cases où l'on tombe sans pente pour remonter (0,6 m par mètre au plus) ; `atelier.write_map`
+les écrit (`pieges`), [RegionRescue] y ramène le héros au dernier chemin après 1,4 s. Rien à déclarer pour une région neuve.

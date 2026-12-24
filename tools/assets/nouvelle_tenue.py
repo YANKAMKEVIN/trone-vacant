@@ -29,6 +29,9 @@ def insert(path, name, value, anchor):
 def main():
     keep = "--garder-tete" in sys.argv
     name, body, tall, target, *cloths = [a for a in sys.argv[1:] if not a.startswith("--")]
+    tones = json.load(open(f"{DATA}/peau.json", encoding="utf-8"))["teintes"]
+    if target not in tones:
+        raise SystemExit(f"teinte de peau inconnue : {target} ({', '.join(tones)})")
     insert(f"{DATA}/tenues.json", name, {"corps": body, **({"tete": "garder"} if keep else {}), "etoffes": dict(c.split("=") for c in cloths)}, "pileuse")
     models = json.load(open(f"{DATA}/modeles.json", encoding="utf-8"))
     insert(f"{DATA}/modeles.json", name, {**models[body], "taille": float(tall), "corps": body, "tenue": f"res://assets/personnages/variantes/{name}.jpg"}, "deserteur_a")

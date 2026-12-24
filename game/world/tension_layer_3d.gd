@@ -39,7 +39,7 @@ func _ready() -> void:
 
 
 func _field() -> StealthField:
-	var field := place.get_node_or_null("Discretion") as StealthField
+	var field := StealthField.of(place)
 	return field if field != null and field.is_active() else null
 
 

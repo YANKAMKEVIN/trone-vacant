@@ -1,0 +1,149 @@
+{
+ "_doc": "Écrit par tools/region/recit_lacs.py : les deux passages discrets du chapitre 6 dans la région, jamais actifs ensemble. Valeurs [D].",
+ "passages": [
+  {
+   "si": "ch6.etape=ilot & recit.ch6_05_fragment",
+   "vu": "Un soldat t'a vue. La famille recule dans les filets.",
+   "voilee": "Voilée : la famille marche dans ton ombre.",
+   "modele": "garde_essomba",
+   "gardes": [
+    {
+     "id": "levee_nord",
+     "ronde": [
+      [
+       85.4,
+       -104
+      ],
+      [
+       85.4,
+       -91
+      ]
+     ],
+     "vitesse": 1.4,
+     "pause": 1.2,
+     "vue": 6.0,
+     "angle": 35.0
+    },
+    {
+     "id": "levee_sud",
+     "ronde": [
+      [
+       79,
+       -91
+      ],
+      [
+       79,
+       -103
+      ]
+     ],
+     "vitesse": 1.4,
+     "pause": 1.2,
+     "vue": 6.0,
+     "angle": 35.0
+    }
+   ],
+   "cachettes": [
+    {
+     "id": "roseaux",
+     "position": [
+      91.8,
+      -101
+     ],
+     "rayon": 1.2
+    },
+    {
+     "id": "filets",
+     "position": [
+      82,
+      -102.8
+     ],
+     "rayon": 1.2
+    }
+   ],
+   "depart": [
+    98,
+    -93.6
+   ],
+   "sortie": {
+    "position": [
+     67,
+     -99
+    ],
+    "rayon": 2.4,
+    "drapeau": "ch6.ilot_traverse"
+   }
+  },
+  {
+   "si": "ch6.etape=camp & lacs.choix=brume",
+   "vu": "Une sentinelle t'a vue. Retour à la plage.",
+   "voilee": "Voilée dans la brume.",
+   "modele": "garde_essomba",
+   "gardes": [
+    {
+     "id": "roseaux_nord",
+     "ronde": [
+      [
+       -85,
+       -16
+      ],
+      [
+       -85,
+       -26
+      ]
+     ],
+     "vitesse": 1.3,
+     "pause": 1.4,
+     "vue": 6.0,
+     "angle": 35.0
+    },
+    {
+     "id": "roseaux_sud",
+     "ronde": [
+      [
+       -91,
+       -30
+      ],
+      [
+       -91,
+       -19
+      ]
+     ],
+     "vitesse": 1.3,
+     "pause": 1.4,
+     "vue": 6.0,
+     "angle": 35.0
+    }
+   ],
+   "cachettes": [
+    {
+     "id": "touffe",
+     "position": [
+      -79,
+      -23
+     ],
+     "rayon": 1.2
+    },
+    {
+     "id": "barques",
+     "position": [
+      -90,
+      -20
+     ],
+     "rayon": 1.2
+    }
+   ],
+   "depart": [
+    -63,
+    -13.4
+   ],
+   "sortie": {
+    "position": [
+     -98.6,
+     -28.8
+    ],
+    "rayon": 2.4,
+    "drapeau": "ch6.camp_infiltre"
+   }
+  }
+ ]
+}

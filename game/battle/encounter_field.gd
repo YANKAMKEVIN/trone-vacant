@@ -89,6 +89,9 @@ func follow_story(at: Vector2) -> void:
 		var id := String(entry["id"])
 		var posted := guards.filter(func(g: Dictionary) -> bool: return String(g["id"]) == id)
 		var c: Array = entry["terrain"]["centre"]
+		# Même nom, autre place (deux postes d'un groupe) : la fiche qui ne vaut pas ne chasse pas l'autre.
+		if not posted.is_empty() and posted[0].get("poste", c) != c:
+			continue
 		if at.distance_to(Vector2(c[0], c[1])) < POST_AWAY or bool(entry.get("sur_demande", false)):
 			continue
 		if posted.is_empty() and _wanted(entry):
@@ -169,7 +172,7 @@ func _post(entry: Dictionary) -> Dictionary:
 		figures.append(figure)
 		middle += Vector2(figure.position.x, figure.position.z)
 	middle /= maxf(1.0, figures.size())
-	return {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "origin": origin,
+	return {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "origin": origin, "poste": centre,
 		"camera": terrain.get("camera", {}),
 		"figures": figures, "watch": EncounterWatch.create(middle, regard, _settings), "repit": 0.0,
 		"portee": float(_settings.get("portee", 6.0))}

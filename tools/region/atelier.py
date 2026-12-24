@@ -9,6 +9,7 @@ import numpy as np
 from scipy.ndimage import distance_transform_edt
 
 from forme import N, X, Z, curve, near, step
+from pieges import traps
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 HERBE, CHEMIN, ROCHE, CHAMP, LIT = range(5)
@@ -79,10 +80,12 @@ def slopes(h, kind, cliff=.75):
 
 def write_map(name, h, kind, tool):
     deci = np.clip(np.round(h * 100), -32768, 32767).astype("<i2")
+    pits = traps(h, kind == CHEMIN)
     write(f"data/regions/{name}.json", {
         "_doc": f"Écrit par tools/region/{tool}.py. Une case par mètre, coin (-150, -150), x puis z : hauteurs en centimètres (int16) et matières "
                 "(uint8 : herbe, chemin, roche, champ, lit de rivière), en base64.", "id": name, "cote": N, "pas": 1.0,
-        "hauteurs": base64.b64encode(deci.tobytes()).decode(), "matieres": base64.b64encode(kind.astype("u1").tobytes()).decode()})
+        "hauteurs": base64.b64encode(deci.tobytes()).decode(), "matieres": base64.b64encode(kind.astype("u1").tobytes()).decode(),
+        **({"pieges": base64.b64encode(np.packbits(pits).tobytes()).decode()} if pits.any() else {})})
 
 
 def scatter(kinds, kind, slope, solid, seed=8, wet=True):

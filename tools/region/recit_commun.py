@@ -7,7 +7,7 @@ AUTO = {"arrivee": None, "auto": True}
 MOMENTS = {"m": "matin", "j": "jour", "s": "soir", "n": "nuit"}
 
 
-def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None):
+def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None, trial_if=None):
     """triggers : id → (lieu, id d'origine, [x, z], changements) ; actors : id → (lieu, id, [x, z], orientation, changements) ;
     fights : id → (lieu, centre, orientation, regard[, changements]) : dans une région, un groupe se poste loin du héros ; son étape peut donc
     commencer sous ses yeux, d'où un `si` élargi à l'étape d'avant ; twins : combats posés à deux endroits, id → (condition, (lieu, centre, orientation, regard, condition)) ;
@@ -31,18 +31,22 @@ def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), 
     write(f"data/recit/declencheurs/{place}.json", words + f"{chapter} posé dans la région, d'après les lieux d'origine. en_marchant : répliques de route [D].",
           {"declencheurs": out, "acteurs": who, "en_marchant": said})
 
-    def fight(key, p, centre, yaw, look, more=None):
-        entry = next(e for e in load(f"data/battle/placements/{p}.json")["rencontres"] if e["id"] == key)
+    def fight(key, p, centre, yaw, look, more=None, variant=0):
+        """`variant` : un même poste peut avoir deux rencontres, de jour et de nuit."""
+        entry = [e for e in load(f"data/battle/placements/{p}.json")["rencontres"] if e["id"] == key][variant]
         centre = [round(c + d, 1) for c, d in zip(centre, (slides or {}).get(key, (0, 0)))]
         return {**entry, "regard_deg": float(look), "terrain": {**entry["terrain"], "centre": [float(c) for c in centre], "yaw_deg": float(yaw)}, **(more or {})}
 
-    met = [fight(key, *spec) for key, spec in fights.items()]
+    met = []
+    for key, spec in fights.items():
+        for i in range(sum(e["id"] == key for e in load(f"data/battle/placements/{spec[0]}.json")["rencontres"])):
+            met.append(fight(key, *spec[:4], spec[4] if len(spec) > 4 else None, i))
     for key, (first, spec) in (twins or {}).items():
         next(f for f in met if f["id"] == key)["si"] = first
         met.append({**fight(key, *spec[:4]), "si": spec[4]})
     base = {f["id"]: f for f in met}
     stage = chapter.split()[-1]
-    met += [{**{k: v for k, v in base[name].items() if k != "sur_demande"}, "id": "reg_" + name, "si": f"!ch{stage}.etape"} for name in trial]
+    met += [{**{k: v for k, v in base[name].items() if k != "sur_demande"}, "id": "reg_" + name, "si": trial_if or f"!ch{stage}.etape"} for name in trial]
     write(f"data/battle/placements/{place}.json", words + f"combats du {chapter} sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].", {"rencontres": met})
     folk = []
     for name, body, at, turn, act, when in people:
