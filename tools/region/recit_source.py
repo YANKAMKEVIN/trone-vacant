@@ -90,7 +90,7 @@ def stealth():
 
 if __name__ == "__main__":
     pose(source.PLACE, "recit_source", "chapitres 3 et 4", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("chiens_retour", "varans_1", "belvedere_singes"), trial_if="chapitre4.fini & !ch4.etape",
-         folk_if={"novice": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_a": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_b": "!ch3.etape=fouille & !ch4.etape=siege", "pelerin": "!ch3.etape=fouille & !ch4.etape=siege", "kossa_riz": "!ch4.etape", "enfant_k": "!ch4.etape=rempart"})
+         folk_if={"novice": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_a": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "enfant_b": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "pelerin": "!ch3.etape=fouille & !ch4.etape=siege", "kossa_riz": "!ch4.etape", "enfant_k": "!ch4.etape=rempart"})
     write("data/recit/discretion/source_region.json", {"_doc": "Écrit par tools/region/recit_source.py : la Cour fouillée (chapitre 3) dans la région. Valeurs [D].", "passages": stealth()}, 1)
     DRY = "kossa.digue_reparee | !ch4.etape"
     write("data/regions/source_recit.json", {
