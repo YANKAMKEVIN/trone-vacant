@@ -118,7 +118,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.diagnostic_trone && 'roi' || github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}-{1}-{2}', inputs.audit_lot || 'debut', inputs.audit_dimension || 'les_deux', inputs.audit_fps || '60') || inputs.captures_seules && 'captures' || 'standard' }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.diagnostic_trone && 'roi' || github.event_name == 'workflow_dispatch' && inputs.audit_qualite && format('audit-{0}-{1}-{2}-{3}', inputs.audit_lot || 'debut', inputs.audit_dimension || 'les_deux', inputs.audit_fps || '60', inputs.audit_chapitre || '3') || inputs.captures_seules && 'captures' || 'standard' }}
   cancel-in-progress: true
 
 env:
