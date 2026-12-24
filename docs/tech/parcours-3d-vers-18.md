@@ -87,4 +87,4 @@ Les parcours complets 51544460138 réussissent désormais : prologue 84 captures
 
 Au chapitre 5, Assiatou cesse de gesticuler sur ses répliques calmes et les interlocuteurs repassent à l’écoute. Les captures 51549950652 sont relues ; le parcours complet de progression réussit en 917,23 s simulées. Les contrôles concernés passent (36 tests / 196 assertions). La coiffe coupée dans certains portraits et la finesse des mains restent à améliorer. Aucun passage à 18/20 n’est déclaré.
 
-La dernière itération dégage le premier portrait de Sékou au Refuge et réduit localement la densité de brouillard de l’École selon l’heure, sans changer le froid ni les conditions de jeu. Sa comparaison native reste à relire avant validation artistique.
+La dernière itération dégage le premier portrait de Sékou au Refuge et réduit localement la densité de brouillard de l’École selon l’heure, sans changer le froid ni les conditions de jeu. Comparaison native 51551339080 relue au Refuge (11 captures) et à l’École / raccord adulte (14 captures) : premier plan dégagé, matières mieux lisibles. Les volumes des reliefs et les gestes non joués restent des chantiers ouverts.
