@@ -60,7 +60,7 @@ func test_scout_and_defender_stay_visible_during_the_close_double_strike() -> vo
 			for uid in [enemy, target]:
 				var body := stage._body(uid)
 				heads.append(BattleFraming.on_screen(stage.camera.transform, stage.camera.fov,
-					stage.aspect(), body.pieds + Vector3.UP * float(body.taille)))
+					stage.aspect(), stage.figure(uid).position + Vector3.UP * float(body.taille)))
 			state.head_gap = minf(state.head_gap, absf(heads[0].x - heads[1].x))
 		var observe := func() -> void:
 			var attacker := stage.figure(enemy)
@@ -71,7 +71,7 @@ func test_scout_and_defender_stay_visible_during_the_close_double_strike() -> vo
 				var body := stage._body(uid)
 				for k in [0.55, 1.0]:
 					var screen := BattleFraming.on_screen(stage.camera.transform, stage.camera.fov,
-						stage.aspect(), body.pieds + Vector3.UP * float(body.taille) * k)
+						stage.aspect(), stage.figure(uid).position + Vector3.UP * float(body.taille) * k)
 					state.worst_y = maxf(state.worst_y, screen.y)
 					if screen.x < 0.02 or screen.x > 0.98 or screen.y < 0.08 or screen.y > 0.86:
 						state.clipped += 1
@@ -85,4 +85,35 @@ func test_scout_and_defender_stay_visible_during_the_close_double_strike() -> vo
 		assert_gt(state.samples, 4, "approche rapprochée et premier contact échantillonnés")
 		assert_eq(state.clipped, 0, "%s : tête et hanches au-dessus des plaques, pire y=%.2f" % [target, state.worst_y])
 		assert_gt(state.head_gap, 0.045, "les deux visages ne se confondent pas au contact")
+	HeroNames.flags = old_flags
+
+
+func test_colossus_remains_in_frame_through_its_retreat_from_abena() -> void:
+	var old_flags := HeroNames.flags
+	HeroNames.flags = {"chapitre1.fini": true}
+	var battle := Battle.create(BattleCatalog.shared(), "ch7_colosse", 1)
+	var stage := BattleStage.new()
+	stage.camera_override = {"recul": 6.8, "hauteur": 4.0}
+	add_child_autofree(stage)
+	stage.build(battle)
+	var d := BattleDirector.new(stage, battle)
+	var state := {"hit": false, "samples": 0, "clipped": 0}
+	d.impact_reached.connect(func(_a: String, _targets: Array, _beat: int, _at: int) -> void:
+		state.hit = true)
+	var observe := func() -> void:
+		var f := stage.figure("colosse_fer")
+		if not state.hit or f.position.distance_to(stage.home_of("colosse_fer").origin) < 0.02: return
+		state.samples += 1
+		for k in [0.55, 1.0]:
+			var screen := BattleFraming.on_screen(stage.camera.transform, stage.camera.fov,
+				stage.aspect(), f.position + Vector3.UP * float(f.get_meta("taille")) * k)
+			if screen.x < 0.02 or screen.x > 0.98 or screen.y < 0.02 or screen.y > 0.95:
+				state.clipped += 1
+	get_tree().process_frame.connect(observe)
+	await d.play({"type":"action", "uid":"colosse_fer", "technique":"poing_de_fer",
+		"cibles":["abena"]}, [], func() -> void: pass)
+	get_tree().process_frame.disconnect(observe)
+	assert_true(state.hit)
+	assert_gt(state.samples, 4, "le vrai retour est observé après l’impact")
+	assert_eq(state.clipped, 0, "le boss ne sort pas de l’image avant de regagner son rang")
 	HeroNames.flags = old_flags

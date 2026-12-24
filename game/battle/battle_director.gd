@@ -188,7 +188,7 @@ func _action(plan: Dictionary, actor: String, targets: Array[String], show: Call
 			return
 		await storm.recover()
 	_return(actor)
-	await BattleApproach.wait_return(self, actor)
+	await BattleApproach.wait_return(self, actor, defender_camera)
 	if storm != null: storm.finish()
 
 
