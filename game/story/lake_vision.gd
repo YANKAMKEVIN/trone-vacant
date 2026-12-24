@@ -114,9 +114,9 @@ func seek(at: float) -> void:
 		if camera.global_position.distance_to(aim) > 0.01: camera.look_at(aim)
 		camera.fov = 34
 	else:
-		camera.position = Vector3(-2.2, 1.4, 3.8)
-		camera.look_at(Vector3(0, 1.2, z))
-		camera.fov = 37
+		camera.position = Vector3(-0.9, 1.45, 1.1).lerp(Vector3(-0.75, 1.45, 0.9), smoothstep(9.5, 11.7, time))
+		camera.look_at(Vector3(0, 1.3, z))
+		camera.fov = 38
 	cover.modulate.a = 1.0 - smoothstep(0, 0.75, time) if time < 1.0 else smoothstep(11.7, DURATION, time)
 	whisper.modulate.a = smoothstep(9.6, 10.4, time) * (1.0 - smoothstep(11.6, DURATION, time))
 

@@ -18,8 +18,8 @@ void fragment() {
  }
  ALBEDO = mix(vec3(0.012, 0.031, 0.055), vec3(0.09, 0.24, 0.30), path * 0.4);
  EMISSION = vec3(0.18, 0.40, 0.47) * (gleam * path * 0.055 + ripple * 0.18);
- ROUGHNESS = 0.26;
- SPECULAR = 0.35;
+ ROUGHNESS = 0.65;
+ SPECULAR = 0.12;
  NORMAL_MAP = vec3(0.5 + wave * 0.025, 0.5 + cos(monde.z * 6.0) * 0.018, 1.0);
  ALPHA = 0.67;
 }

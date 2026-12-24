@@ -16,8 +16,8 @@ static func build(root: Node3D, flags: Dictionary) -> Dictionary:
 	var sky := Sky.new()
 	var paint := ProceduralSkyMaterial.new()
 	paint.sky_top_color = Color("060d24")
-	paint.sky_horizon_color = Color("354864")
-	paint.ground_horizon_color = Color("354864")
+	paint.sky_horizon_color = Color("182d40")
+	paint.ground_horizon_color = Color("182d40")
 	paint.ground_bottom_color = Color("081320")
 	sky.sky_material = paint
 	env.sky = sky
@@ -26,14 +26,14 @@ static func build(root: Node3D, flags: Dictionary) -> Dictionary:
 	env.ambient_light_energy = 0.32
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.fog_enabled = true
-	env.fog_light_color = Color("405b74")
-	env.fog_density = 0.035
+	env.fog_light_color = Color("1d354a")
+	env.fog_density = 0.018
 	env.fog_sky_affect = 0.65
 	world.environment = env
 	root.add_child(world)
 	var moon := DirectionalLight3D.new()
 	moon.light_color = Color("a2d4e3")
-	moon.light_energy = 1.8
+	moon.light_energy = 1.25
 	moon.rotation_degrees = Vector3(-28, -155, 0)
 	moon.shadow_enabled = false
 	root.add_child(moon)
@@ -117,16 +117,24 @@ static func _key(figure: CharacterModel) -> Node3D:
 	gold.roughness = 0.30
 	gold.emission_enabled = true
 	gold.emission = Color("c48c36")
-	gold.emission_energy_multiplier = 0.65
+	gold.emission_energy_multiplier = 0.12
 	var points := PackedVector2Array([Vector2(-0.045, 0.060), Vector2(0.008, 0.065),
 		Vector2(-0.005, 0.022), Vector2(0.012, 0), Vector2(-0.008, -0.025), Vector2(0.006, -0.065), Vector2(-0.045, -0.055)])
 	var indices := Geometry2D.triangulate_polygon(points)
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface.set_material(gold)
-	for i in indices:
-		surface.set_normal(Vector3.FORWARD)
-		surface.add_vertex(Vector3(points[i].x, points[i].y, 0))
+	for depth: float in [-0.004, 0.004]:
+		for i in indices:
+			surface.set_normal(Vector3(0, 0, signf(depth)))
+			surface.add_vertex(Vector3(points[i].x, points[i].y, depth))
+	for i in points.size():
+		var a := Vector3(points[i].x, points[i].y, -0.004)
+		var b := Vector3(points[(i + 1) % points.size()].x, points[(i + 1) % points.size()].y, -0.004)
+		var thick := Vector3(0, 0, 0.008)
+		for vertex: Vector3 in [a, b, b + thick, a, b + thick, a + thick]:
+			surface.set_normal((b - a).cross(thick).normalized())
+			surface.add_vertex(vertex)
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = surface.commit()
 	gold.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -155,5 +163,7 @@ static func _key(figure: CharacterModel) -> Node3D:
 	figure.skeleton.add_child(holder)
 	holder.add_child(root)
 	var frame := CharacterOutfit._relative(figure.skeleton, figure) * figure.skeleton.get_bone_global_rest(neck)
-	root.transform = frame.affine_inverse() * Transform3D(Basis(), Vector3(0, 1.38, -0.13))
+	# Repère réel du cou, puis poitrine : ne jamais supposer une taille de corps adulte.
+	var chest := frame.origin + Vector3(0, -0.20, -0.09)
+	root.transform = frame.affine_inverse() * Transform3D(Basis().scaled(Vector3.ONE * 0.55), chest)
 	return root
