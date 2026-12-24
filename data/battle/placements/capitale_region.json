@@ -1,0 +1,14 @@
+{
+  "_doc": "Écrit par tools/region/recit_capitale.py : combats du chapitres 12 à 14 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "patrouille_faubourg", "rencontre": "ch12_patrouille_faubourg", "regard_deg": -90.0, "terrain": {"centre": [-108.0, 82.0], "yaw_deg": -90.0, "camera": {"recul": 7.0, "hauteur": 4.2}}, "sur_demande": true},
+    {"id": "plaine_centre", "rencontre": "ch14_plaine_centre", "regard_deg": 180.0, "terrain": {"centre": [0.0, 98.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "modou", "rencontre": "ch14_modou", "regard_deg": 180.0, "terrain": {"centre": [0.0, 75.0], "yaw_deg": 0.0, "camera": {"recul": 6.0, "hauteur": 3.6}}, "sur_demande": true},
+    {"id": "breche", "rencontre": "ch14_breche", "regard_deg": 180.0, "terrain": {"centre": [-41.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "breche_renfort", "rencontre": "ch14_breche_renfort", "regard_deg": 180.0, "terrain": {"centre": [-41.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "bakary", "rencontre": "ch14_bakary", "regard_deg": 180.0, "terrain": {"centre": [-41.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "montee", "rencontre": "ch14_porte_montee", "regard_deg": 180.0, "terrain": {"centre": [92.0, -16.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "kouassi", "rencontre": "ch14_kouassi", "regard_deg": 180.0, "terrain": {"centre": [92.0, -22.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "kouassi_seule", "rencontre": "ch14_kouassi_seule", "regard_deg": 180.0, "terrain": {"centre": [92.0, -22.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true}
+  ]
+}

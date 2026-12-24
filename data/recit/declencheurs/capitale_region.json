@@ -1,0 +1,51 @@
+{
+  "_doc": "Écrit par tools/region/recit_capitale.py : chapitres 12 à 14 posé dans la région, d'après les lieux d'origine. en_marchant : répliques de route [D].",
+  "declencheurs": [
+    {"id": "patrouille", "position": [-99, 83], "rayon": 1.2, "recit": "ch12_awa_01_patrouille", "si": "ch12.etape=rallier & !ch12.awa", "arrivee": true},
+    {"id": "awa", "position": [-113, 82], "recit": "ch12_awa_02_awa", "si": "ch12.awa=patrouille", "verbe": "PARLER", "rayon": 2.0},
+    {"id": "carte", "position": [-98, 85], "recit": "ch12_carte", "verbe": "PARTIR", "si": "voyage.carte & !chapitre12.fini & !ch12.awa=patrouille", "rayon": 2.4},
+    {"id": "issa_ch12", "position": [-105, 74], "recit": "ch12_peur_issa", "si": "ch12.etape & !acte.hautes_savanes.issa_delivre & !peur.hautes_savanes.reglee", "verbe": "PARLER", "rayon": 1.6},
+    {"id": "toits", "position": [-54, -53], "rayon": 1.2, "recit": "ch12_mariam_01_toits", "si": "ch12.awa=faite & !ch12.mariam", "arrivee": true},
+    {"id": "lucarne", "position": [-54, -72.2], "rayon": 1.6, "recit": "ch12_mariam_02_entree", "si": "ch12.mariam=toits & ch12.toits_passes", "auto": true},
+    {"id": "fleuve_ch12", "position": [56, -96], "rayon": 1.2, "recit": "ch12_mariam_07_fleuve", "si": "ch12.mariam=fleuve", "arrivee": true},
+    {"id": "porte_ch13", "position": [56, -113.6], "rayon": 1.2, "recit": "ch13_02_porte", "si": "ch13.etape=porte", "arrivee": true},
+    {"id": "escalier_ch13", "position": [56, -93.8], "recit": "ch13_02_jardins_passes", "si": "ch13.etape=porte & ch13.jardins_passes", "auto": true, "rayon": 2.0},
+    {"id": "plaine", "position": [0, 113], "rayon": 1.2, "recit": "ch14_02_plaine", "si": "ch14.etape=plaine", "arrivee": true},
+    {"id": "breche", "position": [-42, 54], "rayon": 1.2, "recit": "ch14_03_breche", "si": "ch14.etape=breche", "arrivee": true},
+    {"id": "porte", "position": [92, -11.6], "rayon": 1.2, "recit": "ch14_04_porte", "si": "ch14.etape=porte", "arrivee": true},
+    {"id": "jonction", "position": [0, -65], "rayon": 1.2, "recit": "ch14_05_jonction", "si": "ch14.etape=jonction", "arrivee": true},
+    {"id": "palais_raccord", "position": [0, -66], "recit": "ch14_palais_00_cour", "si": "ch14.siege=fini & !ch14.palais", "auto": true, "rayon": 8.0},
+    {"id": "palais_portes", "position": [0, -93.4], "recit": "ch14_palais_01_portes", "si": "ch14.palais=palais", "verbe": "OUVRIR", "rayon": 2.4},
+    {"id": "palais_retour", "position": [0, -93.4], "recit": "ch14_palais_porte_cour_vers_salle", "si": "ch14.palais=antichambre | ch14.palais=porte | ch14.palais=duel", "verbe": "OUVRIR", "rayon": 2.4},
+    {"id": "aube", "position": [0, -72], "rayon": 1.2, "recit": "ch14_palais_05_aube", "si": "ch14.palais=aube", "arrivee": true},
+    {"id": "couronnement", "position": [0, -66], "rayon": 1.2, "recit": "ch14_palais_06_couronnement", "si": "ch14.palais=epilogue & fin.issue=couronnement", "arrivee": true}
+  ],
+  "acteurs": [
+    {"id": "teinturiere", "personnage": "awa", "position": [-114.6, 82.6], "orientation_deg": 80, "si": "ch12.awa=patrouille"},
+    {"id": "issa", "personnage": "issa", "position": [-106, 73], "orientation_deg": 40, "si": "ch12.etape & !acte.hautes_savanes.issa_delivre & !peur.hautes_savanes.reglee"},
+    {"id": "bakary_palais", "personnage": "bakary", "position": [-2.6, -69], "orientation_deg": 170, "si": "ch14.palais=palais & ch14.bakary=rallie"},
+    {"id": "awa_palais", "personnage": "awa", "position": [2.4, -91], "orientation_deg": 0, "si": "ch14.palais=palais & awa.rejoint"},
+    {"id": "etonde_aube", "personnage": "etonde", "position": [3.4, -74.4], "orientation_deg": 200, "si": "ch14.palais=aube & !ch14.etonde=tombee"},
+    {"id": "bakary_couronnement", "personnage": "bakary", "position": [-4, -70.6], "orientation_deg": 150, "si": "ch14.palais=epilogue & fin.issue=couronnement & ch14.bakary=rallie"},
+    {"id": "awa_couronnement", "personnage": "awa", "position": [4, -70.6], "orientation_deg": 210, "si": "ch14.palais=epilogue & fin.issue=couronnement & awa.rejoint"},
+    {"id": "modou", "personnage": "modou", "corps": "modou", "position": [0, 69], "orientation_deg": 0, "si": "ch14.etape=plaine"},
+    {"id": "lance_p0", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [-4, 66], "orientation_deg": 0, "si": "ch14.etape=plaine"},
+    {"id": "lance_p1", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [4, 66], "orientation_deg": 0, "si": "ch14.etape=plaine"},
+    {"id": "lance_p2", "personnage": "soldat_lance", "corps": "lancier_bouclier", "position": [-8, 64.6], "orientation_deg": 0, "si": "ch14.etape=plaine"},
+    {"id": "lance_p3", "personnage": "soldat_lance", "corps": "lancier_bouclier", "position": [8, 64.6], "orientation_deg": 0, "si": "ch14.etape=plaine"},
+    {"id": "lance_b0", "personnage": "soldat_lance", "corps": "lancier_bouclier", "position": [-44, 34], "orientation_deg": 0, "si": "ch14.etape=breche"},
+    {"id": "lance_b1", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [-38, 34], "orientation_deg": 0, "si": "ch14.etape=breche"},
+    {"id": "kouassi_tour", "personnage": "kouassi", "corps": "kouassi", "position": [92, -28], "orientation_deg": 0, "si": "ch14.etape=porte"}
+  ],
+  "en_marchant": [
+    {"id": "eko_vue", "position": [0, 122], "rayon": 6, "dit": "sika", "texte": "L'anneau tourne encore. Même éteint, il tourne.", "si": "ch12.etape"},
+    {"id": "eko_porte", "position": [0, 58], "rayon": 6, "dit": "kame", "texte": "La grande porte. Je l'ai passée une fois, porté sur les épaules de mon père.", "si": "chapitre14.fini"},
+    {"id": "eko_marche", "position": [0, 16], "rayon": 7, "dit": "sika", "texte": "Le marché sent la mangue et le cuivre chaud. Ça, au moins, personne n'a pu le confisquer.", "si": "chapitre14.fini"},
+    {"id": "eko_roues", "position": [0, -18], "rayon": 6, "dit": "kame", "texte": "Les roues montent le fleuve jusqu'au palais. Petit, je croyais qu'elles tournaient le monde.", "si": "chapitre14.fini"},
+    {"id": "eko_cour", "position": [-8, -72], "rayon": 5, "dit": "sika", "texte": "C'est ici que tu chantais faux.", "si": "chapitre14.fini"},
+    {"id": "eko_jardins", "position": [50, -93], "rayon": 5, "dit": "sika", "texte": "(La porte du fleuve. La dernière fois, il faisait nuit, et on courait.)", "si": "chapitre14.fini"},
+    {"id": "eko_port", "position": [99, -84], "rayon": 6, "dit": "kame", "texte": "La chaîne est baissée. Que les pirogues passent.", "si": "chapitre14.fini"},
+    {"id": "eko_faubourg", "position": [-90, 83], "rayon": 6, "dit": "sika", "texte": "Indigo, pourpre, or. Les couleurs du palais naissent hors de ses murs."},
+    {"id": "eko_breche", "position": [-34, 68], "rayon": 6, "dit": "kame", "texte": "On rebâtira ce pan de mur. Ou on y mettra une porte.", "si": "chapitre14.fini"}
+  ]
+}

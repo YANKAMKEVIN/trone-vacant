@@ -50,6 +50,10 @@ et sa cascade, terrasses aux ruches, gorge, Chemin des pèlerins, Kossa sur pilo
 corps. **Bug corrigé dans cinq régions** : un habitant posé à côté d'un déclencheur « parler » apparaissait deux fois (deux Bintou) ; test `test_region_doubles.gd`.
 **Chapitres 11 et 12, Gué des Deux Rives et camp de l'Aube** (branche `claude/region-gue`, 24/12) : `--depart=chapitre11_region` et `chapitre12_region`, deux bots. Un anneau royal
 brisé, une moitié sur chaque rive ; quand la clé est entière, un arc de lumière le referme au-dessus du gué (idée [D], à juger par Kevin). Les bannières du camp se lèvent comme avant.
+**Chapitres 12 à 14, Ekondo la capitale** (branche `claude/region-capitale`, 24/12) : `--depart=capitale_region`, `chapitre12_capitale`, `chapitre13_region`, `chapitre14_region`,
+`chapitre14_palais_region`, cinq bots. D'après l'image cible `DA_CAPITALE` (**proposition pas encore validée : à juger par Kevin**) : rempart de latérite, marché, roues d'eau, grand
+escalier, palais sous l'anneau des rois. La science des rois dort sous Essomba et se rallume à l'aube, après le duel [D]. Le prologue et les intérieurs du palais ne changent pas.
+**Toutes les régions du royaume ont maintenant leur version continue**, chacune derrière son drapeau.
 **Tomber sans retour** : [RegionRescue] ramène au dernier chemin ; valait déjà pour la gorge des Hautes Terres, où l'on restait bloqué.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.

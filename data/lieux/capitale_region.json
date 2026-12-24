@@ -1,0 +1,13676 @@
+{
+ "_doc": "Région continue d'Ekondo, la capitale (tools/region/capitale.py) : sept lieux des chapitres 12 à 14 en un seul morceau. Le fleuve est à zéro. Valeurs [D].",
+ "id": "capitale_region",
+ "nom": "Ekondo",
+ "contexte": "La capitale",
+ "plein_air": true,
+ "climat": {
+  "region": "capitale",
+  "lieu": "plaine_du_siege",
+  "moment": "jour",
+  "chapitre": 14,
+  "etalonnage": {
+   "matin": {
+    "ciel_energie": 0.8,
+    "energie": 1.8,
+    "elevation": 15,
+    "azimut": 100,
+    "soleil": "#FFCF9C",
+    "ambiance": "#8E8CA8",
+    "brouillard": {
+     "densite": 0.0034,
+     "couleur": "#E0C8BC"
+    },
+    "contraste": 1.08,
+    "saturation": 1.1,
+    "brume_altitude": 1.0,
+    "brume_basse": 0.08,
+    "contre_jour": {
+     "couleur": "#9CAEE8",
+     "energie": 0.32
+    },
+    "meteo_visuelle": [
+     "poussiere_doree"
+    ]
+   },
+   "jour": {
+    "ciel_energie": 0.6,
+    "energie": 1.65,
+    "elevation": 50,
+    "azimut": 206,
+    "soleil": "#FFF0D2",
+    "ambiance": "#94929C",
+    "brouillard": {
+     "densite": 0.0032,
+     "couleur": "#D0CCCC"
+    },
+    "contraste": 1.1,
+    "saturation": 1.14,
+    "brume_altitude": 0.4,
+    "brume_basse": 0.04,
+    "contre_jour": {
+     "couleur": "#94B0DC",
+     "energie": 0.28
+    },
+    "meteo_visuelle": [
+     "poussiere_doree"
+    ]
+   },
+   "soir": {
+    "ciel_energie": 0.9,
+    "energie": 1.7,
+    "elevation": 11,
+    "azimut": 236,
+    "soleil": "#FF9A58",
+    "ambiance": "#80709C",
+    "brouillard": {
+     "densite": 0.0046,
+     "couleur": "#B07C94"
+    },
+    "contraste": 1.08,
+    "saturation": 1.0,
+    "brume_altitude": 0.4,
+    "brume_basse": 0.06,
+    "contre_jour": {
+     "couleur": "#8C90F0",
+     "energie": 0.44
+    }
+   },
+   "nuit": {
+    "energie": 1.05,
+    "elevation": 42,
+    "azimut": 196,
+    "soleil": "#98B4F0",
+    "ambiance": "#54689C",
+    "brouillard": {
+     "densite": 0.0044,
+     "couleur": "#1E2848"
+    },
+    "brume_altitude": 0.4,
+    "brume_basse": 0.05,
+    "exposition": 1.18,
+    "contre_jour": {
+     "couleur": "#FFB468",
+     "energie": 0.3
+    }
+   }
+  }
+ },
+ "lointain": {
+  "origine": [
+   0,
+   0
+  ],
+  "altitude": -4,
+  "cap_deg": 0,
+  "reperes": false
+ },
+ "size": {
+  "width": 300,
+  "depth": 300,
+  "height": 90.0
+ },
+ "spawn": {
+  "position": [
+   0,
+   3,
+   138
+  ],
+  "yaw": 0.0
+ },
+ "palette": {
+  "stone": "b8a080",
+  "floor": "9a8460",
+  "gold": "d4a54a",
+  "turquoise": "2fb3a6",
+  "herbe_pied": "6a6040",
+  "herbe_pointe": "c8b070"
+ },
+ "surfaces": {
+  "terre": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "b49670"
+  },
+  "pierre_seche": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
+   "tile_m": 1.6,
+   "roughness": 0.95,
+   "tint": "bfae90"
+  },
+  "chaume": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg",
+   "tile_m": 1.8,
+   "roughness": 1.0,
+   "tint": "c8b080"
+  },
+  "bois": {
+   "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+   "tile_m": 1.2,
+   "roughness": 0.9,
+   "tint": "a08a6a"
+  },
+  "roche": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "b8a080"
+  },
+  "floor": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_sable.jpg",
+   "tile_m": 2.5,
+   "roughness": 0.95,
+   "tint": "a89070"
+  },
+  "stone": {
+   "albedo": "res://assets/decor/prologue/textures/portes_falaise.jpg",
+   "tile_m": 4.0,
+   "roughness": 0.9,
+   "tint": "c0aa88"
+  },
+  "lit": {
+   "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+   "tile_m": 2.4,
+   "roughness": 0.95,
+   "tint": "8a7458"
+  }
+ },
+ "region": "capitale_region",
+ "sol": "res://assets/decor/capitale/textures/capitale_sol.png",
+ "matieres": {
+  "herbe": "res://assets/decor/hautes_terres/textures/herbe_altitude.jpg",
+  "laterite": "res://assets/decor/hautes_terres/textures/terre_grise.jpg",
+  "strates": "res://assets/decor/lacs/textures/berge_argile.jpg",
+  "herbe_teinte": "ccd098",
+  "terre_teinte": "e2b894",
+  "roche_teinte": "d89c80"
+ },
+ "herbes": {
+  "pied": "3a4a20",
+  "pointe": "c8b464",
+  "verte": "7a9840"
+ },
+ "nappes": [
+  {
+   "id": "fleuve",
+   "centre": [
+    84,
+    0
+   ],
+   "taille": [
+    130,
+    300
+   ],
+   "y": 0,
+   "yaw_deg": 0,
+   "opacite": 0.84,
+   "couleur": "7a94a4",
+   "fond": "243a4a"
+  }
+ ],
+ "ruisseaux": [
+  {
+   "id": "canal",
+   "points": [
+    [
+     -40,
+     -25,
+     4.3
+    ],
+    [
+     -26,
+     -25,
+     4.3
+    ],
+    [
+     -10,
+     -25,
+     4.25
+    ],
+    [
+     -3,
+     -22.4,
+     3.9
+    ],
+    [
+     3,
+     -22.4,
+     3.9
+    ],
+    [
+     10,
+     -25,
+     4.25
+    ],
+    [
+     26,
+     -25,
+     4.2
+    ],
+    [
+     40,
+     -25,
+     4.0
+    ]
+   ],
+   "largeur": 3.2,
+   "vitesse": 1.4,
+   "ecume": 0.4,
+   "couleur": "6fc0c4",
+   "fond": "1c4c5c"
+  }
+ ],
+ "cascades": [
+  {
+   "id": "chute_o",
+   "haut": [
+    -17,
+    13.4,
+    -30.4
+   ],
+   "largeur": 2.6,
+   "hauteur": 9.4,
+   "yaw_deg": 0,
+   "couleur": "b8dade",
+   "bruine": 14
+  },
+  {
+   "id": "chute_e",
+   "haut": [
+    17,
+    13.4,
+    -30.4
+   ],
+   "largeur": 2.6,
+   "hauteur": 9.4,
+   "yaw_deg": 0,
+   "couleur": "b8dade",
+   "bruine": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "foyer",
+   "model": "res://assets/decor/chapitre1/foyer_pierre.glb",
+   "position": [
+    7,
+    0,
+    124
+   ],
+   "yaw_deg": 0,
+   "height": 0.5,
+   "collider": "box"
+  }
+ ],
+ "trouvailles": [
+  {
+   "id": "plaine",
+   "position": [
+    27,
+    118
+   ],
+   "cauris": 45
+  },
+  {
+   "id": "tranchee",
+   "position": [
+    -31,
+    82
+   ],
+   "objet": "baume",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "faubourg",
+   "position": [
+    -121,
+    77.6
+   ],
+   "cauris": 50
+  },
+  {
+   "id": "poterne",
+   "position": [
+    -117,
+    40
+   ],
+   "objet": "remede",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "marche",
+   "position": [
+    11,
+    26
+   ],
+   "cauris": 40
+  },
+  {
+   "id": "ruelle",
+   "position": [
+    -76,
+    13
+   ],
+   "objet": "tonique",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "sud",
+   "position": [
+    51,
+    20
+   ],
+   "cauris": 55
+  },
+  {
+   "id": "toits",
+   "position": [
+    -44.4,
+    -71.6
+   ],
+   "cauris": 60
+  },
+  {
+   "id": "escalier",
+   "position": [
+    8.6,
+    -57
+   ],
+   "objet": "baume",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "cour",
+   "position": [
+    -16.6,
+    -84
+   ],
+   "cauris": 70
+  },
+  {
+   "id": "jardin",
+   "position": [
+    65,
+    -112
+   ],
+   "objet": "remede",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "quai",
+   "position": [
+    84,
+    -118
+   ],
+   "cauris": 60
+  },
+  {
+   "id": "port",
+   "position": [
+    104,
+    -76
+   ],
+   "cauris": 45
+  },
+  {
+   "id": "tour",
+   "position": [
+    84,
+    -11.6
+   ],
+   "objet": "sel_de_reveil",
+   "modele": "res://assets/decor/prologue/jarre.glb",
+   "hauteur": 0.6,
+   "yaw_deg": 20
+  },
+  {
+   "id": "ouest",
+   "position": [
+    -62,
+    27
+   ],
+   "cauris": 35
+  }
+ ],
+ "batisses": [
+  {
+   "id": "rempart_0_0",
+   "type": "rempart",
+   "position": [
+    -86.67,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    15.07,
+    15.07,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_0_1",
+   "type": "rempart",
+   "position": [
+    -72.0,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    15.07,
+    15.07,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_0_2",
+   "type": "rempart",
+   "position": [
+    -57.33,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    15.07,
+    15.07,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_1_0",
+   "type": "rempart",
+   "position": [
+    -27.65,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    13.1,
+    13.1,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_1_1",
+   "type": "rempart",
+   "position": [
+    -14.95,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    13.1,
+    13.1,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_2_0",
+   "type": "rempart",
+   "position": [
+    16.54,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    16.28,
+    16.28,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_2_1",
+   "type": "rempart",
+   "position": [
+    32.42,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    16.28,
+    16.28,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_2_2",
+   "type": "rempart",
+   "position": [
+    48.3,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    16.28,
+    16.28,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_2_3",
+   "type": "rempart",
+   "position": [
+    64.18,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    16.28,
+    16.28,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_2_4",
+   "type": "rempart",
+   "position": [
+    80.06,
+    4.0,
+    46.0
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    16.28,
+    16.28,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_3_0",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    39.33
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    13.73,
+    13.73,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_3_1",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    26.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    13.73,
+    13.73,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_3_2",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    12.67
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    13.73,
+    13.73,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_4_0",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    -22.4
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    17.2,
+    17.2,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_4_1",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    -39.2
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    17.2,
+    17.2,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_4_2",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    -56.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    17.2,
+    17.2,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_4_3",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    -72.8
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    17.2,
+    17.2,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_4_4",
+   "type": "rempart",
+   "position": [
+    -94.0,
+    4.0,
+    -89.6
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    17.2,
+    17.2,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_5_0",
+   "type": "rempart",
+   "position": [
+    88.0,
+    4.0,
+    37.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    18.4,
+    18.4,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_5_1",
+   "type": "rempart",
+   "position": [
+    88.0,
+    4.0,
+    19.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    18.4,
+    18.4,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "rempart_5_2",
+   "type": "rempart",
+   "position": [
+    88.0,
+    4.0,
+    1.0
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    18.4,
+    18.4,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_0",
+   "type": "tour_rempart",
+   "position": [
+    -94,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_1",
+   "type": "tour_rempart",
+   "position": [
+    -52,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_2",
+   "type": "tour_rempart",
+   "position": [
+    -32,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_3",
+   "type": "tour_rempart",
+   "position": [
+    28,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_4",
+   "type": "tour_rempart",
+   "position": [
+    58,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_5",
+   "type": "tour_rempart",
+   "position": [
+    88,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_6",
+   "type": "tour_rempart",
+   "position": [
+    -94,
+    4.0,
+    8
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_7",
+   "type": "tour_rempart",
+   "position": [
+    -94,
+    4.0,
+    -16
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_8",
+   "type": "tour_rempart",
+   "position": [
+    -94,
+    4.0,
+    -56
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_9",
+   "type": "tour_rempart",
+   "position": [
+    -94,
+    4.0,
+    -98
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "tour_10",
+   "type": "tour_rempart",
+   "position": [
+    88,
+    4.0,
+    14
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "porte_sud",
+   "type": "porte_ekondo",
+   "position": [
+    0,
+    4.0,
+    46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    17.0,
+    17.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "palais",
+   "type": "palais_ekondo",
+   "position": [
+    0,
+    15.0,
+    -103
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    46.8,
+    46.8,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "anneau",
+   "type": "anneau_ekondo",
+   "position": [
+    0,
+    50.0,
+    -96
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    63.4,
+    63.4,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "volee_0",
+   "type": "volee_royale",
+   "position": [
+    0,
+    5.0,
+    -29
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    12.0,
+    12.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "volee_1",
+   "type": "volee_royale",
+   "position": [
+    0,
+    7.4,
+    -35
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    12.0,
+    12.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "volee_2",
+   "type": "volee_royale",
+   "position": [
+    0,
+    9.8,
+    -41
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    12.0,
+    12.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "volee_3",
+   "type": "volee_royale",
+   "position": [
+    0,
+    12.2,
+    -47
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    12.0,
+    12.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "roue_o",
+   "type": "grande_roue",
+   "position": [
+    -17,
+    3.2,
+    -25
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    9.4,
+    9.4,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "roue_e",
+   "type": "grande_roue",
+   "position": [
+    17,
+    3.2,
+    -25
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    9.4,
+    9.4,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "suspendu_0",
+   "type": "jardin_suspendu",
+   "position": [
+    -13,
+    0.0,
+    -36
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_1",
+   "type": "jardin_suspendu",
+   "position": [
+    13,
+    0.0,
+    -36
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_2",
+   "type": "jardin_suspendu",
+   "position": [
+    -13,
+    0.0,
+    -46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_3",
+   "type": "jardin_suspendu",
+   "position": [
+    13,
+    0.0,
+    -46
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_4",
+   "type": "jardin_suspendu",
+   "position": [
+    -22,
+    0.0,
+    -52
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_5",
+   "type": "jardin_suspendu",
+   "position": [
+    22,
+    0.0,
+    -52
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_6",
+   "type": "jardin_suspendu",
+   "position": [
+    -20,
+    0.0,
+    -36
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_7",
+   "type": "jardin_suspendu",
+   "position": [
+    20,
+    0.0,
+    -36
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_8",
+   "type": "jardin_suspendu",
+   "position": [
+    -9,
+    0.0,
+    -22.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "suspendu_9",
+   "type": "jardin_suspendu",
+   "position": [
+    9,
+    0.0,
+    -22.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "vasque_0",
+   "type": "vasque_feu",
+   "position": [
+    -11,
+    0.0,
+    -66
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.3,
+    2.3,
+    1
+   ]
+  },
+  {
+   "id": "vasque_1",
+   "type": "vasque_feu",
+   "position": [
+    11,
+    0.0,
+    -66
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.3,
+    2.3,
+    1
+   ]
+  },
+  {
+   "id": "vasque_2",
+   "type": "vasque_feu",
+   "position": [
+    -8,
+    0.0,
+    -92
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.3,
+    2.3,
+    1
+   ]
+  },
+  {
+   "id": "vasque_3",
+   "type": "vasque_feu",
+   "position": [
+    8,
+    0.0,
+    -92
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    2.3,
+    2.3,
+    1
+   ]
+  },
+  {
+   "id": "tambour_0",
+   "type": "grand_tambour",
+   "position": [
+    -16.4,
+    0.0,
+    -70.4
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    2.4,
+    2.4,
+    1
+   ]
+  },
+  {
+   "id": "tambour_1",
+   "type": "grand_tambour",
+   "position": [
+    -16.6,
+    0.0,
+    -81.4
+   ],
+   "yaw_deg": 110,
+   "taille": [
+    2.4,
+    2.4,
+    1
+   ]
+  },
+  {
+   "id": "tambour_2",
+   "type": "grand_tambour",
+   "position": [
+    16.4,
+    0.0,
+    -70.4
+   ],
+   "yaw_deg": -80,
+   "taille": [
+    2.4,
+    2.4,
+    1
+   ]
+  },
+  {
+   "id": "tambour_3",
+   "type": "grand_tambour",
+   "position": [
+    16.6,
+    0.0,
+    -81
+   ],
+   "yaw_deg": -110,
+   "taille": [
+    2.4,
+    2.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_0",
+   "type": "banniere_palais",
+   "position": [
+    -14,
+    0.0,
+    -86
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_1",
+   "type": "banniere_palais",
+   "position": [
+    14,
+    0.0,
+    -86
+   ],
+   "yaw_deg": -40,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_2",
+   "type": "banniere_palais",
+   "position": [
+    -7.4,
+    0.0,
+    -57
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_3",
+   "type": "banniere_palais",
+   "position": [
+    7.4,
+    0.0,
+    -57
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_4",
+   "type": "banniere_palais",
+   "position": [
+    -6,
+    0.0,
+    39
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_5",
+   "type": "banniere_palais",
+   "position": [
+    6,
+    0.0,
+    39
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_6",
+   "type": "banniere_palais",
+   "position": [
+    -6,
+    0.0,
+    31
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "banniere_7",
+   "type": "banniere_palais",
+   "position": [
+    6,
+    0.0,
+    31
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    1.4,
+    1.4,
+    1
+   ]
+  },
+  {
+   "id": "dallage_cour",
+   "type": "dallage_monts",
+   "position": [
+    0,
+    0.0,
+    -76
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    30.0,
+    30.0,
+    1
+   ]
+  },
+  {
+   "id": "etal_0",
+   "type": "etal_ekondo",
+   "position": [
+    -14.6,
+    0.0,
+    19.4
+   ],
+   "yaw_deg": 50,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_1",
+   "type": "etal_ekondo",
+   "position": [
+    -15,
+    0.0,
+    6
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_2",
+   "type": "etal_ekondo",
+   "position": [
+    -13,
+    0.0,
+    -2
+   ],
+   "yaw_deg": 120,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_3",
+   "type": "etal_ekondo",
+   "position": [
+    13,
+    0.0,
+    14
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_4",
+   "type": "etal_ekondo",
+   "position": [
+    15,
+    0.0,
+    6
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_5",
+   "type": "etal_ekondo",
+   "position": [
+    13,
+    0.0,
+    -2
+   ],
+   "yaw_deg": -120,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_6",
+   "type": "etal_ekondo",
+   "position": [
+    -9,
+    0.0,
+    21
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "etal_7",
+   "type": "etal_ekondo",
+   "position": [
+    9,
+    0.0,
+    21
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "dallage_marche",
+   "type": "dallage_monts",
+   "position": [
+    0,
+    0.0,
+    7
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    22.0,
+    22.0,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_0",
+   "type": "monolithe",
+   "position": [
+    -34,
+    0.0,
+    -30
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    4.2,
+    4.2,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_1",
+   "type": "monolithe",
+   "position": [
+    36,
+    0.0,
+    -34
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    4.7,
+    4.7,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_2",
+   "type": "monolithe",
+   "position": [
+    -74,
+    0.0,
+    -30
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    5.2,
+    5.2,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_3",
+   "type": "monolithe",
+   "position": [
+    72,
+    0.0,
+    -52
+   ],
+   "yaw_deg": -60,
+   "taille": [
+    4.2,
+    4.2,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_4",
+   "type": "monolithe",
+   "position": [
+    -28,
+    0.0,
+    -110
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    4.7,
+    4.7,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_5",
+   "type": "monolithe",
+   "position": [
+    30,
+    0.0,
+    -112
+   ],
+   "yaw_deg": -40,
+   "taille": [
+    5.2,
+    5.2,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_6",
+   "type": "monolithe",
+   "position": [
+    -120,
+    0.0,
+    112
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    4.2,
+    4.2,
+    1
+   ]
+  },
+  {
+   "id": "monolithe_7",
+   "type": "monolithe",
+   "position": [
+    60,
+    0.0,
+    88
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    4.7,
+    4.7,
+    1
+   ]
+  },
+  {
+   "id": "arche_0",
+   "type": "arche_rois",
+   "position": [
+    -28,
+    0.0,
+    3.4
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    9.0,
+    9.0,
+    1
+   ]
+  },
+  {
+   "id": "arche_1",
+   "type": "arche_rois",
+   "position": [
+    30,
+    0.0,
+    3
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    9.0,
+    9.0,
+    1
+   ]
+  },
+  {
+   "id": "arche_2",
+   "type": "arche_rois",
+   "position": [
+    30.6,
+    0.0,
+    -84.4
+   ],
+   "yaw_deg": 100,
+   "taille": [
+    9.0,
+    9.0,
+    1
+   ]
+  },
+  {
+   "id": "arche_3",
+   "type": "arche_rois",
+   "position": [
+    -34,
+    0.0,
+    -76
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    9.0,
+    9.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_0",
+   "type": "parapet_ekondo",
+   "position": [
+    -62,
+    0.0,
+    -49.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_1",
+   "type": "parapet_ekondo",
+   "position": [
+    -46,
+    0.0,
+    -49.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_2",
+   "type": "parapet_ekondo",
+   "position": [
+    -62,
+    0.0,
+    -74.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_3",
+   "type": "parapet_ekondo",
+   "position": [
+    -46,
+    0.0,
+    -74.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_4",
+   "type": "parapet_ekondo",
+   "position": [
+    -66.4,
+    0.0,
+    -70
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_5",
+   "type": "parapet_ekondo",
+   "position": [
+    -66.4,
+    0.0,
+    -62
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_6",
+   "type": "parapet_ekondo",
+   "position": [
+    -66.4,
+    0.0,
+    -54
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_7",
+   "type": "parapet_ekondo",
+   "position": [
+    -41.6,
+    0.0,
+    -70
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_8",
+   "type": "parapet_ekondo",
+   "position": [
+    -41.6,
+    0.0,
+    -62
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "toit_9",
+   "type": "parapet_ekondo",
+   "position": [
+    -41.6,
+    0.0,
+    -54
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "jarre_o",
+   "type": "jarres_monts",
+   "position": [
+    -63.4,
+    0.0,
+    -61.8
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    2.2,
+    2.2,
+    1
+   ]
+  },
+  {
+   "id": "jarre_e",
+   "type": "jarres_monts",
+   "position": [
+    -44.6,
+    0.0,
+    -68.8
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    2.2,
+    2.2,
+    1
+   ]
+  },
+  {
+   "id": "toit_maison",
+   "type": "maison_arcades",
+   "position": [
+    -54,
+    0.0,
+    -86.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "porte_fleuve",
+   "type": "arche_rois",
+   "position": [
+    56,
+    0.0,
+    -117.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    9.0,
+    9.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_0",
+   "type": "parapet_ekondo",
+   "position": [
+    47.4,
+    0.0,
+    -117.2
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_1",
+   "type": "parapet_ekondo",
+   "position": [
+    64.6,
+    0.0,
+    -117.2
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_2",
+   "type": "parapet_ekondo",
+   "position": [
+    43.4,
+    0.0,
+    -112
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_3",
+   "type": "parapet_ekondo",
+   "position": [
+    43.4,
+    0.0,
+    -104
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_4",
+   "type": "parapet_ekondo",
+   "position": [
+    68.6,
+    0.0,
+    -112
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_5",
+   "type": "parapet_ekondo",
+   "position": [
+    68.6,
+    0.0,
+    -104
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "clos_6",
+   "type": "parapet_ekondo",
+   "position": [
+    68.6,
+    0.0,
+    -96
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "manguier_0",
+   "type": "frangipanier",
+   "position": [
+    48.6,
+    0.0,
+    -111.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "manguier_1",
+   "type": "frangipanier",
+   "position": [
+    63.2,
+    0.0,
+    -98.6
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "manguier_2",
+   "type": "frangipanier",
+   "position": [
+    48,
+    0.0,
+    -99
+   ],
+   "yaw_deg": 120,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "manguier_3",
+   "type": "frangipanier",
+   "position": [
+    64,
+    0.0,
+    -112
+   ],
+   "yaw_deg": 180,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "jardin_o",
+   "type": "jardin_suspendu",
+   "position": [
+    46.4,
+    0.0,
+    -105.4
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "jardin_e",
+   "type": "jardin_suspendu",
+   "position": [
+    65.8,
+    0.0,
+    -105
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    6.3,
+    6.3,
+    1
+   ]
+  },
+  {
+   "id": "chaine",
+   "type": "tour_chaine",
+   "position": [
+    105,
+    0.0,
+    -26
+   ],
+   "yaw_deg": -90,
+   "taille": [
+    9.0,
+    9.0,
+    1
+   ]
+  },
+  {
+   "id": "quai_0",
+   "type": "parapet_ekondo",
+   "position": [
+    82.6,
+    0.0,
+    -31.4
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "quai_1",
+   "type": "parapet_ekondo",
+   "position": [
+    103.4,
+    0.0,
+    -16
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "quai_2",
+   "type": "parapet_ekondo",
+   "position": [
+    84,
+    0.0,
+    -8.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "quai_3",
+   "type": "parapet_ekondo",
+   "position": [
+    96,
+    0.0,
+    -8.6
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    8.0,
+    8.0,
+    1
+   ]
+  },
+  {
+   "id": "port_jarres_0",
+   "type": "jarres_fleuve",
+   "position": [
+    83,
+    0.0,
+    -11.4
+   ],
+   "yaw_deg": 30,
+   "taille": [
+    2.6,
+    2.6,
+    1
+   ]
+  },
+  {
+   "id": "port_jarres_1",
+   "type": "jarres_fleuve",
+   "position": [
+    100.6,
+    0.0,
+    -11.2
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    2.6,
+    2.6,
+    1
+   ]
+  },
+  {
+   "id": "port_filets",
+   "type": "sechoir_filets",
+   "position": [
+    82.4,
+    0.0,
+    -26.4
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    4.4,
+    4.4,
+    1
+   ]
+  },
+  {
+   "id": "port_charrette",
+   "type": "charrette",
+   "position": [
+    95,
+    0.0,
+    -11
+   ],
+   "yaw_deg": 160,
+   "taille": [
+    3.4,
+    3.4,
+    1
+   ]
+  },
+  {
+   "id": "pirogue_0",
+   "type": "pirogue_roseaux",
+   "position": [
+    104,
+    0.02,
+    -98
+   ],
+   "yaw_deg": 60,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "pirogue_1",
+   "type": "pirogue_roseaux",
+   "position": [
+    110,
+    0.02,
+    -82
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "pirogue_2",
+   "type": "pirogue_roseaux",
+   "position": [
+    108.6,
+    0.02,
+    -64
+   ],
+   "yaw_deg": 100,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "pirogue_3",
+   "type": "pirogue_roseaux",
+   "position": [
+    84,
+    0.02,
+    -126
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "pirogue_4",
+   "type": "pirogue_roseaux",
+   "position": [
+    70,
+    0.02,
+    -130
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "pirogue_5",
+   "type": "pirogue_roseaux",
+   "position": [
+    113,
+    0.02,
+    -40
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
+   "id": "cuves_0",
+   "type": "cuves_teinture",
+   "position": [
+    -118,
+    0.0,
+    74
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    5.6,
+    5.6,
+    1
+   ]
+  },
+  {
+   "id": "cuves_1",
+   "type": "cuves_teinture",
+   "position": [
+    -108,
+    0.0,
+    92
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    5.6,
+    5.6,
+    1
+   ]
+  },
+  {
+   "id": "cuves_2",
+   "type": "cuves_teinture",
+   "position": [
+    -99,
+    0.0,
+    71.6
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    5.6,
+    5.6,
+    1
+   ]
+  },
+  {
+   "id": "etendoir_0",
+   "type": "etendoir",
+   "position": [
+    -122,
+    0.0,
+    84
+   ],
+   "yaw_deg": 80,
+   "taille": [
+    9.6,
+    9.6,
+    1
+   ]
+  },
+  {
+   "id": "etendoir_1",
+   "type": "etendoir",
+   "position": [
+    -101,
+    0.0,
+    63.6
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    9.6,
+    9.6,
+    1
+   ]
+  },
+  {
+   "id": "etendoir_2",
+   "type": "etendoir",
+   "position": [
+    -114,
+    0.0,
+    97.6
+   ],
+   "yaw_deg": -20,
+   "taille": [
+    9.6,
+    9.6,
+    1
+   ]
+  },
+  {
+   "id": "etendoir_3",
+   "type": "etendoir",
+   "position": [
+    -92,
+    0.0,
+    95
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    9.6,
+    9.6,
+    1
+   ]
+  },
+  {
+   "id": "faubourg_0",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -126,
+    0.0,
+    68
+   ],
+   "yaw_deg": 56.3,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "faubourg_1",
+   "type": "maison_ekondo",
+   "position": [
+    -128,
+    0.0,
+    94
+   ],
+   "yaw_deg": 125.0,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "faubourg_2",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -104,
+    0.0,
+    104
+   ],
+   "yaw_deg": -170.5,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "faubourg_3",
+   "type": "maison_ekondo",
+   "position": [
+    -84,
+    0.0,
+    72
+   ],
+   "yaw_deg": -71.6,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "faubourg_4",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -121,
+    0.0,
+    57
+   ],
+   "yaw_deg": 29.5,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "tente_o",
+   "type": "toile_aube",
+   "position": [
+    -14,
+    0.0,
+    122
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    4.6,
+    4.6,
+    1
+   ]
+  },
+  {
+   "id": "tente_e",
+   "type": "toile_aube",
+   "position": [
+    15,
+    0.0,
+    121
+   ],
+   "yaw_deg": -10,
+   "taille": [
+    4.6,
+    4.6,
+    1
+   ]
+  },
+  {
+   "id": "tente_conseil",
+   "type": "tente_conseil",
+   "position": [
+    24,
+    0.0,
+    108
+   ],
+   "yaw_deg": -70,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "chariot",
+   "type": "charrette",
+   "position": [
+    -13,
+    0.0,
+    92
+   ],
+   "yaw_deg": 40,
+   "taille": [
+    3.6,
+    3.6,
+    1
+   ]
+  },
+  {
+   "id": "chariot_1",
+   "type": "charrette",
+   "position": [
+    17,
+    0.0,
+    84
+   ],
+   "yaw_deg": 200,
+   "taille": [
+    3.6,
+    3.6,
+    1
+   ]
+  },
+  {
+   "id": "palissade_0",
+   "type": "palissade_lance",
+   "position": [
+    -22,
+    0.0,
+    70
+   ],
+   "yaw_deg": 10,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ]
+  },
+  {
+   "id": "palissade_1",
+   "type": "palissade_lance",
+   "position": [
+    -14,
+    0.0,
+    66
+   ],
+   "yaw_deg": -6,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ]
+  },
+  {
+   "id": "palissade_2",
+   "type": "palissade_lance",
+   "position": [
+    15,
+    0.0,
+    67
+   ],
+   "yaw_deg": 8,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ]
+  },
+  {
+   "id": "palissade_3",
+   "type": "palissade_lance",
+   "position": [
+    24,
+    0.0,
+    72
+   ],
+   "yaw_deg": -12,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ]
+  },
+  {
+   "id": "palissade_4",
+   "type": "palissade_lance",
+   "position": [
+    -34,
+    0.0,
+    76
+   ],
+   "yaw_deg": 20,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ]
+  },
+  {
+   "id": "palissade_5",
+   "type": "palissade_lance",
+   "position": [
+    38,
+    0.0,
+    78
+   ],
+   "yaw_deg": -10,
+   "taille": [
+    6.0,
+    6.0,
+    1
+   ]
+  },
+  {
+   "id": "eboulis_0",
+   "type": "rocher_monts",
+   "position": [
+    -48.6,
+    0.0,
+    47
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    3.6,
+    3.6,
+    1
+   ]
+  },
+  {
+   "id": "eboulis_1",
+   "type": "rocher_monts",
+   "position": [
+    -35.2,
+    0.0,
+    45
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    3.8,
+    3.8,
+    1
+   ]
+  },
+  {
+   "id": "eboulis_2",
+   "type": "rocher_monts",
+   "position": [
+    -47.6,
+    0.0,
+    42
+   ],
+   "yaw_deg": 140,
+   "taille": [
+    2.6,
+    2.6,
+    1
+   ]
+  },
+  {
+   "id": "eboulis_3",
+   "type": "rocher_monts",
+   "position": [
+    -36,
+    0.0,
+    51
+   ],
+   "yaw_deg": 210,
+   "taille": [
+    2.4,
+    2.4,
+    1
+   ]
+  },
+  {
+   "id": "maison_0",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -79.29,
+    0.0,
+    -43.99
+   ],
+   "yaw_deg": 72.1,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_1",
+   "type": "maison_ekondo_claire",
+   "position": [
+    12.35,
+    0.0,
+    38.35
+   ],
+   "yaw_deg": 147.7,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_2",
+   "type": "maison_arcades",
+   "position": [
+    -84.72,
+    0.0,
+    23.93
+   ],
+   "yaw_deg": 112.8,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_3",
+   "type": "maison_ekondo",
+   "position": [
+    57.21,
+    0.0,
+    7.35
+   ],
+   "yaw_deg": -162.8,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_4",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -33.01,
+    0.0,
+    -57.84
+   ],
+   "yaw_deg": -91.0,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_5",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -48.34,
+    0.0,
+    -21.95
+   ],
+   "yaw_deg": -55.7,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_6",
+   "type": "maison_arcades",
+   "position": [
+    -82.69,
+    0.0,
+    -18.67
+   ],
+   "yaw_deg": -1.3,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_7",
+   "type": "maison_ekondo",
+   "position": [
+    40.1,
+    0.0,
+    -15.55
+   ],
+   "yaw_deg": 30.9,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_8",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -35.2,
+    0.0,
+    -8.84
+   ],
+   "yaw_deg": -17.6,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_9",
+   "type": "maison_ekondo_claire",
+   "position": [
+    60.11,
+    0.0,
+    29.84
+   ],
+   "yaw_deg": -111.1,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_10",
+   "type": "maison_arcades",
+   "position": [
+    27.96,
+    0.0,
+    16.65
+   ],
+   "yaw_deg": 179.8,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_11",
+   "type": "maison_ekondo",
+   "position": [
+    -77.05,
+    0.0,
+    32.7
+   ],
+   "yaw_deg": 146.6,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_12",
+   "type": "maison_ekondo_haute",
+   "position": [
+    30.39,
+    0.0,
+    -56.07
+   ],
+   "yaw_deg": -121.2,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_13",
+   "type": "maison_ekondo_claire",
+   "position": [
+    64.18,
+    0.0,
+    -34.86
+   ],
+   "yaw_deg": 61.0,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_14",
+   "type": "maison_arcades",
+   "position": [
+    65.44,
+    0.0,
+    19.66
+   ],
+   "yaw_deg": -95.2,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_15",
+   "type": "maison_ekondo",
+   "position": [
+    75.16,
+    0.0,
+    0.84
+   ],
+   "yaw_deg": -154.5,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_16",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -20.74,
+    0.0,
+    -6.68
+   ],
+   "yaw_deg": -1.7,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_17",
+   "type": "maison_ekondo_claire",
+   "position": [
+    62.42,
+    0.0,
+    -23.2
+   ],
+   "yaw_deg": 28.7,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_18",
+   "type": "maison_arcades",
+   "position": [
+    49.28,
+    0.0,
+    -25.25
+   ],
+   "yaw_deg": 14.5,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_19",
+   "type": "maison_ekondo",
+   "position": [
+    -76.13,
+    0.0,
+    -60.83
+   ],
+   "yaw_deg": 91.0,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_20",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -52.46,
+    0.0,
+    6.6
+   ],
+   "yaw_deg": 152.3,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_21",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -12.84,
+    0.0,
+    30.2
+   ],
+   "yaw_deg": 91.0,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_22",
+   "type": "maison_arcades",
+   "position": [
+    -43.27,
+    0.0,
+    -40.96
+   ],
+   "yaw_deg": -154.8,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_23",
+   "type": "maison_ekondo",
+   "position": [
+    -38.49,
+    0.0,
+    20.49
+   ],
+   "yaw_deg": 52.0,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_24",
+   "type": "maison_ekondo_haute",
+   "position": [
+    74.58,
+    0.0,
+    12.07
+   ],
+   "yaw_deg": -154.5,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_25",
+   "type": "maison_ekondo_claire",
+   "position": [
+    19.8,
+    0.0,
+    -10.81
+   ],
+   "yaw_deg": -44.9,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_26",
+   "type": "maison_arcades",
+   "position": [
+    -29.5,
+    0.0,
+    -19.78
+   ],
+   "yaw_deg": -14.8,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_27",
+   "type": "maison_ekondo",
+   "position": [
+    -84.75,
+    0.0,
+    11.52
+   ],
+   "yaw_deg": 87.7,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_28",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -29.58,
+    0.0,
+    -39.8
+   ],
+   "yaw_deg": -134.5,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_29",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -25.1,
+    0.0,
+    29.82
+   ],
+   "yaw_deg": -139.9,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_30",
+   "type": "maison_arcades",
+   "position": [
+    -60.27,
+    0.0,
+    -31.27
+   ],
+   "yaw_deg": -88.2,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_31",
+   "type": "maison_ekondo",
+   "position": [
+    -58.0,
+    0.0,
+    38.79
+   ],
+   "yaw_deg": 88.7,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_32",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -61.71,
+    0.0,
+    12.61
+   ],
+   "yaw_deg": -2.0,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_33",
+   "type": "maison_ekondo_claire",
+   "position": [
+    52.74,
+    0.0,
+    38.97
+   ],
+   "yaw_deg": -135.6,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_34",
+   "type": "maison_arcades",
+   "position": [
+    -48.97,
+    0.0,
+    -11.11
+   ],
+   "yaw_deg": -44.5,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_35",
+   "type": "maison_ekondo",
+   "position": [
+    75.77,
+    0.0,
+    -35.51
+   ],
+   "yaw_deg": 47.6,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_36",
+   "type": "maison_ekondo_haute",
+   "position": [
+    40.61,
+    0.0,
+    36.79
+   ],
+   "yaw_deg": -148.1,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_37",
+   "type": "maison_ekondo_claire",
+   "position": [
+    28.37,
+    0.0,
+    -4.8
+   ],
+   "yaw_deg": -3.7,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_38",
+   "type": "maison_arcades",
+   "position": [
+    54.07,
+    0.0,
+    -13.31
+   ],
+   "yaw_deg": 28.8,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_39",
+   "type": "maison_ekondo",
+   "position": [
+    27.01,
+    0.0,
+    -19.36
+   ],
+   "yaw_deg": -0.0,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_40",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -81.52,
+    0.0,
+    -33.09
+   ],
+   "yaw_deg": 89.5,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_41",
+   "type": "maison_ekondo_claire",
+   "position": [
+    -86.99,
+    0.0,
+    36.61
+   ],
+   "yaw_deg": 134.3,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_42",
+   "type": "maison_arcades",
+   "position": [
+    -78.11,
+    0.0,
+    3.36
+   ],
+   "yaw_deg": 179.0,
+   "taille": [
+    9.2,
+    9.2,
+    1
+   ]
+  },
+  {
+   "id": "maison_43",
+   "type": "maison_ekondo",
+   "position": [
+    75.54,
+    0.0,
+    -58.94
+   ],
+   "yaw_deg": 75.2,
+   "taille": [
+    6.8,
+    6.8,
+    1
+   ]
+  },
+  {
+   "id": "maison_44",
+   "type": "maison_ekondo_haute",
+   "position": [
+    -66.0,
+    0.0,
+    31.95
+   ],
+   "yaw_deg": 180.0,
+   "taille": [
+    7.6,
+    7.6,
+    1
+   ]
+  },
+  {
+   "id": "maison_45",
+   "type": "maison_ekondo_claire",
+   "position": [
+    49.33,
+    0.0,
+    28.2
+   ],
+   "yaw_deg": -134.1,
+   "taille": [
+    6.2,
+    6.2,
+    1
+   ]
+  },
+  {
+   "id": "lampe_avenue_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    3.6,
+    0.0,
+    29.21
+   ],
+   "yaw_deg": -180.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_avenue_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    -3.6,
+    0.0,
+    14.05
+   ],
+   "yaw_deg": -0.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_avenue_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    3.6,
+    0.0,
+    -1.41
+   ],
+   "yaw_deg": -180.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_avenue_4",
+   "type": "lanterne_ekondo",
+   "position": [
+    -3.6,
+    0.0,
+    -16.62
+   ],
+   "yaw_deg": -0.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_ouest_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    -30.63,
+    0.0,
+    0.59
+   ],
+   "yaw_deg": -94.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_ouest_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    -46.33,
+    0.0,
+    1.93
+   ],
+   "yaw_deg": 71.4,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_ouest_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    -60.29,
+    0.0,
+    -6.25
+   ],
+   "yaw_deg": -95.2,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_ouest_5",
+   "type": "lanterne_ekondo",
+   "position": [
+    -90.73,
+    0.0,
+    -6.8
+   ],
+   "yaw_deg": -90.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_est_0",
+   "type": "lanterne_ekondo",
+   "position": [
+    15.67,
+    0.0,
+    0.7
+   ],
+   "yaw_deg": -86.2,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_est_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    44.5,
+    0.0,
+    -4.11
+   ],
+   "yaw_deg": -68.5,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_est_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    60.94,
+    0.0,
+    -4.92
+   ],
+   "yaw_deg": 113.8,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_est_4",
+   "type": "lanterne_ekondo",
+   "position": [
+    72.91,
+    0.0,
+    -16.27
+   ],
+   "yaw_deg": -67.3,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_nord_0",
+   "type": "lanterne_ekondo",
+   "position": [
+    -37.34,
+    0.0,
+    10.9
+   ],
+   "yaw_deg": 139.5,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_nord_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    -52.5,
+    0.0,
+    17.08
+   ],
+   "yaw_deg": -58.7,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_nord_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    -66.94,
+    0.0,
+    24.26
+   ],
+   "yaw_deg": 77.6,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_nord_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    -69.42,
+    0.0,
+    11.82
+   ],
+   "yaw_deg": 168.7,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_sud_0",
+   "type": "lanterne_ekondo",
+   "position": [
+    45.21,
+    0.0,
+    6.39
+   ],
+   "yaw_deg": -143.7,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_sud_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    42.0,
+    0.0,
+    21.04
+   ],
+   "yaw_deg": -24.4,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_sud_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    33.06,
+    0.0,
+    33.69
+   ],
+   "yaw_deg": 102.9,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_rue_sud_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    18.27,
+    0.0,
+    27.42
+   ],
+   "yaw_deg": -117.9,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_toits_0",
+   "type": "lanterne_ekondo",
+   "position": [
+    -57.84,
+    0.0,
+    -5.8
+   ],
+   "yaw_deg": 46.8,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_toits_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    -63.86,
+    0.0,
+    -20.98
+   ],
+   "yaw_deg": -146.6,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_toits_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    -72.9,
+    0.0,
+    -34.09
+   ],
+   "yaw_deg": -4.7,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_toits_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    -61.34,
+    0.0,
+    -43.57
+   ],
+   "yaw_deg": 113.1,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_jardins_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    45.31,
+    0.0,
+    -93.21
+   ],
+   "yaw_deg": -72.2,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    65.1,
+    0.0,
+    -122.9
+   ],
+   "yaw_deg": 85.9,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    80.79,
+    0.0,
+    -120.9
+   ],
+   "yaw_deg": -128.4,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    88.25,
+    0.0,
+    -106.15
+   ],
+   "yaw_deg": 35.2,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_4",
+   "type": "lanterne_ekondo",
+   "position": [
+    99.55,
+    0.0,
+    -94.71
+   ],
+   "yaw_deg": -160.5,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_5",
+   "type": "lanterne_ekondo",
+   "position": [
+    98.08,
+    0.0,
+    -78.79
+   ],
+   "yaw_deg": 5.9,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_6",
+   "type": "lanterne_ekondo",
+   "position": [
+    103.4,
+    0.0,
+    -63.73
+   ],
+   "yaw_deg": 176.4,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_7",
+   "type": "lanterne_ekondo",
+   "position": [
+    96.11,
+    0.0,
+    -49.07
+   ],
+   "yaw_deg": -12.0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_quai_8",
+   "type": "lanterne_ekondo",
+   "position": [
+    96.51,
+    0.0,
+    -33.65
+   ],
+   "yaw_deg": 162.5,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_poterne_0",
+   "type": "lanterne_ekondo",
+   "position": [
+    -112.21,
+    0.0,
+    64.79
+   ],
+   "yaw_deg": 14.3,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_poterne_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    -109.65,
+    0.0,
+    49.18
+   ],
+   "yaw_deg": 179.6,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_poterne_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    -113.16,
+    0.0,
+    33.51
+   ],
+   "yaw_deg": -7.3,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_poterne_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    -106.3,
+    0.0,
+    18.66
+   ],
+   "yaw_deg": 170.9,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_poterne_4",
+   "type": "lanterne_ekondo",
+   "position": [
+    -105.77,
+    0.0,
+    2.9
+   ],
+   "yaw_deg": -36.8,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_0",
+   "type": "lanterne_ekondo",
+   "position": [
+    -11,
+    0.0,
+    17
+   ],
+   "yaw_deg": 0,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_1",
+   "type": "lanterne_ekondo",
+   "position": [
+    11,
+    0.0,
+    17
+   ],
+   "yaw_deg": 70,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_2",
+   "type": "lanterne_ekondo",
+   "position": [
+    -12,
+    0.0,
+    -7
+   ],
+   "yaw_deg": 140,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_3",
+   "type": "lanterne_ekondo",
+   "position": [
+    12,
+    0.0,
+    -7
+   ],
+   "yaw_deg": 210,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_4",
+   "type": "lanterne_ekondo",
+   "position": [
+    -6,
+    0.0,
+    -62
+   ],
+   "yaw_deg": 280,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_5",
+   "type": "lanterne_ekondo",
+   "position": [
+    6,
+    0.0,
+    -62
+   ],
+   "yaw_deg": 350,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_6",
+   "type": "lanterne_ekondo",
+   "position": [
+    -16.4,
+    0.0,
+    -66
+   ],
+   "yaw_deg": 420,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_7",
+   "type": "lanterne_ekondo",
+   "position": [
+    16.4,
+    0.0,
+    -66
+   ],
+   "yaw_deg": 490,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_8",
+   "type": "lanterne_ekondo",
+   "position": [
+    47,
+    0.0,
+    -96
+   ],
+   "yaw_deg": 560,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_9",
+   "type": "lanterne_ekondo",
+   "position": [
+    65,
+    0.0,
+    -96
+   ],
+   "yaw_deg": 630,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_10",
+   "type": "lanterne_ekondo",
+   "position": [
+    84,
+    0.0,
+    -28
+   ],
+   "yaw_deg": 700,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_11",
+   "type": "lanterne_ekondo",
+   "position": [
+    84,
+    0.0,
+    -10
+   ],
+   "yaw_deg": 770,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_12",
+   "type": "lanterne_ekondo",
+   "position": [
+    -100,
+    0.0,
+    88
+   ],
+   "yaw_deg": 840,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_13",
+   "type": "lanterne_ekondo",
+   "position": [
+    -98,
+    0.0,
+    76
+   ],
+   "yaw_deg": 910,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_14",
+   "type": "lanterne_ekondo",
+   "position": [
+    -112,
+    0.0,
+    70
+   ],
+   "yaw_deg": 980,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_15",
+   "type": "lanterne_ekondo",
+   "position": [
+    -64,
+    0.0,
+    -52
+   ],
+   "yaw_deg": 1050,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  },
+  {
+   "id": "lampe_place_16",
+   "type": "lanterne_ekondo",
+   "position": [
+    -44,
+    0.0,
+    -52
+   ],
+   "yaw_deg": 1120,
+   "taille": [
+    0.6,
+    0.6,
+    1
+   ]
+  }
+ ],
+ "semis_region": [
+  {
+   "piece": "palmier_royal",
+   "portee": 26,
+   "points": [
+    [
+     -114.0,
+     -6.1,
+     67,
+     0.87
+    ],
+    [
+     33.9,
+     -13.8,
+     48,
+     1.05
+    ],
+    [
+     -37.0,
+     -27.9,
+     258,
+     0.99
+    ],
+    [
+     -99.3,
+     -19.1,
+     159,
+     1.2
+    ],
+    [
+     40.0,
+     -118.3,
+     67,
+     1.03
+    ],
+    [
+     96.2,
+     -0.8,
+     164,
+     1.24
+    ],
+    [
+     -68.6,
+     41.7,
+     168,
+     1.12
+    ],
+    [
+     -47.8,
+     -87.3,
+     282,
+     1.2
+    ],
+    [
+     -56.1,
+     10.1,
+     18,
+     0.89
+    ],
+    [
+     83.5,
+     -97.7,
+     95,
+     0.88
+    ],
+    [
+     38.4,
+     23.8,
+     153,
+     0.93
+    ],
+    [
+     -70.4,
+     -70.7,
+     321,
+     0.95
+    ],
+    [
+     -47.5,
+     21.9,
+     150,
+     0.79
+    ],
+    [
+     -25.1,
+     -9.0,
+     149,
+     0.93
+    ],
+    [
+     5.7,
+     -10.8,
+     326,
+     1.11
+    ],
+    [
+     -104.8,
+     -0.7,
+     323,
+     1.25
+    ],
+    [
+     -32.3,
+     -3.7,
+     53,
+     0.76
+    ],
+    [
+     15.0,
+     -54.0,
+     172,
+     0.8
+    ],
+    [
+     19.6,
+     23.5,
+     237,
+     1.05
+    ],
+    [
+     -107.6,
+     -6.9,
+     251,
+     0.82
+    ],
+    [
+     -89.4,
+     42.6,
+     241,
+     1.11
+    ],
+    [
+     34.0,
+     19.5,
+     242,
+     1.0
+    ],
+    [
+     16.9,
+     -43.7,
+     229,
+     1.02
+    ],
+    [
+     -125.0,
+     -16.0,
+     132,
+     0.83
+    ],
+    [
+     -16.7,
+     -86.6,
+     250,
+     0.99
+    ],
+    [
+     -81.2,
+     -11.9,
+     28,
+     0.81
+    ],
+    [
+     95.5,
+     36.4,
+     13,
+     0.95
+    ],
+    [
+     26.6,
+     40.0,
+     148,
+     0.89
+    ],
+    [
+     54.1,
+     -49.1,
+     231,
+     1.03
+    ],
+    [
+     -62.2,
+     -121.4,
+     55,
+     0.92
+    ],
+    [
+     59.9,
+     -0.6,
+     41,
+     0.93
+    ],
+    [
+     49.6,
+     -73.9,
+     32,
+     1.12
+    ],
+    [
+     -117.3,
+     5.0,
+     286,
+     0.78
+    ],
+    [
+     -15.3,
+     -122.5,
+     297,
+     0.78
+    ],
+    [
+     66.6,
+     -4.0,
+     119,
+     0.77
+    ],
+    [
+     40.7,
+     18.8,
+     116,
+     0.98
+    ],
+    [
+     14.6,
+     -22.5,
+     55,
+     0.83
+    ],
+    [
+     40.6,
+     -110.3,
+     249,
+     1.16
+    ],
+    [
+     31.1,
+     -102.8,
+     144,
+     0.88
+    ],
+    [
+     13.2,
+     -9.7,
+     12,
+     1.02
+    ],
+    [
+     37.1,
+     -113.5,
+     278,
+     0.91
+    ],
+    [
+     18.1,
+     -90.0,
+     353,
+     0.98
+    ],
+    [
+     88.3,
+     -34.1,
+     93,
+     1.02
+    ],
+    [
+     33.8,
+     40.2,
+     170,
+     1.07
+    ],
+    [
+     -127.5,
+     -77.0,
+     45,
+     0.86
+    ],
+    [
+     9.8,
+     -14.3,
+     327,
+     0.78
+    ],
+    [
+     -36.3,
+     -70.2,
+     11,
+     1.02
+    ],
+    [
+     41.8,
+     -59.9,
+     320,
+     0.85
+    ],
+    [
+     -31.0,
+     -89.8,
+     308,
+     0.96
+    ],
+    [
+     -4.7,
+     -15.1,
+     360,
+     0.95
+    ],
+    [
+     0.1,
+     -127.2,
+     223,
+     0.83
+    ],
+    [
+     13.0,
+     -28.2,
+     173,
+     1.11
+    ],
+    [
+     -76.7,
+     -25.6,
+     184,
+     0.82
+    ],
+    [
+     -15.1,
+     -19.6,
+     231,
+     0.85
+    ],
+    [
+     -50.3,
+     11.9,
+     213,
+     0.83
+    ],
+    [
+     87.4,
+     -84.0,
+     359,
+     0.99
+    ],
+    [
+     52.5,
+     1.0,
+     234,
+     0.83
+    ],
+    [
+     -83.7,
+     -57.7,
+     184,
+     1.0
+    ],
+    [
+     -55.5,
+     15.2,
+     256,
+     1.08
+    ],
+    [
+     54.1,
+     11.2,
+     161,
+     1.21
+    ],
+    [
+     -29.5,
+     34.6,
+     259,
+     1.09
+    ],
+    [
+     92.6,
+     -48.3,
+     165,
+     0.85
+    ],
+    [
+     -73.2,
+     29.8,
+     205,
+     0.8
+    ],
+    [
+     -72.0,
+     -51.5,
+     117,
+     1.14
+    ],
+    [
+     -55.9,
+     -38.0,
+     282,
+     1.08
+    ],
+    [
+     101.3,
+     8.6,
+     275,
+     0.99
+    ],
+    [
+     -33.3,
+     31.2,
+     181,
+     1.17
+    ],
+    [
+     48.7,
+     -55.8,
+     72,
+     0.84
+    ],
+    [
+     17.5,
+     51.0,
+     289,
+     1.01
+    ],
+    [
+     31.5,
+     -8.9,
+     104,
+     0.79
+    ]
+   ],
+   "loin": 90,
+   "case": 60
+  },
+  {
+   "piece": "jeune_arbre",
+   "portee": 24,
+   "points": [
+    [
+     100.4,
+     23.1,
+     42,
+     1.46
+    ],
+    [
+     31.7,
+     98.1,
+     282,
+     1.21
+    ],
+    [
+     -98.6,
+     38.0,
+     242,
+     1.6
+    ],
+    [
+     -100.2,
+     112.2,
+     78,
+     1.22
+    ],
+    [
+     -32.2,
+     123.5,
+     235,
+     1.35
+    ],
+    [
+     -63.8,
+     134.4,
+     240,
+     1.14
+    ],
+    [
+     -109.4,
+     -50.2,
+     312,
+     1.34
+    ],
+    [
+     -102.7,
+     15.2,
+     139,
+     1.01
+    ],
+    [
+     86.9,
+     -59.0,
+     269,
+     1.51
+    ],
+    [
+     13.0,
+     144.6,
+     78,
+     1.43
+    ],
+    [
+     71.5,
+     55.2,
+     116,
+     0.94
+    ],
+    [
+     -61.7,
+     104.4,
+     178,
+     0.96
+    ],
+    [
+     41.4,
+     142.0,
+     143,
+     1.44
+    ],
+    [
+     -96.9,
+     133.1,
+     266,
+     1.18
+    ],
+    [
+     -30.8,
+     106.9,
+     45,
+     1.38
+    ],
+    [
+     -62.1,
+     97.6,
+     313,
+     1.17
+    ],
+    [
+     -32.6,
+     85.5,
+     88,
+     1.18
+    ],
+    [
+     -133.0,
+     83.6,
+     82,
+     0.99
+    ],
+    [
+     17.9,
+     63.6,
+     109,
+     1.08
+    ],
+    [
+     -80.8,
+     93.3,
+     224,
+     1.0
+    ],
+    [
+     -80.4,
+     62.1,
+     126,
+     1.62
+    ],
+    [
+     -67.0,
+     79.2,
+     88,
+     1.57
+    ],
+    [
+     -49.8,
+     82.1,
+     332,
+     1.13
+    ],
+    [
+     -118.4,
+     14.0,
+     14,
+     1.67
+    ],
+    [
+     91.7,
+     123.7,
+     216,
+     0.95
+    ],
+    [
+     -56.2,
+     76.3,
+     302,
+     1.42
+    ],
+    [
+     -138.4,
+     -18.1,
+     261,
+     1.3
+    ],
+    [
+     -21.1,
+     52.9,
+     157,
+     1.19
+    ],
+    [
+     95.0,
+     49.2,
+     321,
+     1.22
+    ],
+    [
+     -42.7,
+     65.8,
+     158,
+     1.38
+    ],
+    [
+     96.2,
+     -73.3,
+     18,
+     1.03
+    ],
+    [
+     -124.3,
+     -123.5,
+     239,
+     1.02
+    ],
+    [
+     58.1,
+     63.5,
+     330,
+     1.29
+    ],
+    [
+     -50.6,
+     124.1,
+     25,
+     1.4
+    ],
+    [
+     -99.9,
+     -13.7,
+     243,
+     1.44
+    ],
+    [
+     -47.6,
+     58.4,
+     267,
+     1.31
+    ],
+    [
+     -97.6,
+     -81.9,
+     208,
+     1.37
+    ],
+    [
+     -19.4,
+     64.6,
+     195,
+     1.06
+    ],
+    [
+     16.3,
+     57.0,
+     16,
+     1.67
+    ],
+    [
+     21.3,
+     144.8,
+     123,
+     1.36
+    ],
+    [
+     -15.0,
+     53.0,
+     20,
+     1.53
+    ],
+    [
+     94.1,
+     131.7,
+     349,
+     1.06
+    ],
+    [
+     70.1,
+     104.0,
+     142,
+     1.06
+    ],
+    [
+     9.1,
+     131.9,
+     353,
+     1.24
+    ],
+    [
+     13.9,
+     115.1,
+     213,
+     1.3
+    ],
+    [
+     43.5,
+     113.7,
+     101,
+     1.16
+    ],
+    [
+     52.5,
+     76.1,
+     52,
+     1.1
+    ],
+    [
+     -85.4,
+     54.3,
+     202,
+     1.51
+    ],
+    [
+     -133.6,
+     58.0,
+     226,
+     0.91
+    ],
+    [
+     98.6,
+     94.6,
+     237,
+     0.99
+    ],
+    [
+     -120.5,
+     1.2,
+     199,
+     1.02
+    ],
+    [
+     -80.8,
+     108.2,
+     85,
+     1.22
+    ],
+    [
+     41.7,
+     87.3,
+     286,
+     1.14
+    ],
+    [
+     -58.8,
+     130.7,
+     280,
+     1.62
+    ],
+    [
+     39.0,
+     105.2,
+     148,
+     1.55
+    ],
+    [
+     58.1,
+     118.3,
+     46,
+     1.07
+    ],
+    [
+     -132.7,
+     35.4,
+     299,
+     1.6
+    ],
+    [
+     -27.8,
+     82.8,
+     289,
+     1.29
+    ],
+    [
+     -121.1,
+     41.0,
+     297,
+     1.49
+    ],
+    [
+     -133.8,
+     89.9,
+     315,
+     1.52
+    ],
+    [
+     -123.6,
+     -25.3,
+     270,
+     1.67
+    ],
+    [
+     -105.0,
+     -63.3,
+     195,
+     1.34
+    ],
+    [
+     -134.1,
+     120.6,
+     131,
+     1.59
+    ],
+    [
+     -105.3,
+     60.4,
+     276,
+     1.29
+    ],
+    [
+     -122.4,
+     102.7,
+     6,
+     1.23
+    ],
+    [
+     -69.3,
+     115.7,
+     159,
+     1.25
+    ],
+    [
+     -114.3,
+     -65.0,
+     37,
+     1.6
+    ],
+    [
+     -93.0,
+     -0.2,
+     167,
+     0.94
+    ],
+    [
+     -16.6,
+     86.1,
+     36,
+     1.64
+    ],
+    [
+     -35.7,
+     114.7,
+     121,
+     1.51
+    ],
+    [
+     86.5,
+     75.0,
+     237,
+     1.17
+    ],
+    [
+     -38.0,
+     99.9,
+     77,
+     1.3
+    ],
+    [
+     -56.8,
+     64.9,
+     205,
+     1.07
+    ],
+    [
+     -86.2,
+     90.9,
+     212,
+     1.32
+    ],
+    [
+     -135.2,
+     0.4,
+     281,
+     1.45
+    ],
+    [
+     66.9,
+     81.8,
+     131,
+     1.22
+    ],
+    [
+     37.5,
+     61.7,
+     87,
+     1.07
+    ],
+    [
+     -104.2,
+     33.5,
+     62,
+     1.52
+    ],
+    [
+     49.4,
+     96.1,
+     194,
+     1.21
+    ],
+    [
+     60.6,
+     82.7,
+     112,
+     1.52
+    ],
+    [
+     -99.3,
+     54.8,
+     122,
+     1.36
+    ],
+    [
+     35.0,
+     109.0,
+     344,
+     1.41
+    ],
+    [
+     -23.0,
+     125.1,
+     353,
+     0.98
+    ],
+    [
+     88.1,
+     120.3,
+     20,
+     1.27
+    ],
+    [
+     -131.9,
+     108.4,
+     65,
+     1.59
+    ],
+    [
+     -122.9,
+     20.3,
+     283,
+     0.93
+    ],
+    [
+     -133.1,
+     95.3,
+     186,
+     0.96
+    ],
+    [
+     -19.3,
+     129.1,
+     328,
+     1.3
+    ],
+    [
+     -49.2,
+     130.1,
+     280,
+     0.93
+    ],
+    [
+     95.6,
+     114.1,
+     275,
+     1.61
+    ],
+    [
+     -116.3,
+     -39.0,
+     173,
+     1.69
+    ],
+    [
+     -119.5,
+     -85.6,
+     130,
+     1.32
+    ],
+    [
+     -86.9,
+     96.1,
+     157,
+     1.54
+    ],
+    [
+     -97.2,
+     4.2,
+     40,
+     1.51
+    ],
+    [
+     -24.2,
+     114.2,
+     176,
+     1.12
+    ],
+    [
+     -129.5,
+     9.4,
+     352,
+     1.02
+    ],
+    [
+     -144.2,
+     34.4,
+     140,
+     1.65
+    ],
+    [
+     105.3,
+     -58.3,
+     297,
+     1.24
+    ],
+    [
+     -53.9,
+     128.1,
+     110,
+     1.21
+    ],
+    [
+     22.9,
+     85.8,
+     161,
+     0.94
+    ],
+    [
+     -83.3,
+     113.8,
+     268,
+     1.53
+    ],
+    [
+     31.3,
+     62.6,
+     355,
+     1.65
+    ],
+    [
+     -106.2,
+     -132.7,
+     333,
+     1.51
+    ],
+    [
+     57.3,
+     90.9,
+     253,
+     1.37
+    ],
+    [
+     -74.1,
+     57.9,
+     6,
+     1.3
+    ],
+    [
+     -110.6,
+     -32.3,
+     49,
+     1.18
+    ],
+    [
+     -79.2,
+     119.8,
+     174,
+     1.15
+    ],
+    [
+     -114.3,
+     -21.1,
+     83,
+     1.65
+    ],
+    [
+     94.2,
+     106.8,
+     259,
+     1.11
+    ],
+    [
+     28.2,
+     138.4,
+     96,
+     1.2
+    ]
+   ],
+   "loin": 90,
+   "case": 60
+  },
+  {
+   "piece": "buisson_fleuri",
+   "portee": 10,
+   "points": [
+    [
+     43.0,
+     -74.5,
+     53,
+     0.95
+    ],
+    [
+     39.4,
+     -49.3,
+     227,
+     1.11
+    ],
+    [
+     -13.5,
+     -54.7,
+     324,
+     1.22
+    ],
+    [
+     -64.1,
+     -20.1,
+     334,
+     1.04
+    ],
+    [
+     8.1,
+     -53.6,
+     99,
+     1.02
+    ],
+    [
+     -73.3,
+     -7.8,
+     66,
+     0.81
+    ],
+    [
+     -10.1,
+     -61.3,
+     197,
+     1.0
+    ],
+    [
+     -77.2,
+     10.4,
+     327,
+     1.09
+    ],
+    [
+     -79.3,
+     -9.9,
+     135,
+     0.79
+    ],
+    [
+     -14.6,
+     1.1,
+     314,
+     1.21
+    ],
+    [
+     93.0,
+     -71.6,
+     163,
+     1.15
+    ],
+    [
+     -102.6,
+     9.2,
+     50,
+     1.16
+    ],
+    [
+     90.9,
+     -115.8,
+     339,
+     0.95
+    ],
+    [
+     -4.5,
+     -114.0,
+     42,
+     0.69
+    ],
+    [
+     -94.5,
+     -9.7,
+     64,
+     0.87
+    ],
+    [
+     -12.7,
+     -5.0,
+     48,
+     0.7
+    ],
+    [
+     18.3,
+     41.3,
+     164,
+     1.02
+    ],
+    [
+     -11.7,
+     -62.7,
+     49,
+     0.85
+    ],
+    [
+     1.7,
+     -120.7,
+     195,
+     1.0
+    ],
+    [
+     -18.3,
+     41.5,
+     185,
+     0.68
+    ],
+    [
+     103.3,
+     -69.8,
+     312,
+     0.9
+    ],
+    [
+     -104.2,
+     -26.0,
+     261,
+     0.75
+    ],
+    [
+     4.6,
+     -26.0,
+     55,
+     1.0
+    ],
+    [
+     101.6,
+     -91.6,
+     29,
+     0.84
+    ],
+    [
+     79.6,
+     -20.0,
+     307,
+     1.22
+    ],
+    [
+     -30.1,
+     40.7,
+     246,
+     0.67
+    ],
+    [
+     -52.9,
+     42.1,
+     247,
+     1.22
+    ],
+    [
+     -72.3,
+     -39.0,
+     142,
+     0.65
+    ],
+    [
+     -10.4,
+     33.1,
+     354,
+     1.12
+    ],
+    [
+     36.4,
+     -97.4,
+     67,
+     1.1
+    ],
+    [
+     44.5,
+     -109.7,
+     342,
+     0.87
+    ],
+    [
+     12.5,
+     -90.8,
+     45,
+     1.09
+    ],
+    [
+     68.2,
+     -77.7,
+     40,
+     1.1
+    ],
+    [
+     -27.2,
+     11.1,
+     95,
+     1.3
+    ],
+    [
+     -48.5,
+     -74.0,
+     299,
+     1.2
+    ],
+    [
+     36.5,
+     9.4,
+     164,
+     0.83
+    ],
+    [
+     -61.2,
+     -42.9,
+     212,
+     0.78
+    ],
+    [
+     -125.9,
+     48.9,
+     333,
+     1.1
+    ],
+    [
+     30.7,
+     -127.0,
+     267,
+     0.73
+    ],
+    [
+     34.6,
+     -7.8,
+     190,
+     0.94
+    ],
+    [
+     92.1,
+     -61.6,
+     329,
+     1.0
+    ],
+    [
+     -81.0,
+     8.1,
+     175,
+     1.19
+    ],
+    [
+     -24.5,
+     -123.3,
+     93,
+     1.08
+    ],
+    [
+     16.0,
+     35.6,
+     21,
+     1.23
+    ],
+    [
+     43.9,
+     28.6,
+     77,
+     0.8
+    ],
+    [
+     59.7,
+     -1.5,
+     195,
+     0.96
+    ],
+    [
+     48.2,
+     -8.2,
+     89,
+     1.05
+    ],
+    [
+     4.5,
+     -24.4,
+     289,
+     0.91
+    ],
+    [
+     73.7,
+     -87.2,
+     98,
+     0.95
+    ],
+    [
+     -54.3,
+     17.5,
+     69,
+     0.61
+    ],
+    [
+     5.0,
+     -15.7,
+     69,
+     1.22
+    ],
+    [
+     -101.9,
+     -9.6,
+     271,
+     1.1
+    ],
+    [
+     39.8,
+     41.3,
+     242,
+     0.84
+    ],
+    [
+     -85.6,
+     -104.5,
+     186,
+     0.97
+    ],
+    [
+     -37.0,
+     -26.2,
+     273,
+     1.1
+    ],
+    [
+     -22.5,
+     6.1,
+     252,
+     1.25
+    ],
+    [
+     -71.2,
+     -97.9,
+     355,
+     0.83
+    ],
+    [
+     -17.9,
+     19.4,
+     360,
+     1.02
+    ],
+    [
+     -56.5,
+     -76.9,
+     284,
+     0.67
+    ],
+    [
+     -17.0,
+     -13.7,
+     109,
+     1.27
+    ],
+    [
+     -31.4,
+     -93.9,
+     240,
+     0.86
+    ],
+    [
+     87.6,
+     -101.9,
+     21,
+     0.87
+    ],
+    [
+     54.6,
+     -29.2,
+     280,
+     1.27
+    ],
+    [
+     -71.8,
+     -9.3,
+     31,
+     0.72
+    ],
+    [
+     -86.8,
+     -105.7,
+     358,
+     0.78
+    ],
+    [
+     -87.5,
+     -7.1,
+     40,
+     0.92
+    ],
+    [
+     70.6,
+     -6.7,
+     87,
+     1.0
+    ],
+    [
+     -43.9,
+     -48.3,
+     324,
+     1.12
+    ],
+    [
+     -15.9,
+     34.1,
+     130,
+     1.16
+    ],
+    [
+     -113.7,
+     -66.6,
+     116,
+     1.01
+    ],
+    [
+     -77.5,
+     -68.7,
+     116,
+     0.97
+    ],
+    [
+     -70.9,
+     -91.7,
+     5,
+     0.65
+    ],
+    [
+     33.8,
+     16.5,
+     335,
+     0.62
+    ],
+    [
+     97.0,
+     -77.3,
+     159,
+     1.15
+    ],
+    [
+     94.0,
+     -75.6,
+     44,
+     0.91
+    ],
+    [
+     -106.7,
+     49.5,
+     239,
+     0.95
+    ],
+    [
+     69.2,
+     -100.9,
+     253,
+     1.07
+    ],
+    [
+     36.4,
+     -67.5,
+     41,
+     0.61
+    ],
+    [
+     90.6,
+     -68.0,
+     317,
+     1.09
+    ],
+    [
+     -26.5,
+     -96.5,
+     336,
+     1.0
+    ],
+    [
+     -79.3,
+     -57.7,
+     198,
+     1.13
+    ],
+    [
+     74.1,
+     -28.5,
+     354,
+     1.18
+    ],
+    [
+     -74.5,
+     17.8,
+     211,
+     0.84
+    ],
+    [
+     73.1,
+     -40.5,
+     270,
+     1.28
+    ],
+    [
+     92.1,
+     -59.9,
+     33,
+     1.2
+    ],
+    [
+     -16.4,
+     -4.8,
+     76,
+     1.24
+    ],
+    [
+     15.4,
+     30.8,
+     297,
+     1.22
+    ],
+    [
+     52.2,
+     14.3,
+     123,
+     0.63
+    ],
+    [
+     89.3,
+     -92.9,
+     292,
+     1.16
+    ],
+    [
+     65.0,
+     36.6,
+     271,
+     0.73
+    ],
+    [
+     -60.6,
+     -41.8,
+     135,
+     0.96
+    ],
+    [
+     -111.2,
+     -26.8,
+     203,
+     1.06
+    ],
+    [
+     -9.0,
+     50.1,
+     136,
+     0.81
+    ],
+    [
+     43.5,
+     -100.1,
+     149,
+     0.91
+    ],
+    [
+     -120.0,
+     3.4,
+     126,
+     1.23
+    ],
+    [
+     71.2,
+     -8.0,
+     165,
+     0.93
+    ],
+    [
+     50.4,
+     -115.6,
+     359,
+     0.9
+    ],
+    [
+     -94.9,
+     -9.5,
+     115,
+     1.23
+    ],
+    [
+     -59.4,
+     -74.2,
+     213,
+     1.05
+    ],
+    [
+     16.8,
+     17.5,
+     19,
+     0.8
+    ],
+    [
+     -30.0,
+     -2.6,
+     246,
+     1.27
+    ],
+    [
+     -63.4,
+     -25.6,
+     269,
+     0.65
+    ],
+    [
+     -120.5,
+     20.7,
+     351,
+     0.92
+    ],
+    [
+     84.5,
+     0.4,
+     24,
+     1.12
+    ],
+    [
+     -14.3,
+     -90.6,
+     312,
+     1.02
+    ],
+    [
+     144.7,
+     -115.6,
+     199,
+     1.24
+    ],
+    [
+     -79.1,
+     -2.2,
+     178,
+     0.84
+    ],
+    [
+     -104.5,
+     -8.3,
+     113,
+     1.04
+    ],
+    [
+     87.4,
+     -94.9,
+     277,
+     0.78
+    ],
+    [
+     70.0,
+     -119.7,
+     176,
+     1.09
+    ],
+    [
+     -91.5,
+     3.1,
+     263,
+     0.66
+    ],
+    [
+     43.1,
+     -6.5,
+     43,
+     1.13
+    ],
+    [
+     -43.1,
+     6.9,
+     127,
+     0.94
+    ],
+    [
+     -49.3,
+     -50.0,
+     231,
+     0.67
+    ],
+    [
+     -73.3,
+     -54.0,
+     101,
+     0.61
+    ],
+    [
+     33.7,
+     -87.9,
+     147,
+     1.05
+    ],
+    [
+     3.2,
+     -117.0,
+     260,
+     0.67
+    ],
+    [
+     46.0,
+     -8.4,
+     51,
+     0.86
+    ],
+    [
+     -55.9,
+     -4.5,
+     217,
+     0.85
+    ],
+    [
+     -68.0,
+     -35.9,
+     107,
+     1.16
+    ],
+    [
+     15.8,
+     -119.7,
+     237,
+     0.68
+    ],
+    [
+     12.1,
+     -8.4,
+     165,
+     1.28
+    ],
+    [
+     -41.1,
+     -86.7,
+     207,
+     0.63
+    ],
+    [
+     8.0,
+     28.5,
+     227,
+     1.09
+    ],
+    [
+     137.0,
+     -118.3,
+     104,
+     1.08
+    ],
+    [
+     -97.3,
+     -10.5,
+     214,
+     0.66
+    ],
+    [
+     83.1,
+     6.0,
+     219,
+     0.88
+    ],
+    [
+     17.4,
+     33.4,
+     96,
+     1.21
+    ],
+    [
+     49.2,
+     4.7,
+     135,
+     1.07
+    ],
+    [
+     47.2,
+     -18.7,
+     247,
+     0.9
+    ],
+    [
+     -51.7,
+     -40.4,
+     5,
+     1.07
+    ],
+    [
+     -84.0,
+     -75.0,
+     241,
+     1.27
+    ],
+    [
+     36.1,
+     -58.7,
+     267,
+     0.87
+    ],
+    [
+     -74.3,
+     -56.9,
+     147,
+     1.07
+    ],
+    [
+     -103.2,
+     -25.9,
+     306,
+     0.85
+    ],
+    [
+     -110.8,
+     9.5,
+     129,
+     1.04
+    ],
+    [
+     20.0,
+     9.6,
+     251,
+     0.8
+    ],
+    [
+     -5.0,
+     -53.1,
+     265,
+     0.9
+    ],
+    [
+     -122.0,
+     -0.9,
+     237,
+     0.9
+    ],
+    [
+     -54.2,
+     22.6,
+     219,
+     1.02
+    ],
+    [
+     37.6,
+     -45.1,
+     108,
+     0.82
+    ],
+    [
+     -107.9,
+     -0.4,
+     245,
+     0.73
+    ],
+    [
+     30.9,
+     -116.9,
+     341,
+     1.22
+    ],
+    [
+     -66.9,
+     -66.5,
+     176,
+     0.72
+    ],
+    [
+     -70.1,
+     -84.9,
+     114,
+     0.82
+    ],
+    [
+     99.3,
+     -69.9,
+     165,
+     1.11
+    ],
+    [
+     33.0,
+     -10.5,
+     295,
+     0.76
+    ],
+    [
+     -12.3,
+     -7.0,
+     59,
+     1.03
+    ],
+    [
+     -25.9,
+     5.8,
+     190,
+     0.97
+    ],
+    [
+     -18.3,
+     -30.7,
+     62,
+     0.68
+    ],
+    [
+     3.6,
+     -21.9,
+     5,
+     0.74
+    ],
+    [
+     -60.5,
+     -43.6,
+     62,
+     1.24
+    ],
+    [
+     -34.6,
+     -78.6,
+     316,
+     0.85
+    ],
+    [
+     -65.4,
+     -97.7,
+     337,
+     0.74
+    ],
+    [
+     -3.8,
+     -35.0,
+     216,
+     0.94
+    ],
+    [
+     -24.7,
+     -32.9,
+     217,
+     1.15
+    ],
+    [
+     -59.2,
+     18.1,
+     284,
+     1.24
+    ],
+    [
+     35.4,
+     -21.9,
+     256,
+     0.97
+    ],
+    [
+     90.0,
+     -40.9,
+     135,
+     0.61
+    ],
+    [
+     -106.1,
+     47.6,
+     344,
+     0.87
+    ],
+    [
+     67.9,
+     -92.0,
+     227,
+     0.79
+    ],
+    [
+     32.2,
+     -79.6,
+     98,
+     1.15
+    ],
+    [
+     -86.3,
+     -6.6,
+     277,
+     1.29
+    ],
+    [
+     -66.5,
+     20.2,
+     314,
+     1.11
+    ],
+    [
+     13.9,
+     51.0,
+     149,
+     0.64
+    ],
+    [
+     104.9,
+     -4.7,
+     245,
+     0.76
+    ],
+    [
+     -27.2,
+     -28.1,
+     217,
+     0.94
+    ],
+    [
+     -8.6,
+     -118.7,
+     345,
+     0.66
+    ],
+    [
+     51.9,
+     -43.1,
+     236,
+     0.98
+    ],
+    [
+     97.6,
+     -30.9,
+     276,
+     1.22
+    ],
+    [
+     -65.5,
+     -75.2,
+     335,
+     1.06
+    ],
+    [
+     51.2,
+     5.9,
+     91,
+     1.26
+    ],
+    [
+     -47.0,
+     28.8,
+     239,
+     0.83
+    ],
+    [
+     43.8,
+     -108.7,
+     58,
+     1.26
+    ],
+    [
+     95.1,
+     -109.2,
+     95,
+     1.0
+    ],
+    [
+     -98.6,
+     -3.2,
+     33,
+     1.07
+    ],
+    [
+     -80.0,
+     19.2,
+     341,
+     0.79
+    ],
+    [
+     82.8,
+     -89.8,
+     262,
+     1.03
+    ],
+    [
+     -101.1,
+     -4.9,
+     31,
+     1.12
+    ],
+    [
+     -99.8,
+     45.4,
+     269,
+     1.11
+    ],
+    [
+     72.7,
+     -15.7,
+     185,
+     0.81
+    ],
+    [
+     49.4,
+     50.2,
+     172,
+     1.26
+    ],
+    [
+     -61.4,
+     -7.1,
+     350,
+     0.71
+    ],
+    [
+     51.8,
+     -55.2,
+     9,
+     0.61
+    ],
+    [
+     -33.9,
+     18.6,
+     76,
+     0.69
+    ],
+    [
+     8.2,
+     -60.3,
+     47,
+     1.15
+    ],
+    [
+     36.4,
+     -67.5,
+     197,
+     0.82
+    ],
+    [
+     -25.7,
+     -86.3,
+     325,
+     0.75
+    ],
+    [
+     33.8,
+     25.8,
+     338,
+     1.21
+    ],
+    [
+     26.6,
+     -71.2,
+     198,
+     0.75
+    ]
+   ],
+   "ombre": false,
+   "loin": 36,
+   "case": 24
+  },
+  {
+   "piece": "rocher_monts",
+   "portee": 22,
+   "points": [
+    [
+     43.4,
+     75.8,
+     20,
+     1.4
+    ],
+    [
+     22.5,
+     101.2,
+     280,
+     0.71
+    ],
+    [
+     -13.0,
+     59.4,
+     357,
+     0.85
+    ],
+    [
+     -109.0,
+     107.2,
+     214,
+     0.67
+    ],
+    [
+     59.8,
+     54.2,
+     78,
+     0.95
+    ],
+    [
+     6.8,
+     56.1,
+     243,
+     1.01
+    ],
+    [
+     31.7,
+     101.7,
+     185,
+     0.62
+    ],
+    [
+     -143.9,
+     95.2,
+     86,
+     1.32
+    ],
+    [
+     25.9,
+     57.4,
+     3,
+     0.95
+    ],
+    [
+     -102.5,
+     -47.6,
+     114,
+     1.03
+    ],
+    [
+     19.7,
+     138.6,
+     157,
+     1.49
+    ],
+    [
+     24.2,
+     79.4,
+     182,
+     0.57
+    ],
+    [
+     23.7,
+     62.5,
+     307,
+     1.26
+    ],
+    [
+     33.0,
+     116.4,
+     104,
+     0.81
+    ],
+    [
+     -84.4,
+     130.7,
+     191,
+     1.49
+    ],
+    [
+     -123.1,
+     -55.9,
+     87,
+     0.65
+    ],
+    [
+     -118.9,
+     107.8,
+     181,
+     1.21
+    ],
+    [
+     -91.1,
+     92.4,
+     210,
+     0.85
+    ],
+    [
+     63.5,
+     63.0,
+     249,
+     1.37
+    ],
+    [
+     27.1,
+     88.3,
+     177,
+     1.37
+    ],
+    [
+     -115.0,
+     -11.7,
+     347,
+     0.97
+    ],
+    [
+     -53.9,
+     133.4,
+     149,
+     1.07
+    ],
+    [
+     136.1,
+     2.4,
+     346,
+     1.5
+    ],
+    [
+     66.8,
+     76.3,
+     109,
+     1.1
+    ],
+    [
+     -138.0,
+     -24.6,
+     30,
+     0.75
+    ],
+    [
+     -116.8,
+     48.8,
+     246,
+     0.76
+    ],
+    [
+     -76.7,
+     65.6,
+     230,
+     1.29
+    ],
+    [
+     -10.8,
+     115.7,
+     172,
+     1.05
+    ],
+    [
+     78.5,
+     137.3,
+     106,
+     1.23
+    ],
+    [
+     -128.5,
+     84.7,
+     358,
+     1.3
+    ],
+    [
+     -25.2,
+     108.1,
+     182,
+     1.43
+    ],
+    [
+     -25.8,
+     64.9,
+     36,
+     0.83
+    ],
+    [
+     -18.6,
+     114.4,
+     295,
+     0.88
+    ],
+    [
+     -133.4,
+     74.3,
+     11,
+     1.15
+    ],
+    [
+     59.3,
+     107.3,
+     276,
+     1.44
+    ],
+    [
+     -106.5,
+     42.8,
+     227,
+     1.18
+    ],
+    [
+     -41.5,
+     108.4,
+     154,
+     1.11
+    ],
+    [
+     21.2,
+     97.2,
+     340,
+     0.8
+    ],
+    [
+     -111.4,
+     -67.9,
+     154,
+     0.77
+    ],
+    [
+     -141.3,
+     59.2,
+     125,
+     0.75
+    ],
+    [
+     -139.1,
+     131.2,
+     29,
+     0.61
+    ],
+    [
+     75.1,
+     115.8,
+     180,
+     0.52
+    ],
+    [
+     90.8,
+     -69.3,
+     293,
+     0.81
+    ],
+    [
+     -16.0,
+     135.4,
+     124,
+     1.28
+    ],
+    [
+     -69.5,
+     72.5,
+     6,
+     0.57
+    ],
+    [
+     68.4,
+     91.2,
+     152,
+     1.29
+    ],
+    [
+     -135.2,
+     103.4,
+     248,
+     0.77
+    ],
+    [
+     -108.9,
+     132.1,
+     283,
+     1.48
+    ],
+    [
+     29.5,
+     80.7,
+     63,
+     0.55
+    ],
+    [
+     -70.1,
+     98.9,
+     153,
+     1.4
+    ],
+    [
+     -45.6,
+     106.6,
+     203,
+     0.53
+    ],
+    [
+     -55.4,
+     51.1,
+     271,
+     1.18
+    ],
+    [
+     46.8,
+     88.8,
+     162,
+     0.79
+    ],
+    [
+     -35.1,
+     126.7,
+     270,
+     0.52
+    ],
+    [
+     16.5,
+     125.3,
+     35,
+     0.53
+    ],
+    [
+     16.2,
+     89.7,
+     324,
+     0.98
+    ],
+    [
+     -87.5,
+     136.4,
+     227,
+     1.29
+    ],
+    [
+     -43.6,
+     72.6,
+     57,
+     1.45
+    ],
+    [
+     108.0,
+     133.6,
+     131,
+     0.53
+    ],
+    [
+     -123.8,
+     -60.6,
+     259,
+     1.27
+    ],
+    [
+     101.0,
+     17.0,
+     2,
+     0.63
+    ],
+    [
+     -91.7,
+     56.9,
+     98,
+     1.49
+    ],
+    [
+     -121.5,
+     34.7,
+     108,
+     0.82
+    ],
+    [
+     -34.9,
+     88.5,
+     14,
+     0.83
+    ],
+    [
+     -7.6,
+     135.6,
+     108,
+     1.07
+    ],
+    [
+     88.0,
+     -92.3,
+     185,
+     1.0
+    ],
+    [
+     -120.6,
+     138.6,
+     213,
+     1.46
+    ],
+    [
+     33.5,
+     81.0,
+     295,
+     0.69
+    ],
+    [
+     -132.8,
+     39.2,
+     355,
+     0.75
+    ],
+    [
+     -110.3,
+     139.5,
+     329,
+     0.55
+    ],
+    [
+     82.0,
+     88.8,
+     133,
+     0.85
+    ],
+    [
+     -70.2,
+     142.5,
+     40,
+     0.52
+    ],
+    [
+     -74.1,
+     126.3,
+     29,
+     1.24
+    ],
+    [
+     -109.2,
+     -19.3,
+     45,
+     0.74
+    ],
+    [
+     -39.2,
+     82.6,
+     311,
+     0.66
+    ],
+    [
+     142.9,
+     -6.5,
+     122,
+     1.13
+    ],
+    [
+     -50.3,
+     66.2,
+     309,
+     0.99
+    ],
+    [
+     -140.1,
+     -9.0,
+     200,
+     1.47
+    ],
+    [
+     -122.3,
+     51.1,
+     351,
+     1.37
+    ],
+    [
+     -127.9,
+     41.3,
+     287,
+     0.56
+    ],
+    [
+     89.3,
+     -76.3,
+     176,
+     0.8
+    ],
+    [
+     -130.7,
+     99.2,
+     123,
+     1.11
+    ],
+    [
+     -53.5,
+     101.3,
+     93,
+     0.69
+    ],
+    [
+     -27.7,
+     87.3,
+     121,
+     0.9
+    ],
+    [
+     -8.0,
+     144.7,
+     282,
+     0.86
+    ],
+    [
+     -104.3,
+     -52.1,
+     123,
+     0.65
+    ],
+    [
+     128.3,
+     -126.6,
+     51,
+     1.21
+    ],
+    [
+     100.3,
+     109.3,
+     305,
+     0.92
+    ],
+    [
+     -143.5,
+     5.4,
+     247,
+     1.0
+    ],
+    [
+     -42.3,
+     104.0,
+     9,
+     0.65
+    ]
+   ],
+   "loin": 60,
+   "case": 60
+  },
+  {
+   "piece": "fougere",
+   "portee": 8,
+   "points": [
+    [
+     -77.9,
+     -22.9,
+     142,
+     0.61
+    ],
+    [
+     49.4,
+     -81.8,
+     261,
+     0.94
+    ],
+    [
+     -67.7,
+     -81.5,
+     340,
+     0.92
+    ],
+    [
+     -18.5,
+     -11.1,
+     52,
+     0.69
+    ],
+    [
+     -34.9,
+     102.1,
+     217,
+     1.15
+    ],
+    [
+     -27.8,
+     90.9,
+     174,
+     1.14
+    ],
+    [
+     43.8,
+     -4.6,
+     213,
+     0.88
+    ],
+    [
+     75.6,
+     25.7,
+     174,
+     0.79
+    ],
+    [
+     -73.1,
+     105.3,
+     297,
+     1.13
+    ],
+    [
+     33.7,
+     -115.0,
+     50,
+     0.64
+    ],
+    [
+     -29.6,
+     14.1,
+     115,
+     0.94
+    ],
+    [
+     -88.9,
+     69.3,
+     151,
+     0.87
+    ],
+    [
+     -63.8,
+     -88.2,
+     297,
+     0.98
+    ],
+    [
+     -21.5,
+     125.6,
+     165,
+     0.7
+    ],
+    [
+     -38.8,
+     75.7,
+     38,
+     1.2
+    ],
+    [
+     -19.5,
+     -55.5,
+     72,
+     0.86
+    ],
+    [
+     43.5,
+     -72.6,
+     126,
+     1.08
+    ],
+    [
+     -134.7,
+     77.0,
+     312,
+     1.03
+    ],
+    [
+     15.0,
+     -136.5,
+     114,
+     1.0
+    ],
+    [
+     -30.6,
+     78.4,
+     312,
+     0.89
+    ],
+    [
+     -41.2,
+     78.1,
+     13,
+     0.76
+    ],
+    [
+     74.9,
+     -106.5,
+     348,
+     0.84
+    ],
+    [
+     -93.0,
+     56.4,
+     23,
+     0.73
+    ],
+    [
+     -40.7,
+     -114.1,
+     31,
+     1.04
+    ],
+    [
+     13.2,
+     109.5,
+     320,
+     1.09
+    ],
+    [
+     25.5,
+     -61.3,
+     68,
+     1.12
+    ],
+    [
+     -87.9,
+     80.8,
+     76,
+     0.73
+    ],
+    [
+     -63.0,
+     -71.7,
+     225,
+     0.98
+    ],
+    [
+     -7.9,
+     53.0,
+     345,
+     0.79
+    ],
+    [
+     -60.7,
+     -0.6,
+     14,
+     1.0
+    ],
+    [
+     -11.5,
+     116.7,
+     348,
+     1.05
+    ],
+    [
+     -4.5,
+     -27.1,
+     73,
+     0.76
+    ],
+    [
+     3.2,
+     122.5,
+     327,
+     0.82
+    ],
+    [
+     68.6,
+     -99.9,
+     348,
+     1.0
+    ],
+    [
+     60.0,
+     -10.4,
+     229,
+     0.65
+    ],
+    [
+     -41.1,
+     62.8,
+     271,
+     1.09
+    ],
+    [
+     -27.1,
+     -68.8,
+     202,
+     1.17
+    ],
+    [
+     -77.2,
+     -8.0,
+     78,
+     1.16
+    ],
+    [
+     -129.4,
+     107.1,
+     0,
+     0.9
+    ],
+    [
+     -83.8,
+     -8.3,
+     221,
+     0.84
+    ],
+    [
+     -108.0,
+     101.0,
+     234,
+     1.12
+    ],
+    [
+     12.6,
+     132.9,
+     63,
+     0.99
+    ],
+    [
+     23.7,
+     7.3,
+     235,
+     0.78
+    ],
+    [
+     -55.8,
+     86.0,
+     130,
+     0.92
+    ],
+    [
+     -52.6,
+     123.2,
+     11,
+     0.96
+    ],
+    [
+     -13.9,
+     22.8,
+     150,
+     0.76
+    ],
+    [
+     -13.0,
+     71.4,
+     251,
+     1.09
+    ],
+    [
+     -126.9,
+     88.3,
+     83,
+     0.79
+    ],
+    [
+     -27.0,
+     -81.2,
+     155,
+     0.66
+    ],
+    [
+     -106.9,
+     63.7,
+     342,
+     1.05
+    ],
+    [
+     -117.4,
+     61.9,
+     187,
+     1.15
+    ],
+    [
+     -12.7,
+     70.7,
+     344,
+     0.74
+    ],
+    [
+     44.1,
+     28.8,
+     293,
+     1.18
+    ],
+    [
+     85.5,
+     -102.6,
+     349,
+     1.05
+    ],
+    [
+     -66.8,
+     -14.4,
+     84,
+     0.86
+    ],
+    [
+     9.5,
+     78.0,
+     326,
+     0.96
+    ],
+    [
+     19.4,
+     -91.7,
+     324,
+     0.95
+    ],
+    [
+     -37.6,
+     -91.9,
+     145,
+     0.61
+    ],
+    [
+     -21.2,
+     108.8,
+     287,
+     0.83
+    ],
+    [
+     23.0,
+     -12.9,
+     83,
+     1.0
+    ],
+    [
+     -57.7,
+     -40.7,
+     37,
+     0.63
+    ],
+    [
+     -22.7,
+     -32.1,
+     206,
+     0.9
+    ],
+    [
+     21.1,
+     -56.9,
+     29,
+     0.63
+    ],
+    [
+     75.0,
+     -123.5,
+     100,
+     1.13
+    ],
+    [
+     -72.3,
+     5.4,
+     223,
+     0.72
+    ],
+    [
+     -27.8,
+     60.9,
+     219,
+     0.65
+    ],
+    [
+     -21.9,
+     -56.5,
+     13,
+     1.04
+    ],
+    [
+     -13.4,
+     -32.0,
+     82,
+     0.63
+    ],
+    [
+     -62.9,
+     110.8,
+     231,
+     0.78
+    ],
+    [
+     -53.2,
+     141.7,
+     260,
+     1.05
+    ],
+    [
+     -34.0,
+     122.1,
+     140,
+     0.75
+    ],
+    [
+     16.3,
+     -65.0,
+     3,
+     0.97
+    ],
+    [
+     15.7,
+     80.0,
+     304,
+     1.16
+    ],
+    [
+     13.0,
+     -113.1,
+     293,
+     1.1
+    ],
+    [
+     -57.1,
+     9.2,
+     320,
+     1.14
+    ],
+    [
+     -56.2,
+     -10.7,
+     193,
+     0.9
+    ],
+    [
+     52.0,
+     -64.3,
+     204,
+     0.73
+    ],
+    [
+     -27.6,
+     -95.7,
+     75,
+     0.99
+    ],
+    [
+     65.8,
+     -74.1,
+     49,
+     1.03
+    ],
+    [
+     67.2,
+     -92.4,
+     123,
+     0.65
+    ],
+    [
+     -45.4,
+     61.6,
+     324,
+     1.04
+    ],
+    [
+     61.9,
+     39.2,
+     192,
+     1.05
+    ],
+    [
+     74.2,
+     -119.3,
+     276,
+     0.93
+    ],
+    [
+     -39.8,
+     71.5,
+     318,
+     0.87
+    ],
+    [
+     -34.3,
+     101.9,
+     308,
+     0.97
+    ],
+    [
+     30.5,
+     84.4,
+     296,
+     0.77
+    ],
+    [
+     -47.4,
+     74.5,
+     81,
+     0.6
+    ],
+    [
+     -81.3,
+     -6.4,
+     321,
+     0.89
+    ],
+    [
+     46.6,
+     -46.4,
+     272,
+     1.1
+    ],
+    [
+     -84.8,
+     63.2,
+     281,
+     1.06
+    ],
+    [
+     -80.2,
+     -52.0,
+     13,
+     0.78
+    ],
+    [
+     -8.5,
+     41.7,
+     143,
+     1.0
+    ],
+    [
+     -107.2,
+     107.9,
+     156,
+     1.13
+    ],
+    [
+     48.4,
+     4.5,
+     115,
+     0.98
+    ],
+    [
+     -61.4,
+     96.9,
+     179,
+     0.81
+    ],
+    [
+     51.1,
+     -89.2,
+     79,
+     1.07
+    ],
+    [
+     -69.9,
+     91.5,
+     269,
+     0.98
+    ],
+    [
+     -11.5,
+     58.6,
+     199,
+     0.97
+    ],
+    [
+     17.9,
+     69.5,
+     49,
+     0.89
+    ],
+    [
+     19.5,
+     61.9,
+     300,
+     0.67
+    ],
+    [
+     -103.2,
+     98.7,
+     180,
+     0.82
+    ],
+    [
+     62.8,
+     2.4,
+     335,
+     1.0
+    ],
+    [
+     35.0,
+     -44.2,
+     21,
+     0.96
+    ],
+    [
+     -73.8,
+     8.1,
+     161,
+     0.91
+    ],
+    [
+     74.4,
+     -64.8,
+     63,
+     0.69
+    ],
+    [
+     -67.9,
+     99.8,
+     359,
+     1.19
+    ],
+    [
+     31.4,
+     -89.5,
+     293,
+     0.65
+    ],
+    [
+     -62.7,
+     -103.5,
+     53,
+     1.19
+    ],
+    [
+     -38.2,
+     24.8,
+     128,
+     0.85
+    ],
+    [
+     -71.9,
+     -2.1,
+     323,
+     0.91
+    ],
+    [
+     -39.2,
+     -100.5,
+     252,
+     1.15
+    ],
+    [
+     -71.7,
+     -13.5,
+     72,
+     0.94
+    ],
+    [
+     41.1,
+     -85.6,
+     48,
+     1.16
+    ],
+    [
+     -34.8,
+     -21.9,
+     191,
+     0.95
+    ],
+    [
+     -92.4,
+     -114.0,
+     232,
+     1.03
+    ],
+    [
+     41.2,
+     9.6,
+     90,
+     0.81
+    ],
+    [
+     56.6,
+     -124.2,
+     229,
+     0.99
+    ],
+    [
+     -7.8,
+     119.0,
+     205,
+     0.91
+    ],
+    [
+     -74.9,
+     -52.3,
+     208,
+     1.14
+    ],
+    [
+     23.0,
+     -27.4,
+     42,
+     1.15
+    ],
+    [
+     -25.7,
+     8.4,
+     318,
+     1.15
+    ],
+    [
+     -22.5,
+     -69.1,
+     218,
+     1.14
+    ],
+    [
+     16.4,
+     0.8,
+     73,
+     0.67
+    ],
+    [
+     70.1,
+     -15.6,
+     222,
+     0.99
+    ],
+    [
+     -4.7,
+     125.1,
+     111,
+     0.98
+    ],
+    [
+     -72.4,
+     113.8,
+     194,
+     0.79
+    ],
+    [
+     -79.6,
+     -49.8,
+     15,
+     0.66
+    ],
+    [
+     -16.7,
+     32.7,
+     168,
+     1.02
+    ],
+    [
+     -136.1,
+     81.0,
+     122,
+     0.94
+    ],
+    [
+     57.8,
+     -67.1,
+     77,
+     1.13
+    ],
+    [
+     -69.4,
+     -44.1,
+     90,
+     0.65
+    ],
+    [
+     -52.5,
+     93.5,
+     253,
+     0.72
+    ],
+    [
+     34.7,
+     103.9,
+     101,
+     0.82
+    ],
+    [
+     26.2,
+     4.6,
+     263,
+     0.75
+    ],
+    [
+     -73.2,
+     83.7,
+     135,
+     0.82
+    ],
+    [
+     -67.2,
+     86.1,
+     329,
+     0.63
+    ],
+    [
+     -69.3,
+     106.3,
+     196,
+     0.99
+    ],
+    [
+     26.1,
+     82.7,
+     138,
+     1.07
+    ],
+    [
+     -68.2,
+     7.8,
+     127,
+     1.07
+    ],
+    [
+     -10.7,
+     69.8,
+     308,
+     1.04
+    ],
+    [
+     18.7,
+     -57.5,
+     235,
+     1.07
+    ],
+    [
+     36.0,
+     -18.4,
+     43,
+     0.83
+    ],
+    [
+     -39.5,
+     26.2,
+     62,
+     0.76
+    ],
+    [
+     -77.3,
+     -16.7,
+     242,
+     1.06
+    ],
+    [
+     -44.5,
+     89.4,
+     150,
+     0.76
+    ],
+    [
+     -90.5,
+     -71.8,
+     223,
+     0.62
+    ],
+    [
+     63.9,
+     2.6,
+     10,
+     0.8
+    ],
+    [
+     -66.4,
+     19.0,
+     165,
+     0.97
+    ],
+    [
+     -24.3,
+     -71.1,
+     290,
+     0.66
+    ],
+    [
+     -114.0,
+     95.5,
+     299,
+     0.62
+    ],
+    [
+     -27.4,
+     16.6,
+     123,
+     1.04
+    ],
+    [
+     35.1,
+     -126.9,
+     235,
+     0.99
+    ],
+    [
+     69.9,
+     -60.2,
+     245,
+     0.86
+    ],
+    [
+     35.3,
+     -25.8,
+     199,
+     0.7
+    ],
+    [
+     -112.0,
+     115.8,
+     254,
+     0.66
+    ],
+    [
+     -9.7,
+     86.1,
+     37,
+     0.66
+    ],
+    [
+     -26.4,
+     94.4,
+     36,
+     1.12
+    ],
+    [
+     -6.6,
+     68.0,
+     345,
+     0.63
+    ],
+    [
+     -112.6,
+     96.3,
+     33,
+     0.83
+    ],
+    [
+     -73.6,
+     58.3,
+     267,
+     0.76
+    ],
+    [
+     -52.4,
+     -120.2,
+     339,
+     0.72
+    ],
+    [
+     67.3,
+     -8.3,
+     358,
+     0.93
+    ],
+    [
+     -50.1,
+     84.2,
+     170,
+     0.77
+    ],
+    [
+     52.2,
+     -57.9,
+     243,
+     1.09
+    ],
+    [
+     22.5,
+     93.3,
+     208,
+     1.03
+    ],
+    [
+     81.3,
+     -14.3,
+     13,
+     1.04
+    ],
+    [
+     109.9,
+     78.5,
+     109,
+     1.01
+    ],
+    [
+     24.1,
+     8.6,
+     277,
+     1.12
+    ],
+    [
+     -52.2,
+     -35.2,
+     298,
+     0.83
+    ],
+    [
+     -59.9,
+     91.7,
+     219,
+     0.73
+    ],
+    [
+     -26.9,
+     104.3,
+     47,
+     0.62
+    ],
+    [
+     -62.3,
+     -44.3,
+     132,
+     0.78
+    ],
+    [
+     52.7,
+     -116.8,
+     22,
+     0.93
+    ],
+    [
+     -18.8,
+     -28.0,
+     347,
+     0.84
+    ],
+    [
+     -44.3,
+     -16.3,
+     120,
+     1.15
+    ],
+    [
+     71.1,
+     33.9,
+     207,
+     1.06
+    ],
+    [
+     -22.5,
+     -44.9,
+     131,
+     0.68
+    ],
+    [
+     -52.1,
+     97.3,
+     44,
+     0.7
+    ],
+    [
+     43.5,
+     -108.6,
+     38,
+     0.71
+    ],
+    [
+     52.7,
+     -60.6,
+     84,
+     0.64
+    ],
+    [
+     22.4,
+     100.8,
+     122,
+     0.78
+    ],
+    [
+     -33.5,
+     81.8,
+     358,
+     0.79
+    ],
+    [
+     -59.6,
+     -49.6,
+     147,
+     1.0
+    ],
+    [
+     86.2,
+     -33.5,
+     359,
+     1.06
+    ],
+    [
+     -44.6,
+     63.5,
+     24,
+     0.68
+    ],
+    [
+     -76.2,
+     108.4,
+     344,
+     0.95
+    ],
+    [
+     53.0,
+     2.3,
+     46,
+     0.81
+    ],
+    [
+     47.0,
+     -123.0,
+     24,
+     1.02
+    ],
+    [
+     -16.6,
+     42.6,
+     91,
+     0.94
+    ],
+    [
+     -8.5,
+     -53.8,
+     337,
+     1.07
+    ],
+    [
+     -22.5,
+     91.6,
+     14,
+     0.72
+    ],
+    [
+     13.0,
+     139.3,
+     29,
+     1.17
+    ],
+    [
+     60.6,
+     -28.4,
+     46,
+     0.83
+    ],
+    [
+     3.9,
+     36.3,
+     198,
+     1.01
+    ],
+    [
+     -48.4,
+     -34.5,
+     22,
+     1.2
+    ],
+    [
+     -15.1,
+     54.8,
+     147,
+     1.12
+    ],
+    [
+     14.3,
+     -17.5,
+     199,
+     0.93
+    ],
+    [
+     -19.1,
+     -74.2,
+     204,
+     1.11
+    ],
+    [
+     35.2,
+     -98.0,
+     303,
+     0.67
+    ],
+    [
+     73.0,
+     -108.8,
+     22,
+     0.83
+    ],
+    [
+     -75.8,
+     76.9,
+     67,
+     1.01
+    ],
+    [
+     33.1,
+     -13.8,
+     9,
+     0.77
+    ],
+    [
+     79.1,
+     -83.7,
+     48,
+     0.86
+    ],
+    [
+     -27.1,
+     -94.9,
+     281,
+     0.84
+    ],
+    [
+     -38.6,
+     -57.4,
+     276,
+     1.13
+    ],
+    [
+     78.3,
+     -3.3,
+     151,
+     0.73
+    ],
+    [
+     -86.9,
+     -1.4,
+     217,
+     0.94
+    ],
+    [
+     2.8,
+     29.0,
+     165,
+     0.84
+    ],
+    [
+     -93.4,
+     119.0,
+     268,
+     0.67
+    ],
+    [
+     64.3,
+     93.6,
+     234,
+     0.99
+    ],
+    [
+     -126.1,
+     63.6,
+     128,
+     1.06
+    ],
+    [
+     21.0,
+     -82.6,
+     204,
+     0.93
+    ],
+    [
+     -88.9,
+     74.3,
+     234,
+     0.7
+    ],
+    [
+     -61.0,
+     -86.7,
+     18,
+     0.96
+    ],
+    [
+     45.0,
+     26.9,
+     97,
+     1.18
+    ],
+    [
+     12.7,
+     56.1,
+     217,
+     1.11
+    ],
+    [
+     -70.2,
+     -47.8,
+     202,
+     0.7
+    ],
+    [
+     -14.1,
+     75.2,
+     192,
+     0.73
+    ],
+    [
+     -57.2,
+     27.8,
+     29,
+     1.16
+    ],
+    [
+     57.6,
+     79.2,
+     180,
+     1.1
+    ],
+    [
+     47.1,
+     -11.1,
+     137,
+     0.71
+    ],
+    [
+     25.4,
+     97.7,
+     88,
+     0.89
+    ],
+    [
+     33.0,
+     9.6,
+     47,
+     1.1
+    ],
+    [
+     -134.5,
+     86.7,
+     238,
+     0.94
+    ],
+    [
+     -64.2,
+     60.5,
+     234,
+     0.87
+    ],
+    [
+     70.8,
+     -38.8,
+     292,
+     1.1
+    ],
+    [
+     18.1,
+     71.8,
+     77,
+     0.93
+    ],
+    [
+     64.1,
+     -4.8,
+     7,
+     0.91
+    ],
+    [
+     -60.2,
+     -95.0,
+     30,
+     0.75
+    ],
+    [
+     -45.3,
+     56.2,
+     72,
+     0.99
+    ],
+    [
+     -22.9,
+     22.8,
+     307,
+     1.12
+    ],
+    [
+     42.2,
+     29.0,
+     97,
+     0.93
+    ],
+    [
+     -6.3,
+     -130.5,
+     342,
+     0.9
+    ],
+    [
+     28.0,
+     -36.5,
+     217,
+     1.13
+    ],
+    [
+     10.3,
+     136.7,
+     248,
+     0.84
+    ],
+    [
+     -87.2,
+     -27.3,
+     72,
+     0.89
+    ],
+    [
+     20.0,
+     -72.0,
+     249,
+     1.12
+    ],
+    [
+     12.8,
+     114.2,
+     52,
+     1.1
+    ],
+    [
+     23.5,
+     -6.4,
+     223,
+     0.75
+    ],
+    [
+     80.0,
+     -110.3,
+     308,
+     0.67
+    ],
+    [
+     -4.3,
+     36.8,
+     336,
+     1.11
+    ],
+    [
+     -14.8,
+     -19.1,
+     104,
+     1.08
+    ],
+    [
+     60.0,
+     -17.9,
+     163,
+     0.77
+    ],
+    [
+     52.6,
+     32.2,
+     26,
+     0.91
+    ],
+    [
+     66.5,
+     -57.8,
+     278,
+     0.62
+    ],
+    [
+     -2.8,
+     23.2,
+     195,
+     0.66
+    ],
+    [
+     -38.9,
+     -24.9,
+     192,
+     0.77
+    ],
+    [
+     44.5,
+     28.2,
+     331,
+     0.85
+    ],
+    [
+     -63.2,
+     107.6,
+     302,
+     1.16
+    ],
+    [
+     -17.6,
+     108.8,
+     19,
+     0.93
+    ],
+    [
+     -99.8,
+     58.3,
+     197,
+     0.66
+    ],
+    [
+     22.8,
+     61.0,
+     224,
+     0.9
+    ],
+    [
+     -35.7,
+     16.6,
+     151,
+     0.83
+    ],
+    [
+     24.8,
+     26.1,
+     255,
+     0.99
+    ],
+    [
+     -115.6,
+     94.5,
+     286,
+     1.13
+    ],
+    [
+     -37.4,
+     52.8,
+     306,
+     0.89
+    ],
+    [
+     -70.1,
+     -12.6,
+     83,
+     0.77
+    ],
+    [
+     -42.8,
+     7.5,
+     291,
+     0.92
+    ],
+    [
+     9.3,
+     -52.3,
+     141,
+     0.6
+    ],
+    [
+     22.8,
+     81.0,
+     83,
+     0.62
+    ],
+    [
+     -87.0,
+     -1.0,
+     344,
+     0.61
+    ],
+    [
+     82.6,
+     21.1,
+     56,
+     0.9
+    ],
+    [
+     -5.1,
+     -10.2,
+     137,
+     1.2
+    ],
+    [
+     -35.6,
+     -52.3,
+     358,
+     1.17
+    ],
+    [
+     17.3,
+     128.1,
+     16,
+     0.63
+    ],
+    [
+     -74.1,
+     22.0,
+     202,
+     0.92
+    ],
+    [
+     31.7,
+     24.4,
+     142,
+     1.08
+    ],
+    [
+     -47.1,
+     78.4,
+     242,
+     1.1
+    ],
+    [
+     55.5,
+     53.1,
+     245,
+     1.17
+    ],
+    [
+     85.0,
+     5.3,
+     114,
+     1.11
+    ],
+    [
+     -20.9,
+     -21.0,
+     186,
+     1.15
+    ],
+    [
+     -87.7,
+     3.0,
+     152,
+     0.74
+    ],
+    [
+     15.7,
+     26.2,
+     137,
+     0.73
+    ],
+    [
+     -51.3,
+     94.0,
+     77,
+     1.03
+    ],
+    [
+     -84.5,
+     -74.8,
+     69,
+     0.75
+    ],
+    [
+     -6.4,
+     80.2,
+     146,
+     0.82
+    ],
+    [
+     29.3,
+     7.1,
+     67,
+     0.94
+    ],
+    [
+     -27.4,
+     99.5,
+     352,
+     0.89
+    ],
+    [
+     -86.0,
+     -88.5,
+     122,
+     0.88
+    ],
+    [
+     -56.8,
+     -108.8,
+     260,
+     1.01
+    ],
+    [
+     75.9,
+     -95.7,
+     185,
+     0.75
+    ],
+    [
+     -36.9,
+     -25.7,
+     247,
+     0.72
+    ],
+    [
+     -5.1,
+     59.1,
+     80,
+     1.01
+    ],
+    [
+     -31.3,
+     104.1,
+     32,
+     1.17
+    ],
+    [
+     31.1,
+     -88.4,
+     237,
+     0.9
+    ],
+    [
+     -28.3,
+     -52.2,
+     111,
+     1.05
+    ],
+    [
+     -20.5,
+     87.9,
+     225,
+     0.85
+    ],
+    [
+     -126.3,
+     131.3,
+     117,
+     0.99
+    ],
+    [
+     69.8,
+     -77.3,
+     165,
+     0.77
+    ],
+    [
+     18.1,
+     11.1,
+     17,
+     0.68
+    ],
+    [
+     -57.7,
+     85.1,
+     347,
+     0.78
+    ],
+    [
+     -103.9,
+     97.3,
+     241,
+     0.91
+    ],
+    [
+     13.0,
+     -14.4,
+     125,
+     0.74
+    ],
+    [
+     -60.3,
+     71.1,
+     110,
+     0.77
+    ],
+    [
+     -88.7,
+     0.1,
+     271,
+     0.98
+    ],
+    [
+     -82.9,
+     -47.2,
+     183,
+     0.85
+    ],
+    [
+     18.6,
+     -45.5,
+     280,
+     0.77
+    ],
+    [
+     20.4,
+     -85.1,
+     101,
+     1.2
+    ],
+    [
+     -105.7,
+     108.0,
+     255,
+     0.66
+    ],
+    [
+     -14.0,
+     -22.1,
+     95,
+     1.04
+    ],
+    [
+     -105.1,
+     56.2,
+     205,
+     0.81
+    ],
+    [
+     -27.2,
+     -45.4,
+     239,
+     0.74
+    ],
+    [
+     -81.3,
+     75.8,
+     237,
+     1.01
+    ],
+    [
+     3.5,
+     -44.1,
+     143,
+     1.01
+    ],
+    [
+     19.8,
+     -16.7,
+     287,
+     0.81
+    ],
+    [
+     -90.7,
+     105.8,
+     128,
+     0.8
+    ],
+    [
+     -5.8,
+     123.3,
+     267,
+     1.19
+    ],
+    [
+     47.5,
+     -11.9,
+     325,
+     1.09
+    ],
+    [
+     67.5,
+     -18.6,
+     355,
+     1.08
+    ],
+    [
+     -34.9,
+     71.7,
+     198,
+     0.88
+    ],
+    [
+     8.8,
+     23.7,
+     211,
+     0.77
+    ],
+    [
+     -70.8,
+     -23.2,
+     233,
+     0.84
+    ],
+    [
+     72.5,
+     -90.6,
+     131,
+     0.81
+    ],
+    [
+     -31.0,
+     40.4,
+     87,
+     0.82
+    ],
+    [
+     -22.4,
+     104.1,
+     323,
+     0.9
+    ],
+    [
+     -77.6,
+     79.5,
+     202,
+     0.93
+    ],
+    [
+     -7.1,
+     29.1,
+     13,
+     0.61
+    ],
+    [
+     -25.6,
+     9.6,
+     292,
+     0.98
+    ],
+    [
+     -69.1,
+     -72.9,
+     203,
+     1.17
+    ],
+    [
+     -51.7,
+     -0.5,
+     303,
+     0.98
+    ]
+   ],
+   "ombre": false,
+   "loin": 34,
+   "case": 24
+  },
+  {
+   "piece": "roseliere",
+   "portee": 10,
+   "points": [
+    [
+     115.5,
+     57.0,
+     335,
+     1.17
+    ],
+    [
+     82.9,
+     -120.7,
+     161,
+     0.89
+    ],
+    [
+     101.9,
+     -94.6,
+     261,
+     1.16
+    ],
+    [
+     85.6,
+     -120.1,
+     16,
+     1.07
+    ],
+    [
+     94.5,
+     -114.2,
+     315,
+     0.83
+    ],
+    [
+     107.8,
+     -71.1,
+     182,
+     1.12
+    ],
+    [
+     116.5,
+     -135.2,
+     238,
+     0.81
+    ],
+    [
+     101.6,
+     -98.3,
+     264,
+     0.88
+    ],
+    [
+     97.1,
+     -110.1,
+     345,
+     1.31
+    ],
+    [
+     96.8,
+     -109.9,
+     240,
+     1.04
+    ],
+    [
+     106.6,
+     -77.3,
+     215,
+     1.48
+    ],
+    [
+     87.6,
+     -119.8,
+     194,
+     1.01
+    ],
+    [
+     103.7,
+     -90.3,
+     135,
+     0.93
+    ],
+    [
+     107.9,
+     -67.0,
+     318,
+     1.24
+    ]
+   ],
+   "ombre": false,
+   "loin": 44,
+   "case": 24
+  },
+  {
+   "piece": "nenuphars",
+   "portee": 14,
+   "points": [
+    [
+     106.7,
+     -77.4,
+     7,
+     1.11
+    ],
+    [
+     100.7,
+     -99.0,
+     316,
+     0.98
+    ]
+   ],
+   "ombre": false,
+   "niveau": 0.03,
+   "loin": 44,
+   "case": 24
+  }
+ ],
+ "blocs": [
+  {
+   "id": "palmier_royal_1",
+   "position": [
+    -113.98,
+    -0.3,
+    -6.1
+   ],
+   "yaw_deg": 66.5,
+   "taille": [
+    0.52,
+    0.52,
+    5.22
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_2",
+   "position": [
+    33.85,
+    -0.3,
+    -13.84
+   ],
+   "yaw_deg": 48.2,
+   "taille": [
+    0.63,
+    0.63,
+    6.32
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_3",
+   "position": [
+    -37.03,
+    -0.3,
+    -27.9
+   ],
+   "yaw_deg": 257.6,
+   "taille": [
+    0.59,
+    0.59,
+    5.97
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_4",
+   "position": [
+    -99.27,
+    -0.3,
+    -19.08
+   ],
+   "yaw_deg": 159.0,
+   "taille": [
+    0.71,
+    0.71,
+    7.17
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_5",
+   "position": [
+    39.97,
+    -0.3,
+    -118.31
+   ],
+   "yaw_deg": 66.5,
+   "taille": [
+    0.61,
+    0.61,
+    6.18
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_6",
+   "position": [
+    96.23,
+    -0.3,
+    -0.8
+   ],
+   "yaw_deg": 163.6,
+   "taille": [
+    0.74,
+    0.74,
+    7.41
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_7",
+   "position": [
+    -68.56,
+    -0.3,
+    41.7
+   ],
+   "yaw_deg": 167.9,
+   "taille": [
+    0.67,
+    0.67,
+    6.74
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_8",
+   "position": [
+    -47.77,
+    -0.3,
+    -87.34
+   ],
+   "yaw_deg": 282.0,
+   "taille": [
+    0.71,
+    0.71,
+    7.2
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_9",
+   "position": [
+    -56.11,
+    -0.3,
+    10.08
+   ],
+   "yaw_deg": 18.2,
+   "taille": [
+    0.53,
+    0.53,
+    5.32
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_10",
+   "position": [
+    83.53,
+    -0.3,
+    -97.68
+   ],
+   "yaw_deg": 95.4,
+   "taille": [
+    0.52,
+    0.52,
+    5.27
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_11",
+   "position": [
+    38.44,
+    -0.3,
+    23.8
+   ],
+   "yaw_deg": 153.0,
+   "taille": [
+    0.55,
+    0.55,
+    5.58
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_12",
+   "position": [
+    -70.44,
+    -0.3,
+    -70.66
+   ],
+   "yaw_deg": 321.0,
+   "taille": [
+    0.57,
+    0.57,
+    5.7
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_13",
+   "position": [
+    -47.52,
+    -0.3,
+    21.94
+   ],
+   "yaw_deg": 149.5,
+   "taille": [
+    0.47,
+    0.47,
+    4.76
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_14",
+   "position": [
+    -25.14,
+    -0.3,
+    -9.0
+   ],
+   "yaw_deg": 148.5,
+   "taille": [
+    0.55,
+    0.55,
+    5.58
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_15",
+   "position": [
+    5.7,
+    -0.3,
+    -10.83
+   ],
+   "yaw_deg": 325.7,
+   "taille": [
+    0.66,
+    0.66,
+    6.63
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_16",
+   "position": [
+    -104.85,
+    -0.3,
+    -0.68
+   ],
+   "yaw_deg": 323.0,
+   "taille": [
+    0.74,
+    0.74,
+    7.47
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_17",
+   "position": [
+    -32.34,
+    -0.3,
+    -3.65
+   ],
+   "yaw_deg": 52.7,
+   "taille": [
+    0.45,
+    0.45,
+    4.55
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_18",
+   "position": [
+    14.97,
+    -0.3,
+    -54.04
+   ],
+   "yaw_deg": 171.7,
+   "taille": [
+    0.48,
+    0.48,
+    4.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_19",
+   "position": [
+    19.61,
+    -0.3,
+    23.54
+   ],
+   "yaw_deg": 236.9,
+   "taille": [
+    0.62,
+    0.62,
+    6.28
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_20",
+   "position": [
+    -107.59,
+    -0.3,
+    -6.88
+   ],
+   "yaw_deg": 251.1,
+   "taille": [
+    0.49,
+    0.49,
+    4.91
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_21",
+   "position": [
+    -89.38,
+    -0.3,
+    42.6
+   ],
+   "yaw_deg": 241.3,
+   "taille": [
+    0.66,
+    0.66,
+    6.69
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_22",
+   "position": [
+    34.03,
+    -0.3,
+    19.48
+   ],
+   "yaw_deg": 242.1,
+   "taille": [
+    0.59,
+    0.59,
+    5.98
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_23",
+   "position": [
+    16.88,
+    -0.3,
+    -43.72
+   ],
+   "yaw_deg": 229.5,
+   "taille": [
+    0.6,
+    0.6,
+    6.09
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_24",
+   "position": [
+    -124.97,
+    -0.3,
+    -16.03
+   ],
+   "yaw_deg": 131.8,
+   "taille": [
+    0.49,
+    0.49,
+    4.97
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_25",
+   "position": [
+    -16.68,
+    -0.3,
+    -86.63
+   ],
+   "yaw_deg": 249.7,
+   "taille": [
+    0.59,
+    0.59,
+    5.94
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_26",
+   "position": [
+    -81.22,
+    -0.3,
+    -11.9
+   ],
+   "yaw_deg": 27.6,
+   "taille": [
+    0.48,
+    0.48,
+    4.87
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_27",
+   "position": [
+    95.46,
+    -0.3,
+    36.38
+   ],
+   "yaw_deg": 12.7,
+   "taille": [
+    0.57,
+    0.57,
+    5.72
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_28",
+   "position": [
+    26.59,
+    -0.3,
+    39.99
+   ],
+   "yaw_deg": 147.6,
+   "taille": [
+    0.53,
+    0.53,
+    5.32
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_29",
+   "position": [
+    54.11,
+    -0.3,
+    -49.07
+   ],
+   "yaw_deg": 230.6,
+   "taille": [
+    0.61,
+    0.61,
+    6.2
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_30",
+   "position": [
+    -62.17,
+    -0.3,
+    -121.4
+   ],
+   "yaw_deg": 54.7,
+   "taille": [
+    0.55,
+    0.55,
+    5.53
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_31",
+   "position": [
+    59.86,
+    -0.3,
+    -0.64
+   ],
+   "yaw_deg": 40.7,
+   "taille": [
+    0.55,
+    0.55,
+    5.56
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_32",
+   "position": [
+    49.61,
+    -0.3,
+    -73.86
+   ],
+   "yaw_deg": 31.8,
+   "taille": [
+    0.67,
+    0.67,
+    6.73
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_33",
+   "position": [
+    -117.3,
+    -0.3,
+    5.02
+   ],
+   "yaw_deg": 285.6,
+   "taille": [
+    0.46,
+    0.46,
+    4.66
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_34",
+   "position": [
+    -15.34,
+    -0.3,
+    -122.49
+   ],
+   "yaw_deg": 297.1,
+   "taille": [
+    0.46,
+    0.46,
+    4.68
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_35",
+   "position": [
+    66.61,
+    -0.3,
+    -4.05
+   ],
+   "yaw_deg": 118.8,
+   "taille": [
+    0.46,
+    0.46,
+    4.62
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_36",
+   "position": [
+    40.67,
+    -0.3,
+    18.78
+   ],
+   "yaw_deg": 116.0,
+   "taille": [
+    0.58,
+    0.58,
+    5.86
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_37",
+   "position": [
+    14.59,
+    -0.3,
+    -22.5
+   ],
+   "yaw_deg": 55.3,
+   "taille": [
+    0.5,
+    0.5,
+    4.99
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_38",
+   "position": [
+    40.63,
+    -0.3,
+    -110.32
+   ],
+   "yaw_deg": 249.0,
+   "taille": [
+    0.69,
+    0.69,
+    6.96
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_39",
+   "position": [
+    31.15,
+    -0.3,
+    -102.82
+   ],
+   "yaw_deg": 144.2,
+   "taille": [
+    0.52,
+    0.52,
+    5.26
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_40",
+   "position": [
+    13.24,
+    -0.3,
+    -9.72
+   ],
+   "yaw_deg": 12.3,
+   "taille": [
+    0.61,
+    0.61,
+    6.12
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_41",
+   "position": [
+    37.09,
+    -0.3,
+    -113.55
+   ],
+   "yaw_deg": 278.3,
+   "taille": [
+    0.54,
+    0.54,
+    5.49
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_42",
+   "position": [
+    18.12,
+    -0.3,
+    -89.97
+   ],
+   "yaw_deg": 353.2,
+   "taille": [
+    0.59,
+    0.59,
+    5.9
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_43",
+   "position": [
+    88.31,
+    -0.3,
+    -34.14
+   ],
+   "yaw_deg": 93.1,
+   "taille": [
+    0.61,
+    0.61,
+    6.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_44",
+   "position": [
+    33.76,
+    -0.3,
+    40.24
+   ],
+   "yaw_deg": 170.1,
+   "taille": [
+    0.63,
+    0.63,
+    6.4
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_45",
+   "position": [
+    -127.52,
+    -0.3,
+    -76.99
+   ],
+   "yaw_deg": 45.3,
+   "taille": [
+    0.51,
+    0.51,
+    5.18
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_46",
+   "position": [
+    9.81,
+    -0.3,
+    -14.33
+   ],
+   "yaw_deg": 326.8,
+   "taille": [
+    0.46,
+    0.46,
+    4.68
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_47",
+   "position": [
+    -36.28,
+    -0.3,
+    -70.23
+   ],
+   "yaw_deg": 10.8,
+   "taille": [
+    0.61,
+    0.61,
+    6.1
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_48",
+   "position": [
+    41.83,
+    -0.3,
+    -59.9
+   ],
+   "yaw_deg": 319.7,
+   "taille": [
+    0.5,
+    0.5,
+    5.07
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_49",
+   "position": [
+    -31.02,
+    -0.3,
+    -89.75
+   ],
+   "yaw_deg": 308.3,
+   "taille": [
+    0.57,
+    0.57,
+    5.77
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_50",
+   "position": [
+    -4.67,
+    -0.3,
+    -15.05
+   ],
+   "yaw_deg": 359.9,
+   "taille": [
+    0.57,
+    0.57,
+    5.73
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_51",
+   "position": [
+    0.15,
+    -0.3,
+    -127.23
+   ],
+   "yaw_deg": 223.2,
+   "taille": [
+    0.49,
+    0.49,
+    4.98
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_52",
+   "position": [
+    12.99,
+    -0.3,
+    -28.24
+   ],
+   "yaw_deg": 173.3,
+   "taille": [
+    0.66,
+    0.66,
+    6.64
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_53",
+   "position": [
+    -76.66,
+    -0.3,
+    -25.56
+   ],
+   "yaw_deg": 184.4,
+   "taille": [
+    0.49,
+    0.49,
+    4.94
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_54",
+   "position": [
+    -15.12,
+    -0.3,
+    -19.61
+   ],
+   "yaw_deg": 230.8,
+   "taille": [
+    0.5,
+    0.5,
+    5.07
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_55",
+   "position": [
+    -50.28,
+    -0.3,
+    11.89
+   ],
+   "yaw_deg": 213.5,
+   "taille": [
+    0.49,
+    0.49,
+    4.96
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_56",
+   "position": [
+    87.38,
+    -0.3,
+    -83.96
+   ],
+   "yaw_deg": 359.1,
+   "taille": [
+    0.59,
+    0.59,
+    5.95
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_57",
+   "position": [
+    52.53,
+    -0.3,
+    1.02
+   ],
+   "yaw_deg": 233.5,
+   "taille": [
+    0.5,
+    0.5,
+    5.01
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_58",
+   "position": [
+    -83.71,
+    -0.3,
+    -57.68
+   ],
+   "yaw_deg": 184.0,
+   "taille": [
+    0.59,
+    0.59,
+    5.99
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_59",
+   "position": [
+    -55.52,
+    -0.3,
+    15.19
+   ],
+   "yaw_deg": 255.8,
+   "taille": [
+    0.64,
+    0.64,
+    6.49
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_60",
+   "position": [
+    54.11,
+    -0.3,
+    11.22
+   ],
+   "yaw_deg": 161.4,
+   "taille": [
+    0.72,
+    0.72,
+    7.24
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_61",
+   "position": [
+    -29.54,
+    -0.3,
+    34.62
+   ],
+   "yaw_deg": 258.9,
+   "taille": [
+    0.65,
+    0.65,
+    6.55
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_62",
+   "position": [
+    92.59,
+    -0.3,
+    -48.26
+   ],
+   "yaw_deg": 164.5,
+   "taille": [
+    0.51,
+    0.51,
+    5.1
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_63",
+   "position": [
+    -73.16,
+    -0.3,
+    29.8
+   ],
+   "yaw_deg": 205.4,
+   "taille": [
+    0.48,
+    0.48,
+    4.81
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_64",
+   "position": [
+    -72.05,
+    -0.3,
+    -51.46
+   ],
+   "yaw_deg": 117.3,
+   "taille": [
+    0.68,
+    0.68,
+    6.81
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_65",
+   "position": [
+    -55.91,
+    -0.3,
+    -38.02
+   ],
+   "yaw_deg": 282.0,
+   "taille": [
+    0.64,
+    0.64,
+    6.48
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_66",
+   "position": [
+    101.35,
+    -0.3,
+    8.62
+   ],
+   "yaw_deg": 275.1,
+   "taille": [
+    0.59,
+    0.59,
+    5.96
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_67",
+   "position": [
+    -33.31,
+    -0.3,
+    31.2
+   ],
+   "yaw_deg": 180.9,
+   "taille": [
+    0.7,
+    0.7,
+    7.01
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_68",
+   "position": [
+    48.7,
+    -0.3,
+    -55.82
+   ],
+   "yaw_deg": 72.1,
+   "taille": [
+    0.5,
+    0.5,
+    5.01
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_69",
+   "position": [
+    17.47,
+    -0.3,
+    50.96
+   ],
+   "yaw_deg": 289.0,
+   "taille": [
+    0.6,
+    0.6,
+    6.09
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "palmier_royal_70",
+   "position": [
+    31.55,
+    -0.3,
+    -8.91
+   ],
+   "yaw_deg": 104.4,
+   "taille": [
+    0.47,
+    0.47,
+    4.72
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_1",
+   "position": [
+    100.4,
+    -0.3,
+    23.12
+   ],
+   "yaw_deg": 41.5,
+   "taille": [
+    0.99,
+    0.99,
+    4.97
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_2",
+   "position": [
+    31.67,
+    -0.3,
+    98.13
+   ],
+   "yaw_deg": 281.5,
+   "taille": [
+    0.83,
+    0.83,
+    4.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_3",
+   "position": [
+    -98.58,
+    -0.3,
+    37.96
+   ],
+   "yaw_deg": 241.8,
+   "taille": [
+    1.09,
+    1.09,
+    5.44
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_4",
+   "position": [
+    -100.24,
+    -0.3,
+    112.16
+   ],
+   "yaw_deg": 77.6,
+   "taille": [
+    0.83,
+    0.83,
+    4.14
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_5",
+   "position": [
+    -32.24,
+    -0.3,
+    123.54
+   ],
+   "yaw_deg": 235.0,
+   "taille": [
+    0.91,
+    0.91,
+    4.57
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_6",
+   "position": [
+    -63.82,
+    -0.3,
+    134.42
+   ],
+   "yaw_deg": 239.6,
+   "taille": [
+    0.78,
+    0.78,
+    3.89
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_7",
+   "position": [
+    -109.42,
+    -0.3,
+    -50.19
+   ],
+   "yaw_deg": 311.6,
+   "taille": [
+    0.91,
+    0.91,
+    4.55
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_8",
+   "position": [
+    -102.74,
+    -0.3,
+    15.24
+   ],
+   "yaw_deg": 138.6,
+   "taille": [
+    0.68,
+    0.68,
+    3.42
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_9",
+   "position": [
+    86.88,
+    -0.3,
+    -59.01
+   ],
+   "yaw_deg": 268.9,
+   "taille": [
+    1.03,
+    1.03,
+    5.14
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_10",
+   "position": [
+    13.02,
+    -0.3,
+    144.62
+   ],
+   "yaw_deg": 77.8,
+   "taille": [
+    0.97,
+    0.97,
+    4.87
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_11",
+   "position": [
+    71.5,
+    -0.3,
+    55.21
+   ],
+   "yaw_deg": 116.1,
+   "taille": [
+    0.64,
+    0.64,
+    3.18
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_12",
+   "position": [
+    -61.75,
+    -0.3,
+    104.41
+   ],
+   "yaw_deg": 178.4,
+   "taille": [
+    0.65,
+    0.65,
+    3.27
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_13",
+   "position": [
+    41.36,
+    -0.3,
+    142.01
+   ],
+   "yaw_deg": 143.0,
+   "taille": [
+    0.98,
+    0.98,
+    4.89
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_14",
+   "position": [
+    -96.9,
+    -0.3,
+    133.14
+   ],
+   "yaw_deg": 266.1,
+   "taille": [
+    0.8,
+    0.8,
+    4.02
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_15",
+   "position": [
+    -30.76,
+    -0.3,
+    106.9
+   ],
+   "yaw_deg": 45.5,
+   "taille": [
+    0.94,
+    0.94,
+    4.71
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_16",
+   "position": [
+    -62.07,
+    -0.3,
+    97.55
+   ],
+   "yaw_deg": 313.3,
+   "taille": [
+    0.79,
+    0.79,
+    3.97
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_17",
+   "position": [
+    -32.65,
+    -0.3,
+    85.52
+   ],
+   "yaw_deg": 87.6,
+   "taille": [
+    0.8,
+    0.8,
+    4.02
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_18",
+   "position": [
+    -133.04,
+    -0.3,
+    83.57
+   ],
+   "yaw_deg": 82.5,
+   "taille": [
+    0.67,
+    0.67,
+    3.36
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_19",
+   "position": [
+    17.86,
+    -0.3,
+    63.57
+   ],
+   "yaw_deg": 109.5,
+   "taille": [
+    0.73,
+    0.73,
+    3.67
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_20",
+   "position": [
+    -80.8,
+    -0.3,
+    93.3
+   ],
+   "yaw_deg": 224.3,
+   "taille": [
+    0.68,
+    0.68,
+    3.4
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_21",
+   "position": [
+    -80.43,
+    -0.3,
+    62.06
+   ],
+   "yaw_deg": 125.8,
+   "taille": [
+    1.1,
+    1.1,
+    5.52
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_22",
+   "position": [
+    -67.0,
+    -0.3,
+    79.19
+   ],
+   "yaw_deg": 88.4,
+   "taille": [
+    1.07,
+    1.07,
+    5.34
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_23",
+   "position": [
+    -49.85,
+    -0.3,
+    82.14
+   ],
+   "yaw_deg": 331.6,
+   "taille": [
+    0.77,
+    0.77,
+    3.83
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_24",
+   "position": [
+    -118.42,
+    -0.3,
+    14.01
+   ],
+   "yaw_deg": 14.4,
+   "taille": [
+    1.14,
+    1.14,
+    5.68
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_25",
+   "position": [
+    91.74,
+    -0.3,
+    123.67
+   ],
+   "yaw_deg": 215.5,
+   "taille": [
+    0.65,
+    0.65,
+    3.23
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_26",
+   "position": [
+    -56.21,
+    -0.3,
+    76.3
+   ],
+   "yaw_deg": 302.2,
+   "taille": [
+    0.97,
+    0.97,
+    4.83
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_27",
+   "position": [
+    -138.41,
+    -0.3,
+    -18.06
+   ],
+   "yaw_deg": 260.9,
+   "taille": [
+    0.88,
+    0.88,
+    4.41
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_28",
+   "position": [
+    -21.1,
+    -0.3,
+    52.95
+   ],
+   "yaw_deg": 156.7,
+   "taille": [
+    0.81,
+    0.81,
+    4.03
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_29",
+   "position": [
+    95.02,
+    -0.3,
+    49.21
+   ],
+   "yaw_deg": 321.2,
+   "taille": [
+    0.83,
+    0.83,
+    4.14
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_30",
+   "position": [
+    -42.74,
+    -0.3,
+    65.76
+   ],
+   "yaw_deg": 157.6,
+   "taille": [
+    0.94,
+    0.94,
+    4.68
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_31",
+   "position": [
+    96.24,
+    -0.3,
+    -73.26
+   ],
+   "yaw_deg": 17.5,
+   "taille": [
+    0.7,
+    0.7,
+    3.51
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_32",
+   "position": [
+    -124.32,
+    -0.3,
+    -123.48
+   ],
+   "yaw_deg": 238.9,
+   "taille": [
+    0.69,
+    0.69,
+    3.46
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_33",
+   "position": [
+    58.09,
+    -0.3,
+    63.47
+   ],
+   "yaw_deg": 329.8,
+   "taille": [
+    0.88,
+    0.88,
+    4.38
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_34",
+   "position": [
+    -50.64,
+    -0.3,
+    124.07
+   ],
+   "yaw_deg": 24.5,
+   "taille": [
+    0.95,
+    0.95,
+    4.76
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_35",
+   "position": [
+    -99.91,
+    -0.3,
+    -13.71
+   ],
+   "yaw_deg": 243.2,
+   "taille": [
+    0.98,
+    0.98,
+    4.91
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_36",
+   "position": [
+    -47.64,
+    -0.3,
+    58.44
+   ],
+   "yaw_deg": 267.4,
+   "taille": [
+    0.89,
+    0.89,
+    4.47
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_37",
+   "position": [
+    -97.61,
+    -0.3,
+    -81.87
+   ],
+   "yaw_deg": 208.3,
+   "taille": [
+    0.93,
+    0.93,
+    4.66
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_38",
+   "position": [
+    -19.42,
+    -0.3,
+    64.6
+   ],
+   "yaw_deg": 195.1,
+   "taille": [
+    0.72,
+    0.72,
+    3.62
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_39",
+   "position": [
+    16.28,
+    -0.3,
+    56.96
+   ],
+   "yaw_deg": 15.7,
+   "taille": [
+    1.13,
+    1.13,
+    5.67
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_40",
+   "position": [
+    21.31,
+    -0.3,
+    144.75
+   ],
+   "yaw_deg": 122.7,
+   "taille": [
+    0.93,
+    0.93,
+    4.64
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_41",
+   "position": [
+    -15.02,
+    -0.3,
+    53.0
+   ],
+   "yaw_deg": 20.2,
+   "taille": [
+    1.04,
+    1.04,
+    5.21
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_42",
+   "position": [
+    94.11,
+    -0.3,
+    131.67
+   ],
+   "yaw_deg": 348.9,
+   "taille": [
+    0.72,
+    0.72,
+    3.62
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_43",
+   "position": [
+    70.09,
+    -0.3,
+    103.95
+   ],
+   "yaw_deg": 142.5,
+   "taille": [
+    0.72,
+    0.72,
+    3.59
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_44",
+   "position": [
+    9.09,
+    -0.3,
+    131.89
+   ],
+   "yaw_deg": 352.9,
+   "taille": [
+    0.85,
+    0.85,
+    4.23
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_45",
+   "position": [
+    13.89,
+    -0.3,
+    115.11
+   ],
+   "yaw_deg": 213.1,
+   "taille": [
+    0.88,
+    0.88,
+    4.42
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_46",
+   "position": [
+    43.55,
+    -0.3,
+    113.73
+   ],
+   "yaw_deg": 101.2,
+   "taille": [
+    0.79,
+    0.79,
+    3.95
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_47",
+   "position": [
+    52.53,
+    -0.3,
+    76.14
+   ],
+   "yaw_deg": 52.0,
+   "taille": [
+    0.75,
+    0.75,
+    3.74
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_48",
+   "position": [
+    -85.42,
+    -0.3,
+    54.28
+   ],
+   "yaw_deg": 201.7,
+   "taille": [
+    1.03,
+    1.03,
+    5.15
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_49",
+   "position": [
+    -133.62,
+    -0.3,
+    58.02
+   ],
+   "yaw_deg": 226.4,
+   "taille": [
+    0.62,
+    0.62,
+    3.08
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_50",
+   "position": [
+    98.57,
+    -0.3,
+    94.58
+   ],
+   "yaw_deg": 236.6,
+   "taille": [
+    0.67,
+    0.67,
+    3.36
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_51",
+   "position": [
+    -120.46,
+    -0.3,
+    1.23
+   ],
+   "yaw_deg": 199.4,
+   "taille": [
+    0.69,
+    0.69,
+    3.47
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_52",
+   "position": [
+    -80.8,
+    -0.3,
+    108.17
+   ],
+   "yaw_deg": 85.0,
+   "taille": [
+    0.83,
+    0.83,
+    4.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_53",
+   "position": [
+    41.75,
+    -0.3,
+    87.32
+   ],
+   "yaw_deg": 286.1,
+   "taille": [
+    0.78,
+    0.78,
+    3.89
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_54",
+   "position": [
+    -58.82,
+    -0.3,
+    130.66
+   ],
+   "yaw_deg": 280.2,
+   "taille": [
+    1.1,
+    1.1,
+    5.51
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_55",
+   "position": [
+    39.02,
+    -0.3,
+    105.19
+   ],
+   "yaw_deg": 147.7,
+   "taille": [
+    1.06,
+    1.06,
+    5.28
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_56",
+   "position": [
+    58.11,
+    -0.3,
+    118.25
+   ],
+   "yaw_deg": 45.6,
+   "taille": [
+    0.73,
+    0.73,
+    3.65
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_57",
+   "position": [
+    -132.72,
+    -0.3,
+    35.38
+   ],
+   "yaw_deg": 298.6,
+   "taille": [
+    1.09,
+    1.09,
+    5.44
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_58",
+   "position": [
+    -27.77,
+    -0.3,
+    82.8
+   ],
+   "yaw_deg": 288.9,
+   "taille": [
+    0.88,
+    0.88,
+    4.4
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_59",
+   "position": [
+    -121.12,
+    -0.3,
+    41.0
+   ],
+   "yaw_deg": 297.1,
+   "taille": [
+    1.01,
+    1.01,
+    5.06
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_60",
+   "position": [
+    -133.76,
+    -0.3,
+    89.91
+   ],
+   "yaw_deg": 315.2,
+   "taille": [
+    1.03,
+    1.03,
+    5.17
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_61",
+   "position": [
+    -123.57,
+    -0.3,
+    -25.35
+   ],
+   "yaw_deg": 269.9,
+   "taille": [
+    1.14,
+    1.14,
+    5.69
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_62",
+   "position": [
+    -105.02,
+    -0.3,
+    -63.32
+   ],
+   "yaw_deg": 194.5,
+   "taille": [
+    0.91,
+    0.91,
+    4.54
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_63",
+   "position": [
+    -134.11,
+    -0.3,
+    120.64
+   ],
+   "yaw_deg": 130.7,
+   "taille": [
+    1.08,
+    1.08,
+    5.42
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_64",
+   "position": [
+    -105.31,
+    -0.3,
+    60.44
+   ],
+   "yaw_deg": 276.0,
+   "taille": [
+    0.88,
+    0.88,
+    4.4
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_65",
+   "position": [
+    -122.39,
+    -0.3,
+    102.67
+   ],
+   "yaw_deg": 5.6,
+   "taille": [
+    0.83,
+    0.83,
+    4.17
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_66",
+   "position": [
+    -69.27,
+    -0.3,
+    115.65
+   ],
+   "yaw_deg": 159.2,
+   "taille": [
+    0.85,
+    0.85,
+    4.25
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_67",
+   "position": [
+    -114.32,
+    -0.3,
+    -64.97
+   ],
+   "yaw_deg": 36.5,
+   "taille": [
+    1.09,
+    1.09,
+    5.45
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_68",
+   "position": [
+    -93.03,
+    -0.3,
+    -0.24
+   ],
+   "yaw_deg": 167.3,
+   "taille": [
+    0.64,
+    0.64,
+    3.2
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_69",
+   "position": [
+    -16.61,
+    -0.3,
+    86.14
+   ],
+   "yaw_deg": 35.6,
+   "taille": [
+    1.11,
+    1.11,
+    5.56
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_70",
+   "position": [
+    -35.68,
+    -0.3,
+    114.65
+   ],
+   "yaw_deg": 121.0,
+   "taille": [
+    1.02,
+    1.02,
+    5.12
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_71",
+   "position": [
+    86.55,
+    -0.3,
+    74.96
+   ],
+   "yaw_deg": 237.3,
+   "taille": [
+    0.8,
+    0.8,
+    3.98
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_72",
+   "position": [
+    -38.04,
+    -0.3,
+    99.91
+   ],
+   "yaw_deg": 76.9,
+   "taille": [
+    0.88,
+    0.88,
+    4.41
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_73",
+   "position": [
+    -56.8,
+    -0.3,
+    64.87
+   ],
+   "yaw_deg": 204.8,
+   "taille": [
+    0.73,
+    0.73,
+    3.65
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_74",
+   "position": [
+    -86.24,
+    -0.3,
+    90.87
+   ],
+   "yaw_deg": 212.5,
+   "taille": [
+    0.89,
+    0.89,
+    4.47
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_75",
+   "position": [
+    -135.19,
+    -0.3,
+    0.42
+   ],
+   "yaw_deg": 281.0,
+   "taille": [
+    0.99,
+    0.99,
+    4.94
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_76",
+   "position": [
+    66.89,
+    -0.3,
+    81.82
+   ],
+   "yaw_deg": 130.5,
+   "taille": [
+    0.83,
+    0.83,
+    4.16
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_77",
+   "position": [
+    37.53,
+    -0.3,
+    61.73
+   ],
+   "yaw_deg": 87.1,
+   "taille": [
+    0.73,
+    0.73,
+    3.63
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_78",
+   "position": [
+    -104.16,
+    -0.3,
+    33.52
+   ],
+   "yaw_deg": 61.6,
+   "taille": [
+    1.04,
+    1.04,
+    5.18
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_79",
+   "position": [
+    49.41,
+    -0.3,
+    96.1
+   ],
+   "yaw_deg": 193.8,
+   "taille": [
+    0.83,
+    0.83,
+    4.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_80",
+   "position": [
+    60.59,
+    -0.3,
+    82.66
+   ],
+   "yaw_deg": 112.0,
+   "taille": [
+    1.04,
+    1.04,
+    5.18
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_81",
+   "position": [
+    -99.26,
+    -0.3,
+    54.81
+   ],
+   "yaw_deg": 121.7,
+   "taille": [
+    0.92,
+    0.92,
+    4.62
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_82",
+   "position": [
+    35.02,
+    -0.3,
+    108.95
+   ],
+   "yaw_deg": 344.5,
+   "taille": [
+    0.96,
+    0.96,
+    4.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_83",
+   "position": [
+    -23.05,
+    -0.3,
+    125.06
+   ],
+   "yaw_deg": 352.9,
+   "taille": [
+    0.66,
+    0.66,
+    3.32
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_84",
+   "position": [
+    88.08,
+    -0.3,
+    120.35
+   ],
+   "yaw_deg": 19.8,
+   "taille": [
+    0.86,
+    0.86,
+    4.32
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_85",
+   "position": [
+    -131.94,
+    -0.3,
+    108.39
+   ],
+   "yaw_deg": 64.9,
+   "taille": [
+    1.08,
+    1.08,
+    5.39
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_86",
+   "position": [
+    -122.95,
+    -0.3,
+    20.34
+   ],
+   "yaw_deg": 283.4,
+   "taille": [
+    0.63,
+    0.63,
+    3.17
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_87",
+   "position": [
+    -133.07,
+    -0.3,
+    95.31
+   ],
+   "yaw_deg": 186.2,
+   "taille": [
+    0.65,
+    0.65,
+    3.25
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_88",
+   "position": [
+    -19.34,
+    -0.3,
+    129.06
+   ],
+   "yaw_deg": 328.0,
+   "taille": [
+    0.88,
+    0.88,
+    4.42
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_89",
+   "position": [
+    -49.24,
+    -0.3,
+    130.14
+   ],
+   "yaw_deg": 280.4,
+   "taille": [
+    0.64,
+    0.64,
+    3.18
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_90",
+   "position": [
+    95.65,
+    -0.3,
+    114.06
+   ],
+   "yaw_deg": 274.8,
+   "taille": [
+    1.09,
+    1.09,
+    5.46
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_91",
+   "position": [
+    -116.3,
+    -0.3,
+    -38.99
+   ],
+   "yaw_deg": 173.0,
+   "taille": [
+    1.15,
+    1.15,
+    5.75
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_92",
+   "position": [
+    -119.51,
+    -0.3,
+    -85.63
+   ],
+   "yaw_deg": 129.7,
+   "taille": [
+    0.9,
+    0.9,
+    4.49
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_93",
+   "position": [
+    -86.9,
+    -0.3,
+    96.14
+   ],
+   "yaw_deg": 157.5,
+   "taille": [
+    1.04,
+    1.04,
+    5.22
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_94",
+   "position": [
+    -97.18,
+    -0.3,
+    4.23
+   ],
+   "yaw_deg": 40.2,
+   "taille": [
+    1.03,
+    1.03,
+    5.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_95",
+   "position": [
+    -24.2,
+    -0.3,
+    114.17
+   ],
+   "yaw_deg": 175.6,
+   "taille": [
+    0.76,
+    0.76,
+    3.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_96",
+   "position": [
+    -129.52,
+    -0.3,
+    9.41
+   ],
+   "yaw_deg": 352.1,
+   "taille": [
+    0.69,
+    0.69,
+    3.46
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_97",
+   "position": [
+    -144.21,
+    -0.3,
+    34.42
+   ],
+   "yaw_deg": 140.3,
+   "taille": [
+    1.12,
+    1.12,
+    5.61
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_98",
+   "position": [
+    105.34,
+    -0.3,
+    -58.33
+   ],
+   "yaw_deg": 297.1,
+   "taille": [
+    0.84,
+    0.84,
+    4.21
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_99",
+   "position": [
+    -53.86,
+    -0.3,
+    128.15
+   ],
+   "yaw_deg": 110.5,
+   "taille": [
+    0.83,
+    0.83,
+    4.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_100",
+   "position": [
+    22.89,
+    -0.3,
+    85.8
+   ],
+   "yaw_deg": 160.9,
+   "taille": [
+    0.64,
+    0.64,
+    3.2
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_101",
+   "position": [
+    -83.34,
+    -0.3,
+    113.78
+   ],
+   "yaw_deg": 268.3,
+   "taille": [
+    1.04,
+    1.04,
+    5.2
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_102",
+   "position": [
+    31.27,
+    -0.3,
+    62.64
+   ],
+   "yaw_deg": 355.2,
+   "taille": [
+    1.13,
+    1.13,
+    5.63
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_103",
+   "position": [
+    -106.22,
+    -0.3,
+    -132.72
+   ],
+   "yaw_deg": 333.4,
+   "taille": [
+    1.02,
+    1.02,
+    5.12
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_104",
+   "position": [
+    57.28,
+    -0.3,
+    90.94
+   ],
+   "yaw_deg": 252.5,
+   "taille": [
+    0.93,
+    0.93,
+    4.66
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_105",
+   "position": [
+    -74.06,
+    -0.3,
+    57.87
+   ],
+   "yaw_deg": 5.6,
+   "taille": [
+    0.89,
+    0.89,
+    4.44
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_106",
+   "position": [
+    -110.58,
+    -0.3,
+    -32.29
+   ],
+   "yaw_deg": 49.2,
+   "taille": [
+    0.8,
+    0.8,
+    4.02
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_107",
+   "position": [
+    -79.2,
+    -0.3,
+    119.76
+   ],
+   "yaw_deg": 174.1,
+   "taille": [
+    0.78,
+    0.78,
+    3.92
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_108",
+   "position": [
+    -114.25,
+    -0.3,
+    -21.12
+   ],
+   "yaw_deg": 83.4,
+   "taille": [
+    1.12,
+    1.12,
+    5.61
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_109",
+   "position": [
+    94.15,
+    -0.3,
+    106.78
+   ],
+   "yaw_deg": 259.0,
+   "taille": [
+    0.75,
+    0.75,
+    3.76
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "jeune_arbre_110",
+   "position": [
+    28.18,
+    -0.3,
+    138.36
+   ],
+   "yaw_deg": 96.0,
+   "taille": [
+    0.82,
+    0.82,
+    4.08
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_1",
+   "position": [
+    43.42,
+    -0.3,
+    75.81
+   ],
+   "yaw_deg": 20.3,
+   "taille": [
+    3.08,
+    3.08,
+    1.95
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_2",
+   "position": [
+    22.52,
+    -0.3,
+    101.16
+   ],
+   "yaw_deg": 279.7,
+   "taille": [
+    1.56,
+    1.56,
+    0.99
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_3",
+   "position": [
+    -12.95,
+    -0.3,
+    59.36
+   ],
+   "yaw_deg": 357.3,
+   "taille": [
+    1.88,
+    1.88,
+    1.19
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_4",
+   "position": [
+    -109.0,
+    -0.3,
+    107.18
+   ],
+   "yaw_deg": 214.0,
+   "taille": [
+    1.49,
+    1.49,
+    0.94
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_5",
+   "position": [
+    59.81,
+    -0.3,
+    54.22
+   ],
+   "yaw_deg": 77.8,
+   "taille": [
+    2.11,
+    2.11,
+    1.34
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_6",
+   "position": [
+    6.82,
+    -0.3,
+    56.15
+   ],
+   "yaw_deg": 242.7,
+   "taille": [
+    2.23,
+    2.23,
+    1.41
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_7",
+   "position": [
+    31.72,
+    -0.3,
+    101.67
+   ],
+   "yaw_deg": 185.1,
+   "taille": [
+    1.36,
+    1.36,
+    0.86
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_8",
+   "position": [
+    -143.92,
+    -0.3,
+    95.21
+   ],
+   "yaw_deg": 85.5,
+   "taille": [
+    2.91,
+    2.91,
+    1.85
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_9",
+   "position": [
+    25.86,
+    -0.3,
+    57.38
+   ],
+   "yaw_deg": 3.0,
+   "taille": [
+    2.09,
+    2.09,
+    1.32
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_10",
+   "position": [
+    -102.53,
+    -0.3,
+    -47.61
+   ],
+   "yaw_deg": 113.7,
+   "taille": [
+    2.27,
+    2.27,
+    1.44
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_11",
+   "position": [
+    19.72,
+    -0.3,
+    138.59
+   ],
+   "yaw_deg": 156.8,
+   "taille": [
+    3.3,
+    3.3,
+    2.09
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_12",
+   "position": [
+    24.21,
+    -0.3,
+    79.42
+   ],
+   "yaw_deg": 182.0,
+   "taille": [
+    1.25,
+    1.25,
+    0.79
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_13",
+   "position": [
+    23.74,
+    -0.3,
+    62.5
+   ],
+   "yaw_deg": 306.8,
+   "taille": [
+    2.79,
+    2.79,
+    1.77
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_14",
+   "position": [
+    33.03,
+    -0.3,
+    116.37
+   ],
+   "yaw_deg": 103.9,
+   "taille": [
+    1.79,
+    1.79,
+    1.13
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_15",
+   "position": [
+    -84.43,
+    -0.3,
+    130.71
+   ],
+   "yaw_deg": 190.9,
+   "taille": [
+    3.29,
+    3.29,
+    2.09
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_16",
+   "position": [
+    -123.1,
+    -0.3,
+    -55.94
+   ],
+   "yaw_deg": 86.8,
+   "taille": [
+    1.44,
+    1.44,
+    0.91
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_17",
+   "position": [
+    -118.92,
+    -0.3,
+    107.75
+   ],
+   "yaw_deg": 180.7,
+   "taille": [
+    2.67,
+    2.67,
+    1.69
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_18",
+   "position": [
+    -91.08,
+    -0.3,
+    92.45
+   ],
+   "yaw_deg": 209.9,
+   "taille": [
+    1.88,
+    1.88,
+    1.19
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_19",
+   "position": [
+    63.55,
+    -0.3,
+    62.97
+   ],
+   "yaw_deg": 248.6,
+   "taille": [
+    3.03,
+    3.03,
+    1.92
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_20",
+   "position": [
+    27.14,
+    -0.3,
+    88.34
+   ],
+   "yaw_deg": 177.2,
+   "taille": [
+    3.02,
+    3.02,
+    1.91
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_21",
+   "position": [
+    -114.95,
+    -0.3,
+    -11.72
+   ],
+   "yaw_deg": 347.0,
+   "taille": [
+    2.13,
+    2.13,
+    1.35
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_22",
+   "position": [
+    -53.92,
+    -0.3,
+    133.38
+   ],
+   "yaw_deg": 148.5,
+   "taille": [
+    2.37,
+    2.37,
+    1.5
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_23",
+   "position": [
+    136.14,
+    -0.3,
+    2.36
+   ],
+   "yaw_deg": 346.4,
+   "taille": [
+    3.31,
+    3.31,
+    2.1
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_24",
+   "position": [
+    66.85,
+    -0.3,
+    76.27
+   ],
+   "yaw_deg": 108.8,
+   "taille": [
+    2.43,
+    2.43,
+    1.54
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_25",
+   "position": [
+    -138.02,
+    -0.3,
+    -24.61
+   ],
+   "yaw_deg": 30.3,
+   "taille": [
+    1.65,
+    1.65,
+    1.04
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_26",
+   "position": [
+    -116.79,
+    -0.3,
+    48.76
+   ],
+   "yaw_deg": 246.5,
+   "taille": [
+    1.68,
+    1.68,
+    1.06
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_27",
+   "position": [
+    -76.73,
+    -0.3,
+    65.63
+   ],
+   "yaw_deg": 230.5,
+   "taille": [
+    2.84,
+    2.84,
+    1.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_28",
+   "position": [
+    -10.78,
+    -0.3,
+    115.65
+   ],
+   "yaw_deg": 172.2,
+   "taille": [
+    2.31,
+    2.31,
+    1.47
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_29",
+   "position": [
+    78.5,
+    -0.3,
+    137.27
+   ],
+   "yaw_deg": 106.1,
+   "taille": [
+    2.72,
+    2.72,
+    1.72
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_30",
+   "position": [
+    -128.48,
+    -0.3,
+    84.69
+   ],
+   "yaw_deg": 358.5,
+   "taille": [
+    2.88,
+    2.88,
+    1.82
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_31",
+   "position": [
+    -25.17,
+    -0.3,
+    108.07
+   ],
+   "yaw_deg": 182.3,
+   "taille": [
+    3.17,
+    3.17,
+    2.01
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_32",
+   "position": [
+    -25.84,
+    -0.3,
+    64.88
+   ],
+   "yaw_deg": 36.0,
+   "taille": [
+    1.83,
+    1.83,
+    1.16
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_33",
+   "position": [
+    -18.57,
+    -0.3,
+    114.38
+   ],
+   "yaw_deg": 294.9,
+   "taille": [
+    1.94,
+    1.94,
+    1.23
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_34",
+   "position": [
+    -133.43,
+    -0.3,
+    74.29
+   ],
+   "yaw_deg": 10.6,
+   "taille": [
+    2.54,
+    2.54,
+    1.61
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_35",
+   "position": [
+    59.26,
+    -0.3,
+    107.27
+   ],
+   "yaw_deg": 276.0,
+   "taille": [
+    3.19,
+    3.19,
+    2.02
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_36",
+   "position": [
+    -106.5,
+    -0.3,
+    42.83
+   ],
+   "yaw_deg": 227.3,
+   "taille": [
+    2.62,
+    2.62,
+    1.66
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_37",
+   "position": [
+    -41.54,
+    -0.3,
+    108.4
+   ],
+   "yaw_deg": 153.8,
+   "taille": [
+    2.44,
+    2.44,
+    1.55
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_38",
+   "position": [
+    21.25,
+    -0.3,
+    97.25
+   ],
+   "yaw_deg": 339.9,
+   "taille": [
+    1.77,
+    1.77,
+    1.12
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_39",
+   "position": [
+    -111.41,
+    -0.3,
+    -67.87
+   ],
+   "yaw_deg": 154.2,
+   "taille": [
+    1.71,
+    1.71,
+    1.08
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_40",
+   "position": [
+    -141.27,
+    -0.3,
+    59.23
+   ],
+   "yaw_deg": 124.6,
+   "taille": [
+    1.66,
+    1.66,
+    1.05
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_41",
+   "position": [
+    -139.07,
+    -0.3,
+    131.16
+   ],
+   "yaw_deg": 29.4,
+   "taille": [
+    1.34,
+    1.34,
+    0.85
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_42",
+   "position": [
+    75.15,
+    -0.3,
+    115.79
+   ],
+   "yaw_deg": 180.2,
+   "taille": [
+    1.15,
+    1.15,
+    0.73
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_43",
+   "position": [
+    90.78,
+    -0.3,
+    -69.35
+   ],
+   "yaw_deg": 293.2,
+   "taille": [
+    1.8,
+    1.8,
+    1.14
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_44",
+   "position": [
+    -16.05,
+    -0.3,
+    135.37
+   ],
+   "yaw_deg": 124.1,
+   "taille": [
+    2.83,
+    2.83,
+    1.79
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_45",
+   "position": [
+    -69.53,
+    -0.3,
+    72.47
+   ],
+   "yaw_deg": 5.5,
+   "taille": [
+    1.26,
+    1.26,
+    0.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_46",
+   "position": [
+    68.35,
+    -0.3,
+    91.19
+   ],
+   "yaw_deg": 152.4,
+   "taille": [
+    2.84,
+    2.84,
+    1.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_47",
+   "position": [
+    -135.25,
+    -0.3,
+    103.43
+   ],
+   "yaw_deg": 248.0,
+   "taille": [
+    1.71,
+    1.71,
+    1.08
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_48",
+   "position": [
+    -108.86,
+    -0.3,
+    132.06
+   ],
+   "yaw_deg": 282.8,
+   "taille": [
+    3.28,
+    3.28,
+    2.08
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_49",
+   "position": [
+    29.55,
+    -0.3,
+    80.74
+   ],
+   "yaw_deg": 62.8,
+   "taille": [
+    1.22,
+    1.22,
+    0.77
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_50",
+   "position": [
+    -70.13,
+    -0.3,
+    98.9
+   ],
+   "yaw_deg": 153.0,
+   "taille": [
+    3.09,
+    3.09,
+    1.96
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_51",
+   "position": [
+    -45.61,
+    -0.3,
+    106.55
+   ],
+   "yaw_deg": 203.4,
+   "taille": [
+    1.18,
+    1.18,
+    0.75
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_52",
+   "position": [
+    -55.4,
+    -0.3,
+    51.07
+   ],
+   "yaw_deg": 271.0,
+   "taille": [
+    2.6,
+    2.6,
+    1.65
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_53",
+   "position": [
+    46.76,
+    -0.3,
+    88.77
+   ],
+   "yaw_deg": 162.5,
+   "taille": [
+    1.75,
+    1.75,
+    1.11
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_54",
+   "position": [
+    -35.14,
+    -0.3,
+    126.75
+   ],
+   "yaw_deg": 269.6,
+   "taille": [
+    1.16,
+    1.16,
+    0.73
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_55",
+   "position": [
+    16.46,
+    -0.3,
+    125.28
+   ],
+   "yaw_deg": 35.3,
+   "taille": [
+    1.17,
+    1.17,
+    0.74
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_56",
+   "position": [
+    16.22,
+    -0.3,
+    89.75
+   ],
+   "yaw_deg": 324.2,
+   "taille": [
+    2.17,
+    2.17,
+    1.38
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_57",
+   "position": [
+    -87.51,
+    -0.3,
+    136.42
+   ],
+   "yaw_deg": 227.2,
+   "taille": [
+    2.85,
+    2.85,
+    1.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_58",
+   "position": [
+    -43.63,
+    -0.3,
+    72.57
+   ],
+   "yaw_deg": 57.3,
+   "taille": [
+    3.22,
+    3.22,
+    2.04
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_59",
+   "position": [
+    108.01,
+    -0.3,
+    133.65
+   ],
+   "yaw_deg": 130.9,
+   "taille": [
+    1.18,
+    1.18,
+    0.75
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_60",
+   "position": [
+    -123.75,
+    -0.3,
+    -60.59
+   ],
+   "yaw_deg": 258.5,
+   "taille": [
+    2.8,
+    2.8,
+    1.78
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_61",
+   "position": [
+    100.98,
+    -0.3,
+    17.0
+   ],
+   "yaw_deg": 1.9,
+   "taille": [
+    1.4,
+    1.4,
+    0.89
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_62",
+   "position": [
+    -91.71,
+    -0.3,
+    56.9
+   ],
+   "yaw_deg": 98.0,
+   "taille": [
+    3.3,
+    3.3,
+    2.09
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_63",
+   "position": [
+    -121.48,
+    -0.3,
+    34.75
+   ],
+   "yaw_deg": 108.2,
+   "taille": [
+    1.81,
+    1.81,
+    1.15
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_64",
+   "position": [
+    -34.86,
+    -0.3,
+    88.54
+   ],
+   "yaw_deg": 13.6,
+   "taille": [
+    1.84,
+    1.84,
+    1.16
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_65",
+   "position": [
+    -7.56,
+    -0.3,
+    135.62
+   ],
+   "yaw_deg": 107.9,
+   "taille": [
+    2.37,
+    2.37,
+    1.5
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_66",
+   "position": [
+    88.02,
+    -0.3,
+    -92.28
+   ],
+   "yaw_deg": 184.6,
+   "taille": [
+    2.22,
+    2.22,
+    1.4
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_67",
+   "position": [
+    -120.59,
+    -0.3,
+    138.64
+   ],
+   "yaw_deg": 213.4,
+   "taille": [
+    3.24,
+    3.24,
+    2.05
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_68",
+   "position": [
+    33.53,
+    -0.3,
+    80.96
+   ],
+   "yaw_deg": 295.3,
+   "taille": [
+    1.52,
+    1.52,
+    0.96
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_69",
+   "position": [
+    -132.79,
+    -0.3,
+    39.2
+   ],
+   "yaw_deg": 354.6,
+   "taille": [
+    1.65,
+    1.65,
+    1.05
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_70",
+   "position": [
+    -110.26,
+    -0.3,
+    139.48
+   ],
+   "yaw_deg": 328.6,
+   "taille": [
+    1.22,
+    1.22,
+    0.77
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_71",
+   "position": [
+    82.03,
+    -0.3,
+    88.85
+   ],
+   "yaw_deg": 133.0,
+   "taille": [
+    1.87,
+    1.87,
+    1.19
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_72",
+   "position": [
+    -70.24,
+    -0.3,
+    142.51
+   ],
+   "yaw_deg": 39.6,
+   "taille": [
+    1.15,
+    1.15,
+    0.73
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_73",
+   "position": [
+    -74.14,
+    -0.3,
+    126.28
+   ],
+   "yaw_deg": 28.8,
+   "taille": [
+    2.75,
+    2.75,
+    1.74
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_74",
+   "position": [
+    -109.17,
+    -0.3,
+    -19.34
+   ],
+   "yaw_deg": 44.5,
+   "taille": [
+    1.63,
+    1.63,
+    1.03
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_75",
+   "position": [
+    -39.21,
+    -0.3,
+    82.63
+   ],
+   "yaw_deg": 311.4,
+   "taille": [
+    1.47,
+    1.47,
+    0.93
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_76",
+   "position": [
+    142.88,
+    -0.3,
+    -6.46
+   ],
+   "yaw_deg": 121.8,
+   "taille": [
+    2.5,
+    2.5,
+    1.58
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_77",
+   "position": [
+    -50.34,
+    -0.3,
+    66.2
+   ],
+   "yaw_deg": 308.8,
+   "taille": [
+    2.18,
+    2.18,
+    1.38
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_78",
+   "position": [
+    -140.09,
+    -0.3,
+    -9.0
+   ],
+   "yaw_deg": 199.9,
+   "taille": [
+    3.25,
+    3.25,
+    2.06
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_79",
+   "position": [
+    -122.27,
+    -0.3,
+    51.11
+   ],
+   "yaw_deg": 351.3,
+   "taille": [
+    3.03,
+    3.03,
+    1.92
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_80",
+   "position": [
+    -127.87,
+    -0.3,
+    41.27
+   ],
+   "yaw_deg": 287.3,
+   "taille": [
+    1.23,
+    1.23,
+    0.78
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_81",
+   "position": [
+    89.32,
+    -0.3,
+    -76.31
+   ],
+   "yaw_deg": 176.2,
+   "taille": [
+    1.77,
+    1.77,
+    1.12
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_82",
+   "position": [
+    -130.67,
+    -0.3,
+    99.19
+   ],
+   "yaw_deg": 123.4,
+   "taille": [
+    2.46,
+    2.46,
+    1.56
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_83",
+   "position": [
+    -53.49,
+    -0.3,
+    101.33
+   ],
+   "yaw_deg": 92.7,
+   "taille": [
+    1.52,
+    1.52,
+    0.96
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_84",
+   "position": [
+    -27.7,
+    -0.3,
+    87.3
+   ],
+   "yaw_deg": 121.1,
+   "taille": [
+    2.0,
+    2.0,
+    1.27
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_85",
+   "position": [
+    -7.95,
+    -0.3,
+    144.66
+   ],
+   "yaw_deg": 282.0,
+   "taille": [
+    1.91,
+    1.91,
+    1.21
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_86",
+   "position": [
+    -104.32,
+    -0.3,
+    -52.06
+   ],
+   "yaw_deg": 122.8,
+   "taille": [
+    1.44,
+    1.44,
+    0.91
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_87",
+   "position": [
+    128.28,
+    -0.3,
+    -126.63
+   ],
+   "yaw_deg": 51.3,
+   "taille": [
+    2.68,
+    2.68,
+    1.7
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_88",
+   "position": [
+    100.31,
+    -0.3,
+    109.26
+   ],
+   "yaw_deg": 305.0,
+   "taille": [
+    2.03,
+    2.03,
+    1.29
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_89",
+   "position": [
+    -143.54,
+    -0.3,
+    5.4
+   ],
+   "yaw_deg": 246.7,
+   "taille": [
+    2.21,
+    2.21,
+    1.4
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_90",
+   "position": [
+    -42.3,
+    -0.3,
+    103.95
+   ],
+   "yaw_deg": 9.4,
+   "taille": [
+    1.45,
+    1.45,
+    0.92
+   ],
+   "solide": true,
+   "cache": true
+  }
+ ],
+ "hangings": [],
+ "lueurs": {
+  "moments": {
+   "matin": 0.4,
+   "jour": 0.12,
+   "soir": 0.9,
+   "nuit": 1.0
+  },
+  "couleur": "ffb058",
+  "maisons": [
+   "maison_0",
+   "maison_1",
+   "maison_2",
+   "maison_3",
+   "maison_4",
+   "maison_5",
+   "maison_6",
+   "maison_7",
+   "maison_8",
+   "maison_9",
+   "maison_10",
+   "maison_11",
+   "maison_12",
+   "maison_13",
+   "maison_14",
+   "maison_15",
+   "maison_16",
+   "maison_17",
+   "maison_18",
+   "maison_19",
+   "maison_20",
+   "maison_21",
+   "maison_22",
+   "maison_23",
+   "maison_24",
+   "maison_25",
+   "maison_26",
+   "maison_27",
+   "maison_28",
+   "maison_29",
+   "maison_30",
+   "maison_31",
+   "maison_32",
+   "maison_33",
+   "maison_34",
+   "maison_35",
+   "maison_36",
+   "maison_37",
+   "maison_38",
+   "maison_39",
+   "maison_40",
+   "maison_41",
+   "maison_42",
+   "maison_43",
+   "maison_44",
+   "maison_45",
+   "faubourg_0",
+   "faubourg_1",
+   "faubourg_2",
+   "faubourg_3",
+   "faubourg_4",
+   "toit_maison",
+   "palais"
+  ],
+  "taches": [
+   [
+    0,
+    -76,
+    13,
+    "ffb058"
+   ],
+   [
+    0,
+    -92,
+    8,
+    "ffd890"
+   ],
+   [
+    0,
+    7,
+    12,
+    "ffb058"
+   ],
+   [
+    0,
+    48,
+    6,
+    "ffb058"
+   ],
+   [
+    -17,
+    -25,
+    6,
+    "30d0c4"
+   ],
+   [
+    17,
+    -25,
+    6,
+    "30d0c4"
+   ],
+   [
+    56,
+    -104,
+    9,
+    "30d0c4"
+   ],
+   [
+    92,
+    -20,
+    8,
+    "ff9a4c"
+   ],
+   [
+    -108,
+    80,
+    9,
+    "ffb058"
+   ],
+   [
+    -54,
+    -62,
+    7,
+    "ffb058"
+   ],
+   [
+    7,
+    124,
+    7,
+    "ffa04c"
+   ]
+  ]
+ },
+ "zones": [],
+ "torches": []
+}

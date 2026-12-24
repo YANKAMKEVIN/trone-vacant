@@ -90,6 +90,17 @@ static func region_of(place_id: String) -> String:
 	return str((map_data().get("lieux", {}) as Dictionary).get(place_id, ""))
 
 
+## Vrai si la destination [param lieu] est le lieu [param here], ou la seule que la région [param here] remplace
+## (le camp de l'Aube dans la région du gué). Une région à plusieurs destinations (la capitale) les laisse ouvertes.
+static func _is_here(lieu: String, here: String) -> bool:
+	if lieu == here:
+		return true
+	var inside: Dictionary = RegionStory.of(here).get("arrivees", {})
+	if not inside.has(lieu):
+		return false
+	return _raw().filter(func(d: Dictionary) -> bool: return inside.has(str(d.get("lieu", "")))).size() == 1
+
+
 ## Destinations visibles : {id, nom, texte, carte (Vector2), ouverte, raison, quete, faite, ici}.
 ## [param here] : le lieu où se tient Kamé (sa destination est marquée « ici », sans départ).
 static func destinations(flags: Dictionary, here: String = "") -> Array[Dictionary]:
@@ -107,7 +118,7 @@ static func destinations(flags: Dictionary, here: String = "") -> Array[Dictiona
 				break
 		if quest.is_empty() and not shown.is_empty():
 			quest = shown[0]
-		var is_here := str(d.get("lieu", "")) == here
+		var is_here := _is_here(str(d.get("lieu", "")), here)
 		var open := StoryScene.holds(str(d.get("ouvre_si", "")), flags) and not is_here
 		out.append({"id": str(d.id), "nom": str(d.get("nom", d.id)), "texte": str(d.get("texte", "")),
 			"carte": map_position(d), "ouverte": open, "ici": is_here,
