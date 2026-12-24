@@ -141,6 +141,9 @@ func _ring_mesh(ring: Dictionary) -> MeshInstance3D:
 		var at := Vector3(tree.x, tree.y, tree.z)
 		var side := Vector3(-at.z, 0.0, at.x).normalized() * tree.w * 0.21
 		var tone := base.darkened(0.1 * FarLayout._hash(i, 41)).lightened(0.06 * FarLayout._hash(i, 43))
+		if bool(ring.get("couronnes_etagees", false)):
+			FarPines.append(verts, colors, at, tree.w, tone, i)
+			continue
 		var apex := Vector3(at.x, at.y + tree.w, at.z)
 		# Deux pans : l'un dans la lumière, l'autre dans l'ombre, et le pin prend du volume.
 		verts.append_array([at - side, apex, at, at, apex, at + side])

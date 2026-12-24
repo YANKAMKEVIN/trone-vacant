@@ -125,6 +125,7 @@
       "couleur": "#25362e",
       "pas": 3.0,
       "cimes": 9.0,
+      "couronnes_etagees": true,
       "rangs": 3
     },
     {

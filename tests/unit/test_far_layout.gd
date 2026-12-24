@@ -167,3 +167,27 @@ func test_painted_panorama_is_complete() -> void:
 	assert_eq(paths.size(), FarScenery.PANORAMA_PARTS.size())
 	for path: String in paths:
 		assert_true(ResourceLoader.exists(path), path)
+
+
+func test_layered_pines_have_depth_without_exceeding_the_distant_forest_budget() -> void:
+	var ring: Dictionary = region.anneaux[0]
+	for id in PLACES:
+		var far := _far(id)
+		var scenery := FarScenery.new()
+		scenery.far = far
+		add_child_autofree(scenery)
+		var mesh := scenery._ring_mesh(ring)
+		var vertices: PackedVector3Array = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		assert_eq(mesh.mesh.get_surface_count(), 1, "un dessin pour tout l'anneau : " + id)
+		assert_lt(vertices.size() / 3, 35000, "budget de la forêt lointaine : " + id)
+		var start := FarLayout.ring_profile(far, ring).size() * 12
+		var normal := (vertices[start] - vertices[start + 1]).cross(vertices[start + 2] - vertices[start + 1])
+		assert_gt(absf(normal.dot(vertices[start + 5] - vertices[start + 1])), 0.01,
+			"les branches ne sont plus un panneau plat : " + id)
+		var finite := true
+		var outside := true
+		for point in vertices:
+			finite = finite and point.is_finite()
+			outside = outside and Vector2(point.x, point.z).length() > float(far.rayon_lieu)
+		assert_true(finite)
+		assert_true(outside, "les couronnes ne recouvrent jamais le terrain jouable : " + id)
