@@ -17,7 +17,7 @@ Budgets Monts/Savanes et passage du Grand Grenier corrigés : 35 tests / 28 334 
 Films muets distants : seize rendus relancés sur `b087516f` à cadence diagnostique 8, après rejeux complets réussis des chapitres 2 et 3. Contraste des plaques 3D renforcé, comparaison native en attente. **Revue artistique globale non terminée ; 18/20 non validé.**
 Trois tests rouges corrigés (27 tests / 290 assertions avec la régression du Fleuve). Deux voies du chapitre 9 rejouées à cadence 8 avec succès ; nouveau film distant et CI en cours.
 Chapitre 2 : borne et deux pins retirés du cadrage du défilé ; collisions déplacées aussi, bot intégral réussi, comparatif natif avant/après relu et versionné dans `docs/qa/captures/campagne-2026-12-24/`.
-Chapitre 3 : survol du film et raccord de l’ellipse examinés ; fenêtres ciblées encore à compléter. Chapitre 4 en téléchargement.
+Chapitre 3 : échange Aya–Sika dégagé des enfants figurants. Chapitre 4 : figurants écartés de l’arène et soldats de dialogue liés à leur combat, captures natives relues ; chapitres 3 et 4 rejoués entièrement avec succès. Lot population : 10 tests / 1 668 assertions. Chapitre 5 : premier survol du film effectué, lisibilité nocturne du Grenier à examiner.
 Fenêtre et son autorisés si nécessaires par Kevin lors de cette reprise ; rendus locaux brefs réalisés sans son. Aucune validation téléphone incluse dans cette passe.
 
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)

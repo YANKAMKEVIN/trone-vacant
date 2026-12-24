@@ -1,0 +1,21 @@
+{
+  "audio": "Dummy",
+  "aya_visible": true,
+  "controle_headless": false,
+  "etat_construit": true,
+  "figurants": [
+    {
+      "id": "enfant_a",
+      "model": "novice",
+      "visible": false
+    },
+    {
+      "id": "enfant_b",
+      "model": "enfant_bleu",
+      "visible": false
+    }
+  ],
+  "scene": "ch3_07_mensonge",
+  "sika_visible": true,
+  "texte": "Ils cherchaient une voleuse. Dors, maintenant."
+}
