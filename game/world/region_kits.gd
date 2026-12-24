@@ -8,7 +8,7 @@ extends RefCounted
 
 const ALL: Array[GDScript] = [preload("res://game/world/kit_forest.gd"), preload("res://game/world/kit_iron.gd"),
 	preload("res://game/world/kit_river.gd"), preload("res://game/world/kit_slate.gd"), preload("res://game/world/kit_mist.gd"),
-	preload("res://game/world/kit_peaks.gd")]
+	preload("res://game/world/kit_peaks.gd"), preload("res://game/world/kit_spring.gd")]
 
 
 ## Classe qui connaît la pièce [param kind], ou null (pièce des Savanes, [KitWind]).

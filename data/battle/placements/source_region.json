@@ -1,0 +1,27 @@
+{
+  "_doc": "Écrit par tools/region/recit_source.py : combats du chapitres 3 et 4 sur les paliers de la région ; reg_* : départ d'essai hors de l'histoire. Valeurs [D].",
+  "rencontres": [
+    {"id": "ndeye", "rencontre": "ch3_ndeye", "regard_deg": 0.0, "terrain": {"centre": [-43.0, -37.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "tano", "rencontre": "ch3_tano", "regard_deg": 0.0, "terrain": {"centre": [-43.0, -37.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "ahou", "rencontre": "ch3_ahou", "regard_deg": 0.0, "terrain": {"centre": [-43.0, -37.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "owona", "rencontre": "ch3_owona", "regard_deg": 0.0, "terrain": {"centre": [-43.0, -37.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "owona_montree", "rencontre": "ch3_owona_montree", "regard_deg": 0.0, "terrain": {"centre": [-43.0, -37.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "chiens", "rencontre": "ch3_chiens", "regard_deg": 0.0, "terrain": {"centre": [-82.8, 48.9], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch3.etape=gorge"},
+    {"id": "singes", "rencontre": "ch3_singes", "regard_deg": -90.0, "terrain": {"centre": [-115.3, 43.1], "yaw_deg": -90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch3.etape=gorge"},
+    {"id": "meute_1", "rencontre": "ch3_meute_1", "regard_deg": 0.0, "terrain": {"centre": [-98.0, 95.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "meute_2", "rencontre": "ch3_meute_2", "regard_deg": 0.0, "terrain": {"centre": [-98.0, 95.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "chiens_retour", "rencontre": "ch4_gorge_chiens", "regard_deg": 180.0, "terrain": {"centre": [-84.9, 46.2], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch4.etape=retour|ch4.etape=gorge"},
+    {"id": "source_chiens", "rencontre": "ch3_source_chiens", "regard_deg": 0.0, "terrain": {"centre": [-16.9, 37.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch3.etape=chercheurs | ch3.etape=fouille"},
+    {"id": "belvedere_singes", "rencontre": "ch3_belvedere_singes", "regard_deg": 90.0, "terrain": {"centre": [44.1, -8.3], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch3.etape=chercheurs | ch3.etape=fouille"},
+    {"id": "siege_1", "rencontre": "ch4_siege_1", "regard_deg": 90.0, "terrain": {"centre": [-14.6, 10.6], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch4.etape=siege"},
+    {"id": "siege_2", "rencontre": "ch4_siege_2", "regard_deg": 90.0, "terrain": {"centre": [25.5, 15.2], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch4.etape=siege"},
+    {"id": "ewane", "rencontre": "ch4_ewane", "regard_deg": 0.0, "terrain": {"centre": [32.0, 42.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "soldats_kossa", "rencontre": "ch4_soldats_kossa", "regard_deg": 0.0, "terrain": {"centre": [97.0, 54.0], "yaw_deg": 180.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},
+    {"id": "varans_1", "rencontre": "ch4_varans_1", "regard_deg": 180.0, "terrain": {"centre": [99.0, 4.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch4.etape=digue"},
+    {"id": "varans_2", "rencontre": "ch4_varans_2", "regard_deg": 180.0, "terrain": {"centre": [84.5, -25.9], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch4.etape=digue"},
+    {"id": "grand_varan", "rencontre": "ch4_grand_varan", "regard_deg": 180.0, "terrain": {"centre": [95.0, -47.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "reg_chiens_retour", "rencontre": "ch4_gorge_chiens", "regard_deg": 180.0, "terrain": {"centre": [-84.9, 46.2], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "chapitre4.fini & !ch4.etape"},
+    {"id": "reg_varans_1", "rencontre": "ch4_varans_1", "regard_deg": 180.0, "terrain": {"centre": [99.0, 4.0], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "chapitre4.fini & !ch4.etape"},
+    {"id": "reg_belvedere_singes", "rencontre": "ch3_belvedere_singes", "regard_deg": 90.0, "terrain": {"centre": [44.1, -8.3], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "chapitre4.fini & !ch4.etape"}
+  ]
+}

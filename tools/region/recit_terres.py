@@ -14,7 +14,7 @@ TRIGGERS = {
     "serment_mvondo": ("mbehla", "serment_mvondo", [-5, 2], {}), "serment_ayissi": ("mbehla", "serment_ayissi", [-5, 2], {}),
     "tribut": ("vallee", "tribut", [102, 33], {**AUTO, "rayon": 5.0}), "soigner": ("vallee", "soigner", [112.4, 50.4], {}), "bilong": ("vallee", "bilong", [102.4, 61], {}), "colline": ("vallee", "colline", [79.6, 58], {"rayon": 1.8}),
     "veuve": ("vallee", "veuve", [112, 63.4], {}), "depart_vallee": ("vallee", "depart", [119.4, 44.6], {"rayon": 2.4}),
-    "bergeries": ("bergeries", "arrivee", [113.4, -16], {**AUTO, "rayon": 5.0}), "foyer_bergeries": ("bergeries", "foyer", [98.5, -38], {"rayon": 1.3}), "berger": ("bergeries", "berger", [90, -27.4], {}),
+    "bergeries": ("bergeries", "arrivee", [113.4, -16], {**AUTO, "rayon": 5.0}), "foyer_bergeries": ("bergeries", "foyer", [98.5, -38], {"rayon": 1.3}), "berger": ("bergeries", "berger", [90, -27.4], {"pnj": False}),
     "vers_falaises": ("bergeries", "vers_falaises", [88, -48.6], {"rayon": 2.8}),
     "falaises": ("falaises_aigles", "arrivee", [87, -52], {**AUTO, "rayon": 5.0}), "grotte": ("falaises_aigles", "grotte", [51, -97], {"rayon": 3.0}), "cavalier": ("falaises_aigles", "cavalier", [64, -109], {"rayon": 2.0}),
     "vers_pierre": ("falaises_aigles", "vers_pierre", [37, -90.6], {"rayon": 3.0}),
