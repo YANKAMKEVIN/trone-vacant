@@ -43,7 +43,6 @@ if __name__ == "__main__":
             leg(HOME),
             leg(walk("forge")[-4:] + [[-84, -78], [-97, -87], stop(-105, -93, 2), [-97, -87], [-84, -78], [-74, -86], [-63, -97], stop(-57.2, -103.2, 2), [-63, -97], [-74, -86]] + walk("forge", True)[:8] + walk("ravine_s") + [stop(-51.3, -34.8, 2)] + walk("ravine_s", True)
                 + after(walk("forge"), -44, -46)[1:-1] + [[-78, -75.6]], ["charbon_1", "charbon_2", "charbon_3", "ngando_feu"]),
-            leg([stop(0, -51.4, 1)]),
-            leg([stop(0, 22, 1), [5, 17], stop(8, 13.6, 3), [0, 12], stop(-8.2, 14, 6), [-6, 9], stop(-3.8, 4.6, 3)], ["ela_veille", "tidiane_1", "tidiane_2", "tidiane_3", "sekou_veille"], [0]),
+            leg([stop(0, -51.4, 1)] + walk("cercle", True)[1:] + [[8, 14], stop(0, 21, 3), [5, 17], stop(8, 13.6, 3), [0, 12], stop(-8.2, 14, 6), [-6, 9], stop(-3.8, 4.6, 3)], ["ela_veille", "tidiane_1", "tidiane_2", "tidiane_3", "sekou_veille"], [0]),
             leg(after(via(via(walk("passe"), 86, 66), 98, 91), 60, 28)[:-4] + [[105.6, 104]], [], [0]),
             leg(HOME), leg([[108, 131]]), OLD["chapitre2"]["etapes"][11]]})

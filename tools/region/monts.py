@@ -12,7 +12,7 @@ import os
 import sys
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import distance_transform_edt, gaussian_filter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atelier  # noqa: E402
@@ -73,6 +73,13 @@ def between():
 FOREST = step(-34, -46, X) * step(-30, -14, Z)
 
 
+def soften(h, kind):
+    """Adoucit les cassures des chemins, là où un palier plat coupe une pente ; les bords de la falaise ne comptent pas."""
+    path = (kind == atelier.CHEMIN).astype(float)
+    mean = gaussian_filter(h * path, 1.8) / np.maximum(gaussian_filter(path, 1.8), 1e-6)
+    return np.where(path > 0, mean, h)
+
+
 def relief():
     away = distance_transform_edt(~path_mask())
     rough = 3.2 * noise(13, 71) + 1.6 * noise(6, 72)
@@ -97,11 +104,14 @@ def relief():
         h = np.maximum(h, VOID + (y - VOID) * (1 - step(r * .42, r, q)))
     spans = [("cretes", (np.abs(Z + 48) < 11.2) & (np.abs(X - 78) < 9)), ("corde", (np.abs(X - 34) < 11.2) & (np.abs(Z + 80) < 9))]
     h, kind = atelier.carve(h, ROUTES, PALIERS, spans, 2.6)
+    h = soften(h, kind)
     for bx, bz, wide, deep in ((78, -48, 5, 9.6), (34, -80, 9.6, 5)):                                    # sous les ponts, le vide
         under = (np.abs(X - bx) < wide) & (np.abs(Z - bz) < deep)
         off = np.abs(Z - bz) if deep > wide else np.abs(X - bx)
         deck = 44.0 if deep > wide else 47.4                                                              # aucun rebord au bout des planches
-        h = np.where((np.abs(X - bx) < (3 if deep > wide else 13.4)) & (np.abs(Z - bz) < (13.4 if deep > wide else 3)), np.minimum(h, deck), h)
+        along, side = (np.abs(Z - bz), np.abs(X - bx)) if deep > wide else (np.abs(X - bx), np.abs(Z - bz))
+        level = (1 - step(14, 19, along)) * (1 - step(2.4, 5, side))
+        h = h * (1 - level) + deck * level
         h = np.where(under, np.minimum(h, 43.4 + (3.4 if deep < wide else 0) - 46 * step(9.6, 5.5, off)), h)
     kind, slope = atelier.slopes(h, kind, .85)
     return h, kind, slope, [(round(x, 1), round(z, 1), float(h[int(round(z + 150)), int(round(x + 150))])) for x, z, _, _ in peaks]

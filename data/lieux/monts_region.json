@@ -521,11 +521,11 @@
    "id": "parapet_2",
    "type": "muret_monts",
    "position": [
-    20.8,
+    22.39,
     0.0,
-    -2.25
+    0.01
    ],
-   "yaw_deg": 128,
+   "yaw_deg": 122,
    "taille": [
     8.0,
     8.0,
@@ -536,11 +536,11 @@
    "id": "parapet_3",
    "type": "muret_monts",
    "position": [
-    14.76,
+    8.59,
     0.0,
-    -7.89
+    -10.96
    ],
-   "yaw_deg": 146,
+   "yaw_deg": 161,
    "taille": [
     8.0,
     8.0,
@@ -551,11 +551,11 @@
    "id": "parapet_4",
    "type": "muret_monts",
    "position": [
-    -14.76,
+    -8.59,
     0.0,
-    -7.89
+    -10.96
    ],
-   "yaw_deg": 214,
+   "yaw_deg": 199,
    "taille": [
     8.0,
     8.0,
@@ -4897,12 +4897,6 @@
      0.96
     ],
     [
-     6.8,
-     -13.9,
-     208,
-     0.71
-    ],
-    [
      82.4,
      35.4,
      37,
@@ -4991,6 +4985,12 @@
      98.9,
      10,
      1.06
+    ],
+    [
+     121.7,
+     97.9,
+     133,
+     0.96
     ]
    ],
    "loin": 120,
@@ -5000,24 +5000,6 @@
    "piece": "rocher_monts",
    "portee": 26,
    "points": [
-    [
-     -127.6,
-     -16.5,
-     133,
-     0.81
-    ],
-    [
-     -40.2,
-     11.0,
-     236,
-     0.52
-    ],
-    [
-     121.7,
-     97.9,
-     133,
-     0.82
-    ],
     [
      105.7,
      93.2,
@@ -5719,6 +5701,24 @@
      -89.7,
      294,
      0.61
+    ],
+    [
+     24.8,
+     -23.4,
+     44,
+     0.48
+    ],
+    [
+     -36.7,
+     -48.5,
+     330,
+     0.71
+    ],
+    [
+     -91.9,
+     82.8,
+     140,
+     0.81
     ]
    ],
    "loin": 90,
@@ -5728,72 +5728,6 @@
    "piece": "fougere",
    "portee": 9,
    "points": [
-    [
-     -127.3,
-     -5.1,
-     152,
-     0.9
-    ],
-    [
-     -93.4,
-     26.0,
-     292,
-     1.04
-    ],
-    [
-     -118.0,
-     16.4,
-     120,
-     0.67
-    ],
-    [
-     -70.6,
-     40.0,
-     207,
-     1.13
-    ],
-    [
-     -77.9,
-     72.6,
-     104,
-     0.73
-    ],
-    [
-     -70.0,
-     54.9,
-     346,
-     1.1
-    ],
-    [
-     -53.4,
-     36.5,
-     46,
-     1.13
-    ],
-    [
-     -88.1,
-     6.1,
-     170,
-     1.08
-    ],
-    [
-     -96.3,
-     20.1,
-     240,
-     1.03
-    ],
-    [
-     -93.6,
-     49.2,
-     163,
-     0.89
-    ],
-    [
-     -46.6,
-     29.3,
-     341,
-     0.9
-    ],
     [
      -53.4,
      80.7,
@@ -9927,6 +9861,72 @@
      32.0,
      62,
      0.67
+    ],
+    [
+     -67.9,
+     64.8,
+     326,
+     1.06
+    ],
+    [
+     -47.0,
+     34.6,
+     168,
+     0.95
+    ],
+    [
+     -46.6,
+     93.7,
+     44,
+     1.17
+    ],
+    [
+     -52.0,
+     75.2,
+     206,
+     1.17
+    ],
+    [
+     -58.2,
+     112.4,
+     349,
+     0.74
+    ],
+    [
+     -121.8,
+     22.7,
+     69,
+     0.63
+    ],
+    [
+     -57.1,
+     78.0,
+     311,
+     0.79
+    ],
+    [
+     -130.6,
+     -6.5,
+     86,
+     0.68
+    ],
+    [
+     -64.1,
+     72.6,
+     339,
+     0.86
+    ],
+    [
+     -107.7,
+     -11.9,
+     215,
+     1.03
+    ],
+    [
+     -95.3,
+     17.8,
+     91,
+     0.72
     ]
    ],
    "ombre": false,
@@ -9937,108 +9937,6 @@
    "piece": "bruyere",
    "portee": 9,
    "points": [
-    [
-     61.2,
-     -82.9,
-     187,
-     1.0
-    ],
-    [
-     58.8,
-     33.4,
-     151,
-     0.56
-    ],
-    [
-     51.7,
-     2.5,
-     159,
-     1.2
-    ],
-    [
-     36.3,
-     0.9,
-     143,
-     0.54
-    ],
-    [
-     34.8,
-     20.8,
-     176,
-     1.1
-    ],
-    [
-     -63.8,
-     -79.9,
-     60,
-     1.03
-    ],
-    [
-     81.7,
-     62.2,
-     265,
-     0.59
-    ],
-    [
-     112.6,
-     132.3,
-     171,
-     0.96
-    ],
-    [
-     84.8,
-     -101.4,
-     282,
-     0.72
-    ],
-    [
-     -6.9,
-     136.5,
-     196,
-     0.58
-    ],
-    [
-     -9.3,
-     137.0,
-     92,
-     0.95
-    ],
-    [
-     -33.2,
-     108.4,
-     17,
-     1.03
-    ],
-    [
-     57.2,
-     32.6,
-     100,
-     0.99
-    ],
-    [
-     110.8,
-     127.1,
-     43,
-     0.95
-    ],
-    [
-     104.9,
-     130.8,
-     307,
-     1.23
-    ],
-    [
-     90.9,
-     58.9,
-     212,
-     1.14
-    ],
-    [
-     81.7,
-     47.0,
-     130,
-     0.76
-    ],
     [
      0.3,
      73.3,
@@ -10656,12 +10554,6 @@
      111.8,
      333,
      0.71
-    ],
-    [
-     2.5,
-     -46.7,
-     268,
-     0.57
     ],
     [
      -55.1,
@@ -11652,6 +11544,12 @@
      85.8,
      360,
      1.03
+    ],
+    [
+     -14.3,
+     -8.0,
+     286,
+     0.86
     ],
     [
      73.8,
@@ -13056,6 +12954,108 @@
      64.1,
      156,
      0.86
+    ],
+    [
+     5.0,
+     39.3,
+     235,
+     0.56
+    ],
+    [
+     -14.2,
+     37.4,
+     312,
+     1.27
+    ],
+    [
+     -8.5,
+     -47.9,
+     279,
+     1.05
+    ],
+    [
+     82.6,
+     -78.0,
+     323,
+     0.81
+    ],
+    [
+     104.5,
+     91.0,
+     98,
+     1.07
+    ],
+    [
+     131.8,
+     122.1,
+     140,
+     0.79
+    ],
+    [
+     38.5,
+     124.8,
+     30,
+     1.01
+    ],
+    [
+     76.6,
+     99.8,
+     21,
+     1.19
+    ],
+    [
+     -5.0,
+     -75.7,
+     327,
+     1.11
+    ],
+    [
+     98.5,
+     111.1,
+     139,
+     0.51
+    ],
+    [
+     82.0,
+     50.3,
+     99,
+     1.08
+    ],
+    [
+     -63.9,
+     -66.1,
+     25,
+     0.98
+    ],
+    [
+     -1.3,
+     -32.1,
+     275,
+     0.99
+    ],
+    [
+     -24.6,
+     -31.8,
+     76,
+     1.22
+    ],
+    [
+     54.8,
+     -80.0,
+     131,
+     0.65
+    ],
+    [
+     60.9,
+     32.0,
+     197,
+     0.55
+    ],
+    [
+     24.7,
+     18.7,
+     248,
+     0.82
     ]
    ],
    "ombre": false,
@@ -17931,22 +17931,6 @@
   {
    "id": "pin_tordu_b_45",
    "position": [
-    6.85,
-    -0.3,
-    -13.94
-   ],
-   "yaw_deg": 208.0,
-   "taille": [
-    0.6,
-    0.6,
-    1.84
-   ],
-   "solide": true,
-   "cache": true
-  },
-  {
-   "id": "pin_tordu_b_46",
-   "position": [
     82.43,
     -0.3,
     35.37
@@ -17961,7 +17945,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_47",
+   "id": "pin_tordu_b_46",
    "position": [
     -22.2,
     -0.3,
@@ -17977,7 +17961,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_48",
+   "id": "pin_tordu_b_47",
    "position": [
     -18.67,
     -0.3,
@@ -17993,7 +17977,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_49",
+   "id": "pin_tordu_b_48",
    "position": [
     -111.95,
     -0.3,
@@ -18009,7 +17993,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_50",
+   "id": "pin_tordu_b_49",
    "position": [
     62.25,
     -0.3,
@@ -18025,7 +18009,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_51",
+   "id": "pin_tordu_b_50",
    "position": [
     65.27,
     -0.3,
@@ -18041,7 +18025,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_52",
+   "id": "pin_tordu_b_51",
    "position": [
     11.24,
     -0.3,
@@ -18057,7 +18041,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_53",
+   "id": "pin_tordu_b_52",
    "position": [
     -5.51,
     -0.3,
@@ -18073,7 +18057,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_54",
+   "id": "pin_tordu_b_53",
    "position": [
     9.27,
     -0.3,
@@ -18089,7 +18073,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_55",
+   "id": "pin_tordu_b_54",
    "position": [
     -36.24,
     -0.3,
@@ -18105,7 +18089,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_56",
+   "id": "pin_tordu_b_55",
    "position": [
     -121.73,
     -0.3,
@@ -18121,7 +18105,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_57",
+   "id": "pin_tordu_b_56",
    "position": [
     90.83,
     -0.3,
@@ -18137,7 +18121,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_58",
+   "id": "pin_tordu_b_57",
    "position": [
     54.37,
     -0.3,
@@ -18153,7 +18137,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_59",
+   "id": "pin_tordu_b_58",
    "position": [
     30.16,
     -0.3,
@@ -18169,7 +18153,7 @@
    "cache": true
   },
   {
-   "id": "pin_tordu_b_60",
+   "id": "pin_tordu_b_59",
    "position": [
     -1.18,
     -0.3,
@@ -18185,39 +18169,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_1",
-   "position": [
-    -127.59,
-    -0.3,
-    -16.51
-   ],
-   "yaw_deg": 133.3,
-   "taille": [
-    1.8,
-    1.8,
-    1.06
-   ],
-   "solide": true,
-   "cache": true
-  },
-  {
-   "id": "rocher_monts_2",
-   "position": [
-    -40.23,
-    -0.3,
-    11.04
-   ],
-   "yaw_deg": 236.3,
-   "taille": [
-    1.15,
-    1.15,
-    0.68
-   ],
-   "solide": true,
-   "cache": true
-  },
-  {
-   "id": "rocher_monts_3",
+   "id": "pin_tordu_b_60",
    "position": [
     121.68,
     -0.3,
@@ -18225,15 +18177,15 @@
    ],
    "yaw_deg": 133.4,
    "taille": [
-    1.82,
-    1.82,
-    1.07
+    0.81,
+    0.81,
+    2.49
    ],
    "solide": true,
    "cache": true
   },
   {
-   "id": "rocher_monts_4",
+   "id": "rocher_monts_1",
    "position": [
     105.72,
     -0.3,
@@ -18249,7 +18201,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_5",
+   "id": "rocher_monts_2",
    "position": [
     -121.34,
     -0.3,
@@ -18265,7 +18217,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_6",
+   "id": "rocher_monts_3",
    "position": [
     -8.05,
     -0.3,
@@ -18281,7 +18233,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_7",
+   "id": "rocher_monts_4",
    "position": [
     71.74,
     -0.3,
@@ -18297,7 +18249,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_8",
+   "id": "rocher_monts_5",
    "position": [
     -93.35,
     -0.3,
@@ -18313,7 +18265,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_9",
+   "id": "rocher_monts_6",
    "position": [
     -85.23,
     -0.3,
@@ -18329,7 +18281,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_10",
+   "id": "rocher_monts_7",
    "position": [
     -90.37,
     -0.3,
@@ -18345,7 +18297,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_11",
+   "id": "rocher_monts_8",
    "position": [
     -113.46,
     -0.3,
@@ -18361,7 +18313,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_12",
+   "id": "rocher_monts_9",
    "position": [
     -86.84,
     -0.3,
@@ -18377,7 +18329,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_13",
+   "id": "rocher_monts_10",
    "position": [
     2.75,
     -0.3,
@@ -18393,7 +18345,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_14",
+   "id": "rocher_monts_11",
    "position": [
     63.47,
     -0.3,
@@ -18409,7 +18361,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_15",
+   "id": "rocher_monts_12",
    "position": [
     106.31,
     -0.3,
@@ -18425,7 +18377,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_16",
+   "id": "rocher_monts_13",
    "position": [
     33.93,
     -0.3,
@@ -18441,7 +18393,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_17",
+   "id": "rocher_monts_14",
    "position": [
     66.59,
     -0.3,
@@ -18457,7 +18409,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_18",
+   "id": "rocher_monts_15",
    "position": [
     -58.72,
     -0.3,
@@ -18473,7 +18425,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_19",
+   "id": "rocher_monts_16",
    "position": [
     63.32,
     -0.3,
@@ -18489,7 +18441,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_20",
+   "id": "rocher_monts_17",
    "position": [
     -130.97,
     -0.3,
@@ -18505,7 +18457,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_21",
+   "id": "rocher_monts_18",
    "position": [
     -78.78,
     -0.3,
@@ -18521,7 +18473,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_22",
+   "id": "rocher_monts_19",
    "position": [
     -95.66,
     -0.3,
@@ -18537,7 +18489,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_23",
+   "id": "rocher_monts_20",
    "position": [
     88.35,
     -0.3,
@@ -18553,7 +18505,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_24",
+   "id": "rocher_monts_21",
    "position": [
     49.74,
     -0.3,
@@ -18569,7 +18521,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_25",
+   "id": "rocher_monts_22",
    "position": [
     73.38,
     -0.3,
@@ -18585,7 +18537,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_26",
+   "id": "rocher_monts_23",
    "position": [
     -5.47,
     -0.3,
@@ -18601,7 +18553,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_27",
+   "id": "rocher_monts_24",
    "position": [
     -87.59,
     -0.3,
@@ -18617,7 +18569,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_28",
+   "id": "rocher_monts_25",
    "position": [
     -8.99,
     -0.3,
@@ -18633,7 +18585,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_29",
+   "id": "rocher_monts_26",
    "position": [
     -60.03,
     -0.3,
@@ -18649,7 +18601,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_30",
+   "id": "rocher_monts_27",
    "position": [
     23.84,
     -0.3,
@@ -18665,7 +18617,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_31",
+   "id": "rocher_monts_28",
    "position": [
     -59.97,
     -0.3,
@@ -18681,7 +18633,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_32",
+   "id": "rocher_monts_29",
    "position": [
     -132.26,
     -0.3,
@@ -18697,7 +18649,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_33",
+   "id": "rocher_monts_30",
    "position": [
     -51.45,
     -0.3,
@@ -18713,7 +18665,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_34",
+   "id": "rocher_monts_31",
    "position": [
     3.18,
     -0.3,
@@ -18729,7 +18681,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_35",
+   "id": "rocher_monts_32",
    "position": [
     -53.98,
     -0.3,
@@ -18745,7 +18697,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_36",
+   "id": "rocher_monts_33",
    "position": [
     119.64,
     -0.3,
@@ -18761,7 +18713,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_37",
+   "id": "rocher_monts_34",
    "position": [
     16.6,
     -0.3,
@@ -18777,7 +18729,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_38",
+   "id": "rocher_monts_35",
    "position": [
     42.67,
     -0.3,
@@ -18793,7 +18745,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_39",
+   "id": "rocher_monts_36",
    "position": [
     4.9,
     -0.3,
@@ -18809,7 +18761,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_40",
+   "id": "rocher_monts_37",
    "position": [
     134.69,
     -0.3,
@@ -18825,7 +18777,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_41",
+   "id": "rocher_monts_38",
    "position": [
     -107.35,
     -0.3,
@@ -18841,7 +18793,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_42",
+   "id": "rocher_monts_39",
    "position": [
     6.7,
     -0.3,
@@ -18857,7 +18809,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_43",
+   "id": "rocher_monts_40",
    "position": [
     -49.89,
     -0.3,
@@ -18873,7 +18825,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_44",
+   "id": "rocher_monts_41",
    "position": [
     99.68,
     -0.3,
@@ -18889,7 +18841,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_45",
+   "id": "rocher_monts_42",
    "position": [
     -97.87,
     -0.3,
@@ -18905,7 +18857,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_46",
+   "id": "rocher_monts_43",
    "position": [
     115.44,
     -0.3,
@@ -18921,7 +18873,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_47",
+   "id": "rocher_monts_44",
    "position": [
     -28.51,
     -0.3,
@@ -18937,7 +18889,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_48",
+   "id": "rocher_monts_45",
    "position": [
     -4.7,
     -0.3,
@@ -18953,7 +18905,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_49",
+   "id": "rocher_monts_46",
    "position": [
     -23.05,
     -0.3,
@@ -18969,7 +18921,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_50",
+   "id": "rocher_monts_47",
    "position": [
     132.92,
     -0.3,
@@ -18985,7 +18937,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_51",
+   "id": "rocher_monts_48",
    "position": [
     -68.45,
     -0.3,
@@ -19001,7 +18953,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_52",
+   "id": "rocher_monts_49",
    "position": [
     133.11,
     -0.3,
@@ -19017,7 +18969,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_53",
+   "id": "rocher_monts_50",
    "position": [
     82.69,
     -0.3,
@@ -19033,7 +18985,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_54",
+   "id": "rocher_monts_51",
    "position": [
     76.86,
     -0.3,
@@ -19049,7 +19001,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_55",
+   "id": "rocher_monts_52",
    "position": [
     30.51,
     -0.3,
@@ -19065,7 +19017,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_56",
+   "id": "rocher_monts_53",
    "position": [
     -1.81,
     -0.3,
@@ -19081,7 +19033,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_57",
+   "id": "rocher_monts_54",
    "position": [
     -111.35,
     -0.3,
@@ -19097,7 +19049,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_58",
+   "id": "rocher_monts_55",
    "position": [
     62.02,
     -0.3,
@@ -19113,7 +19065,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_59",
+   "id": "rocher_monts_56",
    "position": [
     -45.47,
     -0.3,
@@ -19129,7 +19081,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_60",
+   "id": "rocher_monts_57",
    "position": [
     -0.69,
     -0.3,
@@ -19145,7 +19097,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_61",
+   "id": "rocher_monts_58",
    "position": [
     -71.98,
     -0.3,
@@ -19161,7 +19113,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_62",
+   "id": "rocher_monts_59",
    "position": [
     -46.97,
     -0.3,
@@ -19177,7 +19129,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_63",
+   "id": "rocher_monts_60",
    "position": [
     -50.21,
     -0.3,
@@ -19193,7 +19145,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_64",
+   "id": "rocher_monts_61",
    "position": [
     101.08,
     -0.3,
@@ -19209,7 +19161,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_65",
+   "id": "rocher_monts_62",
    "position": [
     -50.41,
     -0.3,
@@ -19225,7 +19177,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_66",
+   "id": "rocher_monts_63",
    "position": [
     -107.97,
     -0.3,
@@ -19241,7 +19193,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_67",
+   "id": "rocher_monts_64",
    "position": [
     -141.34,
     -0.3,
@@ -19257,7 +19209,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_68",
+   "id": "rocher_monts_65",
    "position": [
     83.38,
     -0.3,
@@ -19273,7 +19225,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_69",
+   "id": "rocher_monts_66",
    "position": [
     -112.53,
     -0.3,
@@ -19289,7 +19241,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_70",
+   "id": "rocher_monts_67",
    "position": [
     -13.65,
     -0.3,
@@ -19305,7 +19257,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_71",
+   "id": "rocher_monts_68",
    "position": [
     -88.52,
     -0.3,
@@ -19321,7 +19273,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_72",
+   "id": "rocher_monts_69",
    "position": [
     -126.37,
     -0.3,
@@ -19337,7 +19289,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_73",
+   "id": "rocher_monts_70",
    "position": [
     -68.47,
     -0.3,
@@ -19353,7 +19305,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_74",
+   "id": "rocher_monts_71",
    "position": [
     10.55,
     -0.3,
@@ -19369,7 +19321,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_75",
+   "id": "rocher_monts_72",
    "position": [
     79.82,
     -0.3,
@@ -19385,7 +19337,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_76",
+   "id": "rocher_monts_73",
    "position": [
     72.2,
     -0.3,
@@ -19401,7 +19353,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_77",
+   "id": "rocher_monts_74",
    "position": [
     120.78,
     -0.3,
@@ -19417,7 +19369,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_78",
+   "id": "rocher_monts_75",
    "position": [
     5.49,
     -0.3,
@@ -19433,7 +19385,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_79",
+   "id": "rocher_monts_76",
    "position": [
     -101.19,
     -0.3,
@@ -19449,7 +19401,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_80",
+   "id": "rocher_monts_77",
    "position": [
     80.04,
     -0.3,
@@ -19465,7 +19417,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_81",
+   "id": "rocher_monts_78",
    "position": [
     -116.9,
     -0.3,
@@ -19481,7 +19433,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_82",
+   "id": "rocher_monts_79",
    "position": [
     -132.81,
     -0.3,
@@ -19497,7 +19449,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_83",
+   "id": "rocher_monts_80",
    "position": [
     85.37,
     -0.3,
@@ -19513,7 +19465,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_84",
+   "id": "rocher_monts_81",
    "position": [
     -96.59,
     -0.3,
@@ -19529,7 +19481,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_85",
+   "id": "rocher_monts_82",
    "position": [
     6.5,
     -0.3,
@@ -19545,7 +19497,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_86",
+   "id": "rocher_monts_83",
    "position": [
     82.21,
     -0.3,
@@ -19561,7 +19513,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_87",
+   "id": "rocher_monts_84",
    "position": [
     43.71,
     -0.3,
@@ -19577,7 +19529,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_88",
+   "id": "rocher_monts_85",
    "position": [
     -93.01,
     -0.3,
@@ -19593,7 +19545,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_89",
+   "id": "rocher_monts_86",
    "position": [
     -45.41,
     -0.3,
@@ -19609,7 +19561,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_90",
+   "id": "rocher_monts_87",
    "position": [
     13.55,
     -0.3,
@@ -19625,7 +19577,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_91",
+   "id": "rocher_monts_88",
    "position": [
     -102.76,
     -0.3,
@@ -19641,7 +19593,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_92",
+   "id": "rocher_monts_89",
    "position": [
     -121.38,
     -0.3,
@@ -19657,7 +19609,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_93",
+   "id": "rocher_monts_90",
    "position": [
     69.02,
     -0.3,
@@ -19673,7 +19625,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_94",
+   "id": "rocher_monts_91",
    "position": [
     -7.63,
     -0.3,
@@ -19689,7 +19641,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_95",
+   "id": "rocher_monts_92",
    "position": [
     7.81,
     -0.3,
@@ -19705,7 +19657,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_96",
+   "id": "rocher_monts_93",
    "position": [
     99.62,
     -0.3,
@@ -19721,7 +19673,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_97",
+   "id": "rocher_monts_94",
    "position": [
     43.33,
     -0.3,
@@ -19737,7 +19689,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_98",
+   "id": "rocher_monts_95",
    "position": [
     67.86,
     -0.3,
@@ -19753,7 +19705,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_99",
+   "id": "rocher_monts_96",
    "position": [
     -72.3,
     -0.3,
@@ -19769,7 +19721,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_100",
+   "id": "rocher_monts_97",
    "position": [
     -95.8,
     -0.3,
@@ -19785,7 +19737,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_101",
+   "id": "rocher_monts_98",
    "position": [
     98.95,
     -0.3,
@@ -19801,7 +19753,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_102",
+   "id": "rocher_monts_99",
    "position": [
     56.8,
     -0.3,
@@ -19817,7 +19769,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_103",
+   "id": "rocher_monts_100",
    "position": [
     -70.49,
     -0.3,
@@ -19833,7 +19785,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_104",
+   "id": "rocher_monts_101",
    "position": [
     62.26,
     -0.3,
@@ -19849,7 +19801,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_105",
+   "id": "rocher_monts_102",
    "position": [
     -57.27,
     -0.3,
@@ -19865,7 +19817,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_106",
+   "id": "rocher_monts_103",
    "position": [
     -17.15,
     -0.3,
@@ -19881,7 +19833,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_107",
+   "id": "rocher_monts_104",
    "position": [
     -82.41,
     -0.3,
@@ -19897,7 +19849,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_108",
+   "id": "rocher_monts_105",
    "position": [
     -105.8,
     -0.3,
@@ -19913,7 +19865,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_109",
+   "id": "rocher_monts_106",
    "position": [
     -15.27,
     -0.3,
@@ -19929,7 +19881,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_110",
+   "id": "rocher_monts_107",
    "position": [
     -78.52,
     -0.3,
@@ -19945,7 +19897,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_111",
+   "id": "rocher_monts_108",
    "position": [
     95.94,
     -0.3,
@@ -19961,7 +19913,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_112",
+   "id": "rocher_monts_109",
    "position": [
     -85.41,
     -0.3,
@@ -19977,7 +19929,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_113",
+   "id": "rocher_monts_110",
    "position": [
     136.07,
     -0.3,
@@ -19993,7 +19945,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_114",
+   "id": "rocher_monts_111",
    "position": [
     70.82,
     -0.3,
@@ -20009,7 +19961,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_115",
+   "id": "rocher_monts_112",
    "position": [
     5.11,
     -0.3,
@@ -20025,7 +19977,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_116",
+   "id": "rocher_monts_113",
    "position": [
     31.65,
     -0.3,
@@ -20041,7 +19993,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_117",
+   "id": "rocher_monts_114",
    "position": [
     -44.75,
     -0.3,
@@ -20057,7 +20009,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_118",
+   "id": "rocher_monts_115",
    "position": [
     129.41,
     -0.3,
@@ -20073,7 +20025,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_119",
+   "id": "rocher_monts_116",
    "position": [
     -56.94,
     -0.3,
@@ -20089,7 +20041,7 @@
    "cache": true
   },
   {
-   "id": "rocher_monts_120",
+   "id": "rocher_monts_117",
    "position": [
     79.96,
     -0.3,
@@ -20100,6 +20052,54 @@
     1.36,
     1.36,
     0.8
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_118",
+   "position": [
+    24.76,
+    -0.3,
+    -23.36
+   ],
+   "yaw_deg": 44.2,
+   "taille": [
+    1.07,
+    1.07,
+    0.63
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_119",
+   "position": [
+    -36.68,
+    -0.3,
+    -48.46
+   ],
+   "yaw_deg": 330.0,
+   "taille": [
+    1.56,
+    1.56,
+    0.92
+   ],
+   "solide": true,
+   "cache": true
+  },
+  {
+   "id": "rocher_monts_120",
+   "position": [
+    -91.92,
+    -0.3,
+    82.81
+   ],
+   "yaw_deg": 139.9,
+   "taille": [
+    1.79,
+    1.79,
+    1.06
    ],
    "solide": true,
    "cache": true

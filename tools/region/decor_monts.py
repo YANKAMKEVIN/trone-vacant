@@ -14,7 +14,7 @@ def court():
     out = [piece("grande_maison", "grande_maison", 0, -5.5, 16.5, 0), piece("porte_sud", "porte_monts", 0, 42, 8.6), piece("refuge", "maison_monts", -18.5, 1.5, 6.8, toward(-18.5, 1.5, *PLACE_))]
     out += [piece("etage_0", "maison_etage", 19.5, 26.5, 7.8, toward(19.5, 26.5, *PLACE_)), piece("etage_1", "maison_etage", -19.5, 28, 7.8, toward(-19.5, 28, *PLACE_)), piece("maison_0", "maison_monts", 19.5, 2.5, 6.6, toward(19.5, 2.5, 2, 16)), piece("maison_1", "maison_monts", -10.5, 36, 6.2, 175)]
     out += [piece("maison_2", "maison_monts", 10.5, 36.4, 6.2, 185), piece("abri_place", "abri_monts", -24, 8.2, 5.2, 90)]
-    for i, a in enumerate((52, 68, 128, 146, 214, 232, 292, 308)):  # parapet, ouvert aux quatre chemins
+    for i, a in enumerate((52, 68, 122, 161, 199, 232, 292, 308)):  # parapet, ouvert aux quatre chemins
         t = math.radians(a)
         out.append(piece(f"parapet_{i}", "muret_monts", 0 + 26.4 * math.sin(t), 14 + 26.4 * math.cos(t), 8.0, a))
     out += [piece("mat_0", "mat_rubans", -7.6, 3.4, 1.0, 20), piece("mat_1", "mat_rubans", 7.6, 3.4, 1.0, -20), piece("jarres_0", "jarres_monts", 12.5, 27.5, 2.6, 30), piece("jarres_1", "jarres_monts", -13, 6.8, 2.6, 80), piece("anneau_falaise", "anneau_souffle", 36, -21.4, 7.2, toward(36, -21.4, 26, -14))]
