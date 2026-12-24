@@ -161,7 +161,8 @@ static func material_for(entry: Dictionary, albedo: Texture2D, mask: Texture2D,
 	material.shader = _cards_shader if cards else _shader
 	material.set_shader_parameter("albedo_texture", albedo)
 	material.set_shader_parameter("masque_peau", mask)
-	var common: Dictionary = data().get("matiere", {})
+	var common: Dictionary = (data().get("matiere", {}) as Dictionary).duplicate()
+	common.merge(entry.get("matiere", {}), true)
 	for key: String in common:
 		var value: Variant = common[key]
 		material.set_shader_parameter(key, Color(value) if value is String else float(value))
