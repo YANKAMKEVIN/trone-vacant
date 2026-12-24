@@ -98,7 +98,7 @@ func _on_line(step: Dictionary) -> void:
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
 		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
 	for talking: String in _talk_until.keys():
-		if talking != who:
+		if talking != who or silent:
 			_talk_until.erase(talking)
 			DialogueGesture.rest(_body(talking))
 	_act(who, partner, mood, step, who == speaker and not choosing and not silent)
@@ -248,9 +248,8 @@ func _on_finished(_scene_id: String) -> void:
 		var pose: DialoguePose = (bodies[id] as Dictionary).get("pose")
 		if pose != null:
 			pose.release()
-		var model: CharacterModel = (bodies[id] as Dictionary).get("model")
-		if model != null and _talk_until.has(id):
-			model.play("idle")
+		if _talk_until.has(id):
+			DialogueGesture.rest(bodies[id])
 	_talk_until.clear()
 	_to_follow()
 

@@ -49,7 +49,7 @@ Ces petits parcours emploient des états construits. La forêt ne valide aucun c
 
 Après cette revue : premier portrait de Sékou imposé en plan rapproché pour éviter le pilier au premier plan (`c77a6ef7`). Densité du brouillard de l’École réduite selon l’heure (`ecebec00`), en conservant la couleur du moment, la météo de gameplay et le froid. **23 tests / 132 assertions réussis** après ce réglage ; résultat visuel de cette dernière itération encore attendu. Les grandes formes blanches de l’École sont des **pics rocheux** (`pics_rocheux.glb`), pas des pins : leur texture originale est grise/moussue. Les pins tordus sont d’autres objets. Le premier réglage de nappes ne suffisait pas à dégager les vues larges.
 
-Le bot du chapitre 5 après le passage à l’écoute réussit en **917,23 s simulées**, modèle adulte confirmé, quête du puits, conseil et fin compris. Les contrôles de dialogue, interprétation et prologue passent : **34 tests / 191 assertions**. Ces lots recoupent les tests antérieurs et ne doivent pas être additionnés comme un total unique.
+Le bot du chapitre 5 après le passage à l’écoute réussit en **917,23 s simulées**, modèle adulte confirmé, quête du puits, conseil et fin compris. Les contrôles de dialogue, interprétation et prologue passent : **36 tests / 196 assertions**. La fin du dialogue préserve aussi une pose de récit tenue ; une didascalie silencieuse arrête le geste de parole précédent. Ces lots recoupent les tests antérieurs et ne doivent pas être additionnés comme un total unique.
 
 ## Limites artistiques prioritaires
 
