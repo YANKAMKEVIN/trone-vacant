@@ -84,6 +84,9 @@
       "cinematique": false
     },
     {
+      "objectif": "Repose-toi au foyer de Mbanda"
+    },
+    {
       "pose": {
         "ch6.etape": "fin",
         "chapitre6.fini": true

@@ -1,0 +1,16 @@
+{
+  "_doc": "Raccords de chapitre conservés dans le lieu régional ; action de repos au foyer existant.",
+  "declencheurs": [
+    {
+      "id": "dormir_ch7",
+      "position": [
+        -6.6,
+        11.4
+      ],
+      "rayon": 1.8,
+      "recit": "ch7_00_raccord",
+      "verbe": "SE REPOSER",
+      "si": "chapitre6.fini & !ch7.etape"
+    }
+  ]
+}

@@ -1,6 +1,15 @@
 # État du projet
 
-_Mis à jour le 2026-12-23._
+_Mis à jour le 2026-12-24._
+
+## QA de campagne 3D — `codex/kelenga-arrivee-tribut`, sans fusion (24/12)
+
+Reprise de main `535814e8`. Liste priorisée et lots par chapitre : [dossier QA de campagne](tech/qa-campagne-3d.md).
+Contrôles des 16 segments principaux et 8 variantes ; reprises ciblées de la Source, scènes et objectifs traduits.
+Raccords normaux vers les régions, ellipse adulte, retour aux quêtes tardives et trois repos de transition corrigés.
+Les retours tardifs en province conservent leurs anciens lieux tant que leurs quêtes ne sont pas adaptées aux régions.
+Films muets distants : Monts en cours, puis chapitres 3–14 et fins. **Revue artistique globale non terminée ; 18/20 non validé.**
+Tests locaux sans fenêtre ni son ; aucune validation téléphone incluse dans cette passe.
 
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 
@@ -57,8 +66,8 @@ escalier, palais sous l'anneau des rois. La science des rois dort sous Essomba e
 **Tomber sans retour** : [RegionRescue] ramène au dernier chemin ; valait déjà pour la gorge des Hautes Terres, où l'on restait bloqué.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
-**À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`
-ou `region.foret` (`--depart=chapitre5_region`, `chapitre8_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
+**Note historique du lot régional initial** (avant la passe QA du 24/12) : les régions ne remplaçaient les petits lieux que si la partie porte `region.savanes`
+ou `region.foret` (`--depart=chapitre5_region`, `chapitre8_region`). La branche QA active désormais les régions aux raccords des nouvelles étapes ; elle ne migre pas silencieusement une partie déjà engagée au chargement. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
 niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux de nuit.
 
