@@ -106,13 +106,8 @@ on:
       audit_fps:
         description: Cadence fixe du banc (pas une mesure de fluidité)
         type: choice
-        options: ['60', '30', '15']
+        options: ['60', '30', '24', '15', '8']
         default: '60'
-      audit_film_fps:
-        description: Cadence des films de campagne (8 pour diagnostic, 24 pour animation)
-        type: choice
-        options: ['24', '8']
-        default: '24'
       audit_lot:
         description: Début, gué, chapitre 7 complet, Fourneau depuis le soir du choix, ou trois fins
         type: choice
@@ -1162,7 +1157,7 @@ jobs:
           mkdir -p "$folder"
           git rev-parse HEAD > "$folder/source.txt"
           if [ "${{ inputs.audit_lot }}" = "session_complete" ]; then
-            xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps ${{ inputs.audit_film_fps || '24' }} --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot=${{ matrix.route }} --depart=${{ matrix.route }} --langue=fr --cadence-film=${{ inputs.audit_film_fps || '24' }} --sortie="$folder" > "$folder/film.log" 2>&1
+            xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps ${{ inputs.audit_fps == '8' && '8' || '24' }} --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot=${{ matrix.route }} --depart=${{ matrix.route }} --langue=fr --cadence-film=${{ inputs.audit_fps == '8' && '8' || '24' }} --sortie="$folder" > "$folder/film.log" 2>&1
           elif [ "${{ matrix.route }}" = "chapitre5_massamba" ]; then
             xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps 24 --write-movie "$folder/performance.avi" -s tools/capture/chapter5_performance.gd -- --bot=chapitre5_massamba --depart=chapitre5_massamba > "$folder/film.log" 2>&1
           elif [ "${{ matrix.route }}" = "prologue_fleuve" ]; then
@@ -1240,7 +1235,7 @@ jobs:
           mkdir -p "$folder"
           git rev-parse HEAD > "$folder/source.txt"
           capture_status=0
-          xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps ${{ inputs.audit_film_fps || '24' }} --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot="$ROUTE" --depart="$ROUTE" --langue=fr --cadence-film=${{ inputs.audit_film_fps || '24' }} --sortie="$folder" > "$folder/film.log" 2>&1 || capture_status=$?
+          xvfb-run -a godot --audio-driver Dummy --path . --resolution 960x442 --disable-vsync --fixed-fps ${{ inputs.audit_fps == '8' && '8' || '24' }} --write-movie "$folder/performance.avi" -s tools/qa/session_complete.gd -- --bot="$ROUTE" --depart="$ROUTE" --langue=fr --cadence-film=${{ inputs.audit_fps == '8' && '8' || '24' }} --sortie="$folder" > "$folder/film.log" 2>&1 || capture_status=$?
           # Une progression échouée garde son film pour la revue ; elle reste rouge.
           if [ -s "$folder/performance.avi" ]; then
             ffmpeg -y -i "$folder/performance.avi" -an -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p "$folder/performance.mp4"
