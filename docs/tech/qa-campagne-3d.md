@@ -14,6 +14,8 @@ Trois preuves distinctes sont nécessaires :
 2. Parcours continus dans la même sauvegarde, sans drapeau injecté entre les phases, à partir de `tools/qa/session_complete.gd -- --controle --bot=prologue --depart=prologue --suite=...`. Cela contrôle la continuité ; ce n’est pas une revue artistique.
 3. Films natifs relus : entrées, conversations, exploration, combats, retours au contrôle, transitions et fins. Les prises ciblées corrigées complètent les films de référence avec leur commit source. Un rendu en cours n’est pas un film validé.
 
+Les combats du conducteur sont joués par l’IA ; ses soins automatiques ne permettent pas de conclure sur la difficulté, la gestion humaine des ressources ou le plaisir du combat.
+
 Aucune note de 18/20 n’est attribuée par le banc. La grille hors son reste celle du dossier des Monts : progression 4, UI/UX 4, DA/caméra 4, animation/combat 4, récit/émotion 4. Les essais automatisés ne constituent ni un test tactile humain ni une mesure de fluidité sur téléphone.
 
 ## Liste priorisée des améliorations
@@ -157,3 +159,11 @@ Dernier lot indépendant : **23 réussites sur 24**. Son unique échec est le d�
 Après restauration des services globaux dans chaque test d’intégration : **18 tests / 122 assertions**, cinq scripts effectivement exécutés, aucune erreur de script. Les deux parcours du chapitre 12 (`chapitre12` ancien et `chapitre12_region` récent) ont été rejoués séparément avec succès ; leurs rapports restent dans `build/qa-campagne/compatibilite-chapitre12/`.
 
 La traversée fraîche V5 a passé le prologue puis les chapitres 1, 2 et 3 avec une seule sauvegarde. Elle poursuit les chapitres suivants ; ce point intermédiaire ne constitue pas un succès de campagne complète. La revue artistique de tous les films et des menus globaux reste à effectuer avant toute note globale.
+
+### Menus communs et compatibilité des sauvegardes
+
+Lot headless + Dummy : **64 tests / 710 assertions**, dix scripts réellement exécutés, aucune erreur de script. Menu du royaume et du palais, pause, maîtrise, réglages, commandes de combat, équipement et migrations/fixtures de sauvegarde sont couverts par ce lot. Les tests de commande signalent des nœuds orphelins transitoires ; le lot ne constitue donc pas une preuve d’absence de fuite mémoire. La géométrie testée et les événements de boutons ne remplacent pas la revue visuelle ni l’essai tactile. Journaux copiés dans `build/qa-campagne/preuves/`.
+
+La nouvelle traversée V5 a aussi passé le chapitre 4 dans la sauvegarde commencée au prologue, avec la progression d’allégeance attendue pour ses choix. La suite reste en cours. [CI générale](https://github.com/YANKAMKEVIN/trone-vacant/actions/runs/51605189416) lancée sur `c3fa0716` ; résultat non acquis au lancement.
+
+Point suivant V5 : le chapitre 5 est terminé avec succès, après **11 618 secondes simulées cumulées** depuis le prologue. La reprise au foyer vers le chapitre 6 est en cours de contrôle ; le reste de la campagne n’est pas encore validé en continu. Les premiers jobs de la CI générale sont verts (contrôles de données/taille et palais/fins notamment), sans présumer du résultat final de la CI.
