@@ -91,3 +91,19 @@ func test_calibration_is_dropped_when_the_region_is_overridden() -> void:
 	block["etalonnage"] = {"tous": {"energie": 9.0}}
 	var c := PlaceClimate.conditions(cat, block, {"region": "lacs_de_brume"})
 	assert_ne(c.lumiere.get("energie"), 9.0)
+
+
+func test_school_mist_calibration_keeps_the_weather_and_cold_rules() -> void:
+	var block: Dictionary = DataFile.load_dict("res://data/lieux/ecole_monts.json").climat
+	var flags := {"prologue.fini": true}
+	var tuned := PlaceClimate.conditions(cat, block, {"moment": "matin"}, flags)
+	var original := ClimateResolver.resolve(cat, "monts_voiles", "", "matin", 1, flags)
+	assert_eq(tuned.meteo, original.meteo, "la météo qui agit sur le jeu reste la même")
+	assert_eq(tuned.etat, original.etat)
+	assert_eq(tuned.etat, "froid")
+	var profile := SkyProfile.build(tuned, "haut")
+	var before := SkyProfile.build(original, "haut")
+	assert_lt(float(profile.brume_altitude), 0.0, "la brume de hauteur reste sous le parvis")
+	assert_lt(float(profile.brouillard_densite), float(before.brouillard_densite))
+	assert_eq(tuned.zones, original.zones)
+	assert_false(original.lumiere.has("brume_altitude"), "la région partagée n'a pas été modifiée")

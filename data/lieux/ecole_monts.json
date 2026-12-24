@@ -8,7 +8,14 @@
     "region": "monts_voiles",
     "lieu": "",
     "moment": "jour",
-    "chapitre": 1
+    "chapitre": 1,
+    "etalonnage": {
+      "tous": {
+        "brume_altitude": -2.0,
+        "brume_intensite": 0.4,
+        "brume_basse": 0.09
+      }
+    }
   },
   "lointain": {
     "origine": [
