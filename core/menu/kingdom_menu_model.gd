@@ -58,9 +58,9 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 	if not bool(state.flags.get("objet.demi_cle_aube", false)):
 		m.hero["objet_histoire"] = ""
 	elif str(state.flags.get("ch11.etape", "")) == "cle":
-		m.hero["objet_histoire"] = I18n.shown("Clé de l'Aube, dans l'eau du gué")
+		m.hero["objet_histoire"] = I18n.t("Clé de l'Aube, dans l'eau du gué")
 	elif state.party.chief == "kame" and bool(state.flags.get("alma.nommee", false)):
-		m.hero["objet_histoire"] = I18n.shown("Clé de l'Aube, portée par Alma")
+		m.hero["objet_histoire"] = I18n.t("Clé de l'Aube, portée par Alma")
 	m.hero["chapitre"] = str(Chapters.current(state.flags).get("nom", ""))
 	m.hero["lieu"] = place_name
 	m.hero["temps"] = play_time_text(state.play_time)

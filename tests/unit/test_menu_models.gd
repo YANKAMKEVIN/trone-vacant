@@ -137,3 +137,15 @@ func test_the_hero_card_does_not_claim_an_unearned_or_reunited_half_key() -> voi
 	state.flags["ch11.etape"]="kouassi"
 	state.party.chief="sika"
 	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"La clé réunie, au cou")
+
+
+func test_the_relic_status_changes_language_without_changing_the_save() -> void:
+	var state:=_state()
+	state.flags={"objet.demi_cle_aube":true,"alma.nommee":true}
+	var before:=state.flags.duplicate(true)
+	I18n.set_language("en")
+	var english:=KingdomMenuModel.build(state,"",_save())
+	I18n.set_language("fr")
+	assert_eq(str(english.hero.objet_histoire),"Key of the Dawn, worn by Alma")
+	assert_eq(state.flags,before)
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, portée par Alma")
