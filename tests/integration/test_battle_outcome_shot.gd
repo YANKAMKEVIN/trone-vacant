@@ -44,3 +44,36 @@ func test_a_stopped_lesson_does_not_frame_a_fall_or_claim_the_hero_is_down() -> 
 	battle.moments.training_stopped = false
 	assert_eq(BattleOutcomeShot.plan(stage, battle, "defaite").get("plan"), "chute",
 		"les autres défaites, même scénarisées, gardent leur présentation")
+
+
+func test_palace_conclusions_skip_celebration_but_keep_real_defeats() -> void:
+	for encounter:String in ["ch14_essomba_1", "ch14_essomba_2", "ch14_essomba_couronnement", "ch14_essomba_prix_fort", "ch14_essomba_exil"]:
+		var battle:=Battle.create(BattleCatalog.shared(),encounter,17)
+		assert_true(BattleOutcomeShot.quiet(battle,"victoire"),encounter)
+		assert_eq(BattleOutcomeShot.quiet(battle,"defaite"),encounter=="ch14_essomba_exil",encounter+": une vraie défaite reste visible")
+		assert_false(BattleOutcomeShot.quiet(battle,"fuite"))
+	var ordinary:=Battle.create(BattleCatalog.shared(),"essai_gardes",17)
+	assert_false(BattleOutcomeShot.quiet(ordinary,"victoire"))
+	assert_false(BattleOutcomeShot.quiet(ordinary,"defaite"))
+
+
+func test_written_conclusion_finishes_without_interactive_results_and_keeps_rewards() -> void:
+	var party:=Boot.debug_state("chapitre14_palais_region").party
+	var scene:=BattleScene.create("ch14_essomba_prix_fort",17,"normal",false,60.0,party,14)
+	scene.teach=false
+	scene.battle.outcome="victoire"
+	add_child_autofree(scene)
+	watch_signals(scene)
+	for i in 900:
+		if get_signal_emit_count(scene,"finished")>0:break
+		await wait_physics_frames(1)
+	assert_signal_emitted(scene,"finished","le récit reprend sans toucher au bilan")
+	if get_signal_emit_count(scene,"finished")>0:
+		var result:Dictionary=get_signal_parameters(scene,"finished")[0]
+		assert_has(result,"progression","les récompenses restent attribuées")
+		assert_has(result,"sac_utilise","le sac reste réglé")
+	assert_eq(scene.hud.find_children("*","ResultsPanel",true,false).size(),0)
+	for ally:Combatant in scene.battle.side_of(Combatant.ALLY):
+		var model:=scene.stage.figure(ally.uid) as CharacterModel
+		if model!=null:
+			assert_false(model.player.assigned_animation.ends_with("/"+CombatClips.clip_of("victoire")),"aucune pose triomphante")

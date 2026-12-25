@@ -106,6 +106,11 @@ func test_skip_reduced_motion_and_full_take_agree_then_restore_control() -> void
   ScenePerformance.play(place.story,"essomba_dernier_souffle")
   var take:=place.get_node("Interpretation") as ScenePerformance
   take.set_process(false)
+  if take.playing and take.actors.has("essomba"):
+   take._apply(.01)
+   var model:CharacterModel=take.actors.essomba.model
+   var clip:=model.player.get_animation(model.player.assigned_animation)
+   assert_almost_eq(model.player.current_animation_position,clip.length,.01,"le combat a déjà montré la chute : aucun second effondrement")
   if mode=="passe":
    var tap:=InputEventScreenTouch.new()
    tap.pressed=true

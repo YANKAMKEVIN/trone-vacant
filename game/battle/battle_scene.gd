@@ -165,24 +165,26 @@ func _run() -> void:
 	hud.refresh()
 	Audio.on_battle_end(battle.outcome)
 	BattleOutcomeShot.play(self, battle.outcome)
-	match battle.outcome:
-		"victoire":
-			hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
-			for c in battle.side_of(Combatant.ALLY):
-				if c.is_up():
-					stage.play_clip(c.uid, "victoire")
-		"defaite":
-			var ended := battle.moments.training_stopped
-			var label := I18n.t("EXERCICE TERMINÉ") if ended else (I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"))
-			hud.banner(label, "OR" if ended else "BRAISE", 1.2)
-	await _wait(1.6)
+	var quiet := BattleOutcomeShot.quiet(battle, battle.outcome)
+	if not quiet:
+		match battle.outcome:
+			"victoire":
+				hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
+				for c in battle.side_of(Combatant.ALLY):
+					if c.is_up():
+						stage.play_clip(c.uid, "victoire")
+			"defaite":
+				var ended := battle.moments.training_stopped
+				var label := I18n.t("EXERCICE TERMINÉ") if ended else (I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"))
+				hud.banner(label, "OR" if ended else "BRAISE", 1.2)
+	await _wait(0.35 if quiet else 1.6)
 	var results := battle.results()
 	if party != null:
 		BattleHealth.settle(party, results)
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
 		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)
-	if not autoplay and not practice_mode:
+	if not autoplay and not practice_mode and not quiet:
 		await _show_results(results)
 	finished.emit(results)
 

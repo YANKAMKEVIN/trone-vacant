@@ -388,6 +388,7 @@
             "yaw": 145,
             "clip": "chute",
             "clip_vitesse": 1.0,
+            "clip_fin": true,
             "humeur": "tristesse"
           },
           {
@@ -399,6 +400,7 @@
             "yaw": 145,
             "clip": "chute",
             "clip_vitesse": 1.0,
+            "clip_fin": true,
             "humeur": "tristesse"
           }
         ]

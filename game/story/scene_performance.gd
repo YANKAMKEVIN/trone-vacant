@@ -227,7 +227,9 @@ func _clip(model: CharacterModel, sample: Dictionary) -> bool:
 	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
 	if not model.player.has_animation(clip): return false
 	if model.player.current_animation != clip: model.player.play(clip, 0.0)
-	model.player.seek(minf(float(sample.clip_time) * float(sample.clip_speed), model.player.get_animation(clip).length), true)
+	var length := model.player.get_animation(clip).length
+	var time := length if bool(sample.get("clip_end", false)) else minf(float(sample.clip_time) * float(sample.clip_speed), length)
+	model.player.seek(time, true)
 	model.player.advance(0.0)
 	model.player.pause()
 	return true
@@ -296,6 +298,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"regard": str(from.get("regard", to.get("regard", ""))),
 		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
 		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
+		"clip_end": bool(from.get("clip_fin", false)),
 		"marche": speed > 0.1, "vitesse": speed}
 
 
