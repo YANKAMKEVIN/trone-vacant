@@ -18,6 +18,7 @@ var _place: Place
 var _entries: Array = []
 var _lit: Dictionary = {}
 var _clock: float = 0.0
+var _looks: Dictionary = {}
 
 
 ## Ajoute les feux d'histoire de [param place] ; null s'il n'en a pas.
@@ -51,6 +52,7 @@ func _refresh(instant: bool) -> void:
 	for entry: Dictionary in _entries:
 		var id := str(entry.get("id", ""))
 		var burning := StoryScene.holds(str(entry.get("si", "")), _place.state.flags)
+		preload("res://game/world/story_hearth_look.gd").update(_place, entry, burning, instant, _looks)
 		if burning and not _lit.has(id):
 			_lit[id] = _build(entry, instant)
 		elif not burning and _lit.has(id):
@@ -87,7 +89,10 @@ func _build(entry: Dictionary, instant: bool) -> Node3D:
 	if entry.get("etincelles", false):
 		root.add_child(_sparks(color))
 	if entry.get("fumee", false):
-		root.add_child(_smoke())
+		var smoke := _smoke()
+		var shift: Array = entry.get("fumee_decalage", [])
+		if shift.size() == 3: smoke.position = Vector3(shift[0], shift[1], shift[2])
+		root.add_child(smoke)
 	return root
 
 

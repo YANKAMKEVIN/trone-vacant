@@ -175,6 +175,7 @@ def main():
         "herbes": {"pied": "35401f", "pointe": "a8985a", "verte": "6a7a3a"},
         "props": [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [4.6, 0, 20.4], "yaw_deg": 0, "height": .5, "collider": "box"}],
         "trouvailles": atelier.finds(FINDS), "batisses": pieces, "semis_region": sows, "blocs": blocs, "hangings": [], "lueurs": LUEURS, "zones": [], "torches": [],
+        "feux_recit": decor.story_fires(),
     }
     atelier.write(f"data/lieux/{PLACE}.json", place, 1)
     walk = lambda name, back=False: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(ROUTES[name][1])[::14]][::-1 if back else 1]

@@ -81,3 +81,8 @@ def clear_pass_camera(sows, blocs):
             if block["id"].startswith(kind + "_") and math.hypot(point[0] - old[0], point[2] - old[1]) < .2:
                 point[0] += delta[0]
                 point[2] += delta[1]
+
+
+def story_fires():
+    """La gueule réelle et la cheminée : froides jusqu’au feu de Ngando."""
+    return [{'id': 'fourneau', 'si': 'forge.allumee|deblocage.feu', 'position': [-79.24, 1.0, -81.9], 'color': 'ff7a2e', 'energy': 3.2, 'range': 8.0, 'etincelles': True, 'fumee': True, 'fumee_decalage': [-0.76, 5.75, -2.1], 'batiment': 'forge', 'masquer_froid': {'flotte': True}, 'eclat': 0.45, 'grain_braise': True, 'hauteur_braise': [0.6, 2.0]}]

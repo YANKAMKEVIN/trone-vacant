@@ -14,6 +14,10 @@ instance uniform vec4 teinte_mate : source_color = vec4(1.0);
 instance uniform float patine_sol : hint_range(0.0, 1.0) = 0.0;
 instance uniform float reflet_local : hint_range(0.0, 1.0) = 1.0;
 instance uniform float eclat_local : hint_range(0.0, 1.0) = 1.0;
+// Foyer narratif froid : seul le pigment des braises s'assombrit, pas le métal ni les murs.
+instance uniform float braise_froide : hint_range(0.0, 1.0) = 0.0;
+instance uniform float grain_braise : hint_range(0.0, 1.0) = 0.0;
+instance uniform vec2 hauteur_braise = vec2(0.0);
 uniform float energie : hint_range(0.0, 1.0) = 1.0;
 uniform float eclat = 1.0;
 // 1 : une lueur chaude (rouge plus fort que bleu) reste allumée quand l'énergie baisse.
@@ -74,6 +78,13 @@ void fragment() {
 	float value = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
 	vec3 pigment = mix(COLOR.rgb, vec3(value) * vec3(0.72, 0.67, 0.59), wear);
 	vec3 base = pigment * mix(teinte_mate.rgb, vec3(1.0), clamp(metal + glow, 0.0, 1.0)) * mix(1.0, 0.62 + g * 1.15, rough);
+	if (grain_braise > 0.001 && glow > 0.01 && at.y < hauteur_braise.y + 0.01) {
+		float embers = clamp((hauteur_braise.y - at.y) / max(0.001, hauteur_braise.y - hauteur_braise.x), 0.0, 1.0);
+		float grain_ember = 0.8 + 0.2 * texture(grain, uv * 0.75).r;
+		vec3 core = mix(vec3(0.025, 0.013, 0.008), base, smoothstep(0.0, 1.0, embers) * 0.85);
+		base = mix(base, core * grain_ember, grain_braise * glow);
+	}
+	base *= mix(1.0, 0.065, clamp(braise_froide * glow, 0.0, 1.0));
 	float breath = 0.86 + 0.14 * sin(TIME * 1.3 + at.y * 1.7);
 	ALBEDO = base * mix(1.0, 0.35, glow);
 	METALLIC = metal * 0.6;

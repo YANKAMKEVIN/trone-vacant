@@ -20179,5 +20179,36 @@
   ]
  },
  "zones": [],
- "torches": []
+ "torches": [],
+ "feux_recit": [
+  {
+   "id": "fourneau",
+   "si": "forge.allumee|deblocage.feu",
+   "position": [
+    -79.24,
+    1.0,
+    -81.9
+   ],
+   "color": "ff7a2e",
+   "energy": 3.2,
+   "range": 8.0,
+   "etincelles": true,
+   "fumee": true,
+   "fumee_decalage": [
+    -0.76,
+    5.75,
+    -2.1
+   ],
+   "batiment": "forge",
+   "masquer_froid": {
+    "flotte": true
+   },
+   "eclat": 0.45,
+   "grain_braise": true,
+   "hauteur_braise": [
+    0.6,
+    2.0
+   ]
+  }
+ ]
 }

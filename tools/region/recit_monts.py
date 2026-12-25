@@ -16,7 +16,7 @@ TRIGGERS = {
     "cercle": (K, "arrivee", [0, -51.4], {**AUTO, "rayon": 5.0}), "veine": (K, "veine", [0, -62], NEAR), "inscription": (K, "inscription", [4.8, -69], NEAR), "commandement": (K, "commandement", [0, -51.4], {**AUTO, "rayon": 5.0}),
     "foret": (F, "foret", [-36, 19.6], {**AUTO, "rayon": 5.0}), "retour_foret": (F, "retour", [-111.8, 3], {"rayon": 3.0}), "epreuve": (F, "epreuve", [-36, 19.6], {**AUTO, "rayon": 5.0}), "clairiere": (F, "clairiere", [-103, 27.4], {"rayon": 3.0}),
     "cretes": (H, "cretes", [55, 2.6], {**AUTO, "rayon": 5.0}), "sommet": (H, "sommet", [84.6, -104.6], {"rayon": 3.0}),
-    "forge": (G, "forge", [-60, -58.4], {**AUTO, "rayon": 5.0}), "charbon_1": (G, "charbon_1", [-105.8, -93.8], NEAR), "charbon_2": (G, "charbon_2", [-56.4, -104], NEAR), "charbon_3": (G, "charbon_3", [-51.2, -34], NEAR), "ngando_feu": (G, "ngando", [-79, -77.6], {"rayon": 2.0}),
+    "forge": (G, "forge", [-79.2, -77.6], {**AUTO, "rayon": 1.8}), "charbon_1": (G, "charbon_1", [-105.8, -93.8], NEAR), "charbon_2": (G, "charbon_2", [-56.4, -104], NEAR), "charbon_3": (G, "charbon_3", [-51.2, -34], NEAR), "ngando_feu": (G, "ngando", [-79, -77.6], {"rayon": 2.0}),
     "passe": (P, "passe", [57, 25.6], {**AUTO, "rayon": 5.0}), "arene": (P, "arene", [105.6, 104], {"rayon": 3.0}), "fin": (P, "fin", [108, 131], {**AUTO, "rayon": 5.0}),
 }
 ACTORS = {
@@ -25,7 +25,7 @@ ACTORS = {
     "tidiane_veille": (R, "tidiane_veille", [-10, 13], 130, {}), "sekou_depart": (R, "sekou_depart", [-3, 14], 160, {}), "ela_depart": (R, "ela_depart", [3, 13.4], 190, {}), "boue_depart": (R, "boue_depart", [4.6, 14.4], 200, {}), "ngando_depart": (R, "ngando_depart", [1, 12.6], 180, {}),
     "tidiane_depart": (R, "tidiane_depart", [-17, 20], -120, {}), "sekou_cour": (C, "sekou_cour", [38.6, 15.4], 60, {}), "tidiane_cour": (C, "tidiane_cour", [43, 12.6], -90, {}), "sekou_ch2": (C, "sekou_ch2", [38.6, 15.4], 60, {}),
     "sekou_cercle": (K, "sekou_ch2", [-4, -56.6], 140, {}), "ela_cercle": (K, "ela_ch2", [3.4, -56.4], 200, {}), "boue_cercle": (K, "boue_ch2", [4.8, -57.4], 200, {}), "tidiane_cercle": (K, "tidiane_ch2", [0, -66], 180, {}),
-    "tidiane_foret": (F, "tidiane_foret", [-34, 17.4], -90, {}), "ramata_cretes": (H, "ramata", [88, -111.4], 160, {}), "ngando_forge": (G, "ngando_forge", [-80.4, -76.4], 130, {"corps": "ngando"}),
+    "tidiane_foret": (F, "tidiane_foret", [-34, 17.4], -90, {}), "ramata_cretes": (H, "ramata", [88, -111.4], 160, {}), "ngando_forge": (G, "ngando_forge", [-80.4, -76.4], -45, {"corps": "ngando"}),
     "tchami": (P, "tchami", [109.6, 121], 0, {}), "sekou_passe": (P, "sekou_passe", [105.4, 129], 40, {}),
 }
 for name in ("ngando_ecole", "ngando_depart"):
