@@ -876,7 +876,7 @@ vrai trajet. Une première relance a été interrompue après une erreur de nom 
 au chargeur du test ; ce journal n’est pas une preuve verte.
 
 Régression finale : **409 tests / 12 555 assertions dans 55 scripts**, sans erreur de script.
-Parcours directs réussis : chapitre 3 **37,25 / 7,53 s en 3D / 2D**, prologue **7,36 / 7,23 s**, chapitre 5 régional **67,66 s**. Sources stables. Le nom inexistant `chapitre5` utilisé par le banc 2D complémentaire a été rejeté ; relance des variantes existantes Justice / Pardon et du palais séparément. Journaux dans `build/qa-campagne/reprise-ch3/gorge-presence-final-v3/`.
+Parcours directs réussis : chapitre 3 **37,25 / 7,53 s en 3D / 2D**, prologue **7,36 / 7,23 s**, chapitre 5 régional **67,66 s**. Sources stables. Le nom inexistant `chapitre5` utilisé par le banc 2D complémentaire a été rejeté ; les variantes existantes Justice / Pardon passent ensuite en **16,83 / 17,96 s**, le palais en **14,41 / 6,13 s en 3D / 2D**. **Neuf parcours valides**, sources stables dans les deux lots. Journaux dans `build/qa-campagne/reprise-ch3/gorge-presence-final-v3/`.
 Deux prises natives construites de **260 images / 10,833 s chacune**, 24 fps, muettes,
 relues par échantillonnage et plan de groupe natif. Aucun avertissement de ressources dans
 les deux journaux finaux de capture ; cela ne valide pas toute la gestion mémoire du jeu.

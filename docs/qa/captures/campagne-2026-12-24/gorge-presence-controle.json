@@ -75,5 +75,52 @@
     "data/recit/scenes/ch3_04_soin.json",
     "game/story/performance_restore.gd"
   ],
-  "verification_recit": "Comparaison normalisée avec HEAD : textes, choix, récompenses et combats identiques."
+  "verification_recit": "Comparaison normalisée avec HEAD : textes, choix, récompenses et combats identiques.",
+  "regression_resume": {
+    "scripts": 55,
+    "tests": 409,
+    "assertions": 12555,
+    "sources_stables": true,
+    "parcours_valides": [
+      "chapitre3_region 3D",
+      "chapitre3 2D",
+      "prologue 3D",
+      "prologue 2D",
+      "chapitre5_region 3D",
+      "chapitre5_justice 2D",
+      "chapitre5_pardon 2D",
+      "chapitre14_palais 3D",
+      "chapitre14_palais 2D"
+    ],
+    "limite_banc": "Le nom chapitre5 2D inexistant a été rejeté ; variantes Justice / Pardon contrôlées dans le complément."
+  },
+  "complement": {
+    "sources_stables": true,
+    "resultats": [
+      {
+        "nom": "2d-chapitre5_justice",
+        "code": 0,
+        "ok": true,
+        "secondes": 16.83
+      },
+      {
+        "nom": "2d-chapitre5_pardon",
+        "code": 0,
+        "ok": true,
+        "secondes": 17.96
+      },
+      {
+        "nom": "3d-chapitre14_palais",
+        "code": 0,
+        "ok": true,
+        "secondes": 14.41
+      },
+      {
+        "nom": "2d-chapitre14_palais",
+        "code": 0,
+        "ok": true,
+        "secondes": 6.13
+      }
+    ]
+  }
 }
