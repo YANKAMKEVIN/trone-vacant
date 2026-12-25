@@ -1,0 +1,67 @@
+{
+  "arret_avant_duel": true,
+  "construit": true,
+  "flags": {
+    "ch3.etape": "exercice",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre3",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "heros": "sika",
+    "prologue.fini": true,
+    "recit.ch3_01_reve": true,
+    "recit.ch3_02_cle": true,
+    "recit.reprise": {
+      "cinematique": true,
+      "index": 3,
+      "scene": "ch3_03_exercice"
+    },
+    "recit.tableau3d": {
+      "prise": "ahou_appel_exercice",
+      "scene": "ch3_03_exercice"
+    },
+    "region.source": true
+  },
+  "images": 294,
+  "lignes": [
+    {
+      "image": 124,
+      "texte": "Le bâton. Deux mains, les pieds écartés. On ne frappe pas avec les bras : on frappe avec le sol."
+    },
+    {
+      "image": 209,
+      "texte": "Ndèye. Montre-lui."
+    }
+  ],
+  "positions": {
+    "ahou": "(-43.0, 26.0, -40.6)",
+    "ndeye": "(-46.0, 26.0, -41.8)",
+    "sika": "(-44.2, 26.0, -43.1)",
+    "tano": "(-40.8, 26.0, -41.9)"
+  },
+  "fps": 24,
+  "duree_video": 12.25,
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "pilote_audio": "Dummy",
+  "fenetre": "minimisée dès la création",
+  "revue": "survol 0–12,25 s à 0,5 image/s et captures natives ciblées",
+  "source_ref": "sediment://file_0000000038349210add9cdb127adcd4c",
+  "film_sha256": "eafda271b033a9e2641e92805fcd15694104cb3607b636a2b634d0a30d4bb1e2",
+  "limites": [
+    "État construit, huit premières images d’installation du banc ; arrêt avant le premier duel.",
+    "La démonstration complète de prise du bâton reste à travailler ; ce lot corrige l’approche et les cadrages.",
+    "Figurants et modèles secondaires encore perfectibles.",
+    "18/20 non validé."
+  ],
+  "regression": {
+    "scripts": 42,
+    "tests": 296,
+    "assertions": 8393,
+    "code_donnees_tests_stables_hors_uid": true,
+    "chapitre3_3d_secondes": 42.09,
+    "chapitre3_2d_secondes": 8.72
+  }
+}

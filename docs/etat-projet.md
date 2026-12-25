@@ -10,7 +10,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Chapitre 3, jarre de Sika** : prise à deux mains avec flexion des jambes, port dans la locomotion et après reprise, dépôt devant le porteur. Objet existant à son échelle actuelle ; textes, 30 Cauris et règles de quête inchangés. **290 tests / 8 280 assertions (41 scripts)** sur le dernier réglage, import sans erreur. Natif muet de **623 images / 25,958 s**, relu ; changement de lieu construit après lecture de l’enveloppe. Chapitre 3 rejoué avec succès en **39,98 / 8,49 s en 3D / 2D**, sources stables ; film continu **d03b3479** terminé depuis la sortie exacte du chapitre 2 : **14 300 images / 1 787,5 s**, 82 repères, session et sauvegarde valides, quête finie et équipe de Kamé conservée. Prise / port / dépôt relus dans ce parcours. Contacts procéduraux encore perfectibles, sept RIDs de texture retenus sur cette capture. **18/20 non validé.**
 
-Suite en cours : rapprocher la leçon d’Ahou des élèves et reprendre ses cadrages, puis approfondir la confrontation à l’autel selon les défauts du film. Aucun âge de Mariam inventé.
+**Leçon d’Ahou** : déclenchement rapproché, regroupement des quatre corps et plans lisibles ; répliques et trois duels conservés, générateur raccordé. **296 tests / 8 393 assertions (42 scripts)** ; chapitre 3 réussi en **42,09 / 8,72 s en 3D / 2D**, natif construit de **294 images / 12,25 s** relu avant le premier duel. Seul l’UID du nouveau test a été généré pendant l’import ; code / données / scripts de test stables. Film continu de ce lot à produire.
+
+Suite : approfondir la Vision et la confrontation à l’autel selon les défauts du film. Aucun âge de Mariam inventé.
 
 ## Dernière passe vérifiée — 25/12
 

@@ -2,7 +2,7 @@
   "_doc": "Écrit par tools/region/recit_source.py : chapitres 3 et 4 posé dans la région, d'après les lieux d'origine. en_marchant : répliques de route [D].",
   "declencheurs": [
     {"id": "reve", "position": [-58, -30], "rayon": 1.0, "recit": "ch3_01_reve", "si": "ch3.etape=reve", "arrivee": true},
-    {"id": "exercice", "position": [-45, -44], "recit": "ch3_03_exercice", "si": "ch3.etape=exercice", "auto": true, "rayon": 5.0},
+    {"id": "exercice", "position": [-44.5, -43.2], "recit": "ch3_03_exercice", "si": "ch3.etape=exercice", "auto": true, "rayon": 1.8},
     {"id": "fouille", "position": [-35, -13], "recit": "ch3_06_fouille", "si": "ch3.etape=fouille", "auto": true, "rayon": 5.0},
     {"id": "autel", "position": [-42.4, -47], "recit": "ch3_06_autel", "si": "ch3.etape=fouille & ch3.cour_traversee & !chapitre3.fini", "auto": true, "rayon": 3.0},
     {"id": "mensonge", "position": [-57, -30], "recit": "ch3_07_mensonge", "si": "ch3.etape=mensonge", "auto": true, "rayon": 5.0},

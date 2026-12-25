@@ -10,7 +10,7 @@ from recit_commun import AUTO, pose
 R, R4, B, B4, T, G, G4, P, P4, K, D = "cour_novices", "cour_novices.ch4", "bassin_source", "bassin_source.ch4", "terrasses_source", "gorge_echos", "gorge_echos.ch4", "chemin_pelerins", "chemin_pelerins.ch4", "kossa", "digue_kossa"
 NEAR, SOON = {"rayon": 2.0}, {**AUTO, "rayon": 5.0}
 TRIGGERS = {
-    "reve": (R, "reve", [-58, -30], {}), "exercice": (R, "exercice", [-45, -44], SOON), "fouille": (R, "fouille", [-35, -13], SOON), "autel": (R, "autel", [-42.4, -47], {"rayon": 3.0}), "mensonge": (R, "mensonge", [-57, -30], SOON),
+    "reve": (R, "reve", [-58, -30], {}), "exercice": (R, "exercice", [-44.5, -43.2], {**AUTO, "rayon": 1.8}), "fouille": (R, "fouille", [-35, -13], SOON), "autel": (R, "autel", [-42.4, -47], {"rayon": 3.0}), "mensonge": (R, "mensonge", [-57, -30], SOON),
     "foyer": (R, "foyer", [-45, -28], {"rayon": 2.6}), "porte_soins": (R, "porte_soins", [-20.4, -32], {"rayon": 1.8}), "eau_1": (R, "eau_1", [-35.4, -40], NEAR), "eau_2": (R, "eau_2", [-35.4, -40], NEAR),
     "depart": (R4, "depart", [-45, -21.4], SOON), "vers_chapitre5": ("cour_novices.ch5", "vers_chapitre5", [-45, -30], {"si": "chapitre4.fini & ch4.etape=fin & !ch5.etape"}),
     "cle": (B, "cle", [-45, -81], {**AUTO, "rayon": 4.0}), "maitrise": (B4, "maitrise", [-45, -81], {**AUTO, "rayon": 4.0}),

@@ -4,12 +4,23 @@
   "lieu": "cour_novices",
   "etapes": [
     {
+      "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "ahou_appel_exercice"
+    },
+    {
       "dit": "ahou",
-      "texte": "Le bâton. Deux mains, les pieds écartés. On ne frappe pas avec les bras : on frappe avec le sol."
+      "texte": "Le bâton. Deux mains, les pieds écartés. On ne frappe pas avec les bras : on frappe avec le sol.",
+      "plan": "rapproche"
     },
     {
       "dit": "ahou",
       "texte": "Ndèye. Montre-lui."
+    },
+    {
+      "cinematique": false
     },
     {
       "evenement": "combat",

@@ -5101,6 +5101,275 @@
           ]
         }
       }
+    },
+    "ahou_appel_exercice": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 4.8,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "libere_heros_apres": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -44.5,
+              -43.2
+            ],
+            "yaw": -154,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              -44.5,
+              -43.2
+            ],
+            "yaw": -154,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true,
+            "vers_deplacement": true
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -44.2,
+              -43.1
+            ],
+            "yaw": -154,
+            "pose": "",
+            "souffle": 0.2,
+            "vers_deplacement": true
+          },
+          {
+            "temps": 3.1,
+            "position": [
+              -44.2,
+              -43.1
+            ],
+            "yaw": -154,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              -44.2,
+              -43.1
+            ],
+            "yaw": -154,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "ahou": [
+          {
+            "temps": 0,
+            "position": [
+              -43,
+              -40.6
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              -43,
+              -40.6
+            ],
+            "yaw": 26,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -43,
+              -40.6
+            ],
+            "yaw": 26,
+            "pose": "sol",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              -43,
+              -40.6
+            ],
+            "yaw": 26,
+            "pose": "sol",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -47.4,
+              -40
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          },
+          {
+            "temps": 0.4,
+            "position": [
+              -47.4,
+              -40
+            ],
+            "yaw": -60,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -46,
+              -41.8
+            ],
+            "yaw": -60,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              -46,
+              -41.8
+            ],
+            "yaw": -60,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          }
+        ],
+        "tano": [
+          {
+            "temps": 0,
+            "position": [
+              -40,
+              -39
+            ],
+            "yaw": 200,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -40,
+              -39
+            ],
+            "yaw": 65,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -40.8,
+              -41.9
+            ],
+            "yaw": 65,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              -40.8,
+              -41.9
+            ],
+            "yaw": 65,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ahou"
+          }
+        ]
+      },
+      "poses": {
+        "sol": {
+          "Spine": [
+            4,
+            0,
+            0
+          ],
+          "RightArm": [
+            -25,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ]
+        }
+      },
+      "regards_heros": {
+        "sika": {
+          "acteur": "ahou",
+          "os": "Head"
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.2,
+          "de": [
+            -49.2,
+            2.1,
+            -46.5
+          ],
+          "regard": [
+            -43.7,
+            0.9,
+            -41.8
+          ],
+          "champ": 52
+        },
+        {
+          "duree": 1.6,
+          "de": [
+            -45,
+            1.3,
+            -43.6
+          ],
+          "regard": [
+            -43,
+            0.9,
+            -40.6
+          ],
+          "champ": 45
+        }
+      ]
     }
   },
   "distribution": {
