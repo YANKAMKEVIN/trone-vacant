@@ -137,3 +137,32 @@ func test_the_awakened_halo_keeps_its_opacity_and_stays_below_the_shoes() -> voi
  assert_false(heights.is_empty())
  for height:float in heights:assert_between(height,.01,.02,"le halo reste juste au-dessus de la dalle et sous les chaussures")
  place.free()
+
+
+func test_a_saved_contact_restores_the_actual_pose_without_replaying_the_take() -> void:
+ var place:=await _place("monts_region")
+ ScenePerformance.play(place.story,"monts_veine")
+ (place.get_node("Interpretation") as ScenePerformance).settle()
+ await wait_process_frames(4)
+ var envelope:=SaveEnvelope.unwrap(SaveEnvelope.wrap(place.state.to_dict(),8))
+ assert_true(bool(envelope.ok))
+ var saved:=GameState.from_dict(envelope.payload)
+ place.free()
+ HeroNames.flags=saved.flags
+ var restored:=Place.create(saved)
+ add_child_autofree(restored)
+ restored.story.set_process(false)
+ restored.story.set_physics_process(false)
+ await wait_physics_frames(4)
+ restored.story.runner=StoryRunner.new(StoryCatalog.shared().scene("ch1_05_veine"),saved.flags)
+ ScenePerformance.restore(restored.story,"ch1_05_veine")
+ await wait_process_frames(6)
+ var take:=restored.get_node("Interpretation") as ScenePerformance
+ assert_false(take.playing,"la sauvegarde retrouve le tableau sans rejouer le film")
+ assert_null(take.camera)
+ var pose:PerformancePose=take.hero.pose
+ var palm:=PerformanceReach.palm(restored.player.model.skeleton,"RightHand")
+ assert_lt((palm.center as Vector3).distance_to(pose.contacts.Right.point),.04)
+ assert_lt(restored.player.position.distance_to(saved.position),.01)
+ assert_eq(restored.player.model.skeleton.find_children("JeuCorps","",false,false).size(),1)
+ restored.free()
