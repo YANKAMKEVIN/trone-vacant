@@ -25,6 +25,10 @@
       "geste": ""
     },
     {
+      "aller": "sans_sekou",
+      "si": "!ch13.sekou=revenu"
+    },
+    {
       "dit": "sekou",
       "texte": "(Il regarde le siège vide.) Ton père en a laissé des places vides, lui aussi. Il ne les regardait jamais. Toi, regarde-les.",
       "plan": "rapproche",
@@ -37,6 +41,9 @@
       "texte": "Tous les jours.",
       "humeur": "tristesse",
       "geste": ""
+    },
+    {
+      "etiquette": "sans_sekou"
     },
     {
       "dit": "sika",

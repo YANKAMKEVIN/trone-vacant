@@ -21,6 +21,8 @@ TRIGGERS = {
 ACTORS = {
     "mariam_evasion": (J12, "mariam_evasion", [54.4, -97.8], -138.4, {}),
     "sekou_couronnement": (C14, "sekou_couronnement", [2, -69], 146.3, {}),
+    "koffi_couronnement": (C14, "koffi_couronnement", [-6, -69], -116.6, {}),
+    "yao_couronnement": (C14, "yao_couronnement", [6, -69], 116.6, {}),
     "teinturiere": (F, "teinturiere", [-114.6, 82.6], 80, {}), "issa": (FI, "issa_ch12", [-106, 73], 40, {}),
     "bakary_palais": (C14, "bakary_palais", [-2.6, -69], 170, {}), "awa_palais": (C14, "awa_palais", [2.4, -91], 0, {}), "etonde_aube": (C14, "etonde_aube", [3.4, -74.4], 200, {}), "bakary_couronnement": (C14, "bakary_couronnement", [-4, -70.6], 150, {}), "awa_couronnement": (C14, "awa_couronnement", [4, -70.6], 210, {}),
 }

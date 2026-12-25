@@ -109,6 +109,28 @@
       "si": "ch14.palais=epilogue & fin.issue=couronnement & awa.rejoint"
     },
     {
+      "id": "koffi_couronnement",
+      "personnage": "koffi",
+      "position": [
+        -5.0,
+        2.0
+      ],
+      "orientation_deg": -144.5,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.koffi=rejoint",
+      "pendant": "ch14_palais_06_couronnement"
+    },
+    {
+      "id": "yao_couronnement",
+      "personnage": "yao",
+      "position": [
+        5.0,
+        2.0
+      ],
+      "orientation_deg": 144.5,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.yao=rejoint",
+      "pendant": "ch14_palais_06_couronnement"
+    },
+    {
       "id": "sekou_couronnement",
       "personnage": "sekou",
       "position": [
@@ -116,7 +138,7 @@
         6
       ],
       "orientation_deg": 146.3,
-      "si": "ch14.palais=epilogue & fin.issue=couronnement",
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.sekou=revenu",
       "pendant": "ch14_palais_06_couronnement"
     }
   ]

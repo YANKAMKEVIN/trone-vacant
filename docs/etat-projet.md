@@ -4,11 +4,11 @@ _Mis à jour le 2026-12-25._
 
 ## Dernière passe vérifiée — 25/12
 
-Transmission physique des clés dans le prologue, approche orientée de Kamé, conservation selon les états du récit et discrétion du pendentif de Sika : **136 tests / 3 698 assertions**, prologue 2D complet réussi. Banc natif de 257 images relu ; parcours continu jusqu’au chapitre 2 terminé et film complet du prologue de 556 s revu autour de la transmission. Reliques raccordées au combat et états du menu corrigés. CI générale **51700671206 verte sur 82f9fd96**, avant ce dernier lot. Détails et limites : [dossier QA](tech/qa-campagne-3d.md). **18/20 artistique non validé.** Les sections suivantes conservent l’historique des passes antérieures.
+Transmission physique des clés dans le prologue, approche orientée de Kamé, conservation selon les états du récit et discrétion du pendentif de Sika : **163 tests / 4 260 assertions après reprise de main 143ef044**, prologue 2D complet réussi. Banc natif de 257 images relu ; parcours continu jusqu’au chapitre 2 terminé et film complet du prologue de 556 s revu autour de la transmission. Reliques raccordées au combat et états du menu corrigés. CI générale **51700671206 verte sur 82f9fd96**, avant ce dernier lot. Détails et limites : [dossier QA](tech/qa-campagne-3d.md). **18/20 artistique non validé.** Les sections suivantes conservent l’historique des passes antérieures.
 
 ## QA de campagne 3D — `codex/kelenga-arrivee-tribut`, sans fusion (24/12)
 
-Reprise de main `535814e8`. Liste priorisée et lots par chapitre : [dossier QA de campagne](tech/qa-campagne-3d.md).
+Reprise de main `143ef044` (base initiale `535814e8`). Liste priorisée et lots par chapitre : [dossier QA de campagne](tech/qa-campagne-3d.md).
 Contrôles des 16 segments principaux et 8 variantes ; reprises ciblées de la Source, scènes et objectifs traduits.
 Raccords normaux vers les régions, ellipse adulte, retour aux quêtes tardives et trois repos de transition corrigés.
 Les retours tardifs en province conservent leurs anciens lieux tant que leurs quêtes ne sont pas adaptées aux régions.
@@ -1911,10 +1911,10 @@ le choix des frères selon leur loyauté (+40 / 0, `choix_frere`), le retour de 
 
 **Chapitre 14, seconde moitié « le palais, le duel, les fins » (ce fil, en cours).** Décision de
 Kevin du 11 décembre : 14 chapitres, pas de 15. Lot 1 livré (#99) : antichambre, duel contre
-Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 (PR en cours) :
-tout le récit du palais à l'épilogue, déclencheurs, l'exil perdu au tour 30 [D], trois bots en CI
-(prix fort, couronnement, exil) qui finissent le jeu (`chapitre14.fini`, `jeu.fin`). Suite : Bakary
-au duel, Yao et Koffi au couronnement, Chroniques. Détail et [D] : `docs/tech/chapitre14_palais.md`.
+Essomba en trois combats, Les Deux Moitiés, équipe de la partie au combat. Lot 2 livré (#104) :
+tout le récit du palais à l'épilogue, l'exil perdu au tour 30 [D], trois bots en CI qui finissent
+le jeu. Lot 3 : Yao, Koffi et Sékou au couronnement selon le chapitre 13, Chroniques
+du chapitre 14. Suite : Bakary au duel (attend son profil de compagnon). Détail et [D] : `docs/tech/chapitre14_palais.md`.
 
 **Écran titre et menus hors combat, lot 1 (fusionné, PR 23).** Le jeu s'ouvre sur un
 écran titre devant la vraie salle du trône (CONTINUER avec le lieu et le temps, NOUVELLE PARTIE en

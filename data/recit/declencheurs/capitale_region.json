@@ -22,7 +22,9 @@
   ],
   "acteurs": [
     {"id": "mariam_evasion", "personnage": "mariam", "position": [54.4, -97.8], "orientation_deg": -138.4, "pendant": "ch12_mariam_07_fleuve"},
-    {"id": "sekou_couronnement", "personnage": "sekou", "position": [2, -69], "orientation_deg": 146.3, "si": "ch14.palais=epilogue & fin.issue=couronnement", "pendant": "ch14_palais_06_couronnement"},
+    {"id": "sekou_couronnement", "personnage": "sekou", "position": [2, -69], "orientation_deg": 146.3, "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.sekou=revenu", "pendant": "ch14_palais_06_couronnement"},
+    {"id": "koffi_couronnement", "personnage": "koffi", "position": [-6, -69], "orientation_deg": -116.6, "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.koffi=rejoint", "pendant": "ch14_palais_06_couronnement"},
+    {"id": "yao_couronnement", "personnage": "yao", "position": [6, -69], "orientation_deg": 116.6, "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.yao=rejoint", "pendant": "ch14_palais_06_couronnement"},
     {"id": "teinturiere", "personnage": "awa", "position": [-114.6, 82.6], "orientation_deg": 80, "si": "ch12.awa=patrouille"},
     {"id": "issa", "personnage": "issa", "position": [-106, 73], "orientation_deg": 40, "si": "ch12.etape & !acte.hautes_savanes.issa_delivre & !peur.hautes_savanes.reglee"},
     {"id": "bakary_palais", "personnage": "bakary", "position": [-2.6, -69], "orientation_deg": 170, "si": "ch14.palais=palais & ch14.bakary=rallie"},

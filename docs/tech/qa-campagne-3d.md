@@ -549,3 +549,10 @@ CI générale **51700671206**, source **82f9fd96** : **485 scripts, 3 019 tests,
 
 
 Complément **7ec2f32d** : la vérification anglaise avait reproduit un intitulé resté en français. Les nouveaux états passent désormais par la table des textes du code, et non celle des objectifs sauvegardés ; les caches géométriques sont déclarés sans texte. Les noms techniques de paumes ne sont pas traduits. Régression finale élargie **23 scripts / 136 tests / 3 698 assertions**, sans script ignoré ni erreur de parseur ; **5 011 textes anglais complets**. Changement de langue vérifié sans mutation des drapeaux de la partie. Les relevés précédents restent historiques et ne s’additionnent pas.
+
+
+### Reprise de main 143ef044 — couronnement et escalade
+
+La PR de revue **#431** reste en brouillon, sans fusion vers main. Les cinq nouveaux commits de main (couronnement, Chroniques du palais et appuis d’escalade) sont repris dans cette branche. Le conflit sur Sékou conserve les cadrages travaillés ici tout en respectant désormais son retour au chapitre 13. Koffi et Yao ont leurs corps dans les deux espaces du couronnement, selon leurs ralliements ; les positions de la capitale régionale et leur générateur sont raccordés. Aucun frère absent n’est ajouté pour faciliter une scène.
+
+Régression commune : **25 scripts, 163 tests, 4 260 assertions réussis**, sans erreur de script ni fichier ignoré ; **5 034 traductions anglaises complètes**, **1 691 fichiers de code à 400 lignes ou moins**. Rejeux complets des trois fins après intégration et nouvelle revue native encore à effectuer. Les preuves précédentes gardent leurs commits sources : intégrer main ne les transforme pas en captures de la nouvelle tête.
