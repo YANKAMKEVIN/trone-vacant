@@ -490,3 +490,17 @@ Régression : **52 tests / 2 671 assertions réussis** dans onze scripts, inclua
 Le contrôle indépendant de la paume face aux yeux reste sous le seuil de 4 cm ; le pied d'appui est contrôlé à 1 cm. La reprise de sauvegarde restaure d'abord le tableau de Kamé et Essomba puis celui d'Akissi ; la sortie rend la physique et libère les paupières. **66 tests / 3 009 assertions réussis** dans treize scripts. Cinq rejeux complets réussis sur cette source : chapitre 5 **69,39 s**, chapitre 12 **20,23 s**, Prix fort **16,19 s**, Couronnement **13,25 s**, Exil **12,08 s**. [Mesures](../qa/captures/campagne-2026-12-24/akissi-contact-mesures.json), [contrôles et limites](../qa/captures/campagne-2026-12-24/akissi-adieu-controle.json).
 
 Film construit de **17,458 s à 24 images/s**, trois répliques extraites et les deux prises réelles, sans combat. Images relues à 0/2/4/6/8/10 s puis chaque seconde de 12 à 17 s. Le film complet Prix fort sur `144a56f6` est terminé (**1 494,5 s**, bot et sauvegarde valides) ; il précède ce geste. Sa fenêtre 1342–1357 s révèle une célébration générique « VICTOIRE » juste avant le deuil : prochain raccord à corriger, ainsi que le second effondrement rejoué au retour du combat. La lumière très chaude du palais reste à rééquilibrer. Aucun 18/20, son ou téléphone validé.
+
+
+### Sortir du duel sans rompre le deuil
+
+**b3b52f25** marque explicitement les cinq rencontres du palais `sortie_recit`. Leurs victoires et la défaite écrite de l'Exil reprennent le récit sans plan de triomphe, pose « victoire », bannière ni bilan à fermer. Les vraies défaites des quatre autres rencontres conservent leur présentation et leur bilan. La progression, la santé et le sac restent réglés avant le retour au récit ; les combats ordinaires ne changent pas. Le tableau d'Essomba reprend directement la dernière image du clip de chute déjà montré au combat, sans second effondrement.
+
+**70 tests / 3 041 assertions réussis** dans quatorze scripts. Le test d'intégration utilise un combat non automatique et exige son signal de fin sans fermer de bilan, la progression et le sac réglés, aucune pose triomphante. Les trois parcours 3D complets passent : Prix fort **19,47 s**, Couronnement **14,26 s**, Exil **14,13 s**. Quatre TextureRect orphelins et des avertissements de ressources à la fermeture restent signalés, à investiguer ; aucune validation mémoire propre. Film intégral du Prix fort en production sur copie figée `b3b52f25`, audio Dummy. Ces tests ne remplacent pas sa revue artistique.
+
+Rejeux 2D complets de cette même source : Prix fort **6,90 s**, Couronnement **7,09 s**, Exil **6,41 s**, trois succès sans erreur de script. Rapports locaux `build/qa-campagne/conclusions-2d-b3b52f25/rejeux.json`.
+
+
+### Portrait absent : quatre orphelins supprimés
+
+Le scénario non automatique de fin de combat reproduit quatre `TextureRect` orphelins. `TeamCard` créait une image de portrait, mais ne la rattachait pas si la texture était absente. La carte libère désormais cette image inutilisée. Le même script de contrôle repasse **4 tests / 30 assertions**, sans orphelin ni avertissement de ressources dans ce relevé ciblé. Cela ne prouve pas l'absence de fuite dans toute la campagne ; les avertissements historiques des suites générales restent à examiner séparément.
