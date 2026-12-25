@@ -1,0 +1,315 @@
+{
+  "commits": {
+    "camp_2d": "21b75e48",
+    "charrettes": [
+      "407cd2b4",
+      "d893357f"
+    ],
+    "mariam": "4a587e90"
+  },
+  "audio": "Dummy",
+  "essai_humain": false,
+  "note_artistique": null,
+  "regression_mariam": {
+    "scripts": 8,
+    "tests": 46,
+    "assertions": 2334,
+    "ok": true
+  },
+  "limites": [
+    "Prises construites et répliques extraites, pas essais humains.",
+    "Les films complets 5ac3a57d précèdent les changements de ce lot.",
+    "Âge de Mariam au prologue à confirmer ; aucun changement de modèle livré."
+  ],
+  "mariam": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "mariam",
+        "dit": "mariam",
+        "image": "res://build/qa-campagne/mariam-evasion/geoles_palais-00-mariam.png",
+        "lieu": "geoles_palais",
+        "phase": "cellule"
+      },
+      {
+        "camera_sur": "sika",
+        "dit": "sika",
+        "image": "res://build/qa-campagne/mariam-evasion/geoles_palais-01-sika.png",
+        "lieu": "geoles_palais",
+        "phase": "cellule"
+      },
+      {
+        "camera_sur": "mariam",
+        "dit": "mariam",
+        "image": "res://build/qa-campagne/mariam-evasion/geoles_palais-02-mariam.png",
+        "lieu": "geoles_palais",
+        "phase": "cellule"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/mariam-evasion/geoles_palais-03-kame.png",
+        "lieu": "geoles_palais",
+        "phase": "cellule"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "awa",
+        "image": "res://build/qa-campagne/mariam-evasion/geoles_palais-04-awa.png",
+        "lieu": "geoles_palais",
+        "phase": "cellule"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/mariam-evasion/jardins_fleuve-00-kame.png",
+        "lieu": "jardins_fleuve",
+        "phase": "fleuve"
+      },
+      {
+        "camera_sur": "sika",
+        "dit": "sika",
+        "image": "res://build/qa-campagne/mariam-evasion/jardins_fleuve-01-sika.png",
+        "lieu": "jardins_fleuve",
+        "phase": "fleuve"
+      },
+      {
+        "camera_sur": "mariam",
+        "dit": "mariam",
+        "image": "res://build/qa-campagne/mariam-evasion/jardins_fleuve-02-mariam.png",
+        "lieu": "jardins_fleuve",
+        "phase": "faite"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/mariam-evasion/capitale_region-00-kame.png",
+        "lieu": "capitale_region",
+        "phase": "fleuve"
+      },
+      {
+        "camera_sur": "sika",
+        "dit": "sika",
+        "image": "res://build/qa-campagne/mariam-evasion/capitale_region-01-sika.png",
+        "lieu": "capitale_region",
+        "phase": "fleuve"
+      },
+      {
+        "camera_sur": "mariam",
+        "dit": "mariam",
+        "image": "res://build/qa-campagne/mariam-evasion/capitale_region-02-mariam.png",
+        "lieu": "capitale_region",
+        "phase": "faite"
+      }
+    ]
+  },
+  "port": {
+    "audio": "Dummy",
+    "axe": false,
+    "essai_humain": false,
+    "etat_construit": true,
+    "groupe": "montee",
+    "prises": [
+      {
+        "camera": "Vector3(88.30727, 9.526, -13.28237)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-tour-sika.png",
+        "plan": "tour"
+      },
+      {
+        "camera": "Vector3(87.07744, 9.526, -15.130539)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-tour-ndeye.png",
+        "plan": "tour"
+      },
+      {
+        "camera": "Vector3(86.0098, 9.526, -16.913647)",
+        "cible": "awa",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-tour-awa.png",
+        "plan": "tour"
+      },
+      {
+        "acteur": "soldat_siege",
+        "camera": "Vector3(88.03901, 9.67, -11.259279)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-soldat_siege-sika.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "soldat_siege",
+        "camera": "Vector3(86.166954, 9.686, -13.099376)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-soldat_siege-ndeye.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "soldat_siege",
+        "camera": "Vector3(84.65342, 9.702, -14.864847)",
+        "cible": "awa",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-soldat_siege-awa.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "archer_siege#1",
+        "camera": "Vector3(87.916725, 9.690001, -12.549085)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-archer_siege#1-sika.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "archer_siege#1",
+        "camera": "Vector3(87.916725, 9.690001, -12.549085)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-archer_siege#1-ndeye.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "archer_siege#1",
+        "camera": "Vector3(87.916725, 9.690001, -12.549085)",
+        "cible": "awa",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-archer_siege#1-awa.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "archer_siege#2",
+        "camera": "Vector3(87.916725, 9.690001, -12.549085)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-archer_siege#2-sika.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "archer_siege#2",
+        "camera": "Vector3(87.916725, 9.690001, -12.549085)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-archer_siege#2-ndeye.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "archer_siege#2",
+        "camera": "Vector3(87.916725, 9.690001, -12.549085)",
+        "cible": "awa",
+        "image": "res://build/qa-campagne/charrettes-cadrages/port-apres-contact-archer_siege#2-awa.png",
+        "plan": "contact"
+      }
+    ]
+  },
+  "gue": {
+    "audio": "Dummy",
+    "axe": false,
+    "essai_humain": false,
+    "etat_construit": true,
+    "groupe": "grenier_chacals",
+    "prises": [
+      {
+        "camera": "Vector3(109.75377, 6.526, 94.65749)",
+        "cible": "kame",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-tour-kame.png",
+        "plan": "tour"
+      },
+      {
+        "camera": "Vector3(107.82873, 6.526, 95.944664)",
+        "cible": "tidiane_guerrier",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-tour-tidiane_guerrier.png",
+        "plan": "tour"
+      },
+      {
+        "camera": "Vector3(105.99717, 6.526, 97.0174)",
+        "cible": "nafi",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-tour-nafi.png",
+        "plan": "tour"
+      },
+      {
+        "camera": "Vector3(104.28259, 6.526, 97.98177)",
+        "cible": "abena",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-tour-abena.png",
+        "plan": "tour"
+      },
+      {
+        "acteur": "chacal_orage#1",
+        "camera": "Vector3(111.74072, 6.67, 94.96099)",
+        "cible": "kame",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#1-kame.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#1",
+        "camera": "Vector3(109.90063, 6.686, 96.833046)",
+        "cible": "tidiane_guerrier",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#1-tidiane_guerrier.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#1",
+        "camera": "Vector3(108.135155, 6.702, 98.34658)",
+        "cible": "nafi",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#1-nafi.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#1",
+        "camera": "Vector3(106.57728, 6.734, 99.849396)",
+        "cible": "abena",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#1-abena.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#2",
+        "camera": "Vector3(112.1384, 6.67, 93.79931)",
+        "cible": "kame",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#2-kame.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#2",
+        "camera": "Vector3(110.53819, 6.686, 95.914665)",
+        "cible": "tidiane_guerrier",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#2-tidiane_guerrier.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#2",
+        "camera": "Vector3(108.80733, 6.702, 97.68391)",
+        "cible": "nafi",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#2-nafi.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "chacal_orage#2",
+        "camera": "Vector3(107.10062, 6.718, 99.19797)",
+        "cible": "abena",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-chacal_orage#2-abena.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "eclaireur_kouassi",
+        "camera": "Vector3(112.39242, 6.686, 92.84777)",
+        "cible": "kame",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-eclaireur_kouassi-kame.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "eclaireur_kouassi",
+        "camera": "Vector3(110.89051, 6.686, 94.95274)",
+        "cible": "tidiane_guerrier",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-eclaireur_kouassi-tidiane_guerrier.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "eclaireur_kouassi",
+        "camera": "Vector3(109.329605, 6.702, 96.879456)",
+        "cible": "nafi",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-eclaireur_kouassi-nafi.png",
+        "plan": "contact"
+      },
+      {
+        "acteur": "eclaireur_kouassi",
+        "camera": "Vector3(107.67167, 6.718, 98.571075)",
+        "cible": "abena",
+        "image": "res://build/qa-campagne/charrettes-cadrages/gue-apres-contact-eclaireur_kouassi-abena.png",
+        "plan": "contact"
+      }
+    ]
+  }
+}
