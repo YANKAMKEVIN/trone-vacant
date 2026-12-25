@@ -173,6 +173,7 @@ func settle() -> void:
 	if not hero.is_empty():
 		place.state.position = place.player.position
 		place.state.yaw = place.player.facing
+	if bool(spec.get("libere_heros_apres", false)): _release_hero()
 	var was_playing := playing
 	playing = false
 	beat = -1
@@ -205,7 +206,9 @@ func _apply(at: float) -> void:
 			if pose.focus_point != Vector3.INF: face.look(pose.focus_point)
 		var walking := bool(sample.get("marche", false)) and at < float(spec.duree)
 		if not _clip(actor.model, sample):
-			(actor.model as CharacterModel).play("walk" if walking else "idle")
+			var gait := str(spec.get("allures", {}).get(who, "walk"))
+			if not (actor.model as CharacterModel).entry.get("clips", {}).has(gait): gait = "walk"
+			(actor.model as CharacterModel).play(gait if walking else "idle")
 		var normal_speed := 1.25 * (actor.model as CharacterModel).height() / 1.74
 		# Allure de la foulée mesurée sur le clip existant, quand elle est connue.
 		normal_speed = maxf(0.1, float(spec.get("vitesses_marche", {}).get(who, normal_speed)))

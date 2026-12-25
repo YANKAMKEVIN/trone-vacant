@@ -7,20 +7,28 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "alerte_ecole_arrivee"
+    },
+    {
       "dit": "tidiane",
-      "texte": "Kamé ! Des hommes montent par la Passe. Des chasseurs, une vingtaine."
+      "texte": "Kamé ! Des hommes montent par la Passe. Des chasseurs, une vingtaine.",
+      "plan": "rapproche"
     },
     {
       "dit": "sekou",
-      "texte": "Les chasseurs de Tchami. La Lance paie bien ceux qui cherchent les fils des rois."
+      "texte": "Les chasseurs de Tchami. La Lance paie bien ceux qui cherchent les fils des rois.",
+      "plan": "rapproche"
     },
     {
       "dit": "kame",
-      "texte": "C'est moi qu'ils cherchent."
+      "texte": "C'est moi qu'ils cherchent.",
+      "plan": "gros_plan"
     },
     {
       "dit": "sekou",
-      "texte": "Alors c'est toi qui décides comment on les reçoit."
+      "texte": "Alors c'est toi qui décides comment on les reçoit.",
+      "plan": "rapproche"
     },
     {
       "cinematique": false
@@ -76,7 +84,8 @@
     },
     {
       "dit": "tidiane",
-      "texte": "(Bas.) Bien. Ils ont quinze ans."
+      "texte": "(Bas.) Bien. Ils ont quinze ans.",
+      "plan": "rapproche"
     },
     {
       "aller": "suite"
