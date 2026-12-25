@@ -1,0 +1,35 @@
+{
+  "source": {
+    "commit": "a751c2cc45596129bbb7ac261bde57cd014f445a",
+    "code_donnees_figes": true,
+    "assets_partages": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch2-bbb807ee/chapitre2_region-save.json",
+    "sha256_sauvegarde": "d0262ba690d887a0becb794d49504bb3b29b29c2ad694dcec2126a3ba317f4d6"
+  },
+  "images": 14374,
+  "fps": 8,
+  "duree_video": 1796.75,
+  "reperes": 82,
+  "session_complete": true,
+  "controle_session": "réussi",
+  "enveloppe": "SAVE_CH3_VALID source_region ; jarre finie, ellipse adulte, équipe de Kamé conservée",
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "vues_relues": [
+    540,
+    1160,
+    1210,
+    11285
+  ],
+  "revue": "quatre vues ciblées de l’approche d’Ahou, des répliques après duel et de la Vision ; pas chaque seconde",
+  "film_sha256": "8d43c7f0cdda202018778919536f99c0cb105b1114cddb00984296bec8c84f2b",
+  "limites": [
+    "Le réveil est déjà joué dans la sauvegarde exacte du chapitre 2.",
+    "Film antérieur à la libération des acteurs après la leçon et au nouveau raccord d’Owona.",
+    "Les regards des élèves restent ceux du tableau dans ce film ; correctif en contrôle.",
+    "7 RIDs de texture retenus à la fermeture de cette session.",
+    "18/20 non validé."
+  ]
+}
