@@ -1,0 +1,260 @@
+{
+  "lot": "premier Soin dans la Gorge",
+  "cadence": 24,
+  "audio": "pilote Dummy, vidéo sans piste audio",
+  "fenetre": "minimisée dès la création",
+  "profil": "QA isolé",
+  "combats": "joués par l'IA du banc à vitesse 4 ; une défaite de l'IA rejoue le combat dans le banc seulement",
+  "branches": {
+    "revenir": {
+      "images": 5587,
+      "secondes": 232.792,
+      "scene_finie": true,
+      "defaites_ia_rejouees": 5,
+      "avant": {
+        "allegeance": 0,
+        "cauris": 0
+      },
+      "apres": {
+        "allegeance": 3,
+        "attendue": false,
+        "cauris": 0,
+        "etape": "calme",
+        "lieu": "source_region",
+        "meute_1": true,
+        "meute_2": true,
+        "revenue": true,
+        "soin": true
+      },
+      "reperes": [
+        {
+          "image": 25,
+          "repere": "scène lancée"
+        },
+        {
+          "image": 25,
+          "repere": "gorge_groupe_soin"
+        },
+        {
+          "image": 82,
+          "repere": "gorge_cueillette"
+        },
+        {
+          "image": 308,
+          "repere": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois."
+        },
+        {
+          "image": 386,
+          "repere": "gorge_tano_alerte"
+        },
+        {
+          "image": 467,
+          "repere": "Vous entendez ? … Des chiens."
+        },
+        {
+          "image": 545,
+          "repere": "combat début"
+        },
+        {
+          "image": 839,
+          "repere": "gorge_dernier_chien"
+        },
+        {
+          "image": 839,
+          "repere": "combat fin"
+        },
+        {
+          "image": 1026,
+          "repere": "(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)"
+        },
+        {
+          "image": 1104,
+          "repere": "Ndèye ! Ndèye, réponds !"
+        },
+        {
+          "image": 1413,
+          "repere": "gorge_premier_soin"
+        },
+        {
+          "image": 1715,
+          "repere": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)"
+        },
+        {
+          "image": 1793,
+          "repere": "Sika… Qu'est-ce que… Tes mains…"
+        },
+        {
+          "image": 1871,
+          "repere": "gorge_sika_fuit"
+        },
+        {
+          "image": 2038,
+          "repere": "(Sika recule. Elle regarde ses mains, puis s'enfuit dans les fougères.)"
+        },
+        {
+          "image": 2116,
+          "repere": "choix affiché"
+        },
+        {
+          "image": 2177,
+          "repere": "gorge_sika_revient"
+        },
+        {
+          "image": 2354,
+          "repere": "… Pardon."
+        },
+        {
+          "image": 2432,
+          "repere": "Pardon ? Tu m'as recousue avec tes mains, et tu dis pardon ? … Tu parles, au moins. C'est un début."
+        },
+        {
+          "image": 2510,
+          "repere": "Ils reviennent ! Toute la meute !"
+        },
+        {
+          "image": 2588,
+          "repere": "combat début"
+        },
+        {
+          "image": 5295,
+          "repere": "gorge_remontee"
+        },
+        {
+          "image": 5295,
+          "repere": "combat fin"
+        },
+        {
+          "image": 5371,
+          "repere": "Remontons. Et cette fois, Tano porte le panier."
+        },
+        {
+          "image": 5449,
+          "repere": "Évidemment."
+        }
+      ]
+    },
+    "cachee": {
+      "images": 5543,
+      "secondes": 230.958,
+      "scene_finie": true,
+      "defaites_ia_rejouees": 5,
+      "avant": {
+        "allegeance": 0,
+        "cauris": 0
+      },
+      "apres": {
+        "allegeance": 0,
+        "attendue": true,
+        "cauris": 0,
+        "etape": "calme",
+        "lieu": "source_region",
+        "meute_1": true,
+        "meute_2": true,
+        "revenue": false,
+        "soin": true
+      },
+      "reperes": [
+        {
+          "image": 25,
+          "repere": "scène lancée"
+        },
+        {
+          "image": 25,
+          "repere": "gorge_groupe_soin"
+        },
+        {
+          "image": 82,
+          "repere": "gorge_cueillette"
+        },
+        {
+          "image": 308,
+          "repere": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois."
+        },
+        {
+          "image": 386,
+          "repere": "gorge_tano_alerte"
+        },
+        {
+          "image": 467,
+          "repere": "Vous entendez ? … Des chiens."
+        },
+        {
+          "image": 545,
+          "repere": "combat début"
+        },
+        {
+          "image": 839,
+          "repere": "gorge_dernier_chien"
+        },
+        {
+          "image": 839,
+          "repere": "combat fin"
+        },
+        {
+          "image": 1026,
+          "repere": "(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)"
+        },
+        {
+          "image": 1104,
+          "repere": "Ndèye ! Ndèye, réponds !"
+        },
+        {
+          "image": 1413,
+          "repere": "gorge_premier_soin"
+        },
+        {
+          "image": 1715,
+          "repere": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)"
+        },
+        {
+          "image": 1793,
+          "repere": "Sika… Qu'est-ce que… Tes mains…"
+        },
+        {
+          "image": 1871,
+          "repere": "gorge_sika_fuit"
+        },
+        {
+          "image": 2038,
+          "repere": "(Sika recule. Elle regarde ses mains, puis s'enfuit dans les fougères.)"
+        },
+        {
+          "image": 2116,
+          "repere": "choix affiché"
+        },
+        {
+          "image": 2177,
+          "repere": "gorge_ndeye_retrouve"
+        },
+        {
+          "image": 2388,
+          "repere": "(Ndèye la trouve entre les fougères.) Te voilà. Tu trembles. Moi aussi, va."
+        },
+        {
+          "image": 2466,
+          "repere": "Ils reviennent ! Toute la meute !"
+        },
+        {
+          "image": 2544,
+          "repere": "combat début"
+        },
+        {
+          "image": 5251,
+          "repere": "gorge_remontee"
+        },
+        {
+          "image": 5251,
+          "repere": "combat fin"
+        },
+        {
+          "image": 5327,
+          "repere": "Remontons. Et cette fois, Tano porte le panier."
+        },
+        {
+          "image": 5405,
+          "repere": "Évidemment."
+        }
+      ]
+    }
+  }
+}

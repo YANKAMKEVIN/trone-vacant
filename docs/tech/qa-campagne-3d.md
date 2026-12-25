@@ -888,3 +888,95 @@ et [mesures](../qa/captures/campagne-2026-12-24/gorge-presence-controle.json).
 Limites : présence aux deux étapes, pas de suivi continu pendant la descente. La protection,
 la blessure, la guérison et la fuite restent à jouer. Ces captures s’arrêtent avant le
 premier combat ; le film continu du lot n’est pas encore produit. **18/20 non validé.**
+
+## Gorge — le premier Soin se joue dans les corps
+
+Reprise du lot après Codex (`1fe203c3`). La séquence racontée par des répliques entre
+parenthèses est maintenant jouée par huit prises régionales, insérées dans `ch3_04_soin`
+sans changer une réplique, un choix, un combat ni une récompense :
+
+1. **Cueillette** : Ndèye marche jusqu’aux herbes, pose un genou, cueille de la main droite
+   et range dans le panier posé à côté d’elle. Tano la rejoint.
+2. **Alerte** : Tano se retourne vers la grotte, d’où la meute surgit dans le combat ; Ndèye se relève.
+3. **Dernier chien** (après `meute_1`) : plan par-dessus l’épaule de Sika sur le chien qui
+   arrive par le sentier, dans son dos ; Ndèye court s’interposer, le chien l’atteint aux
+   jambes, elle tombe (clip de chute existant), le chien repart, Tano s’agenouille près d’elle.
+4. **Premier Soin** (après le fragment et le déblocage écrit) : Sika contourne Ndèye,
+   s’agenouille, pose les deux mains sur l’avant-bras blessé ; une petite spirale turquoise,
+   six filaments turquoise / or et une lueur de courte portée apparaissent puis s’éteignent ;
+   Ndèye se redresse, assise, et regarde son bras ; Sika regarde ses mains.
+5. **Fuite** : Sika se relève, recule, court jusqu’aux fougères de la paroi et s’y accroupit.
+6. **Revenir** : Sika ressort et revient se tenir devant Ndèye, tête basse. **Rester
+   cachée** : Ndèye se lève, traverse le fond de la Gorge et s’accroupit près d’elle.
+7. **Remontée** (après `meute_2`) : le groupe se rassemble, Tano tient le panier.
+
+Trois types d’objets de prise nouveaux, tous faits de ressources déjà au registre :
+`animal` (modèle et clips du chien sauvage du bestiaire), `accessoire` (panier
+`paniers.glb` ramené à 34 cm, trois touffes `fleurs_1.gltf`, posés au sol ou tenus par un os)
+et `soin` (rubans du shader de glyphes existant). Aucun nouvel asset, aucun son.
+La lueur n’existe que pour Sika et seulement après `deblocage.voie.soin`. Mouvements réduits,
+toucher pour passer et reprise donnent le tableau final : pas de caméra de prise, lueur fixe
+qui s’éteint seule (ou absente à la reprise), chien déjà parti, un seul panier.
+La 2D et l’ancien lieu `gorge_echos` ignorent ces prises.
+
+**Tests** : `tests/integration/test_gorge_first_heal.gd`, huit tests / 256 assertions :
+ordre des prises autour des répliques, combats `meute_1` / `meute_2`, +3 pour le retour
+volontaire et 0 sinon, chaque branche ne joue que son retour, panier unique à taille de main,
+main de Ndèye aux herbes, Ndèye sur le trajet du chien sans traverser ni Sika ni l’animal,
+pattes au sol, chien reparti, lueur absente avant le déblocage puis faible (énergie < 1,
+portée ≤ 1,2 m, sans ombre) avec les deux mains à moins de 30 cm de la plaie, Ndèye
+redressée, Sika réellement dans les fougères puis retrouvée dans chaque branche, cinq
+tableaux sauvegardés puis relus à leur place sans bonus rejoué, mouvements réduits,
+poses / panier / caméra rendus en fin de scène, ancien lieu inchangé.
+Suite complète locale lancée pendant les captures : **501 scripts / 3 140 tests, 3 138 réussis**.
+Les deux échecs ne tiennent pas : le contrôle du regard de Tano a été lu avant sa retouche
+(la donnée avait changé en cours de suite), et `test_linked_contact` mesure un temps de
+contact qui a glissé sous la charge des rendus. Relancés ensuite avec les suites voisines :
+**12 scripts / 80 tests / 3 520 assertions réussis**. Chapitre 3 rejoué en entier par les
+bots, **3D et 2D réussis** (`chapitre3_region`, `chapitre3`), avec `allegeance.ndeye=13`
+attendu. Tailles, données, traductions (aucun texte nouveau) et budget vérifiés.
+
+**Films natifs muets par le vrai récit** (déclencheur automatique, répliques, fragment,
+choix, deux combats, retour à la main) : « Revenir » **5 587 images / 232,792 s**,
+« Rester cachée » **5 543 images / 230,958 s**, 24 images/s, une seule piste vidéo,
+Dummy, fenêtre minimisée dès la création, profil QA isolé. Scène finie dans les deux cas ;
+Allégeance de Ndèye **3** puis **0**, Soin débloqué, deux combats gagnés, étape `calme`.
+Dans le banc, les combats sont joués par l’IA à vitesse 4 ; `meute_2` a été perdu cinq
+fois puis gagné dans chaque film (Sika y entre avec 13 PV sur 180). Le banc rejoue alors
+le combat, alors que le jeu recharge la sauvegarde : ces passages ne jugent ni le rythme
+ni l’équilibrage. Films et journaux dans `build/qa-campagne/reprise-ch3/soin-final/`.
+Relecture : survols à 1 image/s des deux films hors combats, planches à 2 images/s des
+prises isolées, arrêts sur les contacts.
+[Cueillette](../qa/captures/campagne-2026-12-24/gorge-soin-cueillette.jpg),
+[alerte](../qa/captures/campagne-2026-12-24/gorge-soin-alerte.jpg),
+[cause](../qa/captures/campagne-2026-12-24/gorge-soin-cause.jpg),
+[contact](../qa/captures/campagne-2026-12-24/gorge-soin-contact.jpg),
+[chute](../qa/captures/campagne-2026-12-24/gorge-soin-chute.jpg),
+[mains sur la plaie](../qa/captures/campagne-2026-12-24/gorge-soin-mains.jpg),
+[redressement](../qa/captures/campagne-2026-12-24/gorge-soin-redressement.jpg),
+[surprise](../qa/captures/campagne-2026-12-24/gorge-soin-surprise.jpg),
+[fuite](../qa/captures/campagne-2026-12-24/gorge-soin-fuite.jpg),
+[revenue](../qa/captures/campagne-2026-12-24/gorge-soin-revenue.jpg),
+[retrouvée](../qa/captures/campagne-2026-12-24/gorge-soin-retrouvee.jpg),
+[panier porté](../qa/captures/campagne-2026-12-24/gorge-soin-panier.jpg)
+et [repères](../qa/captures/campagne-2026-12-24/gorge-soin-controle.json).
+
+**Ce qui reste approximatif** (constaté sur les films, non corrigé dans ce lot) :
+
+- Ndèye à terre garde la fin du clip de chute, bras et jambes en croix ; une pose couchée
+  plus ramassée demanderait une animation dédiée.
+- Les mains de Sika tiennent le poignet et l’avant-bras tendu vers elle plutôt qu’une plaie
+  dessinée : aucune marque de blessure n’existe sur le modèle, et aucun sang n’est ajouté.
+- La lueur est volontairement petite ; en plan large de jour elle se lit peu, c’est le plan
+  rapproché qui la porte.
+- Le chien n’a que ses quatre clips (repos, marche, course, attaque) : pas de morsure
+  tenue, il touche les jambes puis repart.
+- La meute du combat sort de la grotte alors que le dernier chien arrive par le sentier,
+  dans le dos de Sika ; le panier et les herbes restent visibles dans l’arène des combats.
+- Dans la branche « Revenir », Ndèye répond encore assise et se retrouve debout au combat
+  suivant sans s’être relevée à l’image.
+- Le gros plan de la réplique de Ndèye pendant la cueillette montre surtout le haut de sa
+  tête ; dans les fougères, une fronde passe devant son menton.
+- La notification « Nouvelle voie : SOIN » n’apparaît à l’écran qu’au retour à la main, après
+  le second combat, et non au moment du Soin : à examiner dans le film continu.
+- Pas de son jugé, pas de validation téléphone. **18/20 non validé.**

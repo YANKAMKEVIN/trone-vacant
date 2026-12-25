@@ -1,6 +1,6 @@
 # État du projet
 
-_Mis à jour le 2026-12-25._
+_Mis à jour le 2026-12-26._
 
 ## Reprise après la pause — chapitres 2 et 3
 
@@ -24,7 +24,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Dialogue après les prises** : corps d’Ahou / novices relâchés après l’approche ; remplacement d’une pose du même acteur sans empilement ni libération de la suivante. **305 tests / 8 456 assertions (44 scripts)** et **16 parcours 3D / 2D réussis**, sources stables. Natif construit de **294 images / 12,25 s**, relu avant le premier duel ; réponse de Ndèye après duel à revoir dans le prochain film continu.
 
-Suite : protection de Ndèye et premier Soin dans la Gorge, retrait blessé d’Owona / approche d’Aya, puis contraste des glyphes de jour. Aucun âge de Mariam inventé.
+**Gorge / premier Soin** (reprise après Codex, 26/12) : huit prises jouent la cueillette avec un vrai panier, l’alerte de Tano, le dernier chien, Ndèye qui s’interpose et tombe, les mains de Sika sur la plaie avec une lueur turquoise / or fine, le redressement, la fuite dans les fougères, les deux retours et le panier porté par Tano. Répliques, choix, combats, +3 / 0 et déblocage inchangés ; 2D et ancien lieu intacts. **8 tests / 256 assertions** dédiés ; suite locale **3 138 / 3 140** sous charge de capture, les deux écarts relancés verts (**80 tests / 3 520 assertions**) ; chapitre 3 rejoué en 3D et 2D. Deux films natifs muets par le vrai récit, combats compris : **5 587 et 5 543 images** (233 s / 231 s), relus. Reste approximatif : pose couchée en croix, pas de plaie dessinée, chien sans morsure tenue, notification du Soin tardive. [Preuves et limites](tech/qa-campagne-3d.md#gorge--le-premier-soin-se-joue-dans-les-corps). **18/20 non validé.**
+
+Suite : retrait blessé d’Owona / approche d’Aya et contraste des glyphes de jour, puis film continu du chapitre 3 et chapitre 4. Aucun âge de Mariam inventé.
 
 ## Dernière passe vérifiée — 25/12
 
