@@ -1,6 +1,6 @@
 extends RefCounted
 ## Raccorde une prise au vrai point de départ. Le contournement optionnel conserve un côté
-## du mentor jusqu'à l'avoir dépassé, plutôt que de traverser son corps.
+## du mentor ou de la borne jusqu’à l’avoir dépassé.
 
 static func prepare(place: Place, spec: Dictionary) -> void:
 	var frames: Array = spec.heros[place.player.hero]
@@ -14,11 +14,16 @@ static func prepare(place: Place, spec: Dictionary) -> void:
 	for frame: Dictionary in frames:
 		if bool(frame.get("depuis_joueur", false)): frame.position = first.position.duplicate()
 		if bool(frame.get("vers_deplacement", false)): frame.yaw = bearing
-	var around: Dictionary = spec.get("contourne_heros", {})
+	var around: Dictionary = spec.get("contourne_heros", spec.get("contourne_decor", {}))
 	if around.is_empty(): return
 	var body := StagingCast.find(place, place.story.cast, str(around.get("acteur", "")))
-	if body.is_empty(): return
-	var point := place.to_local((body.frame as Node3D).global_position)
+	var obstacle: Node3D
+	if around.has("decor"): obstacle = place.get_node_or_null("Salle/Batisses/" + str(around.decor)) as Node3D
+	if body.is_empty() and obstacle == null: return
+	var point := place.to_local(obstacle.global_position if obstacle != null else (body.frame as Node3D).global_position)
+	if around.has("arrivee"):
+		var arrival: Array = around.arrivee
+		end = Vector2(arrival[0], arrival[1])
 	var side := 1.0 if origin.x >= point.x else -1.0
 	var lateral := Vector2(point.x + side * maxf(.7, float(around.get("distance", 1.25))), origin.y)
 	var behind := Vector2(lateral.x, minf(origin.y, point.z - maxf(.7, float(around.get("arriere", 1.3)))))

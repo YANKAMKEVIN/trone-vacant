@@ -782,3 +782,46 @@ erreurs de script. **Seize parcours directs 2D / 3D réussis**, sources identiqu
 `build/qa-campagne/reprise-ch3/checkpoint-final/`. Tests headless / Dummy, profil QA isolé.
 Le collecteur Git reproduit exactement les deux instantanés canoniques utilisés ;
 513 scènes dans le manifeste suivi. **18/20 non validé.**
+
+## Sika et Owona autour de l’autel — deux choix joués
+
+Sika contourne le côté ouest de l’autel, se baisse derrière la stèle et conserve sa cachette
+pendant le fragment. La Vision apparaît sur la face qu’elle regarde. Ndèye, Tano et Ahou
+sont présents pendant ce récit ; Ndèye est filmée quand elle proteste. Si Sika se montre,
+elle ressort par le côté et Owona avance vers elle ; si elle reste cachée, il contourne
+la pierre pour la trouver. Corps, poses et clips existants ; aucune nouvelle attaque,
+réplique, récompense ou règle de combat. Les prises régionales restent inactives dans
+l’ancienne cour. Repère d’insert `autel` partagé avec l’objet existant, pour conserver un
+cadrage valide dans l’ancien lieu.
+
+La première direction de marche est calculée depuis la vraie arrivée vers le premier
+angle du trajet. Les deux sorties sont testées contre le volume de collision réel de
+l’autel, avec une marge de 27 cm, puis avec des capsules de rayon 24 cm contre le décor voisin, depuis six arrivées praticables ; séparation des deux corps conservée. La reprise
+répétée retire l’ancien tableau avant de recréer les glyphes : un seul effet, sans bonus.
+Neuf tests dédiés couvrent aussi les présences, les deux choix / groupes de combat, les
+mouvements réduits, la cour ancienne, le premier virage, la hauteur de caméra et la visibilité du portrait.
+La revue native reste nécessaire : le test statique des rayons ne reproduit pas toute
+l’occlusion du visage en mouvement.
+
+Un premier parcours complet termine l’histoire mais le bot repart vers un point ancien
+après le déplacement joué : `STUCK` au point 54. Le dernier point redondant est supprimé
+du seul parcours de contrôle et de son générateur ; la transition est maintenant testée
+dès l’entrée dans le déclencheur automatique. Nouveau parcours intégral réussi en
+**43,46 / 8,91 s en 3D / 2D**, puis **54 scripts / 399 tests / 10 804 assertions** sur ce
+réglage, sources stables. Le contrôle suivant détecte encore une borne devant le portrait et sur le trajet. Le détour latéral / arrière est donc raccordé à la vraie arrivée de Sika ; Owona contourne aussi la borne. **Validation finale : 54 scripts / 400 tests / 12 453 assertions**, sources stables, chapitre 3 réussi en **43,88 / 8,03 s en 3D / 2D**, import sans erreur ni script ignoré (`owona-final-v4/`).
+
+Deux prises natives finales construites, arrêtées avant les duels : **1 126 images /
+46,917 s** (cachée), **1 130 images / 47,083 s** (se montre), 24 images/s, images fraîches,
+une seule piste vidéo chacune. Dummy, fenêtres minimisées dès la création, profil QA
+isolé. Survols des films à 0,2 image/s et vues natives ciblées relus ; les huit
+premières images installent le banc de capture. [Cachette](../qa/captures/campagne-2026-12-24/owona-autel-cachette.jpg),
+[Ndèye présente](../qa/captures/campagne-2026-12-24/owona-autel-ndeye.jpg),
+[Owona contourne](../qa/captures/campagne-2026-12-24/owona-autel-contourne.jpg),
+[Sika sort](../qa/captures/campagne-2026-12-24/owona-autel-sika-sort.jpg),
+[portrait retenu](../qa/captures/campagne-2026-12-24/owona-autel-reponse.jpg),
+[Vision côté Sika](../qa/captures/campagne-2026-12-24/owona-autel-vision.jpg),
+[portrait rejeté](../qa/captures/campagne-2026-12-24/owona-autel-portrait-avant.jpg),
+[mesures](../qa/captures/campagne-2026-12-24/owona-autel-controle.json).
+Pas de rétention signalée dans les journaux de ces deux dernières prises, sans validation
+mémoire globale. Modèles des novices et gestes encore inégaux ; retraite blessée et
+approche d’Aya restent à jouer. Film continu plus récent à produire. **18/20 non validé.**
