@@ -35,15 +35,37 @@
           "texte": "Prendre la main de Nalé.",
           "pose": {
             "prologue.main": "nale"
-          }
+          },
+          "aller": "main_nale"
         },
         {
           "texte": "Prendre la main d'Alma.",
           "pose": {
             "prologue.main": "alma"
-          }
+          },
+          "aller": "main_alma"
         }
       ]
+    },
+    {
+      "etiquette": "main_nale"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "kame_main_nale"
+    },
+    {
+      "aller": "suite_main"
+    },
+    {
+      "etiquette": "main_alma"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "kame_main_alma"
+    },
+    {
+      "etiquette": "suite_main"
     },
     {
       "dit": "nale",

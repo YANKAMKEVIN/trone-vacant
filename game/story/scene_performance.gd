@@ -42,6 +42,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 	take.instant = restore_only
 	d.place.add_child(take)
 	await take.run()
+	if bool(data.get("ephemere", false)): take.queue_free()
 
 
 ## Une sauvegarde après le geste reprend son tableau, sans rejouer la prise ni ses effets.
@@ -148,7 +149,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func settle() -> void:
 	_apply(float(spec.duree))
-	if place.story.runner != null:
+	if place.story.runner != null and not bool(spec.get("ephemere", false)):
 		place.state.flags[TABLEAU_FLAG] = {"scene": place.story.runner.scene.id, "prise": id}
 	if not hero.is_empty():
 		place.state.position = place.player.position
@@ -306,7 +307,7 @@ func _binding(data: Dictionary) -> Dictionary:
 	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
 	var offset: Array = data.get("decalage", [0, 0, 0])
 	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),
-		"decalage": Vector3(offset[0], offset[1], offset[2])}
+		"decalage": Vector3(offset[0], offset[1], offset[2]), "paume": bool(data.get("paume", false))}
 
 
 func _world(p: Array) -> Vector3:

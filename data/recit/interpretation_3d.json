@@ -905,6 +905,328 @@
           "champ": 38
         }
       ]
+    },
+    "kame_main_nale": {
+      "duree": 2.5,
+      "ephemere": true,
+      "poses": {
+        "tendre": {
+          "Spine2": [
+            18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -15,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "main_enfant": {
+          "RightArm": [
+            -20,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -90,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "nale": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "tendre",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 0.85,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "tendre",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "tendre",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "tendre",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "tendre",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          }
+        ]
+      },
+      "contacts": {
+        "nale": {
+          "Right": {
+            "acteur": "kame",
+            "os": "RightHand",
+            "paume": true
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -3
+            ],
+            "yaw": 0,
+            "pose": ""
+          },
+          {
+            "temps": 0.85,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": "main_enfant"
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": "main_enfant"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.5,
+          "de": [
+            1.8,
+            1.6,
+            -4.9
+          ],
+          "regard": [
+            -0.1,
+            1.05,
+            -4.5
+          ],
+          "champ": 47
+        }
+      ],
+      "temoins": {
+        "kame": {
+          "humeur": "tristesse",
+          "regard": "nale"
+        }
+      }
+    },
+    "kame_main_alma": {
+      "duree": 2.5,
+      "ephemere": true,
+      "poses": {
+        "tendre": {
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "main_enfant": {
+          "RightArm": [
+            -20,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "alma": [
+          {
+            "temps": 0,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "tendre",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 0.85,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "tendre",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "tendre",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "tendre",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "tendre",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          }
+        ]
+      },
+      "contacts": {
+        "alma": {
+          "Left": {
+            "acteur": "kame",
+            "os": "RightHand",
+            "paume": true
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -3
+            ],
+            "yaw": 0,
+            "pose": ""
+          },
+          {
+            "temps": 0.85,
+            "position": [
+              0.53,
+              -3.6
+            ],
+            "yaw": -90,
+            "pose": "main_enfant"
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              0.53,
+              -3.6
+            ],
+            "yaw": -90,
+            "pose": "main_enfant"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.5,
+          "de": [
+            0.6,
+            1.2,
+            -2.25
+          ],
+          "regard": [
+            0.8,
+            1.05,
+            -3.6
+          ],
+          "champ": 47
+        }
+      ],
+      "temoins": {
+        "kame": {
+          "humeur": "tristesse",
+          "regard": "alma"
+        }
+      }
     }
   },
   "distribution": {

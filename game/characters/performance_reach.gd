@@ -38,6 +38,50 @@ static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, 
 	return point(skel, ids[2]).distance_to(target)
 
 
+## Deux paumes se rejoignent : les doigts suivent des directions opposées, sans étirer le bras.
+static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Skeleton3D,
+		hand: String, weight: float) -> float:
+	if weight <= 0.0 or not is_instance_valid(partner): return INF
+	var own := palm(skel, side + "Hand", false)
+	var other := palm(partner, hand)
+	if own.is_empty() or other.is_empty(): return INF
+	var bone := DialoguePose.bone_of(skel, side + "Hand")
+	var own_frame: Basis = own.basis
+	var other_frame: Basis = other.basis
+	var desired := Basis(other_frame.x, -other_frame.y, -other_frame.z)
+	var turn := desired * own_frame.inverse()
+	var world := skel.global_basis
+	var basis := turn * world * skel.get_bone_global_pose(bone).basis
+	var wanted: Vector3 = other.center - turn * (own.center - own.wrist)
+	arm(skel, frame, side, wanted, weight)
+	var pose := skel.get_bone_global_pose(bone)
+	var current := (world * pose.basis).orthonormalized().get_rotation_quaternion()
+	pose.basis = world.inverse() * Basis(current.slerp(basis.orthonormalized().get_rotation_quaternion(), weight))
+	skel.set_bone_global_pose(bone, pose)
+	var actual := palm(skel, side + "Hand", false)
+	return (actual.center as Vector3).distance_to(other.center)
+
+
+## Repère mesuré entre poignet, base de l'index et base du pouce.
+static func palm(skel: Skeleton3D, hand: String, exported: bool = true) -> Dictionary:
+	var points: Array[Vector3] = []
+	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
+	for suffix: String in ["", "Index1", "Thumb1"]:
+		var name_ := hand + suffix
+		var bone := DialoguePose.bone_of(skel, name_)
+		if bone < 0: return {}
+		points.append(performed.last_points.get(name_, point(skel, bone)) if exported and performed != null else point(skel, bone))
+	var forward := points[1] - points[0]
+	var lateral := points[2] - points[0]
+	if forward.length() < .001: return {}
+	forward = forward.normalized()
+	lateral = lateral - forward * lateral.dot(forward)
+	if lateral.length() < .001: return {}
+	lateral = lateral.normalized() * (-1.0 if hand.begins_with("Left") else 1.0)
+	return {"wrist":points[0], "center":points[0].lerp(points[1], .5),
+		"basis":Basis(lateral, forward.cross(lateral).normalized(), forward)}
+
+
 static func point(skel: Skeleton3D, bone: int) -> Vector3:
 	return skel.global_transform * skel.get_bone_global_pose(bone).origin
 

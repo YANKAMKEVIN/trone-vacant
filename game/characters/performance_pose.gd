@@ -75,7 +75,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	for side: String in contacts:
 		var target := _target(contacts[side])
 		if target != Vector3.INF:
-			last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight)
+			if bool(contacts[side].get("paume", false)):
+				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
+			else:
+				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight)
 	var wanted := _target(focus)
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
@@ -83,7 +86,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
 		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
-	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "Hips"]:
+	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftHandIndex1", "RightHandIndex1", "LeftHandThumb1", "RightHandThumb1", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "Hips"]:
 		var bone := DialoguePose.bone_of(skel, bone_name)
 		if bone >= 0: last_points[bone_name] = PerformanceReach.point(skel, bone)
 	for side: String in ["Left", "Right"]:
