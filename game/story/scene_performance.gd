@@ -21,6 +21,7 @@ var actors: Dictionary = {}
 var instant: bool = false
 var witnesses: Dictionary = {}
 var hero: Dictionary = {}
+var lids_before: Dictionary = {}
 
 
 static func play(d: StoryDirector, key: String, restore_only: bool = false) -> void:
@@ -47,7 +48,12 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 static func restore(d: StoryDirector, scene_id: String) -> void:
 	var saved: Variant = d.host.state.flags.get(TABLEAU_FLAG, {})
 	if saved is Dictionary and str(saved.get("scene", "")) == scene_id:
-		ScenePerformance.play(d, str(saved.get("prise", "")), true)
+		var key := str(saved.get("prise", ""))
+		var data: Dictionary = DataFile.load_dict(PATH).get("scenes", {}).get(key, {})
+		if data.is_empty(): data = DataFile.load_dict(STORY_PATH).get("scenes", {}).get(key, {})
+		for previous: String in data.get("restaure_avant", []):
+			ScenePerformance.play(d, previous, true)
+		ScenePerformance.play(d, key, true)
 
 
 static func forget(d: StoryDirector, scene_id: String) -> void:
@@ -89,7 +95,9 @@ func run() -> void:
 	for who: String in spec.get("temoins", {}):
 		var witness := StagingCast.find(place, place.story.cast, who)
 		var face := FaceLife.of(witness.get("frame"))
-		if face != null: witnesses[who] = face
+		if face != null:
+			witnesses[who] = face
+			if spec.temoins[who].has("yeux_fermes"): lids_before[who] = face.closed_lids
 	for who: String in actors:
 		var contacts: Dictionary = spec.get("contacts", {}).get(who, {})
 		for side: String in contacts:
@@ -186,6 +194,10 @@ func _apply(at: float) -> void:
 		var face := witnesses[who] as FaceLife
 		var mood: Dictionary = spec.temoins[who]
 		face.feel(str(mood.get("humeur", "")), 0.85)
+		if lids_before.has(who):
+			var start := float(mood.get("debut_yeux", 0.0))
+			var close := smoothstep(start, start + maxf(.001, float(mood.get("duree_yeux", .4))), at)
+			face.closed_lids = lerpf(float(lids_before[who]), float(mood.yeux_fermes), close)
 		var target := StagingCast.find(place, place.story.cast, str(mood.get("regard", "")))
 		if not target.is_empty(): face.look(StagingCast.face_of(target, 1.48))
 	if camera == null:
@@ -222,17 +234,18 @@ func _clip(model: CharacterModel, sample: Dictionary) -> bool:
 
 
 func _focus(shot: Dictionary, k: float) -> Vector3:
-	if not hero.is_empty() and str(shot.get("acteur_vise", "")) == place.player.hero:
-		var face: Vector3 = (hero.pose as PerformancePose).last_face
-		if face != Vector3.INF:
-			var shift: Array = shot.get("decalage_vise", [0, -0.08, 0])
-			return place.to_local(face) + Vector3(shift[0], shift[1], shift[2])
 	var who := str(shot.get("acteur_vise", ""))
+	var face := Vector3.INF
 	if actors.has(who):
-		var face := (actors[who].pose as PerformancePose).last_face
-		if face != Vector3.INF:
-			var shift: Array = shot.get("decalage_vise", [0, -0.08, 0])
-			return place.to_local(face) + Vector3(shift[0], shift[1], shift[2])
+		face = (actors[who].pose as PerformancePose).last_face
+	elif not hero.is_empty() and who == place.player.hero:
+		face = (hero.pose as PerformancePose).last_face
+	elif not who.is_empty():
+		var body := StagingCast.find(place, place.story.cast, who)
+		if not body.is_empty(): face = StagingCast.face_of(body, 1.48)
+	if face != Vector3.INF:
+		var shift: Array = shot.get("decalage_vise", [0, -0.08, 0])
+		return place.to_local(face) + Vector3(shift[0], shift[1], shift[2])
 	return _world(shot.regard).lerp(_world(shot.get("regard_fin", shot.regard)), k)
 
 
@@ -289,7 +302,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 func _binding(data: Dictionary) -> Dictionary:
 	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
 	var offset: Array = data.get("decalage", [0, 0, 0])
-	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")),
+	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),
 		"decalage": Vector3(offset[0], offset[1], offset[2])}
 
 
@@ -310,8 +323,10 @@ func _exit_tree() -> void:
 			var model: KameModel = hero.model
 			model.remove_meta("garde_pose")
 			if model.life != null: model.life.external = hero.life
-	for face: FaceLife in witnesses.values():
+	for who: String in witnesses:
+		var face: FaceLife = witnesses[who]
 		if is_instance_valid(face):
+			if lids_before.has(who): face.closed_lids = float(lids_before[who])
 			face.look(Vector3.INF)
 			face.feel("")
 	for actor: Dictionary in actors.values():

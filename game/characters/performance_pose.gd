@@ -104,6 +104,9 @@ func _target(binding: Dictionary) -> Vector3:
 	var bone := DialoguePose.bone_of(skel, str(binding.get("os", "Head")))
 	if bone < 0:
 		return Vector3.INF
+	if str(binding.get("repere", "")) == "tete":
+		var rest := skel.get_bone_global_rest(bone).basis
+		return skel.global_transform * skel.get_bone_global_pose(bone) * (rest.inverse() * (binding.get("decalage", Vector3.ZERO) as Vector3))
 	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
 	if str(binding.get("os", "Head")) == "Head" and performed != null and performed.last_face != Vector3.INF:
 		return performed.last_face + (binding.get("decalage", Vector3.ZERO) as Vector3)

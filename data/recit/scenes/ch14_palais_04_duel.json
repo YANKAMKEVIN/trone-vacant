@@ -154,6 +154,10 @@
       "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "essomba_yeux_fermes"
+    },
+    {
       "dit": "essomba",
       "texte": "(Il ne répond pas. Akissi lui ferme les yeux.)",
       "plan": "rapproche",
