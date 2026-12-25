@@ -2247,3 +2247,6 @@ Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue
 
 
 Akissi ferme désormais les yeux d'Essomba (`5b601108`) avec un contact suivi dans le repère de la tête couchée et un appui contrôlé. Sauvegarde des deux tableaux et restitution du contrôle vérifiées : 66 tests / 3 009 assertions, cinq rejeux complets réussis (chapitres 5/12 et trois fins). Film construit 17,458 s relu. Le film complet antérieur de 24 min 54,5 s révèle encore une célébration « VICTOIRE » avant le deuil : raccord en cours de correction. [Preuves et limites](qa/captures/campagne-2026-12-24/akissi-adieu-controle.json). Objectif artistique 18/20 ouvert.
+
+
+Prologue : choix de main joué en 3D (`0887aff9`), paumes orientées et appuis compatibles avec les collisions ; Passer et mouvements réduits rendent le contrôle. **79 tests / 3 152 assertions** passent ; prologue et chapitre 1 rejoués entièrement. Film complet du prologue en cours, transmission de la clé à traiter ensuite. [Preuves et limites](qa/captures/campagne-2026-12-24/prologue-mains-controle.json). CI générale antérieure `5d9dfccb` réussie : 3 010 tests / 248 128 assertions, avec 54 orphelins signalés. Aucun 18/20 ni validation sonore/téléphone.
