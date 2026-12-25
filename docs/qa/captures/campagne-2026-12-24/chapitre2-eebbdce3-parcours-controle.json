@@ -1,0 +1,39 @@
+{
+  "source": "eebbdce3bba71f0bb7c20b678c72084726fdbf1d",
+  "source_figee": {
+    "commit": "eebbdce3bba71f0bb7c20b678c72084726fdbf1d",
+    "code_donnees_figes": true,
+    "assets_partages": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-monts-01bef3da/chapitre1_region/chapitre1_region-save.json",
+    "sha256_sauvegarde": "0acc3164b96e6174c868c937810411473dc75a3caf8d223885fea016be92aeaf"
+  },
+  "images": 19278,
+  "fps": 8,
+  "duree_video": 2409.75,
+  "reperes": 83,
+  "session_complete": true,
+  "controle_session": "réussi",
+  "enveloppe": "SAVE_CH2_VALID source_region",
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "vues_relues": [
+    6185,
+    6208,
+    6228,
+    6250,
+    8040,
+    8095
+  ],
+  "revue": "fenêtres apprentis et courrier ; pas chaque seconde",
+  "nouvelle_alerte_incluse": false,
+  "tidiane_age_corrige": false,
+  "film_sha256": "f96f5c103303a8483fd5d11c2d454d3433da21958e907f9ebee13ef778fb430b",
+  "limites": [
+    "L’alerte et la correction d’âge de Tidiane sont postérieures.",
+    "Marche et jeu procéduraux, personnages de second plan moins travaillés.",
+    "24 instances ObjectDB et 10 ressources retenues à la fermeture de cette session.",
+    "18/20 non validé."
+  ]
+}
