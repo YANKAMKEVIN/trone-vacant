@@ -76,6 +76,8 @@ func _ready() -> void:
 	item.add_theme_font_size_override("font_size", UiTokens.font_size("legende") + 2)
 	item.add_theme_color_override("font_color", UiTokens.color("TURQUOISE"))
 	item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item.visible = not str(hero.get("objet_histoire", "")).is_empty()
+	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(item)
 	portrait.item_rect_changed.connect(func() -> void:
 		_portrait_center = portrait.position + column.position + portrait.size / 2.0

@@ -33,15 +33,19 @@ func refresh() -> void:
  for who: String in ["kame", "alma"]:
   var body := StagingCast.find(place, place.story.cast, who)
   if body.is_empty() and who == "alma": body = StagingCast.find(place, place.story.cast, "sika")
-  var skeleton := body.get("skeleton") as Skeleton3D
-  if skeleton == null: continue
-  var shape := form(who, place.state.flags)
-  var name_ := "MoitieCleAube_" + who
-  var holder := skeleton.get_node_or_null(name_) as BoneAttachment3D
-  if holder != null and str(holder.get_meta("forme", "moitie")) == shape: continue
-  if holder != null: holder.free()
-  if shape.is_empty(): continue
-  var item := LakeVisionKey.create(body.frame, who == "alma", true, shape == "reunie")
-  if item != null:
-   item.get_parent().name = name_
-   item.get_parent().set_meta("forme", shape)
+  if not body.is_empty(): dress(body.frame, who, place.state.flags)
+
+## Même relique sur le vrai squelette en exploration et au combat, sans copie supplémentaire.
+static func dress(model: Node3D, who: String, flags: Dictionary) -> void:
+ var skeleton := model.get("skeleton") as Skeleton3D
+ if skeleton == null: return
+ var shape := form(who, flags)
+ var name_ := "MoitieCleAube_" + who
+ var holder := skeleton.get_node_or_null(name_) as BoneAttachment3D
+ if holder != null and str(holder.get_meta("forme", "moitie")) == shape: return
+ if holder != null: holder.free()
+ if shape.is_empty(): return
+ var item := LakeVisionKey.create(model, who == "alma", true, shape == "reunie")
+ if item != null:
+  item.get_parent().name = name_
+  item.get_parent().set_meta("forme", shape)

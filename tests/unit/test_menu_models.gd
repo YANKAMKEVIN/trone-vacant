@@ -123,3 +123,17 @@ func test_double_touch_confirmation() -> void:
 	assert_false(c.touch(10.0, true))
 	assert_false(c.touch(14.0, true), "trop tard : on réarme")
 	assert_true(c.touch(15.0, true))
+
+
+func test_the_hero_card_does_not_claim_an_unearned_or_reunited_half_key() -> void:
+	var state:=_state()
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"")
+	state.flags["objet.demi_cle_aube"]=true
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Demi-clé de l'Aube, au cou")
+	state.flags["alma.nommee"]=true
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, portée par Alma")
+	state.flags["ch11.etape"]="cle"
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, dans l'eau du gué")
+	state.flags["ch11.etape"]="kouassi"
+	state.party.chief="sika"
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"La clé réunie, au cou")

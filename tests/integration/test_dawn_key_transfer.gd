@@ -185,3 +185,38 @@ func test_kame_turns_before_walking_from_alma_then_faces_his_mother() -> void:
  await wait_process_frames(4)
  assert_almost_eq(place.player.facing,deg_to_rad(-46.5),.01,"se tourne enfin vers Nalé")
  place.free()
+
+
+func test_battle_bodies_keep_only_the_relic_the_story_actually_allows() -> void:
+ var catalog:=BattleCatalog.shared()
+ for phase:Dictionary in [{}, {"objet.demi_cle_aube":true}, {"objet.demi_cle_aube":true,"prologue.fini":true}, {"objet.demi_cle_aube":true,"alma.nommee":true}, {"objet.demi_cle_aube":true,"alma.nommee":true,"ch11.etape":"cle"}]:
+  HeroNames.flags=phase
+  for id:String in ["kame","sika"]:
+   var profile:Dictionary=catalog.fighters[id]
+   var body:=BattleFigure.make(Combatant.from_profile(id,profile,Combatant.ALLY,0),profile)
+   add_child_autofree(body)
+   await wait_process_frames(2)
+   var skeleton:=BattleEquipment.skeleton_of(body)
+   var who:="kame" if id=="kame" else "alma"
+   var shape:String=HEIRLOOMS.form(who,phase)
+   var holder:=skeleton.get_node_or_null("MoitieCleAube_"+who) as BoneAttachment3D
+   assert_eq(holder!=null,not shape.is_empty(),id+": le combat conserve l’état narratif")
+   if holder!=null:
+    assert_eq(str(holder.get_meta("forme","")),shape)
+    assert_eq(holder.bone_idx,DialoguePose.bone_of(skeleton,"Spine2"))
+   body.free()
+
+func test_equipping_a_weapon_does_not_remove_or_duplicate_the_necklace() -> void:
+ HeroNames.flags={"objet.demi_cle_aube":true,"chapitre1.fini":true}
+ var profile:Dictionary=BattleCatalog.shared().fighters.kame
+ var body:=BattleFigure.make(Combatant.from_profile("kame",profile,Combatant.ALLY,0),profile)
+ add_child_autofree(body)
+ await wait_process_frames(2)
+ var skeleton:=BattleEquipment.skeleton_of(body)
+ var holder:=skeleton.get_node_or_null("MoitieCleAube_kame")
+ assert_not_null(holder)
+ BattleEquipment.equip(body,"lance","kame")
+ BattleEquipment.equip(body,"epee","kame")
+ assert_eq(skeleton.get_node_or_null("MoitieCleAube_kame"),holder)
+ assert_eq(skeleton.find_children("MoitieCleAube_*","BoneAttachment3D",false,false).size(),1)
+ body.free()
