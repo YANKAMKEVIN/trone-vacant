@@ -62,6 +62,21 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 	return (actual.center as Vector3).distance_to(other.center)
 
 
+## Présentation d'un petit objet : la paume s'ouvre vers le haut avant le contact.
+static func offer(skel: Skeleton3D, frame: Node3D, side: String) -> void:
+	var own := palm(skel, side + "Hand", false)
+	if own.is_empty(): return
+	var forward := -frame.global_basis.z
+	forward.y = 0.0
+	if forward.length() < .001: return
+	forward = forward.normalized()
+	var desired := Basis(Vector3.UP.cross(forward), Vector3.UP, forward)
+	var bone := DialoguePose.bone_of(skel, side + "Hand")
+	var pose := skel.get_bone_global_pose(bone)
+	pose.basis = skel.global_basis.inverse() * desired * (own.basis as Basis).inverse() * skel.global_basis * pose.basis
+	skel.set_bone_global_pose(bone, pose)
+
+
 ## Repère mesuré entre poignet, base de l'index et base du pouce.
 static func palm(skel: Skeleton3D, hand: String, exported: bool = true) -> Dictionary:
 	var points: Array[Vector3] = []

@@ -291,10 +291,10 @@
           {
             "temps": 0,
             "position": [
-              1.1,
-              -3.6
+              0.4,
+              -4.6
             ],
-            "yaw": 38,
+            "yaw": 45,
             "pose": "surprise",
             "humeur": "peur",
             "regard": "nale"
@@ -302,10 +302,10 @@
           {
             "temps": 3.5,
             "position": [
-              1.1,
-              -3.6
+              0.4,
+              -4.6
             ],
-            "yaw": 38,
+            "yaw": 45,
             "pose": "surprise",
             "humeur": "peur",
             "regard": "nale"
@@ -347,9 +347,9 @@
           ],
           "acteur_vise": "alma",
           "decalage_oeil": [
-            -0.3,
-            0.12,
-            -2.0
+            0.65,
+            0.14,
+            -1.7
           ],
           "champ": 38
         },
@@ -372,6 +372,12 @@
         "kame": {
           "humeur": "tristesse",
           "regard": "nale"
+        },
+        "nale": {
+          "humeur": "tristesse",
+          "yeux_fermes": 1.0,
+          "debut_yeux": 2.6,
+          "duree_yeux": 0.4
         }
       }
     },
@@ -1226,6 +1232,372 @@
           "humeur": "tristesse",
           "regard": "alma"
         }
+      }
+    },
+    "cles_aube_transmission": {
+      "duree": 5.5,
+      "ephemere": true,
+      "debut_heros_courant": true,
+      "poses": {
+        "don": {
+          "Spine2": [
+            18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -15,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "main_enfant": {
+          "RightArm": [
+            -20,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        "main_alma": {
+          "LeftArm": [
+            -20,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -90,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "nale": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "don",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "don",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "don",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 5.5,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "kame"
+          }
+        ],
+        "alma": [
+          {
+            "temps": 0,
+            "position": [
+              0.4,
+              -4.6
+            ],
+            "yaw": 45,
+            "pose": "",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "nale"
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              0.4,
+              -4.6
+            ],
+            "yaw": 45,
+            "pose": "main_alma",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "nale"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0.4,
+              -4.6
+            ],
+            "yaw": 45,
+            "pose": "main_alma",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "nale"
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              0.4,
+              -4.6
+            ],
+            "yaw": 45,
+            "pose": "main_alma",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "nale"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              0.4,
+              -4.6
+            ],
+            "yaw": 45,
+            "pose": "",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "nale"
+          },
+          {
+            "temps": 5.5,
+            "position": [
+              0.4,
+              -4.6
+            ],
+            "yaw": 45,
+            "pose": "",
+            "contact": 0,
+            "humeur": "tendresse",
+            "regard": "nale"
+          }
+        ]
+      },
+      "contacts": {
+        "nale": {
+          "Right": {
+            "acteur": "kame",
+            "os": "RightHand",
+            "paume": true
+          }
+        },
+        "alma": {
+          "Left": {
+            "acteur": "nale",
+            "os": "LeftHand",
+            "paume": true
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": ""
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": "main_enfant"
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": "main_enfant"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": ""
+          },
+          {
+            "temps": 5.5,
+            "position": [
+              -0.4,
+              -4.62
+            ],
+            "yaw": -46.5,
+            "pose": ""
+          }
+        ]
+      },
+      "objets": {
+        "kame": [
+          {
+            "temps": 0,
+            "acteur": "nale",
+            "os": "RightHand"
+          },
+          {
+            "temps": 1.75,
+            "acteur": "kame",
+            "os": "RightHand"
+          },
+          {
+            "temps": 3.3,
+            "acteur": "kame",
+            "os": "Neck"
+          }
+        ],
+        "alma": [
+          {
+            "temps": 0,
+            "acteur": "nale",
+            "os": "LeftHand"
+          },
+          {
+            "temps": 1.75,
+            "acteur": "alma",
+            "os": "LeftHand"
+          },
+          {
+            "temps": 3.3,
+            "acteur": "alma",
+            "os": "Neck"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.3,
+          "de": [
+            0.05,
+            1.6,
+            -3.9
+          ],
+          "regard": [
+            0.05,
+            0.98,
+            -4.75
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 1.1,
+          "de": [
+            -0.45,
+            1.65,
+            -5.55
+          ],
+          "regard": [
+            -0.4,
+            1.0,
+            -4.62
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 1.1,
+          "de": [
+            0.65,
+            1.18,
+            -5.3
+          ],
+          "regard": [
+            0.4,
+            0.99,
+            -4.6
+          ],
+          "champ": 40
+        }
+      ],
+      "temoins": {
+        "kame": {
+          "humeur": "tristesse",
+          "regard": "nale"
+        }
+      },
+      "debut_acteurs_courant": true,
+      "paumes_ouvertes": {
+        "nale": [
+          "Right",
+          "Left"
+        ]
       }
     }
   },

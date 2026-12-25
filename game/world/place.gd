@@ -156,6 +156,7 @@ func _ready() -> void:
 	story.name = "Recit"
 	story.setup(self)
 	add_child(story)
+	preload("res://game/story/story_heirlooms.gd").attach(self)
 	camp = CampLayer.attach(self)
 	journey = JourneyLayer.attach(self)
 	army = ArmyLayer.attach(self)

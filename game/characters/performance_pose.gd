@@ -14,6 +14,7 @@ var last_hands: Dictionary = {}
 ## Les poses modifiées sont temporaires dans Godot : exporter leurs points réels pour les partenaires.
 var last_points: Dictionary = {}
 var contacts: Dictionary = {}
+var open_palms: Array[String] = []
 var contact_weight: float = 0.0
 var focus: Dictionary = {}
 var focus_point: Vector3 = Vector3.INF
@@ -72,6 +73,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var parent_basis := skel.global_basis * (skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis())
 	skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) - parent_basis.inverse() * Vector3.UP * lift)
 	last_foot_error = absf(_feet_y(skel, feet) - height)
+	for side: String in open_palms: PerformanceReach.offer(skel, frame, side)
 	for side: String in contacts:
 		var target := _target(contacts[side])
 		if target != Vector3.INF:

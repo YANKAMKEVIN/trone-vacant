@@ -222,6 +222,7 @@ func test_nales_last_words_are_restrained_and_her_last_breath_precedes_the_annou
 	assert_true(model.has_meta("garde_pose"))
 	assert_false(model.player.is_playing(), "le corps ne se relève pas pour la prochaine réplique")
 	assert_lt((take.actors.nale.pose as PerformancePose).last_face.y, 0.9, "le visage est bien au sol")
+	assert_almost_eq(FaceLife.of(model).closed_lids,1.0,.01,"les yeux restent fermés après le dernier souffle")
 	assert_eq(place.story.cast.members.filter(func(m: Dictionary) -> bool:
 		return m.who == "fatou" and (m.body as Node3D).visible).size(), 1)
 	assert_has(take.witnesses, "kame", "Kamé réagit sans créer un double de son corps")

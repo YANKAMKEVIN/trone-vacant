@@ -74,13 +74,17 @@
       "geste": ""
     },
     {
-      "notification": "Demi-clé de l'Aube",
-      "ton": "progres"
+      "evenement": "jeu_scene",
+      "id": "cles_aube_transmission"
     },
     {
       "pose": {
         "objet.demi_cle_aube": true
       }
+    },
+    {
+      "notification": "Demi-clé de l'Aube",
+      "ton": "progres"
     },
     {
       "attendre": 2.0

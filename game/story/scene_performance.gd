@@ -22,6 +22,7 @@ var instant: bool = false
 var witnesses: Dictionary = {}
 var hero: Dictionary = {}
 var lids_before: Dictionary = {}
+var objects: Dictionary = {}
 
 
 static func play(d: StoryDirector, key: String, restore_only: bool = false) -> void:
@@ -37,7 +38,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 	var take := ScenePerformance.new()
 	take.name = "Interpretation"
 	take.place = d.place
-	take.spec = data
+	take.spec = data.duplicate(true)
 	take.id = key
 	take.instant = restore_only
 	d.place.add_child(take)
@@ -72,6 +73,10 @@ func run() -> void:
 		var model: CharacterModel = body.get("model")
 		if model == null or body.get("body") == null:
 			continue
+		if bool(spec.get("debut_acteurs_courant", false)):
+			var first: Dictionary = spec.acteurs[who][0]
+			first.position = [body.body.position.x, body.body.position.z]
+			first.yaw = rad_to_deg(body.body.rotation.y)
 		var pose := PerformancePose.attach(model)
 		if pose == null:
 			continue
@@ -85,6 +90,10 @@ func run() -> void:
 		if not weapon.is_empty():
 			BattleEquipment.equip(body.body, weapon, who)
 	if spec.get("heros", {}).has(place.player.hero):
+		if bool(spec.get("debut_heros_courant", false)):
+			var first: Dictionary = spec.heros[place.player.hero][0]
+			first.position = [place.player.position.x, place.player.position.z]
+			first.yaw = rad_to_deg(place.player.facing)
 		var model := place.player.model
 		var pose := PerformancePose.attach_skeleton(model.skeleton, model)
 		if pose != null:
@@ -100,6 +109,7 @@ func run() -> void:
 			witnesses[who] = face
 			if spec.temoins[who].has("yeux_fermes"): lids_before[who] = face.closed_lids
 	for who: String in actors:
+		(actors[who].pose as PerformancePose).open_palms.assign(spec.get("paumes_ouvertes", {}).get(who, []))
 		var contacts: Dictionary = spec.get("contacts", {}).get(who, {})
 		for side: String in contacts:
 			(actors[who].pose as PerformancePose).contacts[side] = _binding(contacts[side])
@@ -201,6 +211,7 @@ func _apply(at: float) -> void:
 			face.closed_lids = lerpf(float(lids_before[who]), float(mood.yeux_fermes), close)
 		var target := StagingCast.find(place, place.story.cast, str(mood.get("regard", "")))
 		if not target.is_empty(): face.look(StagingCast.face_of(target, 1.48))
+	preload("res://game/story/performance_objects.gd").update(self, at)
 	if camera == null:
 		return
 	var elapsed := 0.0
