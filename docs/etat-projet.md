@@ -1,6 +1,10 @@
 # État du projet
 
-_Mis à jour le 2026-12-23._
+_Mis à jour le 2026-12-25._
+
+## Équipe d'agents et critique croisée (25/12)
+
+Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (Opus pour le DA, Sonnet pour les deux autres). **Pas encore éprouvé sur un vrai lot.** Postes suivants possibles : combat, QA, scénariste, lumière, son.
 
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 
