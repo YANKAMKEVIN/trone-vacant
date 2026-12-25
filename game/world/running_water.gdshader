@@ -16,6 +16,10 @@ uniform vec4 sky_tint : source_color = vec4(0.74, 0.84, 0.88, 1.0); // ciel refl
 uniform float sheen = 0.35;       // part du ciel reflété sous un angle rasant (0 : eau mate)
 uniform float caustics = 0.18;    // lueurs mouvantes sur le fond clair (0 : aucune)
 uniform float banks = 1.0;        // 1 : ruisseau (rives sur les côtés) ; 0 : nappe (bords tout autour)
+// Traînée de lune ([RunningWater], `lune`) : direction vers l'astre (monde) et force (0 : aucune).
+uniform vec3 moon_direction = vec3(0.0, 0.2, -1.0);
+uniform vec4 moon_color : source_color = vec4(0.8, 0.87, 1.0, 1.0);
+uniform float moon_path = 0.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -93,6 +97,13 @@ void fragment() {
 	water += caustics * glow(p, t) * shallow.rgb * facing * (0.35 + 0.65 * shallowness);
 	water = mix(water, sky_tint.rgb, clamp(fresnel * sheen * 2.0, 0.0, 0.6));
 	ALBEDO = mix(water, foam_color.rgb, white);
+	if (moon_path > 0.0) {
+		// L'eau sous la lune brille par éclats, dans l'axe de l'astre vu d'ici.
+		vec2 ahead = normalize((INV_VIEW_MATRIX * vec4(-VIEW, 0.0)).xz);
+		float axis = smoothstep(0.988, 1.0, dot(ahead, normalize(moon_direction.xz)));
+		float spark = smoothstep(0.42, 0.72, h * 0.6 + fine * 0.4 + axis * 0.12);
+		EMISSION = moon_color.rgb * axis * (0.12 + spark) * moon_path * fade;
+	}
 	ROUGHNESS = mix(0.04, 0.5, white);
 	SPECULAR = 0.7;
 	METALLIC = 0.0;

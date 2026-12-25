@@ -46,12 +46,29 @@ static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false, mom
 		moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		moon.directional_shadow_max_distance = 40.0
 		root.add_child(moon)
+		if moon_data.has("remplissage"):
+			root.add_child(_sky_fill(moon_data))
 	LightShafts.build(layout.data.get("light_shafts", []), root, moment)
 	# En plein air, le climat ([ClimateSky]) pose le ciel ; sinon le ciel peint du lieu
 	# (« ciel ») ou le fond sombre d'une salle.
 	if not outdoor:
-		root.add_child(_environment(layout.data.get("ambient", {}), layout.data.get("ciel", {}),
-			layout.data.get("brume", {})))
+		var world := _environment(layout.data.get("ambient", {}), layout.data.get("ciel", {}),
+			layout.data.get("brume", {}))
+		root.add_child(world)
+		PlaceSky.paint(world, layout.data)
+
+
+## Le ciel d'en face éclaire doucement les faces tournées vers le joueur (`moon.remplissage` :
+## `couleur`, `energie`) : sans lui, un tronc à contre-jour de la lune est un aplat noir. Sans ombre.
+static func _sky_fill(moon: Dictionary) -> DirectionalLight3D:
+	var fill := DirectionalLight3D.new()
+	fill.name = "ContreJour"
+	fill.light_color = Color(str(moon.remplissage.couleur))
+	fill.light_energy = float(moon.remplissage.energie)
+	fill.light_specular = 0.0
+	fill.shadow_enabled = false
+	fill.rotation_degrees = Vector3(-50.0, float(moon.rotation_deg[1]) + 150.0, 0.0)
+	return fill
 
 
 ## Feu de brasero : des flammes en particules (quads toujours face caméra, additifs, sans

@@ -30,8 +30,7 @@ func test_every_place_is_painted() -> void:
 			"%s : un objet par ligne" % id)
 		for path in ["Salle/Sol", "Salle/MurNord", "Salle/MurEst"]:
 			var mesh := place.get_node(path).get_child(0) as MeshInstance3D
-			var material := mesh.material_override as StandardMaterial3D
-			assert_not_null(material.albedo_texture, "%s : %s est peint" % [id, path])
+			assert_not_null(_painting(mesh.material_override), "%s : %s est peint" % [id, path])
 		var open := data.has("ciel")
 		assert_eq(place.get_node_or_null("Salle/Plafond") == null, open, "%s : plafond" % id)
 		var environment := (place.get_node("Lumieres/Ambiance") as WorldEnvironment).environment
@@ -44,7 +43,10 @@ func test_no_prop_blocks_a_passage_point() -> void:
 		var place := _place(id)
 		var points := _passage_points(id)
 		points.append(Vector2(place.layout.spawn.x, place.layout.spawn.z))
-		for body: Node3D in place.get_node("Salle/Objets").get_children():
+		var bodies := place.get_node("Salle/Objets").get_children()
+		if place.has_node("Salle/Dehors"):
+			bodies.append_array(place.get_node("Salle/Dehors").find_children("*", "StaticBody3D", false, false))
+		for body: Node3D in bodies:
 			var shape := _collider(body)
 			if shape == null:
 				continue
@@ -65,6 +67,54 @@ func test_places_fit_every_tier_budget() -> void:
 			assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s, %s : %s" % [id, tier,
 				stats])
 		place.free()
+
+
+## La porte du fleuve s'ouvre sur l'eau : la baie se voit, mais le mur retient toujours (le bug :
+## l'arche était plaquée sur un mur plein).
+func test_river_gate_is_open_to_the_eye_and_closed_to_the_feet() -> void:
+	var place := _place("jardins_fleuve")
+	var wall := place.get_node("Salle/MurNord")
+	var arch := place.layout.data.props[0] as Dictionary
+	var eye := Vector3(arch.position[0], 1.6, -8.0) - (wall as Node3D).position
+	var mesh := (wall.get_child(0) as MeshInstance3D).mesh.generate_triangle_mesh()
+	assert_true(mesh.intersect_ray(eye, Vector3.FORWARD).is_empty(), "rien ne bouche l'arche")
+	assert_false(mesh.intersect_ray(eye + Vector3.RIGHT * 4.0, Vector3.FORWARD).is_empty(),
+		"le mur reste de chaque côté")
+	assert_eq((_collider(wall).shape as BoxShape3D).size.x, place.layout.size.x + 1.0,
+		"la collision du mur reste entière")
+	assert_not_null(place.get_node_or_null("Salle/EauVive/fleuve"), "le fleuve est derrière")
+
+
+## La forêt n'est plus une image sur un mur : ses murs retiennent sans se voir, et de vrais arbres
+## tiennent derrière sur plusieurs plans.
+func test_forest_walls_hold_without_being_seen() -> void:
+	var place := _place("foret_fleuve")
+	for id in ["MurNord", "MurSud", "MurOuest", "MurEst"]:
+		var wall := place.get_node("Salle/" + id)
+		assert_false((wall.get_child(0) as MeshInstance3D).visible, "%s ne se voit pas" % id)
+		assert_not_null(_collider(wall), "%s retient" % id)
+	for plan in ["premier_plan", "second_plan", "troisieme_plan"]:
+		assert_gt((place.get_node("Salle/Dehors/" + plan) as MultiMeshInstance3D).multimesh.instance_count,
+			5, plan)
+
+
+## Les deux lieux de la fuite ont leur ciel de nuit peint et la lune.
+func test_escape_has_a_painted_night_sky() -> void:
+	for id: String in ["jardins_fleuve", "foret_fleuve"]:
+		var place := _place(id)
+		var world := place.get_node("Lumieres/Ambiance") as WorldEnvironment
+		var sky := world.environment.sky.sky_material as ShaderMaterial
+		assert_not_null(sky, "%s : ciel peint" % id)
+		assert_true(sky.get_shader_parameter("a_peinture") and sky.get_shader_parameter("a_lune"), id)
+		assert_lt((sky.get_shader_parameter("astre_direction") as Vector3).z, -0.9, "%s : lune au nord" % id)
+		place.free()
+
+
+## Texture peinte d'un sol ou d'un mur : matériau simple, ou sol usé d'un lieu tracé.
+func _painting(material: Material) -> Texture2D:
+	if material is ShaderMaterial:
+		return (material as ShaderMaterial).get_shader_parameter("prairie_texture")
+	return (material as StandardMaterial3D).albedo_texture
 
 
 ## Positions au sol que le joueur doit pouvoir atteindre dans [param id].

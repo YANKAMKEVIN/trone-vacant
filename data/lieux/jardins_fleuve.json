@@ -1,5 +1,5 @@
 {
-  "_doc": "Les jardins (prologue, dossier 00), d'après PROLOGUE_JARDINS_NUIT : allée dallée, murs de pierre gravés, manguiers dans les parterres, bassin au milieu de l'allée, bornes aux glyphes turquoise, et au nord l'arche de la porte du fleuve. À ciel ouvert ; murs de 4 m. Objets Higgsfield (Meshy 7), textures Kling. Positions [D] : l'arène du combat (centre [0, −1]) et l'arrivée (z = 10) restent libres.",
+  "_doc": "Les jardins (prologue, dossier 00), d'après PROLOGUE_JARDINS_NUIT : allée dallée, murs de pierre gravés, manguiers modelés dans les parterres (`dehors.arbres`, [EkondoVegetation]), bassin au milieu de l'allée, bornes aux glyphes turquoise, et au nord l'arche de la porte du fleuve, ouverte sur l'eau : le mur du fond a une baie (`murs.ouverture_nord`) que l'on voit mais que l'on ne franchit pas (collision entière). Lune basse au nord, au-dessus du fleuve ; ciel peint de nuit des Monts voilés. À ciel ouvert ; murs de 4 m. Objets Higgsfield (Meshy 7), pièces Blender des régions, textures Kling. Positions [D] : l'arène du combat (centre [0, −1]) et l'arrivée (z = 10) restent libres.",
   "id": "jardins_fleuve",
   "nom": "Les jardins",
   "contexte": "La porte du fleuve",
@@ -78,38 +78,56 @@
       ],
       "moon": {
         "rotation_deg": [
-          -40.0,
-          25.0,
+          -38.0,
+          176.0,
           0.0
         ],
         "color": "9db8ff",
-        "energy": 1.2
+        "energy": 1.05,
+        "remplissage": {
+          "couleur": "6a74c0",
+          "energie": 0.6
+        }
       },
       "ambient": {
-        "color": "2e3d4c",
-        "energy": 1.4,
+        "color": "3a4270",
+        "energy": 1.25,
         "exposure": 1.3
       },
       "contexte": "La porte du fleuve · la nuit"
     }
   },
   "ciel": {
-    "haut": "070d22",
-    "horizon": "203048",
-    "sol": "05080c"
+    "haut": "0a1030",
+    "horizon": "34466e",
+    "sol": "0a0f1c",
+    "peint": {
+      "region": "monts_voiles",
+      "moment": "nuit",
+      "astre_deg": [
+        10.0,
+        1.5
+      ],
+      "brouillard": 0.1
+    }
   },
   "brume": {
-    "couleur": "18242e",
-    "densite": 0.015
+    "couleur": "26345a",
+    "densite": 0.012
   },
   "murs": {
-    "hauteur": 4.0
+    "hauteur": 4.0,
+    "ouverture_nord": {
+      "centre": 0.0,
+      "largeur": 3.0
+    }
   },
   "surfaces": {
     "floor": {
       "albedo": "res://assets/decor/prologue/textures/jardin_dallage.jpg",
       "tile_m": 2.5,
-      "roughness": 0.85
+      "roughness": 0.85,
+      "tint": "c8b2bc"
     },
     "stone": {
       "albedo": "res://assets/decor/prologue/textures/jardin_mur.jpg",
@@ -118,16 +136,24 @@
     "herbe": {
       "albedo": "res://assets/decor/prologue/textures/jardin_herbe.jpg",
       "tile_m": 2.5,
-      "roughness": 0.95
-    },
-    "eau": {
-      "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
-      "tile_m": 2.0,
-      "roughness": 0.08
+      "roughness": 0.95,
+      "tint": "3e4c6c"
     },
     "bord": {
       "albedo": "res://assets/decor/prologue/textures/jardin_mur.jpg",
       "tile_m": 1.5
+    },
+    "eau_fond": {
+      "albedo": "res://assets/decor/prologue/textures/jardin_eau.jpg",
+      "tile_m": 2.0,
+      "roughness": 0.9,
+      "tint": "5a6a98"
+    },
+    "terre_nuit": {
+      "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
+      "tile_m": 3.0,
+      "roughness": 1.0,
+      "tint": "4a5478"
     }
   },
   "zones": [
@@ -171,7 +197,7 @@
     },
     {
       "id": "bassin_eau",
-      "surface": "eau",
+      "surface": "eau_fond",
       "centre": [
         0.0,
         5.6
@@ -181,8 +207,7 @@
         2.9
       ],
       "hauteur": 0.05,
-      "y": 0.31,
-      "metal": 0.3
+      "y": 0.31
     }
   ],
   "props": [
@@ -198,58 +223,6 @@
       "height": 6.0,
       "collider": "none",
       "collider_scale": 1.0
-    },
-    {
-      "id": "manguier_no",
-      "model": "res://assets/decor/prologue/manguier.glb",
-      "position": [
-        -7.2,
-        0.0,
-        -7.5
-      ],
-      "yaw_deg": 0,
-      "height": 7.5,
-      "collider": "cylinder",
-      "collider_scale": 0.15
-    },
-    {
-      "id": "manguier_ne",
-      "model": "res://assets/decor/prologue/manguier.glb",
-      "position": [
-        7.2,
-        0.0,
-        -7.0
-      ],
-      "yaw_deg": 120,
-      "height": 7.0,
-      "collider": "cylinder",
-      "collider_scale": 0.15
-    },
-    {
-      "id": "manguier_so",
-      "model": "res://assets/decor/prologue/manguier.glb",
-      "position": [
-        -7.5,
-        0.0,
-        4.5
-      ],
-      "yaw_deg": 200,
-      "height": 6.5,
-      "collider": "cylinder",
-      "collider_scale": 0.15
-    },
-    {
-      "id": "manguier_se",
-      "model": "res://assets/decor/prologue/manguier.glb",
-      "position": [
-        7.0,
-        0.0,
-        5.0
-      ],
-      "yaw_deg": 60,
-      "height": 7.2,
-      "collider": "cylinder",
-      "collider_scale": 0.15
     },
     {
       "id": "borne_1",
@@ -388,7 +361,506 @@
       "height": 4.8,
       "collider": "cylinder",
       "collider_scale": 0.15
+    },
+    {
+      "id": "palmier_rive_o",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        -9.5,
+        -0.15,
+        -14.9
+      ],
+      "yaw_deg": 30,
+      "height": 6.4,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false
+    },
+    {
+      "id": "palmier_rive_e",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        11.5,
+        -0.15,
+        -15
+      ],
+      "yaw_deg": 200,
+      "height": 7.0,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false
+    },
+    {
+      "id": "palmier_dehors_o",
+      "model": "res://assets/decor/prologue/palmier.glb",
+      "position": [
+        -14.5,
+        -0.15,
+        3
+      ],
+      "yaw_deg": 80,
+      "height": 7.0,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false
     }
   ],
-  "hangings": []
+  "hangings": [],
+  "nappes": [
+    {
+      "id": "fleuve",
+      "centre": [
+        0.0,
+        -33.0
+      ],
+      "taille": [
+        110.0,
+        36.0
+      ],
+      "y": -0.35,
+      "couleur": "22304c",
+      "fond": "0a1222",
+      "ciel": "5a6a94",
+      "reflet": 0.4,
+      "opacite": 0.97,
+      "lune": {
+        "astre_deg": [
+          10.0,
+          1.5
+        ],
+        "force": 1.1
+      }
+    },
+    {
+      "id": "bassin",
+      "centre": [
+        0.0,
+        5.6
+      ],
+      "taille": [
+        2.4,
+        2.9
+      ],
+      "y": 0.335,
+      "couleur": "24424a",
+      "fond": "0c1e28",
+      "ciel": "56647c",
+      "reflet": 0.4,
+      "opacite": 0.8,
+      "lune": {
+        "astre_deg": [
+          10.0,
+          1.5
+        ],
+        "force": 0.3
+      }
+    }
+  ],
+  "dehors": {
+    "terres": [
+      {
+        "centre": [
+          -40,
+          0
+        ],
+        "taille": [
+          60,
+          60
+        ],
+        "y": -0.12,
+        "surface": "terre_nuit"
+      },
+      {
+        "centre": [
+          40,
+          0
+        ],
+        "taille": [
+          60,
+          60
+        ],
+        "y": -0.12,
+        "surface": "terre_nuit"
+      },
+      {
+        "centre": [
+          0,
+          -14.2
+        ],
+        "taille": [
+          110,
+          4.4
+        ],
+        "y": -0.1,
+        "surface": "terre_nuit"
+      },
+      {
+        "centre": [
+          0,
+          -56
+        ],
+        "taille": [
+          140,
+          12
+        ],
+        "y": -0.2,
+        "surface": "terre_nuit"
+      }
+    ],
+    "arbres": {
+      "modele": "res://data/decor/cour_ekondo.json",
+      "teinte": "c0c8f0",
+      "feuilles_par_houppier": 260,
+      "taille_feuille": 0.5,
+      "arbres": [
+        {
+          "id": "manguier_no",
+          "position": [
+            -7.2,
+            0,
+            -7.5
+          ],
+          "hauteur": 6.6,
+          "rayon": 3.1,
+          "graine": 713,
+          "forme": "etale",
+          "inclinaison": [
+            -0.4,
+            0.2
+          ],
+          "orientation": -18,
+          "rayon_tronc": 0.5
+        },
+        {
+          "id": "manguier_ne",
+          "position": [
+            7.2,
+            0,
+            -7.0
+          ],
+          "hauteur": 6.4,
+          "rayon": 3.0,
+          "graine": 715,
+          "forme": "penche",
+          "inclinaison": [
+            0.3,
+            0.2
+          ],
+          "orientation": 25,
+          "rayon_tronc": 0.5
+        },
+        {
+          "id": "manguier_so",
+          "position": [
+            -7.5,
+            0,
+            4.5
+          ],
+          "hauteur": 6.2,
+          "rayon": 3.0,
+          "graine": 716,
+          "forme": "penche",
+          "inclinaison": [
+            -0.3,
+            0.2
+          ],
+          "orientation": 200,
+          "rayon_tronc": 0.5
+        },
+        {
+          "id": "manguier_se",
+          "position": [
+            7.0,
+            0,
+            5.0
+          ],
+          "hauteur": 6.5,
+          "rayon": 3.0,
+          "graine": 731,
+          "forme": "etale",
+          "inclinaison": [
+            0.4,
+            0.2
+          ],
+          "orientation": 60,
+          "rayon_tronc": 0.5
+        }
+      ]
+    },
+    "bosquets": [
+      {
+        "id": "rive_proche",
+        "piece": "papyrus",
+        "points": [
+          [
+            -4.6,
+            -14.6,
+            10,
+            1.0
+          ],
+          [
+            -3.0,
+            -15.2,
+            80,
+            1.1
+          ],
+          [
+            3.2,
+            -15.0,
+            200,
+            1.0
+          ],
+          [
+            4.9,
+            -14.7,
+            300,
+            1.2
+          ],
+          [
+            -7.5,
+            -15.0,
+            40,
+            1.1
+          ],
+          [
+            7.8,
+            -15.1,
+            130,
+            1.0
+          ]
+        ],
+        "y": -0.3,
+        "teinte": "7f8fc0"
+      },
+      {
+        "id": "rive_opposee",
+        "piece": "fromager_b",
+        "loin": true,
+        "points": [
+          [
+            -34,
+            -53,
+            10,
+            0.4
+          ],
+          [
+            -23,
+            -52,
+            90,
+            0.3
+          ],
+          [
+            -12,
+            -53,
+            200,
+            0.24
+          ],
+          [
+            -4,
+            -52,
+            20,
+            0.2
+          ],
+          [
+            24,
+            -53,
+            300,
+            0.3
+          ],
+          [
+            33,
+            -52,
+            40,
+            0.4
+          ]
+        ],
+        "y": -0.2,
+        "teinte": "6a7bb0"
+      },
+      {
+        "id": "arbres_dehors",
+        "piece": "fromager",
+        "finesse": "legere",
+        "points": [
+          [
+            -21,
+            -8,
+            10,
+            0.36
+          ],
+          [
+            -26,
+            6,
+            90,
+            0.42
+          ],
+          [
+            21,
+            -10,
+            200,
+            0.36
+          ],
+          [
+            26,
+            5,
+            300,
+            0.4
+          ],
+          [
+            -32,
+            -3,
+            30,
+            0.5
+          ],
+          [
+            33,
+            -4,
+            60,
+            0.5
+          ]
+        ],
+        "y": -0.1,
+        "teinte": "6a7bb0"
+      }
+    ],
+    "touffes": [
+      {
+        "id": "herbes_ouest",
+        "centre": [
+          -7.0,
+          0.0
+        ],
+        "taille": [
+          5.6,
+          23.4
+        ],
+        "nombre": 900,
+        "hauteur": [
+          0.14,
+          0.34
+        ],
+        "graine": 5,
+        "pied": "1c2c34",
+        "pointe": "4c6052",
+        "dense": true
+      },
+      {
+        "id": "herbes_est",
+        "centre": [
+          7.0,
+          0.0
+        ],
+        "taille": [
+          5.6,
+          23.4
+        ],
+        "nombre": 900,
+        "hauteur": [
+          0.14,
+          0.34
+        ],
+        "graine": 6,
+        "pied": "1c2c34",
+        "pointe": "4c6052",
+        "dense": true
+      }
+    ],
+    "brumes": {
+      "couleur": "8093c8",
+      "opacite": 0.7,
+      "nappes": [
+        [
+          -7,
+          0.6,
+          -27,
+          22,
+          3.2
+        ],
+        [
+          10,
+          0.5,
+          -33,
+          26,
+          3.6
+        ],
+        [
+          0,
+          0.9,
+          -44,
+          30,
+          5
+        ],
+        [
+          -24,
+          1,
+          -42,
+          26,
+          5
+        ],
+        [
+          24,
+          1,
+          -42,
+          26,
+          5
+        ],
+        [
+          -2,
+          0.2,
+          -21,
+          12,
+          1.5
+        ]
+      ]
+    },
+    "foret_peinte": {
+      "texture": "res://assets/decor/ekondo/foret_massif.png",
+      "seuil_alpha": 0.25,
+      "bord_fondu": 0.08,
+      "couches": [
+        {
+          "id": "ForetLointaine",
+          "position": [
+            -10,
+            3.2,
+            -58
+          ],
+          "taille": [
+            84,
+            12
+          ],
+          "couleur": "4a5c94",
+          "miroir": true
+        },
+        {
+          "id": "ForetGauche",
+          "position": [
+            -46,
+            3.4,
+            -55
+          ],
+          "taille": [
+            52,
+            11
+          ],
+          "couleur": "35457a",
+          "miroir": false
+        },
+        {
+          "id": "ForetDroite",
+          "position": [
+            42,
+            3.2,
+            -55
+          ],
+          "taille": [
+            52,
+            11
+          ],
+          "couleur": "35457a",
+          "miroir": true
+        }
+      ]
+    }
+  }
 }

@@ -75,10 +75,10 @@ static func worn_material(worn: Dictionary, surfaces: Dictionary) -> ShaderMater
 
 
 ## Part de terre battue (0 à 1) à la distance [param d] du praticable : pleine dedans, elle
-## s'efface sur `debord` mètres, d'un bord irrégulier.
+## s'efface sur `debord` mètres, d'un bord irrégulier ; `retrait` : l'herbe mange le bord du passage.
 static func wear_at(d: float, at: Vector2, worn: Dictionary, noise: FastNoiseLite) -> float:
 	var reach := maxf(float(worn.get("debord", 1.6)), 0.1)
-	var ragged := d + noise.get_noise_2dv(at) * float(worn.get("bruit", 1.4))
+	var ragged := d + float(worn.get("retrait", 0.0)) + noise.get_noise_2dv(at) * float(worn.get("bruit", 1.4))
 	return 1.0 - smoothstep(-reach * 0.5, reach, ragged)
 
 

@@ -10,7 +10,8 @@ extends RefCounted
 ## (hauteur au-dessus du sol visible quand un point n'a pas de y), vitesse (m/s), couleur, fond,
 ## ecume (0..1), pluie (0..1)}.
 ## Nappe : {id, centre: [x, z], taille: [largeur, profondeur], y, yaw_deg, couleur, fond, pluie,
-## opacite}.
+## opacite}. Les deux : ciel (couleur du ciel reflété), reflet (sa force, 0..1),
+## lune {astre_deg [hauteur, cap], force} (traînée de lune sur l'eau).
 
 const SHADER := "res://game/world/running_water.gdshader"
 ## Valeurs par défaut [D] : eau verte de rivière claire, fond sombre, courant de marche lente.
@@ -78,6 +79,14 @@ static func material(spec: Dictionary, flowing: bool) -> ShaderMaterial:
 	m.set_shader_parameter("rain", float(spec.get("pluie", 0.0)))
 	m.set_shader_parameter("opacity", float(spec.get("opacite", 0.9)))
 	m.set_shader_parameter("banks", 1.0 if flowing else 0.0)
+	# Eau de nuit : le ciel reflété et sa force, sinon ceux du plein jour (valeurs du shader).
+	if spec.has("ciel"):
+		m.set_shader_parameter("sky_tint", Color(str(spec.ciel)))
+	if spec.has("reflet"):
+		m.set_shader_parameter("sheen", float(spec.reflet))
+	if spec.has("lune"):
+		m.set_shader_parameter("moon_direction", PlaceSky.star(spec.lune.astre_deg))
+		m.set_shader_parameter("moon_path", float(spec.lune.force))
 	return m
 
 
