@@ -1,0 +1,150 @@
+{
+  "source": "b3b52f25",
+  "film": {
+    "duree": 1493.625,
+    "fps": 8,
+    "audio": "Dummy",
+    "parcours_entier": true,
+    "bot_et_sauvegarde_valides": true,
+    "revue_fenetre": {
+      "de": 1335,
+      "a": 1365,
+      "pas_secondes": 5
+    },
+    "revue_integrale_nouvelle_version": false
+  },
+  "rejeux_3d": {
+    "source": "b3b52f25d68b7489f0f7802af19313e70d6a74c2",
+    "parcours_demandes": [
+      "chapitre14_palais_region",
+      "chapitre14_palais_couronnement",
+      "chapitre14_palais_exil"
+    ],
+    "resultats": [
+      {
+        "source": "b3b52f25d68b7489f0f7802af19313e70d6a74c2",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 19.47,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "b3b52f25d68b7489f0f7802af19313e70d6a74c2",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_couronnement",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 14.26,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "b3b52f25d68b7489f0f7802af19313e70d6a74c2",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_exil",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 14.13,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ],
+    "ok": true,
+    "enchainement_sans_reinitialisation": false,
+    "revue_visuelle": "a_faire",
+    "son_ecoute": false,
+    "essai_humain": false,
+    "note_artistique": null
+  },
+  "rejeux_2d": [
+    {
+      "source": "b3b52f25",
+      "dimension": "2d",
+      "parcours": "chapitre14_palais",
+      "mode": "headless",
+      "audio": "Dummy",
+      "cadence_fixe": 60,
+      "code": 0,
+      "delai_depasse": false,
+      "progression_reussie": true,
+      "ok": true,
+      "captures": [],
+      "erreurs": [],
+      "secondes_reelles": 6.9,
+      "revue_visuelle": "non_applicable",
+      "essai_humain": false,
+      "son_ecoute": false
+    },
+    {
+      "source": "b3b52f25",
+      "dimension": "2d",
+      "parcours": "chapitre14_palais_couronnement",
+      "mode": "headless",
+      "audio": "Dummy",
+      "cadence_fixe": 60,
+      "code": 0,
+      "delai_depasse": false,
+      "progression_reussie": true,
+      "ok": true,
+      "captures": [],
+      "erreurs": [],
+      "secondes_reelles": 7.09,
+      "revue_visuelle": "non_applicable",
+      "essai_humain": false,
+      "son_ecoute": false
+    },
+    {
+      "source": "b3b52f25",
+      "dimension": "2d",
+      "parcours": "chapitre14_palais_exil",
+      "mode": "headless",
+      "audio": "Dummy",
+      "cadence_fixe": 60,
+      "code": 0,
+      "delai_depasse": false,
+      "progression_reussie": true,
+      "ok": true,
+      "captures": [],
+      "erreurs": [],
+      "secondes_reelles": 6.41,
+      "revue_visuelle": "non_applicable",
+      "essai_humain": false,
+      "son_ecoute": false
+    }
+  ],
+  "essai_humain": false,
+  "note_artistique": null,
+  "limites": [
+    "Film diagnostique à 8 images/s, pas une validation de fluidité",
+    "Lumière du palais encore trop chaude",
+    "Présence et gestes des personnages de fond à harmoniser",
+    "Son et téléphone exclus"
+  ]
+}
