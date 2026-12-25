@@ -4,6 +4,13 @@
   "lieu": "cour_novices",
   "etapes": [
     {
+      "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "sika_jarre_rendre"
+    },
+    {
       "dit": "porteur_eau",
       "texte": "(Il rit.) Elle te porte plus que tu ne la portes. Merci, petite."
     },
@@ -23,6 +30,9 @@
     {
       "notification": "Quête finie : l'eau du porteur (30 Cauris)",
       "ton": "progres"
+    },
+    {
+      "cinematique": false
     }
   ]
 }

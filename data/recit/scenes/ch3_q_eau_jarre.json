@@ -4,8 +4,17 @@
   "lieu": "maison_soins",
   "etapes": [
     {
+      "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "sika_jarre_prendre"
+    },
+    {
       "dit": "sika",
-      "texte": "(Sika soulève la jarre vide. Elle est presque aussi grande qu'elle.)"
+      "texte": "(Sika soulève la jarre vide. Elle est presque aussi grande qu'elle.)",
+      "plan": "insert",
+      "objet": "jarre_portee"
     },
     {
       "pose": {
@@ -15,6 +24,9 @@
     {
       "notification": "La jarre du porteur",
       "ton": "progres"
+    },
+    {
+      "cinematique": false
     }
   ]
 }

@@ -1,0 +1,48 @@
+{
+  "_doc": "Représentation de la jarre déjà écrite dans la quête du porteur. Aucun objet d'inventaire, coût de déplacement ou pouvoir ajouté. Modèle existant de la Maison des soins, échelle inchangée. [D] prises de main et port devant le corps à calibrer sur le squelette.",
+  "modele": "res://assets/decor/prologue/jarre.glb",
+  "hauteur": 0.8,
+  "source": {
+    "lieu": "maison_soins",
+    "objet": "jarre_3",
+    "position": [
+      3.9,
+      0,
+      6.8
+    ],
+    "orientation_deg": 90
+  },
+  "port": {
+    "avance": 0.58,
+    "hauteur": 0.26,
+    "penche_deg": 28,
+    "main_gauche": [
+      -0.18,
+      0.45,
+      0.35
+    ],
+    "main_droite": [
+      0.18,
+      0.45,
+      0.35
+    ],
+    "doigts_deg": [
+      20,
+      30,
+      20
+    ],
+    "avance_course": 0.03
+  },
+  "retour": {
+    "source_region": [
+      -34.84,
+      0,
+      -40.95
+    ],
+    "cour_novices": [
+      7.68,
+      0,
+      5.6
+    ]
+  }
+}
