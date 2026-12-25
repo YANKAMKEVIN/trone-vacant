@@ -2244,3 +2244,6 @@ Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue
 
 
 **Adieu de Kamé (25/12)** : `144a56f6` joue l’approche et l’agenouillement du vrai héros auprès d’Essomba. Genou et pied d’appui contrôlés ; lecture, passer, mouvements réduits et reprise retrouvent le même tableau, puis rendent le contrôle. Double regard de la tête supprimé, corps dégagé du socle. 52 tests / 2 671 assertions réussis ; prologue, 1, 5, 12 et trois fins rejoués avec succès. Film complet du Prix fort en production sur code figé. La fermeture des yeux par Akissi et la passe de lumière restent ouvertes ; aucun 18/20 annoncé.
+
+
+Akissi ferme désormais les yeux d'Essomba (`5b601108`) avec un contact suivi dans le repère de la tête couchée et un appui contrôlé. Sauvegarde des deux tableaux et restitution du contrôle vérifiées : 66 tests / 3 009 assertions, cinq rejeux complets réussis (chapitres 5/12 et trois fins). Film construit 17,458 s relu. Le film complet antérieur de 24 min 54,5 s révèle encore une célébration « VICTOIRE » avant le deuil : raccord en cours de correction. [Preuves et limites](qa/captures/campagne-2026-12-24/akissi-adieu-controle.json). Objectif artistique 18/20 ouvert.
