@@ -1,0 +1,165 @@
+{
+  "construit": true,
+  "feux": [
+    "fourneau"
+  ],
+  "flags": {
+    "aide.combat": true,
+    "allegeance.tidiane": 18.0,
+    "ch1.aveu": true,
+    "ch1.etape": "fin",
+    "ch1.tidiane": "sauve",
+    "ch2.charbon": 3,
+    "ch2.etape": "charbon",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre2",
+    "deblocage.assaut": true,
+    "deblocage.defendre": true,
+    "deblocage.feu": true,
+    "deblocage.lance": true,
+    "deblocage.objets": true,
+    "forge.allumee": true,
+    "prologue.fini": true,
+    "recit.reprise": {
+      "cinematique": false,
+      "index": 13,
+      "scene": "ch2_05_feu"
+    },
+    "recit.tableau3d": {
+      "prise": "forge_main_retirer",
+      "scene": "ch2_05_feu"
+    },
+    "region.monts": true,
+    "secret.roi_01": true,
+    "trace.misericorde": true
+  },
+  "images": 928,
+  "panorama_final_secondes": 2,
+  "panorama_initial_secondes": 3,
+  "repliques": [
+    {
+      "contact": {},
+      "image": 81,
+      "temps": 0.0416666666666667,
+      "texte": "Pose-le là. Et recule."
+    },
+    {
+      "contact": {},
+      "image": 191,
+      "temps": 4.625,
+      "texte": "Sept ans. Et il reprend comme s'il m'attendait."
+    },
+    {
+      "contact": {},
+      "image": 276,
+      "temps": 8.16666666666669,
+      "texte": "Mets ta main au-dessus. Plus près."
+    },
+    {
+      "contact": {
+        "Right": 0.0283227302134037
+      },
+      "image": 587,
+      "temps": 21.1250000000001,
+      "texte": "Il ne me brûle pas."
+    },
+    {
+      "contact": {
+        "Right": null
+      },
+      "image": 710,
+      "temps": 26.2500000000002,
+      "texte": "Non. Il te reconnaît."
+    },
+    {
+      "contact": {
+        "Right": null
+      },
+      "image": 795,
+      "temps": 29.791666666667,
+      "texte": "Montre-moi. Les mannequins ne se plaindront pas."
+    }
+  ],
+  "terminee": false,
+  "source_parent": "392f353d",
+  "sources_sha256": {
+    "data/recit/interpretation_3d.json": "1931833d4f27a2095fa711cc4f1abe6e1295d00ccc22fe72cc5dacbdb0530ab0",
+    "data/recit/scenes/ch2_05_feu.json": "d6ba3363ffa2c4ae26a66a431083bdf61e7b151a662bd6745475ebffc799ec0a",
+    "game/story/scene_performance.gd": "2ec72f1b2462a5bb1a277c703e6d4103d2316c96a923114a1826da287217abf8",
+    "game/story/performance_hero_path.gd": "a5fc394cbc34a3d8b21d4ea220a7bb60f674ae9365acd42349760d320150bbd2",
+    "game/characters/performance_pose.gd": "c11ee7396fb5ea55f7d23df5476b14300bf5b8f50be13f760bf599dab6c9d3cd",
+    "game/characters/performance_reach.gd": "e98eaaf36cc89ee3ab493bf1583538a880d54e3486fc666ea1305428d71a31c7",
+    "tests/integration/test_forge_hand_gesture.gd": "be3cd46c6587f7f91a5a3245c3d2bd093185c325edd3d7925985dab589926407"
+  },
+  "video": "/private/tmp/qa-forge-main-final-v5.mp4",
+  "video_ref": "sediment://file_0000000098e49210ae8e59d0df1250e5",
+  "fps": 24,
+  "duree": 38.666666666666664,
+  "audio": "Dummy",
+  "fenetre": "minimisee des la creation",
+  "revue_native": [
+    440,
+    480,
+    520,
+    610,
+    692,
+    735
+  ],
+  "revue_video": {
+    "approche_et_contact": "version v4, trajectoire et contact identiques",
+    "recuperation_finale": "v5, 27 à 30 s, deux images par seconde"
+  },
+  "limites": [
+    "État construit, arrêt volontaire avant le combat des mannequins ; ce n’est pas le parcours complet.",
+    "Geste régional ; ancien lieu 3D sans ces coordonnées, texte conservé en 2D.",
+    "Main et doigts procéduraux ; foyer encore plat et paysages à reprendre.",
+    "Absence d’avertissement de fermeture sur cette prise ne prouve pas une propreté mémoire générale."
+  ],
+  "regression": {
+    "scripts": 32,
+    "tests": 214,
+    "assertions": 7003,
+    "sources_stables": true
+  },
+  "rejeux": {
+    "sources_stables": true,
+    "resultats": [
+      {
+        "source": "392f353df4e0e92337e0867d187d91629e076ca4",
+        "dimension": "3d",
+        "parcours": "chapitre2_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 36.98,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "392f353df4e0e92337e0867d187d91629e076ca4",
+        "dimension": "2d",
+        "parcours": "chapitre2",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 10.57,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ]
+  }
+}

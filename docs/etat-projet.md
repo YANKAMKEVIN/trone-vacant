@@ -4,13 +4,15 @@ _Mis à jour le 2026-12-25._
 
 ## Reprise après la pause — chapitre 2
 
-Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Le contrôle des inserts est corrigé après la CI rouge (3 044 / 3 045 tests) ; nouvelle CI encore en cours.
+Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Le contrôle des inserts est corrigé après la CI rouge (3 044 / 3 045 tests) ; CI générale **9fa96598** verte : **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`). Elle précède les lots Ramata et Forge, poussés sur la même branche. Deux orphelins GUT et les avertissements de fermeture restent ouverts.
 
 **Lot lettre de Sékou** : papier 3D plié, prises des deux mains, lecture puis regard vers Kamé ; insert cadré au-dessus du panneau, restauration et mouvements réduits. **193 tests / 5 013 assertions dans 28 scripts**, import sans erreur et traductions complètes. Chapitre 2 rejoué avec succès en 3D et 2D (39,13 / 11,29 s de contrôle headless). Film de référence complet depuis la sortie exacte du chapitre 1 : **19 078 images / 2 384,75 s**, sauvegarde valide ; séquence rapprochée du courrier : **430 images à 24 images/s**, relue. [Preuves et limites](tech/qa-campagne-3d.md). **18/20 non validé.** Suite : Ramata, Ngando et les apprentis ; le nouveau film continu **9fa96598** est terminé (**19 122 images / 2 390,25 s**), session et enveloppe valides, dépliage / lecture / réponse relus.
 
 **Ramata** : démonstration de sabre avant le duel des Crêtes, approche et pas de côté, coupe et récupération ; appuis corrigés sous talons / orteils, plans assez larges pour les lire. **197 tests / 5 058 assertions (29 scripts, sources stables)** ; chapitre 2 complet réussi en 3D / 2D (39,85 / 11,58 s), natif rapproché de 270 images relu. Ancien espace contrôlé fonctionnellement, nouvelle revue native régionale. Avertissements de fermeture ouverts ; film continu de cette démonstration à produire. Suite : feu manquant de la Forge régionale et remise de la masse trop loin de Ngando.
 
 **Forge régionale** : feu raccordé au récit et aux anciennes sauvegardes ; foyer et cristal froids avant Ngando, braises / lumière progressives ensuite, fumée placée à la cheminée. La masse est remise à portée du forgeron, qui fait face à Kamé. Générateurs et bot raccordés. **208 tests / 5 103 assertions (31 scripts, sources stables)** ; chapitre 2 complet réussi en 3D / 2D (43,05 / 12,14 s), natif du rallumage relu. Suite : interpréter la main de Kamé au-dessus du feu puis poursuivre les apprentis.
+
+**Main de Kamé au feu** : contournement de Ngando et de l’enclume, paume vers la chaleur, insert lisible, retrait puis redressement avant demi-tour. Le récit reste seul responsable du pouvoir. **214 tests / 7 003 assertions (32 scripts, sources stables)** ; import sans erreur, chapitre 2 réussi en 3D / 2D (36,98 / 10,57 s). Prise native muette de **928 images / 38,67 s**, relue ; reprise de sauvegarde et mouvements réduits contrôlés. Le nouveau parcours continu et les réactions des apprentis restent à traiter. **18/20 non validé.**
 
 ## Dernière passe vérifiée — 25/12
 

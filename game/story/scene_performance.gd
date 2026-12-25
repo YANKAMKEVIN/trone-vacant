@@ -35,6 +35,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 		return
 	if data.is_empty():
 		return
+	if not bool(data.get("lieux", {}).get(d.place.layout.id, {}).get("actif", data.get("actif", true))): return
 	if data.get("heros", {}).has(d.place.player.hero):
 		for old: Node in d.place.get_children():
 			if old is ScenePerformance and not old.hero.is_empty():
@@ -99,15 +100,7 @@ func run() -> void:
 			BattleEquipment.equip(body.body, weapon, who)
 	if spec.get("heros", {}).has(place.player.hero):
 		if bool(spec.get("debut_heros_courant", false)):
-			var first: Dictionary = spec.heros[place.player.hero][0]
-			first.position = [place.player.position.x, place.player.position.z]
-			first.yaw = rad_to_deg(place.player.facing)
-			var destination: Array = spec.heros[place.player.hero].back().position
-			var direction := Vector2(destination[0] - first.position[0], destination[1] - first.position[1])
-			var bearing := rad_to_deg(atan2(-direction.x, -direction.y)) if direction.length() > .01 else float(first.yaw)
-			for frame: Dictionary in spec.heros[place.player.hero]:
-				if bool(frame.get("depuis_joueur", false)): frame.position = first.position.duplicate()
-				if bool(frame.get("vers_deplacement", false)): frame.yaw = bearing
+			preload("res://game/story/performance_hero_path.gd").prepare(place, spec)
 		var model := place.player.model
 		var pose := PerformancePose.attach_skeleton(model.skeleton, model)
 		if pose != null:
@@ -352,7 +345,7 @@ func _insert_marks() -> void:
 
 func _binding(data: Dictionary) -> Dictionary:
 	if data.has("point"):
-		return {"point":place.to_global(_world(data.point)), "paume_sol":bool(data.get("paume_sol", false))}
+		return {"point":place.to_global(_world(data.point)), "paume_sol":bool(data.get("paume_sol", false)), "doigts_etendus":bool(data.get("doigts_etendus", false))}
 	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
 	var offset: Array = data.get("decalage", [0, 0, 0])
 	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),

@@ -64,8 +64,14 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 
 ## Poser la paume sur une dalle, sans tirer le bras ni faire traverser la pierre aux doigts.
 static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
-		target: Vector3, weight: float) -> float:
+		target: Vector3, weight: float, straight_fingers: bool = false) -> float:
 	if weight <= 0.0: return INF
+	if straight_fingers:
+		for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
+			for joint in range(1, 4):
+				var digit := DialoguePose.bone_of(skel, side + "Hand" + finger + str(joint))
+				if digit >= 0:
+					skel.set_bone_pose_rotation(digit, skel.get_bone_pose_rotation(digit).slerp(skel.get_bone_rest(digit).basis.get_rotation_quaternion(), weight))
 	var own := palm(skel, side + "Hand", false)
 	if own.is_empty(): return INF
 	var forward := -frame.global_basis.z

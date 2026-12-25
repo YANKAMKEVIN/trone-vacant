@@ -92,7 +92,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		var target := _target(contacts[side])
 		if target != Vector3.INF:
 			if bool(contacts[side].get("paume_sol", false)):
-				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight)
+				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight, bool(contacts[side].get("doigts_etendus", false)))
 			elif bool(contacts[side].get("paume", false)):
 				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
 			else:

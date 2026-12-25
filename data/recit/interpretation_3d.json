@@ -3215,6 +3215,507 @@
       "pieds_au_sol": {
         "ramata": true
       }
+    },
+    "forge_main_au_feu": {
+      "duree": 9.4,
+      "actif": false,
+      "lieux": {
+        "monts_region": {
+          "actif": true
+        }
+      },
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "contourne_heros": {
+        "acteur": "ngando",
+        "distance": 1.8,
+        "arriere": 1.3,
+        "marge_finale": 0.15
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              -78,
+              -76.8
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.4,
+            "position": [
+              -78,
+              -76.8
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "depuis_joueur": true,
+            "cap_lateral": true
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              -77.75,
+              -76.8
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "point_lateral": true,
+            "cap_lateral": true
+          },
+          {
+            "temps": 1.75,
+            "position": [
+              -77.75,
+              -76.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "point_lateral": true,
+            "cap_derriere": true
+          },
+          {
+            "temps": 3.95,
+            "position": [
+              -77.75,
+              -78.9
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "point_derriere": true,
+            "cap_derriere": true
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              -77.75,
+              -78.9
+            ],
+            "yaw": 20,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "point_derriere": true,
+            "cap_approche": true
+          },
+          {
+            "temps": 5.5,
+            "position": [
+              -77.75,
+              -78.9
+            ],
+            "yaw": 20,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "cap_approche": true,
+            "point_approche": true
+          },
+          {
+            "temps": 5.75,
+            "position": [
+              -77.75,
+              -78.9
+            ],
+            "yaw": 20,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "point_approche": true,
+            "cap_final": true
+          },
+          {
+            "temps": 7.6,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 20,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "cap_final": true
+          },
+          {
+            "temps": 8.0,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 30,
+            "pose": "tendre",
+            "contact": 0,
+            "souffle": 0.2
+          },
+          {
+            "temps": 9.4,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 30,
+            "pose": "au_feu",
+            "contact": 1,
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "ngando": [
+          {
+            "temps": 0,
+            "position": [
+              -79,
+              -77.6
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "regard": "kame"
+          },
+          {
+            "temps": 2,
+            "position": [
+              -79,
+              -77.6
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "regard": "kame"
+          },
+          {
+            "temps": 9.4,
+            "position": [
+              -79,
+              -77.6
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2,
+            "regard": "kame"
+          }
+        ]
+      },
+      "poses": {
+        "tendre": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -25,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -50,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "au_feu": {
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            20,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts_heros": {
+        "kame": {
+          "Right": {
+            "point": [
+              -79.1,
+              1.45,
+              -81.68
+            ],
+            "paume_sol": true,
+            "doigts_etendus": true
+          }
+        }
+      },
+      "regards_heros": {
+        "kame": {
+          "point": [
+            -79.15,
+            1.35,
+            -81.78
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.3,
+          "de": [
+            -74,
+            2.2,
+            -75
+          ],
+          "regard": [
+            -78.8,
+            1.3,
+            -78.6
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 4.1,
+          "de": [
+            -74.9,
+            1.9,
+            -80.2
+          ],
+          "regard": [
+            -78.5,
+            1.25,
+            -80
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 2,
+          "de": [
+            -80.6,
+            2.0,
+            -79.2
+          ],
+          "regard": [
+            -79.1,
+            1.35,
+            -81.4
+          ],
+          "champ": 38
+        }
+      ],
+      "inserts": {
+        "fourneau": {
+          "point": [
+            -79.1,
+            1.15,
+            -81.4
+          ],
+          "de": [
+            -80.6,
+            2.0,
+            -79.2
+          ],
+          "champ": 38
+        }
+      }
+    },
+    "forge_main_retirer": {
+      "duree": 1.6,
+      "actif": false,
+      "lieux": {
+        "monts_region": {
+          "actif": true
+        }
+      },
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "forge_main_au_feu"
+      ],
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 30,
+            "pose": "au_feu",
+            "contact": 1,
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.65,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 30,
+            "pose": "tendre",
+            "contact": 0,
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 30,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              -78.75,
+              -81.1
+            ],
+            "yaw": 176,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.2
+          }
+        ]
+      },
+      "poses": {
+        "tendre": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -25,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -50,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "au_feu": {
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            20,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts_heros": {
+        "kame": {
+          "Right": {
+            "point": [
+              -79.1,
+              1.45,
+              -81.68
+            ],
+            "paume_sol": true,
+            "doigts_etendus": true
+          }
+        }
+      },
+      "regards_heros": {
+        "kame": {
+          "acteur": "ngando",
+          "os": "Head"
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.6,
+          "de": [
+            -76.6,
+            1.6,
+            -80.4
+          ],
+          "regard": [
+            -78.75,
+            1.35,
+            -81.1
+          ],
+          "champ": 43
+        }
+      ],
+      "inserts": {
+        "fourneau": {
+          "point": [
+            -79.1,
+            1.15,
+            -81.4
+          ],
+          "de": [
+            -80.6,
+            2.0,
+            -79.2
+          ],
+          "champ": 38
+        }
+      }
     }
   },
   "distribution": {
