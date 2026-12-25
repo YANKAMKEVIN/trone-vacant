@@ -55,6 +55,8 @@ static func build(state: GameState, place_name: String, save: Dictionary,
 	m.hero = (data().get("heros", {}) as Dictionary).duplicate()
 	# Sika dans ses chapitres : sa plaque (`data/partie/heros.json`, « menu », renommage compris).
 	m.hero.merge(HeroNames.menu(state.party.chief, state.flags), true)
+	if state.party.chief == "kame" and CharacterAge.hero_is_adult("kame", state.flags):
+		m.hero["portrait"] = "res://data/ui/portraits/kame_adulte.tres"
 	if not bool(state.flags.get("objet.demi_cle_aube", false)):
 		m.hero["objet_histoire"] = ""
 	elif str(state.flags.get("ch11.etape", "")) == "cle":

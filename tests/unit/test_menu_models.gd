@@ -149,3 +149,14 @@ func test_the_relic_status_changes_language_without_changing_the_save() -> void:
 	assert_eq(str(english.hero.objet_histoire),"Key of the Dawn, worn by Alma")
 	assert_eq(state.flags,before)
 	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, portée par Alma")
+
+
+func test_kames_menu_portrait_grows_at_his_own_seven_year_leap() -> void:
+	var state:=_state()
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.portrait),"res://assets/ui/portraits/kame.webp")
+	state.flags["chapitre1.fini"]=true
+	var adult:=str(KingdomMenuModel.build(state,"",_save()).hero.portrait)
+	assert_eq(adult,"res://data/ui/portraits/kame_adulte.tres")
+	assert_true(ResourceLoader.exists(adult),"le portrait adulte est déjà livré")
+	state.flags.erase("chapitre1.fini")
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.portrait),"res://assets/ui/portraits/kame.webp")
