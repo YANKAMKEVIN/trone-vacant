@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-25._
 
+## Dernière passe vérifiée — 25/12
+
+Transmission physique des clés dans le prologue, approche orientée de Kamé, conservation selon les états du récit et discrétion du pendentif de Sika : **91 tests / 3 236 assertions**, prologue 2D complet réussi. Banc natif de 257 images relu ; parcours continu jusqu’au chapitre 2 et nouveau film complet en cours. CI générale **51700671206 verte sur 82f9fd96**, avant ce dernier lot. Détails et limites : [dossier QA](tech/qa-campagne-3d.md). **18/20 artistique non validé.** Les sections suivantes conservent l’historique des passes antérieures.
+
 ## QA de campagne 3D — `codex/kelenga-arrivee-tribut`, sans fusion (24/12)
 
 Reprise de main `535814e8`. Liste priorisée et lots par chapitre : [dossier QA de campagne](tech/qa-campagne-3d.md).
