@@ -12,7 +12,7 @@ TRIGGERS = {
     "camp": (C, "arrivee", ENTRY, {}), "table_carte": (C, "table_carte", [92, -101.4], {"rayon": 2.4}), "bakary": (C, "bakary", ENTRY, {}), "mariam_ratee": (C, "mariam_ratee", ENTRY, {}), "fin": (C, "fin", [92, -82], {"rayon": 5.0}), "ch13": (C, "ch13", [92, -90], {"rayon": 4.0}),
     "freres": (C13, "freres", ENTRY, {}), "conseil_arrivee": (C14, "conseil_arrivee", ENTRY, {}), "conseil": (C14, "conseil", [77, -70.4], {"rayon": 3.0}),
 }
-ACTORS = {"sekou_camp": (C13, "sekou", [90, -76.4], 180, {}), "koffi_camp": (C13, "koffi", [95.6, -80], 200, {}), "yao_camp": (C13, "yao", [88.4, -80.4], 160, {})}
+ACTORS = {"messager_fin": (C, "messager_fin", [90.6, -84.4], -149.7, {}), "sekou_camp": (C13, "sekou", [90, -76.4], -155.6, {}), "ela_retour": (C13, "ela_retour", [88.4, -74.7], -126.9, {}), "boue_retour": (C13, "boue_retour", [95.4, -75.1], 132.4, {}), "koffi_camp": (C13, "koffi", [95.6, -80], 200, {}), "yao_camp": (C13, "yao", [88.4, -80.4], 160, {})}
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
 CROWD = {
     "messager": ("messager", "messager", [119, 134.6], 30, "ch11.etape=rive_est & !recit.ch11_01_message"), "refugie": ("refugie", "berger_terres", [-117, -134.6], 210, "ch11.etape=rive_ouest & !recit.ch11_02_rumeur"),

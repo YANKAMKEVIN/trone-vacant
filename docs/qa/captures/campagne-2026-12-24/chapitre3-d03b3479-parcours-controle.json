@@ -1,0 +1,42 @@
+{
+  "source": {
+    "commit": "d03b3479ef7f2c648d67edddababc9fcc09790e4",
+    "code_donnees_figes": true,
+    "assets_partages": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch2-bbb807ee/chapitre2_region-save.json",
+    "sha256_sauvegarde": "d0262ba690d887a0becb794d49504bb3b29b29c2ad694dcec2126a3ba317f4d6"
+  },
+  "images": 14300,
+  "fps": 8,
+  "duree_video": 1787.5,
+  "reperes": 82,
+  "session_complete": true,
+  "controle_session": "réussi",
+  "enveloppe": "SAVE_CH3_VALID source_region ; jarre finie, ellipse adulte, équipe de Kamé conservée",
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "vues_relues": [
+    520,
+    650,
+    7690,
+    7700,
+    7710,
+    7790,
+    7870,
+    7882,
+    7950,
+    11400,
+    13710
+  ],
+  "revue": "vues ciblées de la jarre et de la leçon, puis Owona et Aya ; pas chaque seconde",
+  "film_sha256": "993c9bcf6b869bf164f9942c169c84ccc9fd0aa239e05a68297bc3bf8fb229a3",
+  "limites": [
+    "Le réveil de Sika a déjà été joué dans la sauvegarde exacte du chapitre 2 ; aucune réinitialisation.",
+    "Leçon d’Ahou encore déclenchée trop loin des élèves dans ce film.",
+    "Glyphes et jeu de la confrontation à l’autel à approfondir.",
+    "7 RIDs de texture retenus à la fermeture de cette session.",
+    "18/20 non validé."
+  ]
+}

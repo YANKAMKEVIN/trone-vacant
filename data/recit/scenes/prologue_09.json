@@ -44,7 +44,14 @@
     },
     {
       "pose": {
-        "ch1.etape": "montee"
+        "ch1.etape": "montee",
+        "region.monts": true
+      }
+    },
+    {
+      "pose": {
+        "heros": "kame",
+        "prologue.alma_jouee": false
       }
     },
     {

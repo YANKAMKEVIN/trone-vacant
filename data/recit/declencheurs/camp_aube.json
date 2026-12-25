@@ -68,5 +68,17 @@
       "auto": true
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "messager_fin",
+      "personnage": "messager",
+      "corps": "messager",
+      "position": [
+        -1.4,
+        2.1
+      ],
+      "orientation_deg": -149.7,
+      "pendant": "ch12_fin"
+    }
+  ]
 }

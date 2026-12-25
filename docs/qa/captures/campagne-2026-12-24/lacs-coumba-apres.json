@@ -1,0 +1,21 @@
+{
+  "audio": "Dummy",
+  "camera_sur": "coumba",
+  "compagnons": [
+    "ndeye",
+    "coumba"
+  ],
+  "controle_headless": false,
+  "equipe": [
+    "sika",
+    "ndeye",
+    "coumba"
+  ],
+  "etat_construit": true,
+  "evenement_recrutement_ajoute_au_banc": true,
+  "pause_photo": true,
+  "replique": "(Elle tâte la coque.) Elle est bonne. Je la ramène par les chenaux.",
+  "scene_source": "ch6_q_pirogue_trouvee",
+  "source": "fe39ad5a",
+  "essai_humain": false
+}

@@ -7,6 +7,10 @@
       "cinematique": true
     },
     {
+      "aller": "absence_issa",
+      "si": "ch5.issa=capitale"
+    },
+    {
       "aller": "retour_issa",
       "si": "ch5.issa=delivre"
     },
@@ -17,9 +21,27 @@
       "etiquette": "retour_issa"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "retrouvailles_issa"
+    },
+    {
       "dit": "assiatou",
-      "texte": "(Elle serre Issa si fort qu'il proteste.) Tu me l'as ramené. Tu me l'as ramené.",
-      "humeur": "tendresse"
+      "texte": "Tu me l’as ramené. Tu me l’as ramené.",
+      "humeur": "tendresse",
+      "plan": "gros_plan",
+      "interlocuteur": "kame"
+    },
+    {
+      "aller": "serment"
+    },
+    {
+      "etiquette": "absence_issa"
+    },
+    {
+      "dit": "assiatou",
+      "texte": "Les greniers sont ouverts. Mon petit-fils est toujours là-bas. Ne me demande pas d’oublier cela.",
+      "humeur": "tristesse",
+      "interlocuteur": "kame"
     },
     {
       "etiquette": "serment"
@@ -71,9 +93,29 @@
       "etiquette": "koffi"
     },
     {
+      "aller": "koffi_jure",
+      "si": "serment.hautes_savanes=jure"
+    },
+    {
+      "dit": "koffi",
+      "texte": "Le Grenier est à toi. Les Savanes, pas encore. Quand Essomba viendra, ce sera important.",
+      "humeur": "doute",
+      "interlocuteur": "kame"
+    },
+    {
+      "aller": "koffi_reponse"
+    },
+    {
+      "etiquette": "koffi_jure"
+    },
+    {
       "dit": "koffi",
       "texte": "Tu as gagné une province. Essomba en a six. Quand il viendra, souviens-toi que je t'avais prévenu.",
-      "humeur": "doute"
+      "humeur": "doute",
+      "interlocuteur": "kame"
+    },
+    {
+      "etiquette": "koffi_reponse"
     },
     {
       "dit": "kame",
@@ -96,6 +138,10 @@
       "duree": 2.5
     },
     {
+      "evenement": "vision3d",
+      "id": "lac_du_lien"
+    },
+    {
       "dit": "kame",
       "texte": "(Une fille marche sur l'eau d'un lac de brume. Elle se retourne. Elle a sa moitié de clé au cou, et elle l'appelle par un nom qu'il a oublié.)",
       "humeur": "surprise"
@@ -111,7 +157,7 @@
       }
     },
     {
-      "objectif": "La suite au chapitre 6"
+      "objectif": "Repose-toi au foyer de Kélenga"
     }
   ]
 }

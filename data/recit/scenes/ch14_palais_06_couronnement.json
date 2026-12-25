@@ -16,11 +16,15 @@
     },
     {
       "dit": "kame",
-      "texte": "(La couronne sur la tête, il cherche la main de sa sœur.) Je la porterai. Mais c'est toi qui me diras quand je la porte mal."
+      "texte": "(La couronne sur la tête, il cherche la main de sa sœur.) Je la porterai. Mais c'est toi qui me diras quand je la porte mal.",
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "sika",
-      "texte": "Tous les jours, s'il le faut."
+      "texte": "Tous les jours, s'il le faut.",
+      "humeur": "tendresse",
+      "geste": ""
     },
     {
       "aller": "sans_bakary",
@@ -69,7 +73,9 @@
     },
     {
       "dit": "kame",
-      "texte": "Les sièges de nos frères sont à côté du mien. Ils l'ont gagné."
+      "texte": "Les sièges de nos frères sont à côté du mien. Ils l'ont gagné.",
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "etiquette": "sans_freres"
@@ -80,14 +86,20 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul."
+      "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul.",
+      "plan": "rapproche",
+      "interlocuteur": "kame",
+      "humeur": "tendresse",
+      "geste": ""
     },
     {
       "etiquette": "sans_sekou"
     },
     {
       "dit": "sika",
-      "texte": "(Au balcon, la main dans celle de son frère, comme au gué.) Le trône n'est plus vacant."
+      "texte": "(Au balcon, la main dans celle de son frère, comme au gué.) Le trône n'est plus vacant.",
+      "humeur": "tendresse",
+      "geste": ""
     },
     {
       "evenement": "carton",

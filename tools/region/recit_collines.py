@@ -113,7 +113,7 @@ if __name__ == "__main__":
     scene("ch7_cage_bord", "(Vingt mètres de noir sous la cage.)", collines.PLACE, "Descendre au fond", [CX + 1, CZ + 5])
     write("data/regions/collines_recit.json", {
         "_doc": "Le chapitre 7 dans la région ([RegionStory]), écrit par tools/region/recit_collines.py ; mêmes champs que savanes_recit.json. La foudre captive (turquoise) dort tant que le gibet est debout ; les forges, elles, ne s'éteignent jamais. eau.cede : le gibet tombe. Valeurs [D].",
-        "region": collines.PLACE, "drapeau": "region.collines",
+        "region": collines.PLACE, "drapeau": "region.collines", "chapitre_max": 7,
         "arrivees": {"piste_scories": [[[0, 31], [0, 141]], [[0, -28.5], [0, 48]]],
                      "sombe": [[[6, 4.6], [10, 9]], [[0, -6], [0, -6], True], [[2.5, 4], [3, 10]], [[0, 17], [0, 36]], [[-17, -3], [-32, 2]], [[17, -3], [32, 2]], [[0, -17], [0, -25]]],
                      "mines_pente": [[[0, -29.5], [59, 3]], [[0, 29.5], [CX, CZ - 3]]],

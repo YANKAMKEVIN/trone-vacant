@@ -28,6 +28,8 @@
     "personnages/armes_combat.json"
   ],
   "cles_exclues": [
+    "paumes_ouvertes",
+    "os",
     "id",
     "si",
     "verbe",

@@ -11,6 +11,9 @@ global uniform vec4 perso_brouillard;          // rgb : couleur, a : densité
 global uniform vec4 perso_brouillard_hauteur;  // x : hauteur, y : densité en hauteur, z : 1 si actif
 
 uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable;
+// Une tenue alternative peut conserver le visage et les cheveux du corps original.
+uniform sampler2D tenue_origine : source_color, filter_linear_mipmap, repeat_enable;
+uniform float tete_origine_y = -10000.0;
 uniform sampler2D masque_peau : hint_default_black, filter_linear_mipmap, repeat_enable;
 uniform vec3 teinte_cible : source_color = vec3(0.36, 0.2, 0.13);
 uniform float correction : hint_range(0.0, 1.0) = 0.5;
@@ -106,6 +109,15 @@ void vertex() {
 	v_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+// Le choix de texture précède la fermeture des paupières pour conserver les visages vivants.
+vec3 tete_de_la_tenue(vec3 base, vec2 uv, vec2 dx, vec2 dy) {
+	if (tete_origine_y > -9999.0 && v_corps.y > tete_origine_y - 0.015) {
+		float head = smoothstep(tete_origine_y - 0.015, tete_origine_y + 0.015, v_corps.y);
+		return mix(base, textureGrad(tenue_origine, uv, dx, dy).rgb, head);
+	}
+	return base;
+}
+
 void fragment() {
 	vec2 lu = UV;
 	float trou = 0.0;
@@ -124,6 +136,7 @@ void fragment() {
 		vec2 pente_x = dFdx(UV);
 		vec2 pente_y = dFdy(UV);
 		base = textureGrad(albedo_texture, lu, pente_x, pente_y).rgb;
+		base = tete_de_la_tenue(base, lu, pente_x, pente_y);
 		masque = textureGrad(masque_peau, lu, pente_x, pente_y).rg;
 #ifndef CARTES
 		if (lid > 0.001) {
@@ -133,6 +146,7 @@ void fragment() {
 #endif
 	} else {
 		base = texture(albedo_texture, UV).rgb;
+		base = tete_de_la_tenue(base, UV, dFdx(UV), dFdy(UV));
 		masque = texture(masque_peau, UV).rg;
 	}
 	float peau = masque.r;

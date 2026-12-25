@@ -34,3 +34,33 @@ func test_late_panel_taps_do_not_skip_two_consecutive_external_events() -> void:
 	director.resume()
 	assert_true(director.host.state.flags.get("essai.termine", false))
 	assert_true(director.panel.visible)
+
+
+func test_visualized_narration_stays_in_history_and_does_not_skip_the_next_choice() -> void:
+	var director := await _director()
+	var text := "(Une fille marche sur l'eau.)"
+	director.catalog._scenes["essai_vision"] = StoryScene.from_data({
+		"id": "essai_vision", "etapes": [{"evenement": "essai_un"},
+			{"dit": "kame", "texte": text},
+			{"choix": [{"texte": "Rester"}, {"texte": "Partir"}]}]})
+	var shown: Array[String] = []
+	director.line_presented.connect(func(step: Dictionary) -> void: shown.append(StoryScene.kind_of(step)))
+	director.play("essai_vision")
+	director.resume_visualized()
+	assert_eq(director.runner.current_kind(), "choix")
+	assert_true(director.choices.visible)
+	assert_eq(shown, ["choix"] as Array[String], "pas de répétition du paragraphe après le film")
+	assert_eq(director.log.entries.back().texte, text, "le rêve reste relisible")
+	director.resume_visualized()
+	assert_eq(director.runner.current_kind(), "choix", "un signal tardif ne choisit pas à la place du joueur")
+
+
+func test_visualized_resume_keeps_an_actual_spoken_line() -> void:
+	var director := await _director()
+	director.catalog._scenes["essai_voix"] = StoryScene.from_data({
+		"id": "essai_voix", "etapes": [{"evenement": "essai_un"},
+			{"dit": "kame", "texte": "Je me souviens."}]})
+	director.play("essai_voix")
+	director.resume_visualized()
+	assert_eq(director.runner.current_kind(), "dit")
+	assert_true(director.panel.visible, "seule une didascalie déjà montrée peut être passée")

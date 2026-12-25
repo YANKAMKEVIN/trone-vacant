@@ -99,14 +99,14 @@
     {
       "id": "jugement_mere",
       "camps": {
-        "anciens": -5,
-        "jeunes": 20
+        "anciens": 0,
+        "jeunes": 5
       },
       "proches": {
         "koffi": -10,
-        "nafi": 5
+        "nafi": 0
       },
-      "phrase": "Mère Kadi a pardonné à celui qui a tué son fils."
+      "phrase": "Tu as confié Bouba au jugement de Kadi, sous le regard du village."
     },
     {
       "id": "massamba_vaincu",

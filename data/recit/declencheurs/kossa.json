@@ -204,7 +204,8 @@
         -1.6
       ],
       "orientation_deg": 160,
-      "si": "ch4.etape=rempart"
+      "si": "ch4.etape=rempart",
+      "combat": "soldats_kossa"
     },
     {
       "id": "soldat_2",
@@ -214,7 +215,8 @@
         0.6
       ],
       "orientation_deg": 160,
-      "si": "ch4.etape=rempart"
+      "si": "ch4.etape=rempart",
+      "combat": "soldats_kossa"
     },
     {
       "id": "enfant",

@@ -9,17 +9,20 @@
     {
       "dit": "nale",
       "texte": "Écoute-moi, Kamé. Ton père t'avait choisi. Toi. Demain, tout le royaume l'aurait su.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "nale",
       "texte": "Va vers les Monts Voilés. Là-bas, on t'apprendra ce qu'il n'a pas eu le temps de t'apprendre. Ne reviens pas avant d'être prêt.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "nale",
       "texte": "Et ta sœur… Quoi qu'il arrive, tu la protèges. Promets-le-moi.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -32,24 +35,47 @@
           "texte": "Prendre la main de Nalé.",
           "pose": {
             "prologue.main": "nale"
-          }
+          },
+          "aller": "main_nale"
         },
         {
           "texte": "Prendre la main d'Alma.",
           "pose": {
             "prologue.main": "alma"
-          }
+          },
+          "aller": "main_alma"
         }
       ]
     },
     {
-      "dit": "nale",
-      "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés.",
-      "humeur": "tendresse"
+      "etiquette": "main_nale"
     },
     {
-      "notification": "Demi-clé de l'Aube",
-      "ton": "progres"
+      "evenement": "jeu_scene",
+      "id": "kame_main_nale"
+    },
+    {
+      "aller": "suite_main"
+    },
+    {
+      "etiquette": "main_alma"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "kame_main_alma"
+    },
+    {
+      "etiquette": "suite_main"
+    },
+    {
+      "dit": "nale",
+      "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés.",
+      "humeur": "tendresse",
+      "geste": ""
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "cles_aube_transmission"
     },
     {
       "pose": {
@@ -57,7 +83,15 @@
       }
     },
     {
+      "notification": "Demi-clé de l'Aube",
+      "ton": "progres"
+    },
+    {
       "attendre": 2.0
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "nale_dernier_souffle"
     },
     {
       "dit": "fatou",

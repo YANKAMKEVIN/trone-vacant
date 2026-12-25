@@ -1,0 +1,134 @@
+{
+  "construit": true,
+  "feux": [
+    "fourneau"
+  ],
+  "flags": {
+    "aide.combat": true,
+    "allegeance.tidiane": 18.0,
+    "ch1.aveu": true,
+    "ch1.etape": "fin",
+    "ch1.tidiane": "sauve",
+    "ch2.charbon": 3,
+    "ch2.etape": "charbon",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre2",
+    "deblocage.assaut": true,
+    "deblocage.defendre": true,
+    "deblocage.feu": true,
+    "deblocage.lance": true,
+    "deblocage.objets": true,
+    "forge.allumee": true,
+    "prologue.fini": true,
+    "recit.reprise": {
+      "cinematique": false,
+      "index": 11,
+      "scene": "ch2_05_feu"
+    },
+    "region.monts": true,
+    "secret.roi_01": true,
+    "trace.misericorde": true
+  },
+  "images": 665,
+  "panorama_final_secondes": 2,
+  "panorama_initial_secondes": 3,
+  "repliques": [
+    {
+      "image": 81,
+      "temps": 0.0416666666666667,
+      "texte": "Pose-le là. Et recule."
+    },
+    {
+      "image": 191,
+      "temps": 4.625,
+      "texte": "Sept ans. Et il reprend comme s'il m'attendait."
+    },
+    {
+      "image": 276,
+      "temps": 8.16666666666669,
+      "texte": "Mets ta main au-dessus. Plus près."
+    },
+    {
+      "image": 362,
+      "temps": 11.75,
+      "texte": "Il ne me brûle pas."
+    },
+    {
+      "image": 448,
+      "temps": 15.3333333333333,
+      "texte": "Non. Il te reconnaît."
+    },
+    {
+      "image": 533,
+      "temps": 18.875,
+      "texte": "Montre-moi. Les mannequins ne se plaindront pas."
+    }
+  ],
+  "terminee": false,
+  "source": "f2034a09 + Forge, contenu du commit associé",
+  "profil_isole": true,
+  "fenetre_minimisee_des_creation": true,
+  "cadence": 24,
+  "duree_video": 27.708333333333332,
+  "audio": "Dummy",
+  "piste_audio": false,
+  "reference_video": "sediment://file_00000000a1c091f4891ea6cde0882be2",
+  "regression": {
+    "scripts": 31,
+    "tests": 208,
+    "assertions": 5103,
+    "sources_stables": true,
+    "ok": true
+  },
+  "rejeux_sequentiels": {
+    "sources_stables": true,
+    "resultats": [
+      {
+        "source": "f2034a09 + Forge finale",
+        "dimension": "3d",
+        "parcours": "chapitre2_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 43.05,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "f2034a09 + Forge finale",
+        "dimension": "2d",
+        "parcours": "chapitre2",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 12.14,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ]
+  },
+  "import_sans_erreur": true,
+  "generateurs_coherents": true,
+  "limites": [
+    "Banc construit : panoramas de comparaison hors caméra normale, puis vraie scène du feu.",
+    "Arrêt avant le combat des mannequins ; la scène entière n’est pas déclarée terminée dans ce banc.",
+    "Les premières images montrent la mise en place de la fixture.",
+    "La pose de la main de Kamé n’est pas encore interprétée ; prochain lot.",
+    "Fumée peu lisible de jour ; gueule du fourneau encore plane.",
+    "Premier banc écarté : son conducteur avait désactivé le traitement de l’attente du récit."
+  ]
+}

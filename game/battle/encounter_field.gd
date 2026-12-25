@@ -212,6 +212,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	var seed_ := 1 + int(bot_defeats.get(String(g["rencontre"]), 0)) if autoplay else randi()
 	battle_scene = BattleScene.create(String(g["rencontre"]), seed_, opening,
 		autoplay, 4.0 if autoplay else 1.0, place.state.party, chapter())
+	if place.story != null and place.story.cast != null:
+		place.story.cast.suspend_for_battle(g, battle_scene.battle)
 	if autoplay and not battle_scene.battle.moments.training:
 		battle_scene.bot_defense = bot_defense
 	battle_scene.own_world = false
@@ -226,6 +228,8 @@ func engage(g: Dictionary, opening: String) -> void:
 	battle_scene.stage.camera_override = g["camera"]
 	battle_scene.finished.connect(_on_finished.bind(g), CONNECT_ONE_SHOT)
 	add_child(battle_scene)
+	if place.life != null:
+		place.life.choose(Vector2(place.player.global_position.x, place.player.global_position.z))
 	var entry: Dictionary = BattleSettings.presentation().get("entree", {})
 	for c in battle_scene.battle.side_of(Combatant.ENEMY):
 		battle_scene.stage.flare(c.uid)
@@ -247,6 +251,8 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		# Mode histoire : pas de retour à la sauvegarde, la main revient sur place (comme une
 		# fuite) et un combat du récit se relance ([StoryBattle]).
 		if not BattleDifficulty.resumes_after(results):
+			if place.story != null and place.story.cast != null:
+				place.story.cast.restore_after_battle()
 			resolved.emit(String(g["id"]), outcome)
 			on_defeat.call()
 			return
@@ -265,6 +271,9 @@ func _on_finished(results: Dictionary, g: Dictionary) -> void:
 		var flag := flag_of(String(g["id"]))
 		place.state.flags[flag] = true
 		place.flag_set.emit(flag)
+	# Les présences conditionnelles doivent lire le drapeau de victoire avant la reprise du récit.
+	if place.story != null and place.story.cast != null:
+		place.story.cast.restore_after_battle()
 	resolved.emit(String(g["id"]), outcome)
 
 
@@ -280,6 +289,8 @@ func chapter() -> int:
 ## Drapeaux du bilan : issue du combat, alliés tombés, ennemis rendus (lus par les scènes).
 static func record(flags: Dictionary, id: String, results: Dictionary) -> void:
 	flags["issue." + id] = String(results.get("resultat", ""))
+	if bool(results.get("entrainement_arrete", false)):
+		flags["entrainement_arrete." + id] = true
 	for who: String in results.get("tombes", []):
 		flags["tombe.%s.%s" % [id, who]] = true
 	if not (results.get("rendus", []) as Array).is_empty():

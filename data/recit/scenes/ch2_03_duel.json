@@ -11,6 +11,10 @@
       "texte": "Le vent te pousse. Laisse-le faire, et frappe quand il te ramène."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "ramata_vent_cretes"
+    },
+    {
       "cinematique": false
     },
     {

@@ -8,6 +8,47 @@
       "texte": "Tu te souviens de ta mère, toi ? Même un peu ?"
     },
     {
+      "aller": "souvenir_nale",
+      "si": "prologue.main=nale"
+    },
+    {
+      "aller": "souvenir_alma",
+      "si": "prologue.main=alma"
+    },
+    {
+      "dit": "kame",
+      "texte": "Oui. Surtout sa voix.",
+      "humeur": "tristesse",
+      "geste": ""
+    },
+    {
+      "aller": "tidiane"
+    },
+    {
+      "etiquette": "souvenir_nale"
+    },
+    {
+      "dit": "kame",
+      "texte": "Sa main. C'est ça qui me revient : sa main dans la mienne.",
+      "humeur": "tristesse",
+      "geste": ""
+    },
+    {
+      "aller": "tidiane"
+    },
+    {
+      "etiquette": "souvenir_alma"
+    },
+    {
+      "dit": "kame",
+      "texte": "Sa voix. Elle me demandait de protéger Alma. Et moi, je serrais la main de ma sœur.",
+      "humeur": "tristesse",
+      "geste": ""
+    },
+    {
+      "etiquette": "tidiane"
+    },
+    {
       "dit": "tidiane",
       "texte": "Moi, rien. Sékou dit qu'on m'a trouvé devant la porte. Comme toi, en somme."
     },

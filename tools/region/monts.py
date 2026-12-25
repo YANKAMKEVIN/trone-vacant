@@ -120,7 +120,7 @@ def relief():
 FINDS = [("sentier", 31, 109, 25), ("detour", -19, 88, "baume"), ("place", -25.6, 20, 20), ("cour", 52, 5.4, 25), ("foret", -70, 19, "baume"), ("lisiere", -66, 91, 40), ("ravine", -118, -9, 35), ("cercle", 11.4, -70, 30), ("ravine_o", -110, -90, "tonique"),
          ("ravine_e", -52, -101, 40), ("descente", -127, -58, "remede"), ("cretes", 70, -89, 45), ("sommet", 95, -113, 60), ("passe", 81, 64, "baume"), ("camp", 118, 117, 50), ("retour", 60, 105, 35), ("pont", 10, -78, 40)]
 LUEURS = {"moments": {"matin": .4, "jour": .1, "soir": .85, "nuit": 1.0}, "couleur": "ffa04c", "maisons": ["refuge", "etage_0", "etage_1", "maison_0", "maison_1", "maison_2", "maison_forge", "maison_cretes", "maison_armes"],
-          "taches": [[0, -.5, 7, "ffa04c"], [0, 42, 6, "ffa04c"], [0, -62, 9, "30d0c4"], [-80, -80, 9, "ff6a24"], [87, -112, 6, "30d0c4"], [34, -20, 6, "30d0c4"], [109, 117, 6, "ff8a40"], [-60, 91, 5, "30d0c4"]]}
+          "taches": [[0, -.5, 7, "ffa04c"], [0, 42, 6, "ffa04c"], [0, -62, 9, "30d0c4", .015], [-80, -80, 9, "ff6a24"], [87, -112, 6, "30d0c4"], [34, -20, 6, "30d0c4"], [109, 117, 6, "ff8a40"], [-60, 91, 5, "30d0c4"]]}
 # Lumière [D] : l'or rasant sur la mer de nuages ; la nuit, une lune froide et les fenêtres de l'École.
 LUMIERE = {
     "matin": {"ciel_energie": .85, "energie": 1.75, "elevation": 12, "azimut": 108, "soleil": "#FFD2A0", "ambiance": "#7E8CAC", "brouillard": {"densite": .0042, "couleur": "#D4CCD0"}, "contraste": 1.08, "brume_altitude": 7, "brume_basse": .2,
@@ -147,6 +147,7 @@ def main():
         pieces.append(atelier.piece(f"lampe_place_{i}", "torchere", x, z, .6, 70 * i))
     ground_ = h > 6
     sows, blocs = atelier.scatter(decor.semis(ground_ & (FOREST > .5), ground_ & (FOREST < .3)), kind, np.where(ground_, slope, 9), solid, 8, False)
+    decor.clear_pass_camera(sows, blocs)
     s = Soil(SIZE)
     for width, pts in ROUTES.values():
         s.track([tuple(p[:2]) for p in curve(pts)[::4]], width * 1.15)
@@ -174,6 +175,7 @@ def main():
         "herbes": {"pied": "35401f", "pointe": "a8985a", "verte": "6a7a3a"},
         "props": [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [4.6, 0, 20.4], "yaw_deg": 0, "height": .5, "collider": "box"}],
         "trouvailles": atelier.finds(FINDS), "batisses": pieces, "semis_region": sows, "blocs": blocs, "hangings": [], "lueurs": LUEURS, "zones": [], "torches": [],
+        "feux_recit": decor.story_fires(),
     }
     atelier.write(f"data/lieux/{PLACE}.json", place, 1)
     walk = lambda name, back=False: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(ROUTES[name][1])[::14]][::-1 if back else 1]

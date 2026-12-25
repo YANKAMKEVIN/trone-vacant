@@ -1,0 +1,81 @@
+{
+  "construit": true,
+  "arret_avant_duel": true,
+  "fenetre_minimisee_des_creation": true,
+  "audio_driver": "Dummy",
+  "audio_ecoute": false,
+  "telephone": false,
+  "note_18_validee": false,
+  "tests": {
+    "scripts": 54,
+    "tests": 400,
+    "assertions": 12453,
+    "controle": {
+      "sources_stables": true,
+      "resultats": [
+        {
+          "nom": "import",
+          "code": 0,
+          "ok": true,
+          "secondes": 9.49
+        },
+        {
+          "nom": "3d-chapitre3_region",
+          "code": 0,
+          "ok": true,
+          "secondes": 43.88
+        },
+        {
+          "nom": "2d-chapitre3",
+          "code": 0,
+          "ok": true,
+          "secondes": 8.03
+        },
+        {
+          "nom": "regression",
+          "code": 0,
+          "ok": true,
+          "secondes": 100.1
+        }
+      ]
+    }
+  },
+  "branches": {
+    "cachee": {
+      "video": "/private/tmp/qa-owona-cachee-final-v7.mp4",
+      "source_ref": "sediment://file_0000000086e891f49c74717af1b552a8",
+      "sha256": "3c65623a1e85adbd3dea2a4e7503ba9403bd8e48d3cb5280bbb6de692f221c9d",
+      "images": 1126,
+      "secondes": 46.916667,
+      "fps": 24,
+      "pistes_audio": 0,
+      "arret_avant_duel": true,
+      "bonus_ndeye": 0,
+      "revue_survol_fps": 0.2,
+      "installation_banc_images": 8,
+      "retention_signalee_journal": false,
+      "sha256_journal": "8d7d84e9514f2eed95aea98e060cb47807b4d539c1cbd506855e1c69db79531a"
+    },
+    "montree": {
+      "video": "/private/tmp/qa-owona-montree-final-v7.mp4",
+      "source_ref": "sediment://file_000000004ac491f48b4a94c47bd135c8",
+      "sha256": "d37b4d479c231fb12e812a84eafcf8e83b634ae78a87daf5dcc425420766021a",
+      "images": 1130,
+      "secondes": 47.083333,
+      "fps": 24,
+      "pistes_audio": 0,
+      "arret_avant_duel": true,
+      "bonus_ndeye": 4,
+      "revue_survol_fps": 0.2,
+      "installation_banc_images": 8,
+      "retention_signalee_journal": false,
+      "sha256_journal": "c329f1506c701ea510fc54cfd0197f5056af937155ad96a234a1fe87d8c7318a"
+    }
+  },
+  "code_donnees": {
+    "data/recit/interpretation_3d.json": "f0cb973201c6a33b125c1f0fa1782321ce0cf397681054a06fddfd567bd486cd",
+    "data/recit/scenes/ch3_06_autel.json": "95a216c2364bce38b744dffe05486004a677760aaeb5f162831e811e42b49ab7",
+    "game/story/scene_performance.gd": "239f2c5ae57c61afdb807c99241e401f53279e3f573e1f14bb974034036c0c80",
+    "game/story/performance_hero_path.gd": "a33c0afdfe79ceed9c53b6f358bd8721ee280e88605494c755bef8960d76f847"
+  }
+}

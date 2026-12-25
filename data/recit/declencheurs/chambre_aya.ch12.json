@@ -13,5 +13,28 @@
       "arrivee": true
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "aya_pardon",
+      "personnage": "mere_aya",
+      "corps": "mere_aya",
+      "position": [
+        0.2,
+        -0.8
+      ],
+      "orientation_deg": -155.0,
+      "pendant": "ch12_aya_02_chambre"
+    },
+    {
+      "id": "alma_pardon",
+      "personnage": "sika",
+      "corps": "alma_adulte",
+      "position": [
+        0.9,
+        0.7
+      ],
+      "orientation_deg": 25.0,
+      "pendant": "ch12_aya_02_chambre"
+    }
+  ]
 }

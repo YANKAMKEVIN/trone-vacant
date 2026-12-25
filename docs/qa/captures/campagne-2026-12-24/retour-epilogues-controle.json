@@ -1,0 +1,194 @@
+{
+  "source_retour": "de3d925b",
+  "source_epilogues": "ee3d337e",
+  "essai_humain": false,
+  "audio": "Dummy",
+  "regressions": {
+    "scripts": 10,
+    "tests": 63,
+    "assertions": 518,
+    "ok": true
+  },
+  "retour": {
+    "actifs": [
+      "kame",
+      "sika",
+      "tidiane_guerrier",
+      "nafi"
+    ],
+    "audio": "Dummy",
+    "equipe_inchangee": true,
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "sekou",
+        "dit": "sekou",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-00-sekou.png"
+      },
+      {
+        "camera_sur": "ela",
+        "dit": "ela",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-01-ela.png"
+      },
+      {
+        "camera_sur": "boue",
+        "dit": "boue",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-02-boue.png"
+      },
+      {
+        "camera_sur": "sekou",
+        "dit": "sekou",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-03-sekou.png"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-04-kame.png"
+      },
+      {
+        "camera_sur": "sika",
+        "dit": "sika",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-05-sika.png"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-06-kame.png"
+      },
+      {
+        "camera_sur": "sekou",
+        "dit": "sekou",
+        "image": "res://build/qa-campagne/sekou-retour/sekou-apres-07-sekou.png"
+      }
+    ],
+    "reserve": [
+      "abena",
+      "ekwalla",
+      "ndeye",
+      "coumba",
+      "yande",
+      "awa"
+    ]
+  },
+  "epilogues": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "sekou",
+        "dit": "sekou",
+        "image": "res://build/qa-campagne/epilogues-visages/salle_du_trone-sekou.png",
+        "lieu": "salle_du_trone"
+      },
+      {
+        "camera_sur": "sekou",
+        "dit": "sekou",
+        "image": "res://build/qa-campagne/epilogues-visages/grande_cour-sekou.png",
+        "lieu": "grande_cour"
+      },
+      {
+        "camera_sur": "sekou",
+        "dit": "sekou",
+        "image": "res://build/qa-campagne/epilogues-visages/capitale_region-sekou.png",
+        "lieu": "capitale_region"
+      }
+    ]
+  },
+  "rejeux": {
+    "source": "ee3d337ec12e41fb18c3f4de8bd79c1ae0f42f58",
+    "parcours_demandes": [
+      "chapitre13_region",
+      "chapitre14_palais_region",
+      "chapitre14_palais_couronnement",
+      "chapitre14_palais_exil"
+    ],
+    "resultats": [
+      {
+        "source": "ee3d337ec12e41fb18c3f4de8bd79c1ae0f42f58",
+        "dimension": "3d",
+        "parcours": "chapitre13_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 30.67,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "ee3d337ec12e41fb18c3f4de8bd79c1ae0f42f58",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 21.38,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "ee3d337ec12e41fb18c3f4de8bd79c1ae0f42f58",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_couronnement",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 14.42,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "ee3d337ec12e41fb18c3f4de8bd79c1ae0f42f58",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_exil",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 13.37,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ],
+    "ok": true,
+    "enchainement_sans_reinitialisation": false,
+    "revue_visuelle": "a_faire",
+    "son_ecoute": false,
+    "essai_humain": false,
+    "note_artistique": null
+  },
+  "limites": [
+    "Répliques extraites sur états construits pour les prises rapprochées.",
+    "Les gestes de lettre, bâton et main sur épaule restent principalement textuels.",
+    "Les films complets source 3a58e51a précèdent ces deux correctifs.",
+    "Pas de note artistique 18/20, écoute sonore ni validation téléphone."
+  ]
+}

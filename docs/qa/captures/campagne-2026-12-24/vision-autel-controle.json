@@ -1,0 +1,66 @@
+{
+  "arret_apres_revelation": true,
+  "construit": true,
+  "flags": {
+    "ch3.cour_traversee": true,
+    "ch3.etape": "fouille",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre3",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.voie.vision": true,
+    "fragment.2": true,
+    "heros": "sika",
+    "prologue.fini": true,
+    "recit.ch3_01_reve": true,
+    "recit.ch3_02_cle": true,
+    "recit.reprise": {
+      "cinematique": true,
+      "index": 5,
+      "scene": "ch3_06_autel"
+    },
+    "recit.tableau3d": {
+      "prise": "autel_vision",
+      "scene": "ch3_06_autel"
+    },
+    "region.source": true
+  },
+  "images": 452,
+  "lignes": [
+    {
+      "image": 9,
+      "texte": "(L'autel. Un soldat tourne l'angle du dortoir. Il n'y a plus nulle part où aller.)"
+    },
+    {
+      "image": 363,
+      "texte": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)"
+    }
+  ],
+  "positions": {
+    "sika": "(-42.4, 26.02, -47.0)"
+  },
+  "fps": 24,
+  "duree_video": 18.833333333333332,
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "pilote_audio": "Dummy",
+  "fenetre": "minimisée dès la création",
+  "revue": "survol 0–18,83 s à 0,25 image/s et captures natives ciblées",
+  "source_ref": "sediment://file_000000003f9092439cb3b07313e2ad5f",
+  "film_sha256": "4b92545a0d0626c7746c92d1cfe3ec798bc8cc55e68629d6b35bbf90188cb9b9",
+  "regression": {
+    "scripts": 43,
+    "tests": 302,
+    "assertions": 8434,
+    "sources_stables": true,
+    "chapitre3_3d_secondes": 40.17,
+    "chapitre3_2d_secondes": 8.25
+  },
+  "limites": [
+    "État construit, huit premières images d’installation du banc ; arrêt sur la réplique des glyphes, avant le choix et le duel.",
+    "La présence de Ndèye et la poursuite d’Owona restent à corriger dans le lot suivant.",
+    "18/20 non validé."
+  ]
+}

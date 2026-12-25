@@ -39,6 +39,8 @@ func _init(c: Combatant, airy_: bool = false) -> void:
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if portrait.texture != null:
 			row.add_child(portrait)
+		else:
+			portrait.free()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(col)
 	else:

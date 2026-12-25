@@ -68,16 +68,16 @@ StoryDirector). Tout vit dans les drapeaux : aucune version de sauvegarde.
 gauche avec leur cran ; à droite le chef, la jauge des cinq crans, ce qu'on voit dans le monde,
 le cran de chaque camp, le serment (ou le refus cité) et « Ce qui a compté » dans l'ordre.
 Tests : `test_province_allegiance` (tableau des parcours du dossier : histoire seule 17,5 refusée,
-une quête 25,5 à 29,5 jurée, potière et mère 34,5, tout avec Issa ≈ 85, promesse trahie −7,5 refus
-froid ; Koffi de −35 à +22 ; Nafi ; chaque phrase), `test_oaths_screen` (ouverture, jauge, ordre,
+une quête 25,5 à 29,5 jurée, potière et mère 29,5, tout avec Issa autour de 80, promesse trahie
+−7,5 refus froid ; Koffi de −35 à +22 ; Nafi ; chaque phrase), `test_oaths_screen` (ouverture, jauge, ordre,
 aucun chiffre), `tools/check_data_allegeance.py` (actes et indices du récit connus).
 
 ### Valeurs par défaut [D] du lot 2
 
 Phrases de « Ce qui a compté » hors des trois du dossier ; refus froid (« Tu nous as fait une
-promesse, prince. Garde tes serments. ») après une promesse trahie ou sous zéro ; Nafi +5 au
-jugement de la mère ; « Massamba remis au village » sans effet chiffré ; une moyenne entre deux
-entiers prend le cran du dessous ; Méfiante au féminin (la province) ; textes de l'écran.
+promesse, prince. Garde tes serments. ») après une promesse trahie ou sous zéro ; jugement de
+la mère révisé : Anciens 0, Jeunes +5, Koffi −10, Nafi 0 ; « Massamba remis au village » sans
+effet chiffré ; une moyenne entre deux entiers prend le cran du dessous ; Méfiante au féminin (la province) ; textes de l'écran.
 
 ## Lot 3 : les combats et Nafi
 

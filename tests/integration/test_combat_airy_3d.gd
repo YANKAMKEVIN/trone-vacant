@@ -2,6 +2,18 @@ extends GutTest
 ## La scène réelle conserve ses parcours et laisse les bords accueillir l'information.
 
 
+func test_fresh_commands_stay_inside_the_viewport_without_a_manual_layout_pass() -> void:
+	var scene := BattleScene.create("essai_gardes", 3, "avantage", false, 60.0)
+	add_child_autofree(scene)
+	assert_true(await wait_until(func() -> bool: return scene.hud.actions.visible, 10.0))
+	await wait_process_frames(8)
+	var bounds := Rect2(Vector2.ZERO, scene.hud.size)
+	assert_true(bounds.encloses(scene.hud.actions.get_global_rect()),
+		"le premier menu doit tenir sans appel correcteur du test à _layout")
+	for button: Button in scene.hud.actions.command_buttons() + [scene.hud.actions._defend]:
+		if button.is_visible_in_tree(): assert_true(bounds.encloses(button.get_global_rect()))
+
+
 func test_real_hud_keeps_side_portraits_clear_of_team_and_commands() -> void:
 	var scene := BattleScene.create("essai_gardes", 3, "avantage", false, 60.0)
 	add_child_autofree(scene)
@@ -70,3 +82,10 @@ func test_four_allies_clear_commands_and_both_lists_at_standard_and_wide_sizes()
 					if label.visible:
 						assert_true(card.get_global_rect().encloses(label.get_global_rect()), label.text)
 			assert_true(Rect2(Vector2.ZERO, hud.size).encloses(visible_menu), mode)
+			if mode != "commandes":
+				var back := hud._back.get_global_rect()
+				assert_gt(back.position.x, hud.size.x * 0.75, "retour près des choix à droite")
+				assert_true(Rect2(Vector2.ZERO, hud.size).encloses(back))
+				assert_false(back.intersects(visible_menu), "ligne de retour distincte de la liste")
+				for card: TeamCard in hud._cards.values():
+					assert_false(back.intersects(card.get_global_rect()))

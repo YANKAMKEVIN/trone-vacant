@@ -1,0 +1,23 @@
+{
+  "_doc": "Revue 3D ciblée, état construit juste avant la scène des jardins. Le combat et la fuite restent réellement joués.",
+  "place": "jardins_fleuve",
+  "position": [
+    0,
+    0,
+    10
+  ],
+  "yaw": 0.0,
+  "flags": {
+    "eclairage": "nuit",
+    "prologue.en_cours": true,
+    "prologue.main": "alma",
+    "recit.prologue_01": true,
+    "recit.prologue_02": true,
+    "recit.prologue_03": true,
+    "recit.prologue_04": true,
+    "recit.prologue_05": true,
+    "recit.prologue_06": true,
+    "recit.prologue_07": true,
+    "prologue.couloir_traverse": true
+  }
+}

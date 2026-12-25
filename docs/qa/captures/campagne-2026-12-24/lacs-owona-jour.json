@@ -1,0 +1,16 @@
+{
+  "acteur": "sika",
+  "audio": "Dummy",
+  "controle_headless": false,
+  "ennemis": [
+    "owona_lacs",
+    "archer_sommet",
+    "archer_sommet"
+  ],
+  "etat_construit": true,
+  "owona_narratif_visible": false,
+  "pause_photo": true,
+  "variante": "jour",
+  "source": "b3da9829",
+  "essai_humain": false
+}

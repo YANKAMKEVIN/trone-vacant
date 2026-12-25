@@ -114,6 +114,7 @@
     {
       "pose": {
         "heros": "kame",
+        "region.fleuve": true,
         "ch9.etape": "piste"
       }
     },

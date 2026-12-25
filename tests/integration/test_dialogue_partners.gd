@@ -43,3 +43,16 @@ func test_a_speaker_is_never_their_own_explicit_partner() -> void:
 	staging._on_started("essai")
 	staging._on_line({"dit": "ndoumbe", "texte": "Va.", "interlocuteur": "ndoumbe"})
 	assert_eq(str(staging._last_other.get("ndoumbe", "")), "kame")
+
+
+func test_a_reply_follows_the_latest_person_who_addressed_the_speaker() -> void:
+	var place := await _throne()
+	var staging := place.story.staging
+	staging._on_started("conversation_a_trois")
+	staging._on_line({"dit": "ndoumbe", "texte": "Écoute.", "interlocuteur": "kame"})
+	staging._on_line({"dit": "essomba", "texte": "Et moi ?", "interlocuteur": "kame"})
+	staging._on_line({"dit": "kame", "texte": "Je t'écoute."})
+	assert_eq(str(staging._last_other.get("kame", "")), "essomba",
+		"au retour du chapitre 5, Kamé doit répondre à Koffi après Assiatou")
+	var pose: DialoguePose = staging.bodies.kame.pose
+	assert_almost_eq(pose.look_target, staging._face("essomba"), Vector3.ONE * 0.02)

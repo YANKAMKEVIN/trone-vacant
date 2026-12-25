@@ -12,13 +12,19 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-ROUTES = ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
+REGION_ROUTES = ("chapitre5_puits", "chapitre5_cristal", "chapitre5_epilogue", "chapitre5_region", "chapitre5_region_vent", "chapitre5_kelenga",
+                 "chapitre5_conseil", "chapitre5_retour", "chapitre5_reliques", "chapitre5_grenier", "chapitre5_assiatou",
+                 "chapitre5_epreuve", "chapitre5_massamba")
+THREE_D_ROUTES = REGION_ROUTES + ("prologue_fuite", "chapitre1_entree", "chapitre1_foret", "chapitre1_refuge", "chapitre1_saut")
+ROUTES = THREE_D_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
           "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
-ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script")
+ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script", "CADRAGE_NOIR")
 
 
 def command(root: Path, dimension: str, route: str, control: bool, out: Path,
             env: dict[str, str], fps: int = 60) -> list[str]:
+    if dimension == "2d" and route in THREE_D_ROUTES:
+        raise RuntimeError("Ce parcours de revue est réservé à la 3D")
     engine = shutil.which(env.get("GODOT", "godot"))
     if engine is None:
         raise RuntimeError("Godot introuvable")
@@ -46,9 +52,9 @@ def source(root: Path) -> str:
 
 
 def run(root: Path, dimension: str, route: str, control: bool = False,
-        timeout: int = 900, env: dict[str, str] | None = None, fps: int = 60) -> dict:
+        timeout: int = 900, env: dict[str, str] | None = None, fps: int = 60, output: Path | None = None) -> dict:
     environment = dict(os.environ if env is None else env)
-    folder = root / "build/audit_reference" / ("controle" if control else "natif") / dimension / route
+    folder = output if output is not None else root / "build/audit_reference" / ("controle" if control else "natif") / dimension / route
     # Vérifier le garde-fou avant d'effacer une éventuelle preuve précédente.
     args = command(root, dimension, route, control, folder, environment, fps)
     folder.mkdir(parents=True, exist_ok=True)

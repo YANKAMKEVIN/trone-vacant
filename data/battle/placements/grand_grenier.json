@@ -13,7 +13,10 @@
         "yaw_deg": 0.0,
         "camera": {
           "recul": 6.0,
-          "hauteur": 3.6
+          "hauteur": 3.6,
+          "remplissage": {
+            "energy": 1.8
+          }
         }
       },
       "si": "ch5.etape=grenier & ch5.choix=justice"
@@ -30,7 +33,10 @@
         "yaw_deg": 0.0,
         "camera": {
           "recul": 6.0,
-          "hauteur": 3.6
+          "hauteur": 3.6,
+          "remplissage": {
+            "energy": 1.8
+          }
         }
       },
       "sur_demande": true

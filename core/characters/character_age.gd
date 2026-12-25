@@ -1,6 +1,6 @@
 class_name CharacterAge
 extends RefCounted
-## L'âge à l'écran des jumeaux : enfants de 12 ans au prologue, au chapitre 1 (Kamé) et au
+## L’âge des figures déclarées, dont les jumeaux : enfants de 12 ans au prologue, au chapitre 1 (Kamé) et au
 ## chapitre 3 (Sika) ; adultes de 19 ans après le saut de sept ans de chacun, jusqu'à la fin.
 ## Logique pure, sans écran : rend l'identifiant de figure à montrer (`data/personnages/ages.json`).
 ## Le jeu ([CharacterModel], [Locomotion]) garde l'enfant tant que le modèle adulte manque.
@@ -41,6 +41,7 @@ static func figure_of(figure: String, flags: Dictionary = HeroNames.flags) -> St
 
 ## Figure d'enfant portée par le héros jouable [param hero] ("" si aucune ne grandit).
 static func figure_of_hero(hero: String) -> String:
+	if hero.is_empty(): return ""
 	var figures: Dictionary = data().get("figures", {})
 	for figure: String in figures:
 		if String((figures[figure] as Dictionary).get("heros", "")) == hero:

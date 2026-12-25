@@ -1,0 +1,17 @@
+{
+  "_doc": "État construit au matin dans le Refuge, avant le don de la lance. Position issue du vrai voyage après le foyer ; ne valide ni la montée ni la nuit précédente. La leçon suivante de cour est marquée vue uniquement pour arrêter la capture après le don ; cette capture ne prouve aucun combat.",
+  "place": "refuge_maitres",
+  "position": [
+    1.8,
+    0,
+    2.2
+  ],
+  "yaw": 0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "ch1.etape": "lance",
+    "recit.ch1_02_foyer": true,
+    "recit.ch1_03_cour": true
+  }
+}

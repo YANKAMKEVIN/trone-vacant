@@ -5,7 +5,9 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(Une lance brisée, plantée dans la roche. Le récit gravé à côté dit le jour où Ndoumbé l'a brisée lui-même pour ne pas achever un chef vaincu.)"
+      "texte": "Le fer est là, à côté du fût rompu. La gravure dit que Ndoumbé a brisé sa lance pour ne pas achever le chef vaincu.",
+      "plan": "insert",
+      "objet": "lance_brisee"
     },
     {
       "pose": {

@@ -12,11 +12,17 @@
     },
     {
       "dit": "kame",
-      "texte": "(La couronne est posée sur le trône ; il ne s'y assied pas encore.) On a gagné. Personne ici ne dira le contraire.", "plan": "insert", "objet": "trone"
+      "texte": "(La couronne est posée sur le trône ; il ne s'y assied pas encore.) On a gagné. Personne ici ne dira le contraire.",
+      "plan": "insert",
+      "objet": "trone",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "sika",
-      "texte": "(Elle pose l'arme de {nom:fin.etre_cher} sur un siège du conseil.) Cette place reste à {nom:fin.etre_cher}."
+      "texte": "(Elle pose l'arme de {nom:fin.etre_cher} sur un siège du conseil.) Cette place reste à {nom:fin.etre_cher}.",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "aller": "sans_sekou",
@@ -24,18 +30,26 @@
     },
     {
       "dit": "sekou",
-      "texte": "(Il regarde le siège vide.) Ton père en a laissé des places vides, lui aussi. Il ne les regardait jamais. Toi, regarde-les."
+      "texte": "(Il regarde le siège vide.) Ton père en a laissé des places vides, lui aussi. Il ne les regardait jamais. Toi, regarde-les.",
+      "plan": "rapproche",
+      "interlocuteur": "kame",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "kame",
-      "texte": "Tous les jours."
+      "texte": "Tous les jours.",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "etiquette": "sans_sekou"
     },
     {
       "dit": "sika",
-      "texte": "(Elle prend la main de son frère.) Assieds-toi. Je reste à côté."
+      "texte": "(Elle prend la main de son frère.) Assieds-toi. Je reste à côté.",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "evenement": "carton",

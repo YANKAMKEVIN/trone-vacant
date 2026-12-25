@@ -3,7 +3,7 @@
 Le chapitre 2 du dossier 01 (« Les Monts Voilés », v1 validé par Kevin le 9 décembre,
 https://claude.ai/artifact/LBZaN85WNVMKkcsubyV57Y) se joue de bout en bout, sur le modèle du
 chapitre 1 : **lot 1 « mécanique »** en volumes neutres (ce document) ; les lieux peints et les
-personnages en 3D viendront d'un autre fil. Départ direct : `--depart=chapitre2` (Kamé à 17 ans,
+personnages en 3D viendront d'un autre fil. Départ direct : `--depart=chapitre2` (Kamé à 19 ans,
 niveau 7, drapeaux du chapitre 1 posés). Le chapitre 1 y mène tout seul : après le carton « Sept
 ans plus tard. », Kamé redescend le Sentier des brumes au matin. Le bot :
 `tools/bot.sh chapitre2 --depart=chapitre2` (en CI, environ 20 s ; Kamé y passe du niveau 7 au 12).

@@ -9,19 +9,24 @@
     },
     {
       "dit": "etonde",
-      "texte": "Modou tient les Vannes, en amont. S'il apprenait par un autre que je t'avais nourri, il ouvrait en pleine crue. Les îles, les enfants, tout."
+      "texte": "Modou tient les Vannes, en amont. S'il apprenait par un autre que je t'avais nourri, il ouvrait en pleine crue. Les îles, les enfants, tout.",
+      "plan": "rapproche"
     },
     {
       "dit": "etonde",
-      "texte": "Alors je suis montée le lui dire moi-même. Il a répondu :"
+      "texte": "Alors je suis montée le lui dire moi-même. Il a répondu :",
+      "plan": "rapproche"
     },
     {
       "dit": "modou",
-      "texte": "Tu as bien fait. Si tu avais attendu, j'aurais ouvert."
+      "texte": "Tu as bien fait. Si tu avais attendu, j'aurais ouvert.",
+      "cible_visuelle": "etonde",
+      "plan": "rapproche"
     },
     {
       "dit": "etonde",
-      "texte": "J'avais deux cents enfants sur les îles et un seul prince à ma table. J'ai compté. Que les ancêtres me pardonnent d'avoir su compter."
+      "texte": "J'avais deux cents enfants sur les îles et un seul prince à ma table. J'ai compté. Que les ancêtres me pardonnent d'avoir su compter.",
+      "plan": "rapproche"
     },
     {
       "cinematique": true
@@ -52,11 +57,13 @@
     },
     {
       "dit": "ndjock",
-      "texte": "Il faut passer le péage. Mes sauniers ont du sel : on paie, on entre par la maison de Yao, déguisés en marchands. Personne ne meurt."
+      "texte": "Il faut passer le péage. Mes sauniers ont du sel : on paie, on entre par la maison de Yao, déguisés en marchands. Personne ne meurt.",
+      "plan": "rapproche"
     },
     {
       "dit": "pecheur",
-      "texte": "Et la chaîne reste ? Les pêcheurs ont des pirogues. On attaque la tour par l'eau et on la fait tomber, ce soir."
+      "texte": "Et la chaîne reste ? Les pêcheurs ont des pirogues. On attaque la tour par l'eau et on la fait tomber, ce soir.",
+      "plan": "rapproche"
     },
     {
       "choix": [
@@ -88,7 +95,8 @@
     },
     {
       "dit": "pecheur",
-      "texte": "Le fleuve est à nous ce soir. Demain, on verra."
+      "texte": "Le fleuve est à nous ce soir. Demain, on verra.",
+      "plan": "rapproche"
     },
     {
       "aller": "suite"
@@ -108,7 +116,8 @@
     },
     {
       "dit": "ndjock",
-      "texte": "Tu as payé avec notre sel. On s'en souviendra, dans un sens ou dans l'autre."
+      "texte": "Tu as payé avec notre sel. On s'en souviendra, dans un sens ou dans l'autre.",
+      "plan": "rapproche"
     },
     {
       "etiquette": "suite"

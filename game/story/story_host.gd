@@ -58,6 +58,11 @@ func flag_set(_flag: String) -> void:
 	pass
 
 
+## Une entrée ou un départ dans l’équipe prend effet sans changer de lieu.
+func party_changed() -> void:
+	pass
+
+
 ## Ouverture filmée de la scène [param _scene_id] ([SceneOpening]) ; [param _then] est appelé à la fin.
 ## Faux : rien à filmer, la scène commence.
 func play_opening(_scene_id: String, _then: Callable) -> bool:

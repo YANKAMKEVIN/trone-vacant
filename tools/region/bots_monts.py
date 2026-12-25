@@ -34,14 +34,14 @@ if __name__ == "__main__":
             leg(CLIMB), OLD["chapitre1"]["etapes"][1], leg([[35, 13]]),
             leg([[14, 17], stop(0, 20, 2)] + upto(WOOD, -110, 13) + [[-111.8, 4]]), leg(HOME, [], [0]),
             leg([[0, -56], stop(0, -61, 2), [2.4, -65], stop(4.2, -68.2, 2)], ["veine", "inscription"]), leg(HOME),
-            leg([[-36, 19.6]] + upto(after(WOOD, -44, 24), -100, 32) + [[-103, 27.6]]), {**leg([[27, -15.4]]), "attendre_voyage": False}]})
+            leg([[-36, 19.6]] + upto(after(WOOD, -44, 24), -100, 32) + [[-103, 27.6]]), leg([[27, -15.4]]), {**leg([]), "attendre_voyage": False}]})
     write("data/bot/chapitre2_region.json", {
         "_doc": "Écrit par tools/region/bots_monts.py : le chapitre 2 dans la région, du retour au départ des Monts.",
         "expect_flags": OLD["chapitre2"]["expect_flags"], "timeout_s": 3000.0, "etapes": [
             leg(via(via(CLIMB, 14, 104), -10, 81)),
             leg([stop(35.6, 13, 2), [22, 15], stop(0, 20, 3), [14, 15], [32, 12.4], [44, 9]] + walk("cretes")[:-1] + [[85, -105]]),
             leg(HOME),
-            leg(walk("forge")[-4:] + [[-84, -78], [-97, -87], stop(-105, -93, 2), [-97, -87], [-84, -78], [-74, -86], [-63, -97], stop(-57.2, -103.2, 2), [-63, -97], [-74, -86]] + walk("forge", True)[:8] + walk("ravine_s") + [stop(-51.3, -34.8, 2)] + walk("ravine_s", True)
+            leg(walk("forge")[-4:] + [stop(-79.2, -77.6, 1), [-84, -78], [-97, -87], stop(-105, -93, 2), [-97, -87], [-84, -78], [-74, -86], [-63, -97], stop(-57.2, -103.2, 2), [-63, -97], [-74, -86]] + walk("forge", True)[:8] + walk("ravine_s") + [stop(-51.3, -34.8, 2)] + walk("ravine_s", True)
                 + after(walk("forge"), -44, -46)[1:-1] + [[-78, -75.6]], ["charbon_1", "charbon_2", "charbon_3", "ngando_feu"]),
             leg([stop(0, -51.4, 1)] + walk("cercle", True)[1:] + [[8, 14], stop(0, 21, 3), [5, 17], stop(8, 13.6, 3), [0, 12], stop(-8.2, 14, 6), [-6, 9], stop(-3.8, 4.6, 3)], ["ela_veille", "tidiane_1", "tidiane_2", "tidiane_3", "sekou_veille"], [0]),
             leg(after(via(via(walk("passe"), 86, 66), 98, 91), 60, 28)[:-4] + [[105.6, 104]], [], [0]),

@@ -15,6 +15,12 @@
       "texte": "La faim d'une province pèse moins que la paix d'un royaume. Tu es trop jeune pour le comprendre."
     },
     {
+      "dit": "massamba",
+      "texte": "Le vent de vos puits fait tourner mes armes. Voilà ce que vaut une province bien tenue.",
+      "humeur": "fierte",
+      "interlocuteur": "kame"
+    },
+    {
       "dit": "kame",
       "texte": "Mon père l'avait compris. C'est pour ça qu'il n'a pas brûlé les greniers."
     },
@@ -31,8 +37,12 @@
       "acte": "massamba_vaincu"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "massamba_defaite"
+    },
+    {
       "dit": "massamba",
-      "texte": "(À genoux, dans le vent.) Alors ? Tu fais ce que ferait ton frère, ou ce que ferait ton père ?"
+      "texte": "Alors ? Tu fais ce que ferait ton frère, ou ce que ferait ton père ?"
     },
     {
       "choix": [

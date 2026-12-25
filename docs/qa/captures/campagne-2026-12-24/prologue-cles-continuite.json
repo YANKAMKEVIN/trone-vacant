@@ -1,0 +1,77 @@
+{
+  "source_parcours": "83780189",
+  "continuite": {
+    "terminee": true,
+    "sans_reinitialisation": true,
+    "phases": [
+      "prologue",
+      "chapitre1_region",
+      "chapitre2_region"
+    ],
+    "secondes_simulees": 3714.45000001968,
+    "flags_fin": {
+      "objet.demi_cle_aube": true,
+      "chapitre1.fini": true,
+      "chapitre2.fini": true
+    },
+    "audio": "Dummy",
+    "controle_headless": true,
+    "validation_checksum_sauvegarde": "enveloppe relue par SaveEnvelope.unwrap : valide"
+  },
+  "film": {
+    "source": "83780189",
+    "images": 4448,
+    "cadence": 8,
+    "duree_secondes": 556,
+    "difference_images_session": 3,
+    "audio": false,
+    "progression_reussie": true,
+    "revue_secondes": [
+      345,
+      347,
+      349,
+      350.5,
+      351,
+      351.5,
+      352,
+      353,
+      354,
+      358,
+      362
+    ],
+    "revue_integrale_image_par_image": false,
+    "validation_checksum_sauvegarde": true
+  },
+  "lot_combat_menu": {
+    "source": "7ec2f32d",
+    "scripts": 23,
+    "tests": 136,
+    "assertions": 3698,
+    "erreurs_script": false,
+    "ancien_releve_110_tests": "invalide pour le menu, script ignoré pour indentation ; corrigé puis rejoué",
+    "traduction_anglaise_verifiee": true
+  },
+  "ci": {
+    "id": 51700671206,
+    "source": "82f9fd96",
+    "statut": "success",
+    "scripts": 485,
+    "tests": 3019,
+    "assertions": 248270,
+    "avertissements": 6,
+    "orphelins_gut": 2,
+    "avertissements_fermeture_objets": 1220,
+    "avertissements_fermeture_ressources": 30
+  },
+  "essai_humain": false,
+  "son_ecoute": false,
+  "telephone": false,
+  "note_artistique": null,
+  "traductions_globales": {
+    "textes": 5011,
+    "langues": [
+      "en"
+    ],
+    "completes": true
+  }
+}

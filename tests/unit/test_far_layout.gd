@@ -30,6 +30,32 @@ func test_relief_is_the_same_every_time() -> void:
 		FarLayout.ring_profile(_far("ecole_monts"), region.anneaux[1]))
 
 
+func test_folded_mountains_keep_the_ridge_and_stay_outside_the_playable_ground() -> void:
+	var far := _far("sentier_brumes")
+	var scenery := FarScenery.new()
+	add_child_autofree(scenery)
+	for ring: Dictionary in region.anneaux:
+		if float(ring.get("plis", 0.0)) <= 0.0: continue
+		var profile := FarLayout.ring_profile(far, ring)
+		var ridge := scenery._folded_ridge(ring, profile, Color("283446"), -62.0)
+		var vertices: PackedVector3Array = ridge.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var outside := true
+		var finite := true
+		var nearest := INF
+		var farthest := 0.0
+		for p in vertices:
+			var radius := Vector2(p.x, p.z).length()
+			outside = outside and radius > float(far.rayon_lieu)
+			finite = finite and p.is_finite()
+			nearest = minf(nearest, radius)
+			farthest = maxf(farthest, radius)
+		assert_true(outside, "le relief ne peut pas recouvrir le sentier")
+		assert_true(finite)
+		assert_gt(farthest - nearest, 5.0, "les flancs ont une profondeur réelle")
+		assert_eq(vertices[0], profile[0], "le sommet conserve son repère régional")
+		assert_eq(ridge.mesh.get_surface_count(), 1, "un seul dessin par crête")
+
+
 func test_region_and_place_coordinates_are_inverse() -> void:
 	var far := _far("sentier_brumes")
 	far.cap = 0.7
@@ -118,6 +144,9 @@ func test_cloud_sea_closes_every_view_below_the_horizon() -> void:
 		assert_lt(sea_y, -20.0, "%s : la mer est sous le lieu" % id)
 		for ring: Dictionary in region.anneaux:
 			assert_lt(FarLayout.ring_radius(far, ring), float(region.mer_nuages.rayon), "%s, %s" % [id, ring.id])
+			assert_lt(FarLayout.ring_radius(far, ring), float(region.mer_nuages.rayon)
+				* (1.0 - float(region.mer_nuages.get("fondu_bord", 0.0))),
+				"les pieds du relief restent couverts par la partie opaque : " + id)
 
 
 ## Chapitre 2 : de la Passe basse, l'École petite dans la brume au nord ; à la Forge du sommet, on
@@ -141,3 +170,42 @@ func test_painted_panorama_is_complete() -> void:
 	assert_eq(paths.size(), FarScenery.PANORAMA_PARTS.size())
 	for path: String in paths:
 		assert_true(ResourceLoader.exists(path), path)
+
+
+func test_layered_pines_have_depth_without_exceeding_the_distant_forest_budget() -> void:
+	var ring: Dictionary = region.anneaux[0]
+	for id in PLACES:
+		var far := _far(id)
+		var scenery := FarScenery.new()
+		scenery.far = far
+		add_child_autofree(scenery)
+		var mesh := scenery._ring_mesh(ring)
+		var vertices: PackedVector3Array = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		assert_eq(mesh.mesh.get_surface_count(), 1, "un dessin pour tout l'anneau : " + id)
+		assert_lt(vertices.size() / 3, 35000, "budget de la forêt lointaine : " + id)
+		var start := FarLayout.ring_profile(far, ring).size() * 12
+		var normal := (vertices[start] - vertices[start + 1]).cross(vertices[start + 2] - vertices[start + 1])
+		assert_gt(absf(normal.dot(vertices[start + 5] - vertices[start + 1])), 0.01,
+			"les branches ne sont plus un panneau plat : " + id)
+		var finite := true
+		var outside := true
+		for point in vertices:
+			finite = finite and point.is_finite()
+			outside = outside and Vector2(point.x, point.z).length() > float(far.rayon_lieu)
+		assert_true(finite)
+		assert_true(outside, "les couronnes ne recouvrent jamais le terrain jouable : " + id)
+
+
+func test_the_forest_edge_is_irregular_repeatable_and_keeps_its_safety_margin() -> void:
+	var far := _far("foret_brumes")
+	var ring: Dictionary = region.anneaux[0]
+	var profile := FarLayout.ring_profile(far, ring)
+	assert_eq(profile, FarLayout.ring_profile(far, ring), "la lisière ne change pas à chaque chargement")
+	var closest := INF
+	var farthest := 0.0
+	for point in profile:
+		var radius := Vector2(point.x, point.z).length()
+		closest = minf(closest, radius)
+		farthest = maxf(farthest, radius)
+	assert_gt(farthest - closest, 5.0, "la forêt ne forme plus un cercle parfait")
+	assert_gt(closest, float(far.rayon_lieu) + 25.0, "marge conservée devant la lisière")

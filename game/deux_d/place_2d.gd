@@ -125,6 +125,8 @@ func _ready() -> void:
 	Weather2D.attach(self)
 	coach = CoachLayer2D.attach_2d(self)
 	story.scene_finished.connect(func(_id: String) -> void: refresh_cast())
+	story.scene_started.connect(func(_id: String) -> void: refresh_cast())
+	story.line_presented.connect(func(_step: Dictionary) -> void: refresh_cast())
 	scenes = SceneCamera2D.attach(self)
 
 
@@ -253,13 +255,17 @@ func _add_member(id: String, who: String, data: Dictionary) -> void:
 	figure.position = layout.to_px(Vector2(float(at[0]), float(at[1])))
 	figure.facing = Figure2D.yaw_name(deg_to_rad(float(data.get("orientation_deg", 0.0))))
 	world.add_child(figure)
-	cast.append({"si": str(data.get("si", "")), "figure": figure, "id": id, "suit": bool(data.get("suit", false))})
+	cast.append({"si": str(data.get("si", "")), "pendant": str(data.get("pendant", "")),
+		"figure": figure, "id": id, "suit": bool(data.get("suit", false))})
 
 
 ## Montre les personnages dont la condition tient.
 func refresh_cast() -> void:
+	var scene_id := story.runner.scene.id if story.runner != null else ""
 	for member in cast:
-		(member.figure as Figure2D).visible = StoryScene.holds(str(member.si), state.flags)
+		var during := str(member.get("pendant", ""))
+		(member.figure as Figure2D).visible = StoryScene.holds(str(member.si), state.flags) \
+			and (during.is_empty() or during == scene_id)
 
 
 ## Vrai si un personnage montré se tient sous [param on_screen] (rectangle de l'écran).

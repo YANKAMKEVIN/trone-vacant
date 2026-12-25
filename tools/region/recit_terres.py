@@ -86,7 +86,7 @@ if __name__ == "__main__":
     pose(terres.PLACE, "recit_terres", "chapitre 10", TRIGGERS, {}, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("corniche_1", "corniche", "tour_1"), folk_if={"garde_": GUARDS})
     write("data/regions/terres_recit.json", {
         "_doc": "Le chapitre 10 dans la région ([RegionStory]), écrit par tools/region/recit_terres.py ; mêmes champs que savanes_recit.json. Les feux des rois dorment jusqu'à la tour de Ngambi ; rallumée, la lumière court de crête en crête. Valeurs [D].",
-        "region": terres.PLACE, "drapeau": "region.terres",
+        "region": terres.PLACE, "drapeau": "region.terres", "chapitre_max": 10,
         "arrivees": {"sentier_falaises": [[[0, 29.4], [0, 141]]], "mbehla": [[[0, 19.4], [0, 20], True], [[0, 8], [0, 12]], [[-13.6, .4], [-9.8, -1.4]], [[0, 6], [0, 13], True]],
                      "vallee": [[[0, 23], [102, 33]]], "bergeries": [[[0, 18.4], [113.4, -16]]], "falaises_aigles": [[[0, 29.4], [87, -52]]], "pierre_serment": [[[0, 19.4], [13, -79.8]], [[0, 4], [0, -75], True]],
                      "cretes_feux": [[[0, 29.4], [-34, 4], True]], "fort_col": [[[0, 24.6], [-117, -26]]], "tour_feu_signal": [[[0, 9], [-70, -95.6]]]},

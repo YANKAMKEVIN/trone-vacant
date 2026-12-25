@@ -115,8 +115,9 @@
         -5.0,
         2.0
       ],
-      "orientation_deg": -110,
-      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.koffi=rejoint"
+      "orientation_deg": -144.5,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.koffi=rejoint",
+      "pendant": "ch14_palais_06_couronnement"
     },
     {
       "id": "yao_couronnement",
@@ -125,18 +126,20 @@
         5.0,
         2.0
       ],
-      "orientation_deg": 110,
-      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.yao=rejoint"
+      "orientation_deg": 144.5,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.yao=rejoint",
+      "pendant": "ch14_palais_06_couronnement"
     },
     {
       "id": "sekou_couronnement",
       "personnage": "sekou",
       "position": [
-        -1.8,
-        6.0
+        2,
+        6
       ],
-      "orientation_deg": -160,
-      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.sekou=revenu"
+      "orientation_deg": 146.3,
+      "si": "ch14.palais=epilogue & fin.issue=couronnement & ch13.sekou=revenu",
+      "pendant": "ch14_palais_06_couronnement"
     }
   ]
 }

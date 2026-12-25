@@ -8,11 +8,13 @@
     },
     {
       "dit": "messager",
-      "texte": "(Hors d'haleine.) Ekondo a fermé ses portes à l'aube. Le roi sait que vous êtes deux, et que vous êtes ensemble."
+      "texte": "(Hors d'haleine.) Ekondo a fermé ses portes à l'aube. Le roi sait que vous êtes deux, et que vous êtes ensemble.",
+      "plan": "rapproche"
     },
     {
       "dit": "messager",
-      "texte": "Il rappelle toutes ses unités. Les garnisons des provinces marchent déjà vers la capitale."
+      "texte": "Il rappelle toutes ses unités. Les garnisons des provinces marchent déjà vers la capitale.",
+      "plan": "rapproche"
     },
     {
       "dit": "sika",

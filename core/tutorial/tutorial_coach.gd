@@ -11,6 +11,7 @@ extends RefCounted
 
 const DATA_PATH: String = "res://data/tutoriel/aides.json"
 const FLAG_PREFIX: String = "aide."
+const READ_PREFIX: String = "aide.lecture."
 const ANCHORS: Array[String] = ["joystick", "camera", "action", "menu", "sceau"]
 const GESTURES: Array[String] = ["glisser_haut", "glisser_loin", "glisser_cote", "toucher", "aucun"]
 const LEARNED_BY: Array[String] = ["marche", "course", "camera", "action", "menu", "cache", "serments",
@@ -138,6 +139,10 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 		if not enabled or not _eligible(shown, context, str(shown.get("acquis", "")) != "vu"):
 			return _end(false)
 		_shown_for += delta
+		# Une courte exploration entre deux scènes ne doit pas recommencer toute l'aide
+		# de sauvegarde. Conserver seulement le temps réellement visible, même après voyage.
+		if str(shown.get("acquis", "")) == "vu":
+			flags[READ_PREFIX + current] = _shown_for
 		if _shown_for >= float(shown.get("duree", tuning.duree)):
 			if str(shown.get("acquis", "")) == "vu":
 				_learn(current)
@@ -157,7 +162,7 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 			continue
 		if float(_eligible_for[id]) >= float(h.get("delai", 0.0)):
 			current = id
-			_shown_for = 0.0
+			_shown_for = float(flags.get(READ_PREFIX + id, 0.0)) if str(h.get("acquis", "")) == "vu" else 0.0
 			_times_shown[id] = int(_times_shown.get(id, 0)) + 1
 			return {"montre": id}
 	return {}
@@ -213,6 +218,7 @@ func _learn_done() -> Array[String]:
 
 func _learn(id: String) -> void:
 	flags[FLAG_PREFIX + id] = true
+	flags.erase(READ_PREFIX + id)
 
 
 func _end(learned: bool) -> Dictionary:

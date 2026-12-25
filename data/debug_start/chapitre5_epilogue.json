@@ -1,0 +1,95 @@
+{
+  "_doc": "État construit pour revoir la défaite jouée de Massamba et les retrouvailles avec Issa, sans rejouer le combat. Reprise au crochet de jeu de la scène réelle. Ne prouve pas la victoire ni le raccord depuis le début du chapitre.",
+  "place": "toit_tour",
+  "position": [
+    0,
+    0,
+    9
+  ],
+  "yaw": 0.0,
+  "moment": "nuit",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "heros": "kame",
+    "ch5.etape": "toit",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "region.savanes": true,
+    "cinematique.carton": "chapitre5",
+    "ch5.pas": 10,
+    "recit.ch5_01_col": true,
+    "recit.ch5_02_convoi": true,
+    "recit.ch5_02_assiatou": true,
+    "recit.ch5_02_koffi": true,
+    "recit.ch5_03_feu": true,
+    "recit.ch5_03_matin": true,
+    "province.hautes_savanes": true,
+    "serments.ouverts": true,
+    "nafi.compagne": true,
+    "deblocage.vent": true,
+    "secret.savanes_inscription": true,
+    "recit.ch5_06_epreuve": true,
+    "recit.ch5_05_camp": true,
+    "ch5.deserteurs": "pris",
+    "quete.potiere": "finie",
+    "ch5.choix": "mere",
+    "ch5.issa": "delivre",
+    "recit.ch5_07_conseil": true,
+    "recit.ch5_08_nuit": true,
+    "recit.ch5_10_tour": true,
+    "quete.puits": "finie",
+    "allegeance.hautes_savanes.anciens": 35,
+    "allegeance.hautes_savanes.jeunes": 35,
+    "combat.massamba": true,
+    "issue.massamba": "victoire",
+    "acte.hautes_savanes.massamba_vaincu": 1,
+    "recit.reprise": {
+      "scene": "ch5_11_massamba",
+      "index": 8,
+      "cinematique": false
+    }
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "ela",
+      "nafi"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 10830
+      },
+      "tidiane_guerrier": {
+        "xp": 10830
+      },
+      "ela": {
+        "xp": 10830
+      },
+      "boue": {
+        "xp": 10830
+      },
+      "nafi": {
+        "xp": 10830
+      }
+    },
+    "sac": {
+      "baume": 8
+    },
+    "cauris": 0
+  }
+}

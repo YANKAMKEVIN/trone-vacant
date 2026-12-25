@@ -1,0 +1,63 @@
+{
+  "_doc": "État construit pour contrôler les portraits de l’échange avec Assiatou, après le convoi. Ne remplace pas le parcours initial.",
+  "place": "savanes_region",
+  "position": [
+    5.4,
+    0,
+    -8
+  ],
+  "yaw": 0.0,
+  "moment": "matin",
+  "flags": {
+    "prologue.fini": true,
+    "chapitre1.fini": true,
+    "chapitre2.fini": true,
+    "chapitre3.fini": true,
+    "chapitre4.fini": true,
+    "heros": "kame",
+    "ch5.etape": "kelenga",
+    "deblocage.lance": true,
+    "deblocage.sabre": true,
+    "deblocage.masse": true,
+    "deblocage.changer": true,
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "deblocage.feu": true,
+    "deblocage.maitrise": true,
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "region.savanes": true,
+    "ch5.pas": 2,
+    "recit.ch5_01_col": true,
+    "recit.ch5_02_convoi": true,
+    "cinematique.carton": true
+  },
+  "party": {
+    "actifs": [
+      "kame",
+      "tidiane_guerrier",
+      "ela",
+      "boue"
+    ],
+    "membres": {
+      "kame": {
+        "arme": "lance",
+        "posture": "assaut",
+        "xp": 10830
+      },
+      "tidiane_guerrier": {
+        "xp": 10830
+      },
+      "ela": {
+        "xp": 10830
+      },
+      "boue": {
+        "xp": 10830
+      }
+    },
+    "sac": {
+      "baume": 8
+    },
+    "cauris": 0
+  }
+}

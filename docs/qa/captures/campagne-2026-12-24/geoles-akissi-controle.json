@@ -1,0 +1,176 @@
+{
+  "source_geoles": "7784cb2f",
+  "source_akissi": "64ef29f7",
+  "audio": "Dummy",
+  "essai_humain": false,
+  "geoles": {
+    "etat_construit": true,
+    "film_secondes": 41.3333333333,
+    "vues_relues_secondes": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40
+    ],
+    "combat_entier": false,
+    "rejeu_donnees_controle": {
+      "audio": "Dummy",
+      "axe": false,
+      "essai_humain": false,
+      "etat_construit": true,
+      "groupe": "geoles",
+      "prises": [
+        {
+          "camera": "Vector3(-3.8047366, 1.526, 4.5906377)",
+          "cible": "kame",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-tour-kame.png",
+          "plan": "tour"
+        },
+        {
+          "camera": "Vector3(-5.0119653, 1.526, 2.6899412)",
+          "cible": "sika",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-tour-sika.png",
+          "plan": "tour"
+        },
+        {
+          "camera": "Vector3(-6.042837, 1.526, 0.89824665)",
+          "cible": "awa",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-tour-awa.png",
+          "plan": "tour"
+        },
+        {
+          "camera": "Vector3(-6.9894857, 1.526, -0.78517175)",
+          "cible": "nafi",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-tour-nafi.png",
+          "plan": "tour"
+        },
+        {
+          "acteur": "geolier",
+          "camera": "Vector3(-3.960994, 1.67, 6.7407207)",
+          "cible": "kame",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-contact-geolier-kame.png",
+          "plan": "contact"
+        },
+        {
+          "acteur": "geolier",
+          "camera": "Vector3(-5.8330426, 1.686, 4.9006243)",
+          "cible": "sika",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-contact-geolier-sika.png",
+          "plan": "contact"
+        },
+        {
+          "acteur": "geolier",
+          "camera": "Vector3(-7.3465834, 1.702, 3.1351533)",
+          "cible": "awa",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-contact-geolier-awa.png",
+          "plan": "contact"
+        },
+        {
+          "acteur": "geolier",
+          "camera": "Vector3(-8.8494, 1.734, 1.5772793)",
+          "cible": "nafi",
+          "image": "res://build/qa-campagne/geoles-matieres/geoles-apres-contact-geolier-nafi.png",
+          "plan": "contact"
+        }
+      ]
+    },
+    "regressions": {
+      "tests": 21,
+      "assertions": 68,
+      "ok": true
+    },
+    "cuisson_exr_octets": 71798
+  },
+  "akissi": {
+    "etat_construit": true,
+    "comparaison_ancienne_pose_injectee_uniquement_dans_banc": true,
+    "distance_ancienne_alma_metres": 0.44721362,
+    "assertions_apres": 10,
+    "film_secondes": 84.5833333333,
+    "vues_relues_secondes": [
+      0,
+      12,
+      24,
+      36,
+      48,
+      60,
+      72,
+      84
+    ]
+  },
+  "rejeux_3d": {
+    "source": "64ef29f72d34d3feedc21613ddd65135f18f392b",
+    "parcours_demandes": [
+      "chapitre12_capitale",
+      "chapitre13_region"
+    ],
+    "resultats": [
+      {
+        "source": "64ef29f72d34d3feedc21613ddd65135f18f392b",
+        "dimension": "3d",
+        "parcours": "chapitre12_capitale",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 20.05,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "64ef29f72d34d3feedc21613ddd65135f18f392b",
+        "dimension": "3d",
+        "parcours": "chapitre13_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 18.28,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ],
+    "ok": true,
+    "enchainement_sans_reinitialisation": false,
+    "revue_visuelle": "a_faire",
+    "son_ecoute": false,
+    "essai_humain": false,
+    "note_artistique": null
+  },
+  "rejeux_2d": [
+    {
+      "source": "64ef29f72d34d3feedc21613ddd65135f18f392b",
+      "route": "chapitre12",
+      "code": 0,
+      "ok": true,
+      "secondes_reelles": 7.7,
+      "audio": "Dummy",
+      "controle_headless": true,
+      "essai_humain": false
+    },
+    {
+      "source": "64ef29f72d34d3feedc21613ddd65135f18f392b",
+      "route": "chapitre13",
+      "code": 0,
+      "ok": true,
+      "secondes_reelles": 6.56,
+      "audio": "Dummy",
+      "controle_headless": true,
+      "essai_humain": false
+    }
+  ]
+}

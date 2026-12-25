@@ -75,7 +75,7 @@ static func linked(d: BattleDirector, plan: Dictionary, actor: String, partner: 
 				await close(d, uid, targets[0] if not targets.is_empty() else actor, gesture)
 
 
-static func wait_return(d: BattleDirector, uid: String) -> void:
+static func wait_return(d: BattleDirector, uid: String, hold_camera: bool = false) -> void:
 	if d.stage is BattleStage2D:
 		await SpearDuel2D.wait_return(d, uid)
 		return
@@ -84,8 +84,8 @@ static func wait_return(d: BattleDirector, uid: String) -> void:
 		return
 	var tw := f.get_meta("retour_combat") as Tween if f.has_meta("retour_combat") else null
 	if tw != null and tw.is_running():
-		# Le retrait doit rester visible : le gros plan du contact ne cadre plus le héros.
-		if not AdultSpearDuel3D.hold_defense_camera(d, uid): d.cam.back()
+		# Le plan de défense couvre le retour ; un gros plan offensif reprend le plan large.
+		if not hold_camera and not AdultSpearDuel3D.hold_defense_camera(d, uid): d.cam.back()
 		await tw.finished
 	var sk := BattleEquipment.skeleton_of(f)
 	var feet := sk.get_node_or_null("AppuisCombat") as BattleFootwork if sk != null else null

@@ -23,6 +23,18 @@
       ],
       "orientation_deg": 0,
       "si": "ch8.etape=bakary"
+    },
+    {
+      "id": "brulee_yande",
+      "personnage": "yande",
+      "corps": "yande",
+      "position": [
+        3,
+        9
+      ],
+      "orientation_deg": -100,
+      "si": "ch8.etape=bakary",
+      "pendant": "ch8_12_bakary"
     }
   ]
 }

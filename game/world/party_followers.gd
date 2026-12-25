@@ -18,6 +18,7 @@ var place: Place
 var _turn: float = 9.0
 var _run_from: float = 2.3
 var _max_speed: float = trail.max_speed
+var _speaker_id: String = ""
 
 ## Foulées mesurées par modèle et par clip (m par seconde de clip) : mesurées une fois.
 static var _natural: Dictionary = {}
@@ -27,7 +28,7 @@ static var _natural: Dictionary = {}
 static func attach(target: Place) -> PartyFollowers:
 	var ids := companions(target.state.party, BattleCatalog.shared().fighters,
 		FollowTrail.load_default().max_followers)
-	if ids.is_empty():
+	if ids.is_empty() and target.state.party.reserve.is_empty():
 		return null
 	var node := PartyFollowers.new()
 	node.name = "Compagnons"
@@ -51,6 +52,72 @@ static func companions(party: PartyState, fighters: Dictionary, limit: int) -> A
 		if figure != "" and CharacterModel.has_model(figure):
 			result.append(id)
 	return result
+
+
+## La région reste chargée après un recrutement : ses corps suivent la nouvelle équipe.
+static func refresh_in(target: Place) -> void:
+	if target.followers == null:
+		target.followers = attach(target)
+	else:
+		target.followers.refresh()
+
+
+## Le locuteur passe dans les deux corps affichés, puis l’ordre normal revient en exploration.
+static func focus_in(target: Place, who: String) -> bool:
+	return target.followers.focus(who) if target.followers != null else false
+
+
+func focus(who: String) -> bool:
+	if who.is_empty():
+		_speaker_id = ""
+		refresh(false)
+		return false
+	if _shown_by_story(who):
+		refresh(false)
+		return false
+	var profiles := BattleCatalog.shared().fighters
+	for id: String in place.state.party.active + place.state.party.reserve:
+		if id == place.state.party.chief: continue
+		var profile: Dictionary = profiles.get(id, {})
+		var figure := str(profile.get("figure", ""))
+		if who not in [id, figure, str(profile.get("personnage_recit", id))]: continue
+		if not CharacterModel.has_model(figure): return false
+		if followers.any(func(f: Dictionary) -> bool: return str(f.id) == id): return false
+		_speaker_id = id
+		refresh(false)
+		return true
+
+	return false
+
+
+func refresh(snap_all: bool = true) -> void:
+	var wanted := companions(place.state.party, BattleCatalog.shared().fighters, trail.max_followers)
+	var travelling := place.state.party.active + place.state.party.reserve
+	if _speaker_id in travelling and _speaker_id not in wanted and trail.max_followers > 0:
+		if wanted.size() >= trail.max_followers: wanted.resize(trail.max_followers - 1)
+		wanted.append(_speaker_id)
+	var current := followers.map(func(f: Dictionary) -> String: return str(f.id))
+	if current == wanted:
+		for f: Dictionary in followers:
+			(f.body as Node3D).visible = not _shown_by_story(str(f.figure))
+		return
+	for f: Dictionary in followers.duplicate():
+		if str(f.id) not in wanted:
+			(f.body as Node3D).hide()
+			(f.body as Node).queue_free()
+			followers.erase(f)
+	for id: String in wanted:
+		if not followers.any(func(f: Dictionary) -> bool: return str(f.id) == id):
+			_add(id)
+	followers.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return wanted.find(str(a.id)) < wanted.find(str(b.id)))
+	if snap_all:
+		snap()
+	else:
+		for rank in followers.size():
+			if str(followers[rank].id) not in current: _snap_one(rank)
+	for f: Dictionary in followers:
+		(f.body as Node3D).visible = not _shown_by_story(str(f.figure))
 
 
 func _ready() -> void:
@@ -77,21 +144,30 @@ func snap() -> void:
 	var hero := place.player
 	var back := Vector3(sin(hero.facing), 0.0, cos(hero.facing))
 	trail.reset(hero.global_position, back)
-	for rank in followers.size():
-		var f: Dictionary = followers[rank]
-		var slot := _clear_slot(rank)
-		var at := _grounded(slot, slot.y)
-		(f.body as Node3D).global_position = at
-		f.speed = 0.0
-		f.yaw = hero.facing
-		(f.body as Node3D).rotation.y = f.yaw
-		_set_gait(f, "idle", 0.0)
+	for rank in followers.size(): _snap_one(rank)
+
+
+func _snap_one(rank: int) -> void:
+	var f: Dictionary = followers[rank]
+	var slot := _clear_slot(rank)
+	(f.body as Node3D).global_position = _grounded(slot, slot.y)
+	f.speed = 0.0
+	f.yaw = place.player.facing
+	(f.body as Node3D).rotation.y = f.yaw
+	_set_gait(f, "idle", 0.0)
 
 
 func _physics_process(delta: float) -> void:
 	var hero := place.player
 	visible = hero.visible
 	if not visible:
+		return
+	# Les répliques cadrent des corps stables ; le rattrapage reprend après le panneau.
+	if place.story != null and place.story.panel.visible:
+		for f: Dictionary in followers:
+			f.speed = 0.0
+			if f.gait != "idle": _set_gait(f, "idle", 1.0)
+			(f.body as Node3D).visible = not _shown_by_story(str(f.figure))
 		return
 	trail.record(hero.global_position)
 	var hero_velocity := Vector2(hero.velocity.x, hero.velocity.z)
@@ -230,4 +306,10 @@ static func natural_speed(model: CharacterModel, gait: String) -> float:
 ## Vrai si le récit montre déjà ce personnage dans le lieu (pas de double).
 func _shown_by_story(figure: String) -> bool:
 	var story := place.story
-	return story != null and story.cast != null and story.cast.shows(figure)
+	if story == null or story.cast == null: return false
+	if story.cast.shows(figure): return true
+	for f: Dictionary in followers:
+		if figure not in [str(f.id), str(f.figure)]: continue
+		var profile: Dictionary = BattleCatalog.shared().fighters.get(str(f.id), {})
+		if story.cast.shows(str(profile.get("personnage_recit", f.id))): return true
+	return false

@@ -125,6 +125,9 @@
       "couleur": "#25362e",
       "pas": 3.0,
       "cimes": 9.0,
+      "couronnes_etagees": true,
+      "lisiere_irreguliere": 12.0,
+      "ecart_rangs": 2.5,
       "rangs": 3
     },
     {
@@ -134,7 +137,8 @@
       "couleur": "#3d4650",
       "pas": 7.0,
       "rugosite": 10.0,
-      "hausse": 0
+      "hausse": 0,
+      "plis": 12
     },
     {
       "id": "cretes",
@@ -143,7 +147,8 @@
       "couleur": "#46505c",
       "pas": 10.0,
       "rugosite": 24.0,
-      "hausse": 0
+      "hausse": 0,
+      "plis": 24
     }
   ],
   "voile": {
@@ -154,10 +159,12 @@
   "lumiere": {
     "ambiance": 0.9,
     "soleil": 0.35,
-    "moments": {"nuit": 0.7}
+    "moments": {"nuit": 0.45},
+    "brume_moments": {"nuit": 0.68}
   },
   "mer_nuages": {
     "altitude": -52.0,
+    "fondu_bord": 0.35,
     "rayon": 1400.0
   },
   "repere": {
@@ -195,6 +202,8 @@
       "altitude": 9,
       "distance_min": 30,
       "surfaces_de": "ecole_monts",
+      "teinte": "b8aea0",
+      "voile": {"matin": 0.25, "jour": 0.35, "soir": 0.22, "nuit": 0.18},
       "eperon": {
         "rayon_haut": 30,
         "rayon_bas": 90,

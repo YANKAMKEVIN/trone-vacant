@@ -22,7 +22,10 @@
         "yaw_deg": 90.0,
         "camera": {
           "recul": 6.8,
-          "hauteur": 4.0
+          "hauteur": 4.0,
+          "remplissage": {
+            "energy": 1.8
+          }
         }
       },
       "sur_demande": true

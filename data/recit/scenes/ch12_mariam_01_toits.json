@@ -8,7 +8,8 @@
     },
     {
       "dit": "awa",
-      "texte": "Ici, on ne court pas. Les sentinelles regardent la ville, pas leurs pieds. Sauf quand on fait du bruit."
+      "texte": "Ici, on ne court pas. Les sentinelles regardent la ville, pas leurs pieds. Sauf quand on fait du bruit.",
+      "plan": "rapproche"
     },
     {
       "dit": "sika",
@@ -20,7 +21,8 @@
     },
     {
       "dit": "awa",
-      "texte": "Les jarres de pluie. J'ai passé sept ans derrière des jarres."
+      "texte": "Les jarres de pluie. J'ai passé sept ans derrière des jarres.",
+      "plan": "rapproche"
     },
     {
       "pose": {

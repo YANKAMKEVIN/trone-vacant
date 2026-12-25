@@ -44,7 +44,7 @@
     "ch9.ekwalla_parle",
     "serment.grand_fleuve=jure"
   ],
-  "timeout_s": 1500.0,
+  "timeout_s": 1800.0,
   "etapes": [
     {
       "place": "piste_limon",
@@ -785,14 +785,14 @@
       ]
     },
     {
-      "place": "sentier_falaises",
+      "place": "terres_region",
       "attendre_voyage": false,
       "run": false,
       "waypoints": [
         {
           "position": [
-            0.0,
-            29.4
+            0,
+            141
           ],
           "attendre": 0.5
         }

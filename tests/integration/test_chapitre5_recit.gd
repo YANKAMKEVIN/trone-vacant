@@ -110,3 +110,28 @@ func _scene_has_act(act: String) -> bool:
 				if str(step.get("evenement", "")) == "acte" and str(step.get("acte", "")) == act:
 					return true
 	return false
+
+
+## La découverte du Tribut ouvre Assiatou, puis Koffi, sans gagner la province ni révéler Issa.
+func test_arrival_tribute_and_assiatou_keep_the_progression_in_both_maps() -> void:
+	var flags := {"ch5.etape": "col", "ch5.pas": 1}
+	for id: String in ["ch5_01_col", "ch5_02_convoi", "ch5_02_assiatou"]:
+		var runner := StoryRunner.new(StoryCatalog.shared().scene(id), flags)
+		runner.start()
+		var guard := 0
+		while not runner.finished and guard < 40:
+			runner.advance()
+			guard += 1
+		assert_true(runner.finished, id)
+		assert_true(flags.get("recit." + id, false), "une seule lecture : " + id)
+		if id == "ch5_02_convoi":
+			assert_eq(str(flags["ch5.etape"]), "kelenga")
+			assert_eq(int(flags["ch5.pas"]), 2)
+			for map: String in ["kelenga", "savanes_region"]:
+				assert_true(_open(map, "assiatou", flags), map)
+				assert_false(_open(map, "koffi", flags), "Assiatou avant Koffi : " + map)
+	for map: String in ["kelenga", "savanes_region"]:
+		assert_true(_open(map, "koffi", flags), map)
+	assert_false(flags.has("serment.hautes_savanes"))
+	assert_false(flags.has("peur.hautes_savanes.soupcon"))
+	assert_false(flags.has("ch5.issa"))

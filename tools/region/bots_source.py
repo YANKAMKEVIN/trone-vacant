@@ -18,8 +18,8 @@ def walk(name, back=False, start=0, end=None):
     return points[start:end][::-1 if back else 1]
 
 
-def leg(points, act=(), choices=(), limit=900.0, place=PLACE, **more):
-    return outil.leg(points, act, choices, place=place, limit=limit, **more)
+def leg(points, act=(), choices=(), limit=900.0, place=PLACE, precision=0.5, **more):
+    return {**outil.leg(points, act, choices, place=place, limit=limit, **more), "arrive_radius": precision}
 
 
 OLD = {n: json.load(open(os.path.join(ROOT, f"data/bot/{n}.json"), encoding="utf-8")) for n in ("chapitre3", "chapitre4")}
@@ -37,7 +37,7 @@ if __name__ == "__main__":
             SEE(6), leg([[-24, -31], stop(-21, -32)], ["porte_soins"]), SEE(8),
             leg([[-30, -33], [-38, -36], [-41, -39.6], stop(-36.8, -40), [-38, -36], [-50, -34], [-58, -24], [-58, -14]] + upto(walk("gorge"), -78, 32) + walk("fougeres")[:-1] + [stop(-58, 45)] + walk("fougeres", True) + upto(walk("gorge"), -78, 32)[::-1] + [[-58, -14], [-50, -20], [-38, -24], [-28, -30], stop(-21, -32)], ["eau_2", "fougeres", "porte_soins"]),
             SEE(12),
-            leg([[-28, -30], [-32, -18]] + upto(PATH, -13, 9) + walk("source_cachee") + walk("source_cachee", True)[1:] + after(PATH, -8, 13) [:-10] + [stop(24, 14, 2)] + walk("guet") + [[46, -8], stop(44.5, -11, 2)] + walk("guet", True)[1:] + upto(PATH, 22, 15)[::-1][1:] + [stop(-35, -13, 1), stop(-34.6, -22.4, 13.5), [-42, -45]], ["cachette_A"], [1]),
+            leg([[-28, -30], [-32, -18]] + upto(PATH, -13, 9) + walk("source_cachee") + walk("source_cachee", True)[1:] + after(PATH, -8, 13) [:-10] + [stop(24, 14, 2)] + walk("guet") + [[46, -8], stop(44.5, -11, 2)] + walk("guet", True)[1:] + upto(PATH, 22, 15)[::-1][1:] + [stop(-35, -13, 1), stop(-34.6, -22.4, 2.0), [-34.5, -22.5], [-35, -22.5], [-35, -23.5], [-35.5, -23.5], [-35.5, -24], [-37.5, -24], [-37.5, -42.5], [-38, -42.5], [-38, -46], [-39, -46], [-39, -48], [-43, -48]], ["cachette_A"], [1], precision=0.18),
             leg([stop(-57, -30, 2)], travel=False)]})
     write("data/bot/chapitre4_region.json", {
         "_doc": "Écrit par tools/region/bots_source.py : le chapitre 4 dans la région, du retour au départ, avec les trois quêtes de Kossa.",
@@ -47,4 +47,4 @@ if __name__ == "__main__":
                 + upto(walk("marais"), 99, 8) + [[99, 4]] + walk("nim")[:2] + [stop(110.4, 14.8), stop(115.4, 15.2)] + walk("nim", True) + upto(walk("marais"), 98, 10)[::-1] + [[97.4, 49.6], stop(92.8, 48.6), [95, 54], [90, 62], [90, 76], stop(92, 84.4), [90, 76], [90, 62], [97, 50]] + VARANS + [[98, -52], [98, -55.4]],
                 ["pirogue_1", "riz_1", "adjo", "riz_paniers", "villageois", "foyer_kossa", "mere_kossa", "cheffe_kossa", "riz_grenier", "nim_1", "nim", "pirogue", "nim_2", "pirogue_2"]),
             leg([[97, 49]]), OLD["chapitre4"]["etapes"][7], OLD["chapitre4"]["etapes"][8],
-            leg([stop(-33.6, -9.6, 2)] + upto(PATH, -20, 5) + [stop(-14, 8.6, 2)] + upto(after(PATH, -8, 13), 20, 15) + [stop(24.6, 13, 2)] + upto(after(PATH, 28, 16), 33, 34) + [stop(33.6, 36, 3)] + upto(PATH, 34, 32)[::-1][1:] + [[-38, -18], [-45, -23]], [], [0]), leg([], place="col_des_vents", travel=False)]})
+            leg([stop(-33.6, -9.6, 2)] + upto(PATH, -20, 5) + [stop(-14, 8.6, 2)] + upto(after(PATH, -8, 13), 20, 15) + [stop(24.6, 13, 2)] + upto(after(PATH, 28, 16), 33, 34) + [stop(33.6, 36, 3)] + upto(PATH, 34, 32)[::-1][1:] + [[-38, -18], [-45, -23]], [], [0]), leg([], place="savanes_region", travel=False)]})

@@ -1,0 +1,135 @@
+{
+  "source": "0887aff9",
+  "regression": {
+    "scripts": 16,
+    "tests": 79,
+    "assertions": 3152,
+    "reussie": true
+  },
+  "native": {
+    "audio": "Dummy",
+    "construit": true,
+    "essai_humain": false,
+    "gestes": [
+      {
+        "erreur_appui": 0.0,
+        "erreur_contact": {
+          "Right": 0.015821011736989
+        },
+        "image": "res://build/qa-campagne/prologue-mains/nale-contact.png",
+        "qui": "nale",
+        "temps": 1.75
+      },
+      {
+        "erreur_appui": 0.0,
+        "erreur_contact": {
+          "Left": 8.42936955791629e-08
+        },
+        "image": "res://build/qa-campagne/prologue-mains/alma-contact.png",
+        "qui": "alma",
+        "temps": 1.75
+      }
+    ]
+  },
+  "film_construit": {
+    "secondes": 7.2080078125,
+    "fps": 24,
+    "images_relues_secondes": [
+      1.5,
+      3.5,
+      5.5
+    ],
+    "deux_lieux_recrees": true,
+    "image_grise_entre_cas": true,
+    "aucun_parcours_joueur": true
+  },
+  "rejeux_3d": {
+    "source": "0887aff9c3c56e49b4f3dd9036449cf1597b3480",
+    "parcours_demandes": [
+      "prologue",
+      "chapitre1_region"
+    ],
+    "resultats": [
+      {
+        "source": "0887aff9c3c56e49b4f3dd9036449cf1597b3480",
+        "dimension": "3d",
+        "parcours": "prologue",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 11.06,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "0887aff9c3c56e49b4f3dd9036449cf1597b3480",
+        "dimension": "3d",
+        "parcours": "chapitre1_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 21.11,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ],
+    "ok": true,
+    "enchainement_sans_reinitialisation": false,
+    "revue_visuelle": "a_faire",
+    "son_ecoute": false,
+    "essai_humain": false,
+    "note_artistique": null
+  },
+  "seuil_contact_m": 0.04,
+  "seuil_appui_m": 0.01,
+  "controle_skip_reduit": true,
+  "essai_humain": false,
+  "note_artistique": null,
+  "limites": [
+    "Les doigts ne sont pas individuellement animés comme une prise Blender",
+    "Les visages et la rigidité des enfants restent perfectibles",
+    "Le début et le changement de lieu du banc construit ne valident pas le raccord narratif",
+    "Film complet en production sur copie figée",
+    "Son et téléphone exclus"
+  ],
+  "rejeu_2d": {
+    "source": "0887aff9",
+    "dimension": "2d",
+    "parcours": "prologue",
+    "mode": "headless",
+    "audio": "Dummy",
+    "cadence_fixe": 60,
+    "code": 0,
+    "delai_depasse": false,
+    "progression_reussie": true,
+    "ok": true,
+    "captures": [],
+    "erreurs": [],
+    "secondes_reelles": 10.65,
+    "revue_visuelle": "non_applicable",
+    "essai_humain": false,
+    "son_ecoute": false
+  },
+  "film_complet": {
+    "source": "0887aff9",
+    "frames": 4404,
+    "fps": 8,
+    "duree": 550.5,
+    "session_valide": true,
+    "revue_a_faire": true
+  }
+}

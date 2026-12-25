@@ -113,7 +113,8 @@ func show_preview(loss_ratio: float, words: String) -> void:
 
 func set_selected(on: bool) -> void:
 	selected = on
-	modulate.a = 1.0 if on else 0.85
+	# Le choix se lit par le filet : les noms 3D gardent leur contraste sur le feuillage.
+	modulate.a = 1.0 if airy or on else 0.85
 	card.add_theme_stylebox_override("panel", _surface(on))
 
 

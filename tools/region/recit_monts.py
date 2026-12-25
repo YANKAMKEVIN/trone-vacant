@@ -16,7 +16,7 @@ TRIGGERS = {
     "cercle": (K, "arrivee", [0, -51.4], {**AUTO, "rayon": 5.0}), "veine": (K, "veine", [0, -62], NEAR), "inscription": (K, "inscription", [4.8, -69], NEAR), "commandement": (K, "commandement", [0, -51.4], {**AUTO, "rayon": 5.0}),
     "foret": (F, "foret", [-36, 19.6], {**AUTO, "rayon": 5.0}), "retour_foret": (F, "retour", [-111.8, 3], {"rayon": 3.0}), "epreuve": (F, "epreuve", [-36, 19.6], {**AUTO, "rayon": 5.0}), "clairiere": (F, "clairiere", [-103, 27.4], {"rayon": 3.0}),
     "cretes": (H, "cretes", [55, 2.6], {**AUTO, "rayon": 5.0}), "sommet": (H, "sommet", [84.6, -104.6], {"rayon": 3.0}),
-    "forge": (G, "forge", [-60, -58.4], {**AUTO, "rayon": 5.0}), "charbon_1": (G, "charbon_1", [-105.8, -93.8], NEAR), "charbon_2": (G, "charbon_2", [-56.4, -104], NEAR), "charbon_3": (G, "charbon_3", [-51.2, -34], NEAR), "ngando_feu": (G, "ngando", [-79, -77.6], {"rayon": 2.0}),
+    "forge": (G, "forge", [-79.2, -77.6], {**AUTO, "rayon": 1.8}), "charbon_1": (G, "charbon_1", [-105.8, -93.8], NEAR), "charbon_2": (G, "charbon_2", [-56.4, -104], NEAR), "charbon_3": (G, "charbon_3", [-51.2, -34], NEAR), "ngando_feu": (G, "ngando", [-79, -77.6], {"rayon": 2.0}),
     "passe": (P, "passe", [57, 25.6], {**AUTO, "rayon": 5.0}), "arene": (P, "arene", [105.6, 104], {"rayon": 3.0}), "fin": (P, "fin", [108, 131], {**AUTO, "rayon": 5.0}),
 }
 ACTORS = {
@@ -24,8 +24,8 @@ ACTORS = {
     "sekou_falaise": (R, "sekou_falaise", [31.4, -18.4], -40, {}), "ramata_ecole": (R, "ramata_ecole", [3.4, 16], 190, {}), "ngando_ecole": (R, "ngando_ecole", [3.4, 16], 190, {}), "ela_aidee": (R, "ela_aidee", [9.6, 11.8], 190, {}), "boue_veille": (R, "boue_veille", [11, 12.6], 200, {}),
     "tidiane_veille": (R, "tidiane_veille", [-10, 13], 130, {}), "sekou_depart": (R, "sekou_depart", [-3, 14], 160, {}), "ela_depart": (R, "ela_depart", [3, 13.4], 190, {}), "boue_depart": (R, "boue_depart", [4.6, 14.4], 200, {}), "ngando_depart": (R, "ngando_depart", [1, 12.6], 180, {}),
     "tidiane_depart": (R, "tidiane_depart", [-17, 20], -120, {}), "sekou_cour": (C, "sekou_cour", [38.6, 15.4], 60, {}), "tidiane_cour": (C, "tidiane_cour", [43, 12.6], -90, {}), "sekou_ch2": (C, "sekou_ch2", [38.6, 15.4], 60, {}),
-    "sekou_cercle": (K, "sekou_ch2", [-4, -56.6], 140, {}), "ela_cercle": (K, "ela_ch2", [3.4, -56.4], 200, {}), "boue_cercle": (K, "boue_ch2", [4.8, -57.4], 200, {}), "tidiane_cercle": (K, "tidiane_ch2", [0, -66], 180, {}),
-    "tidiane_foret": (F, "tidiane_foret", [-34, 17.4], -90, {}), "ramata_cretes": (H, "ramata", [88, -111.4], 160, {}), "ngando_forge": (G, "ngando_forge", [-80.4, -76.4], 130, {"corps": "ngando"}),
+    "sekou_cercle": (K, "sekou_ch2", [-4, -56.6], -140, {}), "ela_cercle": (K, "ela_ch2", [3.4, -56.4], 200, {}), "boue_cercle": (K, "boue_ch2", [4.8, -57.4], 200, {}), "tidiane_cercle": (K, "tidiane_ch2", [0, -66], 180, {}),
+    "tidiane_foret": (F, "tidiane_foret", [-34, 17.4], -90, {}), "ramata_cretes": (H, "ramata", [88, -111.4], 160, {}), "ngando_forge": (G, "ngando_forge", [-80.4, -76.4], -45, {"corps": "ngando"}),
     "tchami": (P, "tchami", [109.6, 121], 0, {}), "sekou_passe": (P, "sekou_passe", [105.4, 129], 40, {}),
 }
 for name in ("ngando_ecole", "ngando_depart"):
@@ -70,8 +70,8 @@ if __name__ == "__main__":
     pose(monts.PLACE, "recit_monts", "chapitres 1 et 2", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, sounds=SOUNDS, slides=SLIDES, twins=TWINS, trial=("sanglier", "aigles_1", "sangliers_1"), trial_if="chapitre2.fini & !ch2.etape")
     write("data/regions/monts_recit.json", {
         "_doc": "Les chapitres 1 et 2 dans la région ([RegionStory]), écrit par tools/region/recit_monts.py ; mêmes champs que savanes_recit.json. Les stèles dorment jusqu'à ce que Kamé balaie le Cercle des Rois : la veine se réveille et le souffle gagne les Monts. Valeurs [D].",
-        "region": monts.PLACE, "drapeau": "region.monts",
-        "arrivees": {S: [[[0, 27], [0, 141]]], R: [[[0, 8], [0, 22]], [[0, 10], [0, 22]], [[0, 11.5], [0, 22]], [[-6.5, -4], [-13, 6.2]], [[6, -4], [25, 13.6]], [[0, -11], [26, -15]]], C: [[[0, 7], [35, 13]]], K: [[[0, 6], [0, -51.4]]],
+        "region": monts.PLACE, "drapeau": "region.monts", "chapitre_max": 2,
+        "arrivees": {S: [[[0, 27], [0, 141], True]], R: [[[0, 8], [0, 22]], [[0, 10], [0, 22]], [[0, 11.5], [0, 22]], [[-6.5, -4], [-13, 6.2]], [[6, -4], [25, 13.6]], [[0, -11], [26, -15]]], C: [[[0, 7], [35, 13]]], K: [[[0, 6], [0, -51.4]]],
                      F: [[[0, 22], [-36, 19.6]]], H: [[[0, 28], [54, 3.4]]], G: [[[0, 28], [-59.4, -57.6]]], P: [[[0, -28], [56.4, 25.2]], [[0, 26], [108, 131], True]]},
         "flammes": True, "energie": [{"si": "deblocage.feu | chapitre2.fini", "valeur": 1.0}, {"si": ON, "valeur": .75}, {"si": "!ch1.etape", "valeur": 1.0}, {"si": "ch1.etape", "valeur": .22}],
         "repos": {"ch1.etape": "montee", "ch2.etape": "retour"},

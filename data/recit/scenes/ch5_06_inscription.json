@@ -5,7 +5,9 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(Des lettres gravées, polies par le vent.) « Ici j'ai vaincu les Savanes. Ici j'ai décidé de ne pas les affamer. Ndoumbé. »"
+      "texte": "« Ici j'ai vaincu les Savanes. Ici j'ai décidé de ne pas les affamer. Ndoumbé. »",
+      "plan": "insert",
+      "objet": "inscription"
     },
     {
       "pose": {

@@ -1,0 +1,113 @@
+{
+  "sources_stables": true,
+  "resultats": [
+    {
+      "nom": "import",
+      "code": 0,
+      "ok": true,
+      "secondes": 8.21
+    },
+    {
+      "nom": "regression",
+      "code": 0,
+      "ok": true,
+      "secondes": 99.4
+    },
+    {
+      "nom": "3d-prologue",
+      "code": 0,
+      "ok": true,
+      "secondes": 7.96
+    },
+    {
+      "nom": "2d-prologue",
+      "code": 0,
+      "ok": true,
+      "secondes": 9.11
+    },
+    {
+      "nom": "3d-chapitre1_region",
+      "code": 0,
+      "ok": true,
+      "secondes": 17.25
+    },
+    {
+      "nom": "2d-chapitre1",
+      "code": 0,
+      "ok": true,
+      "secondes": 9.09
+    },
+    {
+      "nom": "3d-chapitre2_region",
+      "code": 0,
+      "ok": true,
+      "secondes": 41.45
+    },
+    {
+      "nom": "2d-chapitre2",
+      "code": 0,
+      "ok": true,
+      "secondes": 11.76
+    },
+    {
+      "nom": "3d-chapitre3_region",
+      "code": 0,
+      "ok": true,
+      "secondes": 40.08
+    },
+    {
+      "nom": "2d-chapitre3",
+      "code": 0,
+      "ok": true,
+      "secondes": 8.44
+    },
+    {
+      "nom": "3d-chapitre11",
+      "code": 0,
+      "ok": true,
+      "secondes": 39.47
+    },
+    {
+      "nom": "2d-chapitre11",
+      "code": 0,
+      "ok": true,
+      "secondes": 10.19
+    },
+    {
+      "nom": "3d-chapitre14_palais",
+      "code": 0,
+      "ok": true,
+      "secondes": 14.73
+    },
+    {
+      "nom": "2d-chapitre14_palais",
+      "code": 0,
+      "ok": true,
+      "secondes": 6.27
+    },
+    {
+      "nom": "3d-chapitre14_palais_couronnement",
+      "code": 0,
+      "ok": true,
+      "secondes": 13.24
+    },
+    {
+      "nom": "2d-chapitre14_palais_couronnement",
+      "code": 0,
+      "ok": true,
+      "secondes": 6.25
+    },
+    {
+      "nom": "3d-chapitre14_palais_exil",
+      "code": 0,
+      "ok": true,
+      "secondes": 14.62
+    },
+    {
+      "nom": "2d-chapitre14_palais_exil",
+      "code": 0,
+      "ok": true,
+      "secondes": 6.34
+    }
+  ]
+}

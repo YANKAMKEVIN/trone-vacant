@@ -146,6 +146,7 @@
   },
   "plaine": {
     "rayon": 1700.0,
+    "maillage_par_niveau": {"bas": [24, 72], "moyen": [28, 96], "haut": [38, 112]},
     "herbe": "#c79a4e",
     "terre": "#a8623c",
     "verdure": "#8a8a40",
@@ -153,6 +154,7 @@
     "texture": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
     "arbres": {
       "nombre": 100,
+      "lobes_par_niveau": {"bas": 5, "moyen": 5, "haut": 9},
       "rayon": [
         52.0,
         620.0

@@ -123,3 +123,40 @@ func test_double_touch_confirmation() -> void:
 	assert_false(c.touch(10.0, true))
 	assert_false(c.touch(14.0, true), "trop tard : on réarme")
 	assert_true(c.touch(15.0, true))
+
+
+func test_the_hero_card_does_not_claim_an_unearned_or_reunited_half_key() -> void:
+	var state:=_state()
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"")
+	state.flags["objet.demi_cle_aube"]=true
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Demi-clé de l'Aube, au cou")
+	state.flags["alma.nommee"]=true
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, portée par Alma")
+	state.flags["ch11.etape"]="cle"
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, dans l'eau du gué")
+	state.flags["ch11.etape"]="kouassi"
+	state.party.chief="sika"
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"La clé réunie, au cou")
+
+
+func test_the_relic_status_changes_language_without_changing_the_save() -> void:
+	var state:=_state()
+	state.flags={"objet.demi_cle_aube":true,"alma.nommee":true}
+	var before:=state.flags.duplicate(true)
+	I18n.set_language("en")
+	var english:=KingdomMenuModel.build(state,"",_save())
+	I18n.set_language("fr")
+	assert_eq(str(english.hero.objet_histoire),"Key of the Dawn, worn by Alma")
+	assert_eq(state.flags,before)
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.objet_histoire),"Clé de l'Aube, portée par Alma")
+
+
+func test_kames_menu_portrait_grows_at_his_own_seven_year_leap() -> void:
+	var state:=_state()
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.portrait),"res://assets/ui/portraits/kame.webp")
+	state.flags["chapitre1.fini"]=true
+	var adult:=str(KingdomMenuModel.build(state,"",_save()).hero.portrait)
+	assert_eq(adult,"res://data/ui/portraits/kame_adulte.tres")
+	assert_true(ResourceLoader.exists(adult),"le portrait adulte est déjà livré")
+	state.flags.erase("chapitre1.fini")
+	assert_eq(str(KingdomMenuModel.build(state,"",_save()).hero.portrait),"res://assets/ui/portraits/kame.webp")

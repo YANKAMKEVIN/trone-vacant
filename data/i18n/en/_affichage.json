@@ -84,9 +84,6 @@
  "Regarder la pierre près des Portes": "Look at the stone near the Gates",
  "Tenir le Chemin des pèlerins": "Hold the Pilgrims' Way",
  "La suite au chapitre 5": "To be continued in Chapter 5",
- "Descendre jusqu'à Kélenga": "Go down to Kélenga",
- "Trouver l'envoyé d'Essomba": "Find Essomba's envoy",
- "Parler à Dame Assiatou, la doyenne": "Speak to Lady Assiatou, the eldest",
  "Suivre les traces des pillards sur la piste des Termitières": "Follow the raiders' tracks along the Termite Mound Trail",
  "Trouver le camp des pillards, au nord de la piste": "Find the raiders' camp, north of the trail",
  "Ramener les prisonniers à Kélenga, puis suivre Pa Tiémoko aux falaises du Vent": "Bring the prisoners back to Kélenga, then follow Pa Tiémoko to the Wind Cliffs",
@@ -95,7 +92,6 @@
  "Prendre le Grand Grenier": "Take the Great Granary",
  "Délivrer Issa dans les caves du Grand Grenier": "Free Issa from the cellars of the Great Granary",
  "Monter sur le toit de la tour": "Climb onto the roof of the tower",
- "La suite au chapitre 6": "To be continued in Chapter 6",
  "Retrouver la fronde du fils de Mère Kadi": "Find Mother Kadi's son's sling",
  "Traquer la Borgne dans le ravin de la piste": "Hunt One-Eye in the ravine by the trail",
  "Rapporter un cristal des falaises du Vent": "Bring back a crystal from the Wind Cliffs",
@@ -150,5 +146,12 @@
  "Traverser le couloir sans être vu.": "Cross the corridor unseen.",
  "Courir jusqu'au fleuve sans être vu.": "Run to the river unseen.",
  "Mène Alma jusqu'aux portes.": "Lead Alma to the gates.",
- "Objectif": "Objective"
+ "Objectif": "Objective",
+ "Descendre jusqu’à Kélenga": "Go down to Kélenga",
+ "Parler à Dame Assiatou, près de sa maison": "Speak to Lady Assiatou by her house",
+ "Trouver Koffi, l’envoyé d’Essomba, sous le grand arbre": "Find Koffi, Essomba’s envoy, under the great tree",
+ "Repose-toi au foyer de Kélenga": "Rest at the hearth in Kélenga",
+ "Repose-toi au foyer de Mbanda": "Rest at the hearth in Mbanda",
+ "Repose-toi au foyer de Sombé": "Rest at the hearth in Sombé",
+ "Rejoins la grande tente pour le conseil de guerre": "Go to the large tent for the war council"
 }

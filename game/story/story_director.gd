@@ -169,6 +169,8 @@ func play(scene_id: String) -> bool:
 	_set_exploring(false)
 	scene_started.emit(scene_id)
 	var first := runner.start()
+	ScenePerformance.restore(self, scene_id)
+	CastWalk3D.restore(self, scene_id)
 	bars.set_shown(runner.cinematic)
 	_waiting_event = host.play_opening(scene_id, _open.bind(first))
 	if not _waiting_event:
@@ -188,6 +190,18 @@ func resume() -> void:
 	if _waiting_event:
 		_waiting_event = false
 		_next()
+
+
+## Une vision montre la didascalie suivante. Le runner la consigne dans l'historique, sans
+## l'afficher une deuxième fois sur le village. La 2D et les mouvements réduits la lisent normalement.
+func resume_visualized() -> void:
+	if not _waiting_event or runner == null:
+		return
+	_waiting_event = false
+	var step := runner.advance()
+	if StoryScene.kind_of(step) == "dit" and StageDirection.covers(str(step.get("texte", ""))):
+		step = runner.advance()
+	_present(step)
 
 
 ## Reprend la scène à la prochaine image, après un point de reprise (utilisé par [StoryEventRouter]).
@@ -231,7 +245,9 @@ func _present(step: Dictionary) -> void:
 			banner.announce_objective(I18n.shown(str(step["objectif"])))
 			_next()
 		"notification":
-			banner.notify(str(step["notification"]), str(step.get("ton", "info")))
+			var text := StoryText.fill(str(step["notification"]), host.state.flags,
+				func(id: String) -> String: return StoryText.person(id, catalog))
+			banner.notify(text, str(step.get("ton", "info")))
 			_next()
 		"cinematique":
 			bars.set_shown(bool(step["cinematique"]))
@@ -250,6 +266,8 @@ func _on_event(event: String, step: Dictionary) -> void:
 
 func _end(save: bool = true) -> void:
 	var finished_id := runner.scene.id
+	ScenePerformance.forget(self, finished_id)
+	CastWalk3D.forget(self, finished_id)
 	runner = null
 	panel.visible = false
 	choices.visible = false

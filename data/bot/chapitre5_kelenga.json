@@ -1,0 +1,191 @@
+{
+  "_doc": "Parcours ciblé de l’arrivée à Kélenga : col, Tribut, Assiatou puis Koffi. Lancer sans fenêtre ni son : godot --headless --audio-driver Dummy --fixed-fps 60 --path . -- --bot=chapitre5_kelenga --depart=chapitre5_kelenga. Les ouvertures filmées sont vérifiées séparément par test_scene_opening.gd.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        [
+          0.0,
+          142.0
+        ],
+        [
+          -1.3,
+          135.1
+        ],
+        [
+          -4.9,
+          129.2
+        ],
+        [
+          -11.1,
+          126.1
+        ],
+        [
+          -18.3,
+          123.1
+        ],
+        [
+          -24.4,
+          119.2
+        ],
+        [
+          -30.1,
+          113.6
+        ],
+        [
+          -30.3,
+          108.3
+        ],
+        [
+          -25.6,
+          103.2
+        ],
+        [
+          -18.5,
+          99.2
+        ],
+        [
+          -11.9,
+          98.2
+        ],
+        [
+          -4.3,
+          98.4
+        ],
+        [
+          2.7,
+          98.2
+        ],
+        [
+          9.8,
+          96.0
+        ],
+        [
+          15.7,
+          92.6
+        ],
+        [
+          21.5,
+          88.4
+        ],
+        [
+          26.2,
+          83.2
+        ],
+        [
+          29.7,
+          82.4
+        ],
+        [
+          29.6,
+          76.6
+        ],
+        [
+          29.8,
+          69.6
+        ],
+        [
+          25.4,
+          64.4
+        ],
+        [
+          19.0,
+          60.0
+        ],
+        [
+          11.9,
+          57.8
+        ],
+        [
+          5.0,
+          55.8
+        ],
+        [
+          1.6,
+          50.3
+        ],
+        [
+          0.3,
+          43.0
+        ],
+        [
+          0,
+          46
+        ],
+        {
+          "position": [
+            0,
+            44
+          ],
+          "attendre": 2
+        },
+        [
+          0,
+          34
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          5.0,
+          0
+        ],
+        [
+          5.4,
+          -8
+        ],
+        {
+          "position": [
+            9.9,
+            -7.0
+          ],
+          "attendre": 1.5
+        },
+        [
+          5.4,
+          -8
+        ],
+        [
+          5.0,
+          0
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          -3.4,
+          9.8
+        ]
+      ],
+      "agir": [
+        "assiatou",
+        "koffi"
+      ],
+      "choix": [],
+      "attendre_voyage": true,
+      "run": true,
+      "arrive_radius": 0.5,
+      "timeout_s": 600.0,
+      "stuck_s": 6.0
+    },
+    {
+      "place": "savanes_region",
+      "waypoints": [],
+      "attendre_voyage": false
+    }
+  ],
+  "timeout_s": 600,
+  "expect_flags": [
+    "recit.ch5_01_col",
+    "recit.ch5_02_convoi",
+    "recit.ch5_02_assiatou",
+    "ch5.etape=soir",
+    "ch5.pas=3"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "_doc": "État construit pour la revue native ciblée du chapitre 5 : conseil. Ne prouve pas le raccord depuis une partie normale ; les deux bots complets le contrôlent séparément. Équipe identique au bot de progression, aucune modification du jeu normal.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        {
+          "position": [
+            2,
+            7.5
+          ],
+          "attendre": 6
+        }
+      ],
+      "agir": [],
+      "choix": [
+        2
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "arrive_radius": 0.5,
+      "timeout_s": 360,
+      "stuck_s": 6
+    },
+    {
+      "place": "savanes_region",
+      "waypoints": [],
+      "attendre_voyage": false
+    }
+  ],
+  "timeout_s": 480,
+  "expect_flags": [
+    "recit.ch5_07_conseil",
+    "ch5.choix=mere",
+    "ch5.pas=9"
+  ]
+}

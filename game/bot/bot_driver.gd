@@ -56,8 +56,11 @@ func _field() -> EncounterField:
 func _physics_process(delta: float) -> void:
 	if route == null or not report.is_empty() or place == null or place.player == null:
 		return
-	elapsed += delta
 	_follow_place()
+	if place.shots != null and place.shots.playing:
+		_stop()
+		return
+	elapsed += delta
 	if elapsed > journey.timeout_s:
 		_finish("délai dépassé (%d s)" % journey.timeout_s)
 		return
@@ -253,6 +256,8 @@ func _finish(reason: String = "") -> void:
 		"status": route.status_name(),
 		"seconds": snappedf(elapsed, 0.01),
 		"position": [place.player.global_position.x, place.player.global_position.z],
+		"heros": place.player.hero,
+		"modele": place.player.model.model_path,
 		"places": places_seen,
 		"flags": place.state.flags.keys(),
 		"scenes": scenes_played,

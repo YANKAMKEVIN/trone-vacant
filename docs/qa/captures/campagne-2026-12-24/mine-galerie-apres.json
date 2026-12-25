@@ -1,0 +1,17 @@
+{
+  "audio": "Dummy",
+  "camera_jeu": true,
+  "essai_humain": false,
+  "etat_construit": true,
+  "images": [
+    {
+      "camera": "Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 4.1353474, 14.297686)",
+      "fichier": "res://build/qa-campagne/mine-galerie/apres-entree.png"
+    },
+    {
+      "camera": "Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 4.1353483, -0.7023139)",
+      "fichier": "res://build/qa-campagne/mine-galerie/apres-veine.png"
+    }
+  ],
+  "source_candidate": true
+}

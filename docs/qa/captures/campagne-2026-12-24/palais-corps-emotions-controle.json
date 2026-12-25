@@ -1,0 +1,261 @@
+{
+  "source_corps": "5b4b657f",
+  "source_emotions": "123e3acb",
+  "source_chute": "e051bdee",
+  "audio": "Dummy",
+  "essai_humain": false,
+  "regression_finale": {
+    "scripts": 11,
+    "tests": 51,
+    "assertions": 2593,
+    "ok": true
+  },
+  "ci_anterieure": {
+    "id": 51687059293,
+    "source": "5ac3a57d",
+    "ok": true,
+    "scripts": 479,
+    "tests": 3005,
+    "assertions": 248012,
+    "orphelins": 48,
+    "avertissements": 6
+  },
+  "corps": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "kame",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-duel-00-essomba.png",
+        "phase": "duel",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-duel-01-essomba.png",
+        "phase": "duel",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-duel-02-akissi.png",
+        "phase": "duel",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-epilogue-00-akissi.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-epilogue-01-essomba.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-epilogue-02-akissi.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/avant-epilogue-03-essomba.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-duel-00-essomba.png",
+        "phase": "duel",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-duel-01-essomba.png",
+        "phase": "duel",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-duel-02-akissi.png",
+        "phase": "duel",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-epilogue-00-akissi.png",
+        "phase": "epilogue",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-epilogue-01-essomba.png",
+        "phase": "epilogue",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-epilogue-02-akissi.png",
+        "phase": "epilogue",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/apres-epilogue-03-essomba.png",
+        "phase": "epilogue",
+        "version": "apres"
+      }
+    ]
+  },
+  "emotions": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-duel-00-essomba.png",
+        "phase": "duel",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-duel-01-essomba.png",
+        "phase": "duel",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-duel-02-akissi.png",
+        "phase": "duel",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-epilogue-00-akissi.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-epilogue-01-essomba.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-epilogue-02-akissi.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-avant-epilogue-03-essomba.png",
+        "phase": "epilogue",
+        "version": "avant"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-duel-00-essomba.png",
+        "phase": "duel",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-duel-01-essomba.png",
+        "phase": "duel",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-duel-02-akissi.png",
+        "phase": "duel",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-epilogue-00-akissi.png",
+        "phase": "epilogue",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-epilogue-01-essomba.png",
+        "phase": "epilogue",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "akissi",
+        "dit": "akissi",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-epilogue-02-akissi.png",
+        "phase": "epilogue",
+        "version": "apres"
+      },
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/jeu-apres-epilogue-03-essomba.png",
+        "phase": "epilogue",
+        "version": "apres"
+      }
+    ]
+  },
+  "chute": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/chute-duel-00-essomba.png",
+        "phase": "duel",
+        "version": "chute"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/essomba-dialogues/chute-duel-01-kame.png",
+        "phase": "duel",
+        "version": "chute"
+      }
+    ]
+  },
+  "limites": [
+    "La chute réemploie le clip générique du dépôt, pas une capture de jeu propre à Essomba.",
+    "Kamé ne s’agenouille pas encore et Akissi ne ferme pas encore réellement les yeux du roi.",
+    "Les gestes de lettre, arme, couronnement et main tenue restent principalement textuels.",
+    "La CI antérieure ne couvre pas ce lot du palais.",
+    "Avertissements de ressources encore présents à la fermeture des prises natives."
+  ]
+}

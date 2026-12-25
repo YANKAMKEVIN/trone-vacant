@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 5, étape 2 : le convoi du Tribut quitte le village ; un soldat frappe un vieil homme ; Kamé, capuche baissée, ne peut pas se montrer. [D] répliques hors dossier 05 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 5 : le Tribut confisque nourriture, semence et énergie du puits. La scène conduit à Assiatou sans révéler l’identité de Kamé. Dialogue partagé 2D/3D ; ouverture filmée dans la région.",
   "id": "ch5_02_convoi",
   "lieu": "kelenga",
   "etapes": [
@@ -7,19 +7,46 @@
       "cinematique": true
     },
     {
+      "dit": "ancien",
+      "texte": "Ce sac-là, c’est la semence. Nous l’avons gardé pour les prochaines pluies.",
+      "humeur": "peur",
+      "interlocuteur": "soldat_lance",
+      "plan": "large"
+    },
+    {
       "dit": "soldat_lance",
-      "texte": "Le mil des Hautes Savanes part pour Essomba, et vos cristaux avec. Ceux qui pleurent pleureront moins fort.",
-      "humeur": "fierte"
+      "texte": "Mil, semence, cristaux : tout ce qui est inscrit part au Grand Grenier. Ordre du percepteur.",
+      "humeur": "fierte",
+      "interlocuteur": "ancien",
+      "plan": "epaule"
     },
     {
       "dit": "ancien",
-      "texte": "Laissez-nous la semence, au moins. Sans semence, il n'y aura pas de Tribut l'an prochain.",
-      "humeur": "peur"
+      "texte": "Les lampes s’éteignent déjà. Sans les cristaux, comment ferons-nous tourner le puits ?",
+      "humeur": "tristesse",
+      "interlocuteur": "soldat_lance",
+      "plan": "rapproche"
+    },
+    {
+      "dit": "soldat_lance",
+      "texte": "Demande à Massamba. Et dégage le passage.",
+      "humeur": "colere",
+      "interlocuteur": "ancien",
+      "plan": "epaule"
     },
     {
       "dit": "kame",
-      "texte": "(Le soldat frappe le vieil homme du plat de sa lance. Kamé fait un pas, puis s'arrête. Pas ici. Pas encore.)",
-      "humeur": "colere"
+      "texte": "Ils emportent de quoi manger. Et de quoi recommencer.",
+      "humeur": "colere",
+      "interlocuteur": "ancien",
+      "plan": "rapproche"
+    },
+    {
+      "dit": "ancien",
+      "texte": "Tu veux nous aider, voyageur ? Ne leur donne pas une raison de revenir. Va voir Dame Assiatou, près de sa maison.",
+      "humeur": "peur",
+      "interlocuteur": "ancien",
+      "plan": "rapproche"
     },
     {
       "cinematique": false
@@ -31,7 +58,7 @@
       }
     },
     {
-      "objectif": "Parler à Dame Assiatou, la doyenne"
+      "objectif": "Parler à Dame Assiatou, près de sa maison"
     }
   ]
 }

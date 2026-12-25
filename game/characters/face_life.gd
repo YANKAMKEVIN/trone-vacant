@@ -18,6 +18,8 @@ static var _data: Dictionary = {}
 
 ## Vrai tant que ses mots s'écrivent.
 var talking: bool = false
+## Fermeture tenue par un tableau (0 : clignements libres, 1 : yeux fermés).
+var closed_lids: float = 0.0
 var mesh: MeshInstance3D
 var skeleton: Skeleton3D
 ## Point regardé (monde) ; [constant Vector3.INF] : personne, les yeux vivent seuls.
@@ -170,7 +172,7 @@ func _process(delta: float) -> void:
 
 ## Visage de la peinture d'origine, yeux ouverts (il sort du champ : rien ne doit rester figé à mi-chemin).
 func rest() -> void:
-	now = Vector4.ZERO
+	now = Vector4(clampf(closed_lids, 0.0, 1.0), 0.0, 0.0, 0.0)
 	smile = 0.0
 	gaze = Vector2.ZERO
 	mesh.set_instance_shader_parameter("regard", gaze)
@@ -183,7 +185,7 @@ func advance(delta: float) -> void:
 	_clock += delta
 	_look(delta)
 	var ease_ := clampf(delta * EASE, 0.0, 1.0)
-	var lids := maxf(float(_mood.get("paupieres", 0.0)), _blinking(delta))
+	var lids := maxf(clampf(closed_lids, 0.0, 1.0), maxf(float(_mood.get("paupieres", 0.0)), _blinking(delta)))
 	now.x = lids if lids > now.x else move_toward(now.x, lids, delta * 9.0)
 	now.y = lerpf(now.y, float(_mood.get("sourcils", 0.0)), ease_)
 	now.z = lerpf(now.z, float(_mood.get("colere", 0.0)), ease_)

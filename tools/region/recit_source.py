@@ -10,7 +10,7 @@ from recit_commun import AUTO, pose
 R, R4, B, B4, T, G, G4, P, P4, K, D = "cour_novices", "cour_novices.ch4", "bassin_source", "bassin_source.ch4", "terrasses_source", "gorge_echos", "gorge_echos.ch4", "chemin_pelerins", "chemin_pelerins.ch4", "kossa", "digue_kossa"
 NEAR, SOON = {"rayon": 2.0}, {**AUTO, "rayon": 5.0}
 TRIGGERS = {
-    "reve": (R, "reve", [-58, -30], {}), "exercice": (R, "exercice", [-45, -44], SOON), "fouille": (R, "fouille", [-35, -13], SOON), "autel": (R, "autel", [-42.4, -47], {"rayon": 3.0}), "mensonge": (R, "mensonge", [-57, -30], SOON),
+    "reve": (R, "reve", [-58, -30], {}), "exercice": (R, "exercice", [-44.5, -43.2], {**AUTO, "rayon": 1.8}), "fouille": (R, "fouille", [-35, -13], SOON), "autel": (R, "autel", [-42.4, -47], {"rayon": 3.0}), "mensonge": (R, "mensonge", [-57, -30], SOON),
     "foyer": (R, "foyer", [-45, -28], {"rayon": 2.6}), "porte_soins": (R, "porte_soins", [-20.4, -32], {"rayon": 1.8}), "eau_1": (R, "eau_1", [-35.4, -40], NEAR), "eau_2": (R, "eau_2", [-35.4, -40], NEAR),
     "depart": (R4, "depart", [-45, -21.4], SOON), "vers_chapitre5": ("cour_novices.ch5", "vers_chapitre5", [-45, -30], {"si": "chapitre4.fini & ch4.etape=fin & !ch5.etape"}),
     "cle": (B, "cle", [-45, -81], {**AUTO, "rayon": 4.0}), "maitrise": (B4, "maitrise", [-45, -81], {**AUTO, "rayon": 4.0}),
@@ -32,7 +32,7 @@ ACTORS = {
     **{f"{n}_depart": (R4, f"{n}_depart", at, turn, A(body) if body else {}) for n, at, turn, body in (("aya", [-46.6, -25], 10, "mere_aya"), ("ndeye", [-43.2, -24], -10, ""), ("tano", [-47.6, -22.6], 60, ""), ("ahou", [-42.2, -22], -60, ""), ("nene", [-43.6, -20.4], -140, "nene"))},
     "veilleuse_terrasses": (T, "veilleuse_terrasses", [-91.4, -27], 170, A("veilleuse")), "ndeye_fond": (G4, "ndeye_gorge", [-96.4, 91.6], 200, {}), "tano_fond": (G4, "tano_gorge", [-99.6, 91.8], 160, {}),
     "ahou_siege": (P4, "ahou_siege", [-36, -8.4], 60, {}), "nene_siege": (P4, "nene_siege", [-31.4, -11.6], -30, A("nene")), "tano_siege": (P4, "tano_siege", [-33.4, -5.6], 30, {}), "ndeye_siege": (P4, "ndeye_siege", [-36.4, -11.6], 60, {}), "veilleuse_pont": (P, "veilleuse_pont", [40.6, 55.4], 90, A("veilleuse")),
-    "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, A("garde_essomba")), "soldat_2": (K, "soldat_2", [101, 57], 190, A("lancier_casque")), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
+    "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, (A("garde_essomba") | {"combat": "soldats_kossa"})), "soldat_2": (K, "soldat_2", [101, 57], 190, (A("lancier_casque") | {"combat": "soldats_kossa"})), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
 }
 SICK, OPEN = "ch4.etape=fievre_kossa | ch4.etape=digue", "recit.ch4_03_kossa & !recit.ch4_05_rempart"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
@@ -90,12 +90,12 @@ def stealth():
 
 if __name__ == "__main__":
     pose(source.PLACE, "recit_source", "chapitres 3 et 4", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("chiens_retour", "varans_1", "belvedere_singes"), trial_if="chapitre4.fini & !ch4.etape",
-         folk_if={"novice": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_a": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_b": "!ch3.etape=fouille & !ch4.etape=siege", "pelerin": "!ch3.etape=fouille & !ch4.etape=siege", "kossa_riz": "!ch4.etape", "enfant_k": "!ch4.etape=rempart"})
+         folk_if={"novice": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_a": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "enfant_b": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "pelerin": "!ch3.etape=fouille & !ch4.etape=siege", "kossa_riz": "!ch4.etape", "enfant_k": "!ch4.etape=rempart"})
     write("data/recit/discretion/source_region.json", {"_doc": "Écrit par tools/region/recit_source.py : la Cour fouillée (chapitre 3) dans la région. Valeurs [D].", "passages": stealth()}, 1)
     DRY = "kossa.digue_reparee | !ch4.etape"
     write("data/regions/source_recit.json", {
         "_doc": "Les chapitres 3 et 4 dans la région ([RegionStory]), écrit par tools/region/recit_source.py ; mêmes champs que savanes_recit.json. eau : l'éboulement du sentier d'en bas tient tout le chapitre 3 ; la brèche de la digue coule jusqu'à la réparation, puis les claies la ferment et les glyphes reprennent. Valeurs [D].",
-        "region": source.PLACE, "drapeau": "region.source",
+        "region": source.PLACE, "drapeau": "region.source", "chapitre_max": 4,
         "arrivees": {R: [[[0, -10], [-45, -44]], [[-7, 0], [-57, -30]], [[12, 4], [-23, -31]], [[0, 6.4], [-45, -22]], [[2, 12.5], [-35, -13]]], B: [[[0, 8.5], [-45, -80]]], T: [[[12, 8], [-64, -32]]], G: [[[0, 28], [-59, -11]], [[.5, -24], [-98, 95]]],
                      P: [[[0, 30], [-34, -10]]], K: [[[0, 16], [97, 87]], [[0, -14], [97, 47]], [[0, -15.6], [97, 47]]], D: [[[0, 27.6], [98, 34]]]},
         "flammes": True, "energie": [{"si": DRY, "valeur": 1.0}, {"si": "ch4.etape", "valeur": .35}],

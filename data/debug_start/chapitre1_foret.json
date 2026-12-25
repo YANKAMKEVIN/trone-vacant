@@ -1,0 +1,16 @@
+{
+  "_doc": "État construit pour relire les couronnes des pins et le plan d’arrivée en forêt. Ne valide pas la progression précédente.",
+  "place": "foret_brumes",
+  "position": [
+    0,
+    0,
+    22
+  ],
+  "yaw": 0,
+  "moment": "jour",
+  "flags": {
+    "prologue.fini": true,
+    "ch1.etape": "foret",
+    "recit.ch1_04_foret": true
+  }
+}

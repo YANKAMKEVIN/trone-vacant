@@ -40,17 +40,20 @@ var place: String = ""
 ## Scène vue une seule fois (drapeau `recit.<id>` posé à la fin).
 var once: bool = true
 var steps: Array[Dictionary] = []
+## Identifiants canoniques, distincts des répliques traduites.
+var checkpoints: Array[String] = []
 ## Étiquette → index de l'étape.
 var labels: Dictionary = {}
 
 
-static func from_data(data: Dictionary) -> StoryScene:
+static func from_data(data: Dictionary, canonical: Array[String] = []) -> StoryScene:
 	var scene := StoryScene.new()
 	scene.id = str(data.get("id", ""))
 	scene.place = str(data.get("lieu", ""))
 	scene.once = bool(data.get("une_fois", true))
 	for step: Variant in data.get("etapes", []):
 		scene.steps.append(step if step is Dictionary else {})
+	scene.checkpoints = canonical if not canonical.is_empty() else StoryCheckpoint.anchors(scene.steps)
 	for i in scene.steps.size():
 		if scene.steps[i].has("etiquette"):
 			scene.labels[str(scene.steps[i]["etiquette"])] = i

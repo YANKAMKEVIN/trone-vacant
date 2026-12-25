@@ -1,0 +1,31 @@
+{
+  "acteur": "sika",
+  "arrivees_ignorees_dans_le_banc": true,
+  "audio": "Dummy",
+  "cas": "yande",
+  "controle_headless": false,
+  "corps_avant": {
+    "yande": true
+  },
+  "corps_pendant": {
+    "yande": false
+  },
+  "estimation_a_distance_camera": {
+    "draw_calls": 452,
+    "shadow_lights": 1,
+    "triangles": 992783
+  },
+  "etat_construit": true,
+  "mesure_telephone": false,
+  "modeles": {
+    "coumba": 1,
+    "ndeye": 1,
+    "sika": 1,
+    "yande_eclaireuse": 1
+  },
+  "pause_photo": true,
+  "source": "54b2534f",
+  "essai_humain": false,
+  "cadence_fixe": 8,
+  "comptage_modeles": "CharacterModel uniquement ; Kamé utilise KameModel"
+}

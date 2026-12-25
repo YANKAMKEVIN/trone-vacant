@@ -27,8 +27,18 @@
       "texte": "Mets ta main au-dessus. Plus près."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "forge_main_au_feu"
+    },
+    {
       "dit": "kame",
-      "texte": "Il ne me brûle pas."
+      "texte": "Il ne me brûle pas.",
+      "plan": "insert",
+      "objet": "fourneau"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "forge_main_retirer"
     },
     {
       "dit": "ngando",

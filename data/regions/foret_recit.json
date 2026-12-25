@@ -2,6 +2,7 @@
  "_doc": "Le chapitre 8 dans la région ([RegionStory]), écrit à la main ; mêmes champs que savanes_recit.json. flammes : les feux ne dépendent pas de l'énergie, seule la sève faiblit tant que la source est barrée. eau ([RegionWater]) : lignes d'eau montrées avant et après `si`, et la pièce qui cède. repos : drapeaux dont l'énergie sert de fond à la vague. Valeurs [D].",
  "region": "foret_region",
  "drapeau": "region.foret",
+ "chapitre_max": 8,
  "arrivees": {
   "lisiere": [
    [

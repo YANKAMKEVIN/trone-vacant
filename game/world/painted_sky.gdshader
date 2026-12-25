@@ -80,7 +80,7 @@ void sky() {
 	}
 	// Sous l'horizon : brume de l'horizon, puis sol.
 	color = mix(color, mix(horizon.rgb, sol.rgb, smoothstep(0.0, 0.25, -up)),
-		smoothstep(0.0, -0.03, up));
+		1.0 - smoothstep(-0.03, 0.0, up));
 	float facing = dot(dir, normalize(astre_direction));
 	if (nuit) {
 		vec3 m = normalize(astre_direction);

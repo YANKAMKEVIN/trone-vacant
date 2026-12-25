@@ -1,0 +1,54 @@
+{
+  "_doc": "Parcours ciblé de revue 3D : porte du fleuve, combat, forêt et séparation aux Veilleuses. Départ construit après le choix de la main d’Alma ; ne prouve pas les premières scènes du prologue.",
+  "expect_flags": [
+    "prologue.fini",
+    "prologue.main=alma",
+    "recit.prologue_09",
+    "prologue.couloir_traverse",
+    "prologue.foret_traversee",
+    "combat.soldats_porte"
+  ],
+  "timeout_s": 180,
+  "etapes": [
+    {
+      "place": "jardins_fleuve",
+      "attendre_voyage": true,
+      "waypoints": []
+    },
+    {
+      "place": "foret_fleuve",
+      "attendre_voyage": true,
+      "run": true,
+      "waypoints": [
+        {
+          "position": [
+            -4.0,
+            -5.0
+          ],
+          "attendre": 4.5
+        },
+        [
+          -4.5,
+          -18.0
+        ]
+      ],
+      "agir": [
+        "cachette_fourre"
+      ]
+    },
+    {
+      "place": "portes_veilleuses",
+      "waypoints": [
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "attendre_voyage": true
+    },
+    {
+      "place": "monts_region",
+      "waypoints": []
+    }
+  ]
+}

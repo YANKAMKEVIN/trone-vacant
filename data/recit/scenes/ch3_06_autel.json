@@ -7,8 +7,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "autel_cachette"
+    },
+    {
       "dit": "sika",
-      "texte": "(L'autel. Un soldat tourne l'angle du dortoir. Il n'y a plus nulle part où aller.)"
+      "texte": "(L'autel. Un soldat tourne l'angle du dortoir. Il n'y a plus nulle part où aller.)",
+      "plan": "insert",
+      "objet": "autel"
     },
     {
       "evenement": "reve",
@@ -25,8 +31,14 @@
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "autel_vision"
+    },
+    {
       "dit": "sika",
-      "texte": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)", "plan": "insert", "objet": "autel"
+      "texte": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)",
+      "plan": "insert",
+      "objet": "autel"
     },
     {
       "notification": "Nouvelle voie : VISION",
@@ -64,12 +76,17 @@
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "autel_sika_se_montre"
+    },
+    {
       "dit": "sika",
       "texte": "Laissez-les. C'est moi que vous regardez."
     },
     {
       "dit": "owona",
-      "texte": "(Glacé, soudain.) Tiens donc. Elle parle."
+      "texte": "(Glacé, soudain.) Tiens donc. Elle parle.",
+      "plan": "gros_plan"
     },
     {
       "cinematique": false
@@ -83,6 +100,10 @@
     },
     {
       "etiquette": "cachee"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "autel_owona_contourne"
     },
     {
       "dit": "owona",

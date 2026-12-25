@@ -1,0 +1,24 @@
+{
+  "acteur": "kame",
+  "audio": "Dummy",
+  "camera": "Transform3D(0.48998237, 0.10397359, -0.86550957, 2.7377158e-05, 0.9928598, 0.11928766, 0.87173235, -0.058472544, 0.48648092, -1.1639194, 1.5260588, 5.733827)",
+  "energie_production": 1.79999995231628,
+  "etat_construit": true,
+  "pause_photo": true,
+  "prises": [
+    {
+      "calque": 2,
+      "energie": 0.55,
+      "image": "grenier-caves-avant.png"
+    },
+    {
+      "calque": 2,
+      "energie": 1.79999995231628,
+      "image": "grenier-caves-apres.png"
+    }
+  ],
+  "rencontre": "caves",
+  "source": "5e8c41dc",
+  "controle_headless": false,
+  "essai_humain": false
+}

@@ -17,12 +17,14 @@ var cinematic: MotionPlayer
 var warmup: ShaderWarmup
 ## Emplacement imposé (captures) ; vide = celui des options de lancement.
 var slot_override: String = ""
+## Options déjà choisies par un banc ; le lancement normal conserve son analyse de commande.
+var options_override: LaunchOptions
 var traveling: bool = false
 var _queued_travel: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	options = LaunchOptions.parse(launch_args())
+	options = options_override if options_override != null else LaunchOptions.parse(launch_args())
 	for arg in options.unknown:
 		push_warning("Option de lancement inconnue : %s" % arg)
 	Graphics.setup(options.graphics, options.graphics_overrides)

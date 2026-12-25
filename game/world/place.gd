@@ -156,6 +156,8 @@ func _ready() -> void:
 	story.name = "Recit"
 	story.setup(self)
 	add_child(story)
+	preload("res://game/story/story_heirlooms.gd").attach(self)
+	preload("res://game/story/story_carried_jar.gd").attach(self)
 	camp = CampLayer.attach(self)
 	journey = JourneyLayer.attach(self)
 	army = ArmyLayer.attach(self)
@@ -188,6 +190,8 @@ func put_hero(at: Vector2, yaw: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# La région reste chargée après l’épreuve : le pouvoir doit agir dès son acquisition.
+	player.wind_run = bool(state.flags.get("deblocage.vent", false))
 	player.camera_yaw = camera_rig.yaw
 	state.play_time += delta
 	_play_steps()

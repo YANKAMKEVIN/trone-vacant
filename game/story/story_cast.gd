@@ -8,24 +8,38 @@ extends Node3D
 
 const NPC_HEIGHT: float = 1.6
 const NPC_RADIUS: float = 0.28
+const ACTING_PATH := "res://data/recit/interpretation_3d.json"
 
 var director: StoryDirector
 ## Personnages posés : {"si": condition, "body": StaticBody3D, "who": personnage}.
 var members: Array[Dictionary] = []
+var _fighting: Array[StaticBody3D] = []
 
 
 static func attach(target: StoryDirector) -> StoryCast:
 	var cast := StoryCast.new()
 	cast.name = "Personnages"
 	cast.director = target
-	target.place.add_child.call_deferred(cast)
+	cast._attach_later.call_deferred(weakref(target.place))
+	target.line_presented.connect(cast._on_line)
 	target.scene_finished.connect(func(_id: String) -> void: cast.refresh())
 	return cast
 
 
+## Un voyage peut détruire le lieu avant l'ajout différé : ne pas laisser un acteur orphelin.
+func _attach_later(parent_ref: WeakRef) -> void:
+	var parent := parent_ref.get_ref() as Node
+	if parent == null or not parent.is_inside_tree():
+		queue_free()
+		return
+	parent.add_child(self)
+
+
 func _ready() -> void:
 	var place := director.place
-	for actor in StoryCatalog.actors(place.layout.id):
+	var actors := StoryCatalog.actors(place.layout.id).duplicate()
+	actors.append_array(DataFile.load_dict(ACTING_PATH).get("distribution", {}).get(place.layout.id, []))
+	for actor: Dictionary in actors:
 		_add(str(actor.get("id", "")), str(actor.get("personnage", "")), actor)
 	for trigger in director.triggers:
 		var npc: Variant = trigger.get("pnj", false)
@@ -37,12 +51,17 @@ func _ready() -> void:
 
 ## Montre les personnages dont la condition tient, retire les autres (corps et collision).
 func refresh() -> void:
+	var scene_id := director.runner.scene.id if director.runner != null else ""
 	for member in members:
 		var body: StaticBody3D = member.body
-		var here := StoryScene.holds(str(member.si), director.place.state.flags)
+		var during := str(member.get("pendant", ""))
+		var here := StoryScene.holds(str(member.si), director.place.state.flags) and not body in _fighting \
+			and (during.is_empty() or during == scene_id)
 		body.visible = here
 		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
+		if member.get("pose") != null:
+			(member.pose as WorkPose).gesture = str(member.gesture)
 
 
 ## Vrai si le personnage [param who] (modèle) est posé et visible dans le lieu : ses
@@ -70,8 +89,11 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 		float(at[1]))
 	body.rotation.y = deg_to_rad(float(data.get("orientation_deg", 0.0)))
 	var model := CharacterModel.create(str(data.get("corps", who)))
+	var pose: WorkPose = null
 	if model != null and data.has("geste"):
-		WorkPose.attach(model.skeleton, str(data.geste))
+		pose = WorkPose.attach(model.skeleton, str(data.geste))
+		if pose != null:
+			pose.gesture = str(data.geste)
 	if model != null:
 		model.play(str(data.get("anim", "idle")))
 		body.add_child(model)
@@ -86,7 +108,8 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
-	members.append({"si": str(data.get("si", "")), "body": body, "who": who})
+	members.append({"si": str(data.get("si", "")), "pendant": str(data.get("pendant", "")),
+		"body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 
 func _volume() -> MeshInstance3D:
@@ -101,3 +124,37 @@ func _volume() -> MeshInstance3D:
 	material.albedo_color = Color("3a4a7a")
 	mesh.material_override = material
 	return mesh
+
+
+## Le travail s’interrompt quand une conversation commence, puis reprend à sa fin.
+func _on_line(_step: Dictionary) -> void:
+	refresh()
+	for member in members:
+		if member.get("pose") != null:
+			(member.pose as WorkPose).gesture = ""
+
+
+## Le corps de récit cède sa place à son double de combat, puis revient après le bilan.
+func suspend_for_battle(group: Dictionary, battle: Battle = null) -> void:
+	var catalog := BattleCatalog.shared()
+	var participants: Array[String] = []
+	if battle != null:
+		for fighter in battle.fighters:
+			if fighter.active:
+				participants.append(str(catalog.fighters.get(fighter.base_id, {}).get("personnage_recit", fighter.base_id)))
+	else:
+		var encounter: Dictionary = catalog.encounters.get(str(group.get("rencontre", "")), {})
+		for entry: Dictionary in encounter.get("ennemis", []) + encounter.get("equipe", []):
+			var id := str(entry.get("id", ""))
+			participants.append(str(catalog.fighters.get(id, {}).get("personnage_recit", id)))
+	for member in members:
+		var participant := str(member.combat) == str(group.get("id", "")) and not str(member.combat).is_empty()
+		participant = participant or str(member.who) in participants
+		if participant and not (member.body as StaticBody3D) in _fighting:
+			_fighting.append(member.body)
+	refresh()
+
+
+func restore_after_battle() -> void:
+	_fighting.clear()
+	refresh()

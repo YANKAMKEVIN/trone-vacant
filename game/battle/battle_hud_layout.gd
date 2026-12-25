@@ -12,12 +12,21 @@ static func apply(hud: BattleHud) -> void:
 	hud.actions.dock(float(hud.stage.get("actions_anchor")) if "actions_anchor" in hud.stage else 1.0, m)
 	SpearMenu2D.place(hud, band, m)
 	CombatUi.reserve_team_strip(hud, band, m)
+	# Retour dans la même colonne que les choix 3D, avec sa propre ligne sous la liste.
+	# L'ancienne position près des fiches obligeait à traverser l'écran pour annuler.
+	var back_size := hud._back.custom_minimum_size
+	if not hud.stage is BattleStage2D:
+		hud._back.position = Vector2(hud.size.x - m - back_size.x, hud.size.y - m - back_size.y)
+		if hud._back.visible:
+			var footer := back_size.y + UiTokens.size("espacement")
+			hud.actions.offset_top -= footer
+			hud.actions.offset_bottom -= footer
+	else:
+		hud._back.position = Vector2(hud._card_column.position.x + hud._card_column.get_combined_minimum_size().x
+			+ UiTokens.size("espacement"), hud.size.y - m - back_size.y)
 	# La liste s'arrête sous la barre du haut (vitesse, ou bandeau d'entraînement).
 	var top := UiTokens.size("pratique_bandeau") if hud.practice else m * 0.4 + UiTokens.size("cible_min")
 	hud.actions.list_room = hud.size.y + hud.actions.offset_bottom - top - UiTokens.size("espacement")
-	# À droite des fiches, en bas : au-dessus d'elles, il couvrait les pieds du second combattant.
-	hud._back.position = Vector2(hud._card_column.position.x + hud._card_column.get_combined_minimum_size().x
-		+ UiTokens.size("espacement"), hud.size.y - m - hud._back.custom_minimum_size.y)
 	hud.order_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	hud.order_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hud.order_bar.offset_top = m * 0.4

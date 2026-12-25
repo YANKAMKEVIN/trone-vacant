@@ -133,3 +133,28 @@ func test_hero_eases_in_and_does_not_tread_against_a_wall() -> void:
 		if not hero.figure.walking:
 			break
 	assert_false(hero.figure.walking, "contre le mur, la planche s'arrête")
+
+
+func test_aya_and_alma_scene_poses_do_not_leak_into_the_chapter4_room() -> void:
+	var state := GameState.new()
+	state.place = "chambre_aya"
+	state.flags = {"chapitre1.fini":true, "ch4.etape":"chambre"}
+	ChapterCards.mark_seen(state.flags)
+	var place := Place2D.create(state)
+	add_child_autofree(place)
+	place.story.set_process(false)
+	place.story.set_physics_process(false)
+	await wait_physics_frames(3)
+	place.story.runner = null
+	place.refresh_cast()
+	for id in ["aya_pardon", "alma_pardon"]:
+		assert_false(place.member(id).visible, "%s reste hors de la visite du chapitre 4" % id)
+	var scene := place.story.catalog.scene("ch12_aya_02_chambre")
+	place.story.runner = StoryRunner.new(scene, state.flags)
+	place.story.scene_started.emit(scene.id)
+	for id in ["aya_pardon", "alma_pardon"]:
+		assert_true(place.member(id).visible, "%s est présent pendant le pardon" % id)
+	place.story.runner = null
+	place.story.scene_finished.emit(scene.id)
+	for id in ["aya_pardon", "alma_pardon"]:
+		assert_false(place.member(id).visible, "%s cède la place après la scène" % id)

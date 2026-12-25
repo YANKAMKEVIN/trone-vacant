@@ -153,3 +153,20 @@ func test_a_body_taken_off_the_scene_asks_nothing_of_the_world() -> void:
 	life.skeleton.skeleton_updated.emit()
 	assert_engine_error_count(0)
 	body.free()
+
+
+func test_a_tableau_can_hold_the_lids_closed_without_a_blink_reopening_them() -> void:
+	var life := _face("essomba")
+	life.closed_lids = 1.0
+	var least := 1.0
+	for i in 180:
+		life.advance(1.0 / 60.0)
+		least = minf(least, life.now.x)
+	assert_gt(least, .99)
+	life.rest()
+	assert_eq(life.now.x, 1.0, "sortir du champ ne rouvre pas les yeux")
+	life.closed_lids = 0.0
+	for i in 120:
+		life.advance(1.0 / 60.0)
+		least = minf(least, life.now.x)
+	assert_lt(least, .05, "le verrou retiré, le visage retrouve ses clignements")

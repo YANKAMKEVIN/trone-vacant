@@ -2,6 +2,7 @@
  "_doc": "Le chapitre 7 dans la région ([RegionStory]), écrit par tools/region/recit_collines.py ; mêmes champs que savanes_recit.json. La foudre captive (turquoise) dort tant que le gibet est debout ; les forges, elles, ne s'éteignent jamais. eau.cede : le gibet tombe. Valeurs [D].",
  "region": "collines_region",
  "drapeau": "region.collines",
+ "chapitre_max": 7,
  "arrivees": {
   "piste_scories": [
    [

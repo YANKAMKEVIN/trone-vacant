@@ -32,8 +32,9 @@ func is_open() -> bool:
 
 
 func _on_event(event: String, step: Dictionary) -> void:
-	if event == "marche":  # mise en scène du jeu 2D ([CastWalk2D]) : la 3D n'a rien à jouer, la scène reprend
-		story().resume.call_deferred()
+	if event == "marche":
+		CastWalk3D.run(place, step)
+		story().resume_later()
 		return
 	if not event in EVENTS or screen != null:
 		return

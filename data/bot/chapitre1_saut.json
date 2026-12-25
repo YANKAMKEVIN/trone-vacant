@@ -1,0 +1,27 @@
+{
+  "_doc": "Joue le véritable dialogue final et le carton, puis attend le voyage au Sentier pour capturer Kamé adulte. Départ construit, pas un chapitre entier.",
+  "expect_flags": [
+    "chapitre1.fini",
+    "recit.ch1_07_saut"
+  ],
+  "timeout_s": 80,
+  "etapes": [
+    {
+      "place": "ecole_monts",
+      "waypoints": [
+        {
+          "position": [
+            0,
+            -11
+          ],
+          "attendre": 1.0
+        }
+      ],
+      "attendre_voyage": true
+    },
+    {
+      "place": "sentier_brumes",
+      "waypoints": []
+    }
+  ]
+}

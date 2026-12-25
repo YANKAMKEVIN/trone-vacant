@@ -20,6 +20,10 @@ var _dialogues: bool = false
 var _without_images: bool = false
 var _pending: Dictionary = {}
 var _lines: int = 0
+var _opening_frame: String = ""
+var _performance_frame: String = ""
+var _vision_frame: String = ""
+var _travel_frame: String = ""
 var _capturing: bool = false
 
 
@@ -83,11 +87,40 @@ func _poll(boot: Node) -> void:
 	if place == null or not is_instance_valid(place):
 		return
 	var id: String = str(place.layout.id)
+	if place.shots != null and place.shots.playing and place.shots.camera != null:
+		var progress: float = place.shots._time / maxf(place.shots._duration, 0.01)
+		var phase := 2 if progress >= 0.9 else (1 if progress >= 0.45 else 0)
+		var key := "%s_%d" % [place.get_instance_id(), phase]
+		if key != _travel_frame:
+			_travel_frame = key
+			_shot("voyage_%s_%d" % [id, phase])
 	if id != _last_place:
 		_last_place = id
 		_say("%03d lieu %s" % [_n, id])
 		_tree.create_timer(1.2, true, false, true).timeout.connect(func() -> void: _shot("lieu_" + id))
+	var opening := place.get_node_or_null("Ouverture") as SceneOpening
+	if opening != null and opening._shot >= 0:
+		var half := opening._time >= float(opening.spec.plans[opening._shot].duree) * 0.5
+		var key := "%s_%d_%s" % [opening.get_instance_id(), opening._shot, half]
+		if key != _opening_frame:
+			_opening_frame = key
+			_shot("ouverture_%d_%s" % [opening._shot, "milieu" if half else "debut"])
 	var story: StoryDirector = place.story
+	var vision := _tree.root.get_node_or_null("VisionDuLac") as LakeVision
+	if vision != null and not vision.restored:
+		var mid := (float(LakeVision.BEATS[vision.beat]) + float(LakeVision.BEATS[vision.beat + 1])) * 0.5
+		var key := "%s_%d" % [vision.get_instance_id(), vision.beat]
+		if vision.time >= mid and key != _vision_frame:
+			_vision_frame = key
+			_shot("vision_lac_%d" % vision.beat)
+	var performance := place.get_node_or_null("Interpretation") as ScenePerformance
+	if performance != null and performance.playing and performance.beat >= 0:
+		var shot: Dictionary = performance.spec.plans[performance.beat]
+		var half := performance.beat_time >= float(shot.duree) * 0.5
+		var key := "%s_%d_%s" % [performance.get_instance_id(), performance.beat, half]
+		if key != _performance_frame:
+			_performance_frame = key
+			_shot("jeu_%s_%d_%s" % [performance.id, performance.beat, "milieu" if half else "debut"])
 	if story != _last_story:
 		_last_story = story
 		story.line_presented.connect(_queue_line.bind(story))
@@ -134,9 +167,19 @@ func _hold_line() -> void:
 			if layer is Curtain2D:
 				visuals[layer] = layer.process_mode
 				layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	if story is StoryDirector and story.staging != null:
+		for body: Dictionary in story.staging.bodies.values():
+			var frame: Variant = body.get("frame")
+			if is_instance_valid(frame):
+				visuals[frame] = frame.process_mode
+				frame.process_mode = Node.PROCESS_MODE_ALWAYS
 	# La lecture ne déplace pas les patrouilles pendant que le bot est arrêté.
 	_tree.paused = true
 	Engine.time_scale = 1.0
+	if story is StoryDirector:
+		story.place.player.model.animate(0.0, 0.0, 0.25)
+	# La pose se stabilise sans laisser les patrouilles marcher pendant la préparation.
+	await _tree.create_timer(0.25, true, false, true).timeout
 	await _tree.create_timer(1.3, true, false, true).timeout
 	if is_instance_valid(story) and story.panel != null and story.panel.is_visible_in_tree():
 		if not story.panel.is_waiting() and not story.choices.visible:
@@ -174,6 +217,9 @@ func _on_added(node: Node) -> void:
 
 ## Le premier dialogue peut lancer un combat avant le premier pas du bot.
 func _prepare_field(place: Node) -> void:
+	# Le robot relit ici les vrais plans ; les contrôles headless restent sans film.
+	if place is Place and not _without_images:
+		(place as Place).shots_enabled = DisplayServer.get_name() != "headless"
 	var field := place.get_node_or_null("Rencontres") as EncounterField
 	if field != null:
 		field.autoplay = true
@@ -196,10 +242,13 @@ func _after_frames(frames: int, tag: String) -> void:
 
 ## Écrans noirs (fiches de chapitre, fondus) : ignorés.
 func _is_black(img: Image) -> bool:
-	for k in 12:
-		var c := img.get_pixel(int(img.get_width() * (0.1 + 0.07 * k)), int(img.get_height() * (0.2 + 0.05 * k)))
-		if c.r + c.g + c.b > 0.06:
-			return false
+	# La bande de texte et le titre peuvent être lumineux devant un monde entièrement noir.
+	# Échantillonner le décor, au-dessus du panneau et sous le titre.
+	for y in [0.18, 0.30, 0.42, 0.54, 0.64]:
+		for x in [0.10, 0.25, 0.40, 0.55, 0.70, 0.85]:
+			var c := img.get_pixel(int(img.get_width() * x), int(img.get_height() * y))
+			if c.r + c.g + c.b > 0.06:
+				return false
 	return true
 
 
@@ -212,9 +261,13 @@ func _shot(tag: String) -> void:
 		return
 	_capturing = true
 	var img: Image = await _render_image()
-	if not _is_black(img):
+	var black := _is_black(img)
+	if not black or tag.begins_with("dlg_") or tag.begins_with("jeu_") or tag.begins_with("vision_"):
 		img.save_png("%s/%03d_%s.png" % [_dir, _n, tag])
 		_n += 1
+		if black:
+			_say("CADRAGE_NOIR " + tag)
+			print("CADRAGE_NOIR " + tag)
 	_capturing = false
 	capture_finished.emit()
 

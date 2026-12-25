@@ -17,6 +17,16 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 	if event == "combat":
 		d.combat.start(step)
 		return
+	if event == "jeu_scene":
+		await ScenePerformance.play(d, str(step.get("id", "")))
+		d.resume()
+		return
+	if event == "vision3d":
+		if await LakeVision.play(d, str(step.get("id", ""))):
+			d.resume_visualized()
+		else:
+			d.resume()
+		return
 	if event == "son":
 		SoundCues.play(str(step.get("id", "")))
 		d.resume_later()
@@ -53,7 +63,9 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		d.resume_later()
 		return
 	if PartyEvents.handles(event):
-		PartyEvents.apply(d.host.state.party, event, step)
+		var changed := PartyEvents.apply(d.host.state.party, event, step)
+		if changed and event in ["rejoint", "quitte"]:
+			d.host.party_changed()
 		d.resume_later()
 		return
 	if d.story_event.get_connections().is_empty():

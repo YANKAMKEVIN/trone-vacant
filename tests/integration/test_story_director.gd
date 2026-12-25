@@ -112,3 +112,31 @@ func test_unknown_scene_is_refused() -> void:
 func test_bars_height_matches_cinema_ratio() -> void:
 	assert_almost_eq(CinemaBars.bar_height(Vector2(2350, 1080), 2.35), 40.0, 0.01)
 	assert_eq(CinemaBars.bar_height(Vector2(1000, 400), 2.35), 0.0)
+
+
+func test_the_junction_notification_names_the_fallen_companion_in_both_languages() -> void:
+	var language := I18n.language()
+	place.state.flags["fin.etre_cher"] = "abena"
+	for lang in ["fr", "en"]:
+		I18n.set_language(lang)
+		var catalog := StoryCatalog.shared()
+		var notification: Dictionary = {}
+		for step: Dictionary in catalog.scene("ch14_05_jonction").steps:
+			if str(step.get("notification", "")).contains("{nom:"):
+				notification = step.duplicate(true)
+		assert_false(notification.is_empty())
+		var scene_id: String = "qa_notification_nom_" + str(lang)
+		catalog._scenes[scene_id] = StoryScene.from_data({
+			"id":scene_id, "une_fois":false, "etapes":[notification, {"attendre":1.0}]})
+		place.story.catalog = catalog
+		place.story.banner.queue.clear()
+		assert_true(place.story.play(scene_id))
+		assert_eq(place.story.banner.queue.size(), 1)
+		if place.story.banner.queue.is_empty(): continue
+		var text := str(place.story.banner.queue[0].texte)
+		assert_true(text.begins_with("Abena"), "%s : le nom choisi par la partie est affiché" % lang)
+		assert_false(text.contains("{nom:"), "aucun marqueur technique à l’écran")
+		assert_true(text.contains("ne se relèvera pas" if lang == "fr" else "will not rise again"))
+		place.story._end(false)
+		catalog._scenes.erase(scene_id)
+	I18n.set_language(language)

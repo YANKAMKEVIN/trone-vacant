@@ -1,0 +1,126 @@
+{
+  "prises": [
+    {
+      "prise": "depart",
+      "video": "/private/tmp/qa-gorge-depart-v5.mp4",
+      "sha256": "77f30ac8004ef07f5d1498e278490c8ea0ad0a98249adb5a426149d7ef0ecdd2",
+      "images": 260,
+      "fps": 24,
+      "secondes": 10.833333333333334,
+      "audio": false,
+      "fixture_construite": true,
+      "revue": "4 échantillons vidéo 0 / 3,333 / 6,667 / 10 s et plan natif image 40 ; premières images de préparation hors parcours normal",
+      "repliques": [
+        {
+          "image": 66,
+          "positions": {
+            "ndeye": "(-56.8, 25.995, -11.5)",
+            "sika": "(-59.0, 26.01, -13.0)",
+            "tano": "(-62.0, 25.925, -11.5)"
+          },
+          "texte": "Tout ce chemin pour des herbes. Et tout ce chemin pour remonter, après."
+        },
+        {
+          "image": 163,
+          "positions": {
+            "ndeye": "(-56.8, 25.995, -11.5)",
+            "sika": "(-59.0, 26.01, -13.0)",
+            "tano": "(-62.0, 25.925, -11.5)"
+          },
+          "texte": "Les herbes de fièvre poussent au fond, au bord de l'eau. Il y a des chiens sauvages dans la Gorge, cette saison. Reste derrière moi."
+        }
+      ]
+    },
+    {
+      "prise": "soin",
+      "video": "/private/tmp/qa-gorge-soin-v5.mp4",
+      "sha256": "5b9dd81b377262d8553d7118977a179b4973eefcfed8a81bc5f3825610287dae",
+      "images": 260,
+      "fps": 24,
+      "secondes": 10.833333333333334,
+      "audio": false,
+      "fixture_construite": true,
+      "revue": "4 échantillons vidéo 0 / 3,333 / 6,667 / 10 s et plan natif image 40 ; premières images de préparation hors parcours normal",
+      "repliques": [
+        {
+          "image": 66,
+          "positions": {
+            "ndeye": "(-96.7, 7.0, 91.6)",
+            "sika": "(-98.0, 7.03, 89.0)",
+            "tano": "(-99.6, 7.0, 91.2)"
+          },
+          "texte": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois."
+        },
+        {
+          "image": 163,
+          "positions": {
+            "ndeye": "(-96.7, 7.0, 91.6)",
+            "sika": "(-98.0, 7.03, 89.0)",
+            "tano": "(-99.6, 7.0, 91.2)"
+          },
+          "texte": "Vous entendez ? … Des chiens."
+        }
+      ]
+    }
+  ],
+  "limites": [
+    "Présence aux deux étapes : les personnages ne suivent pas le joueur pendant toute la descente.",
+    "Protection, blessure, guérison et fuite encore racontées ; non animées par ce lot.",
+    "Prises avant le premier combat ; pas un film continu."
+  ],
+  "regression": "build/qa-campagne/reprise-ch3/gorge-presence-final-v3/controle.json",
+  "sources": [
+    "data/recit/interpretation_3d.json",
+    "data/recit/scenes/ch3_04_gorge.json",
+    "data/recit/scenes/ch3_04_soin.json",
+    "game/story/performance_restore.gd"
+  ],
+  "verification_recit": "Comparaison normalisée avec HEAD : textes, choix, récompenses et combats identiques.",
+  "regression_resume": {
+    "scripts": 55,
+    "tests": 409,
+    "assertions": 12555,
+    "sources_stables": true,
+    "parcours_valides": [
+      "chapitre3_region 3D",
+      "chapitre3 2D",
+      "prologue 3D",
+      "prologue 2D",
+      "chapitre5_region 3D",
+      "chapitre5_justice 2D",
+      "chapitre5_pardon 2D",
+      "chapitre14_palais 3D",
+      "chapitre14_palais 2D"
+    ],
+    "limite_banc": "Le nom chapitre5 2D inexistant a été rejeté ; variantes Justice / Pardon contrôlées dans le complément."
+  },
+  "complement": {
+    "sources_stables": true,
+    "resultats": [
+      {
+        "nom": "2d-chapitre5_justice",
+        "code": 0,
+        "ok": true,
+        "secondes": 16.83
+      },
+      {
+        "nom": "2d-chapitre5_pardon",
+        "code": 0,
+        "ok": true,
+        "secondes": 17.96
+      },
+      {
+        "nom": "3d-chapitre14_palais",
+        "code": 0,
+        "ok": true,
+        "secondes": 14.41
+      },
+      {
+        "nom": "2d-chapitre14_palais",
+        "code": 0,
+        "ok": true,
+        "secondes": 6.13
+      }
+    ]
+  }
+}

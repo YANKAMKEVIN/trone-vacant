@@ -5,7 +5,9 @@
   "etapes": [
     {
       "dit": "kame",
-      "texte": "(Des sacs de mil jusqu'au plafond. Tout ce qui manque à Kélenga est ici, compté, marqué au sceau de la Lance.)"
+      "texte": "Les réserves de Kélenga… et les semences de la prochaine saison. Tout est ici.",
+      "plan": "insert",
+      "objet": "sacs_0"
     }
   ]
 }

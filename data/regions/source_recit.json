@@ -2,6 +2,7 @@
  "_doc": "Les chapitres 3 et 4 dans la région ([RegionStory]), écrit par tools/region/recit_source.py ; mêmes champs que savanes_recit.json. eau : l'éboulement du sentier d'en bas tient tout le chapitre 3 ; la brèche de la digue coule jusqu'à la réparation, puis les claies la ferment et les glyphes reprennent. Valeurs [D].",
  "region": "source_region",
  "drapeau": "region.source",
+ "chapitre_max": 4,
  "arrivees": {
   "cour_novices": [
    [

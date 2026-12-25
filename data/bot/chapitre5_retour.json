@@ -1,0 +1,30 @@
+{
+  "_doc": "État construit pour la revue native ciblée du chapitre 5 : retour. Ne prouve pas le raccord depuis une partie normale ; les deux bots complets le contrôlent séparément. Équipe identique au bot de progression, aucune modification du jeu normal.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        {
+          "position": [
+            2,
+            7.5
+          ],
+          "attendre": 6
+        }
+      ],
+      "agir": [],
+      "choix": [],
+      "attendre_voyage": false,
+      "run": true,
+      "arrive_radius": 0.5,
+      "timeout_s": 360,
+      "stuck_s": 6
+    }
+  ],
+  "timeout_s": 480,
+  "expect_flags": [
+    "chapitre5.fini",
+    "ch5.etape=fin",
+    "serment.hautes_savanes=jure"
+  ]
+}

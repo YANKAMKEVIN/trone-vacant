@@ -5,7 +5,7 @@ extends RefCounted
 ## dessin pour tout le village, le téléphone ne calcule rien de plus. Masqué au niveau bas.
 ##
 ## Champs : `moments` (moment → force, 0 à 1), `couleur`, `maisons` (identifiants de `batisses`), `taches`
-## [[x, z, rayon, couleur], …] : halo rond au pied d'une lampe, d'un puits, d'une porte.
+## [[x, z, rayon, couleur, hauteur?], …] : halo au pied des objets ; hauteur = 0,05 m par défaut.
 
 const NODE_NAME: String = "Lueurs"
 ## Longueur de la tache devant le seuil, demi-largeurs au seuil et au bout, en mètres [D].
@@ -100,7 +100,7 @@ static func _halo(tool: SurfaceTool, layout: RoomLayout, spot: Array, force: flo
 	var point := func(ring: int, k: int) -> Array:
 		var at := Vector2(spot[0], spot[1]) + Vector2.RIGHT.rotated(TAU * k / HALO_SIDES) * float(spot[2]) * ring / HALO_RINGS
 		var glow := pow(1.0 - float(ring) / HALO_RINGS, 2.3) * 0.40
-		return [Vector3(at.x, layout.ground_y(at.x, at.y) + 0.05, at.y), Color(color.r * glow, color.g * glow, color.b * glow, 1.0)]
+		return [Vector3(at.x, layout.ground_y(at.x, at.y) + (float(spot[4]) if spot.size() > 4 else .05), at.y), Color(color.r * glow, color.g * glow, color.b * glow, 1.0)]
 	for ring in HALO_RINGS:
 		for k in HALO_SIDES:
 			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]:

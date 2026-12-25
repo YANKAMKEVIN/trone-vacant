@@ -77,7 +77,8 @@ class ReferenceAuditTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         self.fake('print("BOT RÉUSSI : exemple")\n')
         for route in AUDIT.ROUTES:
-            for dimension, folder in (("2d", "deux_d/bot"), ("3d", "bot")):
+            dimensions = (("3d", "bot"),) if route in AUDIT.THREE_D_ROUTES else (("2d", "deux_d/bot"), ("3d", "bot"))
+            for dimension, folder in dimensions:
                 with self.subTest(route=route, dimension=dimension):
                     self.assertTrue((root / "data" / folder / f"{route}.json").is_file())
                     for control in (False, True):

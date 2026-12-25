@@ -27,6 +27,10 @@
     "floor": "3e3632",
     "gold": "b39a5a"
   },
+  "dialogue_lumiere": {
+    "energie": {"rapproche": 0.9, "gros_plan": 1.2},
+    "couleur": "ffe6cf"
+  },
   "torches": [
     {
       "position": [

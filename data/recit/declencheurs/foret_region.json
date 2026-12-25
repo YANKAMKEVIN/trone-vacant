@@ -62,7 +62,9 @@
     {"id": "serment_ekobo", "personnage": "ma_ekobo", "corps": "ma_ekobo", "position": [2.4, 4.6], "orientation_deg": 170, "si": "ch8.etape=serment"},
     {"id": "serment_yande", "personnage": "yande", "corps": "yande", "position": [4.8, 6.8], "orientation_deg": -110, "si": "ch8.etape=serment"},
     {"id": "serment_ancien", "personnage": "ancien", "corps": "ancien_ekok", "position": [-2.4, 5.4], "orientation_deg": 130, "si": "ch8.etape=serment"},
-    {"id": "camp_blesse", "personnage": "jeune_rebelle", "corps": "jeune_ekok", "position": [113.8, -21.6], "orientation_deg": -120, "si": "ch8.pas>=5 & !ch8.pas>=8"}
+    {"id": "camp_blesse", "personnage": "jeune_rebelle", "corps": "jeune_ekok", "position": [113.8, -21.6], "orientation_deg": -120, "si": "ch8.pas>=5 & !ch8.pas>=8"},
+    {"id": "rencontre_yande", "personnage": "yande", "corps": "yande", "position": [60, 7], "orientation_deg": -110, "si": "ch8.etape=couvert", "pendant": "ch8_04_yande"},
+    {"id": "brulee_yande", "personnage": "yande", "corps": "yande", "position": [-79, 109], "orientation_deg": -100, "si": "ch8.etape=bakary", "pendant": "ch8_12_bakary"}
   ],
   "en_marchant": [
     {"id": "for_entree", "position": [6, 128], "rayon": 6, "dit": "coumba", "texte": "Trois étages de feuilles. Le ciel, ici, il faut le mériter."},

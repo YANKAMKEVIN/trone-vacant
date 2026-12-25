@@ -30,7 +30,7 @@
       "personnage": "fatou",
       "position": [
         -1.1,
-        5.2
+        -5.2
       ],
       "orientation_deg": 0,
       "si": "!recit.prologue_09 & !prologue.fini"

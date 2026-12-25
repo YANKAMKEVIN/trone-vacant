@@ -89,7 +89,9 @@ static func apply(model: Node, character_id: String) -> int:
 			var bust := String(mesh.name) == BUST_NODE
 			var strands := hair and is_hd_hair(source)
 			var cards := strands and is_hair_cards(source)
-			var key := "%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards]
+			var original: Texture2D = source.get_meta("tenue_origine") if source != null and source.has_meta("tenue_origine") else null
+			var head_y := float(source.get_meta("tete_origine_y", -10000.0)) if source != null else -10000.0
+			var key := "%s|%s|%s|%s|%s|%s|%s|%s|%s" % [character_id, albedo.get_rid().get_id(), hair, face, strands, bust, cards, original.get_rid().get_id() if original != null else 0, head_y]
 			if not _materials.has(key):
 				var surface_mask := mask
 				if hair and source != null and source.resource_name == SCALP_MATERIAL:
@@ -101,6 +103,9 @@ static func apply(model: Node, character_id: String) -> int:
 				elif bust:
 					surface_mask = face_mask_of(entry, "masque_buste")
 				_materials[key] = material_for(entry, albedo, surface_mask, cards)
+				if original != null:
+					(_materials[key] as ShaderMaterial).set_shader_parameter("tenue_origine", original)
+					(_materials[key] as ShaderMaterial).set_shader_parameter("tete_origine_y", head_y)
 				if strands:
 					(_materials[key] as ShaderMaterial).set_shader_parameter("meches", 1.0)
 			mesh.set_surface_override_material(surface, _materials[key])
@@ -156,7 +161,8 @@ static func material_for(entry: Dictionary, albedo: Texture2D, mask: Texture2D,
 	material.shader = _cards_shader if cards else _shader
 	material.set_shader_parameter("albedo_texture", albedo)
 	material.set_shader_parameter("masque_peau", mask)
-	var common: Dictionary = data().get("matiere", {})
+	var common: Dictionary = (data().get("matiere", {}) as Dictionary).duplicate()
+	common.merge(entry.get("matiere", {}), true)
 	for key: String in common:
 		var value: Variant = common[key]
 		material.set_shader_parameter(key, Color(value) if value is String else float(value))
@@ -214,10 +220,11 @@ static func ensure_rig(camera: Camera3D) -> void:
 
 ## Élargit le remplissage de [param camera] pour le combat (`remplissage.combat`) : les
 ## combattants du fond de scène sont loin de la caméra et restaient des silhouettes noires.
-static func widen_fill_for_combat(camera: Camera3D) -> void:
+static func widen_fill_for_combat(camera: Camera3D, local: Dictionary = {}) -> void:
 	ensure_rig(camera)
 	var fill := camera.get_node_or_null(FILL_NAME) as OmniLight3D
-	var wide: Dictionary = data().get("lumieres", {}).get("remplissage", {}).get("combat", {})
+	var wide: Dictionary = data().get("lumieres", {}).get("remplissage", {}).get("combat", {}).duplicate()
+	wide.merge(local, true)
 	if fill == null or wide.is_empty():
 		return
 	fill.light_energy = maxf(fill.light_energy, float(wide.get("energy", fill.light_energy)))

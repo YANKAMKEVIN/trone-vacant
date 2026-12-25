@@ -499,14 +499,14 @@
       ]
     },
     {
-      "place": "sentier_falaises",
+      "place": "terres_region",
       "attendre_voyage": false,
       "run": false,
       "waypoints": [
         {
           "position": [
-            0.0,
-            29.4
+            0,
+            141
           ],
           "attendre": 0.5
         }

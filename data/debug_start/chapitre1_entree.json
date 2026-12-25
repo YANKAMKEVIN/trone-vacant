@@ -1,0 +1,15 @@
+{
+  "_doc": "État initial inchangé du chapitre 1 pour la revue courte de l’arrivée et des premiers lacets.",
+  "place": "sentier_brumes",
+  "position": [
+    0.0,
+    0.0,
+    27.0
+  ],
+  "yaw": 0.0,
+  "moment": "nuit",
+  "flags": {
+    "prologue.fini": true,
+    "ch1.etape": "montee"
+  }
+}

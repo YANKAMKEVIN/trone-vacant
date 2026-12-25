@@ -1,0 +1,166 @@
+{
+  "source": "e8785e00 + 1b50820c",
+  "essai_humain": false,
+  "audio": "Dummy",
+  "dialogue": {
+    "audio": "Dummy",
+    "cadence_fixe": 24,
+    "camera_sur": "tamo",
+    "compagnons_apres": [
+      "ndeye",
+      "coumba"
+    ],
+    "compagnons_pendant": [
+      "ndeye",
+      "tamo"
+    ],
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "dit": "ayissi",
+        "texte": "Tu as gardé notre loi mieux que nous."
+      },
+      {
+        "dit": "tamo",
+        "texte": "(Il regarde ailleurs.) Les vallées l'ont vu, guérisseuse. Elles l'ont vu nourrir ceux qui les tondent."
+      }
+    ]
+  },
+  "fort": {
+    "angle": 65.0,
+    "audio": "Dummy",
+    "case_decalee": false,
+    "essai_humain": false,
+    "etat_construit": true,
+    "prises": [
+      {
+        "acteur": "soldat_fort#1",
+        "camera": "Transform3D(0.65578556, 0.09562938, -0.7488661, -7.450581e-09, 0.9919449, 0.1266703, 0.75494725, -0.08306854, 0.65050316, -89.96099, 51.67, -67.65928)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#1-sika.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#1",
+        "camera": "Transform3D(0.39299625, 0.10702273, -0.91329086, 3.7252903e-09, 0.99320394, 0.11638725, 0.9195401, -0.04573975, 0.39032543, -91.833046, 51.686, -69.499374)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#1-ndeye.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#1",
+        "camera": "Transform3D(0.18817532, 0.10444332, -0.97656626, 0, 0.9943295, 0.1063431, 0.9821355, -0.020011144, 0.18710826, -93.34658, 51.702, -71.26485)",
+        "cible": "coumba",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#1-coumba.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#1",
+        "camera": "Transform3D(0.050244395, 0.0971643, -0.9939993, 3.7252907e-09, 0.99525636, 0.097287185, 0.998737, -0.004888139, 0.05000605, -94.849396, 51.734, -72.82272)",
+        "cible": "tamo",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#1-tamo.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#2",
+        "camera": "Transform3D(0.83849853, 0.06694102, -0.54077643, 0, 0.9924254, 0.12284923, 0.5449039, -0.1030089, 0.83214724, -88.79931, 51.67, -67.261604)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#2-sika.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#2",
+        "camera": "Transform3D(0.61912334, 0.091056086, -0.7799969, 3.7252903e-09, 0.9932549, 0.11595161, 0.7852938, -0.071788356, 0.61494726, -90.914665, 51.686, -68.86182)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#2-ndeye.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#2",
+        "camera": "Transform3D(0.4022744, 0.09858232, -0.91019607, -3.7252907e-09, 0.99418575, 0.107679136, 0.9155192, -0.043316554, 0.39993545, -92.68391, 51.702, -70.592674)",
+        "cible": "coumba",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#2-coumba.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "soldat_fort#2",
+        "camera": "Transform3D(0.22296727, 0.097016394, -0.9699863, 1.1175871e-08, 0.9950354, 0.09952177, 0.974826, -0.022190107, 0.22186032, -94.19797, 51.718, -72.299385)",
+        "cible": "tamo",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-soldat_fort#2-tamo.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "lance_fort"
+      },
+      {
+        "acteur": "archer_col",
+        "camera": "Transform3D(0.46453077, 0.11162534, -0.8784936, -7.450581e-09, 0.99202377, 0.126051, 0.885557, -0.05855456, 0.46082556, -90.25052, 51.69, -69.108284)",
+        "cible": "sika",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-archer_col-sika.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "fleche_du_col"
+      },
+      {
+        "acteur": "archer_col",
+        "camera": "Transform3D(0.46453077, 0.11162534, -0.8784936, -7.450581e-09, 0.99202377, 0.126051, 0.885557, -0.05855456, 0.46082556, -90.25052, 51.69, -69.108284)",
+        "cible": "ndeye",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-archer_col-ndeye.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "fleche_du_col"
+      },
+      {
+        "acteur": "archer_col",
+        "camera": "Transform3D(0.46453077, 0.11162534, -0.8784936, -7.450581e-09, 0.99202377, 0.126051, 0.885557, -0.05855456, 0.46082556, -90.25052, 51.69, -69.108284)",
+        "cible": "coumba",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-archer_col-coumba.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "fleche_du_col"
+      },
+      {
+        "acteur": "archer_col",
+        "camera": "Transform3D(0.46453077, 0.11162534, -0.8784936, -7.450581e-09, 0.99202377, 0.126051, 0.885557, -0.05855456, 0.46082556, -90.25052, 51.69, -69.108284)",
+        "cible": "tamo",
+        "image": "res://build/qa-campagne/fort-occlusion/c0-a65-archer_col-tamo.png",
+        "obstacles": [],
+        "premier_plan": [],
+        "technique": "fleche_du_col"
+      }
+    ],
+    "technique": "lance_fort"
+  },
+  "tests_dialogue": {
+    "tests": 38,
+    "assertions": 189,
+    "ok": true
+  },
+  "test_fort": {
+    "tests": 1,
+    "assertions": 2,
+    "ok": true,
+    "intrusions_avant": 14,
+    "intrusions_apres": 0
+  },
+  "limites": [
+    "échange extrait et état de combat construits, pas un essai humain",
+    "proxies de tête sphériques ; expressions et matériaux encore à améliorer",
+    "les deux LOD sont inclus dans le contrôle conservateur des triangles statiques",
+    "avertissements de ressources à la fermeture de certains bancs natifs"
+  ]
+}

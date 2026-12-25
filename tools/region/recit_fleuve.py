@@ -33,7 +33,12 @@ TRIGGERS = {
     "modou": ("tour_chaine", "modou", [110, -36.6], {**AUTO, "rayon": 5.0}),
     "digue": ("vannes", "arrivee", [107, 47.6], {**AUTO, "rayon": 5.0}), "glyphes": ("vannes", "glyphes", [102, 112.4], {"rayon": 3.0}),
 }
-ACTORS = {}
+ACTORS = {
+    "etonde_aveu": ("salines", "etonde_aveu", [65, 26.8], 128.7, {}),
+    "ndjock_aveu": ("salines", "ndjock_aveu", [66.4, 31], 52.6, {}),
+    "pecheur_aveu": ("salines", "pecheur_aveu", [61, 26.8], -128.7, {}),
+    "pecheur_assaut": ("peage_pointe", "pecheur_assaut", [88, 14.4], 121.6, {}),
+}
 SOIR, NUIT, SERMENT = "ch9.etape=soir", "ch9.etape=nuit", "ch9.etape=serment"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide. Ils ont leur tenue ici.
 CROWD = {
@@ -46,7 +51,7 @@ CROWD = {
     "akwa_racines": ("akwa", "akwa", [-111, -8.6], -80, "ch9.etape=mangrove & ch9.akwa_escorte & !recit.ch9_04_akwa"),
     "mere_akwa": ("mere_akwa", "pecheuse", [-68.2, -58.4], 130, "ch9.etape=iles"), "akwa_iles": ("akwa", "akwa", [-66.6, -59.6], 110, "ch9.etape=iles & combat.akwa"),
     "eboa_gue": ("pa_eboa", "pa_eboa", [-39.4, -90.4], 120, "ch9.etape=gue"), "ekwalla_ile": ("ekwalla", "ekwalla", [-98.6, 75.4], 100, "ch9.etape=embuscade"), "eboa_ile": ("pa_eboa", "pa_eboa", [-99.4, 76.4], 130, "ch9.etape=embuscade"),
-    "ekwalla_sel": ("ekwalla", "ekwalla", [68.4, 27.4], 100, "ch9.etape=aveu"), "ndjock": ("ndjock", "ndjock", [84.6, 34.4], -140, "ch9.etape=aveu | ch9.etape=salines"), "ekwalla_vannes": ("ekwalla", "ekwalla", [100.2, 38.6], -100, "ch9.etape=salines"),
+    "ekwalla_sel": ("ekwalla", "ekwalla", [68.4, 27.4], 100, "ch9.etape=aveu"), "ndjock": ("ndjock", "ndjock", [84.6, 34.4], -140, "ch9.etape=salines"), "ekwalla_vannes": ("ekwalla", "ekwalla", [100.2, 38.6], -100, "ch9.etape=salines"),
     "yao_cour": ("yao", "yao", [91.8, -42.6], 180, "ch9.etape=peage"), "yao_tour": ("yao", "yao", [108.6, -42.2], 150, "ch9.etape=tour"),
 }
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)
@@ -91,7 +96,7 @@ if __name__ == "__main__":
     pose(fleuve.PLACE, "recit_fleuve", "chapitre 9", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, slides=SLIDES, trial=("crocos_berge", "mangrove_1", "iles_berge"), folk_if={"garde_": "!ch9.etape=peage & !ch9.etape=tour & !ch9.etape=salle & !ch9.etape=serment & !chapitre9.fini"})
     write("data/regions/fleuve_recit.json", {
         "_doc": "Le chapitre 9 dans la région ([RegionStory]), écrit par tools/region/recit_fleuve.py ; mêmes champs que savanes_recit.json. Les perles d'eau pâlissent tant que la chaîne barre le fleuve ; elle tombe avec la fin du péage. Valeurs [D].",
-        "region": fleuve.PLACE, "drapeau": "region.fleuve",
+        "region": fleuve.PLACE, "drapeau": "region.fleuve", "chapitre_max": 9,
         "arrivees": {"piste_limon": [[[0, 29.4], [0, 141]]], "itondo": [[[0, 19.4], [0, 18.6]]],
                      "mangrove": [[[0, 27], [-42, 0.6]]], "iles_basses": [[[0, 24.6], [-89, -38]]], "gue_hippopotames": [[[0, 25.6], [-39, -92.4]]],
                      "ile_paletuviers": [[[0, 22], [-97, 74], TRUE]], "salines": [[[0, 18.4], [63, 28.4]], [[0, -12], [96, 37.6], TRUE]],

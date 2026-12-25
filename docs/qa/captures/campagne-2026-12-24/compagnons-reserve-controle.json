@@ -1,0 +1,184 @@
+{
+  "source_presence": "ae1d802a",
+  "source_plans_awa": "9174250d",
+  "tests": {
+    "tests": 14,
+    "assertions": 67,
+    "ok": true
+  },
+  "essai_humain": false,
+  "audio": "Dummy",
+  "prises": {
+    "controle-awa-avant": {
+      "actifs": [
+        "kame",
+        "sika",
+        "tidiane_guerrier",
+        "nafi"
+      ],
+      "audio": "Dummy",
+      "equipe_inchangee": true,
+      "essai_humain": false,
+      "etat_construit": true,
+      "repliques_extraites": [
+        {
+          "camera_sur": "kame",
+          "dit": "awa",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-avant-00-awa.png"
+        },
+        {
+          "camera_sur": "sika",
+          "dit": "sika",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-avant-01-sika.png"
+        },
+        {
+          "camera_sur": "kame",
+          "dit": "kame",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-avant-02-kame.png"
+        },
+        {
+          "camera_sur": "kame",
+          "dit": "awa",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-avant-03-awa.png"
+        }
+      ],
+      "reserve": [
+        "abena",
+        "ekwalla",
+        "ndeye",
+        "coumba",
+        "yande",
+        "awa"
+      ]
+    },
+    "controle-nafi-apres": {
+      "actifs": [
+        "kame",
+        "sika",
+        "tidiane_guerrier",
+        "nafi"
+      ],
+      "audio": "Dummy",
+      "equipe_inchangee": true,
+      "essai_humain": false,
+      "etat_construit": true,
+      "repliques_extraites": [
+        {
+          "camera_sur": "ndeye",
+          "dit": "ndeye",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-apres-00-ndeye.png"
+        },
+        {
+          "camera_sur": "tidiane",
+          "dit": "tidiane",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-apres-01-tidiane.png"
+        },
+        {
+          "camera_sur": "nafi",
+          "dit": "nafi",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-apres-02-nafi.png"
+        },
+        {
+          "camera_sur": "coumba",
+          "dit": "coumba",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-apres-03-coumba.png"
+        }
+      ],
+      "reserve": [
+        "abena",
+        "ekwalla",
+        "ndeye",
+        "coumba",
+        "yande"
+      ]
+    },
+    "controle-awa-apres": {
+      "actifs": [
+        "kame",
+        "sika",
+        "tidiane_guerrier",
+        "nafi"
+      ],
+      "audio": "Dummy",
+      "equipe_inchangee": true,
+      "essai_humain": false,
+      "etat_construit": true,
+      "repliques_extraites": [
+        {
+          "camera_sur": "awa",
+          "dit": "awa",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-apres-00-awa.png"
+        },
+        {
+          "camera_sur": "sika",
+          "dit": "sika",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-apres-01-sika.png"
+        },
+        {
+          "camera_sur": "kame",
+          "dit": "kame",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-apres-02-kame.png"
+        },
+        {
+          "camera_sur": "awa",
+          "dit": "awa",
+          "image": "res://build/qa-campagne/compagnons-reserve/awa-apres-03-awa.png"
+        }
+      ],
+      "reserve": [
+        "abena",
+        "ekwalla",
+        "ndeye",
+        "coumba",
+        "yande",
+        "awa"
+      ]
+    },
+    "controle-nafi-avant": {
+      "actifs": [
+        "kame",
+        "sika",
+        "tidiane_guerrier",
+        "nafi"
+      ],
+      "audio": "Dummy",
+      "equipe_inchangee": true,
+      "essai_humain": false,
+      "etat_construit": true,
+      "repliques_extraites": [
+        {
+          "camera_sur": "kame",
+          "dit": "ndeye",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-avant-00-ndeye.png"
+        },
+        {
+          "camera_sur": "tidiane",
+          "dit": "tidiane",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-avant-01-tidiane.png"
+        },
+        {
+          "camera_sur": "kame",
+          "dit": "nafi",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-avant-02-nafi.png"
+        },
+        {
+          "camera_sur": "kame",
+          "dit": "coumba",
+          "image": "res://build/qa-campagne/compagnons-reserve/nafi-avant-03-coumba.png"
+        }
+      ],
+      "reserve": [
+        "abena",
+        "ekwalla",
+        "ndeye",
+        "coumba",
+        "yande"
+      ]
+    }
+  },
+  "limites": [
+    "états construits et répliques extraites ; ce ne sont pas des parcours complets",
+    "gestes encore décrits, matières et arrière-plans à améliorer",
+    "prise d’Awa sous le moment du départ direct ; la cohérence nuit des toits reste à vérifier"
+  ]
+}

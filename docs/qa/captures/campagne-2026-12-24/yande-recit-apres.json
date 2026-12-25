@@ -1,0 +1,28 @@
+{
+  "audio": "Dummy",
+  "essai_humain": false,
+  "etat_construit": true,
+  "prises": [
+    {
+      "image": "res://build/qa-campagne/yande-recit/apres-rencontre.png",
+      "personnage_present": true,
+      "replique": {
+        "dit": "yande",
+        "plan": "rapproche",
+        "texte": "Yandé. Éclaireuse de Kassoum. Ma grand-mère dit que je suis une honte, alors je suis bien placée pour te montrer le chemin."
+      },
+      "scene": "ch8_04_yande"
+    },
+    {
+      "image": "res://build/qa-campagne/yande-recit/apres-brulee.png",
+      "personnage_present": true,
+      "replique": {
+        "dit": "yande",
+        "plan": "rapproche",
+        "texte": "Tu as perdu, Sika. Personne d'autre n'osera te le dire, alors je le dis."
+      },
+      "scene": "ch8_12_bakary"
+    }
+  ],
+  "source": "apres"
+}

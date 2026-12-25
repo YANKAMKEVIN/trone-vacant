@@ -1,0 +1,82 @@
+{
+  "source": {
+    "commit": "08bca0cbfc89e9912b34b5e970f2072180e3282a",
+    "code_donnees_figes": true,
+    "assets_partages": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch2-bbb807ee/chapitre2_region-save.json",
+    "sha256_sauvegarde": "d0262ba690d887a0becb794d49504bb3b29b29c2ad694dcec2126a3ba317f4d6"
+  },
+  "code": 0,
+  "images": 14521,
+  "secondes_film": 1815.125,
+  "fps": 8,
+  "video_seule": true,
+  "audio_driver": "Dummy",
+  "fenetre_minimisee_des_creation": true,
+  "reperes": 82,
+  "session_valide": true,
+  "enveloppe_valide": true,
+  "quete_eau_finie": true,
+  "sika_adulte": true,
+  "equipe_kame_conservee": true,
+  "secondes_reelles": 200.06,
+  "sha256_video": "d31fdb2a3510260bdf1910312f64aeeebe6fc13c1e4dca4560bed1f2bbcd4465",
+  "revue_complete_image_par_image": false,
+  "vues_natives": {
+    "ndeye-apres-duel": 1160,
+    "ahou-dialogue": 1210,
+    "cachette": 11220,
+    "vision": 11370,
+    "ndeye-autel": 11455,
+    "owona-contourne": 11570,
+    "soin-a-jouer": 5990,
+    "owona-blesse-a-jouer": 13760
+  },
+  "extraits": {
+    "ahou": {
+      "source": [
+        132,
+        161
+      ],
+      "revue_clip": [
+        7,
+        29
+      ],
+      "fps": 0.2,
+      "source_ref": "sediment://file_00000000a438921093e35e6e89540ec7"
+    },
+    "autel": {
+      "source": [
+        1388,
+        1458
+      ],
+      "revue_clip": [
+        0,
+        70
+      ],
+      "fps": 0.125,
+      "source_ref": "sediment://file_000000004e94921094177831fb9c852c"
+    },
+    "soin": {
+      "source": [
+        718,
+        754
+      ],
+      "revue_clip": [
+        4,
+        36
+      ],
+      "fps": 0.125,
+      "source_ref": "sediment://file_000000003dd491f48ee378f3855e3bba"
+    }
+  },
+  "retention_fin": "7 RIDs Texture",
+  "telephone": false,
+  "son_ecoute": false,
+  "note_18_validee": false,
+  "priorites": [
+    "Soin : novices dans la Gorge, protection, blessure et mains de guérison",
+    "Owona blessé / arrivée d’Aya / retenue des gestes",
+    "Contraste des glyphes or en plein jour et éclairage des peaux"
+  ]
+}

@@ -12,7 +12,7 @@
     "etalonnage": {
       "nuit": {
         "ambiance": "#4A5880",
-        "exposition": 1.7
+        "exposition": 1.45
       }
     }
   },
@@ -152,5 +152,14 @@
       ]
     }
   ],
-  "hangings": []
+  "hangings": [],
+  "lointain": {
+    "origine": [
+      -31,
+      -111
+    ],
+    "altitude": 28,
+    "cap_deg": 0,
+    "reperes": false
+  }
 }

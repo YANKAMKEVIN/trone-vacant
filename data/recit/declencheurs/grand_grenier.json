@@ -78,6 +78,19 @@
       ],
       "orientation_deg": 0,
       "si": "peur.hautes_savanes.soupcon & !ch5.issa"
+    },
+    {
+      "id": "garde_escalier",
+      "personnage": "soldat_lance",
+      "corps": "lancier_casque",
+      "position": [
+        1.6,
+        -8.8
+      ],
+      "orientation_deg": 0,
+      "si": "ch5.etape=grenier & !combat.tour",
+      "combat": "tour",
+      "geste": "veiller"
     }
   ]
 }

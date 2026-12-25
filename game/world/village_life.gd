@@ -12,6 +12,8 @@ const CROWD := {"haut": 16, "moyen": 9, "bas": 4}
 const NOTICE: float = 7.0
 const GREET: float = 3.4
 const CHASE_TIME: float = 11.0
+## Zone réservée aux combattants (m) ; les figurants restent visibles au-delà. [D]
+const BATTLE_CLEARANCE: float = 12.0
 
 var place: Place
 var spec: Dictionary = {}
@@ -19,6 +21,7 @@ var spec: Dictionary = {}
 var people: Array[Dictionary] = []
 var herd: Array[Dictionary] = []
 var birds: Array[TowerBird] = []
+var _sounds: Array[Dictionary] = []
 var _clock: float = 0.0
 var _sort: float = 0.0
 
@@ -37,7 +40,7 @@ static func attach(target: Place) -> VillageLife:
 func _ready() -> void:
 	var moment := str(place.climate.get("moment", "jour"))
 	for entry: Dictionary in spec.get("habitants", []):
-		if moment in (entry.get("moments", [moment]) as Array) and StoryScene.holds(str(entry.get("si", "")), place.state.flags):
+		if moment in (entry.get("moments", [moment]) as Array):
 			_add_person(entry)
 	for group: Dictionary in spec.get("troupeaux", []):
 		_add_herd(group, moment)
@@ -62,6 +65,7 @@ func _process(delta: float) -> void:
 	if _sort > 0.5:
 		_sort = 0.0
 		choose(flat)
+		_follow_sounds()
 	var camera := get_viewport().get_camera_3d()
 	for person in people:
 		var body := person.body as Node3D
@@ -76,17 +80,40 @@ func _process(delta: float) -> void:
 ## Garde visibles les plus proches de [param hero], dans la limite du niveau.
 func choose(hero: Vector2) -> void:
 	var tier := Graphics.tier if REACH.has(Graphics.tier) else "moyen"
-	var near := people.filter(func(p: Dictionary) -> bool: return (p.at as Vector2).distance_to(hero) < float(REACH[tier]))
+	for person in people:
+		var activity: Dictionary = (person.spec as Dictionary).duplicate()
+		for rule: Dictionary in (person.spec as Dictionary).get("activites", []):
+			if StoryScene.holds(str(rule.get("si", "")), place.state.flags):
+				activity.merge(rule, true)
+				break
+		person["activity"] = activity
+	var near := people.filter(func(p: Dictionary) -> bool:
+		return ((p.at as Vector2).distance_to(hero) < float(REACH[tier]) and
+			StoryScene.holds(str((p.spec as Dictionary).get("si", "")), place.state.flags)))
+	var field := place.get_node_or_null("Rencontres") as EncounterField
+	var arena := Vector2.INF
+	if field != null and field.busy and is_instance_valid(field.battle_scene):
+		var origin := field.battle_scene.stage.global_position
+		arena = Vector2(origin.x, origin.z)
+		near = near.filter(func(p: Dictionary) -> bool:
+			return (p.at as Vector2).distance_to(arena) > BATTLE_CLEARANCE)
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a.at as Vector2).distance_squared_to(hero) < (b.at as Vector2).distance_squared_to(hero))
 	near = near.slice(0, int(CROWD[tier]))
+	# Une cérémonie dispose déjà de ses témoins : les travailleurs du décor cèdent la place
+	# avant l'ouverture filmée, sans faire disparaître les acteurs qui prennent la parole.
+	var yield_when := str(spec.get("cede_la_place_si", ""))
+	if not yield_when.is_empty() and StoryScene.holds(yield_when, place.state.flags):
+		near.clear()
 	for person in people:
 		var shown := person in near
 		var body := person.body as Node3D
 		if body.visible != shown:
 			body.visible = shown
 			body.process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED
-		if not shown and person.route != null:
+		# Un figurant écarté du combat ne revient pas au tri suivant sur un autre point de sa ronde.
+		var cleared := arena != Vector2.INF and (person.at as Vector2).distance_to(arena) <= BATTLE_CLEARANCE
+		if not shown and person.route != null and not cleared:
 			person.at = (person.route as VillagerRoute).sample(_clock + float(person.shift)).position
 
 
@@ -116,7 +143,7 @@ func _add_person(entry: Dictionary) -> void:
 
 
 func _live(person: Dictionary, delta: float, hero: Vector2) -> void:
-	var entry: Dictionary = person.spec
+	var entry: Dictionary = person.get("activity", person.spec)
 	var away := (person.at as Vector2).distance_to(hero)
 	var gesture := str(entry.get("geste", ""))
 	var usage := "idle"
@@ -128,7 +155,7 @@ func _live(person: Dictionary, delta: float, hero: Vector2) -> void:
 		rate = 1.9
 		gesture = "" if usage == "walk" else "saluer"
 		yaw = _heading(hero - (person.at as Vector2), yaw)
-	elif person.route != null:
+	elif person.route != null and not bool(entry.get("arrete", false)):
 		if not (away < GREET and bool(entry.get("poli", true))):
 			person.shift = float(person.shift) + delta
 		var now := (person.route as VillagerRoute).sample(float(person.shift))
@@ -140,7 +167,7 @@ func _live(person: Dictionary, delta: float, hero: Vector2) -> void:
 			yaw = _heading(now.direction, yaw)
 			gesture = str(entry.get("geste_marche", ""))
 	var watching := away < NOTICE and usage == "idle"
-	if away < GREET and not person.greeted and usage == "idle":
+	if away < GREET and not person.greeted and usage == "idle" and bool(entry.get("poli", true)):
 		person.greeted = true
 		person["bonjour"] = 2.2
 	elif away > NOTICE * 2.0:
@@ -221,4 +248,19 @@ func _add_sound(sound: Dictionary) -> void:
 		return
 	var at: Array = sound.position
 	player.position = Vector3(at[0], place.layout.ground_y(at[0], at[1]) + 1.2, at[1])
+	if sound.has("si"):
+		player.autoplay = false
+		_sounds.append({"player": player, "si": str(sound.si)})
 	add_child(player)
+	_follow_sounds()
+
+
+## Une pompe à sec reste silencieuse ; son activité sonore reprend avec son cristal.
+func _follow_sounds() -> void:
+	for sound in _sounds:
+		var player := sound.player as AudioStreamPlayer3D
+		var on := StoryScene.holds(str(sound.si), place.state.flags)
+		if on and not player.playing:
+			player.play()
+		elif not on and player.playing:
+			player.stop()

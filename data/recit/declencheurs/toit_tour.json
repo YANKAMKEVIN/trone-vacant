@@ -32,8 +32,19 @@
         0.0,
         -4.0
       ],
-      "orientation_deg": 0,
-      "si": "ch5.etape=toit"
+      "orientation_deg": 180,
+      "si": "ch5.etape=toit",
+      "corps": "massamba_combat"
+    },
+    {
+      "id": "issa_apres_combat",
+      "personnage": "issa",
+      "position": [
+        -1.5,
+        7.8
+      ],
+      "orientation_deg": -130,
+      "si": "ch5.etape=toit & ch5.issa=delivre & combat.massamba"
     }
   ]
 }

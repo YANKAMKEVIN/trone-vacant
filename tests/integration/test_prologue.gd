@@ -152,3 +152,51 @@ func test_corridor_guard_has_its_model() -> void:
 		"recit.prologue_05": true}, Vector3(0, 0, 12.5))
 	var field := place.get_node("Discretion") as StealthField
 	assert_true(field.guards[0] is CharacterModel, "le soldat a le modèle du garde")
+
+
+func test_the_gate_handoff_plays_alma_and_restores_kames_party() -> void:
+	var previous := HeroNames.flags
+	var forest: Place = await _place("foret_fleuve", {"eclairage": "nuit", "prologue.en_cours": true,
+		"recit.prologue_08_foret": true, "prologue.foret_traversee": true}, Vector3(-4.5, 0, -12))
+	forest.state.party.add_item("tonique", 2)
+	forest.state.party.add_cauris(37)
+	var before := forest.state.party.to_dict()
+	var travels := []
+	forest.travel_requested.connect(func(step: Dictionary) -> void: travels.append(step))
+	assert_true(forest.story.play("prologue_08_fleuve"))
+	await _drive_handoff(forest)
+	assert_eq(travels.size(), 1)
+	assert_eq(forest.state.flags.get("heros"), "sika")
+	assert_eq(HeroNames.name_of("sika", "Sika", forest.state.flags), "Alma", "elle n'est pas encore nommée Sika")
+	var loaded := GameState.from_dict(JSON.parse_string(JSON.stringify(forest.state.to_dict())))
+	loaded.place = "portes_veilleuses"
+	loaded.position = Vector3(0, 0, -5.8)
+	loaded.flags["recit.prologue_09_arrivee"] = true
+	HeroNames.flags = loaded.flags
+	var gates := Place.create(loaded)
+	add_child_autofree(gates)
+	await wait_physics_frames(5)
+	assert_eq(gates.player.hero, "sika")
+	assert_true(gates.player.model.model_path.contains("/alma/"), "le corps d'Alma, pas celui de Kamé")
+	assert_eq(loaded.party.chief, "sika")
+	assert_lt(gates.story.cast.member("fatou_portes").position.distance_to(gates.player.position), 3.0,
+		"Fatou demande l'ouverture auprès de la porte, pas à l'autre bout de la cour")
+	if not gates.story.is_playing(): gates.story.play("prologue_09")
+	await _drive_handoff(gates)
+	assert_eq(loaded.flags.get("heros"), "kame")
+	HeroSwitch.sync(loaded)
+	assert_eq(loaded.party.to_dict(), before, "Kamé reprend son sac, ses Cauris et son équipe")
+	assert_eq(HeroNames.name_of("sika", "Sika", loaded.flags), "Sika", "le nom donné par Aya reste ensuite secret à Kamé")
+	HeroNames.flags = previous
+
+
+func _drive_handoff(place: Place) -> void:
+	for turn in 150:
+		if not place.story.is_playing(): return
+		if place.story.card.is_showing():
+			await wait_for_signal(place.story.card.done, 6.0)
+		else:
+			place.story.panel.tap()
+			place.story.panel.tap()
+		place.story._process(1.0)
+		await wait_process_frames(1)

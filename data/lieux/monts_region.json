@@ -1065,7 +1065,7 @@
    "type": "cercle_rois",
    "position": [
     0,
-    0.02,
+    -0.065,
     -62
    ],
    "yaw_deg": 0,
@@ -1136,7 +1136,7 @@
    ]
   },
   {
-   "id": "stele_cercle_3",
+   "id": "inscription",
    "type": "stele_monts",
    "position": [
     5.51,
@@ -1589,9 +1589,9 @@
    "id": "stele_passe_2",
    "type": "stele_monts",
    "position": [
-    89.6,
+    93.6,
     0.0,
-    63
+    73
    ],
    "yaw_deg": 80,
    "taille": [
@@ -4458,7 +4458,7 @@
      0.72
     ],
     [
-     93.3,
+     99.3,
      64.1,
      25,
      0.8
@@ -4893,7 +4893,7 @@
     ],
     [
      90.5,
-     59.7,
+     54.7,
      236,
      0.96
     ],
@@ -16780,7 +16780,7 @@
   {
    "id": "pin_tordu_43",
    "position": [
-    93.3,
+    99.3,
     -0.3,
     64.07
    ],
@@ -17918,7 +17918,7 @@
    "position": [
     90.55,
     -0.3,
-    59.71
+    54.71
    ],
    "yaw_deg": 235.8,
    "taille": [
@@ -20143,7 +20143,8 @@
     0,
     -62,
     9,
-    "30d0c4"
+    "30d0c4",
+    0.015
    ],
    [
     -80,
@@ -20178,5 +20179,36 @@
   ]
  },
  "zones": [],
- "torches": []
+ "torches": [],
+ "feux_recit": [
+  {
+   "id": "fourneau",
+   "si": "forge.allumee|deblocage.feu",
+   "position": [
+    -79.24,
+    1.0,
+    -81.9
+   ],
+   "color": "ff7a2e",
+   "energy": 3.2,
+   "range": 8.0,
+   "etincelles": true,
+   "fumee": true,
+   "fumee_decalage": [
+    -0.76,
+    5.75,
+    -2.1
+   ],
+   "batiment": "forge",
+   "masquer_froid": {
+    "flotte": true
+   },
+   "eclat": 0.45,
+   "grain_braise": true,
+   "hauteur_braise": [
+    0.6,
+    2.0
+   ]
+  }
+ ]
 }

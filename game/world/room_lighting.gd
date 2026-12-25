@@ -21,6 +21,7 @@ static func build(layout: RoomLayout, parent: Node3D, outdoor: bool = false, mom
 		light.position = Vector3(at[0], at[1] + layout.ground_y(at[0], at[2]), at[2])
 		light.light_color = Color(torch.get("color", "ffb25e"))
 		light.light_energy = torch.get("energy", 2.0)
+		light.light_specular = float(torch.get("specular", 1.0))
 		light.omni_range = torch.get("range", 8.0)
 		light.omni_attenuation = 1.4
 		# Ombre en deux passes au lieu de six (cube) : mesure S24 du 9 décembre, 916 000

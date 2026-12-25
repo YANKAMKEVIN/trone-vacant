@@ -2349,9 +2349,9 @@
    "id": "port_charrette",
    "type": "charrette",
    "position": [
-    95,
+    100,
     0.0,
-    -11
+    -27
    ],
    "yaw_deg": 160,
    "taille": [
@@ -2685,7 +2685,7 @@
    "id": "chariot",
    "type": "charrette",
    "position": [
-    -13,
+    -22,
     0.0,
     92
    ],

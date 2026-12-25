@@ -1,0 +1,49 @@
+{
+  "_doc": "Revue ciblée 3D de l’arrivée et des premiers lacets : vrai état initial du chapitre 1, jusqu’au premier replat. Ne valide ni l’École ni la suite du chapitre.",
+  "expect_flags": [
+    "prologue.fini",
+    "recit.ch1_01_montee"
+  ],
+  "timeout_s": 80,
+  "etapes": [
+    {
+      "place": "sentier_brumes",
+      "waypoints": [
+        [
+          1.4,
+          26.8
+        ],
+        [
+          3.0,
+          23.8
+        ],
+        [
+          5.0,
+          21.0
+        ],
+        [
+          6.9,
+          18.5
+        ],
+        [
+          8.0,
+          15.7
+        ],
+        [
+          7.6,
+          12.7
+        ],
+        [
+          5.9,
+          9.9
+        ],
+        [
+          2.8,
+          8.5
+        ]
+      ],
+      "run": true,
+      "timeout_s": 60
+    }
+  ]
+}

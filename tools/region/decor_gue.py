@@ -19,7 +19,7 @@ def placed():
     # Le bivouac du gué, rive est au sud : la nuit des retrouvailles.
     out += [piece("bivouac_0", "toile_aube", 37.4, 33.4, 4.4, 170), piece("bivouac_1", "toile_aube", 50, 23, 4.4, -150), piece("bivouac_jarres", "jarres_monts", 33.4, 29, 2.4, 40)]
     # La rive est : le grenier à sel, des pirogues tirées au sec.
-    out += [piece("sel_0", "grenier_sel", 120, 84, 5.6, -100), piece("sel_1", "tas_sel", 113.6, 80.4, 2.6, 20), piece("sel_2", "tas_sel", 121, 91, 2.6, 80), piece("charrette_sel", "charrette", 112, 93, 3.6, 200)]
+    out += [piece("sel_0", "grenier_sel", 120, 84, 5.6, -100), piece("sel_1", "tas_sel", 113.6, 80.4, 2.6, 20), piece("sel_2", "tas_sel", 121, 91, 2.6, 80), piece("charrette_sel", "charrette", 121, 97, 3.6, 200)]
     out += [on(f"pirogue_{i}", "pirogue_roseaux", x, z, 5.0, yaw, y) for i, (x, z, yaw, y) in enumerate([(33, 22, 70, .5), (30.4, 27, 60, .4), (-30, -24, 100, .4), (18, 70, 90, .02), (-14, -60, 80, .02), (38, -32, 40, .02)])]
     # La rive ouest : l'abri du berger, les cairns des Hautes Terres.
     out += [piece("abri_berger", "abri_monts", -117, -72, 5.2, 60), piece("enclos_0", "muret_monts", -108.6, -80, 7.0, 20), piece("enclos_1", "muret_monts", -120, -61.6, 7.0, -10)]

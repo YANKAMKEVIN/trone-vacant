@@ -2,6 +2,7 @@
  "_doc": "Le chapitre 10 dans la région ([RegionStory]), écrit par tools/region/recit_terres.py ; mêmes champs que savanes_recit.json. Les feux des rois dorment jusqu'à la tour de Ngambi ; rallumée, la lumière court de crête en crête. Valeurs [D].",
  "region": "terres_region",
  "drapeau": "region.terres",
+ "chapitre_max": 10,
  "arrivees": {
   "sentier_falaises": [
    [

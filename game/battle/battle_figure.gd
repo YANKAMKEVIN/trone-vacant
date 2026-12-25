@@ -1,5 +1,6 @@
 class_name BattleFigure
 ## Fabrique du corps d'un combattant en combat et en exploration.
+const HEIRLOOMS = preload("res://game/story/story_heirlooms.gd")
 
 
 ## Corps de l'exemplaire [param uid] (« deserteur#2 ») : son tour dans `figures`, pour que quatre
@@ -22,10 +23,12 @@ static func make(c: Combatant, profile: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	root.name = c.uid.replace("#", "_")
 	root.set_meta("taille", height)
+	root.set_meta("combattant", c.base_id)
 	if figure_id == "kame":
 		var kame := KameModel.new()
 		kame.loco = Locomotion.load_hero("kame")
 		root.add_child(kame)
+		root.ready.connect(func() -> void: HEIRLOOMS.dress(kame, "kame", HeroNames.flags), CONNECT_ONE_SHOT)
 		return root
 	var swarm := SwarmBody.create(figure_id)
 	if swarm != null:
@@ -35,6 +38,8 @@ static func make(c: Combatant, profile: Dictionary) -> Node3D:
 	if model != null:
 		model.scale = Vector3.ONE * CharacterModel.size_ratio(figure_id, height)
 		root.add_child(model)
+		if figure_id == "alma":
+			root.ready.connect(func() -> void: HEIRLOOMS.dress(model, "alma", HeroNames.flags), CONNECT_ONE_SHOT)
 		return root
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()

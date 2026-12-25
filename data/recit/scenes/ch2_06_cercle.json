@@ -5,7 +5,12 @@
   "etapes": [
     {
       "dit": "sekou",
-      "texte": "Éla. Boué. Approchez."
+      "texte": "Éla. Boué. Approchez.",
+      "plan": "rapproche"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "apprentis_cercle_approche"
     },
     {
       "dit": "ela",
@@ -62,8 +67,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "sekou_lettre"
+    },
+    {
       "dit": "sekou",
-      "texte": "(Il sort une lettre pliée et lit une seule ligne.) « Si je tombe, mon fils viendra. »"
+      "texte": "(Il sort une lettre pliée et lit une seule ligne.) « Si je tombe, mon fils viendra. »",
+      "plan": "insert",
+      "objet": "lettre"
     },
     {
       "dit": "kame",

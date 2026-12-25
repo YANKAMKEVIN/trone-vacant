@@ -26,13 +26,14 @@ var _extras: Array[Dictionary] = []
 static func of(target: Place, scene_id: String) -> Dictionary:
 	if RegionStory.of(target.layout.id).is_empty() and not RegionStory.active(target.state.flags):
 		return {}
-	return (DataFile.load_dict(PATH).scenes as Dictionary).get(scene_id, {})
+	var found: Dictionary = (DataFile.load_dict(PATH).scenes as Dictionary).get(scene_id, {})
+	return found if StoryScene.holds(str(found.get("si", "")), target.state.flags) else {}
 
 
 ## Lance l'ouverture ; faux s'il n'y a rien à filmer (la scène commence aussitôt).
 static func play(target: Place, scene_id: String, then: Callable) -> bool:
 	var found := of(target, scene_id)
-	if found.is_empty() or not target.shots_enabled:
+	if found.is_empty() or not target.shots_enabled or Settings.values.switch("mouvements_reduits"):
 		return false
 	var opening := SceneOpening.new()
 	opening.name = "Ouverture"
@@ -45,7 +46,8 @@ static func play(target: Place, scene_id: String, then: Callable) -> bool:
 
 func _ready() -> void:
 	for extra: Dictionary in spec.get("figurants", []):
-		_add_extra(extra)
+		if StoryScene.holds(str(extra.get("si", "")), place.state.flags):
+			_add_extra(extra)
 	place.story.scene_finished.connect(func(_id: String) -> void: queue_free(), CONNECT_ONE_SHOT)
 	camera = Camera3D.new()
 	camera.far = place.camera_rig.camera.far
@@ -65,10 +67,14 @@ func _process(delta: float) -> void:
 	if _shot < 0:
 		return
 	_time += delta
-	var shot: Dictionary = spec.plans[_shot]
-	_frame(shot, clampf(_time / float(shot.duree), 0.0, 1.0))
-	if _time >= float(shot.duree):
+	while _shot >= 0:
+		var shot: Dictionary = spec.plans[_shot]
+		_frame(shot, clampf(_time / float(shot.duree), 0.0, 1.0))
+		if _time < float(shot.duree):
+			break
+		var remainder := _time - float(shot.duree)
 		_next()
+		_time = remainder
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -78,6 +84,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or event.is_action_pressed("interact")
 	if tap:
 		get_viewport().set_input_as_handled()
+		# Passer le film doit laisser les figurants au même endroit que sa lecture complète.
+		var duration := 0.0
+		for shot: Dictionary in spec.plans:
+			duration += float(shot.duree)
+		_clock = maxf(_clock, duration)
+		for extra in _extras:
+			_move(extra, 0.0)
 		_shot = (spec.plans as Array).size() - 1
 		_next()
 
@@ -122,18 +135,21 @@ func _add_extra(extra: Dictionary) -> void:
 	var body := Node3D.new()
 	add_child(body)
 	var model: CharacterModel = null
+	var pose: WorkPose = null
 	if extra.has("corps"):
 		model = CharacterModel.create(str(extra.corps))
 		body.add_child(model)
 		if extra.has("geste"):
-			WorkPose.attach(model.skeleton, str(extra.geste))
+			pose = WorkPose.attach(model.skeleton, str(extra.geste))
 	else:
 		var piece := (load(KitWind.model_path(str(extra.piece))) as PackedScene).instantiate() as Node3D
 		for mesh: MeshInstance3D in piece.find_children("*", "MeshInstance3D", true, false):
 			mesh.material_override = KitWind.material()
+			if str(extra.piece) == "charrette":
+				mesh.set_instance_shader_parameter("teinte_mate", Color("e4cda6"))
 		body.add_child(piece)
 	body.rotation.y = deg_to_rad(float(extra.get("orientation_deg", 0.0)))
-	var entry := {"body": body, "model": model, "spec": extra}
+	var entry := {"body": body, "model": model, "pose": pose, "spec": extra}
 	_extras.append(entry)
 	_move(entry, 0.0)
 
@@ -149,5 +165,7 @@ func _move(entry: Dictionary, _delta: float) -> void:
 	var walking := t > 0.0 and t < 1.0 and to != from
 	if from != to:
 		body.rotation.y = PlayerMotor.facing_yaw(to - from) + (PI if entry.model == null else 0.0)
+	if entry.get("pose") != null:
+		(entry.pose as WorkPose).gesture = "" if walking else str(extra.get("geste", ""))
 	if entry.model != null:
 		(entry.model as CharacterModel).play("walk" if walking else "idle")

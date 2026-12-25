@@ -20,7 +20,8 @@
       "pose": {
         "heros": "kame",
         "ch5.etape": "col",
-        "ch5.pas": 1
+        "ch5.pas": 1,
+        "region.savanes": true
       }
     },
     {

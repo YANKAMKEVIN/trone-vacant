@@ -1,0 +1,73 @@
+{
+  "source": "3a58e51a",
+  "essai_humain": false,
+  "audio": "Dummy",
+  "validation_18_sur_20": false,
+  "aya": {
+    "etat_construit": true,
+    "dialogue_coffre_ferme": true,
+    "voyage_final_omis": true,
+    "film_secondes": 24,
+    "vues_relues": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ]
+  },
+  "fleuve": {
+    "etat_construit": true,
+    "arrivee_reelle": [
+      63,
+      28.4
+    ],
+    "film_secondes": 27.125,
+    "espacement_pecheur_nafi_avant_metres": 0.36055,
+    "pose_pecheur_finale": [
+      61,
+      26.8
+    ],
+    "vue_finale_relue_secondes": [
+      20
+    ],
+    "branches_alternatives_successives_uniquement_sur_banc": true
+  },
+  "nef": {
+    "etat_construit": true,
+    "candidat_meme_axe_que_donnees_livrees": true,
+    "combats_donnees_corriges": 6,
+    "prises_banc": 48,
+    "combat_entier_nouvel_axe": "film_en_production"
+  },
+  "rejeux_2d": {
+    "chapitre4": {
+      "route": "chapitre4",
+      "code": 0,
+      "ok": true,
+      "secondes_reelles": 12.18,
+      "audio": "Dummy",
+      "controle_headless": true,
+      "essai_humain": false
+    },
+    "chapitre9": {
+      "route": "chapitre9",
+      "code": 0,
+      "ok": true,
+      "secondes_reelles": 22.61,
+      "audio": "Dummy",
+      "controle_headless": true,
+      "essai_humain": false
+    },
+    "chapitre12": {
+      "route": "chapitre12",
+      "code": 0,
+      "ok": true,
+      "secondes_reelles": 9.28,
+      "audio": "Dummy",
+      "controle_headless": true,
+      "essai_humain": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "construit": true,
+  "flags": {
+    "allegeance.tidiane": 18.0,
+    "ch1.aveu": true,
+    "ch1.etape": "fin",
+    "ch1.tidiane": "sauve",
+    "ch2.etape": "veille",
+    "ch2.lettre": true,
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre2",
+    "deblocage.assaut": true,
+    "deblocage.defendre": true,
+    "deblocage.lance": true,
+    "deblocage.objets": true,
+    "prologue.fini": true,
+    "recit.ch2_06_cercle": true,
+    "region.monts": true,
+    "secret.roi_01": true,
+    "trace.misericorde": true
+  },
+  "images": 430,
+  "repliques": [
+    {
+      "image": 138,
+      "temps": 5.41666666666667,
+      "texte": "(Il sort une lettre pliée et lit une seule ligne.) « Si je tombe, mon fils viendra. »"
+    },
+    {
+      "image": 236,
+      "temps": 9.5,
+      "texte": "Et le reste ?"
+    },
+    {
+      "image": 334,
+      "temps": 13.5833333333333,
+      "texte": "Le reste est pour le jour où tu ne me le demanderas plus."
+    }
+  ],
+  "terminee": true,
+  "source": "d898f548 + lot lettre en cours, contenu du commit associé",
+  "profil_isole": true,
+  "audio": "Dummy",
+  "capture_native": true,
+  "cadence": 24,
+  "video_images": 430,
+  "video_sans_audio": true,
+  "reference_video": "sediment://file_00000000382891f4822865d2d8f18ac6",
+  "regression": {
+    "scripts": 28,
+    "tests": 193,
+    "assertions": 5013,
+    "ok": true
+  },
+  "limites": [
+    "Séquence construite depuis la reprise au courrier ; ne remplace pas le parcours complet.",
+    "Les premières images montrent la mise en place de la fixture.",
+    "Doigts procéduraux, pas de clip de prise spécifique ; papier encore simple.",
+    "Avertissements de fermeture : 8 ObjectDB et 2 ressources sur cette capture."
+  ],
+  "rejeux_sequentiels": [
+    {
+      "source": "d898f548 + lot lettre en cours",
+      "dimension": "3d",
+      "parcours": "chapitre2_region",
+      "mode": "headless",
+      "audio": "Dummy",
+      "cadence_fixe": 60,
+      "code": 0,
+      "delai_depasse": false,
+      "progression_reussie": true,
+      "ok": true,
+      "captures": [],
+      "erreurs": [],
+      "secondes_reelles": 39.13,
+      "revue_visuelle": "non_applicable",
+      "essai_humain": false,
+      "son_ecoute": false
+    },
+    {
+      "source": "d898f548 + lot lettre en cours",
+      "dimension": "2d",
+      "parcours": "chapitre2",
+      "mode": "headless",
+      "audio": "Dummy",
+      "cadence_fixe": 60,
+      "code": 0,
+      "delai_depasse": false,
+      "progression_reussie": true,
+      "ok": true,
+      "captures": [],
+      "erreurs": [],
+      "secondes_reelles": 11.29,
+      "revue_visuelle": "non_applicable",
+      "essai_humain": false,
+      "son_ecoute": false
+    }
+  ],
+  "import_sans_erreur": true
+}

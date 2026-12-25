@@ -3523,5 +3523,28 @@
   ],
   "champ": 25.0,
   "decalage": 0.5
+ },
+ "acteurs": {
+  "etonde_aveu": {
+   "position": [
+    820,
+    1040
+   ],
+   "orientation_deg": 165.8
+  },
+  "ndjock_aveu": {
+   "position": [
+    920,
+    970
+   ],
+   "orientation_deg": 154.6
+  },
+  "pecheur_aveu": {
+   "position": [
+    680,
+    1180
+   ],
+   "orientation_deg": -83.7
+  }
  }
 }

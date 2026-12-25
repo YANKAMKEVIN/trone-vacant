@@ -1,0 +1,29 @@
+{
+  "_doc": "État construit pour la revue native du combat epreuve ; équipe de niveau 20, comme les bots de progression. Nafi active pour observer sa fronde. Ne prouve pas le raccord depuis le début du chapitre.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        {
+          "position": [
+            -130.8,
+            -12
+          ],
+          "attendre": 6
+        }
+      ],
+      "agir": [],
+      "choix": [],
+      "attendre_voyage": false,
+      "run": true,
+      "timeout_s": 900,
+      "stuck_s": 6
+    }
+  ],
+  "timeout_s": 1200,
+  "expect_flags": [
+    "recit.ch5_06_epreuve",
+    "combat.falaises",
+    "deblocage.vent"
+  ]
+}

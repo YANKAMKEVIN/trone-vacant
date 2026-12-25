@@ -20,11 +20,18 @@
       "humeur": "peur"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "roi_hors_champ"
+    },
+    {
       "attendre": 2.0
     },
     {
       "dit": "kame",
-      "texte": "(De l'autre côté de la salle, Awa. Cachée, elle aussi. Elle a tout vu.)"
+      "texte": "(De l'autre côté de la salle, Awa. Cachée, elle aussi. Elle a tout vu.)",
+      "cible_visuelle": "awa",
+      "plan": "rapproche",
+      "humeur": "peur"
     },
     {
       "cinematique": false

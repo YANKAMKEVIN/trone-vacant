@@ -1,6 +1,58 @@
 # État du projet
 
-_Mis à jour le 2026-12-23._
+_Mis à jour le 2026-12-25._
+
+## Reprise après la pause — chapitres 2 et 3
+
+Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Dernière CI générale verte : **9fa96598**, **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`), antérieure aux derniers lots ; CI sur `d03b3479` vérifiée verte (contrôles, tests, bots et APK) ; les derniers lots sont poussés, leur CI reste à confirmer. Orphelins et avertissements de fermeture restent suivis.
+
+**CI / couverture** : le contrôle `check_core_tests.py` du run `51804257097` exigeait une référence directe à `StoryCheckpoint`, jusque-là couverte via `StoryRunner`. Cas ajouté : deux répliques identiques restent distinctes après insertion / changement de cadrage. **99 tests / 1 672 assertions (10 scripts)** réussis ; seuil des 175 classes et ses quatre tests Python, personnages, droits, version et traductions vérifiés. Nouvelle CI à confirmer.
+
+**Reprises de récit** : correction du décalage d’index après insertion d’une prise ; repères canoniques FR communs aux deux langues et correspondances des anciens points main / QA. Cas reproduit : bonus Ndèye 4 → 8 ; les deux anciennes fixtures gardent maintenant 4. **391 tests / 9 893 assertions (53 scripts)** et **16 parcours 3D / 2D** réussis, sources stables, import sans erreur. Les anciennes reprises ambiguës non versionnées gardent leur index ; détails et régénération dans [reprises-récit](tech/reprises-recit.md). Mise en scène d’Owona gardée à part pendant cette correction.
+
+**Autel / Owona** : cachette de Sika, novices présents, deux sorties jouées selon le choix ; contournement de la stèle et des bornes, Vision côté Sika, portrait d’Owona dégagé. Bonus / combats conservés, reprise des glyphes sans empilement. **400 tests / 12 453 assertions (54 scripts)** et chapitre 3 **43,88 / 8,03 s en 3D / 2D**, sources stables. Deux prises natives muettes relues (**1 126 / 1 130 images**), avant les duels ; route du bot raccordée après le déplacement joué. Film continu **08bca0cb** validé : **14 521 images / 1 815,125 s**, 82 repères, enveloppe valide et équipe de Kamé conservée ; extraits Ahou / autel / Soin relus. Priorité : corps des novices dans la Gorge et découverte du Soin, encore racontée / mauvais raccord vers Tano resté dans la cour ; puis Owona blessé / Aya et contraste des glyphes en plein jour. **18/20 non validé**.
+
+**Gorge / novices** : les corps de Ndèye et Tano sont replacés aux deux étapes, cadrés vers Sika et restaurés aussi pour les anciennes reprises sans tableau. Placement latéral après collision repérée dans la descente ; contrôle du chemin libre ajouté. **409 tests / 12 555 assertions (55 scripts)** réussis, deux prises natives muettes de **260 images / 10,833 s** relues. Chapitre 3 **37,25 / 7,53 s en 3D / 2D**, prologue **7,36 / 7,23 s**, chapitre 5 régional **67,66 s**, sources stables ; Justice / Pardon 2D **16,83 / 17,96 s**, palais **14,41 / 6,13 s en 3D / 2D** : **neuf parcours valides**, sources stables. Pas de suivi continu des novices, ni de protection / guérison animée dans ce lot ; film continu à produire. [Preuves et limites](tech/qa-campagne-3d.md#gorge--présence-physique-des-novices-aux-deux-étapes).
+
+**Chapitre 2** : lettre tenue / dépliée par Sékou, démonstration de Ramata, feu régional et remise de la masse raccordés, main de Kamé au feu, approche des apprentis, arrivée de l’alerte et corps adulte de Tidiane après l’ellipse. Dernière validation sur `bbb807ee` : **258 tests / 7 775 assertions (36 scripts)** et **14 parcours 3D / 2D réussis**. Film continu depuis la sortie exacte du chapitre 1 : **19 319 images / 2 414,875 s**, 83 repères, session et sauvegarde valides ; alerte relue dans cette partie. Les lots précédents gardent leurs propres films et captures dans le [dossier QA](tech/qa-campagne-3d.md).
+
+**Chapitre 3, jarre de Sika** : prise à deux mains avec flexion des jambes, port dans la locomotion et après reprise, dépôt devant le porteur. Objet existant à son échelle actuelle ; textes, 30 Cauris et règles de quête inchangés. **290 tests / 8 280 assertions (41 scripts)** sur le dernier réglage, import sans erreur. Natif muet de **623 images / 25,958 s**, relu ; changement de lieu construit après lecture de l’enveloppe. Chapitre 3 rejoué avec succès en **39,98 / 8,49 s en 3D / 2D**, sources stables ; film continu **d03b3479** terminé depuis la sortie exacte du chapitre 2 : **14 300 images / 1 787,5 s**, 82 repères, session et sauvegarde valides, quête finie et équipe de Kamé conservée. Prise / port / dépôt relus dans ce parcours. Contacts procéduraux encore perfectibles, sept RIDs de texture retenus sur cette capture. **18/20 non validé.**
+
+**Leçon d’Ahou** : déclenchement rapproché, regroupement des quatre corps et plans lisibles ; répliques et trois duels conservés, générateur raccordé. **296 tests / 8 393 assertions (42 scripts)** ; chapitre 3 réussi en **42,09 / 8,72 s en 3D / 2D**, natif construit de **294 images / 12,25 s** relu avant le premier duel. Seul l’UID du nouveau test a été généré pendant l’import ; code / données / scripts de test stables. Film continu de ce lot à produire.
+
+**Vision à l’autel** : glyphes turquoise / or révélés après le fragment et le déblocage existant, insert sur la stèle, reprise et mouvements réduits ; aucun pouvoir ni choix modifié. **302 tests / 8 434 assertions (43 scripts)**, sources stables ; chapitre 3 réussi en **40,17 / 8,25 s en 3D / 2D**. Prise native construite de **452 images / 18,833 s**, relue jusqu’à la réplique des glyphes. Film continu **a751c2cc** terminé : **14 374 images / 1 796,75 s**, 82 repères, session et sauvegarde valides. Approche et glyphes relus dans cette partie ; regard de Ndèye après le duel à libérer, correctif en contrôle.
+
+**Dialogue après les prises** : corps d’Ahou / novices relâchés après l’approche ; remplacement d’une pose du même acteur sans empilement ni libération de la suivante. **305 tests / 8 456 assertions (44 scripts)** et **16 parcours 3D / 2D réussis**, sources stables. Natif construit de **294 images / 12,25 s**, relu avant le premier duel ; réponse de Ndèye après duel à revoir dans le prochain film continu.
+
+Suite : protection de Ndèye et premier Soin dans la Gorge, retrait blessé d’Owona / approche d’Aya, puis contraste des glyphes de jour. Aucun âge de Mariam inventé.
+
+## Dernière passe vérifiée — 25/12
+
+Branche à jour sur main **143ef044**, PR **#431 en brouillon**, sans fusion. Ralliements du couronnement conservés et corps raccordés aux deux espaces. Dernier lot **01bef3da** : geste du Cercle des Rois, contact de la main, dalle et halo alignés, redressement. **171 tests / 4 390 assertions**, chapitres 1 et 2 réussis en 3D et 2D. Séquence native de 331 images relue ; film complet de 1 009 s depuis la sortie exacte du prologue terminé et revu autour du geste. Trois fins rejouées avec succès en 3D et 2D sur ce dernier lot. Dernière CI générale verte : **82f9fd96** ; CI sur **661ec0ff** en cours, ne couvre pas ce dernier geste. Détails et limites : [dossier QA](tech/qa-campagne-3d.md). **18/20 artistique non validé.** Portrait adulte du menu corrigé et captures FR/EN relues. Pause demandée à 04 h 00, heure de Paris : [point de reprise](tech/pause-qa-campagne-2026-12-25.md). Les sections suivantes conservent l’historique.
+
+## QA de campagne 3D — `codex/kelenga-arrivee-tribut`, sans fusion (24/12)
+
+Reprise de main `143ef044` (base initiale `535814e8`). Liste priorisée et lots par chapitre : [dossier QA de campagne](tech/qa-campagne-3d.md).
+Contrôles des 16 segments principaux et 8 variantes ; reprises ciblées de la Source, scènes et objectifs traduits.
+Raccords normaux vers les régions, ellipse adulte, retour aux quêtes tardives et trois repos de transition corrigés.
+Les retours tardifs en province conservent leurs anciens lieux tant que leurs quêtes ne sont pas adaptées aux régions.
+Continuité prologue → palais vérifiée : 16 segments, trois reprises de sauvegardes identiques, fin « prix fort », sortie 0.
+Quêtes des Collines, vraie ouverture du conseil, objectifs et attentes selon les choix de la partie vérifiés.
+Légendes visuelles sans doublons ; fromager du fleuve et torche dégagés, comparaison native finale revue.
+Dernière régression ciblée : 44 tests / 238 assertions. Suite GUT locale incomplète à 600 s ; CI générale à confirmer ; avertissements de ressources à la fermeture ouverts.
+Chapitre 1 : film de 16 min 26 s revu par échantillonnage et fenêtres ciblées ; première leçon bornée à huit tours.
+Budgets Monts/Savanes et passage du Grand Grenier corrigés : 35 tests / 28 334 assertions.
+Films muets distants : seize rendus relancés sur `b087516f` à cadence diagnostique 8, après rejeux complets réussis des chapitres 2 et 3. Contraste des plaques 3D renforcé, comparaison native en attente. **Revue artistique globale non terminée ; 18/20 non validé.**
+Trois tests rouges corrigés (27 tests / 290 assertions avec la régression du Fleuve). Deux voies du chapitre 9 rejouées à cadence 8 avec succès ; nouveau film distant et CI en cours.
+Chapitre 2 : borne et deux pins retirés du cadrage du défilé ; collisions déplacées aussi, bot intégral réussi, comparatif natif avant/après relu et versionné dans `docs/qa/captures/campagne-2026-12-24/`.
+Chapitre 3 : échange Aya–Sika dégagé des enfants figurants. Chapitre 4 : figurants écartés de l’arène et soldats de dialogue liés à leur combat, captures natives relues ; chapitres 3 et 4 rejoués entièrement avec succès. Lot population : 10 tests / 1 668 assertions. Chapitre 5 : premier survol du film effectué, lisibilité nocturne du Grenier à examiner.
+Fenêtre et son autorisés si nécessaires par Kevin lors de cette reprise ; rendus locaux brefs réalisés sans son. Aucune validation téléphone incluse dans cette passe.
+
+Suite du 25/12 : pardon d’Aya et Alma cadré face à face, double suiveur supprimé immédiatement ; orientations des interlocuteurs et espacement du pêcheur/Nafi corrigés. Les poses limitées à un récit sont maintenant respectées aussi en 2D ; parcours 2D 4/9/12 réussis. Six combats adultes de la nef orientés dans sa longueur ; comparaisons natives relues, nouveaux films complets et rejeux des fins en production. Régression élargie 45 tests / 268 assertions avant les deux derniers correctifs, puis placement 2 tests / 33 assertions et lieu 2D 9 tests / 29 assertions réussis. Détails et limites dans le dossier QA. Objectif artistique 18/20 toujours ouvert.
+
+Retour de Sékou, Éla et Boué au chapitre 13 : corps présents dès leurs répliques et plans dédiés. Sékou cadré aussi dans les deux couronnements, sans l’ajouter à l’exil. Régression commune 63 tests / 518 assertions réussis ; chapitre 13 et trois fins rejoués avec succès. Nouveau film complet du 12 revu par douze vues, celui du 13 en revue. Passe artistique des geôles en cours (matières et lumière), non encore validée.
+
+Geôles : textures minérales, cages et braseros existants, lumière recuite et allégée ; 21 tests / 68 assertions réussis et comparaison en mouvement revue. Akissi déplacée hors de la formation d’Alma, introduction de la nef vide respectée ; 10 assertions réussies, comparatif natif relu. Chapitres 12/13 rejoués avec succès en 2D et 3D. La CI `51680745198` compte un test rouge sur des acteurs placés dans les murs des peintures 2D ; correction `d12d59cd`, suite locale 6 tests / 2 142 assertions réussie, nouvelle CI à lancer.
 
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 
@@ -57,8 +109,8 @@ escalier, palais sous l'anneau des rois. La science des rois dort sous Essomba e
 **Tomber sans retour** : [RegionRescue] ramène au dernier chemin ; valait déjà pour la gorge des Hautes Terres, où l'on restait bloqué.
 Modèles quantifiés : 38,8 Mo libérés.
 Godot figé à la fermeture des tests (vu une fois, cause inconnue) : `tools/test.sh` l'arrête après 90 s, le bilan fait foi.
-**À valider seul par Kevin (sauvegarde)** : les régions ne remplacent les petits lieux que si la partie porte `region.savanes`
-ou `region.foret` (`--depart=chapitre5_region`, `chapitre8_region`) ; le jeu normal est inchangé. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
+**Note historique du lot régional initial** (avant la passe QA du 24/12) : les régions ne remplaçaient les petits lieux que si la partie porte `region.savanes`
+ou `region.foret` (`--depart=chapitre5_region`, `chapitre8_region`). La branche QA active désormais les régions aux raccords des nouvelles étapes ; elle ne migre pas silencieusement une partie déjà engagée au chargement. **Pas vérifié** : fluidité et chauffe sur S24 et S21, sons et
 vibrations (rien écouté), geste de la corde jusqu'à la lucarne joué par une personne. [D] : toutes les places, distances,
 niveaux de lumière et de son, textes de route, nuit au foyer après Pa Tiémoko, retour des cristaux de nuit.
 
@@ -2174,3 +2226,55 @@ Musique -18 LUFS, jingles -17, bruitages -20 ; OGG q5 / q4 ; fondu 1,2 s ; pas a
 
 - Le trône doré paraît vert sous les braseros turquoise (volumes neutres, sans importance avant la phase 2).
 - Salle éclaircie le 9 décembre après le premier essai sur S24 (ambiance [D] : 51626e × 1,5, exposition 1,3, torches 6,0 sur 13 m) ; le vrai éclairage viendra avec la salle modelée.
+
+
+### QA campagne, suite du 24 décembre — Grenier et Lacs
+
+Sur `codex/kelenga-arrivee-tribut`, sans fusion : les personnages des deux combats du Grand Grenier bénéficient d’un remplissage local de 1,8, sans changer l’ambiance de la salle ni les autres arènes (**5e8c41dc**). Deux comparaisons natives avant/après relues dans `docs/qa/captures/campagne-2026-12-24/`. Lot lié : 21 tests / 420 assertions. Test exact de caméra d’arrivée : 1 test / 10 assertions ; correctif typé **1b0030ad** poussé, CI générale `51660603527` attendue. La CI précédente avait 2 965/2 966 réussites, son dernier rouge concerne ce plan ; les trois rouges initiaux sont résolus. Une suite GUT locale complète tourne sur la version incluant le Grenier.
+
+Survol du film des Lacs terminé (3 613 s, treize images) ; cadrages de dialogue et gestes à inspecter plus finement avant correction. Les films suivants restent en production distante. La traversée fonctionnelle du jeu est vérifiée séparément ; **la revue artistique et l’objectif 18/20 restent ouverts**. Détails et limites : `docs/tech/qa-campagne-3d.md`. Aucun son jugé, aucun test téléphone.
+
+
+**Suite Lacs (24/12)** : `cf1dabc8` actualise les compagnons 3D au recrutement/départ sans attendre un changement de carte ; `fe39ad5a` filme Coumba de près à la pirogue ; `b3da9829` retire le double narratif d’Owona pour les combats Brume et Jour. Défauts reproduits dans une copie QA avant correction, puis 11 tests / 38 assertions et 1 test / 6 assertions réussis. Comparaison native de Coumba relue et versionnée. Rejeux intégraux chapitre 5 + Lacs Brume + Lacs Jour réussis, aucun problème de progression ou erreur de script. Les gestes de coque et d’étreinte encore décrits restent ouverts. La suite GUT complète et la CI générale attendent encore leur résultat ; six raccords entre profils de combat et modèles existants sont en cours de vérification.
+
+
+**Raccords communs (24/12)** : `54b2534f` relie six profils à leurs modèles déjà livrés (Néné, Ekwalla, Pa Eboa, Tamo, Yandé et l’éclaireuse), puis explicite onze identités de profils pour éviter les doubles pendant entraînements, duel des jumeaux et siège. Défauts reproduits, 22 tests / 1 870 assertions réussis. Ancienne hypothèse « Yandé sans modèle » actualisée par `3ab1b48f` ; 5 tests / 23 assertions. Banc natif des six corps et prises des vrais combats de Yandé et des jumeaux relus, preuves dans le dossier QA. Les attaques des six corps et le reste des chapitres ne sont pas déclarés validés par ces captures. Film local du combat entier de Yandé à vitesse 1 / 24 images/s en cours. Les films de campagne 7/8/10/11 et le nouveau chapitre 9 restent en production distante ; leurs succès ne sont pas anticipés.
+
+
+**Suite campagne (24/12, duels et films)** : dagues de Yandé (`fd9b83e4`) et cadrage anticipé des attaques ennemies au sol (`39325383`) poussés. Duel complet natif de 103,5 s relu au contact, résultat identique avant/après. Régression élargie 27 tests / 1 105 assertions, puis contrôle de l’angle final 4 tests / 83 assertions, réussis (comptes recouvrants). CI générale `51660603527` réussie sur une source antérieure ; nouvelle CI `51667500973` en attente. La suite locale longue s’est arrêtée à sa limite de temps, elle n’est pas verte. Films locaux complets chapitres 7 et 8 terminés et bots réussis, source figée `2b91211e` ; revue artistique en cours. Mine profonde encore provisoire, gestes du serment encore textuels : chantier ouvert, aucun 18/20 annoncé.
+
+
+**Deuxième passe campagne (24/12)** : `e3d1de55` corrige le chargement régional dans l’éditeur, `b506ac13` remplace les abris génériques de la mine par les pièces des Collines et recuit sa lumière, `8ce01d7d` donne un corps et des plans rapprochés à Yandé lors de la rencontre et après Bakary. Prises natives avant/après relues ; 30 tests / 24 941 assertions réussis et chapitre 7 fonctionnel complet réussi, sauvegarde relue. Cuisson avec avertissements Metal, prises avec avertissements de ressources : limites conservées dans le journal QA. La CI récente signale deux anciens bots à leur limite de temps (9 et 11), diagnostic en cours, aucun succès global anticipé. Films locaux 9–14 en production sur code figé `39325383`.
+
+
+**Délais QA (24/12)** : anciens chapitres 9 et 11 rejoués avec succès, 1528,37/808,87 s simulées ; seules leurs marges passent à 1800/1000 s, aucune attente retirée. Le film régional 9 coupait à 6000 s : contrôle temporisé réussi jusqu’à 6066 s avec limite explicite 6600. Le rapport d’un film interrompu indique désormais correctement `terminee=false`. 10 tests / 44 assertions GUT et 3 tests Python réussis. Le film natif incomplet reste invalide ; nouveau rendu et CI complète à suivre.
+
+
+**Colosse et suite (24/12)** : `11550ed1` dégage Bilé en 3D et rend les matières du boss plus lisibles ; `999ec308` conserve la caméra de défense pendant le retrait. 30 tests / 541 assertions sur placement et lumière, puis 28 / 1110 sur les caméras, réussis (recouvrements). Combat construit complet filmé et prise précise du retrait relus, preuves versionnées. Rejeux fonctionnels chapitres 7 et 8 réussis. GUT de la CI `51667500973` réussi sur source antérieure ; les deux anciens délais restent ses seuls échecs connus. Nouvelle CI et nouveau film chapitre 9 lancés. Film 10 terminé et survolé ; locuteur Tamo et végétation masquant une parade à reprendre. Objectif artistique 18/20 toujours ouvert.
+
+
+**Suite QA, compagnons et fort (24/12)** : `e8785e00` rend Tamo et les autres alliés actifs parlants visibles même au-delà des deux suiveurs habituels, stabilise leurs positions pendant les répliques et dégage la caméra des têtes voisines. Échange natif relu, 38 tests / 189 assertions réussis. `1b50820c` déplace la maison dont le toit masquait les attaques du fort : 12 cadrages contrôlés, 14 intrusions géométriques avant / zéro après ; comparaison native versionnée. Deux choix du chapitre 10 rejoués avec succès après le déplacement, avant le dernier raffinement des têtes. Nouveau film 9 complet et contrôlé (6066,5 s) ; films régionaux 10–14 disponibles, survol du 11 terminé. La revue continue sur les locuteurs absents et les décors coupant les contacts. Tous les bots de la CI `51672658547` passent, GUT encore attendu. Détails et limites dans `docs/tech/qa-campagne-3d.md` ; 18/20 non revendiqué.
+
+
+**Suite Grand Fleuve (24/12)** : `a33516d1` rend l’aveu d’Étondè et les arguments du choix visibles sur leurs vrais interlocuteurs, puis donne un corps au pêcheur lors de l’assaut. Comparaison native relue, 56 tests / 865 assertions réussis ; deux variantes fonctionnelles réussies pendant la mise au point, rejeu final en cours. Le survol du chapitre 12 confirme des locuteurs encore absents et la chambre d’Aya trop noire ; suite sur les alliés en réserve et les poses du messager. Première fin Prix fort filmée et contrôlée sur `64ddcec8`, revue à faire. Objectif artistique 18/20 toujours ouvert.
+
+
+**Alliés en réserve (24/12)** : `ae1d802a` permet aux alliés recrutés en réserve de parler avec leur propre corps, sans changer l’équipe de combat ; `9174250d` garde Awa au premier plan sur les toits. Prises Nafi/Coumba et Awa relues, 14 tests / 67 assertions réussis, preuves versionnées. Deux variantes du Grand Fleuve réussies avec le placement final (100,06 / 49,48 s). Trois fins rendues, revue artistique encore à faire. Prochain défaut prioritaire : combattants et caméras dans les murs du couloir au chapitre 13.
+
+
+**Suite chapitres 12–14 (24/12)** : `a4057234` donne au messager son propre plan ; `f2dc0f7c` place le combat dans l’axe du couloir pour éviter les murs et la tête du compagnon dans les plans d’Awa ; `fd344e96` remplace le marqueur de nom brut de la notification de jonction par le compagnon choisi, en FR et EN. Lot final : 49 tests / 483 assertions réussis ; combat natif de couloir construit de 438,583 s relu par fenêtres, 38 tours et victoire. La lumière orange, la densité des motifs et la chorégraphie serrée restent à améliorer. CI `51672658547` entièrement verte sur `999ec308`, antérieur à ces lots. Trois fins filmées et contrôlées ; revue artistique en cours. Aucun 18/20 revendiqué, aucun son évalué.
+
+
+**Suite du 25/12 — camp, siège et Mariam** : retrouvailles du camp dégagées des bannières en 2D (`21b75e48`), charrettes retirées des cadrages du grenier et du siège (`407cd2b4`, `d893357f`), Mariam présente au fleuve et son visage dégagé du bras de Kamé (`4a587e90`). Régression finale Mariam/dialogues/cartes : 46 tests / 2 334 assertions réussis. Rejeux complets 11, 12, 14 en 3D et 13/14 en 2D réussis, versions et durées dans le journal QA. CI `51687059293` sur source antérieure : bots et films techniques verts, GUT encore en cours. Revue des épilogues et gestes essentiels à poursuivre ; âge de Mariam à confirmer, modèle inchangé. Aucun 18/20 revendiqué.
+
+
+**Palais et CI, suite du 25/12** : CI `51687059293` entièrement verte sur `5ac3a57d`, 3 005 tests / 248 012 assertions ; avertissements mémoire conservés dans le journal. Corps d’Essomba entre les phases et d’Akissi dans l’Exil (`5b4b657f`), émotions des épilogues (`123e3acb`), chute et derniers mots du roi au sol (`e051bdee`) ensuite ajoutés. Dernière régression : 51 tests / 2 593 assertions réussis, prises natives et limites versionnées. Les trois nouveaux films complets `5b4b657f` sont prêts ; ils précèdent les deux derniers lots. Vérification d’Awa rectifiée ensuite : elle est recrutée avant l’infiltration et bien visible dans le film réel ; le banc simplifié omettait son recrutement, aucun acteur ajouté. Kamé agenouillé et gestes de contact restent ouverts ; aucun 18/20 annoncé.
+
+
+**Adieu de Kamé (25/12)** : `144a56f6` joue l’approche et l’agenouillement du vrai héros auprès d’Essomba. Genou et pied d’appui contrôlés ; lecture, passer, mouvements réduits et reprise retrouvent le même tableau, puis rendent le contrôle. Double regard de la tête supprimé, corps dégagé du socle. 52 tests / 2 671 assertions réussis ; prologue, 1, 5, 12 et trois fins rejoués avec succès. Film complet du Prix fort en production sur code figé. La fermeture des yeux par Akissi et la passe de lumière restent ouvertes ; aucun 18/20 annoncé.
+
+
+Akissi ferme désormais les yeux d'Essomba (`5b601108`) avec un contact suivi dans le repère de la tête couchée et un appui contrôlé. Sauvegarde des deux tableaux et restitution du contrôle vérifiées : 66 tests / 3 009 assertions, cinq rejeux complets réussis (chapitres 5/12 et trois fins). Film construit 17,458 s relu. Le film complet antérieur de 24 min 54,5 s révèle encore une célébration « VICTOIRE » avant le deuil : raccord en cours de correction. [Preuves et limites](qa/captures/campagne-2026-12-24/akissi-adieu-controle.json). Objectif artistique 18/20 ouvert.
+
+
+Prologue : choix de main joué en 3D (`0887aff9`), paumes orientées et appuis compatibles avec les collisions ; Passer et mouvements réduits rendent le contrôle. **79 tests / 3 152 assertions** passent ; prologue et chapitre 1 rejoués entièrement. Film complet du prologue en cours, transmission de la clé à traiter ensuite. [Preuves et limites](qa/captures/campagne-2026-12-24/prologue-mains-controle.json). CI générale antérieure `5d9dfccb` réussie : 3 010 tests / 248 128 assertions, avec 54 orphelins signalés. Aucun 18/20 ni validation sonore/téléphone.

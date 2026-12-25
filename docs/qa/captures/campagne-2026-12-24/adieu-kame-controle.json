@@ -1,0 +1,44 @@
+{
+  "source": "144a56f6",
+  "audio": "Dummy",
+  "essai_humain": false,
+  "regression": {
+    "scripts": 11,
+    "tests": 52,
+    "assertions": 2671,
+    "ok": true
+  },
+  "natif": {
+    "duree": 11.625,
+    "fps": 24,
+    "etat_construit": true,
+    "prelevement_repliques": 2
+  },
+  "limites": [
+    "Le film ciblé ne rejoue pas le combat précédent.",
+    "Le corps d’Essomba utilise toujours le clip de chute générique.",
+    "Le geste d’Akissi reste à jouer.",
+    "L’orange et la densité des motifs ne sont pas corrigés par cette chorégraphie."
+  ],
+  "controle": {
+    "audio": "Dummy",
+    "essai_humain": false,
+    "etat_construit": true,
+    "repliques_extraites": [
+      {
+        "camera_sur": "essomba",
+        "dit": "essomba",
+        "image": "res://build/qa-campagne/essomba-dialogues/chute-duel-00-essomba.png",
+        "phase": "duel",
+        "version": "chute"
+      },
+      {
+        "camera_sur": "kame",
+        "dit": "kame",
+        "image": "res://build/qa-campagne/essomba-dialogues/chute-duel-01-kame.png",
+        "phase": "duel",
+        "version": "chute"
+      }
+    ]
+  }
+}

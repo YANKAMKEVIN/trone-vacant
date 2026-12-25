@@ -111,7 +111,7 @@ func _ready() -> void:
 	stage.name = "Scene"
 	add_child(stage)
 	stage.build(battle, own_world)
-	SkinLook.widen_fill_for_combat(stage.camera)
+	SkinLook.widen_fill_for_combat(stage.camera, stage.camera_override.get("remplissage", {}))
 	director = BattleDirector.new(stage, battle)
 	_layer = CanvasLayer.new()
 	_layer.name = "Interface"
@@ -165,22 +165,26 @@ func _run() -> void:
 	hud.refresh()
 	Audio.on_battle_end(battle.outcome)
 	BattleOutcomeShot.play(self, battle.outcome)
-	match battle.outcome:
-		"victoire":
-			hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
-			for c in battle.side_of(Combatant.ALLY):
-				if c.is_up():
-					stage.play_clip(c.uid, "victoire")
-		"defaite":
-			hud.banner(I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"), "BRAISE", 1.2)
-	await _wait(1.6)
+	var quiet := BattleOutcomeShot.quiet(battle, battle.outcome)
+	if not quiet:
+		match battle.outcome:
+			"victoire":
+				hud.banner(I18n.t("VICTOIRE"), "OR", 1.2)
+				for c in battle.side_of(Combatant.ALLY):
+					if c.is_up():
+						stage.play_clip(c.uid, "victoire")
+			"defaite":
+				var ended := battle.moments.training_stopped
+				var label := I18n.t("EXERCICE TERMINÉ") if ended else (I18n.t("À TERRE") if battle.moments.training else I18n.t("DÉFAITE"))
+				hud.banner(label, "OR" if ended else "BRAISE", 1.2)
+	await _wait(0.35 if quiet else 1.6)
 	var results := battle.results()
 	if party != null:
 		BattleHealth.settle(party, results)
 		results["progression"] = PartyProgress.new().award(party, int(results["experience"]),
 			chapter)
 		results["sac_utilise"] = BattleBag.settle(party, loaned, battle.items, battle.catalog)
-	if not autoplay and not practice_mode:
+	if not autoplay and not practice_mode and not quiet:
 		await _show_results(results)
 	finished.emit(results)
 
@@ -280,6 +284,11 @@ func _play(events: Array[Dictionary]) -> void:
 					battle.side_of(Combatant.ENEMY, true))
 				if shown > 0.0:
 					await _wait(shown)
+				else:
+					var take := StrayBolt3D.cast(stage, String(e["id"]), battle.side_of(Combatant.ENEMY, true), hud)
+					if take != null: await take.tree_exited
+				if shown == 0.0 and battle.moments.training_stopped:
+					await _wait(0.8)  # laisser lire l’interruption avant le bilan
 				_show(group)
 			"paralyse":
 				hud.float_text(e["uid"], I18n.t("Paralysé"), "mot")

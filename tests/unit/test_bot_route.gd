@@ -91,10 +91,12 @@ func test_single_place_file_is_one_leg() -> void:
 	assert_true(journey.is_last())
 
 
-func test_chapter_one_journey_climbs_back_to_the_school_each_time() -> void:
+func test_chapter_one_journey_really_arrives_after_the_adult_ellipse() -> void:
 	var journey := BotJourney.load_journey("chapitre1")
 	assert_eq(journey.legs[0].place, "sentier_brumes")
-	assert_eq(journey.legs.back().place, "ecole_monts")
+	assert_eq(journey.legs.back().place, "sentier_brumes")
+	assert_true(journey.legs[-2].await_travel, "attendre le voyage après le carton")
+	assert_true(journey.legs.back().waypoints.is_empty(), "l’arrivée réelle termine le parcours")
 	assert_true(journey.arrive("refuge_maitres"))
 	assert_has(journey.expect_flags, "chapitre1.fini")
 
@@ -106,7 +108,7 @@ func test_prologue_journey_visits_every_place_in_order() -> void:
 		places.append(leg.place)
 	assert_eq(places, ["appartements_aube", "grande_cour", "salle_du_trone", "appartements_aube",
 		"couloir_servantes", "salle_du_trone", "appartements_aube", "jardins_fleuve", "foret_fleuve",
-		"portes_veilleuses", "sentier_brumes"] as Array[String], "la fin du prologue mène aux Monts")
+		"portes_veilleuses", "monts_region"] as Array[String], "la fin du prologue mène aux Monts")
 	assert_has(journey.expect_flags, "prologue.fini")
 
 
@@ -142,3 +144,14 @@ func test_rest_planned_until_the_bot_has_rested() -> void:
 	assert_eq(route.next_camp(), "reposer")
 	assert_false(route.rest_planned())
 	assert_false(_route([[0, -2]]).rest_planned())
+
+
+func test_fleuve_first_travel_can_finish_on_entering_the_itondo_trigger() -> void:
+	for id in ["chapitre9_region", "chapitre9_region_racheter"]:
+		var route := BotJourney.load_journey(id).current()
+		# Déclencheur automatique centré en (0, 50), rayon 3 : il peut partir avant (0, 49).
+		for i in route.waypoints.size() - 1:
+			route.steer(route.waypoints[i], DT)
+		assert_eq(route.steer(Vector2(0, 52.9), DT).length(), 1.0)
+		assert_true(route.at_end(), "la scène peut voyager dès l’entrée du rayon, sans retour sur la piste")
+		assert_true(route.await_travel)

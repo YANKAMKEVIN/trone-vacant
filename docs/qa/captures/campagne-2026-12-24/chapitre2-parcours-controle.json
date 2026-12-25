@@ -1,0 +1,38 @@
+{
+  "derniere_image_moteur": 19078,
+  "images": 19078,
+  "premiere_image_moteur": 0,
+  "source": "d898f548ea93a11cadf2025bcc6d651fd7b90450",
+  "profil_isole": true,
+  "audio": "Dummy",
+  "cadence": 8,
+  "duree_video": 2384.75,
+  "session_valide": true,
+  "sauvegarde_source": {
+    "commit": "d898f548ea93a11cadf2025bcc6d651fd7b90450",
+    "assets_partages": true,
+    "sauvegarde": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-monts-01bef3da/chapitre1_region/chapitre1_region-save.json",
+    "sha256": "0acc3164b96e6174c868c937810411473dc75a3caf8d223885fea016be92aeaf"
+  },
+  "reperes": 83,
+  "revue": "Échantillonnage et fenêtres ciblées ; pas chaque seconde.",
+  "sauvegarde_finale_valide": true,
+  "images_relues": [
+    600,
+    1000,
+    1540,
+    2000,
+    3775,
+    4400,
+    5280,
+    7850,
+    8200,
+    9160,
+    9450,
+    13960,
+    14100,
+    16000,
+    18170,
+    18900
+  ]
+}

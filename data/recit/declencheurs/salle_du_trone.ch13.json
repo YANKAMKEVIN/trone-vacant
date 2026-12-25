@@ -29,11 +29,11 @@
       "id": "akissi",
       "personnage": "akissi",
       "position": [
-        0.0,
-        8.0
+        -3.4,
+        -2.0
       ],
-      "orientation_deg": 180,
-      "si": "ch13.etape=alarme"
+      "orientation_deg": -131.4,
+      "si": "ch13.etape=alarme & recit.ch13_05_alarme"
     }
   ]
 }

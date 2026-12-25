@@ -1,0 +1,43 @@
+{
+  "_doc": "État construit pour la revue native ciblée du chapitre 5 : reliques. Ne prouve pas le raccord depuis une partie normale ; les deux bots complets le contrôlent séparément. Équipe identique au bot de progression, aucune modification du jeu normal.",
+  "etapes": [
+    {
+      "place": "savanes_region",
+      "waypoints": [
+        {
+          "position": [
+            -94.2,
+            -3.6
+          ],
+          "attendre": 1
+        },
+        [
+          -97,
+          4
+        ],
+        {
+          "position": [
+            -101,
+            5.8
+          ],
+          "attendre": 1
+        }
+      ],
+      "agir": [
+        "lance_brisee",
+        "inscription"
+      ],
+      "choix": [],
+      "attendre_voyage": false,
+      "run": true,
+      "arrive_radius": 0.5,
+      "timeout_s": 360,
+      "stuck_s": 6
+    }
+  ],
+  "timeout_s": 480,
+  "expect_flags": [
+    "secret.savanes_lance",
+    "secret.savanes_inscription"
+  ]
+}

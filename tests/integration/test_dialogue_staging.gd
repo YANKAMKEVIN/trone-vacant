@@ -204,3 +204,70 @@ func test_insert_on_an_unknown_prop_falls_back_to_a_close_shot() -> void:
 	staging._on_started("essai")
 	staging._on_line({"dit": "alma", "texte": "Rien.", "plan": "insert", "objet": "absent"})
 	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "objet introuvable : plan rapproché")
+
+
+func test_held_dialogue_shot_reclaims_the_camera_after_a_battle() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	var line := {"dit": "alma", "texte": "Écoute-moi.", "humeur": "colere", "plan": "gros_plan"}
+	staging._on_line(line)
+	place.camera_rig.camera.make_current()  # même retour d'exploration que la fin du combat
+	assert_false(staging.camera.current)
+	staging._on_line(line)  # même locutrice et même plan : le découpage demande de le garder
+	assert_true(staging.camera.current, "le plan conservé reprend réellement la caméra")
+	assert_eq(str(staging.shot.qui), "alma")
+
+
+func test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	staging._on_started("gestes")
+	staging._on_line({"dit": "alma", "texte": "Écoute.", "geste": "talk"})
+	var model := staging.bodies.alma.model as CharacterModel
+	assert_true(staging._talk_until.has("alma"))
+	assert_eq(str(model.player.assigned_animation), str(model.entry.clips.talk))
+	var at := model.global_transform
+	staging._on_line({"dit": "alma", "texte": "Je reste ici.", "geste": ""})
+	assert_false(staging._talk_until.has("alma"), "le geste précédent ne déborde pas sur cette réplique")
+	assert_eq(str(model.player.assigned_animation), str(model.entry.clips.idle))
+	assert_not_null(staging._voice, "les lèvres parlent toujours : seul le geste est apaisé")
+	assert_eq(model.global_transform, at)
+
+
+func test_the_previous_speaker_stops_gesturing_when_the_other_replies() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	staging._on_started("ecoute")
+	staging._on_line({"dit": "alma", "texte": "Écoute.", "geste": "talk"})
+	var model := staging.bodies.alma.model as CharacterModel
+	assert_true(staging._talk_until.has("alma"))
+	staging._on_line({"dit": "kame", "texte": "Je t'écoute.", "interlocuteur": "alma"})
+	assert_false(staging._talk_until.has("alma"), "elle écoute dès le changement de locuteur")
+	assert_eq(str(model.player.assigned_animation), str(model.entry.clips.idle))
+
+
+func test_a_silent_direction_stops_the_same_speakers_talk_gesture() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	staging._on_started("silence")
+	staging._on_line({"dit": "alma", "texte": "Écoute.", "geste": "talk"})
+	var model := staging.bodies.alma.model as CharacterModel
+	staging._on_line({"dit": "alma", "texte": "(Elle baisse les yeux.)"})
+	assert_false(staging._talk_until.has("alma"))
+	assert_eq(str(model.player.assigned_animation), str(model.entry.clips.idle))
+
+
+func test_finishing_a_dialogue_preserves_a_held_story_pose() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	staging._on_started("tableau")
+	staging._on_line({"dit": "alma", "texte": "Écoute.", "geste": "talk"})
+	var model := staging.bodies.alma.model as CharacterModel
+	model.set_meta("garde_pose", true)
+	model.player.pause()
+	var clip := model.player.assigned_animation
+	var position := model.player.current_animation_position
+	staging._on_finished("tableau")
+	assert_eq(model.player.assigned_animation, clip)
+	assert_eq(model.player.current_animation_position, position)
+	assert_false(model.player.is_playing(), "le tableau tenu reste en pause")

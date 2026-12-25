@@ -34,3 +34,17 @@ func test_every_weapon_is_a_bounded_mesh_and_follows_the_real_hand() -> void:
 	assert_null(BattleEquipment.skeleton_of(animal))
 	await wait_process_frames(2)
 
+
+
+func test_yande_scout_holds_both_daggers_before_her_first_attack() -> void:
+	var battle := Battle.create(BattleCatalog.shared(), "ch8_yande", 1)
+	var stage := BattleStage.new()
+	add_child_autofree(stage)
+	stage.build(battle)
+	var scout := stage.figure("yande_eclaireuse")
+	assert_eq(str(scout.get_meta("arme_combat", "")), "dagues")
+	var sockets: Array = scout.get_meta("prises_combat", [])
+	assert_eq(sockets.size(), 2, "une vraie dague dans chaque main dès la garde")
+	for socket: BoneAttachment3D in sockets:
+		assert_true(socket.bone_name.ends_with("Hand"))
+		assert_not_null(socket.get_node_or_null("Arme_dagues"))

@@ -12,19 +12,34 @@
       "humeur": "tristesse"
     },
     {
-      "dit": "kame",
-      "texte": "(Sous la poussière, des glyphes éteints. Un seul trait pulse, turquoise, sous sa main.)",
-      "humeur": "surprise"
-    },
-    {
-      "dit": "kame",
-      "texte": "Il est chaud. Comme s'il respirait.",
-      "humeur": "surprise"
+      "evenement": "jeu_scene",
+      "id": "monts_veine"
     },
     {
       "pose": {
         "ch1.veine": true
       }
+    },
+    {
+      "dit": "kame",
+      "texte": "(Sous la poussière, des glyphes éteints. Un seul trait pulse, turquoise, sous sa main.)",
+      "humeur": "surprise",
+      "plan": "insert",
+      "objet": "veine",
+      "geste": ""
+    },
+    {
+      "dit": "kame",
+      "texte": "Il est chaud. Comme s'il respirait.",
+      "humeur": "surprise",
+      "plan": "insert",
+      "geste": "",
+      "objet": "veine",
+      "garde_objet": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "monts_veine_relever"
     },
     {
       "objectif": "Chercher l'inscription au pied d'une pierre levée"

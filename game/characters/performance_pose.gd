@@ -1,0 +1,145 @@
+class_name PerformancePose
+extends SkeletonModifier3D
+## Poses de jeu par-dessus le repos, dans le repère du corps. Les pieds gardent leur hauteur :
+## la flexion des jambes abaisse le bassin, plutôt que d'enfoncer le personnage dans le sol.
+
+var frame: Node3D
+var angles: Dictionary = {}
+var breath: float = 0.0
+var clock: float = 0.0
+var last_foot_error: float = 0.0
+var last_hip_drop: float = 0.0
+var last_face: Vector3 = Vector3.INF
+var last_hands: Dictionary = {}
+## Les poses modifiées sont temporaires dans Godot : exporter leurs points réels pour les partenaires.
+var last_points: Dictionary = {}
+var contacts: Dictionary = {}
+var open_palms: Array[String] = []
+var contact_weight: float = 0.0
+var focus: Dictionary = {}
+var focus_point: Vector3 = Vector3.INF
+var last_contact_error: Dictionary = {}
+var last_gaze_error: float = INF
+## Pour une démonstration sans saut : semelle sous le talon ou les orteils, selon leur inclinaison.
+var grounded: bool = false
+var ground_contacts: Array[Dictionary] = []
+var last_ground_points: Array[Vector3] = []
+
+
+static func attach(model: CharacterModel) -> PerformancePose:
+	if model == null or model.skeleton == null:
+		return null
+	return attach_skeleton(model.skeleton, model)
+
+
+## Le héros conserve son vrai corps et son arbre de locomotion pendant une prise.
+static func attach_skeleton(skeleton: Skeleton3D, body: Node3D) -> PerformancePose:
+	if skeleton == null or body == null: return null
+	var dialogue := skeleton.get_node_or_null("PostureDialogue") as DialoguePose
+	if dialogue != null: dialogue.release()
+	var pose := PerformancePose.new()
+	pose.name = "JeuCorps"
+	pose.frame = body
+	skeleton.add_child(pose)
+	return pose
+
+
+func _process_modification_with_delta(delta: float) -> void:
+	var skel := get_skeleton()
+	if skel == null or not is_instance_valid(frame):
+		return
+	clock += delta
+	var hips := DialoguePose.bone_of(skel, "Hips")
+	var feet := [DialoguePose.bone_of(skel, "LeftFoot"), DialoguePose.bone_of(skel, "RightFoot")]
+	if hips < 0 or feet[0] < 0 or feet[1] < 0:
+		return
+	var height := _feet_y(skel, feet)
+	if grounded:
+		if ground_contacts.is_empty():
+			for name_: String in ["LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"]:
+				var bone := DialoguePose.bone_of(skel, name_)
+				if bone < 0: continue
+				var rest := skel.global_transform * skel.get_bone_global_rest(bone)
+				var sole := rest.origin
+				sole.y = frame.global_position.y
+				ground_contacts.append({"os":bone, "point":rest.affine_inverse() * sole})
+		height = frame.global_position.y
+	var to_skel := skel.global_basis.orthonormalized().inverse() * frame.global_basis.orthonormalized()
+	# Prendre tous les repères avant les retouches : sinon une rotation du buste entraîne
+	# deux fois celle des bras dans les chaînes hiérarchiques.
+	var turns: Array = []
+	for name_: String in angles:
+		var bone := DialoguePose.bone_of(skel, name_)
+		if bone < 0:
+			continue
+		var parent := skel.get_bone_parent(bone)
+		var basis := skel.get_bone_global_pose(parent).basis.orthonormalized() if parent >= 0 else Basis()
+		var a := Vector3(angles[name_][0], angles[name_][1], angles[name_][2])
+		if name_ == "Spine2":
+			a.x += sin(clock * TAU / 2.8) * breath
+		turns.append([bone, basis, a])
+	for turn: Array in turns:
+		skel.set_bone_pose_rotation(turn[0], DialoguePose.local_turn(
+			skel.get_bone_pose_rotation(turn[0]), turn[1], to_skel, turn[2]))
+	var lift := _feet_y(skel, feet) - height
+	last_hip_drop = lift
+	var parent := skel.get_bone_parent(hips)
+	var parent_basis := skel.global_basis * (skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis())
+	skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) - parent_basis.inverse() * Vector3.UP * lift)
+	last_foot_error = absf(_feet_y(skel, feet) - height)
+	for side: String in open_palms: PerformanceReach.offer(skel, frame, side)
+	for side: String in contacts:
+		var target := _target(contacts[side])
+		if target != Vector3.INF:
+			if bool(contacts[side].get("paume_sol", false)):
+				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight, bool(contacts[side].get("doigts_etendus", false)))
+			elif bool(contacts[side].get("paume", false)):
+				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
+			else:
+				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight)
+	var wanted := _target(focus)
+	if wanted != Vector3.INF:
+		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
+		last_gaze_error = PerformanceReach.look(skel, frame, focus_point)
+	var head := DialoguePose.bone_of(skel, "Head")
+	if head >= 0:
+		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
+	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftHandIndex1", "RightHandIndex1", "LeftHandThumb1", "RightHandThumb1", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "Hips"]:
+		var bone := DialoguePose.bone_of(skel, bone_name)
+		if bone >= 0: last_points[bone_name] = PerformanceReach.point(skel, bone)
+	for side: String in ["Left", "Right"]:
+		if last_points.has(side + "Hand"):
+			last_hands[side] = frame.to_local(last_points[side + "Hand"])
+
+
+func _feet_y(skel: Skeleton3D, feet: Array) -> float:
+	if grounded and not ground_contacts.is_empty():
+		last_ground_points.clear()
+		var lowest := INF
+		for contact: Dictionary in ground_contacts:
+			var point: Vector3 = skel.global_transform * skel.get_bone_global_pose(contact.os) * contact.point
+			last_ground_points.append(point)
+			lowest = minf(lowest, point.y)
+		return lowest
+	var left := skel.global_transform * skel.get_bone_global_pose(feet[0]).origin
+	var right := skel.global_transform * skel.get_bone_global_pose(feet[1]).origin
+	return minf(left.y, right.y)
+
+
+func _target(binding: Dictionary) -> Vector3:
+	if binding.get("point") is Vector3: return binding.point
+	var skel := binding.get("skeleton") as Skeleton3D
+	if not is_instance_valid(skel):
+		return Vector3.INF
+	var bone := DialoguePose.bone_of(skel, str(binding.get("os", "Head")))
+	if bone < 0:
+		return Vector3.INF
+	if str(binding.get("repere", "")) == "tete":
+		var rest := skel.get_bone_global_rest(bone).basis
+		return skel.global_transform * skel.get_bone_global_pose(bone) * (rest.inverse() * (binding.get("decalage", Vector3.ZERO) as Vector3))
+	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
+	if str(binding.get("os", "Head")) == "Head" and performed != null and performed.last_face != Vector3.INF:
+		return performed.last_face + (binding.get("decalage", Vector3.ZERO) as Vector3)
+	var point: Vector3 = performed.last_points.get(str(binding.get("os", "Head")), Vector3.INF) if performed != null else Vector3.INF
+	if point == Vector3.INF: point = PerformanceReach.point(skel, bone)
+	return point + (binding.get("decalage", Vector3.ZERO) as Vector3)

@@ -86,6 +86,7 @@ func _build_buildings(group: Dictionary) -> void:
 	var spur := _mesh("Eperon_" + String(group.id), _spur_mesh(float(spur_spec.get("rayon_bas", 40.0)),
 		float(spur_spec.get("rayon_haut", 26.0)), minf(ground - foot, float(spur_spec.get("profondeur", INF))), rock, lip, String(group.id).hash()), Color.WHITE)
 	(spur.material_override as StandardMaterial3D).vertex_color_use_as_albedo = true
+	(spur.material_override as StandardMaterial3D).vertex_color_is_srgb = true
 	(spur.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 	spur.position = Vector3(at.x, ground - 0.05, at.y)
 	var windows: Dictionary = group.get("fenetres", {})
@@ -95,6 +96,7 @@ func _build_buildings(group: Dictionary) -> void:
 		var offset := Vector2(float(spec.position[0]), float(spec.position[2])).rotated(-cap)
 		placed["position"] = [at.x + offset.x, ground + float(spec.position[1]), at.y + offset.y]
 		placed["yaw_deg"] = float(spec.get("yaw_deg", 0.0)) - rad_to_deg(cap)
+		placed["silhouette_lointaine"] = true
 		var body := KitBuildings.place(placed, materials)
 		if body == null:
 			continue

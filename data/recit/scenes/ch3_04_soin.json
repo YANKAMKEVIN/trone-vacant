@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gorge_groupe_soin"
+    },
+    {
       "dit": "ndeye",
-      "texte": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois."
+      "texte": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois.",
+      "plan": "rapproche",
+      "interlocuteur": "sika"
     },
     {
       "dit": "tano",
-      "texte": "Vous entendez ? … Des chiens."
+      "texte": "Vous entendez ? … Des chiens.",
+      "plan": "rapproche",
+      "interlocuteur": "sika"
     },
     {
       "cinematique": false

@@ -27,6 +27,7 @@
     {
       "pose": {
         "heros": "sika",
+        "region.foret": true,
         "ch8.etape": "lisiere",
         "ch8.pas": 1
       }

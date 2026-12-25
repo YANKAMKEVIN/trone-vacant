@@ -81,9 +81,10 @@ static func rows(party: PartyState, flags: Dictionary, tab: String) -> Array[Dic
 	return result
 
 
-## Ligne d'effet de la fiche (« Rend 60 PV à un allié. »), vide pour un objet sans effet.
-static func effect_text(id: String) -> String:
-	var e := item(id)
+## Ligne d'effet de la fiche, vide pour un objet sans effet. Une entrée et un catalogue
+## explicites décrivent les valeurs réellement affichées par une bataille.
+static func effect_text(id: String, entry: Dictionary = {}, catalog: BattleCatalog = null) -> String:
+	var e := item(id) if entry.is_empty() else entry
 	if e.has("soin"):
 		return text("effet_soin_tous" if str(e.get("cible", "")) == "allies" else "effet_soin", {"n": int(e.soin)})
 	if e.has("reveil"):
@@ -93,7 +94,8 @@ static func effect_text(id: String) -> String:
 	if bool(e.get("purifie", false)):
 		return text("effet_purifie")
 	if e.has("technique"):
-		var tech := BattleCatalog.shared().technique(str(e.technique))
+		var source := BattleCatalog.shared() if catalog == null else catalog
+		var tech := source.technique(str(e.technique))
 		return text("effet_technique", {"nom": str(tech.get("nom", e.technique)),
 			"n": int(tech.get("puissance", 0))})
 	if str(e.get("sorte", "")) == "materiaux":

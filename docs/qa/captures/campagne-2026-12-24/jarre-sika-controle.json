@@ -1,0 +1,309 @@
+{
+  "changement_lieu_construit": true,
+  "construit": true,
+  "enveloppe": true,
+  "flags": {
+    "ch3.etape": "soins",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre3",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "heros": "sika",
+    "prologue.fini": true,
+    "quete.eau": "finie",
+    "recit.ch3_01_reve": true,
+    "recit.ch3_03_exercice": true,
+    "recit.ch3_q_eau_2": true,
+    "recit.ch3_q_eau_jarre": true,
+    "region.source": true
+  },
+  "images": 623,
+  "mesures": [
+    {
+      "erreurs": {
+        "Left": 0.464847326278687,
+        "Right": 0.441620796918869
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 33,
+      "jarre": "(3.9, 0.0, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 2.66560078898692e-07,
+        "Right": 4.85146642859036e-07
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 56,
+      "jarre": "(3.9, 0.0, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 5.36441802978516e-07,
+        "Right": 6.10765880537656e-07
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 81,
+      "jarre": "(3.92925, 0.09506, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0159526858478785,
+        "Right": 2.38418579101562e-07
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 105,
+      "jarre": "(3.97478, 0.243034, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0261947400867939,
+        "Right": 0.0159158781170845
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 128,
+      "jarre": "(3.98, 0.26, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "image": 133,
+      "texte": "(Sika soulève la jarre vide. Elle est presque aussi grande qu'elle.)"
+    },
+    {
+      "erreurs": {
+        "Left": 1.78813934326172e-07,
+        "Right": 0.0272395610809326
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 152,
+      "jarre": "(3.98, 0.26, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0195706095546484,
+        "Right": 0.0210878010839224
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 176,
+      "jarre": "(3.98, 0.26, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0380261465907097,
+        "Right": 5.96046447753906e-08
+      },
+      "heros": "(3.4, 0.0, 6.8)",
+      "image": 200,
+      "jarre": "(3.98, 0.26, 6.8)",
+      "mode": "prise",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 6.10765880537656e-07,
+        "Right": 2.98023223876953e-07
+      },
+      "heros": "(3.377876, 0.0, 6.8)",
+      "image": 218,
+      "jarre": "(3.861749, 0.26, 7.131036)",
+      "mode": "portee",
+      "moment": "marche"
+    },
+    {
+      "erreurs": {
+        "Left": 5.96046447753906e-08,
+        "Right": 1.78813934326172e-07
+      },
+      "heros": "(3.064151, 0.0, 6.8)",
+      "image": 230,
+      "jarre": "(2.477876, 0.26, 6.8)",
+      "mode": "portee",
+      "moment": "marche"
+    },
+    {
+      "erreurs": {
+        "Left": 1.19209289550781e-07,
+        "Right": 5.62309082852153e-07
+      },
+      "heros": "(2.750425, 0.0, 6.8)",
+      "image": 242,
+      "jarre": "(2.164151, 0.26, 6.8)",
+      "mode": "portee",
+      "moment": "marche"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0248761512339115,
+        "Right": 0.014455633237958
+      },
+      "heros": "(2.46317, 0.0, 6.8)",
+      "image": 277,
+      "jarre": "(1.88317, 0.26, 6.8)",
+      "mode": "portee",
+      "moment": "apres_marche"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0,
+        "Right": 0.0118208229541779
+      },
+      "heros": "(-35.4, 26.00031, -40.0)",
+      "image": 288,
+      "jarre": "(-34.82, 26.26031, -40.0)",
+      "mode": "portee",
+      "moment": "reprise_region"
+    },
+    {
+      "erreurs": {
+        "Left": 1.9073486328125e-06,
+        "Right": 0.00180235563311726
+      },
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 313,
+      "jarre": "(-34.93987, 26.26, -41.01839)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 3.814697265625e-06,
+        "Right": 5.7220458984375e-06
+      },
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 336,
+      "jarre": "(-34.83839, 26.18013, -40.95201)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {
+        "Left": 0.0453404374420643,
+        "Right": 0.0133035173639655
+      },
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 361,
+      "jarre": "(-34.83995, 26.00512, -40.95006)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 385,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "image": 404,
+      "texte": "(Il rit.) Elle te porte plus que tu ne la portes. Merci, petite."
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 408,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 432,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 456,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 480,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "image": 489,
+      "texte": "Tiens. Ce sont les cauris des pèlerins. Ils me donnent pour l'eau ; je te donne pour les jambes."
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 504,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 529,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 553,
+      "jarre": "(-34.84, 26.0, -40.95)",
+      "mode": "retour",
+      "moment": "scene"
+    },
+    {
+      "erreurs": {},
+      "heros": "(-35.2, 26.0, -40.5)",
+      "image": 623,
+      "jarre": null,
+      "mode": "deposee",
+      "moment": "deposee"
+    }
+  ],
+  "terminee": true,
+  "fps": 24,
+  "duree_video": 25.958333333333332,
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "pilote_audio": "Dummy",
+  "fenetre": "minimisée dès la création",
+  "revue": "survol à 0,25 image/s, vues natives ciblées ; huit premières images d’installation du banc",
+  "source_ref": "sediment://file_00000000772491f4a17ee2ce5ed38235",
+  "film_sha256": "d91ce3b43cd8dbaff0801dd041d02785ce90d5251000993f03a733df6d3a7178",
+  "limites": [
+    "Changement de lieu construit après lecture de l’enveloppe ; pas encore une traversée complète de la quête.",
+    "Contacts procéduraux avec résidu jusqu’à 4,54 cm sur les mesures natives au dépôt, sans allongement des os.",
+    "7 RIDs de texture retenus à la fermeture de cette prise.",
+    "18/20 non validé."
+  ],
+  "regression": {
+    "scripts": 41,
+    "tests": 290,
+    "assertions": 8280,
+    "sources_stables": true,
+    "chapitre3_3d_secondes": 39.98,
+    "chapitre3_2d_secondes": 8.49
+  }
+}

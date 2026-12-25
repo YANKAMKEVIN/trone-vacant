@@ -19,10 +19,11 @@
           0.0,
           -8.0
         ],
-        "yaw_deg": 0.0,
+        "yaw_deg": 90.0,
         "camera": {
           "recul": 6.0,
-          "hauteur": 3.6
+          "hauteur": 3.6,
+          "biais_deg": 18.0
         }
       },
       "sur_demande": true

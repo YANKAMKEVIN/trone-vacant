@@ -42,12 +42,56 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 ## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
 ## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
 static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
-	var focus := DialogueInsert.focus(place.layout.data.get("props", []), id)
+	var focus: Dictionary = {}
+	var target: Node3D
+	# Plusieurs tableaux persistants peuvent coexister (apprentis puis courrier).
+	# Le dernier repère déclaré possède le cadrage, sans dépendre du nom auto du nœud.
+	var takes := place.get_children()
+	takes.reverse()
+	for take: Node in takes:
+		if not take is ScenePerformance: continue
+		var staged := take.get_node_or_null("Reperes/" + id) as Node3D
+		if staged != null:
+			if staged.has_meta("camera_insert"): return staged.get_meta("camera_insert")
+			return DialogueInsert.clear_pose(_object_focus(staged).centre, float(_object_focus(staged).hauteur), face,
+				(settings.get("plans", {}) as Dictionary).get("insert", {}),
+				func(a: Vector3, b: Vector3) -> Dictionary: return _insert_ray(place, staged, a, b))
+	for branch in ["Salle/Objets/", "Salle/Batisses/"]:
+		var object := place.get_node_or_null(branch + id) as Node3D
+		if object != null:
+			if object.has_meta("camera_insert"): return object.get_meta("camera_insert")
+			focus = _object_focus(object)
+			target = object
+			break
+	if focus.is_empty():
+		focus = DialogueInsert.focus(place.layout.data.get("props", []), id)
 	if focus.is_empty():
 		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])
 		return {}
-	return DialogueInsert.pose(focus.centre, float(focus.hauteur), face,
-		(settings.get("plans", {}) as Dictionary).get("insert", {}))
+	return DialogueInsert.clear_pose(focus.centre, float(focus.hauteur), face,
+		(settings.get("plans", {}) as Dictionary).get("insert", {}),
+		func(a: Vector3, b: Vector3) -> Dictionary: return _insert_ray(place, target, a, b))
+
+
+## Les pièces régionales légères n'ont pas la boîte de décoration « size » ; mesurer leur vrai modèle.
+static func _object_focus(object: Node3D) -> Dictionary:
+	if object.has_meta("size"):
+		return DialogueInsert.live_focus(object)
+	var bounds := PropPlacer.bounds(object)
+	if bounds.size.y <= 0.001: return {}
+	return {"centre": object.to_global(bounds.get_center()),
+		"hauteur": bounds.size.y * object.global_basis.y.length()}
+
+
+static func _insert_ray(place: Place, target: Node3D, from: Vector3, to: Vector3) -> Dictionary:
+	if not place.is_inside_tree(): return {}
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+	if target != null and target.has_meta("geste_insert"):
+		query.exclude = [place.player.get_rid()]
+	# La collision de l'objet ne masque pas sa propre surface ; murs et autres piles restent testés.
+	if target is CollisionObject3D:
+		query.exclude = [(target as CollisionObject3D).get_rid()]
+	return place.get_world_3d().direct_space_state.intersect_ray(query)
 
 
 ## Premier obstacle entre [param from] et [param to] (vide si rien), les corps de [param bodies]
@@ -61,9 +105,28 @@ static func ray(place: Place, bodies: Dictionary, sight: DialogueSight, from: Ve
 	var skip: Array[RID] = [place.player.get_rid()]
 	var ignored: Array[Node3D] = [place.player]
 	for id: String in bodies:
-		ignored.append((bodies[id] as Dictionary).frame)
+		var frame: Variant = (bodies[id] as Dictionary).get("frame")
+		if not is_instance_valid(frame):
+			continue
+		ignored.append(frame)
 		var body: Variant = (bodies[id] as Dictionary).get("body")
 		if body is CollisionObject3D:
 			skip.append((body as CollisionObject3D).get_rid())
 	query.exclude = skip
-	return sight.hit(place, from, to, space.intersect_ray(query), ignored)
+	return StagingCast.clear_ray(place, from, to, sight.hit(place, from, to, space.intersect_ray(query), ignored))
+
+
+## Un interlocuteur au sol se filme en plongée, pas avec un objectif posé dans les dalles.
+## Les candidats du dégagement gardent cette hauteur ; les autres dialogues restent inchangés.
+static func clear_above_ground(place: Place, pose: Dictionary, face: Vector3, kind: String,
+		other: Vector3, side: float, settings: Dictionary, cast_ray: Callable) -> Dictionary:
+	var config: Dictionary = settings
+	var floor_y: float = place.layout.ground_y(face.x, face.z)
+	if kind in DialogueCut.TIGHT and face.y - floor_y < .65:
+		config = settings.duplicate(true)
+		var lens: Dictionary = config.plans[kind]
+		lens.hauteur = maxf(float(lens.get("hauteur", 0.0)), 1.6)
+		lens.distance = minf(float(lens.get("distance", 1.5)), 1.0)
+		lens.fov_deg = maxf(float(lens.get("fov_deg", 34.0)), 38.0)
+		pose = DialogueFrame.frame(kind, face, other, side, config.plans)
+	return DialogueClearance.solve(pose, face, kind, other, side, config, cast_ray)

@@ -964,9 +964,9 @@
    "id": "charrette_sel",
    "type": "charrette",
    "position": [
-    112,
+    121,
     0.0,
-    93
+    97
    ],
    "yaw_deg": 200,
    "taille": [
