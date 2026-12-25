@@ -47,12 +47,16 @@ func test_default_flags_are_the_current_game() -> void:
 func test_age_data_is_consistent() -> void:
 	var models := DataFile.load_dict(CharacterModel.PATH)
 	var figures: Dictionary = CharacterAge.data().get("figures", {})
-	assert_eq(figures.size(), 2, "les deux jumeaux")
+	assert_eq(figures.size(), 3, "les deux jumeaux et leur compagnon Tidiane")
 	for figure: String in figures:
 		var e: Dictionary = figures[figure]
 		assert_true(models.has(figure), "%s : modèle d'enfant déclaré" % figure)
 		assert_ne(String(e.adulte), figure)
-		assert_true(HeroSwitch.heroes().has(String(e.heros)), "%s : héros jouable" % figure)
+		if e.has("heros"):
+			assert_true(HeroSwitch.heroes().has(String(e.heros)), "%s : héros jouable" % figure)
+		else:
+			assert_true(bool(e.get("pnj", false)), "%s : compagnon explicitement non jouable" % figure)
+			assert_true(DataFile.load_dict("res://data/recit/personnages.json").personnages.has(figure), "identité narrative connue")
 		var adult := String(e.adulte)
 		if models.has(adult):
 			assert_eq(float(models[adult].taille), float(e.taille_adulte), "%s : même taille" % adult)
@@ -102,3 +106,12 @@ func _scene_sets(flag: String) -> bool:
 		if FileAccess.get_file_as_string("res://data/recit/scenes/" + file).contains('"%s": true' % flag):
 			return true
 	return false
+
+func test_tidiane_grows_at_kames_ellipse_without_becoming_a_playable_hero() -> void:
+	assert_eq(CharacterAge.figure_of("tidiane", {}), "tidiane")
+	assert_eq(CharacterAge.figure_of("tidiane", KAME_JUMP), "tidiane_adulte")
+	assert_eq(CharacterModel.figure_for("tidiane", KAME_JUMP), "tidiane_adulte")
+	assert_almost_eq(CharacterAge.height_of("tidiane", 1.45, KAME_JUMP), 1.75, .001)
+	assert_eq(CharacterAge.figure_of_hero("tidiane"), "")
+	assert_eq(CharacterAge.figure_of_hero(""), "")
+	assert_eq(PortraitData2D.figure_of("tidiane", KAME_JUMP), CharacterAge.figure_of("tidiane", KAME_JUMP))
