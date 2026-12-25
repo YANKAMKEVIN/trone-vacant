@@ -70,18 +70,64 @@ func test_a_scene_line_needs_an_object_for_an_insert() -> void:
 	assert_eq(good.size(), 0, str(good))
 
 
-func test_every_insert_in_the_story_targets_a_prop_of_its_place() -> void:
+## Les repères d'une prise persistante vivent jusqu'au remplacement du corps ou à la fin du récit.
+func _missing_inserts(scene: Dictionary, place: Dictionary, takes: Dictionary) -> Array[String]:
+	var held: Array[Dictionary] = []
+	var missing: Array[String] = []
+	for step: Dictionary in scene.get("etapes", []):
+		if step.get("evenement", "") == "jeu_scene":
+			var take: Dictionary = takes.get(str(step.get("id", "")), {}).duplicate(true)
+			take.merge(take.get("lieux", {}).get(str(scene.get("lieu", "")), {}), true)
+			for old: Dictionary in held.duplicate():
+				if take.get("heros", {}).keys().any(func(hero: String) -> bool: return old.get("heros", {}).has(hero)) 						and old.get("acteurs", {}).is_empty() and old.get("temoins", {}).is_empty():
+					held.erase(old)
+			if not bool(take.get("ephemere", false)): held.append(take)
+		if str(step.get("plan", "")) != DialogueCut.INSERT: continue
+		var object := str(step.get("objet", ""))
+		if not DialogueInsert.focus(place.get("props", []), object).is_empty(): continue
+		var exists := false
+		for take: Dictionary in held:
+			var marker: Dictionary = take.get("inserts", {}).get(object, {})
+			var at: Variant = marker.get("point")
+			if at is Array and at.size() == 3 and at.all(func(n: Variant) -> bool: return (n is int or n is float) and is_finite(float(n))):
+				exists = true
+		if not exists: missing.append(object)
+	return missing
+
+
+func test_every_insert_in_the_story_targets_a_placed_or_staged_object() -> void:
+	var takes: Dictionary = DataFile.load_dict("res://data/regions/savanes_interpretation.json").get("scenes", {}).duplicate(true)
+	takes.merge(DataFile.load_dict("res://data/recit/interpretation_3d.json").get("scenes", {}))
 	var found := 0
 	for path: String in DirAccess.get_files_at("res://data/recit/scenes"):
 		var scene: Dictionary = DataFile.load_dict("res://data/recit/scenes/" + path)
-		var lieu := str(scene.get("lieu", ""))
-		var place: Dictionary = DataFile.load_dict("res://data/lieux/%s.json" % lieu) if lieu != "" else {}
-		for step: Variant in scene.get("etapes", []):
-			if step is Dictionary and str((step as Dictionary).get("plan", "")) == DialogueCut.INSERT:
-				found += 1
-				var focus := DialogueInsert.focus(place.get("props", []), str(step.get("objet", "")))
-				assert_false(focus.is_empty(), "%s : objet « %s » absent de %s" % [path, step.get("objet", ""), lieu])
+		var room := str(scene.get("lieu", ""))
+		var place: Dictionary = DataFile.load_dict("res://data/lieux/%s.json" % room) if room != "" else {}
+		for step: Dictionary in scene.get("etapes", []):
+			if str(step.get("plan", "")) == DialogueCut.INSERT: found += 1
+		assert_eq(_missing_inserts(scene, place, takes), [] as Array[String], path + " : chaque insert possède une cible disponible")
 	assert_gt(found, 0, "le récit contient des plans d'insert")
+
+
+func test_staged_inserts_do_not_exist_before_the_take_or_after_its_replacement() -> void:
+	var line := {"dit":"kame", "texte":"Voilà.", "plan":"insert", "objet":"main"}
+	var take := {"evenement":"jeu_scene", "id":"contact"}
+	var replacement := {"evenement":"jeu_scene", "id":"debout"}
+	var takes := {"contact":{"heros":{"kame":[]}, "inserts":{"main":{"point":[0,.2,0]}}},
+		"debout":{"heros":{"kame":[]}}}
+	assert_eq(_missing_inserts({"etapes":[line,take,line,replacement,line]}, {}, takes), ["main","main"] as Array[String])
+	assert_eq(_missing_inserts({"etapes":[take,line]}, {}, takes), [] as Array[String])
+	takes.contact.ephemere = true
+	assert_eq(_missing_inserts({"etapes":[take,line]}, {}, takes), ["main"] as Array[String], "la prise brève a déjà disparu")
+	assert_eq(_missing_inserts({"etapes":[line]}, {"props":[{"id":"main","position":[0,0,0],"height":.2}]}, {}), [] as Array[String])
+
+
+func test_staged_inserts_reject_malformed_points_and_other_room_variants() -> void:
+	var scene := {"lieu":"cercle_rois", "etapes":[{"evenement":"jeu_scene","id":"contact"}, {"plan":"insert","objet":"main"}]}
+	var takes := {"contact":{"inserts":{"main":{"point":[0,1]}}, "lieux":{"monts_region":{"inserts":{"main":{"point":[0,.2,0]}}}}}}
+	assert_eq(_missing_inserts(scene, {}, takes), ["main"] as Array[String])
+	scene.lieu = "monts_region"
+	assert_eq(_missing_inserts(scene, {}, takes), [] as Array[String])
 
 
 func test_live_focus_uses_the_settled_body_and_its_scale() -> void:
