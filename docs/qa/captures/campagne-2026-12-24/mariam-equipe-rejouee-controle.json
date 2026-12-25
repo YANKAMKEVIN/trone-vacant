@@ -1,0 +1,92 @@
+{
+  "audio": "Dummy",
+  "essai_humain": false,
+  "etat_construit": true,
+  "repliques_extraites": [
+    {
+      "camera_sur": "mariam",
+      "dit": "mariam",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-geoles_palais-00-mariam.png",
+      "lieu": "geoles_palais",
+      "phase": "cellule"
+    },
+    {
+      "camera_sur": "sika",
+      "dit": "sika",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-geoles_palais-01-sika.png",
+      "lieu": "geoles_palais",
+      "phase": "cellule"
+    },
+    {
+      "camera_sur": "mariam",
+      "dit": "mariam",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-geoles_palais-02-mariam.png",
+      "lieu": "geoles_palais",
+      "phase": "cellule"
+    },
+    {
+      "camera_sur": "kame",
+      "dit": "kame",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-geoles_palais-03-kame.png",
+      "lieu": "geoles_palais",
+      "phase": "cellule"
+    },
+    {
+      "camera_sur": "awa",
+      "dit": "awa",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-geoles_palais-04-awa.png",
+      "lieu": "geoles_palais",
+      "phase": "cellule"
+    },
+    {
+      "camera_sur": "kame",
+      "dit": "kame",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-jardins_fleuve-00-kame.png",
+      "lieu": "jardins_fleuve",
+      "phase": "fleuve"
+    },
+    {
+      "camera_sur": "sika",
+      "dit": "sika",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-jardins_fleuve-01-sika.png",
+      "lieu": "jardins_fleuve",
+      "phase": "fleuve"
+    },
+    {
+      "camera_sur": "mariam",
+      "dit": "mariam",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-jardins_fleuve-02-mariam.png",
+      "lieu": "jardins_fleuve",
+      "phase": "faite"
+    },
+    {
+      "camera_sur": "kame",
+      "dit": "kame",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-capitale_region-00-kame.png",
+      "lieu": "capitale_region",
+      "phase": "fleuve"
+    },
+    {
+      "camera_sur": "sika",
+      "dit": "sika",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-capitale_region-01-sika.png",
+      "lieu": "capitale_region",
+      "phase": "fleuve"
+    },
+    {
+      "camera_sur": "mariam",
+      "dit": "mariam",
+      "image": "res://build/qa-campagne/mariam-evasion/partie-capitale_region-02-mariam.png",
+      "lieu": "capitale_region",
+      "phase": "faite"
+    }
+  ],
+  "source": "5d9dfccb",
+  "partie_source": "5ac3a57d",
+  "composition_equipe_issue_du_parcours": true,
+  "source_sha256": "91ec4ba7046bfdcc8dde02c1d8f57fc79cb4ee0df3d381c1da6670682145630b",
+  "limites": [
+    "La composition d’équipe vient de la sauvegarde de fin du chapitre ; les étapes et positions des trois scènes sont construites.",
+    "Aucun personnage ajouté à la production pour ce contrôle."
+  ]
+}
