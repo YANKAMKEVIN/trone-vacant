@@ -1,12 +1,18 @@
 extends RefCounted
 ## Les mêmes moitiés de clé passent des mains de Nalé aux enfants, puis à leur cou.
 
+const OWNERS := {"animal": "res://game/story/performance_animal.gd",
+ "accessoire": "res://game/story/performance_prop.gd", "soin": "res://game/story/performance_heal.gd"}
+
 static func update(take: ScenePerformance, at: float) -> void:
  for key: String in take.spec.get("objets", {}):
   var phases: Array = take.spec.objets[key]
   if phases.is_empty(): continue
   if str(phases[0].get("type", "")) == "glyphes":
    preload("res://game/story/performance_glyphs.gd").update(take, key, phases, at)
+   continue
+  if str(phases[0].get("type", "")) in OWNERS:
+   (load(OWNERS[str(phases[0].type)]) as GDScript).update(take, key, phases, at)
    continue
   if str(phases[0].get("type", "")) == "lettre":
    preload("res://game/story/performance_letter.gd").update(take, key, phases, at)
