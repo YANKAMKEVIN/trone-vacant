@@ -44,6 +44,8 @@ func test_saved_fall_restores_the_final_pose_without_a_second_film() -> void:
    var model:CharacterModel=take.actors.essomba.model
    assert_true(model.player.assigned_animation.ends_with("/"+CombatClips.clip_of("chute")))
    assert_false(model.player.is_playing(),"le dernier temps du clip reste tenu")
+   var clip:=model.player.get_animation(model.player.assigned_animation)
+   assert_almost_eq(model.player.current_animation_position,clip.length,.01,"la chute est achevée, pas figée en plein mouvement")
    await wait_process_frames(6)
    var face:=StagingCast.face_of(StagingCast.find(place,story.cast,"essomba"),1.48)
    assert_lt(face.y,1.1,"le roi ne se relève pas pour prononcer ses derniers mots")
