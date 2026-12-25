@@ -830,3 +830,32 @@ approche d’Aya restent à jouer. Film continu plus récent à produire. **18/2
 ## Contrôle CI des classes — après `08bca0cb`
 
 Le run `51804257097` échoue sur `check_core_tests.py` : `StoryCheckpoint` était exercée par les reprises de `StoryRunner`, mais aucun test ne nommait directement la classe. Ajout d’un cas direct sur deux répliques identiques, leur numéro d’occurrence et la conservation de la reprise après insertion / changement de cadrage. **10 scripts / 99 tests / 1 672 assertions** réussis ; les quatre tests Python du contrôle et son seuil de **175 classes** passent. Personnages, droits, version et traductions également vérifiés. Aucun code de jeu modifié par ce complément ; nouvelle CI à confirmer. Le film continu `08bca0cb` est terminé, session et enveloppe valides ; encodage et revue ciblée en cours.
+
+
+## Chapitre 3 continu — `08bca0cb`
+
+Depuis la sortie exacte du chapitre 2 `bbb807ee` (SHA identique) : **14 521 images /
+1 815,125 s à 8 images/s**, **82 repères**, sortie **0**, session et enveloppe valides,
+quête de l’eau finie, ellipse adulte et équipe de Kamé conservée. Sources de jeu figées,
+assets partagés, Dummy, fenêtre minimisée dès la création, une seule piste vidéo ;
+200,06 s de capture réelle. Sept RIDs de texture retenus à la fermeture.
+
+Extraits du vrai film relus : Ahou / réponse après duel (source 132–161 s, revue locale
+7–29 s à 0,2 image/s), autel / choix cachée (1 388–1 458 s à 0,125 image/s), Soin
+(718–754 s, revue locale 4–36 s à 0,125 image/s). Vues natives ciblées en complément ;
+pas de revue de chaque image du chapitre. Le regard de [Ndèye après duel](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-ndeye-apres-duel.jpg)
+et les bras d’[Ahou au dialogue](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-ahou-dialogue.jpg)
+sont libérés. [Cachette](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-cachette.jpg),
+[Vision de jour](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-vision.jpg),
+[Ndèye à l’autel](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-ndeye-autel.jpg)
+et [contournement](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-owona-contourne.jpg)
+sont revus dans cette partie. [Mesures](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-parcours-controle.json).
+
+La revue révèle la priorité suivante : au Soin, protection / blessure / mains lumineuses
+restent racontées, [Sika reste debout](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-soin-a-jouer.jpg).
+Un retour de caméra vers Tano montre la cour alors que le groupe est dans la Gorge :
+présences et placements à corriger avant de jouer la guérison. Ensuite : [retrait blessé
+d’Owona](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-owona-blesse-a-jouer.jpg)
+et approche d’Aya ; gestes du traqueur à retenir, or des glyphes peu contrasté en plein
+jour. Les modèles des novices et les peaux restent inégaux. **18/20 non validé** ; ni
+équilibrage humain, ni écoute du son, ni performances téléphone déduits de ce film.
