@@ -14,25 +14,33 @@
       "dit": "akissi",
       "texte": "(Dans la salle vide, à la lueur des braseros.) Ils sont partis par la porte du fleuve. Ensemble.",
       "plan": "rapproche",
-      "interlocuteur": "essomba"
+      "interlocuteur": "essomba",
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "essomba",
       "texte": "(Assis sur le trône, la lettre dans la main.) Il m'écrivait, Akissi. Pendant tout ce temps.",
       "plan": "rapproche",
-      "interlocuteur": "akissi"
+      "interlocuteur": "akissi",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "akissi",
       "texte": "Tu lui répondras ?",
       "plan": "rapproche",
-      "interlocuteur": "essomba"
+      "interlocuteur": "essomba",
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "essomba",
       "texte": "(Il regarde la colonne où un enfant s'était caché, une nuit.) À qui ?",
       "plan": "rapproche",
-      "interlocuteur": "akissi"
+      "interlocuteur": "akissi",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "evenement": "carton",

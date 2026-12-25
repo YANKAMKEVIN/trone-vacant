@@ -50,7 +50,9 @@
       "dit": "essomba",
       "texte": "(Il brise le sceau de la lettre. Il lit longtemps.) Il m'écrivait. Et il ne m'a jamais rien envoyé.",
       "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "humeur": "doute",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -139,7 +141,9 @@
       "dit": "essomba",
       "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui.",
       "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -173,7 +177,9 @@
       "dit": "essomba",
       "texte": "(Il regarde la lettre, encore dans sa main.) Une dernière fois, alors.",
       "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "humeur": "doute",
+      "geste": ""
     },
     {
       "cinematique": false
@@ -195,7 +201,9 @@
       "dit": "essomba",
       "texte": "Je ne vous demanderai rien. Ni pardon ni place.",
       "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -205,13 +213,17 @@
       "dit": "essomba",
       "texte": "Alors je partirai. À pied, par la porte du fleuve. Comme vous.",
       "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "humeur": "tristesse",
+      "geste": ""
     },
     {
       "dit": "akissi",
       "texte": "(Elle ramasse le manteau d'Essomba et le suit.) Je viens.",
       "plan": "rapproche",
-      "interlocuteur": "essomba"
+      "interlocuteur": "essomba",
+      "humeur": "tendresse",
+      "geste": ""
     },
     {
       "pose": {
