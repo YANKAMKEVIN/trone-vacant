@@ -87,6 +87,7 @@ func run() -> void:
 		var pose := PerformancePose.attach(model)
 		if pose == null:
 			continue
+		pose.grounded = bool(spec.get("pieds_au_sol", {}).get(who, false))
 		actors[who] = {"body": body.body, "model": model, "pose": pose,
 			"life": model.life.external if model.life != null else -1.0}
 		model.set_meta("garde_pose", true)

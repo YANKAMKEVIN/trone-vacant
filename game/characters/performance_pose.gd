@@ -20,6 +20,10 @@ var focus: Dictionary = {}
 var focus_point: Vector3 = Vector3.INF
 var last_contact_error: Dictionary = {}
 var last_gaze_error: float = INF
+## Pour une démonstration sans saut : semelle sous le talon ou les orteils, selon leur inclinaison.
+var grounded: bool = false
+var ground_contacts: Array[Dictionary] = []
+var last_ground_points: Array[Vector3] = []
 
 
 static func attach(model: CharacterModel) -> PerformancePose:
@@ -50,6 +54,16 @@ func _process_modification_with_delta(delta: float) -> void:
 	if hips < 0 or feet[0] < 0 or feet[1] < 0:
 		return
 	var height := _feet_y(skel, feet)
+	if grounded:
+		if ground_contacts.is_empty():
+			for name_: String in ["LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"]:
+				var bone := DialoguePose.bone_of(skel, name_)
+				if bone < 0: continue
+				var rest := skel.global_transform * skel.get_bone_global_rest(bone)
+				var sole := rest.origin
+				sole.y = frame.global_position.y
+				ground_contacts.append({"os":bone, "point":rest.affine_inverse() * sole})
+		height = frame.global_position.y
 	var to_skel := skel.global_basis.orthonormalized().inverse() * frame.global_basis.orthonormalized()
 	# Prendre tous les repères avant les retouches : sinon une rotation du buste entraîne
 	# deux fois celle des bras dans les chaînes hiérarchiques.
@@ -99,6 +113,14 @@ func _process_modification_with_delta(delta: float) -> void:
 
 
 func _feet_y(skel: Skeleton3D, feet: Array) -> float:
+	if grounded and not ground_contacts.is_empty():
+		last_ground_points.clear()
+		var lowest := INF
+		for contact: Dictionary in ground_contacts:
+			var point: Vector3 = skel.global_transform * skel.get_bone_global_pose(contact.os) * contact.point
+			last_ground_points.append(point)
+			lowest = minf(lowest, point.y)
+		return lowest
 	var left := skel.global_transform * skel.get_bone_global_pose(feet[0]).origin
 	var right := skel.global_transform * skel.get_bone_global_pose(feet[1]).origin
 	return minf(left.y, right.y)

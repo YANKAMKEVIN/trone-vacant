@@ -2966,6 +2966,255 @@
           "champ": 43
         }
       }
+    },
+    "ramata_vent_cretes": {
+      "duree": 4.8,
+      "debut_acteurs_courant": true,
+      "armes": {
+        "ramata": "sabre"
+      },
+      "acteurs": {
+        "ramata": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              -30.2
+            ],
+            "yaw": -158,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0.4,
+              -28.0
+            ],
+            "yaw": -158,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              0.4,
+              -28.0
+            ],
+            "yaw": -158,
+            "pose": "",
+            "clip": "frappe_sabre",
+            "clip_vitesse": 1,
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.3,
+            "position": [
+              0.05,
+              -27.8
+            ],
+            "yaw": -158,
+            "pose": "",
+            "clip": "frappe_sabre",
+            "clip_fin": true,
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              0.05,
+              -27.8
+            ],
+            "yaw": -158,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              0.05,
+              -27.8
+            ],
+            "yaw": -158,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "poses": {},
+      "plans": [
+        {
+          "duree": 1.8,
+          "de": [
+            1.2,
+            1.7,
+            -25.1
+          ],
+          "regard": [
+            0.3,
+            1.0,
+            -28.5
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 1.8,
+          "de": [
+            1.542,
+            1.45,
+            -25.194
+          ],
+          "a": [
+            1.176,
+            1.5,
+            -25.072
+          ],
+          "regard": [
+            0.2,
+            1.1,
+            -28.0
+          ],
+          "champ": 46
+        },
+        {
+          "duree": 1.2,
+          "de": [
+            1,
+            1.6,
+            -25.6
+          ],
+          "regard": [
+            0.05,
+            1.0,
+            -27.8
+          ],
+          "champ": 43
+        }
+      ],
+      "lieux": {
+        "monts_region": {
+          "acteurs": {
+            "ramata": [
+              {
+                "temps": 0,
+                "position": [
+                  88,
+                  -111.4
+                ],
+                "yaw": 153,
+                "pose": "",
+                "souffle": 0.2
+              },
+              {
+                "temps": 1.4,
+                "position": [
+                  86.8,
+                  -109.4
+                ],
+                "yaw": 153,
+                "pose": "",
+                "souffle": 0.2
+              },
+              {
+                "temps": 1.8,
+                "position": [
+                  86.8,
+                  -109.4
+                ],
+                "yaw": 153,
+                "pose": "",
+                "clip": "frappe_sabre",
+                "clip_vitesse": 1,
+                "souffle": 0.2
+              },
+              {
+                "temps": 3.3,
+                "position": [
+                  86.35,
+                  -109.55
+                ],
+                "yaw": 153,
+                "pose": "",
+                "clip": "frappe_sabre",
+                "clip_fin": true,
+                "souffle": 0.2
+              },
+              {
+                "temps": 3.6,
+                "position": [
+                  86.35,
+                  -109.55
+                ],
+                "yaw": 153,
+                "pose": "",
+                "souffle": 0.2
+              },
+              {
+                "temps": 4.8,
+                "position": [
+                  86.35,
+                  -109.55
+                ],
+                "yaw": 153,
+                "pose": "",
+                "souffle": 0.2
+              }
+            ]
+          },
+          "plans": [
+            {
+              "duree": 1.8,
+              "de": [
+                85,
+                1.7,
+                -106.5
+              ],
+              "regard": [
+                87.1,
+                1.0,
+                -109.9
+              ],
+              "champ": 43
+            },
+            {
+              "duree": 1.8,
+              "de": [
+                84.77,
+                1.45,
+                -106.45
+              ],
+              "a": [
+                84.648,
+                1.5,
+                -106.328
+              ],
+              "regard": [
+                86.6,
+                1.1,
+                -109.5
+              ],
+              "champ": 46
+            },
+            {
+              "duree": 1.2,
+              "de": [
+                84.9,
+                1.6,
+                -106.9
+              ],
+              "regard": [
+                86.35,
+                1.0,
+                -109.55
+              ],
+              "champ": 43
+            }
+          ]
+        }
+      },
+      "pieds_au_sol": {
+        "ramata": true
+      }
     }
   },
   "distribution": {
