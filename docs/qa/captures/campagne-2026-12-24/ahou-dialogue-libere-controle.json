@@ -1,0 +1,64 @@
+{
+  "arret_avant_duel": true,
+  "construit": true,
+  "flags": {
+    "ch3.etape": "exercice",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre3",
+    "deblocage.defendre": true,
+    "deblocage.objets": true,
+    "heros": "sika",
+    "prologue.fini": true,
+    "recit.ch3_01_reve": true,
+    "recit.ch3_02_cle": true,
+    "recit.reprise": {
+      "cinematique": true,
+      "index": 3,
+      "scene": "ch3_03_exercice"
+    },
+    "recit.tableau3d": {
+      "prise": "ahou_appel_exercice",
+      "scene": "ch3_03_exercice"
+    },
+    "region.source": true
+  },
+  "images": 294,
+  "lignes": [
+    {
+      "image": 124,
+      "texte": "Le bâton. Deux mains, les pieds écartés. On ne frappe pas avec les bras : on frappe avec le sol."
+    },
+    {
+      "image": 209,
+      "texte": "Ndèye. Montre-lui."
+    }
+  ],
+  "positions": {
+    "ahou": "(-43.0, 26.0, -40.6)",
+    "ndeye": "(-46.0, 26.0, -41.8)",
+    "sika": "(-44.2, 26.0, -43.1)",
+    "tano": "(-40.8, 26.0, -41.9)"
+  },
+  "fps": 24,
+  "duree_video": 12.25,
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "pilote_audio": "Dummy",
+  "fenetre": "minimisée dès la création",
+  "source_ref": "sediment://file_00000000db5c91f4843f3c0799ce57b4",
+  "film_sha256": "b372ea161fc1261f7838a24812829ce7dd7610c2195ac794b594ed24da9903c1",
+  "regression": {
+    "scripts": 44,
+    "tests": 305,
+    "assertions": 8456,
+    "sources_stables": true,
+    "parcours_3d_2d_reussis": 16
+  },
+  "limites": [
+    "État construit, huit premières images d’installation du banc ; arrêt avant le premier duel.",
+    "La réponse de Ndèye après le duel reste à revoir dans un film continu postérieur à ce correctif.",
+    "18/20 non validé."
+  ]
+}

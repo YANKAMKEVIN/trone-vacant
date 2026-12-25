@@ -14,6 +14,8 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Vision à l’autel** : glyphes turquoise / or révélés après le fragment et le déblocage existant, insert sur la stèle, reprise et mouvements réduits ; aucun pouvoir ni choix modifié. **302 tests / 8 434 assertions (43 scripts)**, sources stables ; chapitre 3 réussi en **40,17 / 8,25 s en 3D / 2D**. Prise native construite de **452 images / 18,833 s**, relue jusqu’à la réplique des glyphes. Film continu **a751c2cc** terminé : **14 374 images / 1 796,75 s**, 82 repères, session et sauvegarde valides. Approche et glyphes relus dans cette partie ; regard de Ndèye après le duel à libérer, correctif en contrôle.
 
+**Dialogue après les prises** : corps d’Ahou / novices relâchés après l’approche ; remplacement d’une pose du même acteur sans empilement ni libération de la suivante. **305 tests / 8 456 assertions (44 scripts)** et **16 parcours 3D / 2D réussis**, sources stables. Natif construit de **294 images / 12,25 s**, relu avant le premier duel ; réponse de Ndèye après duel à revoir dans le prochain film continu.
+
 Suite : présence de Ndèye, actuellement absente pendant sa protestation, et approche d’Owona / jeu des deux choix autour de l’autel. Aucun âge de Mariam inventé.
 
 ## Dernière passe vérifiée — 25/12

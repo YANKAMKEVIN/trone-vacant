@@ -5369,7 +5369,8 @@
           ],
           "champ": 45
         }
-      ]
+      ],
+      "libere_acteurs_apres": true
     },
     "autel_vision": {
       "actif": false,

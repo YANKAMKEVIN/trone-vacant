@@ -46,6 +46,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 	take.place = d.place
 	take.spec = data.duplicate(true)
 	take.spec.merge(take.spec.get("lieux", {}).get(d.place.layout.id, {}), true)
+	preload("res://game/story/performance_actor_handoff.gd").release_previous(d.place, take.spec)
 	take.id = key
 	take.instant = restore_only
 	d.place.add_child(take)
@@ -174,6 +175,7 @@ func settle() -> void:
 		place.state.position = place.player.position
 		place.state.yaw = place.player.facing
 	if bool(spec.get("libere_heros_apres", false)): _release_hero()
+	if bool(spec.get("libere_acteurs_apres", false)): preload("res://game/story/performance_actor_handoff.gd").release_all(self)
 	var was_playing := playing
 	playing = false
 	beat = -1
@@ -383,12 +385,4 @@ func _exit_tree() -> void:
 			if lids_before.has(who): face.closed_lids = float(lids_before[who])
 			face.look(Vector3.INF)
 			face.feel("")
-	for actor: Dictionary in actors.values():
-		if is_instance_valid(actor.pose): actor.pose.queue_free()
-		if is_instance_valid(actor.model):
-			var face := FaceLife.of(actor.model)
-			if face != null:
-				face.look(Vector3.INF)
-				face.feel("")
-			actor.model.remove_meta("garde_pose")
-			if actor.model.life != null: actor.model.life.external = actor.life
+	preload("res://game/story/performance_actor_handoff.gd").release_all(self, true)
