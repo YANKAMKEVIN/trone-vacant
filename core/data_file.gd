@@ -6,7 +6,7 @@ extends RefCounted
 
 
 ## Dictionnaire racine de [param path], ou {} (avec une erreur) s'il est absent ou illisible.
-static func load_dict(path: String) -> Dictionary:
+static func load_dict(path: String, localize: bool = true) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		push_error("Donnée introuvable : %s" % path)
@@ -16,4 +16,4 @@ static func load_dict(path: String) -> Dictionary:
 	if not parsed is Dictionary:
 		push_error("Donnée illisible : %s" % path)
 		return {}
-	return I18n.localize(path, parsed)
+	return I18n.localize(path, parsed) if localize else parsed

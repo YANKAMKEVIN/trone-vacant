@@ -40,7 +40,7 @@ func start() -> Dictionary:
 	choices_made.clear()
 	var saved: Variant = flags.get(RESUME_FLAG, {}) if resumable else {}
 	if saved is Dictionary and saved.get("scene", "") == scene.id:
-		var at := int(saved.get("index", -1))
+		var at := StoryCheckpoint.resolve(scene, saved, flags)
 		if at >= 0 and at <= scene.steps.size():
 			cinematic = bool(saved.get("cinematique", false))
 			return _settle(at)
@@ -110,8 +110,7 @@ func _settle(from: int) -> Dictionary:
 		if step.has("cinematique"):
 			cinematic = bool(step.cinematique)
 		if resumable:
-			flags[RESUME_FLAG] = {"scene": scene.id, "index": index,
-				"cinematique": cinematic}
+			flags[RESUME_FLAG] = StoryCheckpoint.capture(scene, index, cinematic)
 		match StoryScene.kind_of(step):
 			"pose":
 				_apply(step["pose"])
@@ -148,8 +147,7 @@ func _settle(from: int) -> Dictionary:
 ## L'effet d'un événement est appliqué ; sa reprise différée ne doit pas le rejouer.
 func checkpoint_after_event() -> void:
 	if resumable:
-		flags[RESUME_FLAG] = {"scene": scene.id, "index": index + 1,
-			"cinematique": cinematic}
+		flags[RESUME_FLAG] = StoryCheckpoint.capture(scene, index + 1, cinematic, true)
 
 
 func _apply(changes: Variant) -> void:

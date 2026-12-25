@@ -40,7 +40,10 @@ func has_scene(id: String) -> bool:
 
 func scene(id: String) -> StoryScene:
 	if not _scenes.has(id):
-		_scenes[id] = StoryScene.from_data(DataFile.load_dict(scene_path(id)))
+		var path := scene_path(id)
+		var raw := DataFile.load_dict(path, false)
+		var ids := StoryCheckpoint.anchors(raw.get("etapes", []))
+		_scenes[id] = StoryScene.from_data(I18n.localize(path, raw), ids)
 	return _scenes[id]
 
 

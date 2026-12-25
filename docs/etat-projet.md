@@ -4,7 +4,9 @@ _Mis à jour le 2026-12-25._
 
 ## Reprise après la pause — chapitres 2 et 3
 
-Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Dernière CI générale verte : **9fa96598**, **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`), antérieure aux derniers lots ; CI `bbb807ee` encore en cours lors du contrôle. Orphelins et avertissements de fermeture restent suivis.
+Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Dernière CI générale verte : **9fa96598**, **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`), antérieure aux derniers lots ; CI sur `d03b3479` vérifiée verte (contrôles, tests, bots et APK) ; les derniers commits locaux doivent encore être poussés. Orphelins et avertissements de fermeture restent suivis.
+
+**Reprises de récit** : correction du décalage d’index après insertion d’une prise ; repères canoniques FR communs aux deux langues et correspondances des anciens points main / QA. Cas reproduit : bonus Ndèye 4 → 8 ; les deux anciennes fixtures gardent maintenant 4. **391 tests / 9 893 assertions (53 scripts)** et **16 parcours 3D / 2D** réussis, sources stables, import sans erreur. Les anciennes reprises ambiguës non versionnées gardent leur index ; détails et régénération dans [reprises-récit](tech/reprises-recit.md). Mise en scène d’Owona gardée à part pendant cette correction.
 
 **Chapitre 2** : lettre tenue / dépliée par Sékou, démonstration de Ramata, feu régional et remise de la masse raccordés, main de Kamé au feu, approche des apprentis, arrivée de l’alerte et corps adulte de Tidiane après l’ellipse. Dernière validation sur `bbb807ee` : **258 tests / 7 775 assertions (36 scripts)** et **14 parcours 3D / 2D réussis**. Film continu depuis la sortie exacte du chapitre 1 : **19 319 images / 2 414,875 s**, 83 repères, session et sauvegarde valides ; alerte relue dans cette partie. Les lots précédents gardent leurs propres films et captures dans le [dossier QA](tech/qa-campagne-3d.md).
 

@@ -761,3 +761,24 @@ Les trois acteurs de l’approche d’Ahou sont relâchés après le regroupemen
 **44 scripts / 305 tests / 8 456 assertions**, sources identiques avant/après, import sans erreur ni script ignoré. **16 parcours réussis** : prologue, chapitres 1, 2, 3 et 11, trois fins du palais, chacun en 3D / 2D (`build/qa-campagne/reprise-ch3/handoff-final/`). Ce sont des départs directs de contrôle, pas une traversée unique ni une mesure de performance téléphone. Trois nouveaux tests : véritable porteur rejoué / état de souffle / ancien tableau supprimé ; enveloppe restaurée deux fois sans doubler une pose ni payer une récompense ; Ahou et novices rendus au dialogue.
 
 Natif construit relu avant le premier duel : **294 images / 12,25 s à 24 images/s**, toutes fraîches, Dummy et fenêtre minimisée dès la création, vidéo seule. Survol 0–12,25 s à 0,25 image/s et captures ciblées relus ; huit premières images d’installation. [Ahou libérée pendant sa réplique](../qa/captures/campagne-2026-12-24/ahou-dialogue-libere.jpg), [mesures](../qa/captures/campagne-2026-12-24/ahou-dialogue-libere-controle.json). Pas de rétention signalée par le journal de cette prise, pas de validation mémoire globale. Le retour de Ndèye après duel sera revu dans un film continu plus récent que `a751c2cc`. **18/20 non validé.**
+
+## Reprises après insertion d’une prise — correction isolée
+
+Une ancienne sauvegarde v8 à l’autel pouvait reprendre sur une mauvaise étape après
+l’insertion d’une prise, puis rejouer le bonus Ndèye : **4 → 8 reproduit** dans une
+fixture QA isolée. Les nouvelles reprises portent des repères canoniques calculés avant
+traduction ; les anciennes reprises main `143ef044` et QA `6540ccee` sont reconnues
+lorsque leur correspondance est unique. Voir [méthode et limites](reprises-recit.md).
+La mise en scène d’Owona est gardée à part pendant cette correction ; aucune sauvegarde
+personnelle n’est utilisée.
+
+Huit nouveaux tests : insertion avant une réplique après gain, reprise après paiement,
+choix non fait et options réordonnées, réplique réécrite, deux anciennes fixtures de
+l’autel, français → anglais, scène ancienne inconnue. **10 scripts / 98 tests /
+1 670 assertions** avec les suites existantes de récit et de sauvegarde. Régression
+élargie : **53 scripts / 391 tests / 9 893 assertions**, aucun script ignoré ni erreur
+de parsing. Les `push_error` attendus par les tests de garde-fous sont distingués des
+erreurs de script. **Seize parcours directs 2D / 3D réussis**, sources identiques avant/après : prologue, chapitres 1, 2, 3 et 11, trois fins du palais, dans les deux versions. Résultats dans
+`build/qa-campagne/reprise-ch3/checkpoint-final/`. Tests headless / Dummy, profil QA isolé.
+Le collecteur Git reproduit exactement les deux instantanés canoniques utilisés ;
+513 scènes dans le manifeste suivi. **18/20 non validé.**
