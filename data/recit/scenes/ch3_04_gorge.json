@@ -4,12 +4,20 @@
   "lieu": "gorge_echos",
   "etapes": [
     {
+      "evenement": "jeu_scene",
+      "id": "gorge_groupe_depart"
+    },
+    {
       "dit": "tano",
-      "texte": "Tout ce chemin pour des herbes. Et tout ce chemin pour remonter, après."
+      "texte": "Tout ce chemin pour des herbes. Et tout ce chemin pour remonter, après.",
+      "plan": "rapproche",
+      "interlocuteur": "sika"
     },
     {
       "dit": "ndeye",
-      "texte": "Les herbes de fièvre poussent au fond, au bord de l'eau. Il y a des chiens sauvages dans la Gorge, cette saison. Reste derrière moi."
+      "texte": "Les herbes de fièvre poussent au fond, au bord de l'eau. Il y a des chiens sauvages dans la Gorge, cette saison. Reste derrière moi.",
+      "plan": "rapproche",
+      "interlocuteur": "sika"
     }
   ]
 }

@@ -859,3 +859,32 @@ d’Owona](../qa/captures/campagne-2026-12-24/chapitre3-08bca0cb-owona-blesse-a-
 et approche d’Aya ; gestes du traqueur à retenir, or des glyphes peu contrasté en plein
 jour. Les modèles des novices et les peaux restent inégaux. **18/20 non validé** ; ni
 équilibrage humain, ni écoute du son, ni performances téléphone déduits de ce film.
+
+
+## Gorge — présence physique des novices aux deux étapes
+
+Le film continu `08bca0cb` montrait Tano resté dans la cour lors du premier Soin.
+Deux prises régionales de 2,4 s placent désormais les corps existants de Ndèye et Tano
+au départ puis au fond de la Gorge. Les dialogues visent Sika et gardent les visages
+lisibles ; les poses sont relâchées après le plan de groupe. Les reprises anciennes
+sans tableau rétablissent aussi cette présence, sans déplacer Sika, rejouer une récompense
+ou débloquer le Soin avant son événement. Les anciennes cartes et la 2D conservent leurs positions.
+
+La première traversée a révélé une collision avec Ndèye dans la descente. Son placement
+est décalé à côté du passage ; le nouveau contrôle vérifie la distance aux segments du
+vrai trajet. Une première relance a été interrompue après une erreur de nom dans l’appel
+au chargeur du test ; ce journal n’est pas une preuve verte.
+
+Régression finale : **409 tests / 12 555 assertions dans 55 scripts**, sans erreur de script.
+Parcours directs réussis : chapitre 3 **37,25 / 7,53 s en 3D / 2D**, prologue **7,36 / 7,23 s**, chapitre 5 régional **67,66 s**. Sources stables. Le nom inexistant `chapitre5` utilisé par le banc 2D complémentaire a été rejeté ; relance des variantes existantes Justice / Pardon et du palais séparément. Journaux dans `build/qa-campagne/reprise-ch3/gorge-presence-final-v3/`.
+Deux prises natives construites de **260 images / 10,833 s chacune**, 24 fps, muettes,
+relues par échantillonnage et plan de groupe natif. Aucun avertissement de ressources dans
+les deux journaux finaux de capture ; cela ne valide pas toute la gestion mémoire du jeu.
+[Départ](../qa/captures/campagne-2026-12-24/gorge-depart-groupe.jpg),
+[fond de la Gorge](../qa/captures/campagne-2026-12-24/gorge-soin-groupe.jpg),
+[réponse de Tano](../qa/captures/campagne-2026-12-24/gorge-soin-dialogue.jpg)
+et [mesures](../qa/captures/campagne-2026-12-24/gorge-presence-controle.json).
+
+Limites : présence aux deux étapes, pas de suivi continu pendant la descente. La protection,
+la blessure, la guérison et la fuite restent à jouer. Ces captures s’arrêtent avant le
+premier combat ; le film continu du lot n’est pas encore produit. **18/20 non validé.**

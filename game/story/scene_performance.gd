@@ -56,19 +56,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 
 ## Une sauvegarde après le geste reprend son tableau, sans rejouer la prise ni ses effets.
 static func restore(d: StoryDirector, scene_id: String) -> void:
-	var saved: Variant = d.host.state.flags.get(TABLEAU_FLAG, {})
-	if saved is Dictionary and str(saved.get("scene", "")) == scene_id:
-		var key := str(saved.get("prise", ""))
-		for old: Node in d.place.get_children():
-			if old is ScenePerformance and old.id == key:
-				preload("res://game/story/performance_actor_handoff.gd").release_all(old)
-				old.free()
-		var data: Dictionary = DataFile.load_dict(PATH).get("scenes", {}).get(key, {})
-		if data.is_empty(): data = DataFile.load_dict(STORY_PATH).get("scenes", {}).get(key, {})
-		for previous: String in data.get("restaure_avant", []):
-			ScenePerformance.play(d, previous, true)
-		ScenePerformance.play(d, key, true)
-
+	preload("res://game/story/performance_restore.gd").run(d, scene_id)
 
 static func forget(d: StoryDirector, scene_id: String) -> void:
 	var saved: Variant = d.host.state.flags.get(TABLEAU_FLAG, {})
