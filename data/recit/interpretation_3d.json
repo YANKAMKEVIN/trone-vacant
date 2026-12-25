@@ -2588,6 +2588,384 @@
           ]
         }
       }
+    },
+    "sekou_lettre": {
+      "duree": 5.4,
+      "debut_acteurs_courant": true,
+      "acteurs": {
+        "sekou": [
+          {
+            "temps": 0,
+            "position": [
+              -3.5,
+              3.0
+            ],
+            "yaw": -75,
+            "pose": "",
+            "souffle": 0.25,
+            "contact": 0
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -3.5,
+              3.0
+            ],
+            "yaw": -75,
+            "pose": "chercher",
+            "souffle": 0.25,
+            "contact": 0.5
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -3.5,
+              3.0
+            ],
+            "yaw": -75,
+            "pose": "tenir",
+            "souffle": 0.25,
+            "contact": 1
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -3.5,
+              3.0
+            ],
+            "yaw": -75,
+            "pose": "lecture",
+            "souffle": 0.25,
+            "contact": 1
+          },
+          {
+            "temps": 5.4,
+            "position": [
+              -3.5,
+              3.0
+            ],
+            "yaw": -75,
+            "pose": "lecture",
+            "souffle": 0.25,
+            "contact": 1
+          }
+        ]
+      },
+      "poses": {
+        "chercher": {
+          "Spine2": [
+            6,
+            0,
+            -3
+          ],
+          "LeftArm": [
+            -12,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -65,
+            0,
+            -14
+          ],
+          "RightArm": [
+            -5,
+            0,
+            9
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ]
+        },
+        "tenir": {
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -28,
+            0,
+            -7
+          ],
+          "LeftForeArm": [
+            -95,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -22,
+            0,
+            9
+          ],
+          "RightForeArm": [
+            -88,
+            0,
+            12
+          ],
+          "Head": [
+            15,
+            0,
+            0
+          ]
+        },
+        "lecture": {
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -25,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -95,
+            0,
+            -5
+          ],
+          "RightArm": [
+            -18,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -92,
+            0,
+            12
+          ],
+          "Head": [
+            20,
+            0,
+            0
+          ]
+        }
+      },
+      "objets": {
+        "lettre": [
+          {
+            "type": "lettre",
+            "temps": 0,
+            "acteur": "sekou",
+            "os": "LeftHand",
+            "taille": [
+              0.18,
+              0.24
+            ],
+            "ouverture": 0,
+            "courbure_doigts": [
+              12,
+              30,
+              18
+            ]
+          },
+          {
+            "temps": 2.0,
+            "ouverture": 0
+          },
+          {
+            "temps": 3.3,
+            "ouverture": 1
+          },
+          {
+            "temps": 5.4,
+            "ouverture": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2,
+          "de": [
+            -1.851,
+            1.5,
+            2.9723
+          ],
+          "regard": [
+            -3.4034,
+            1.22,
+            2.9741
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 3.4,
+          "de": [
+            -1.8769,
+            1.55,
+            2.8757
+          ],
+          "a": [
+            -1.9735,
+            1.5,
+            2.9015
+          ],
+          "regard": [
+            -3.4034,
+            1.28,
+            2.9741
+          ],
+          "champ": 40
+        }
+      ],
+      "lieux": {
+        "monts_region": {
+          "acteurs": {
+            "sekou": [
+              {
+                "temps": 0,
+                "position": [
+                  -4,
+                  -56.6
+                ],
+                "yaw": -110,
+                "pose": "",
+                "souffle": 0.25,
+                "contact": 0
+              },
+              {
+                "temps": 1.0,
+                "position": [
+                  -4,
+                  -56.6
+                ],
+                "yaw": -110,
+                "pose": "chercher",
+                "souffle": 0.25,
+                "contact": 0.5
+              },
+              {
+                "temps": 2.0,
+                "position": [
+                  -4,
+                  -56.6
+                ],
+                "yaw": -110,
+                "pose": "tenir",
+                "souffle": 0.25,
+                "contact": 1
+              },
+              {
+                "temps": 3.2,
+                "position": [
+                  -4,
+                  -56.6
+                ],
+                "yaw": -110,
+                "pose": "lecture",
+                "souffle": 0.25,
+                "contact": 1
+              },
+              {
+                "temps": 5.4,
+                "position": [
+                  -4,
+                  -56.6
+                ],
+                "yaw": -110,
+                "pose": "lecture",
+                "souffle": 0.25,
+                "contact": 1
+              }
+            ]
+          },
+          "plans": [
+            {
+              "duree": 2,
+              "de": [
+                -2.6333,
+                1.5,
+                -55.6769
+              ],
+              "regard": [
+                -3.906,
+                1.22,
+                -56.5658
+              ],
+              "champ": 43
+            },
+            {
+              "duree": 3.4,
+              "de": [
+                -2.5991,
+                1.55,
+                -55.7709
+              ],
+              "a": [
+                -2.6931,
+                1.5,
+                -55.8051
+              ],
+              "regard": [
+                -3.906,
+                1.28,
+                -56.5658
+              ],
+              "champ": 40
+            }
+          ],
+          "contacts": {
+            "sekou": {
+              "Left": {
+                "point": [
+                  -3.6873,
+                  1.12,
+                  -56.582
+                ]
+              }
+            }
+          },
+          "inserts": {
+            "lettre": {
+              "point": [
+                -3.906,
+                1.28,
+                -56.5658
+              ],
+              "de": [
+                -2.5051,
+                1.65,
+                -55.7367
+              ],
+              "champ": 43
+            }
+          }
+        }
+      },
+      "contacts": {
+        "sekou": {
+          "Left": {
+            "point": [
+              -3.2335,
+              1.12,
+              2.8354
+            ]
+          }
+        }
+      },
+      "inserts": {
+        "lettre": {
+          "point": [
+            -3.4034,
+            1.28,
+            2.9741
+          ],
+          "de": [
+            -1.7803,
+            1.65,
+            2.8498
+          ],
+          "champ": 43
+        }
+      }
     }
   },
   "distribution": {

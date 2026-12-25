@@ -4,6 +4,10 @@ extends RefCounted
 static func update(take: ScenePerformance, at: float) -> void:
  for key: String in take.spec.get("objets", {}):
   var phases: Array = take.spec.objets[key]
+  if phases.is_empty(): continue
+  if str(phases[0].get("type", "")) == "lettre":
+   preload("res://game/story/performance_letter.gd").update(take, key, phases, at)
+   continue
   var index := 0
   for i in phases.size():
    if float(phases[i].temps) <= at: index = i

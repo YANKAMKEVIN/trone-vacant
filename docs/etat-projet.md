@@ -4,7 +4,9 @@ _Mis à jour le 2026-12-25._
 
 ## Reprise après la pause — chapitre 2
 
-Reprise autorisée par Kevin. Main reste **143ef044**, PR **#431 en brouillon**, sans conflit ni fusion. La CI **51712982695** a terminé avec **3 044 / 3 045 tests réussis** : seul échec, le contrôle des inserts supposait un objet permanent et ignorait les repères temporaires. Ce contrat reconnaît désormais les repères effectivement déclarés par une prise persistante, avec contrôles négatifs avant la prise, après remplacement, hors du bon lieu et après une prise éphémère. **24 tests / 704 assertions** réussis avec le geste du Cercle. La suite générale doit repasser. Reprise de la revue native du chapitre 2, en priorité la lettre du père.
+Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Le contrôle des inserts est corrigé après la CI rouge (3 044 / 3 045 tests) ; nouvelle CI encore en cours.
+
+**Lot lettre de Sékou** : papier 3D plié, prises des deux mains, lecture puis regard vers Kamé ; insert cadré au-dessus du panneau, restauration et mouvements réduits. **193 tests / 5 013 assertions dans 28 scripts**, import sans erreur et traductions complètes. Chapitre 2 rejoué avec succès en 3D et 2D (39,13 / 11,29 s de contrôle headless). Film de référence complet depuis la sortie exacte du chapitre 1 : **19 078 images / 2 384,75 s**, sauvegarde valide ; séquence rapprochée du courrier : **430 images à 24 images/s**, relue. [Preuves et limites](tech/qa-campagne-3d.md). **18/20 non validé.** Suite : Ramata, Ngando et les apprentis ; le film continu du nouveau courrier reste à recueillir.
 
 ## Dernière passe vérifiée — 25/12
 
