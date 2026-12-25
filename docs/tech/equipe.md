@@ -8,11 +8,13 @@ départ : **celui qui critique n'est jamais celui qui a fabriqué**, sinon il se
 
 | Agent | Fabrique | Critique | Modèle [D] |
 |---|---|---|---|
-| `directeur-artistique` | rien (aucun droit d'écriture) | toute image : décors, personnages, lumière, scènes, gestes | Opus |
+| `directeur-artistique` | rien (aucun droit d'écriture) | toute image : décors, personnages, lumière, scènes, gestes | Fable jusqu'au 28/12, puis Opus |
 | `metteur-en-scene` | plans, placements, regards, humeurs, rythme des scènes | les gestes de l'animateur vus par la caméra ; les verdicts du DA | Sonnet |
-| `animateur` | gestes, raccords, réactions, visages, bêtes | les plans du metteur en scène vus par les corps ; les verdicts du DA | Sonnet |
+| `animateur` | gestes, raccords, réactions, visages, bêtes | les plans du metteur en scène vus par les corps ; les verdicts du DA | Fable jusqu'au 28/12, puis Sonnet |
 | `architecte-godot` | structure du code, plans techniques | le code | Opus |
 
+Fable : exception de Kevin du 25/12, valable jusqu'au lundi 28/12, pour les deux postes qui y gagnent
+le plus (l'œil du DA, le métier de l'animateur). Lundi, leurs fiches repassent à Opus et Sonnet.
 Pour un chantier difficile, on force Opus à l'appel. Postes à ajouter ensuite, sur le même
 modèle : game designer combat, QA, scénariste et traducteur, lumière et effets, son.
 

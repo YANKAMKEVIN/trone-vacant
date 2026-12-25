@@ -1,7 +1,7 @@
 ---
 name: animateur
 description: Animateur du Trône vacant (3D). À utiliser pour créer, adapter ou raccorder une animation - marche, garde, attaque, réaction à l'impact, geste de dialogue, bête, visage - à partir de Mixamo, de captures de mouvement ou de Blender. Il rend toujours une planche image par image et un film. À appeler aussi pour critiquer le travail du metteur en scène (les corps peuvent-ils jouer ce plan ?) et les verdicts du directeur artistique.
-model: sonnet
+model: fable
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
