@@ -110,3 +110,14 @@ func test_unknown_legacy_scene_keeps_its_index_without_inventing_a_choice() -> v
  var flags := {"recit.reprise":{"scene":"checkpoint_essai", "index":1, "cinematique":false}}
  var runner := StoryRunner.new(scene, flags, null, true)
  assert_eq(runner.start().texte, "Après")
+
+func test_identical_lines_keep_distinct_checkpoints_when_camera_metadata_changes() -> void:
+ var scene := _scene([{"dit":"sika", "texte":"Les mêmes mots."}, {"dit":"sika", "texte":"Les mêmes mots."}])
+ var ids := StoryCheckpoint.anchors(scene.steps)
+ assert_ne(ids[0], ids[1])
+ var saved := StoryCheckpoint.capture(scene, 1, false)
+ var changed := scene.steps.duplicate(true)
+ changed[1]["plan"] = "gros_plan"
+ changed[1]["humeur"] = "inquiet"
+ changed.insert(0, {"evenement":"jeu_scene", "id":"approche"})
+ assert_eq(StoryCheckpoint.resolve(_scene(changed), saved, {}), 2)

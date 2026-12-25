@@ -825,3 +825,8 @@ premières images installent le banc de capture. [Cachette](../qa/captures/campa
 Pas de rétention signalée dans les journaux de ces deux dernières prises, sans validation
 mémoire globale. Modèles des novices et gestes encore inégaux ; retraite blessée et
 approche d’Aya restent à jouer. Film continu plus récent à produire. **18/20 non validé.**
+
+
+## Contrôle CI des classes — après `08bca0cb`
+
+Le run `51804257097` échoue sur `check_core_tests.py` : `StoryCheckpoint` était exercée par les reprises de `StoryRunner`, mais aucun test ne nommait directement la classe. Ajout d’un cas direct sur deux répliques identiques, leur numéro d’occurrence et la conservation de la reprise après insertion / changement de cadrage. **10 scripts / 99 tests / 1 672 assertions** réussis ; les quatre tests Python du contrôle et son seuil de **175 classes** passent. Personnages, droits, version et traductions également vérifiés. Aucun code de jeu modifié par ce complément ; nouvelle CI à confirmer. Le film continu `08bca0cb` est terminé, session et enveloppe valides ; encodage et revue ciblée en cours.
