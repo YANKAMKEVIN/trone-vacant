@@ -24,10 +24,18 @@ var last_gaze_error: float = INF
 static func attach(model: CharacterModel) -> PerformancePose:
 	if model == null or model.skeleton == null:
 		return null
+	return attach_skeleton(model.skeleton, model)
+
+
+## Le héros conserve son vrai corps et son arbre de locomotion pendant une prise.
+static func attach_skeleton(skeleton: Skeleton3D, body: Node3D) -> PerformancePose:
+	if skeleton == null or body == null: return null
+	var dialogue := skeleton.get_node_or_null("PostureDialogue") as DialoguePose
+	if dialogue != null: dialogue.release()
 	var pose := PerformancePose.new()
 	pose.name = "JeuCorps"
-	pose.frame = model
-	model.skeleton.add_child(pose)
+	pose.frame = body
+	skeleton.add_child(pose)
 	return pose
 
 
@@ -75,7 +83,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
 		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
-	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand"]:
+	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "Hips"]:
 		var bone := DialoguePose.bone_of(skel, bone_name)
 		if bone >= 0: last_points[bone_name] = PerformanceReach.point(skel, bone)
 	for side: String in ["Left", "Right"]:

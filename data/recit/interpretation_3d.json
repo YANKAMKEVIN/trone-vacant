@@ -376,13 +376,13 @@
       }
     },
     "essomba_dernier_souffle": {
-      "duree": 3.5,
+      "duree": 5.2,
       "acteurs": {
         "essomba": [
           {
             "temps": 0,
             "position": [
-              -3.7,
+              -2.8,
               -0.5
             ],
             "yaw": 145,
@@ -393,7 +393,7 @@
           {
             "temps": 3.5,
             "position": [
-              -3.7,
+              -2.8,
               -0.5
             ],
             "yaw": 145,
@@ -424,7 +424,7 @@
           "champ": 36
         },
         {
-          "duree": 2.7,
+          "duree": 2.6,
           "de": [
             -1.2,
             1.2,
@@ -447,6 +447,31 @@
             1.4
           ],
           "champ": 43
+        },
+        {
+          "duree": 1.8,
+          "de": [
+            -3.4,
+            1.5,
+            0
+          ],
+          "regard": [
+            -2.25,
+            0.95,
+            1
+          ],
+          "acteur_vise": "kame",
+          "decalage_oeil": [
+            -1.0,
+            1.0,
+            -2.1
+          ],
+          "champ": 52,
+          "decalage_vise": [
+            0,
+            -0.28,
+            0
+          ]
         }
       ],
       "temoins": {
@@ -454,6 +479,121 @@
           "humeur": "tristesse",
           "regard": "essomba"
         }
+      },
+      "poses": {
+        "agenouille": {
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Neck": [
+            -5,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -70,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            85,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -15,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            20,
+            0,
+            0
+          ],
+          "RightLeg": [
+            135,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -75,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -12,
+            0,
+            -6
+          ],
+          "RightArm": [
+            -12,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -35,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -35,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              10
+            ],
+            "yaw": 0,
+            "regard": "essomba"
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              0,
+              10
+            ],
+            "yaw": 8.5,
+            "regard": "essomba"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -1.35,
+              1
+            ],
+            "yaw": 8.5,
+            "regard": "essomba"
+          },
+          {
+            "temps": 4.7,
+            "position": [
+              -1.35,
+              1
+            ],
+            "yaw": 45,
+            "pose": "agenouille",
+            "regard": "essomba"
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              -1.35,
+              1
+            ],
+            "yaw": 45,
+            "pose": "agenouille",
+            "regard": "essomba"
+          }
+        ]
       }
     }
   },

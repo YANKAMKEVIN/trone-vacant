@@ -151,14 +151,14 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 		_voice.feel(mood)
 		_voice.look(_face(partner) if not partner.is_empty() else Vector3.INF)
 	var pose: DialoguePose = body.get("pose")
-	if pose != null:
+	if pose != null and not DialogueGesture.owns_pose(body):
 		pose.set_posture(posture if speaking else {}, 1.0)
 		if speaking:
 			pose.accent(float(posture.get("accent", 0.0)))
 		pose.look_at_point(_face(partner) if not partner.is_empty() else Vector3.INF)
 	if not partner.is_empty():
 		var other: DialoguePose = _body(partner).get("pose")
-		if other != null:
+		if other != null and not DialogueGesture.owns_pose(_body(partner)):
 			other.set_posture(DialogueCut.posture_of(str(_moods.get(partner, "")), settings), LISTENING)
 			other.look_at_point(_face(who))
 		var listener := FaceLife.of(_body(partner).get("frame"))

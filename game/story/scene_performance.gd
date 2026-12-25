@@ -20,6 +20,7 @@ var playing: bool = false
 var actors: Dictionary = {}
 var instant: bool = false
 var witnesses: Dictionary = {}
+var hero: Dictionary = {}
 
 
 static func play(d: StoryDirector, key: String, restore_only: bool = false) -> void:
@@ -76,6 +77,15 @@ func run() -> void:
 		var weapon := str(spec.get("armes", {}).get(who, ""))
 		if not weapon.is_empty():
 			BattleEquipment.equip(body.body, weapon, who)
+	if spec.get("heros", {}).has(place.player.hero):
+		var model := place.player.model
+		var pose := PerformancePose.attach_skeleton(model.skeleton, model)
+		if pose != null:
+			hero = {"pose":pose, "model":model, "physics":place.player.is_physics_processing(),
+				"life":model.life.external if model.life != null else -1.0, "time":0.0}
+			place.player.set_physics_process(false)
+			model.set_meta("garde_pose", true)
+			if model.life != null: model.life.external = 0.0
 	for who: String in spec.get("temoins", {}):
 		var witness := StagingCast.find(place, place.story.cast, who)
 		var face := FaceLife.of(witness.get("frame"))
@@ -132,6 +142,9 @@ func settle() -> void:
 	_apply(float(spec.duree))
 	if place.story.runner != null:
 		place.state.flags[TABLEAU_FLAG] = {"scene": place.story.runner.scene.id, "prise": id}
+	if not hero.is_empty():
+		place.state.position = place.player.position
+		place.state.yaw = place.player.facing
 	var was_playing := playing
 	playing = false
 	beat = -1
@@ -144,6 +157,7 @@ func settle() -> void:
 
 
 func _apply(at: float) -> void:
+	_apply_hero(at)
 	for who: String in actors:
 		var frames: Array = spec.acteurs[who]
 		var sample := _sample(frames, at)
@@ -208,6 +222,11 @@ func _clip(model: CharacterModel, sample: Dictionary) -> bool:
 
 
 func _focus(shot: Dictionary, k: float) -> Vector3:
+	if not hero.is_empty() and str(shot.get("acteur_vise", "")) == place.player.hero:
+		var face: Vector3 = (hero.pose as PerformancePose).last_face
+		if face != Vector3.INF:
+			var shift: Array = shot.get("decalage_vise", [0, -0.08, 0])
+			return place.to_local(face) + Vector3(shift[0], shift[1], shift[2])
 	var who := str(shot.get("acteur_vise", ""))
 	if actors.has(who):
 		var face := (actors[who].pose as PerformancePose).last_face
@@ -215,6 +234,23 @@ func _focus(shot: Dictionary, k: float) -> Vector3:
 			var shift: Array = shot.get("decalage_vise", [0, -0.08, 0])
 			return place.to_local(face) + Vector3(shift[0], shift[1], shift[2])
 	return _world(shot.regard).lerp(_world(shot.get("regard_fin", shot.regard)), k)
+
+
+## La trajectoire reste celle de la prise, sans doubler le corps ni déplacer les suiveurs.
+func _apply_hero(at: float) -> void:
+	if hero.is_empty(): return
+	var sample := _sample(spec.heros[place.player.hero], at)
+	var model: KameModel = hero.model
+	var point: Array = sample.position
+	place.player.position = Vector3(point[0], place.layout.ground_y(point[0], point[1]), point[1])
+	place.player.set_facing(deg_to_rad(float(sample.yaw)))
+	var walking := bool(sample.marche) and at < float(spec.duree)
+	model.animate(float(sample.vitesse) if walking else 0.0, 0.0, maxf(0.0, at - float(hero.time)))
+	hero.time = at
+	var pose: PerformancePose = hero.pose
+	pose.angles = sample.pose
+	pose.breath = float(sample.souffle)
+	pose.focus = _binding({"acteur":str(sample.regard), "os":"Head"})
 
 
 func _sample(frames: Array, at: float) -> Dictionary:
@@ -266,6 +302,14 @@ func _scene_done(_key: String) -> void:
 
 
 func _exit_tree() -> void:
+	if not hero.is_empty():
+		if is_instance_valid(hero.pose): hero.pose.queue_free()
+		if is_instance_valid(place.player):
+			place.player.set_physics_process(bool(hero.physics))
+		if is_instance_valid(hero.model):
+			var model: KameModel = hero.model
+			model.remove_meta("garde_pose")
+			if model.life != null: model.life.external = hero.life
 	for face: FaceLife in witnesses.values():
 		if is_instance_valid(face):
 			face.look(Vector3.INF)
