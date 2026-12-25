@@ -35,10 +35,16 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 		return
 	if data.is_empty():
 		return
+	if data.get("heros", {}).has(d.place.player.hero):
+		for old: Node in d.place.get_children():
+			if old is ScenePerformance and not old.hero.is_empty():
+				old._release_hero()
+				if old.actors.is_empty() and old.witnesses.is_empty(): old.free()
 	var take := ScenePerformance.new()
 	take.name = "Interpretation"
 	take.place = d.place
 	take.spec = data.duplicate(true)
+	take.spec.merge(take.spec.get("lieux", {}).get(d.place.layout.id, {}), true)
 	take.id = key
 	take.instant = restore_only
 	d.place.add_child(take)
@@ -68,6 +74,7 @@ func run() -> void:
 	place.story.title.hide_now()
 	place.story.subtitle.hide_now()
 	place.story.cast.refresh()
+	_insert_marks()
 	for who: String in spec.get("acteurs", {}):
 		var body := StagingCast.find(place, place.story.cast, who)
 		var model: CharacterModel = body.get("model")
@@ -108,6 +115,8 @@ func run() -> void:
 			place.player.set_physics_process(false)
 			model.set_meta("garde_pose", true)
 			if model.life != null: model.life.external = 0.0
+			for side: String in spec.get("contacts_heros", {}).get(place.player.hero, {}):
+				pose.contacts[side] = _binding(spec.contacts_heros[place.player.hero][side])
 	for who: String in spec.get("temoins", {}):
 		var witness := StagingCast.find(place, place.story.cast, who)
 		var face := FaceLife.of(witness.get("frame"))
@@ -284,7 +293,8 @@ func _apply_hero(at: float) -> void:
 	var pose: PerformancePose = hero.pose
 	pose.angles = sample.pose
 	pose.breath = float(sample.souffle)
-	pose.focus = _binding({"acteur":str(sample.regard), "os":"Head"})
+	pose.contact_weight = float(sample.contact)
+	pose.focus = _binding(spec.get("regards_heros", {}).get(place.player.hero, {"acteur":str(sample.regard), "os":"Head"}))
 
 
 func _sample(frames: Array, at: float) -> Dictionary:
@@ -321,7 +331,27 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"marche": speed > 0.1, "vitesse": speed}
 
 
+## Repères temporaires d’un geste : l’insert suit la dalle visée et disparaît avec la prise.
+func _insert_marks() -> void:
+	if spec.get("inserts", {}).is_empty(): return
+	var marks := Node3D.new()
+	marks.name = "Reperes"
+	add_child(marks)
+	for key: String in spec.inserts:
+		var entry: Dictionary = spec.inserts[key]
+		var marker := Marker3D.new()
+		marker.name = key
+		marker.position = _world(entry.point)
+		marker.set_meta("size", Vector3(.4, float(entry.get("hauteur", .1)), .4))
+		marker.set_meta("geste_insert", true)
+		if entry.has("de"):
+			marker.set_meta("camera_insert", {"oeil":place.to_global(_world(entry.de)), "vise":place.to_global(_world(entry.point)), "fov":float(entry.get("champ", 43))})
+		marks.add_child(marker)
+
+
 func _binding(data: Dictionary) -> Dictionary:
+	if data.has("point"):
+		return {"point":place.to_global(_world(data.point)), "paume_sol":bool(data.get("paume_sol", false))}
 	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
 	var offset: Array = data.get("decalage", [0, 0, 0])
 	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),
@@ -336,15 +366,20 @@ func _scene_done(_key: String) -> void:
 	queue_free()
 
 
-func _exit_tree() -> void:
+func _release_hero() -> void:
 	if not hero.is_empty():
-		if is_instance_valid(hero.pose): hero.pose.queue_free()
+		if is_instance_valid(hero.pose): hero.pose.free()
 		if is_instance_valid(place.player):
 			place.player.set_physics_process(bool(hero.physics))
 		if is_instance_valid(hero.model):
 			var model: KameModel = hero.model
 			model.remove_meta("garde_pose")
 			if model.life != null: model.life.external = hero.life
+	hero.clear()
+
+
+func _exit_tree() -> void:
+	_release_hero()
 	for who: String in witnesses:
 		var face: FaceLife = witnesses[who]
 		if is_instance_valid(face):

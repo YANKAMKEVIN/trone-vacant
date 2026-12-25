@@ -30,7 +30,7 @@ def placed(peaks):
     out += [piece(f"stele_{i}", "stele_monts", x, z, 1.15, toward(x, z, 6, 110) if z > 60 else 0) for i, (x, z) in enumerate(STELES)]
     out += [piece("pont_cretes", "pont_cordes", PONT_CRETES[0], PONT_CRETES[1], PONT_CRETES[2], PONT_CRETES[4], PONT_CRETES[3] + .03, absolu=True), piece("pont_cercle", "pont_cordes", PONT_CERCLE[0], PONT_CERCLE[1], PONT_CERCLE[2], PONT_CERCLE[4], PONT_CERCLE[3] + .03, absolu=True)]
     # Le Cercle des Rois : huit pierres levées, la grande au nord.
-    out += [piece("cercle", "cercle_rois", 0, -62, 16.6, 0, .02), piece("stele_rois", "grande_stele", 0, -72.4, 4.4, 0)]
+    out += [piece("cercle", "cercle_rois", 0, -62, 16.6, 0, -.065), piece("stele_rois", "grande_stele", 0, -72.4, 4.4, 0)]
     for i, a in enumerate((35, 75, 112, 148, 212, 248, 285, 325)):
         t = math.radians(a)
         out.append(piece("inscription" if i == 3 else f"stele_cercle_{i}", "stele_monts", 10.4 * math.sin(t), -62 + 10.4 * math.cos(t), 1.5, a + 180))

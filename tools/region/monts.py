@@ -120,7 +120,7 @@ def relief():
 FINDS = [("sentier", 31, 109, 25), ("detour", -19, 88, "baume"), ("place", -25.6, 20, 20), ("cour", 52, 5.4, 25), ("foret", -70, 19, "baume"), ("lisiere", -66, 91, 40), ("ravine", -118, -9, 35), ("cercle", 11.4, -70, 30), ("ravine_o", -110, -90, "tonique"),
          ("ravine_e", -52, -101, 40), ("descente", -127, -58, "remede"), ("cretes", 70, -89, 45), ("sommet", 95, -113, 60), ("passe", 81, 64, "baume"), ("camp", 118, 117, 50), ("retour", 60, 105, 35), ("pont", 10, -78, 40)]
 LUEURS = {"moments": {"matin": .4, "jour": .1, "soir": .85, "nuit": 1.0}, "couleur": "ffa04c", "maisons": ["refuge", "etage_0", "etage_1", "maison_0", "maison_1", "maison_2", "maison_forge", "maison_cretes", "maison_armes"],
-          "taches": [[0, -.5, 7, "ffa04c"], [0, 42, 6, "ffa04c"], [0, -62, 9, "30d0c4"], [-80, -80, 9, "ff6a24"], [87, -112, 6, "30d0c4"], [34, -20, 6, "30d0c4"], [109, 117, 6, "ff8a40"], [-60, 91, 5, "30d0c4"]]}
+          "taches": [[0, -.5, 7, "ffa04c"], [0, 42, 6, "ffa04c"], [0, -62, 9, "30d0c4", .015], [-80, -80, 9, "ff6a24"], [87, -112, 6, "30d0c4"], [34, -20, 6, "30d0c4"], [109, 117, 6, "ff8a40"], [-60, 91, 5, "30d0c4"]]}
 # Lumière [D] : l'or rasant sur la mer de nuages ; la nuit, une lune froide et les fenêtres de l'École.
 LUMIERE = {
     "matin": {"ciel_energie": .85, "energie": 1.75, "elevation": 12, "azimut": 108, "soleil": "#FFD2A0", "ambiance": "#7E8CAC", "brouillard": {"densite": .0042, "couleur": "#D4CCD0"}, "contraste": 1.08, "brume_altitude": 7, "brume_basse": .2,

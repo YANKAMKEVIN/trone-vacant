@@ -1620,6 +1620,974 @@
           "Left"
         ]
       }
+    },
+    "monts_veine": {
+      "duree": 4.8,
+      "debut_heros_courant": true,
+      "poses": {
+        "balayer_gauche": {
+          "LeftUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            160,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -80,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "RightLeg": [
+            160,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -80,
+            0,
+            0
+          ],
+          "Spine": [
+            45,
+            0,
+            0
+          ],
+          "Spine2": [
+            70,
+            0,
+            0
+          ],
+          "Neck": [
+            -20,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            -15,
+            -24
+          ],
+          "RightForeArm": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "balayer_droite": {
+          "LeftUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            160,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -80,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "RightLeg": [
+            160,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -80,
+            0,
+            0
+          ],
+          "Spine": [
+            45,
+            0,
+            0
+          ],
+          "Spine2": [
+            70,
+            0,
+            0
+          ],
+          "Neck": [
+            -20,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            15,
+            12
+          ],
+          "RightForeArm": [
+            -70,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "depuis_joueur": true,
+            "vers_deplacement": true
+          },
+          {
+            "temps": 1.1,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "vers_deplacement": true
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0
+          },
+          {
+            "temps": 2.3,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "balayer_gauche",
+            "contact": 0
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "balayer_droite",
+            "contact": 0
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "balayer_droite",
+            "contact": 1
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "balayer_droite",
+            "contact": 1,
+            "souffle": 0.15
+          }
+        ]
+      },
+      "contacts_heros": {
+        "kame": {
+          "Right": {
+            "point": [
+              0.15,
+              0.08,
+              0.8
+            ],
+            "paume_sol": true
+          }
+        }
+      },
+      "regards_heros": {
+        "kame": {
+          "point": [
+            0.15,
+            0.08,
+            0.8
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.5,
+          "regard": [
+            -0.1,
+            0.65,
+            1.0
+          ],
+          "de": [
+            -1.8,
+            1.8,
+            2.8
+          ],
+          "champ": 48
+        },
+        {
+          "duree": 1.3,
+          "regard": [
+            0.12,
+            0.12,
+            0.8
+          ],
+          "de": [
+            0.8,
+            0.65,
+            0
+          ],
+          "champ": 43
+        }
+      ],
+      "lieux": {
+        "monts_region": {
+          "heros": {
+            "kame": [
+              {
+                "temps": 0,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "",
+                "contact": 0
+              },
+              {
+                "temps": 0.3,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "",
+                "contact": 0,
+                "depuis_joueur": true,
+                "vers_deplacement": true
+              },
+              {
+                "temps": 1.1,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "",
+                "contact": 0,
+                "vers_deplacement": true
+              },
+              {
+                "temps": 1.4,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "",
+                "contact": 0
+              },
+              {
+                "temps": 2.3,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "balayer_gauche",
+                "contact": 0
+              },
+              {
+                "temps": 3.0,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "balayer_droite",
+                "contact": 0
+              },
+              {
+                "temps": 3.8,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "balayer_droite",
+                "contact": 1
+              },
+              {
+                "temps": 4.8,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "balayer_droite",
+                "contact": 1,
+                "souffle": 0.15
+              }
+            ]
+          },
+          "contacts_heros": {
+            "kame": {
+              "Right": {
+                "point": [
+                  0.15,
+                  0.14,
+                  -61.2
+                ],
+                "paume_sol": true
+              }
+            }
+          },
+          "regards_heros": {
+            "kame": {
+              "point": [
+                0.15,
+                0.14,
+                -61.2
+              ]
+            }
+          },
+          "plans": [
+            {
+              "duree": 3.5,
+              "regard": [
+                -0.1,
+                0.65,
+                -61.0
+              ],
+              "de": [
+                -1.8,
+                1.8,
+                -59.2
+              ],
+              "champ": 48
+            },
+            {
+              "duree": 1.3,
+              "regard": [
+                0.12,
+                0.12,
+                -61.2
+              ],
+              "de": [
+                0.8,
+                0.65,
+                -62
+              ],
+              "champ": 43
+            }
+          ],
+          "inserts": {
+            "veine": {
+              "point": [
+                0.15,
+                0.14,
+                -61.2
+              ],
+              "hauteur": 0.12,
+              "de": [
+                0.8,
+                0.65,
+                -62
+              ],
+              "champ": 43
+            }
+          },
+          "poses": {
+            "balayer_gauche": {
+              "LeftUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "LeftLeg": [
+                120,
+                0,
+                0
+              ],
+              "LeftFoot": [
+                -60,
+                0,
+                0
+              ],
+              "RightUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "RightLeg": [
+                120,
+                0,
+                0
+              ],
+              "RightFoot": [
+                -60,
+                0,
+                0
+              ],
+              "Spine": [
+                48,
+                0,
+                0
+              ],
+              "Spine2": [
+                72,
+                0,
+                0
+              ],
+              "Neck": [
+                -20,
+                0,
+                0
+              ],
+              "LeftArm": [
+                -15,
+                0,
+                -10
+              ],
+              "LeftForeArm": [
+                -60,
+                0,
+                0
+              ],
+              "RightArm": [
+                -38,
+                -15,
+                -24
+              ],
+              "RightForeArm": [
+                -70,
+                0,
+                0
+              ]
+            },
+            "balayer_droite": {
+              "LeftUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "LeftLeg": [
+                120,
+                0,
+                0
+              ],
+              "LeftFoot": [
+                -60,
+                0,
+                0
+              ],
+              "RightUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "RightLeg": [
+                120,
+                0,
+                0
+              ],
+              "RightFoot": [
+                -60,
+                0,
+                0
+              ],
+              "Spine": [
+                48,
+                0,
+                0
+              ],
+              "Spine2": [
+                72,
+                0,
+                0
+              ],
+              "Neck": [
+                -20,
+                0,
+                0
+              ],
+              "LeftArm": [
+                -15,
+                0,
+                -10
+              ],
+              "LeftForeArm": [
+                -60,
+                0,
+                0
+              ],
+              "RightArm": [
+                -38,
+                15,
+                12
+              ],
+              "RightForeArm": [
+                -70,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "inserts": {
+        "veine": {
+          "point": [
+            0.15,
+            0.08,
+            0.8
+          ],
+          "hauteur": 0.12,
+          "de": [
+            0.8,
+            0.65,
+            0
+          ],
+          "champ": 43
+        }
+      }
+    },
+    "monts_veine_relever": {
+      "duree": 1.4,
+      "debut_heros_courant": true,
+      "poses": {
+        "balayer_gauche": {
+          "LeftUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            160,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -80,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "RightLeg": [
+            160,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -80,
+            0,
+            0
+          ],
+          "Spine": [
+            45,
+            0,
+            0
+          ],
+          "Spine2": [
+            70,
+            0,
+            0
+          ],
+          "Neck": [
+            -20,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            -15,
+            -24
+          ],
+          "RightForeArm": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "balayer_droite": {
+          "LeftUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            160,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -80,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -80,
+            0,
+            0
+          ],
+          "RightLeg": [
+            160,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -80,
+            0,
+            0
+          ],
+          "Spine": [
+            45,
+            0,
+            0
+          ],
+          "Spine2": [
+            70,
+            0,
+            0
+          ],
+          "Neck": [
+            -20,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            15,
+            12
+          ],
+          "RightForeArm": [
+            -70,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": "balayer_droite"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0,
+              1.0
+            ],
+            "yaw": 0,
+            "pose": ""
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 1.4,
+          "de": [
+            -1.2,
+            1.4,
+            2.4
+          ],
+          "a": [
+            -1.2,
+            1.65,
+            2.6
+          ],
+          "regard": [
+            0,
+            0.45,
+            1.0
+          ],
+          "regard_fin": [
+            0,
+            0.95,
+            1.0
+          ],
+          "champ": 45
+        }
+      ],
+      "lieux": {
+        "monts_region": {
+          "duree": 1.4,
+          "debut_heros_courant": true,
+          "poses": {
+            "balayer_gauche": {
+              "LeftUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "LeftLeg": [
+                120,
+                0,
+                0
+              ],
+              "LeftFoot": [
+                -60,
+                0,
+                0
+              ],
+              "RightUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "RightLeg": [
+                120,
+                0,
+                0
+              ],
+              "RightFoot": [
+                -60,
+                0,
+                0
+              ],
+              "Spine": [
+                48,
+                0,
+                0
+              ],
+              "Spine2": [
+                72,
+                0,
+                0
+              ],
+              "Neck": [
+                -20,
+                0,
+                0
+              ],
+              "LeftArm": [
+                -15,
+                0,
+                -10
+              ],
+              "LeftForeArm": [
+                -60,
+                0,
+                0
+              ],
+              "RightArm": [
+                -38,
+                -15,
+                -24
+              ],
+              "RightForeArm": [
+                -70,
+                0,
+                0
+              ]
+            },
+            "balayer_droite": {
+              "LeftUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "LeftLeg": [
+                120,
+                0,
+                0
+              ],
+              "LeftFoot": [
+                -60,
+                0,
+                0
+              ],
+              "RightUpLeg": [
+                -60,
+                0,
+                0
+              ],
+              "RightLeg": [
+                120,
+                0,
+                0
+              ],
+              "RightFoot": [
+                -60,
+                0,
+                0
+              ],
+              "Spine": [
+                48,
+                0,
+                0
+              ],
+              "Spine2": [
+                72,
+                0,
+                0
+              ],
+              "Neck": [
+                -20,
+                0,
+                0
+              ],
+              "LeftArm": [
+                -15,
+                0,
+                -10
+              ],
+              "LeftForeArm": [
+                -60,
+                0,
+                0
+              ],
+              "RightArm": [
+                -38,
+                15,
+                12
+              ],
+              "RightForeArm": [
+                -70,
+                0,
+                0
+              ]
+            }
+          },
+          "heros": {
+            "kame": [
+              {
+                "temps": 0,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": "balayer_droite"
+              },
+              {
+                "temps": 1.4,
+                "position": [
+                  0,
+                  -61.0
+                ],
+                "yaw": 0,
+                "pose": ""
+              }
+            ]
+          },
+          "plans": [
+            {
+              "duree": 1.4,
+              "de": [
+                -1.2,
+                1.4,
+                -59.6
+              ],
+              "a": [
+                -1.2,
+                1.65,
+                -59.4
+              ],
+              "regard": [
+                0,
+                0.45,
+                -61.0
+              ],
+              "regard_fin": [
+                0,
+                0.95,
+                -61.0
+              ],
+              "champ": 45
+            }
+          ]
+        }
+      }
     }
   },
   "distribution": {

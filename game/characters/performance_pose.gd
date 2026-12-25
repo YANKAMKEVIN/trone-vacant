@@ -77,7 +77,9 @@ func _process_modification_with_delta(delta: float) -> void:
 	for side: String in contacts:
 		var target := _target(contacts[side])
 		if target != Vector3.INF:
-			if bool(contacts[side].get("paume", false)):
+			if bool(contacts[side].get("paume_sol", false)):
+				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight)
+			elif bool(contacts[side].get("paume", false)):
 				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
 			else:
 				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight)
@@ -103,6 +105,7 @@ func _feet_y(skel: Skeleton3D, feet: Array) -> float:
 
 
 func _target(binding: Dictionary) -> Vector3:
+	if binding.get("point") is Vector3: return binding.point
 	var skel := binding.get("skeleton") as Skeleton3D
 	if not is_instance_valid(skel):
 		return Vector3.INF

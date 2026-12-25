@@ -62,6 +62,31 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 	return (actual.center as Vector3).distance_to(other.center)
 
 
+## Poser la paume sur une dalle, sans tirer le bras ni faire traverser la pierre aux doigts.
+static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
+		target: Vector3, weight: float) -> float:
+	if weight <= 0.0: return INF
+	var own := palm(skel, side + "Hand", false)
+	if own.is_empty(): return INF
+	var forward := -frame.global_basis.z
+	forward.y = 0.0
+	if forward.length() < .001: return INF
+	forward = forward.normalized()
+	var desired := Basis(Vector3.UP.cross(forward), Vector3.UP, forward)
+	var turn := desired * (own.basis as Basis).inverse()
+	var wanted := target - turn * ((own.center as Vector3) - (own.wrist as Vector3))
+	var bone := DialoguePose.bone_of(skel, side + "Hand")
+	var world := skel.global_basis
+	var basis := turn * world * skel.get_bone_global_pose(bone).basis
+	arm(skel, frame, side, wanted, weight)
+	var pose := skel.get_bone_global_pose(bone)
+	var current := (world * pose.basis).orthonormalized().get_rotation_quaternion()
+	pose.basis = world.inverse() * Basis(current.slerp(basis.orthonormalized().get_rotation_quaternion(), weight))
+	skel.set_bone_global_pose(bone, pose)
+	var actual := palm(skel, side + "Hand", false)
+	return (actual.center as Vector3).distance_to(target)
+
+
 ## Présentation d'un petit objet : la paume s'ouvre vers le haut avant le contact.
 static func offer(skel: Skeleton3D, frame: Node3D, side: String) -> void:
 	var own := palm(skel, side + "Hand", false)

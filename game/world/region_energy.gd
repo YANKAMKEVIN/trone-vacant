@@ -130,7 +130,8 @@ func _glow(on: bool) -> void:
 	var back := StoryScene.holds(str((story.get("eveil", {}) as Dictionary).get("si", "")), place.state.flags)
 	for node: MeshInstance3D in lights.get_children():
 		node.visible = on
-		(node.material_override as StandardMaterial3D).albedo_color = Color.WHITE * (RELIT if back else 1.0)
+		var strength := RELIT if back else 1.0
+		(node.material_override as StandardMaterial3D).albedo_color = Color(strength, strength, strength, 1.0)
 
 
 func _centre(awakening: Dictionary) -> Vector3:

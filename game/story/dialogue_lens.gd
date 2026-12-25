@@ -44,9 +44,10 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
 	var focus: Dictionary = {}
 	var target: Node3D
-	for branch in ["Salle/Objets/", "Salle/Batisses/"]:
+	for branch in ["Interpretation/Reperes/", "Salle/Objets/", "Salle/Batisses/"]:
 		var object := place.get_node_or_null(branch + id) as Node3D
 		if object != null:
+			if object.has_meta("camera_insert"): return object.get_meta("camera_insert")
 			focus = _object_focus(object)
 			target = object
 			break
@@ -73,6 +74,8 @@ static func _object_focus(object: Node3D) -> Dictionary:
 static func _insert_ray(place: Place, target: Node3D, from: Vector3, to: Vector3) -> Dictionary:
 	if not place.is_inside_tree(): return {}
 	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+	if target != null and target.has_meta("geste_insert"):
+		query.exclude = [place.player.get_rid()]
 	# La collision de l'objet ne masque pas sa propre surface ; murs et autres piles restent testés.
 	if target is CollisionObject3D:
 		query.exclude = [(target as CollisionObject3D).get_rid()]
