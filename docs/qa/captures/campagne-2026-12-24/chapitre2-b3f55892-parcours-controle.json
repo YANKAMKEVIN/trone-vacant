@@ -1,0 +1,53 @@
+{
+  "source": "b3f55892b499145fb67c120cbec5a154df58d184",
+  "source_figee": {
+    "commit": "b3f55892b499145fb67c120cbec5a154df58d184",
+    "code_donnees_figes": true,
+    "assets_partages": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-monts-01bef3da/chapitre1_region/chapitre1_region-save.json",
+    "sha256_sauvegarde": "0acc3164b96e6174c868c937810411473dc75a3caf8d223885fea016be92aeaf"
+  },
+  "images": 19237,
+  "fps": 8,
+  "duree_video": 2404.625,
+  "reperes": 83,
+  "session_complete": true,
+  "controle_session": "réussi",
+  "enveloppe": "SAVE_CH2_VALID source_region",
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "vues_relues": [
+    520,
+    1500,
+    2808,
+    2820,
+    2832,
+    3910,
+    4000,
+    5311,
+    5390,
+    5410,
+    5435,
+    5458,
+    5485,
+    7980,
+    8000,
+    8060,
+    9400,
+    12000,
+    16000,
+    19000
+  ],
+  "revue": "échantillonnage et fenêtres ciblées ; pas chaque seconde",
+  "nouveaux_apprentis_inclus": false,
+  "film_sha256": "df889636916ddcd221243e01ca9b9dd26e451bcc7880a2fd77a1d5191d1a5dcc",
+  "suite": "approche des apprentis, alerte de Tidiane, suite chapitre par chapitre",
+  "limites": [
+    "Foyer frontal trop plat ; doigts procéduraux.",
+    "Maillages du paysage et certains cadrages encore insuffisants.",
+    "IA de combat ; aucune validation humaine de difficulté, tactile ou téléphone.",
+    "18/20 non validé."
+  ]
+}
