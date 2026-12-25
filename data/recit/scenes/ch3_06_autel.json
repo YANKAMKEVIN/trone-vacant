@@ -25,6 +25,10 @@
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "autel_vision"
+    },
+    {
       "dit": "sika",
       "texte": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)", "plan": "insert", "objet": "autel"
     },

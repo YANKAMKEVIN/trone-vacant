@@ -12,7 +12,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Leçon d’Ahou** : déclenchement rapproché, regroupement des quatre corps et plans lisibles ; répliques et trois duels conservés, générateur raccordé. **296 tests / 8 393 assertions (42 scripts)** ; chapitre 3 réussi en **42,09 / 8,72 s en 3D / 2D**, natif construit de **294 images / 12,25 s** relu avant le premier duel. Seul l’UID du nouveau test a été généré pendant l’import ; code / données / scripts de test stables. Film continu de ce lot à produire.
 
-Suite : approfondir la Vision et la confrontation à l’autel selon les défauts du film. Aucun âge de Mariam inventé.
+**Vision à l’autel** : glyphes turquoise / or révélés après le fragment et le déblocage existant, insert sur la stèle, reprise et mouvements réduits ; aucun pouvoir ni choix modifié. **302 tests / 8 434 assertions (43 scripts)**, sources stables ; chapitre 3 réussi en **40,17 / 8,25 s en 3D / 2D**. Prise native construite de **452 images / 18,833 s**, relue jusqu’à la réplique des glyphes. Film continu incluant Ahou / Vision à produire.
+
+Suite : présence de Ndèye, actuellement absente pendant sa protestation, et approche d’Owona / jeu des deux choix autour de l’autel. Aucun âge de Mariam inventé.
 
 ## Dernière passe vérifiée — 25/12
 
