@@ -11,10 +11,18 @@
       "id": "gorge_groupe_soin"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gorge_cueillette"
+    },
+    {
       "dit": "ndeye",
       "texte": "(Au bord de l'eau, les herbes de fièvre. Ndèye en remplit le panier.) Voilà. Mère Aya sera contente, pour une fois.",
       "plan": "rapproche",
       "interlocuteur": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gorge_tano_alerte"
     },
     {
       "dit": "tano",
@@ -31,6 +39,10 @@
     },
     {
       "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gorge_dernier_chien"
     },
     {
       "dit": "sika",
@@ -56,6 +68,10 @@
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gorge_premier_soin"
+    },
+    {
       "dit": "sika",
       "texte": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)"
     },
@@ -66,6 +82,10 @@
     {
       "dit": "ndeye",
       "texte": "Sika… Qu'est-ce que… Tes mains…"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gorge_sika_fuit"
     },
     {
       "dit": "sika",
@@ -99,6 +119,10 @@
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gorge_sika_revient"
+    },
+    {
       "dit": "sika",
       "texte": "… Pardon."
     },
@@ -111,6 +135,10 @@
     },
     {
       "etiquette": "attendre"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gorge_ndeye_retrouve"
     },
     {
       "dit": "ndeye",
@@ -129,6 +157,13 @@
     {
       "evenement": "combat",
       "groupe": "meute_2"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gorge_remontee"
     },
     {
       "dit": "ndeye",
