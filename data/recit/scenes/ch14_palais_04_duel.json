@@ -138,6 +138,10 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "essomba_dernier_souffle"
+    },
+    {
       "dit": "essomba",
       "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui.",
       "plan": "rapproche",

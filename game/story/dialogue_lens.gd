@@ -99,3 +99,19 @@ static func ray(place: Place, bodies: Dictionary, sight: DialogueSight, from: Ve
 			skip.append((body as CollisionObject3D).get_rid())
 	query.exclude = skip
 	return StagingCast.clear_ray(place, from, to, sight.hit(place, from, to, space.intersect_ray(query), ignored))
+
+
+## Un interlocuteur au sol se filme en plongée, pas avec un objectif posé dans les dalles.
+## Les candidats du dégagement gardent cette hauteur ; les autres dialogues restent inchangés.
+static func clear_above_ground(place: Place, pose: Dictionary, face: Vector3, kind: String,
+		other: Vector3, side: float, settings: Dictionary, cast_ray: Callable) -> Dictionary:
+	var config: Dictionary = settings
+	var floor_y: float = place.layout.ground_y(face.x, face.z)
+	if kind in DialogueCut.TIGHT and face.y - floor_y < .65:
+		config = settings.duplicate(true)
+		var lens: Dictionary = config.plans[kind]
+		lens.hauteur = maxf(float(lens.get("hauteur", 0.0)), 1.6)
+		lens.distance = minf(float(lens.get("distance", 1.5)), 1.0)
+		lens.fov_deg = maxf(float(lens.get("fov_deg", 34.0)), 38.0)
+		pose = DialogueFrame.frame(kind, face, other, side, config.plans)
+	return DialogueClearance.solve(pose, face, kind, other, side, config, cast_ray)

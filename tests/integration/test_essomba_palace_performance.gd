@@ -1,0 +1,58 @@
+extends GutTest
+## La chute du Prix fort reste jouée à la reprise et ne passe pas dans les deux autres fins.
+
+func test_death_take_is_only_on_the_price_branch_before_the_last_words() -> void:
+ var scene:=StoryCatalog.shared().scene("ch14_palais_04_duel")
+ var index:=-1
+ for i in scene.steps.size():
+  if scene.steps[i].get("id","")=="essomba_dernier_souffle":index=i
+ assert_gt(index,0)
+ if index<0:return
+ assert_eq(str(scene.steps[index-2].get("groupe","")),"ch14_essomba_prix_fort")
+ assert_true(str(scene.steps[index+1].get("texte","")).contains("Il glisse au pied"))
+ assert_lt(index,int(scene.labels.couronnement),"les deux autres branches sautent ce tableau")
+
+func test_saved_fall_restores_the_final_pose_without_a_second_film() -> void:
+ var names:=HeroNames.flags
+ var state:=Boot.debug_state("chapitre14_palais_region")
+ state.place="salle_du_trone"
+ state.flags["ch14.palais"]="duel"
+ state.position=Vector3(0,0,10)
+ for trigger:Dictionary in StoryCatalog.triggers(state.place):
+  if trigger.get("arrivee",false):state.flags[StoryDirector.runner_flag(str(trigger.recit))]=true
+ ChapterCards.mark_seen(state.flags)
+ HeroNames.flags=state.flags
+ var place:=Place.create(state)
+ add_child_autofree(place)
+ place.shots_enabled=true
+ place.story.set_process(false)
+ place.story.set_physics_process(false)
+ place.player.set_physics_process(false)
+ await wait_physics_frames(3)
+ var story:=place.story
+ story.runner=StoryRunner.new(story.catalog.scene("ch14_palais_04_duel"),state.flags)
+ story.cast.refresh()
+ state.flags[ScenePerformance.TABLEAU_FLAG]={"scene":story.runner.scene.id,"prise":"essomba_dernier_souffle"}
+ ScenePerformance.restore(story,story.runner.scene.id)
+ var take:=place.get_node_or_null("Interpretation") as ScenePerformance
+ assert_not_null(take)
+ if take!=null:
+  assert_false(take.playing,"la sauvegarde retrouve le corps sans rejouer la prise")
+  assert_null(take.camera)
+  assert_true(take.actors.has("essomba"))
+  if take.actors.has("essomba"):
+   var model:CharacterModel=take.actors.essomba.model
+   assert_true(model.player.assigned_animation.ends_with("/"+CombatClips.clip_of("chute")))
+   assert_false(model.player.is_playing(),"le dernier temps du clip reste tenu")
+   await wait_process_frames(6)
+   var face:=StagingCast.face_of(StagingCast.find(place,story.cast,"essomba"),1.48)
+   assert_lt(face.y,1.1,"le roi ne se relève pas pour prononcer ses derniers mots")
+   story.staging._on_started(story.runner.scene.id)
+   story.staging.reduced_motion=false
+   story.staging.suspend_camera()
+   story.staging._on_line({"dit":"essomba","texte":"Tu frappes comme lui.","plan":"rapproche","interlocuteur":"kame"})
+   assert_eq(story.staging._glide,0.0,"la reprise coupe sur le mourant, sans glisser par le sol")
+   var eye:Vector3=story.staging.shot.oeil
+   assert_gt(eye.y,place.layout.ground_y(eye.x,eye.z)+.9,"la caméra filme le mourant depuis le dessus")
+ place.free()
+ HeroNames.flags=names

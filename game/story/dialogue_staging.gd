@@ -33,6 +33,7 @@ var _to: Dictionary = {}
 var _glide: float = 0.0
 var _glide_t: float = 0.0
 var _leaving: bool = false
+var _external_cut := false # Reprendre une prise ou un combat sans glisser depuis l’exploration.
 var _time: float = 0.0
 var _last_other: Dictionary = {}
 var _talk_until: Dictionary = {}
@@ -209,6 +210,8 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "", 
 		pose = _unblocked(pose, face, kind, other, side)
 	if bool(move.get("garde", false)) and not shot.is_empty() and camera != null and camera.current:
 		return
+	if _external_cut: move = move.merged({"coupe":true}, true)
+	_external_cut = false
 	var entering := shot.is_empty()
 	shot = pose.merged({"plan": kind, "qui": who, "face": face, "objet": object}, true)
 	_ensure_camera()
@@ -231,7 +234,7 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "", 
 ## Repousse la caméra devant un mur qui masquerait le visage ; si elle finit trop près, l'autre
 ## angle du plan rapproché.
 func _unblocked(pose: Dictionary, face: Vector3, kind: String, other: Vector3, side: float) -> Dictionary:
-	return DialogueClearance.solve(pose, face, kind, other, side, settings, _ray)
+	return DialogueLens.clear_above_ground(place, pose, face, kind, other, side, settings, _ray)
 
 
 func _ray(from: Vector3, to: Vector3) -> Dictionary:
@@ -278,6 +281,7 @@ func _to_follow() -> void:
 
 ## Une prise ou un combat possède maintenant la caméra ; ne pas lui rendre l'exploration en fin de glissé.
 func suspend_camera() -> void:
+	_external_cut = true
 	_leaving = false
 	_glide = 0.0
 	if camera != null: camera.current = false

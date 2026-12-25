@@ -374,6 +374,87 @@
           "regard": "nale"
         }
       }
+    },
+    "essomba_dernier_souffle": {
+      "duree": 3.5,
+      "acteurs": {
+        "essomba": [
+          {
+            "temps": 0,
+            "position": [
+              -3.7,
+              -0.5
+            ],
+            "yaw": 145,
+            "clip": "chute",
+            "clip_vitesse": 1.0,
+            "humeur": "tristesse"
+          },
+          {
+            "temps": 3.5,
+            "position": [
+              -3.7,
+              -0.5
+            ],
+            "yaw": 145,
+            "clip": "chute",
+            "clip_vitesse": 1.0,
+            "humeur": "tristesse"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 0.8,
+          "de": [
+            -0.9,
+            1.6,
+            8.1
+          ],
+          "a": [
+            -0.88,
+            1.6,
+            8.12
+          ],
+          "regard": [
+            0,
+            1.4,
+            10
+          ],
+          "champ": 36
+        },
+        {
+          "duree": 2.7,
+          "de": [
+            -1.2,
+            1.2,
+            1.2
+          ],
+          "a": [
+            -1.25,
+            1.15,
+            1.15
+          ],
+          "regard": [
+            -3.7,
+            0.45,
+            -0.5
+          ],
+          "acteur_vise": "essomba",
+          "decalage_oeil": [
+            1.8,
+            0.65,
+            1.4
+          ],
+          "champ": 43
+        }
+      ],
+      "temoins": {
+        "kame": {
+          "humeur": "tristesse",
+          "regard": "essomba"
+        }
+      }
     }
   },
   "distribution": {
