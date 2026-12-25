@@ -44,7 +44,19 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
 	var focus: Dictionary = {}
 	var target: Node3D
-	for branch in ["Interpretation/Reperes/", "Salle/Objets/", "Salle/Batisses/"]:
+	# Plusieurs tableaux persistants peuvent coexister (apprentis puis courrier).
+	# Le dernier repère déclaré possède le cadrage, sans dépendre du nom auto du nœud.
+	var takes := place.get_children()
+	takes.reverse()
+	for take: Node in takes:
+		if not take is ScenePerformance: continue
+		var staged := take.get_node_or_null("Reperes/" + id) as Node3D
+		if staged != null:
+			if staged.has_meta("camera_insert"): return staged.get_meta("camera_insert")
+			return DialogueInsert.clear_pose(_object_focus(staged).centre, float(_object_focus(staged).hauteur), face,
+				(settings.get("plans", {}) as Dictionary).get("insert", {}),
+				func(a: Vector3, b: Vector3) -> Dictionary: return _insert_ray(place, staged, a, b))
+	for branch in ["Salle/Objets/", "Salle/Batisses/"]:
 		var object := place.get_node_or_null(branch + id) as Node3D
 		if object != null:
 			if object.has_meta("camera_insert"): return object.get_meta("camera_insert")

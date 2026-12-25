@@ -87,7 +87,9 @@ func test_a_saved_reading_restores_one_open_letter_and_releases_it_at_the_end() 
 	restored.story.runner = StoryRunner.new(StoryCatalog.shared().scene("ch2_06_cercle"), saved.flags)
 	ScenePerformance.restore(restored.story, "ch2_06_cercle")
 	await wait_process_frames(6)
-	var take := restored.get_node("Interpretation") as ScenePerformance
+	var take: ScenePerformance
+	for node: Node in restored.get_children():
+		if node is ScenePerformance and node.id == "sekou_lettre": take = node
 	assert_false(take.playing)
 	var letter: Node3D = take.objects.lettre.node
 	assert_almost_eq(float(letter.get_node("Pli").rotation.x), 0.0, .001)

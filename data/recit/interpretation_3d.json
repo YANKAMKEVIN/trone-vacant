@@ -2965,7 +2965,10 @@
           ],
           "champ": 43
         }
-      }
+      },
+      "restaure_avant": [
+        "apprentis_cercle_approche"
+      ]
     },
     "ramata_vent_cretes": {
       "duree": 4.8,
@@ -3716,6 +3719,202 @@
           "champ": 38
         }
       }
+    },
+    "apprentis_cercle_approche": {
+      "actif": false,
+      "lieux": {
+        "monts_region": {
+          "actif": true
+        }
+      },
+      "duree": 5.2,
+      "debut_acteurs_courant": true,
+      "acteurs": {
+        "ela": [
+          {
+            "temps": 0,
+            "position": [
+              3.4,
+              -56.4
+            ],
+            "yaw": 200,
+            "pose": "",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 0.4,
+            "position": [
+              3.4,
+              -56.4
+            ],
+            "yaw": 145,
+            "pose": "",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              1.0,
+              -52.8
+            ],
+            "yaw": 145,
+            "pose": "",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 4.1499999999999995,
+            "position": [
+              1.0,
+              -52.8
+            ],
+            "yaw": 145,
+            "pose": "ecouter",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              1.0,
+              -52.8
+            ],
+            "yaw": 145,
+            "pose": "ecouter",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          }
+        ],
+        "boue": [
+          {
+            "temps": 0,
+            "position": [
+              4.8,
+              -57.4
+            ],
+            "yaw": 200,
+            "pose": "",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 0.85,
+            "position": [
+              4.8,
+              -57.4
+            ],
+            "yaw": 133,
+            "pose": "",
+            "regard": "sekou",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              2.25,
+              -53.5
+            ],
+            "yaw": 133,
+            "pose": "",
+            "regard": "kame",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 4.55,
+            "position": [
+              2.25,
+              -53.5
+            ],
+            "yaw": 133,
+            "pose": "ecouter",
+            "regard": "kame",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              2.25,
+              -53.5
+            ],
+            "yaw": 133,
+            "pose": "ecouter",
+            "regard": "kame",
+            "souffle": 0.2,
+            "humeur": "neutre"
+          }
+        ]
+      },
+      "poses": {
+        "ecouter": {
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -6,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 4.1,
+          "de": [
+            7.3,
+            2.1,
+            -48.3
+          ],
+          "regard": [
+            2.0,
+            1.1,
+            -54.4
+          ],
+          "champ": 48,
+          "acteur_vise": "ela",
+          "decalage_vise": [
+            0,
+            -0.55,
+            0
+          ],
+          "decalage_oeil": [
+            2.2,
+            1.4,
+            4.6
+          ]
+        },
+        {
+          "duree": 1.1,
+          "de": [
+            4.5,
+            1.7,
+            -49.0
+          ],
+          "regard": [
+            1.45,
+            1.0,
+            -53.0
+          ],
+          "champ": 43
+        }
+      ]
     }
   },
   "distribution": {

@@ -61,7 +61,7 @@
     {"id": "sekou_cour", "personnage": "sekou", "position": [38.6, 15.4], "orientation_deg": 60, "si": "ch1.etape=cour"},
     {"id": "tidiane_cour", "personnage": "tidiane", "position": [43, 12.6], "orientation_deg": -90, "si": "ch1.etape=cour"},
     {"id": "sekou_ch2", "personnage": "sekou", "position": [38.6, 15.4], "orientation_deg": 60, "si": "ch2.etape=maitrise"},
-    {"id": "sekou_cercle", "personnage": "sekou", "position": [-4, -56.6], "orientation_deg": 140, "si": "ch2.etape=commandement"},
+    {"id": "sekou_cercle", "personnage": "sekou", "position": [-4, -56.6], "orientation_deg": -140, "si": "ch2.etape=commandement"},
     {"id": "ela_cercle", "personnage": "ela", "position": [3.4, -56.4], "orientation_deg": 200, "si": "ch2.etape=commandement"},
     {"id": "boue_cercle", "personnage": "boue", "position": [4.8, -57.4], "orientation_deg": 200, "si": "ch2.etape=commandement"},
     {"id": "tidiane_cercle", "personnage": "tidiane", "position": [0, -66], "orientation_deg": 180, "si": "ch2.etape=commandement"},

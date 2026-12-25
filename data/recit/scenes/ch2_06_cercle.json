@@ -5,7 +5,12 @@
   "etapes": [
     {
       "dit": "sekou",
-      "texte": "Éla. Boué. Approchez."
+      "texte": "Éla. Boué. Approchez.",
+      "plan": "rapproche"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "apprentis_cercle_approche"
     },
     {
       "dit": "ela",

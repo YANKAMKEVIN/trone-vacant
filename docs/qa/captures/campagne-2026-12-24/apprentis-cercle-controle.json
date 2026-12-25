@@ -1,0 +1,186 @@
+{
+  "construit": true,
+  "flags": {
+    "aide.combat": true,
+    "allegeance.tidiane": 18.0,
+    "ch1.aveu": true,
+    "ch1.etape": "fin",
+    "ch1.tidiane": "sauve",
+    "ch2.etape": "commandement",
+    "chapitre1.fini": true,
+    "cinematique.carton": "chapitre2",
+    "deblocage.assaut": true,
+    "deblocage.commandement": true,
+    "deblocage.defendre": true,
+    "deblocage.lance": true,
+    "deblocage.objets": true,
+    "prologue.fini": true,
+    "recit.reprise": {
+      "cinematique": false,
+      "index": 11,
+      "scene": "ch2_06_cercle"
+    },
+    "recit.tableau3d": {
+      "prise": "apprentis_cercle_approche",
+      "scene": "ch2_06_cercle"
+    },
+    "region.monts": true,
+    "secret.roi_01": true,
+    "trace.misericorde": true
+  },
+  "images": 645,
+  "repliques": [
+    {
+      "image": 9,
+      "positions": {
+        "boue": "(4.8, 44.0, -57.4)",
+        "ela": "(3.4, 44.0, -56.4)",
+        "sekou": "(-4.0, 44.0, -56.6)",
+        "tidiane": "(0.0, 44.0, -66.0)"
+      },
+      "temps": 0.0416666666666667,
+      "texte": "Éla. Boué. Approchez."
+    },
+    {
+      "image": 219,
+      "positions": {
+        "boue": "(2.25, 44.0, -53.5)",
+        "ela": "(1.0, 43.998, -52.8)",
+        "sekou": "(-4.0, 44.0, -56.6)",
+        "tidiane": "(0.0, 44.0, -66.0)"
+      },
+      "temps": 8.79166666666668,
+      "texte": "Maître ?"
+    },
+    {
+      "image": 305,
+      "positions": {
+        "boue": "(2.25, 44.0, -53.5)",
+        "ela": "(1.0, 43.998, -52.8)",
+        "sekou": "(-4.0, 44.0, -56.6)",
+        "tidiane": "(0.0, 44.0, -66.0)"
+      },
+      "temps": 12.375,
+      "texte": "Aujourd'hui, ce n'est pas moi qui vous mène."
+    },
+    {
+      "image": 391,
+      "positions": {
+        "boue": "(2.25, 44.0, -53.5)",
+        "ela": "(1.0, 43.998, -52.8)",
+        "sekou": "(-4.0, 44.0, -56.6)",
+        "tidiane": "(0.0, 44.0, -66.0)"
+      },
+      "temps": 15.9583333333332,
+      "texte": "Un guerrier frappe. Un chef fait frapper les autres, au bon moment. Mène-les, Kamé."
+    },
+    {
+      "image": 476,
+      "positions": {
+        "boue": "(2.25, 44.0, -53.5)",
+        "ela": "(1.0, 43.998, -52.8)",
+        "sekou": "(-4.0, 44.0, -56.6)",
+        "tidiane": "(0.0, 44.0, -66.0)"
+      },
+      "temps": 19.5,
+      "texte": "On va contre Tidiane ? Vraiment ?"
+    },
+    {
+      "image": 561,
+      "positions": {
+        "boue": "(2.25, 44.0, -53.5)",
+        "ela": "(1.0, 43.998, -52.8)",
+        "sekou": "(-4.0, 44.0, -56.6)",
+        "tidiane": "(0.0, 44.0, -66.0)"
+      },
+      "temps": 23.0416666666668,
+      "texte": "N'ayez pas peur. Je vais seulement vous ridiculiser un peu."
+    }
+  ],
+  "terminee": false,
+  "source_parent": "0f34ef5e",
+  "video": "/private/tmp/qa-apprentis-final-v4.mp4",
+  "fps": 24,
+  "duree": 26.875,
+  "son_ecoute": false,
+  "limites": [
+    "État construit, arrêté avant le duel : aucune scène complète revendiquée.",
+    "Ancien lieu 3D conservé ; nouvelle approche seulement régionale.",
+    "Marche Mixamo réutilisée et réactions procédurales ; pas de nouvelles animations d’art dédiées.",
+    "Les premiers plans masqués par le talus puis une stèle sont rejetés."
+  ],
+  "video_ref": "sediment://file_00000000efc49210854d7335f664a2fc",
+  "revue_video": {
+    "fenetre": [
+      2,
+      26
+    ],
+    "fps": 0.25,
+    "vues_natives": [
+      60,
+      120,
+      150,
+      180,
+      200,
+      260,
+      330,
+      450
+    ]
+  },
+  "regression": {
+    "scripts": 33,
+    "tests": 221,
+    "assertions": 7057
+  },
+  "sources_sha256": {
+    "data/recit/declencheurs/monts_region.json": "177b40b7c2e9574abe4e3e7ac085024a968e91c07ec8c42fd8a590bdbc1d5796",
+    "data/recit/interpretation_3d.json": "9ab119f34fd57d77cec9f8118cfbaf5ddf9bb13e2c7bd296ba50fc3bc7e3b691",
+    "data/recit/scenes/ch2_06_cercle.json": "994dc81a856e6dcb4f4e192d98cdf8db09e7f414c4e69bb7b6b6ee62aab68c1d",
+    "game/story/dialogue_lens.gd": "d90ba1d4d58ed024053e88fffdc1bb9f1fce28a500364e9b45f716cc7fe4d92a",
+    "tools/region/recit_monts.py": "6e7bddb581788d39004e631f172b6b70672381421a14657a88534ff1c98d7b6e",
+    "tests/integration/test_apprentices_approach.gd": "67c06200cfe4b6e71067b0376b33958c2a9cdecf6a0528094750cf8aca3fbd42",
+    "tests/integration/test_sekou_letter.gd": "cbc78f6229cbc6fd82116977f77df19c0440250849099c6390169363c2702120"
+  },
+  "rejeux": {
+    "sources_stables": true,
+    "resultats": [
+      {
+        "source": "0f34ef5e5a7e41b955fddd824533ed782b74a726",
+        "dimension": "3d",
+        "parcours": "chapitre2_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 38.18,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "0f34ef5e5a7e41b955fddd824533ed782b74a726",
+        "dimension": "2d",
+        "parcours": "chapitre2",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 10.7,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ]
+  },
+  "sources_stables": true
+}
