@@ -1,0 +1,38 @@
+{
+  "source": "bbb807ee12b8a59cb58d554393596ba82fd3dceb",
+  "source_figee": {
+    "commit": "bbb807ee12b8a59cb58d554393596ba82fd3dceb",
+    "code_donnees_figes": true,
+    "assets_partages": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-monts-01bef3da/chapitre1_region/chapitre1_region-save.json",
+    "sha256_sauvegarde": "0acc3164b96e6174c868c937810411473dc75a3caf8d223885fea016be92aeaf"
+  },
+  "images": 19319,
+  "fps": 8,
+  "duree_video": 2414.875,
+  "reperes": 83,
+  "session_complete": true,
+  "controle_session": "réussi",
+  "enveloppe": "SAVE_CH2_VALID source_region",
+  "pistes": [
+    "video"
+  ],
+  "son_ecoute": false,
+  "vues_relues": [
+    9370,
+    9390,
+    9440,
+    9490,
+    9590,
+    9620
+  ],
+  "revue": "six vues natives de l’alerte dans le parcours continu ; pas chaque seconde",
+  "nouvelle_alerte_incluse": true,
+  "tidiane_age_corrige": true,
+  "film_sha256": "a47d3cc521bd057e181467e5bc70f8129ec24eeebb625f094a6e52b61080218c",
+  "limites": [
+    "Revue ciblée de l’alerte ; les fenêtres précédentes gardent leurs propres preuves.",
+    "Marche et jeu procéduraux, personnages de second plan moins travaillés.",
+    "18/20 non validé."
+  ]
+}

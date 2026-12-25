@@ -18,7 +18,7 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Cohérence de Tidiane** : la figure d’exploration rejoint le modèle adulte déjà utilisé par son combattant et son portrait après `chapitre1.fini`. Le chapitre 1 garde l’enfant ; aucun âge numérique ajouté au canon ni héros jouable créé. **31 tests / 536 assertions dans 2 scripts** (âge et portraits 2D) ; nouveau rendu de l’alerte avec le corps adulte relu. Regroupement de l’alerte vérifié localement, voir ci-dessous.
 
-**Alerte dans la cour** : arrivée en course, regroupement des cinq corps, Kamé dégagé du maître, plans rapprochés et choix conservé. **258 tests / 7 775 assertions (36 scripts)**, sources stables ; **14 parcours réussis** (prologue, chapitres 1, 2 et 11, trois fins, en 3D / 2D). Prise native muette de **656 images / 27,333 s** relue jusqu’au choix, état construit ; reprise / mouvements réduits vérifiés. Nouveau parcours continu incluant ce lot à produire. Suite : jarre de Sika au chapitre 3. **18/20 non validé.**
+**Alerte dans la cour** : arrivée en course, regroupement des cinq corps, Kamé dégagé du maître, plans rapprochés et choix conservé. **258 tests / 7 775 assertions (36 scripts)**, sources stables ; **14 parcours réussis** (prologue, chapitres 1, 2 et 11, trois fins, en 3D / 2D). Prise native muette de **656 images / 27,333 s** relue jusqu’au choix, état construit ; reprise / mouvements réduits vérifiés. Parcours continu **bbb807ee** terminé : **19 319 images / 2 414,875 s**, 83 repères, session et sauvegarde valides ; six vues de l’alerte relues. Suite en cours : prise, transport et dépôt de la jarre de Sika au chapitre 3, non encore validés. **18/20 non validé.**
 
 ## Dernière passe vérifiée — 25/12
 
