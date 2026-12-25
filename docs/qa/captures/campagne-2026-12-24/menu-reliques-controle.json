@@ -1,0 +1,26 @@
+{
+  "cas": [
+    {
+      "cas": "avant_cle_fr",
+      "objet_histoire": ""
+    },
+    {
+      "cas": "reunie_fr",
+      "objet_histoire": "Clé de l'Aube, portée par Alma"
+    },
+    {
+      "cas": "reunie_en",
+      "objet_histoire": "Key of the Dawn, worn by Alma"
+    }
+  ],
+  "construit": true,
+  "source": "2b122ac6",
+  "telephone": false,
+  "source_releve_original": "01bef3da",
+  "revue_visuelle": true,
+  "limites": [
+    "États construits pour vérifier portrait, relique et langue ; déblocages du menu non reconstitués comme une partie complète.",
+    "Lieu passé au banc sous son libellé français ; la capture anglaise ne valide pas la traduction de ce paramètre.",
+    "Pas de validation téléphone."
+  ]
+}

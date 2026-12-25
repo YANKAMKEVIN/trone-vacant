@@ -1,0 +1,309 @@
+{
+  "construit": true,
+  "flags": {
+    "ch1.etape": "cercle",
+    "ch1.veine": true,
+    "cinematique.carton": "chapitre1",
+    "objectif": "Chercher l'inscription au pied d'une pierre levée",
+    "objet.demi_cle_aube": true,
+    "prologue.fini": true,
+    "recit.ch1_05_cercle": true,
+    "recit.ch1_05_veine": true,
+    "region.monts": true,
+    "region.monts.rallume": true
+  },
+  "images": 331,
+  "mesures": [
+    {
+      "contact": {
+        "Right": 3.82411508326186e-06
+      },
+      "points": {
+        "Head": "(0.014461, 44.40442, -61.3195)",
+        "Hips": "(0.019707, 44.27644, -60.99691)",
+        "LeftArm": "(-0.107062, 44.45148, -61.18976)",
+        "LeftFoot": "(-0.104583, 44.10094, -60.99905)",
+        "LeftForeArm": "(-0.121145, 44.48074, -61.03251)",
+        "LeftHand": "(-0.122751, 44.30569, -60.98465)",
+        "LeftHandIndex1": "(-0.117831, 44.25153, -60.94876)",
+        "LeftHandThumb1": "(-0.099044, 44.28085, -60.97011)",
+        "LeftLeg": "(-0.085128, 44.14988, -61.25226)",
+        "RightArm": "(0.141583, 44.45476, -61.19814)",
+        "RightFoot": "(0.148391, 44.09145, -60.99844)",
+        "RightForeArm": "(0.210198, 44.30922, -61.19692)",
+        "RightHand": "(0.149999, 44.14, -61.17063)",
+        "RightHandIndex1": "(0.15, 44.14, -61.22938)",
+        "RightHandThumb1": "(0.130012, 44.14, -61.20135)",
+        "RightLeg": "(0.138702, 44.15477, -61.24889)",
+        "Spine2": "(0.015618, 44.48736, -61.15155)"
+      },
+      "temps": 5.70833333333334
+    }
+  ],
+  "secondes": 13.4583333333333,
+  "source": "01bef3da",
+  "terminee": true,
+  "source_releve_original": "661ec0ff + veine en cours",
+  "source_note": "Rendu avant le commit, contenu du jeu identique au commit 01bef3da ; relevé initial conservé.",
+  "film": {
+    "images": 331,
+    "cadence": 24,
+    "duree_secondes": 13.791666666666666,
+    "audio": false,
+    "proxy_resolution": [
+      780,
+      360
+    ]
+  },
+  "revue_secondes": [
+    3,
+    5,
+    7,
+    9,
+    12.5,
+    12.75,
+    13,
+    13.25,
+    13.5,
+    13.75
+  ],
+  "regression": {
+    "scripts": 26,
+    "tests": 169,
+    "assertions": 4380,
+    "erreurs_script": false,
+    "source": "01bef3da"
+  },
+  "rejeux_monts": {
+    "source": "01bef3da",
+    "resultats": [
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "3d",
+        "parcours": "chapitre1_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 17.59,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "3d",
+        "parcours": "chapitre2_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 40.74,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "2d",
+        "parcours": "chapitre1",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 10.68,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "2d",
+        "parcours": "chapitre2",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 12.47,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ]
+  },
+  "limites": [
+    "Entrée construite dans la vraie scène, pas parcours complet.",
+    "Le premier prototype rejeté ne représente pas la version du jeu avant ce lot.",
+    "Balai dédié, poussière fine et prise des doigts non livrés.",
+    "Géométrie et matériaux du Cercle encore simples ; pas de note 18/20.",
+    "8 instances et 2 ressources retenues à la fermeture de ce banc natif ; pas de bilan mémoire propre.",
+    "Son non écouté et téléphone non évalué."
+  ],
+  "film_complet": {
+    "source": "01bef3da",
+    "images": 8072,
+    "cadence": 8,
+    "duree_secondes": 1009,
+    "reprise_exacte": {
+      "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+      "assets_partages": true,
+      "sauvegarde_entree": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/continuite-83780189/prologue-save.json",
+      "sha256_sauvegarde": "7170e9cdf8f87bab8cfe15088ba0077d98faf9b95821ebda205976e6ab343d9f"
+    },
+    "session_reussie": true,
+    "enveloppe_valide": true,
+    "flags_fin": {
+      "objet.demi_cle_aube": true,
+      "ch1.veine": true,
+      "chapitre1.fini": true
+    },
+    "modele_fin": "res://assets/personnages/kame_adulte/kame_adulte.glb",
+    "revue_images": [
+      5965,
+      5981,
+      6089
+    ],
+    "essai_humain": false
+  },
+  "fins_dernier_lot": {
+    "source": "01bef3da",
+    "resultats": [
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_region",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 20.72,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_couronnement",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 21.25,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "3d",
+        "parcours": "chapitre14_palais_exil",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 12.62,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "2d",
+        "parcours": "chapitre14_palais",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 6.18,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "2d",
+        "parcours": "chapitre14_palais_couronnement",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 6.09,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      },
+      {
+        "source": "01bef3da8e5836680b9b54372ba47533ab201cb7",
+        "dimension": "2d",
+        "parcours": "chapitre14_palais_exil",
+        "mode": "headless",
+        "audio": "Dummy",
+        "cadence_fixe": 60,
+        "code": 0,
+        "delai_depasse": false,
+        "progression_reussie": true,
+        "ok": true,
+        "captures": [],
+        "erreurs": [],
+        "secondes_reelles": 5.78,
+        "revue_visuelle": "non_applicable",
+        "essai_humain": false,
+        "son_ecoute": false
+      }
+    ]
+  },
+  "regression_finale": {
+    "source_jeu": "2b122ac6",
+    "scripts": 26,
+    "tests": 171,
+    "assertions": 4390,
+    "erreurs_script": false,
+    "restauration_enveloppe_verifiee": true
+  }
+}

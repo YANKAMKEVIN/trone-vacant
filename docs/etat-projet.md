@@ -4,7 +4,7 @@ _Mis à jour le 2026-12-25._
 
 ## Dernière passe vérifiée — 25/12
 
-Transmission physique des clés dans le prologue, approche orientée de Kamé, conservation selon les états du récit et discrétion du pendentif de Sika : **163 tests / 4 260 assertions après reprise de main 143ef044**, prologue 2D complet réussi. Banc natif de 257 images relu ; parcours continu jusqu’au chapitre 2 terminé et film complet du prologue de 556 s revu autour de la transmission. Reliques raccordées au combat et états du menu corrigés. CI générale **51700671206 verte sur 82f9fd96**, avant ce dernier lot. Détails et limites : [dossier QA](tech/qa-campagne-3d.md). **18/20 artistique non validé.** Les sections suivantes conservent l’historique des passes antérieures.
+Branche à jour sur main **143ef044**, PR **#431 en brouillon**, sans fusion. Ralliements du couronnement conservés et corps raccordés aux deux espaces. Dernier lot **01bef3da** : geste du Cercle des Rois, contact de la main, dalle et halo alignés, redressement. **171 tests / 4 390 assertions**, chapitres 1 et 2 réussis en 3D et 2D. Séquence native de 331 images relue ; film complet de 1 009 s depuis la sortie exacte du prologue terminé et revu autour du geste. Trois fins rejouées avec succès en 3D et 2D sur ce dernier lot. Dernière CI générale verte : **82f9fd96** ; CI sur **661ec0ff** en cours, ne couvre pas ce dernier geste. Détails et limites : [dossier QA](tech/qa-campagne-3d.md). **18/20 artistique non validé.** Portrait adulte du menu corrigé et captures FR/EN relues. Pause demandée à 04 h 00, heure de Paris : [point de reprise](tech/pause-qa-campagne-2026-12-25.md). Les sections suivantes conservent l’historique.
 
 ## QA de campagne 3D — `codex/kelenga-arrivee-tribut`, sans fusion (24/12)
 
