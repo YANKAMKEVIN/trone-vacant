@@ -94,6 +94,12 @@ func run() -> void:
 			var first: Dictionary = spec.heros[place.player.hero][0]
 			first.position = [place.player.position.x, place.player.position.z]
 			first.yaw = rad_to_deg(place.player.facing)
+			var destination: Array = spec.heros[place.player.hero].back().position
+			var direction := Vector2(destination[0] - first.position[0], destination[1] - first.position[1])
+			var bearing := rad_to_deg(atan2(-direction.x, -direction.y)) if direction.length() > .01 else float(first.yaw)
+			for frame: Dictionary in spec.heros[place.player.hero]:
+				if bool(frame.get("depuis_joueur", false)): frame.position = first.position.duplicate()
+				if bool(frame.get("vers_deplacement", false)): frame.yaw = bearing
 		var model := place.player.model
 		var pose := PerformancePose.attach_skeleton(model.skeleton, model)
 		if pose != null:
@@ -273,6 +279,7 @@ func _apply_hero(at: float) -> void:
 	place.player.set_facing(deg_to_rad(float(sample.yaw)))
 	var walking := bool(sample.marche) and at < float(spec.duree)
 	model.animate(float(sample.vitesse) if walking else 0.0, 0.0, maxf(0.0, at - float(hero.time)))
+	if model.life != null: model.life.external = 0.0
 	hero.time = at
 	var pose: PerformancePose = hero.pose
 	pose.angles = sample.pose

@@ -164,3 +164,24 @@ func test_sika_does_not_reveal_the_key_before_the_reunion_and_only_she_wears_it_
  assert_eq(holder.get_child(0).name,"CleReunie")
  assert_null(boy.skeleton.get_node_or_null("MoitieCleAube_kame"),"Kamé ne conserve pas une troisième moitié")
  place.free()
+
+
+func test_kame_turns_before_walking_from_alma_then_faces_his_mother() -> void:
+ var place:=await _place()
+ place.player.set_facing(-PI*.5)
+ var start:=place.player.position
+ ScenePerformance.play(place.story,"cles_aube_transmission")
+ var take:=place.get_node("Interpretation") as ScenePerformance
+ take.set_process(false)
+ take._apply(.15)
+ assert_almost_eq(place.player.position.distance_to(start),0.0,.001,"se tourne avant le premier pas")
+ take._apply(.65)
+ var direction:=(Vector3(-.4,0,-4.62)-start).normalized()
+ var forward:=-place.player.model.global_basis.z.normalized()
+ assert_gt(forward.dot(direction),.98,"regarde dans le sens de sa marche")
+ assert_gt(place.player.position.distance_to(start),.1)
+ if place.player.model.life!=null:assert_eq(place.player.model.life.external,0.0,"le repos ambiant ne concurrence pas le geste joué")
+ take.settle()
+ await wait_process_frames(4)
+ assert_almost_eq(place.player.facing,deg_to_rad(-46.5),.01,"se tourne enfin vers Nalé")
+ place.free()
