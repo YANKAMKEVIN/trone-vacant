@@ -53,7 +53,7 @@
         0.0,
         -7.0
       ],
-      "orientation_deg": 180,
+      "orientation_deg": 71.6,
       "si": "ch14.palais=epilogue & fin.issue=exil"
     },
     {
@@ -66,6 +66,39 @@
       "orientation_deg": 138.7,
       "si": "ch14.palais=epilogue & fin.issue=prix_fort",
       "pendant": "ch14_palais_06_prix_fort"
+    },
+    {
+      "id": "essomba_duel",
+      "personnage": "essomba",
+      "position": [
+        0,
+        2.4
+      ],
+      "orientation_deg": 180,
+      "pendant": "ch14_palais_04_duel",
+      "si": "ch14.palais=duel & !ch14.essomba"
+    },
+    {
+      "id": "akissi_duel",
+      "personnage": "akissi",
+      "position": [
+        -1.8,
+        -1.6
+      ],
+      "orientation_deg": -155.8,
+      "pendant": "ch14_palais_04_duel",
+      "si": "ch14.palais=duel"
+    },
+    {
+      "id": "akissi_exil",
+      "personnage": "akissi",
+      "position": [
+        -1.8,
+        -6.4
+      ],
+      "orientation_deg": -71.6,
+      "pendant": "ch14_palais_06_exil",
+      "si": "ch14.palais=epilogue & fin.issue=exil"
     }
   ]
 }

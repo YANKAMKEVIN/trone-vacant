@@ -8,7 +8,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Debout au pied de l'estrade, sous le rai de la verrière.) Vous êtes entrés par la porte du fleuve. Comme des voleurs. Comme la nuit où vous êtes sortis."
+      "texte": "(Debout au pied de l'estrade, sous le rai de la verrière.) Vous êtes entrés par la porte du fleuve. Comme des voleurs. Comme la nuit où vous êtes sortis.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
@@ -16,7 +18,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "Votre père. (Il lève son arme.) Il m'a appris à tenir une lame ici même. Voyons ce que les Monts vous ont appris."
+      "texte": "Votre père. (Il lève son arme.) Il m'a appris à tenir une lame ici même. Voyons ce que les Monts vous ont appris.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "cinematique": false
@@ -44,7 +48,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Il brise le sceau de la lettre. Il lit longtemps.) Il m'écrivait. Et il ne m'a jamais rien envoyé."
+      "texte": "(Il brise le sceau de la lettre. Il lit longtemps.) Il m'écrivait. Et il ne m'a jamais rien envoyé.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
@@ -56,7 +62,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "On dit que tu as épargné ceux qui t'avaient pris pour cible, aux Monts et ailleurs. Ne compte pas que je fasse pareil."
+      "texte": "On dit que tu as épargné ceux qui t'avaient pris pour cible, aux Monts et ailleurs. Ne compte pas que je fasse pareil.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "aller": "reprise"
@@ -66,7 +74,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "On dit que tu n'as jamais laissé vivre qui se dressait devant toi. Alors tu comprends ce que je vais faire."
+      "texte": "On dit que tu n'as jamais laissé vivre qui se dressait devant toi. Alors tu comprends ce que je vais faire.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "etiquette": "reprise"
@@ -105,7 +115,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "Pour partir à pied, comme un mendiant, par la porte du fleuve ? Non."
+      "texte": "Pour partir à pied, comme un mendiant, par la porte du fleuve ? Non.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "cinematique": false
@@ -125,7 +137,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui."
+      "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
@@ -133,7 +147,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Il ne répond pas. Akissi lui ferme les yeux.)"
+      "texte": "(Il ne répond pas. Akissi lui ferme les yeux.)",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "pose": {
@@ -155,7 +171,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Il regarde la lettre, encore dans sa main.) Une dernière fois, alors."
+      "texte": "(Il regarde la lettre, encore dans sa main.) Une dernière fois, alors.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "cinematique": false
@@ -175,7 +193,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "Je ne vous demanderai rien. Ni pardon ni place."
+      "texte": "Je ne vous demanderai rien. Ni pardon ni place.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
@@ -183,11 +203,15 @@
     },
     {
       "dit": "essomba",
-      "texte": "Alors je partirai. À pied, par la porte du fleuve. Comme vous."
+      "texte": "Alors je partirai. À pied, par la porte du fleuve. Comme vous.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "akissi",
-      "texte": "(Elle ramasse le manteau d'Essomba et le suit.) Je viens."
+      "texte": "(Elle ramasse le manteau d'Essomba et le suit.) Je viens.",
+      "plan": "rapproche",
+      "interlocuteur": "essomba"
     },
     {
       "pose": {
@@ -205,7 +229,9 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Il se redresse. La lame ne tremble plus.) Vous n'avez pas d'armée derrière cette porte. Vous n'avez que vous deux."
+      "texte": "(Il se redresse. La lame ne tremble plus.) Vous n'avez pas d'armée derrière cette porte. Vous n'avez que vous deux.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "sika",
@@ -229,11 +255,15 @@
     },
     {
       "dit": "essomba",
-      "texte": "(Sa lame posée sur la gorge de Kamé, il ne frappe pas.) Je pourrais. Elle me l'aurait demandé. Lui me l'aurait interdit."
+      "texte": "(Sa lame posée sur la gorge de Kamé, il ne frappe pas.) Je pourrais. Elle me l'aurait demandé. Lui me l'aurait interdit.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "essomba",
-      "texte": "(Il retire sa lame.) Partez. Prenez sa Source, sa lettre, sa chanson. Le trône reste ici, avec moi."
+      "texte": "(Il retire sa lame.) Partez. Prenez sa Source, sa lettre, sa chanson. Le trône reste ici, avec moi.",
+      "plan": "rapproche",
+      "interlocuteur": "kame"
     },
     {
       "dit": "kame",
