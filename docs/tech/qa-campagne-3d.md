@@ -1296,3 +1296,12 @@ Réponse au second tour de critique. Scènes réelles filmées par le banc muet 
 - Tests : `ch4_ewane_parley` 8/8 (lance dressée puis abaissée vers l'enfant, une seule lance d'une prise à l'autre, corps de Ndèye et Tano), 140 tests de région et de mise en scène, `gorge` et `altar` verts après la retouche des accessoires ; robots 3D et 2D du chapitre 4 réussis ; taille, données, traductions, budget verts.
 - Code : `game/story/performance_prop.gd` accepte une arme du registre `armes_combat.json` (aucune ressource nouvelle) et garde un objet sur son attache d'une prise à l'autre.
 - Limites : branche « Livrer » non refilmée ; l'enfant reste debout ; lumière de Kossa, Bassin et combats non repris. Aucun 18/20 validé.
+
+## Chapitre 5, premier passage — `a7c089f9`
+
+- Film continu depuis `film-ch4-870e15a6/chapitre4_region-save.json` à `b08a2a95` : 31 162 images, 3 895 s, terminé, 0 erreur ; dossier `build/qa-campagne/film-ch5-b08a2a95/`. Relu sur 52 repères (convoi, Assiatou, Koffi, feu, Nafi, camp, falaises, épreuve, conseil, nuit, Grenier, tour, Massamba, serment).
+- Trois défauts retenus et corrigés par les données : corps `epreuve_soldat` dans `data/recit/declencheurs/savanes_region.json` (jusqu'à `combat.falaises`), `interlocuteur: kame` sur deux répliques de Koffi (`ch5_07_conseil.json`) et sur la dernière de Nafi (`ch5_12_serment.json`). Aucune ressource nouvelle.
+- Scènes réelles relues au banc après correction : épreuve (3 344 images, finie, combat compris), conseil branche Justice (733, finie), serment (1 198, finie).
+- Tests : nouveau `tests/unit/test_ch5_line_partners.gd` 2/2 ; `ch5`, `savanes`, `kelenga`, `story_cast`, `dialogue_staging` 53/53 ; robot 3D `chapitre5_region` réussi ; robots 2D `chapitre5_justice` (455 s, 54 sauvegardes relues) et `chapitre5_pardon` (497 s, 64) réussis ; taille, données, traductions verts.
+- Sauvegarde de sortie relue : `ch5.choix=justice`, `ch5.massamba=epargne`, `ch5.issa=capitale`, `serment.hautes_savanes=jure`, `nafi.compagne`, équipe Kamé, Tidiane, Nafi.
+- Limites : le film continu n'a pas été refait après les trois retouches (elles sont vues scène par scène) ; branches Pardon, mère, Issa délivré, puits et vent non filmées en 3D ; Grenier très sombre ; 0 cauri et sac vide pour l'équipe de Kamé à vérifier. Aucun 18/20 validé.

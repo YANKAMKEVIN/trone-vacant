@@ -52,7 +52,11 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Chapitre 4, réponse au premier tour (26/12, `870e15a6`)** — les cinq bloquants sont corrigés et confirmés par un film continu (20 114 images, 2 514 s, terminé, 0 erreur) : le soldat tient une lance du registre et l'abaisse vers l'enfant ; Ndèye et Tano ont un corps au rempart et sont cadrés quand Ndèye parle ; Sika contourne la cheffe ; le genou d'Ewané se lit en plan large sous sa réplique ; les hommes de Kossa sont au centre sous « Donne-le-nous ». Visage serré, regard baissé pour la clé. Planche `ch4-tour2.jpg`. Restent ouverts : enfant debout au lieu de couchée, insert mains et eau au Bassin, lumière de Kossa trop rose, fuite marchée, relevé d'Ewané en quatre images, casque déjà porté, pose de victoire.
 
-Suite : chapitre 5 depuis `build/qa-campagne/film-ch4-11325f01/chapitre4_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 5 en continuité (26/12, `a7c089f9`)** : film continu depuis la fin du chapitre 4, 31 162 images, 3 895 s, terminé, 0 erreur (`build/qa-campagne/film-ch5-b08a2a95/`). Le chapitre tient déjà bien ; trois défauts de cadre corrigés : le soldat des Falaises du Vent a un corps avant son combat (sa réplique se jouait sur le visage de Kamé), les réponses de Koffi après le choix du conseil ne passent plus par-dessus la coiffe d'Assiatou, la dernière réplique de Nafi au serment est cadrée sur elle. Sauvegarde de sortie : `chapitre5.fini`, choix `justice`, Massamba épargné, Issa à la capitale, Savanes jurées, Nafi dans l'équipe. Robots 3D et 2D (Justice, Pardon) réussis. Planche `docs/qa/captures/campagne-2026-12-24/ch5-interlocuteurs.jpg`.
+
+Encore ouverts au chapitre 5 : branches Pardon, jugement de la mère, Issa délivré et variantes puits et vent non filmées en 3D ; intérieur du Grenier très sombre ; arrivée de Nafi sans jeu d'acteur ; à vérifier avec Kevin : l'équipe de Kamé finit le chapitre avec 0 cauri et un sac vide (celle de Sika garde 90 cauris).
+
+Suite : chapitre 6 depuis `build/qa-campagne/film-ch5-b08a2a95/chapitre5_region-save.json` (sauvegarde antérieure aux trois retouches de cadre, sans effet sur l'état). Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
