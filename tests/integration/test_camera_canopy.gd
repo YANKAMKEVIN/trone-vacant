@@ -37,8 +37,15 @@ func test_low_branched_trees_declare_a_canopy_that_is_not_a_physics_body() -> vo
 		assert_gt(float(spec[1]), 1.3, "%s : le héros passe dessous" % kind)
 	var place := await _place()
 	var marks := _marks(place)
-	assert_eq(marks.size(), 6, "les six frangipaniers de la Source")
+	var posed: Array[Marker3D] = []
 	for mark in marks:
+		if mark.get_parent() is StaticBody3D:
+			posed.append(mark)
+	assert_eq(posed.size(), 6, "les six frangipaniers posés de la Source")
+	# Les arbres semés (sans corps) déclarent aussi la leur : ce sont eux que le film montrait.
+	assert_eq(marks.size(), 6 + 150 + 46 + 52, "jeunes arbres, frangipaniers et arbres du marais semés")
+	assert_eq(CameraCanopy.of_piece("fougere"), [], "une fougère n'arrête pas la caméra")
+	for mark in posed:
 		for sibling: Node in mark.get_parent().get_children():
 			var solid := sibling as CollisionShape3D
 			if solid != null and solid.shape is CylinderShape3D:

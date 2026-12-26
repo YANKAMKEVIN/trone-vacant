@@ -16,6 +16,19 @@ const MIN_ROOM: float = 1.2
 const RELEASE: float = 5.0
 
 
+## Ramures des pièces qui ne se posent qu'en semis (sans forme de collision) [D].
+const LOOSE := {"jeune_arbre": [1.7, 1.9, 2.2]}
+
+
+## Ramure [rayon, bas, hauteur] d'une pièce de semis, vide si elle n'en a pas.
+static func of_piece(piece: String) -> Array:
+	if LOOSE.has(piece):
+		return LOOSE[piece]
+	if not KitWind.SHAPES.has(piece) and not RegionKits.builds(piece):
+		return []
+	return KitWind.shape_of(piece).get("ramure", [])
+
+
 ## Déclare la ramure d'une pièce posée : [param spec] = [rayon, bas, hauteur] à l'échelle 1.
 static func attach(body: Node3D, spec: Array, ratio: float) -> Marker3D:
 	var mark := Marker3D.new()

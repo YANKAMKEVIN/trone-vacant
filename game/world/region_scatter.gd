@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Champs : `piece`, `portee` (m), `points` [[x, z, tour (°), taille], …] ; `loin` : au-delà, la version lointaine jusqu'à cette
 ## distance ; `ombre` : la pièce projette une ombre de près ; `case` : côté des cases (m) ;
-## `niveau` : hauteur imposée (ce qui flotte sur l'eau).
+## `niveau` : hauteur imposée (ce qui flotte sur l'eau). Une pièce dont la forme a une `ramure` la déclare à [CameraCanopy].
 
 const CELL: float = 60.0
 
@@ -18,6 +18,7 @@ static func build(specs: Array, map: RegionMap, root: Node3D) -> Node3D:
 		var mesh := piece_mesh(str(spec.piece))
 		var far := far_mesh(str(spec.piece)) if spec.has("loin") else null
 		var side := float(spec.get("case", CELL))
+		_canopies(spec, map, holder)
 		var cells := {}
 		for p: Array in spec.points:
 			var key := Vector2i((Vector2(p[0], p[1]) / side).floor())
@@ -41,6 +42,19 @@ static func build(specs: Array, map: RegionMap, root: Node3D) -> Node3D:
 				away.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				holder.add_child(away)
 	return holder
+
+
+## Un arbre semé n'a pas de corps : sa ramure est déclarée à part, pour que la caméra ne s'y loge pas.
+static func _canopies(spec: Dictionary, map: RegionMap, holder: Node3D) -> void:
+	var canopy := CameraCanopy.of_piece(str(spec.piece))
+	if canopy.is_empty():
+		return
+	for p: Array in spec.points:
+		var foot := Node3D.new()
+		var at := Vector2(p[0], p[1])
+		foot.position = Vector3(at.x, map.height_at(at) if not spec.has("niveau") else float(spec.niveau), at.y)
+		holder.add_child(foot)
+		CameraCanopy.attach(foot, canopy, float(p[3]))
 
 
 ## Le maillage unique d'une pièce immobile, à la finesse du niveau.
