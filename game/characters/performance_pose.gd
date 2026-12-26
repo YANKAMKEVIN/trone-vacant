@@ -142,4 +142,8 @@ func _target(binding: Dictionary) -> Vector3:
 		return performed.last_face + (binding.get("decalage", Vector3.ZERO) as Vector3)
 	var point: Vector3 = performed.last_points.get(str(binding.get("os", "Head")), Vector3.INF) if performed != null else Vector3.INF
 	if point == Vector3.INF: point = PerformanceReach.point(skel, bone)
+	# Un point pris le long du membre (le milieu de l'avant-bras) plutôt qu'à son articulation.
+	var toward := str(binding.get("vers", ""))
+	if toward != "" and performed != null and performed.last_points.has(toward):
+		point = point.lerp(performed.last_points[toward], float(binding.get("part", .5)))
 	return point + (binding.get("decalage", Vector3.ZERO) as Vector3)

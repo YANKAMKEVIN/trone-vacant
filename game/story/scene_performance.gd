@@ -346,7 +346,8 @@ func _binding(data: Dictionary) -> Dictionary:
 	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
 	var offset: Array = data.get("decalage", [0, 0, 0])
 	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),
-		"decalage": Vector3(offset[0], offset[1], offset[2]), "paume": bool(data.get("paume", false))}
+		"decalage": Vector3(offset[0], offset[1], offset[2]), "paume": bool(data.get("paume", false)),
+		"vers": str(data.get("vers", "")), "part": float(data.get("part", .5))}
 
 
 func _world(p: Array) -> Vector3:

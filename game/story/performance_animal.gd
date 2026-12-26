@@ -27,10 +27,17 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	var hop := float(from.get("bond", 0.0)) * 4.0 * k * (1.0 - k)
 	beast.position = Vector3(point.x, take.place.layout.ground_y(point.x, point.y) + hop, point.y)
 	beast.rotation.y = lerp_angle(deg_to_rad(float(from.yaw)), deg_to_rad(float(to.yaw)), smoothstep(0.0, 1.0, k))
+	# `cabre` : l'avant-train se lève (degrés), pour qu'une gueule atteigne un bras tendu.
+	beast.rotation.x = deg_to_rad(lerpf(float(from.get("cabre", 0.0)), float(to.get("cabre", 0.0)), k))
 	beast.visible = at < float(spec.get("disparait", INF))
 	var usage := str(from.get("anim", "idle"))
 	if usage != str(entry.anim):
 		entry.anim = usage
 		if bool(from.get("une_fois", false)): beast.play_once(usage)
 		else: beast.play(usage)
-	if beast.player != null: beast.player.speed_scale = float(from.get("vitesse_anim", 1.0))
+	if beast.player == null: return
+	beast.player.speed_scale = float(from.get("vitesse_anim", 1.0))
+	# `fige` : l'image tenue du clip (s), par exemple la gueule refermée d'une morsure.
+	if from.has("fige"):
+		beast.player.speed_scale = 0.0
+		beast.player.seek(float(from.fige), true)

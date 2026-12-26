@@ -47,7 +47,15 @@ static func _wound(take: ScenePerformance, spec: Dictionary) -> Vector3:
 	var bone := DialoguePose.bone_of(skeleton, str(spec.cible.os))
 	if bone < 0: return Vector3.INF
 	var offset: Array = spec.cible.get("decalage", [0, 0, 0])
-	return PerformanceReach.point(skeleton, bone) + Vector3(offset[0], offset[1], offset[2])
+	# La pose jouée n'existe que pendant le calcul du squelette : lire le point qu'elle a exporté,
+	# sinon la lueur reste là où l'os se trouvait debout.
+	var performed := skeleton.get_node_or_null("JeuCorps") as PerformancePose
+	var origin: Vector3 = performed.last_points.get(str(spec.cible.os), Vector3.INF) if performed != null else Vector3.INF
+	if origin == Vector3.INF: origin = PerformanceReach.point(skeleton, bone)
+	var along: Vector3 = Vector3.ZERO
+	if spec.cible.has("vers") and performed != null and performed.last_points.has(str(spec.cible.vers)):
+		along = (performed.last_points[str(spec.cible.vers)] - origin) * float(spec.cible.get("part", .5))
+	return origin + along + Vector3(offset[0], offset[1], offset[2])
 
 
 static func _build(take: ScenePerformance, spec: Dictionary) -> Dictionary:
