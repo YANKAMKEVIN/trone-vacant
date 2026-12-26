@@ -18,6 +18,7 @@ from couronne import carte_rayons, geodesique  # noqa: E402
 from couronne import lire as rayons  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from ras import tresses  # noqa: E402
+from modele_visage import rayons_peints  # noqa: E402
 from raster import interpolate, rasterize  # noqa: E402
 from reprise_personnage import PART_HAUT, centre_uv, encolure, miroir, plis, unir  # noqa: E402
 from retouche_visage import LUMA, ellipse, flou  # noqa: E402
@@ -98,6 +99,22 @@ class ReprisesTest(unittest.TestCase):
         self.assertLess(image[40:240].max(-1).mean(), 0.16)
         self.assertLess((image[665, 1235] @ LUMA), 0.4)
 
+    def test_grown_tidiane_has_brown_eyes(self) -> None:
+        # Défaut : iris gris-bleu de jour comme de nuit.
+        image, t = peinture("tidiane_adulte"), REPRISES["tidiane_adulte"]["tete"]
+        x, y, rayon = t["oeil"]["iris"]
+        for cx in (x, 2 * t["axe"] - x):
+            iris = image[ellipse(image.shape[:2], cx, y + rayon * 0.68, 7, 3)].mean(0)
+            self.assertGreater(iris[0], iris[2] * 1.5)
+
+    def test_shaved_hair_fades_into_the_skin(self) -> None:
+        # Défaut : « bonnet » noir à frange dure ; la peau se devine sous les cheveux ras de Boué.
+        lum = peinture("boue") @ LUMA
+        axe = REPRISES["boue"]["tete"]["axe"]
+        colonne = lum[60:330, axe - 40:axe + 40].mean(1)
+        self.assertGreater(np.count_nonzero((colonne > 0.14) & (colonne < 0.26)), 25)
+        self.assertLess(np.abs(np.diff(colonne)).max(), 0.03)
+
     def test_grown_tidiane_has_a_closed_skull(self) -> None:
         # Crâne repris de Boué : aucune direction vide au-dessus du visage, ni pointe derrière le cou.
         gltf, blob = read_glb(str(ROOT / "assets/personnages/tidiane_adulte/tidiane_adulte.glb"))
@@ -112,6 +129,13 @@ class ReprisesTest(unittest.TestCase):
 
 
 class OutilsTest(unittest.TestCase):
+    def test_relief_ignores_hidden_faces(self) -> None:
+        # Bug : des faces cachées sur la même place de la carte peignaient un camouflage sur le visage.
+        d, tri = geodesique(8)
+        piece = {"pos": np.vstack([d * 0.1, d * 0.06]), "tri": np.vstack([tri, tri + len(d)])}
+        rayon = rayons_peints(piece, (64, 128), np.zeros(3), 0.1)
+        self.assertGreater(rayon[4:50].min(), 0.095)
+
     def test_braids_meet_at_the_bun(self) -> None:
         r = {"vers": [0, 0.75, -0.75], "nombre": 26, "brins": 60}
         t = np.linspace(-0.6, 0.6, 400)
