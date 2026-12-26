@@ -1640,3 +1640,7 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-siege-v2.jpg`. Li
 | Exil : silhouettes dans la salle vide, pas de lettre | jumeaux placés hors champ, lettre agrandie en main droite levée | banc `exil` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-palais-v2.jpg`. Ressource nouvelle : `assets/decor/recit/couronne.tscn`, maillages primitifs de Godot assemblés à la main pour ce jeu, sans source externe. Limites : la lettre reste peu lisible ; Ngono au sol est vue de dessus, pas de face ; le sabre d'Essomba apparaît au changement de plan ; pâleur d'Essomba sous la verrière non traitée ; retour en jeu caméra dans le dos non traité ; vu au banc seulement.
+
+## Contrôle automatique des visages sous le panneau (26/12)
+
+`DialogueLens.panel_drop(pose, visage)` rend de combien baisser la visée d'un insert pour que le menton de celui qui parle remonte au-dessus du panneau ; `insert_pose` l'appelle pour chaque insert de prise et écrit un avertissement « Visage sous le panneau : prise X insert Y baisser Z ». Procédure : lancer les robots 3D, chercher cette phrase dans leurs journaux, baisser de Z la hauteur du `point` de l'insert nommé, relancer. État au 26/12 : 40 cadres corrigés (chapitres 4, 7, 10, 12, 13, 14), 0 signalement au second passage sur les 14 robots des chapitres 4 à 14. Réserve du chapitre 11 levée au banc (« … Alma. », nuit). Limites : inserts de prise seulement ; pas de jugement sur les mèches, les profils ou les dos ; prologue et chapitres 1 à 3 non passés.

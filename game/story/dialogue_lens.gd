@@ -3,6 +3,13 @@ extends RefCounted
 ## Outils de caméra de [DialogueStaging], sans état : fondu entre deux plans, respiration, flou
 ## d'arrière-plan des plans serrés, plan d'insert sur un objet du lieu et rayon de visibilité.
 
+## Haut du panneau de dialogue en coordonnées d'écran (−1 en bas, 1 en haut), menton sous les
+## yeux en mètres, et distance au-delà de laquelle un plan n'est plus un plan de visage.
+const PANEL_TOP := -0.2
+const CHIN_BELOW_EYES := 0.13
+const PANEL_MARGIN := 0.06
+const FACE_SHOT_MAX := 5.0
+
 
 ## Pose entre [param a] et [param b] à l'avancement [param k] (0 à 1) : œil, visée et champ.
 static func blend(a: Dictionary, b: Dictionary, k: float) -> Dictionary:
@@ -39,6 +46,23 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 	camera.attributes = attrs
 
 
+## De combien de mètres baisser la visée de [param pose] pour que le menton du visage en
+## [param face] (hauteur des yeux) remonte au-dessus du panneau de dialogue ; 0 si la bouche est
+## déjà lisible. Un visage hors cadre ou lointain n'est pas un plan de visage : rien à signaler.
+static func panel_drop(pose: Dictionary, face: Vector3) -> float:
+	var eye: Vector3 = pose.oeil
+	var forward := ((pose.vise as Vector3) - eye).normalized()
+	var right := forward.cross(Vector3.UP).normalized()
+	var up := right.cross(forward)
+	var to_face := face - eye
+	var depth := to_face.dot(forward)
+	if depth < 0.2 or depth > FACE_SHOT_MAX: return 0.0
+	var half := depth * tan(deg_to_rad(float(pose.fov)) * 0.5)
+	if absf(to_face.dot(right)) > half * 1.6 or to_face.dot(up) < -half: return 0.0
+	var chin := (to_face.dot(up) - CHIN_BELOW_EYES) / half
+	return 0.0 if chin >= PANEL_TOP else (PANEL_TOP + PANEL_MARGIN - chin) * half * eye.distance_to(pose.vise) / depth
+
+
 ## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
 ## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
 static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
@@ -52,7 +76,10 @@ static func insert_pose(place: Place, settings: Dictionary, id: String, face: Ve
 		if not take is ScenePerformance: continue
 		var staged := take.get_node_or_null("Reperes/" + id) as Node3D
 		if staged != null:
-			if staged.has_meta("camera_insert"): return staged.get_meta("camera_insert")
+			if staged.has_meta("camera_insert"):
+				var drop := panel_drop(staged.get_meta("camera_insert"), face)
+				if drop > 0.0: push_warning("Visage sous le panneau : prise %s insert %s baisser %.2f" % [(take as ScenePerformance).id, id, drop])
+				return staged.get_meta("camera_insert")
 			return DialogueInsert.clear_pose(_object_focus(staged).centre, float(_object_focus(staged).hauteur), face,
 				(settings.get("plans", {}) as Dictionary).get("insert", {}),
 				func(a: Vector3, b: Vector3) -> Dictionary: return _insert_ray(place, staged, a, b))
