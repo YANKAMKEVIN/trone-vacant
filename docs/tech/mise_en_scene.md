@@ -67,6 +67,20 @@ Une réplique peut porter `"humeur"` (une clé de `humeurs`) et `"plan"` (`large
 scènes du prologue ont leurs humeurs posées à la main ; les autres scènes suivent la ponctuation
 en attendant.
 
+## Revue des chapitres 1 et 2 (26 décembre)
+
+- **Corps face à face** : le regard seul s'arrête à 55°. Les acteurs sont orientés vers le héros
+  (`orientation_deg`) et la première réplique porte `se_tourne` quand le héros peut arriver de
+  travers.
+- **`cadrage.depuis_heros`** : œil et visée comptés depuis les pieds du héros. À prendre pour tout
+  plan écrit d'une scène à déclencheur à rayon (le héros n'entre pas toujours au même point) ;
+  le plan suit aussi la région continue.
+- **`hors_champ`** (réplique ou choix) : on reste sur le héros qui écoute, quand l'image
+  contredirait le texte (Tchami « à terre » n'a pas de clip).
+- **`plans.gros_plan.penche_max_deg`** (8° [D]) : la tête baissée de la tristesse ne passe plus
+  sous le panneau.
+- **Destinataire** : le dernier qui a parlé au locuteur ([DialoguePartners]), et non le premier.
+
 ## Code
 
 - `core/story/dialogue_cut.gd` ([DialogueCut], pur) : humeur d'une réplique, plan et façon d'y

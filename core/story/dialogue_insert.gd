@@ -20,14 +20,17 @@ static func focus(props: Array, id: String) -> Dictionary:
 
 ## Plan fixe écrit dans la réplique ({"oeil": [x, y, z], "vise": [x, y, z], "fov_deg",
 ## "lumiere": plan serré dont on reprend la lumière latérale}), en mètres dans le lieu ; vide s'il manque l'œil ou la visée.
-static func fixed(framing: Variant, spec: Dictionary) -> Dictionary:
+## « depuis_heros » : l'œil et la visée se comptent depuis les pieds du héros ([param origin]), qui
+## n'entre pas toujours au même point d'un déclencheur à rayon.
+static func fixed(framing: Variant, spec: Dictionary, origin: Vector3 = Vector3.ZERO) -> Dictionary:
 	if not framing is Dictionary:
 		return {}
 	var eye: Array = (framing as Dictionary).get("oeil", [])
 	var aim: Array = (framing as Dictionary).get("vise", [])
 	if eye.size() != 3 or aim.size() != 3:
 		return {}
-	return {"oeil": Vector3(eye[0], eye[1], eye[2]), "vise": Vector3(aim[0], aim[1], aim[2]),
+	var from := origin if (framing as Dictionary).get("depuis_heros", false) else Vector3.ZERO
+	return {"oeil": from + Vector3(eye[0], eye[1], eye[2]), "vise": from + Vector3(aim[0], aim[1], aim[2]),
 		"fov": float((framing as Dictionary).get("fov_deg", spec.get("fov_deg", 34.0))),
 		"lumiere": str((framing as Dictionary).get("lumiere", ""))}
 

@@ -103,6 +103,8 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 			if str(step.get("plan", "")) == DialogueCut.INSERT and str(step.get("objet", "")).is_empty() \
 					and DialogueInsert.fixed(step.get("cadrage", {}), {}).is_empty():
 				problems.append("plan insert sans « objet » ni « cadrage »")
+			if step.has("hors_champ") and not step.hors_champ is bool:
+				problems.append("hors_champ attend vrai ou faux")
 		"choix":
 			var options: Variant = step["choix"]
 			if not options is Array or (options as Array).size() < MIN_CHOICES \
