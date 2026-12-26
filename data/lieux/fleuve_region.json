@@ -1395,11 +1395,11 @@
    "id": "pirogue_13",
    "type": "pirogue",
    "position": [
-    -100,
+    -94,
     0.06,
-    82
+    43.6
    ],
-   "yaw_deg": 150,
+   "yaw_deg": 90,
    "taille": [
     6.2,
     6.2,

@@ -40,10 +40,14 @@
     {"id": "glyphes", "position": [102, 112.4], "recit": "ch9_q_vannes_glyphes", "si": "ch9.etape=salines & !fleuve.vannes=reprises", "auto": true, "rayon": 3.0}
   ],
   "acteurs": [
+    {"id": "etonde_aveu", "personnage": "etonde", "corps": "etonde", "position": [65, 26.8], "orientation_deg": 128.7, "pendant": "ch9_09_aveu"},
+    {"id": "ndjock_aveu", "personnage": "ndjock", "corps": "ndjock", "position": [66.4, 31], "orientation_deg": 52.6, "pendant": "ch9_09_aveu"},
+    {"id": "pecheur_aveu", "personnage": "pecheur", "corps": "pecheur", "position": [61, 26.8], "orientation_deg": -128.7, "pendant": "ch9_09_aveu"},
+    {"id": "pecheur_assaut", "personnage": "pecheur", "corps": "pecheur", "position": [88, 14.4], "orientation_deg": 121.6, "pendant": "ch9_10_assaut"},
     {"id": "etonde_jour", "personnage": "etonde", "corps": "etonde", "position": [-5.0, 0.6], "orientation_deg": -140, "si": "ch9.etape=itondo | ch9.etape=soir | ch9.etape=nuit | ch9.etape=serment"},
     {"id": "villageois_a", "personnage": "villageois", "corps": "pecheur", "position": [3.4, 17.0], "orientation_deg": 190, "si": "ch9.etape=itondo"},
     {"id": "villageois_b", "personnage": "villageois", "corps": "pecheuse", "position": [-3.2, 16.8], "orientation_deg": 160, "si": "ch9.etape=itondo"},
-    {"id": "sahko", "personnage": "sahko", "corps": "marchand", "position": [-6.4, 2.6], "orientation_deg": -110, "si": "ch9.etape=soir"},
+    {"id": "sahko", "personnage": "sahko", "corps": "marchand", "position": [-6.4, 2.6], "orientation_deg": -110, "si": "ch9.etape=itondo | ch9.etape=soir"},
     {"id": "akwa_soir", "personnage": "akwa", "corps": "akwa", "position": [-6.6, 12.6], "orientation_deg": -140, "si": "ch9.etape=soir"},
     {"id": "pa_eboa_soir", "personnage": "pa_eboa", "corps": "pa_eboa", "position": [25.0, 18.6], "orientation_deg": 10, "si": "ch9.etape=soir"},
     {"id": "ekwalla_soir", "personnage": "ekwalla", "corps": "ekwalla", "position": [23.0, 18.6], "orientation_deg": 40, "si": "ch9.etape=soir"},
@@ -59,12 +63,12 @@
     {"id": "ekwalla_sel", "personnage": "ekwalla", "corps": "ekwalla", "position": [68.4, 27.4], "orientation_deg": 100, "si": "ch9.etape=aveu"},
     {"id": "ndjock", "personnage": "ndjock", "corps": "ndjock", "position": [84.6, 34.4], "orientation_deg": -140, "si": "ch9.etape=salines"},
     {"id": "ekwalla_vannes", "personnage": "ekwalla", "corps": "ekwalla", "position": [100.2, 38.6], "orientation_deg": -100, "si": "ch9.etape=salines"},
+    {"id": "modou_ile", "personnage": "modou", "corps": "modou", "position": [-105.2, 68.4], "orientation_deg": -140, "si": "ch9.etape=embuscade", "pendant": "ch9_08_embuscade"},
+    {"id": "garde_a", "personnage": "garde_lance", "corps": "garde_essomba", "position": [-106, 64], "orientation_deg": -160, "si": "ch9.etape=embuscade", "pendant": "ch9_08_embuscade"},
+    {"id": "garde_b", "personnage": "garde_lance", "corps": "garde_essomba", "position": [-109.8, 67.6], "orientation_deg": -120, "si": "ch9.etape=embuscade", "pendant": "ch9_08_embuscade"},
+    {"id": "modou_tour", "personnage": "modou", "corps": "modou", "position": [113.6, -37.6], "orientation_deg": 90, "si": "ch9.etape=tour", "pendant": "ch9_11_tour"},
     {"id": "yao_cour", "personnage": "yao", "corps": "yao", "position": [91.8, -42.6], "orientation_deg": 180, "si": "ch9.etape=peage"},
-    {"id": "yao_tour", "personnage": "yao", "corps": "yao", "position": [108.6, -42.2], "orientation_deg": 150, "si": "ch9.etape=tour"},
-    {"id": "etonde_aveu", "personnage": "etonde", "corps": "etonde", "position": [65, 26.8], "orientation_deg": 128.7, "pendant": "ch9_09_aveu"},
-    {"id": "ndjock_aveu", "personnage": "ndjock", "corps": "ndjock", "position": [66.4, 31], "orientation_deg": 52.6, "pendant": "ch9_09_aveu"},
-    {"id": "pecheur_aveu", "personnage": "pecheur", "corps": "pecheur", "position": [61, 26.8], "orientation_deg": -128.7, "pendant": "ch9_09_aveu"},
-    {"id": "pecheur_assaut", "personnage": "pecheur", "corps": "pecheur", "position": [88, 14.4], "orientation_deg": 121.6, "pendant": "ch9_10_assaut"}
+    {"id": "yao_tour", "personnage": "yao", "corps": "yao", "position": [108.6, -42.2], "orientation_deg": 150, "si": "ch9.etape=tour"}
   ],
   "en_marchant": [
     {"id": "fle_vue", "position": [16, 126], "rayon": 6, "dit": "tidiane", "texte": "Des coques de pirogues sur les toits. Ils dorment sous leurs bateaux."},

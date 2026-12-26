@@ -44,7 +44,7 @@ SOIR, NUIT, SERMENT = "ch9.etape=soir", "ch9.etape=nuit", "ch9.etape=serment"
 CROWD = {
     "etonde_jour": ("etonde", "etonde", [-5.0, 0.6], -140, "ch9.etape=itondo | ch9.etape=soir | ch9.etape=nuit | ch9.etape=serment"),
     "villageois_a": ("villageois", "pecheur", [3.4, 17.0], 190, "ch9.etape=itondo"), "villageois_b": ("villageois", "pecheuse", [-3.2, 16.8], 160, "ch9.etape=itondo"),
-    "sahko": ("sahko", "marchand", [-6.4, 2.6], -110, SOIR), "akwa_soir": ("akwa", "akwa", [-6.6, 12.6], -140, SOIR),
+    "sahko": ("sahko", "marchand", [-6.4, 2.6], -110, "ch9.etape=itondo | " + SOIR), "akwa_soir": ("akwa", "akwa", [-6.6, 12.6], -140, SOIR),
     "pa_eboa_soir": ("pa_eboa", "pa_eboa", [25.0, 18.6], 10, SOIR), "ekwalla_soir": ("ekwalla", "ekwalla", [23.0, 18.6], 40, SOIR),
     "pa_eboa_nuit": ("pa_eboa", "pa_eboa", [6.4, 12.6], 130, NUIT), "ekwalla_nuit": ("ekwalla", "ekwalla", [4.6, 8.4], 170, NUIT),
     "ekwalla_serment": ("ekwalla", "ekwalla", [23.4, -7.8], 0, SERMENT + " & !ch9.ekwalla_parle"),
@@ -52,6 +52,10 @@ CROWD = {
     "mere_akwa": ("mere_akwa", "pecheuse", [-68.2, -58.4], 130, "ch9.etape=iles"), "akwa_iles": ("akwa", "akwa", [-66.6, -59.6], 110, "ch9.etape=iles & combat.akwa"),
     "eboa_gue": ("pa_eboa", "pa_eboa", [-39.4, -90.4], 120, "ch9.etape=gue"), "ekwalla_ile": ("ekwalla", "ekwalla", [-98.6, 75.4], 100, "ch9.etape=embuscade"), "eboa_ile": ("pa_eboa", "pa_eboa", [-99.4, 76.4], 130, "ch9.etape=embuscade"),
     "ekwalla_sel": ("ekwalla", "ekwalla", [68.4, 27.4], 100, "ch9.etape=aveu"), "ndjock": ("ndjock", "ndjock", [84.6, 34.4], -140, "ch9.etape=salines"), "ekwalla_vannes": ("ekwalla", "ekwalla", [100.2, 38.6], -100, "ch9.etape=salines"),
+    # L'embuscade : Modou et ses deux gardes ont un corps pendant la scène ; ils cèdent la place à leurs doubles de combat.
+    "modou_ile": ("modou", "modou", [-105.2, 68.4], -140, "ch9.etape=embuscade", "ch9_08_embuscade"),
+    "garde_a": ("garde_lance", "garde_essomba", [-106, 64], -160, "ch9.etape=embuscade", "ch9_08_embuscade"), "garde_b": ("garde_lance", "garde_essomba", [-109.8, 67.6], -120, "ch9.etape=embuscade", "ch9_08_embuscade"),
+    "modou_tour": ("modou", "modou", [113.6, -37.6], 90, "ch9.etape=tour", "ch9_11_tour"),
     "yao_cour": ("yao", "yao", [91.8, -42.6], 180, "ch9.etape=peage"), "yao_tour": ("yao", "yao", [108.6, -42.2], 150, "ch9.etape=tour"),
 }
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)

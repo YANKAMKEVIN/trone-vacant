@@ -4,8 +4,14 @@
   "lieu": "tour_chaine",
   "etapes": [
     {
+      "evenement": "jeu_scene",
+      "id": "tour_face"
+    },
+    {
       "dit": "modou",
-      "texte": "Encore toi. Tu as appris à courir, depuis cette nuit."
+      "texte": "Encore toi. Tu as appris à courir, depuis cette nuit.",
+      "plan": "insert",
+      "objet": "modou"
     },
     {
       "evenement": "combat",
@@ -27,8 +33,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "tour_saut"
+    },
+    {
       "dit": "kame",
-      "texte": "(Modou recule jusqu'au bord, regarde Kamé, et saute. En bas, sa galère l'attend déjà.)"
+      "texte": "(Modou recule jusqu'au bord, regarde Kamé, et saute. En bas, sa galère l'attend déjà.)",
+      "plan": "insert",
+      "objet": "bord"
     },
     {
       "evenement": "acte",
@@ -42,11 +54,15 @@
     },
     {
       "dit": "yao",
-      "texte": "(Il pose la main sur le levier de la chaîne, et l'abaisse.) Je ne choisis pas. Pas encore. Passe, petit frère, avant que je change d'avis."
+      "texte": "(Il pose la main sur le levier de la chaîne, et l'abaisse.) Je ne choisis pas. Pas encore. Passe, petit frère, avant que je change d'avis.",
+      "plan": "insert",
+      "objet": "yao"
     },
     {
       "dit": "kame",
-      "texte": "(Il ne sait pas s'il doit le remercier. Yao est déjà rentré.)"
+      "texte": "(Il ne sait pas s'il doit le remercier. Yao est déjà rentré.)",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "cinematique": false

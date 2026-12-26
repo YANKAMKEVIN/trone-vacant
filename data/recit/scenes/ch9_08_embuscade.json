@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "embuscade_lame"
+    },
+    {
       "dit": "kame",
-      "texte": "(Des torches sur l'eau noire. Avant qu'il ait fini de se lever, une lame est déjà sur lui.)"
+      "texte": "(Des torches sur l'eau noire. Avant qu'il ait fini de se lever, une lame est déjà sur lui.)",
+      "plan": "insert",
+      "objet": "lame"
     },
     {
       "dit": "modou",
-      "texte": "On ne laisse jamais l'autre frapper le premier, prince."
+      "texte": "On ne laisse jamais l'autre frapper le premier, prince.",
+      "plan": "insert",
+      "objet": "modou"
     },
     {
       "cinematique": false
@@ -30,16 +38,34 @@
       "cinematique": true
     },
     {
-      "dit": "pa_eboa",
-      "texte": "(Il pousse la pirogue dans le courant, et reste sur la berge, la perche à la main.)"
+      "evenement": "jeu_scene",
+      "id": "rive_pousse"
     },
     {
       "dit": "pa_eboa",
-      "texte": "Ekwalla, rame. Ne te retourne pas."
+      "texte": "(Il pousse la pirogue dans le courant, et reste sur la berge, la perche à la main.)",
+      "plan": "insert",
+      "objet": "rive"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "rive_ordre"
+    },
+    {
+      "dit": "pa_eboa",
+      "texte": "Ekwalla, rame. Ne te retourne pas.",
+      "plan": "insert",
+      "objet": "pa_eboa"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "rive_perche"
     },
     {
       "dit": "kame",
-      "texte": "(Ekwalla rame. Derrière eux, la perche tombe dans l'eau.)"
+      "texte": "(Ekwalla rame. Derrière eux, la perche tombe dans l'eau.)",
+      "plan": "insert",
+      "objet": "perche"
     },
     {
       "cinematique": false
@@ -55,7 +81,9 @@
     },
     {
       "dit": "ekwalla",
-      "texte": "(Il rame sans s'arrêter.) Tous les quatre. Il vous a tous ramenés. Il aurait été fier."
+      "texte": "(Il rame sans s'arrêter.) Tous les quatre. Il vous a tous ramenés. Il aurait été fier.",
+      "plan": "insert",
+      "objet": "ekwalla"
     },
     {
       "evenement": "acte",

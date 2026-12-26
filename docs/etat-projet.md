@@ -87,6 +87,8 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitre 5, conseil et serment (26/12)** : plan de situation puis un cadre écrit par réplique, corps et regards tournés vers l'interlocuteur, Tidiane placé hors des champs, carton de nuit opaque et réveil de nuit après le rêve. Tests, robots 3D et 2D verts. Le réveil de nuit reste à voir dans un film continu.
 
+**Chapitre 9, premier tour (26/12)** : Modou a un corps à l'embuscade et sur la tour (il saute dans le fleuve), le sacrifice de Pa Eboa se joue sur la berge devant une pirogue à flot, le festin d'Itôndo cadre Étondè, le villageois et Sahko. Détail et limites dans `docs/tech/qa-campagne-3d.md`.
+
 Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12

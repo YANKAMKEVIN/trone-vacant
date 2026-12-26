@@ -23,7 +23,7 @@ def placed(high, vannes):
     out += [on("etal_0", "etal_poisson", -25, 13.6, 3.4, 40), on("etal_1", "etal_poisson", -19.4, 12.4, 3.4, -10), on("sechoir_0", "sechoir_filets", -16.8, 21.6, 4.4, 60), on("sechoir_1", "sechoir_filets", 26.4, -14, 4.4, -25),
             on("jarres_0", "jarres_fleuve", -26, -9.6, 2.6, 70), on("jarres_1", "jarres_fleuve", 28.6, 17.6, 2.6, -120), on("jarres_2", "jarres_fleuve", 4.4, -22.4, 2.6, 160)]
     out += [on("porte_sud", "porte_fleuve", 0, 46, 7.6, 0, 1.4), on("porte_est", "porte_fleuve", 49, 22, 7.6, 70, 1.3), on("porte_ouest", "porte_fleuve", -47, 2.2, 7.6, 90, 1.1)]
-    for i, (x, z, yaw) in enumerate([(5.4, 36, 80), (31.5, 21.8, 40), (17, 20.8, -30), (-13, -1.4, 20), (12, -15.6, 100), (-31, 11, 75), (29, -2.6, 160), (4.6, -31, 95), (-36, 7.6, 20), (44, 14, 60), (96, -8, 85), (82.6, -12, 100), (-58, -60, 30), (-100, 82, 150), (-24, -104, 60)]):
+    for i, (x, z, yaw) in enumerate([(5.4, 36, 80), (31.5, 21.8, 40), (17, 20.8, -30), (-13, -1.4, 20), (12, -15.6, 100), (-31, 11, 75), (29, -2.6, 160), (4.6, -31, 95), (-36, 7.6, 20), (44, 14, 60), (96, -8, 85), (82.6, -12, 100), (-58, -60, 30), (-94, 43.6, 90), (-24, -104, 60)]):
         out.append(piece(f"pirogue_{i}", "pirogue", x, z, 6.2, yaw, .06, absolu=True))
     # Mangrove, îles, île aux Palétuviers.
     out += [on("royale", "pirogue_royale", -70, 40, 13.0, 24, .55)]
