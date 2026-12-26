@@ -125,6 +125,10 @@ Les grosses boucles sculptées dans le corps (pâte à modeler, reflets roses et
 Une coque fermée à petites touffes, sombre et mate, prend leur place (nœud « Coiffure »), calculée sans
 génération. Lisière, relief et peinture autour de l'oreille : `data/personnages/boucles.json` [D].
 L'outil part toujours du GLB et du masque d'avant (`--source`, `--masque`). Test : `test_boucles.py`.
+Un crâne grossier (`crane_finesse`) ferme la tête du corps sous la coque, et le corps reste le dernier
+maillage du modèle : sa hauteur se mesure encore (1,33 m, 1,35 m avec les cheveux). Puis, toujours,
+l'allègement qui tient le budget des lieux au niveau bas (26 460 → 17 990 triangles, coutures, normales et
+UV gardées) : `node tools/assets/simplifie_permissif.mjs kame.glb kame.glb --parts=kame:0.62,coiffure:0.8 0.008`.
 
 ## Reste à faire
 

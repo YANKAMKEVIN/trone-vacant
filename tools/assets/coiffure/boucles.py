@@ -6,6 +6,7 @@ Une coque fermée à petites touffes serrées, sombre et mate, prend leur place 
 les grosses boucles sont retirées dessous et la peinture de cheveux qui reste au bord est assombrie.
 
 Usage : python3 tools/assets/coiffure/boucles.py <id> --source GLB_AVANT --masque MASQUE_AVANT
+puis l'allègement : node tools/assets/simplifie_permissif.mjs GLB GLB --parts=<maillage>:<part>,… (docs/tech/coiffure.md)
 (réglages : data/personnages/boucles.json)"""
 from __future__ import annotations
 
@@ -57,8 +58,21 @@ def souder(piece: dict) -> dict:
     return {**{c: piece[c][plat[premier]] for c in CLES[:4]}, "tri": local.reshape(-1, 3)}
 
 
-def coque(corps: dict, r: dict) -> tuple[dict, np.ndarray, np.ndarray]:
-    """(coque de cheveux, centre, part de cheveux de chaque sommet du corps autour de la tête)."""
+def crane(corps: dict, r: dict, d: np.ndarray, lisse: np.ndarray, sommets: np.ndarray) -> dict:
+    """Crâne grossier, caché sous la coque : la tête du corps reste fermée et garde sa hauteur."""
+    centre = np.array(r["centre"])
+    dirs, tri = geodesique(int(r["crane_finesse"]))
+    tri = tri[(lisiere(dirs, r)[tri] > 0.3).all(1)]
+    utile, local = np.unique(tri, return_inverse=True)
+    dirs = dirs[utile]
+    pos = centre + dirs * (lisse[nearest(dirs, d)] - float(r["rentre_m"]))[:, None]
+    vus = np.flatnonzero(sommets > 0)
+    return {"pos": pos, "nrm": dirs, "uv": np.repeat(corps["uv"][[sommets.argmax()]], len(pos), 0),
+            "w": corps["w"][vus][nearest(pos, corps["pos"][vus])], "tri": local.reshape(-1, 3)}
+
+
+def coque(corps: dict, r: dict) -> tuple[dict, np.ndarray, np.ndarray, dict]:
+    """(coque de cheveux, centre, part de cheveux de chaque sommet du corps autour de la tête, crâne caché)."""
     centre = np.array(r["centre"])
     tete = (corps["pos"][:, 1] > r["bas_y"]) & (np.linalg.norm(corps["pos"] - centre, axis=1) < r["portee_m"])
     pris = tete[corps["tri"]].all(1)
@@ -86,7 +100,7 @@ def coque(corps: dict, r: dict) -> tuple[dict, np.ndarray, np.ndarray]:
     sommets = np.full(len(corps["pos"]), -1.0)
     sommets[vus] = lisiere(unit(corps["pos"][vus] - centre), r)
     return ({"pos": pos[plat], "nrm": nrm[plat], "uv": uv, "w": w[plat],
-             "tri": np.arange(len(plat)).reshape(-1, 3)}, centre, sommets)
+             "tri": np.arange(len(plat)).reshape(-1, 3)}, centre, sommets, crane(corps, r, d, lisse, sommets))
 
 
 def main() -> int:
@@ -104,7 +118,7 @@ def main() -> int:
     corps = lire_corps(gltf, blob, noeud)
     masque = Image.open(args.masque).convert("RGB")
     m = masque.size[0]
-    piece, centre, sommets = coque(corps, r)
+    piece, centre, sommets, dessous = coque(corps, r)
     # Grosses boucles : retirées sous la coque, rentrées dans le crâne à son bord.
     corps["tri"] = corps["tri"][~(sommets[corps["tri"]] > r["retire"]).all(1)]
     vers = corps["pos"] - centre
@@ -142,6 +156,8 @@ def main() -> int:
     part = flou(part, 1)[..., None]
     fonce = texture.hex_rgb(r.get("peinture", r["couleur"])) * np.clip(0.8 + 0.4 * (clair / np.maximum(flou(clair, 8), 0.05) - 1), 0.6, float(r.get("clair_max", 1.2)))[..., None]
     image = image * (1 - part) + fonce * part
+    corps["tri"] = np.concatenate([corps["tri"], dessous["tri"] + len(corps["pos"])])
+    corps.update({c: np.concatenate([corps[c], dessous[c]]) for c in CLES[:4]})
     out = bytearray(blob)
     buf = io.BytesIO()
     Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8)).save(buf, "JPEG", quality=88)
@@ -154,6 +170,10 @@ def main() -> int:
                           "extras": {"coiffure_hd": "boucles"}})
     parent = next((n for n in gltf["nodes"] if hd.body_index(gltf) in n.get("children", [])), None)
     (parent["children"] if parent else gltf["scenes"][0]["nodes"]).append(len(gltf["nodes"]) - 1)
+    # Les cheveux prennent la place du corps, qui passe après : Godot range les maillages dans l'ordre des
+    # nœuds, et le dernier du modèle reste le corps entier, celui qu'on mesure.
+    i = gltf["nodes"].index(noeud)
+    gltf["nodes"][i], gltf["nodes"][-1] = gltf["nodes"][-1], noeud
     gltf, propre = hd.compact(gltf, bytes(out))
     dossier = ROOT / "assets/personnages" / args.id
     write_glb(str(dossier / f"{args.id}.glb"), gltf, propre)
