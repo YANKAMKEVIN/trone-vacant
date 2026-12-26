@@ -2,18 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0r8w27j7u8ei"
-path.s3tc="res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.s3tc.ctex"
-path.etc2="res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.etc2.ctex"
+uid="uid://l0jv3qv0awue"
+path.s3tc="res://.godot/imported/etonde_0.jpg-1ea435ecf6d75e26dec7e475af14c6b4.s3tc.ctex"
+path.etc2="res://.godot/imported/etonde_0.jpg-1ea435ecf6d75e26dec7e475af14c6b4.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "b1dd3d4701aa0ac96ac6fda55797f223"
+}
 
 [deps]
 
-source_file="res://assets/personnages/variantes/etonde.jpg"
-dest_files=["res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.s3tc.ctex", "res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.etc2.ctex"]
+source_file="res://assets/personnages/etonde/etonde_0.jpg"
+dest_files=["res://.godot/imported/etonde_0.jpg-1ea435ecf6d75e26dec7e475af14c6b4.s3tc.ctex", "res://.godot/imported/etonde_0.jpg-1ea435ecf6d75e26dec7e475af14c6b4.etc2.ctex"]
 
 [params]
 

@@ -134,7 +134,7 @@
     "sauniere": {"masque": "res://assets/personnages/fatou/fatou_peau.png", "mesuree": "905532", "correction": 0.6, "cible": "cacao"},
     "ekwalla": {"masque": "res://assets/personnages/tchami/tchami_peau.png", "mesuree": "57352d", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/tchami/tchami_visage_peau.png"},
     "pa_eboa": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "ebene", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
-    "etonde": {"masque": "res://assets/personnages/ramata/ramata_peau.png", "mesuree": "56382a", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"},
+    "etonde": {"masque": "res://assets/personnages/etonde/etonde_peau.png", "mesuree": "6d4433", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/etonde/etonde_visage_peau.png"},
     "akwa": {"masque": "res://assets/personnages/ela/ela_peau.png", "mesuree": "49322a", "correction": 0.9, "cible": "acajou", "masque_visage": "res://assets/personnages/ela/ela_visage_peau.png"},
     "ndjock": {"masque": "res://assets/personnages/frere_tamo/frere_tamo_peau.png", "mesuree": "35221c", "correction": 0.9, "cible": "ebene"},
     "eyenga": {"masque": "res://assets/personnages/seydou/seydou_peau.png", "mesuree": "925235", "correction": 0.6, "cible": "ebene"},

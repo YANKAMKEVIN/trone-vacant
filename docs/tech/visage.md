@@ -131,3 +131,13 @@ capture par Kevin (23/12), puis étendu à 27 corps (leurs variantes de tenue en
 **Défauts trouvés au passage** : points du crâne accrochés à un bras (`tools/assets/tete_au_bras.py`, bonnet du berger) ; teinte de
 tenue qui débordait sur cheveux, barbe et lèvres (`tools/assets/tenue_tete.py`, à passer après `tenue.py`).
 Limite : la silhouette ne bouge pas (pas de mâchoire qui descend de profil).
+
+## Corps repris sans génération (26 décembre 2026)
+
+**Mère Étondè** (`tools/assets/corps_etonde.py`, réglages [D] `data/personnages/corps_etonde.json`) : elle
+empruntait le corps armé de Ramata, comme Yandé, et l'or de la tenue débordait sur sa peau (bras chromés).
+Elle a son fichier, `assets/personnages/etonde/etonde.glb`, tiré de celui d'Ahou : chaque texel connaît sa
+place en 3D, donc l'étoffe bleue, les vagues blanches, la ceinture et les bracelets se posent en mètres ;
+le masque de peau couvre bras, cou et pieds ; le visage est retouché (`retouche_visage.py`), le foulard
+repeint, deux colliers de corail et de cauris sont modelés sur le corps. Le visage reste celui d'Ahou.
+Contrôle : `tools/assets/test_corps_etonde.py`.
