@@ -31,6 +31,10 @@ static func state_for(witness: Dictionary) -> GameState:
 	state.flags = (witness.drapeaux as Dictionary).duplicate()
 	if witness.has("equipe"):
 		state.party = PartyState.from_dict(witness.equipe)
+	# Le carton de chapitre est tenu pour vu : sinon il couvre la scène pendant la capture.
+	var card := ChapterCards.due(state.flags)
+	if not card.is_empty():
+		state.flags[ChapterCards.FLAG] = card
 	return state
 
 
@@ -49,7 +53,7 @@ static func arrive(tree: SceneTree, story: Node, on_title: Callable = Callable()
 			if story.title.is_showing():
 				break
 			continue
-		if story.panel.visible:
+		if story.panel.visible and story.motion == null:
 			break
 		if not seen and on_title.is_valid() and DialogueCut.clears_title(story.runner.scene.id):
 			RenderingServer.render_loop_enabled = true
@@ -86,7 +90,7 @@ static func _wait(tree: SceneTree, story: Node) -> String:
 		if in_combat(story):
 			return "combat"
 		var panel: Control = story.panel
-		if not panel.visible:
+		if story.motion != null or not panel.visible:
 			held = 0.0
 			continue
 		if not story.choices.visible and not panel.is_waiting():

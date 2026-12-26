@@ -41,6 +41,13 @@ func test_no_witness_can_start_a_fight() -> void:
 		assert_gt(lines, int(witness.get("depuis", 0)), "%s : des répliques" % Witnesses.label_of(witness))
 
 
+## Quatre planches montraient le carton du chapitre à la place de la scène.
+func test_no_witness_has_a_chapter_card_to_play_over_it() -> void:
+	for witness: Dictionary in Witnesses.load_all():
+		assert_eq(ChapterCards.due(Witnesses.state_for(witness).flags), "",
+			"%s : carton de chapitre tenu pour vu" % Witnesses.label_of(witness))
+
+
 func test_chapters_one_and_two_key_scenes_have_a_witness() -> void:
 	var scenes := Witnesses.load_all().map(func(w: Dictionary) -> String: return str(w.scene))
 	for id: String in ["ch1_01_porte", "ch1_02_foyer", "ch1_03_lance", "ch1_04_aveu", "ch1_05_cercle",
