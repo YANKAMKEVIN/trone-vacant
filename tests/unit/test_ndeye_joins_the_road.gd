@@ -21,6 +21,7 @@ func test_ndeye_joins_when_she_leaves_the_sanctuary_with_sika() -> void:
 func test_a_save_made_before_the_fix_gets_her_back_at_the_next_chapter() -> void:
 	assert_eq(_joins("ch6_01_reve"), 0, "rattrapage à l'ouverture du chapitre 6")
 	assert_eq(_joins("ch8_01_lisiere"), 0, "rattrapage à l'ouverture du chapitre 8")
+	assert_eq(_joins("ch10_01_sentier"), 0, "rattrapage à l'ouverture du chapitre 10")
 
 
 func test_joining_twice_changes_nothing() -> void:

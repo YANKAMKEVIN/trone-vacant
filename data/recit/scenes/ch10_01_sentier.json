@@ -4,6 +4,11 @@
   "lieu": "sentier_falaises",
   "etapes": [
     {
+      "evenement": "rejoint",
+      "combattant": "ndeye",
+      "niveau_relatif": 0
+    },
+    {
       "cinematique": true
     },
     {
