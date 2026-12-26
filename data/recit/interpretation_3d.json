@@ -28949,6 +28949,1337 @@
           "champ": 36
         }
       ]
+    },
+    "clairiere_entree": {
+      "actif": false,
+      "lieux": {
+        "foret_region": {
+          "actif": true
+        }
+      },
+      "duree": 4.4,
+      "appoint": 1.1,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              52.6,
+              -110.2
+            ],
+            "yaw": -117.9,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              52.6,
+              -110.2
+            ],
+            "yaw": -117.9,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "bakary"
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              52.6,
+              -110.2
+            ],
+            "yaw": -117.9,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "bakary"
+          }
+        ]
+      },
+      "acteurs": {
+        "bakary": [
+          {
+            "temps": 0,
+            "position": [
+              54.6,
+              -102.4
+            ],
+            "yaw": -13.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "zoa"
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "ordre",
+            "souffle": 0.2,
+            "regard": "zoa"
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "ordre",
+            "souffle": 0.2,
+            "regard": "zoa"
+          }
+        ],
+        "clairiere_homme_a": [
+          {
+            "temps": 0,
+            "position": [
+              53.4,
+              -101.4
+            ],
+            "yaw": -2.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.5,
+            "position": [
+              53.4,
+              -101.4
+            ],
+            "yaw": -2.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              53.6,
+              -106.8
+            ],
+            "yaw": -35.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              53.6,
+              -106.8
+            ],
+            "yaw": -35.1,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "clairiere_homme_b": [
+          {
+            "temps": 0,
+            "position": [
+              55.8,
+              -101.0
+            ],
+            "yaw": 8.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              55.8,
+              -101.0
+            ],
+            "yaw": 8.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              55.1,
+              -106.0
+            ],
+            "yaw": -20.4,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              55.1,
+              -106.0
+            ],
+            "yaw": -20.4,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "zoa": [
+          {
+            "temps": 0,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "vaincu",
+            "souffle": 0.2,
+            "regard": "bakary"
+          }
+        ]
+      },
+      "poses": {
+        "vaincu": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ]
+        },
+        "tenu": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            -14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            16,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "tenu_bas": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            22,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            16,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "saisit_g": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -18
+          ],
+          "LeftForeArm": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "saisit_d": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            18
+          ],
+          "RightForeArm": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "ordre": {
+          "RightArm": [
+            -58,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ]
+        },
+        "droit": {
+          "Spine": [
+            -2,
+            0,
+            0
+          ],
+          "Head": [
+            -2,
+            0,
+            0
+          ]
+        }
+      },
+      "vitesses_marche": {
+        "bakary": 1.7,
+        "clairiere_homme_a": 1.9,
+        "clairiere_homme_b": 1.9
+      },
+      "inserts": {
+        "bakary": {
+          "point": [
+            56.0,
+            1.56,
+            -108.4
+          ],
+          "de": [
+            57.98,
+            1.55,
+            -110.01
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 4.4,
+          "de": [
+            59.6,
+            2.0,
+            -105.6
+          ],
+          "regard": [
+            56.7,
+            1.1,
+            -110.3
+          ],
+          "champ": 50
+        }
+      ]
+    },
+    "clairiere_chaines": {
+      "actif": false,
+      "lieux": {
+        "foret_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.0,
+      "appoint": 1.1,
+      "restaure_avant": [
+        "clairiere_entree"
+      ],
+      "acteurs": {
+        "bakary": [
+          {
+            "temps": 0,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "ordre",
+            "souffle": 0.2,
+            "regard": "zoa"
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "droit",
+            "souffle": 0.2,
+            "regard": "zoa"
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "droit",
+            "souffle": 0.2,
+            "regard": "zoa"
+          }
+        ],
+        "clairiere_homme_a": [
+          {
+            "temps": 0,
+            "position": [
+              53.6,
+              -106.8
+            ],
+            "yaw": -35.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              58.05,
+              -112.17
+            ],
+            "yaw": 87.7,
+            "pose": "saisit_d",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              58.05,
+              -112.17
+            ],
+            "yaw": 87.7,
+            "pose": "saisit_d",
+            "souffle": 0.2,
+            "contact": 1
+          }
+        ],
+        "clairiere_homme_b": [
+          {
+            "temps": 0,
+            "position": [
+              55.1,
+              -106.0
+            ],
+            "yaw": -20.4,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              56.89,
+              -112.6
+            ],
+            "yaw": -128.1,
+            "pose": "saisit_g",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              56.89,
+              -112.6
+            ],
+            "yaw": -128.1,
+            "pose": "saisit_g",
+            "souffle": 0.2,
+            "contact": 1
+          }
+        ],
+        "zoa": [
+          {
+            "temps": 0,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "vaincu",
+            "souffle": 0.2,
+            "regard": "bakary"
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "tenu",
+            "souffle": 0.2,
+            "regard": "bakary"
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "tenu",
+            "souffle": 0.2,
+            "regard": "bakary"
+          }
+        ]
+      },
+      "contacts": {
+        "clairiere_homme_a": {
+          "Right": {
+            "acteur": "zoa",
+            "os": "LeftArm"
+          }
+        },
+        "clairiere_homme_b": {
+          "Left": {
+            "acteur": "zoa",
+            "os": "RightArm"
+          }
+        }
+      },
+      "poses": {
+        "vaincu": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ]
+        },
+        "tenu": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            -14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            16,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "tenu_bas": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            22,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            16,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "saisit_g": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -18
+          ],
+          "LeftForeArm": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "saisit_d": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            18
+          ],
+          "RightForeArm": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "ordre": {
+          "RightArm": [
+            -58,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ]
+        },
+        "droit": {
+          "Spine": [
+            -2,
+            0,
+            0
+          ],
+          "Head": [
+            -2,
+            0,
+            0
+          ]
+        }
+      },
+      "pieds_au_sol": {
+        "zoa": true
+      },
+      "vitesses_marche": {
+        "clairiere_homme_a": 2.0,
+        "clairiere_homme_b": 2.0
+      },
+      "inserts": {
+        "zoa": {
+          "point": [
+            57.4,
+            0.95,
+            -112.2
+          ],
+          "de": [
+            56.97,
+            1.0,
+            -109.59
+          ],
+          "champ": 40
+        },
+        "bakary": {
+          "point": [
+            56.0,
+            1.56,
+            -108.4
+          ],
+          "de": [
+            57.98,
+            1.3,
+            -110.01
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.0,
+          "de": [
+            58.41,
+            1.3,
+            -107.99
+          ],
+          "regard": [
+            57.4,
+            0.9,
+            -112.2
+          ],
+          "champ": 44
+        }
+      ]
+    },
+    "clairiere_regard": {
+      "actif": false,
+      "lieux": {
+        "foret_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.8,
+      "appoint": 1.1,
+      "restaure_avant": [
+        "clairiere_chaines"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              52.6,
+              -110.2
+            ],
+            "yaw": -117.9,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "bakary"
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              52.6,
+              -110.2
+            ],
+            "yaw": -117.9,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "bakary"
+          }
+        ]
+      },
+      "acteurs": {
+        "bakary": [
+          {
+            "temps": 0,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": -20.2,
+            "pose": "droit",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": 62.1,
+            "pose": "droit",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              56.0,
+              -108.4
+            ],
+            "yaw": 62.1,
+            "pose": "droit",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ],
+        "zoa": [
+          {
+            "temps": 0,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "tenu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "tenu_bas",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              57.4,
+              -112.2
+            ],
+            "yaw": 159.8,
+            "pose": "tenu_bas",
+            "souffle": 0.2
+          }
+        ],
+        "clairiere_homme_a": [
+          {
+            "temps": 0,
+            "position": [
+              58.05,
+              -112.17
+            ],
+            "yaw": 87.7,
+            "pose": "saisit_d",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              58.05,
+              -112.17
+            ],
+            "yaw": 87.7,
+            "pose": "saisit_d",
+            "souffle": 0.2,
+            "contact": 1
+          }
+        ],
+        "clairiere_homme_b": [
+          {
+            "temps": 0,
+            "position": [
+              56.89,
+              -112.6
+            ],
+            "yaw": -128.1,
+            "pose": "saisit_g",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              56.89,
+              -112.6
+            ],
+            "yaw": -128.1,
+            "pose": "saisit_g",
+            "souffle": 0.2,
+            "contact": 1
+          }
+        ]
+      },
+      "contacts": {
+        "clairiere_homme_a": {
+          "Right": {
+            "acteur": "zoa",
+            "os": "LeftArm"
+          }
+        },
+        "clairiere_homme_b": {
+          "Left": {
+            "acteur": "zoa",
+            "os": "RightArm"
+          }
+        }
+      },
+      "poses": {
+        "vaincu": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ]
+        },
+        "tenu": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            -14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            16,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "tenu_bas": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            22,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            16,
+            0,
+            -12
+          ],
+          "RightArm": [
+            16,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "saisit_g": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -18
+          ],
+          "LeftForeArm": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "saisit_d": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            18
+          ],
+          "RightForeArm": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "ordre": {
+          "RightArm": [
+            -58,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ]
+        },
+        "droit": {
+          "Spine": [
+            -2,
+            0,
+            0
+          ],
+          "Head": [
+            -2,
+            0,
+            0
+          ]
+        }
+      },
+      "pieds_au_sol": {
+        "zoa": true
+      },
+      "inserts": {
+        "bakary": {
+          "point": [
+            56.0,
+            1.58,
+            -108.4
+          ],
+          "de": [
+            52.83,
+            1.52,
+            -109.57
+          ],
+          "champ": 30
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.0,
+          "de": [
+            52.83,
+            1.52,
+            -109.57
+          ],
+          "regard": [
+            56.0,
+            1.58,
+            -108.4
+          ],
+          "champ": 30
+        },
+        {
+          "duree": 1.8,
+          "de": [
+            55.7,
+            1.5,
+            -109.12
+          ],
+          "regard": [
+            52.6,
+            1.5,
+            -110.2
+          ],
+          "champ": 28
+        }
+      ]
     }
   },
   "distribution": {

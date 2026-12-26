@@ -66,6 +66,8 @@
     {"id": "serment_ancien", "personnage": "ancien", "corps": "ancien_ekok", "position": [-2.4, 5.4], "orientation_deg": 130, "si": "ch8.etape=serment"},
     {"id": "bois_zoa", "personnage": "zoa", "corps": "capitaine_essomba", "position": [-55.6, -110.6], "orientation_deg": -101, "si": "ch8.etape=montee & ch8.choix=bois"},
     {"id": "bois_bakary", "personnage": "bakary", "corps": "bakary", "position": [-54.2, -106.6], "orientation_deg": -52, "si": "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu"},
+    {"id": "clairiere_homme_a", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [53.4, -101.4], "orientation_deg": 170, "si": "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu"},
+    {"id": "clairiere_homme_b", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [55.8, -101.0], "orientation_deg": 170, "si": "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu"},
     {"id": "bois_homme_a", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [-57.6, -99.6], "orientation_deg": 170, "si": "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu"},
     {"id": "bois_homme_b", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [-55.4, -99.2], "orientation_deg": 170, "si": "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu"},
     {"id": "clairiere_zoa", "personnage": "zoa", "corps": "capitaine_essomba", "position": [57.4, -112.2], "orientation_deg": 101, "si": "ch8.etape=montee & ch8.choix=paix"},

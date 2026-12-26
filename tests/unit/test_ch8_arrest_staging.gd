@@ -56,6 +56,14 @@ func test_kassoum_is_the_one_on_screen_when_he_shouts() -> void:
 	assert_gt(float(take.appoint), 1.0, "son visage reçoit une lumière d'appoint")
 
 
+func test_the_peace_branch_gets_the_same_arrest() -> void:
+	assert_eq(_before("ch8_11_zoa_clairiere", "(Bakary entre"), "clairiere_entree")
+	assert_eq(_before("ch8_11_zoa_clairiere", "Le général Essomba saura que tu as laissé"), "clairiere_chaines")
+	assert_eq(_before("ch8_11_zoa_clairiere", "(Il regarde Sika"), "clairiere_regard")
+	var take: Dictionary = DataFile.load_dict(TAKES).scenes.clairiere_chaines
+	assert_eq(str(take.contacts.clairiere_homme_a.values()[0].acteur), "zoa")
+
+
 func test_two_soldiers_of_the_same_role_answer_to_their_own_id() -> void:
 	var source := FileAccess.get_file_as_string("res://game/story/staging_cast.gd")
 	assert_string_contains(source, 'str(m.get("id", ""))')
