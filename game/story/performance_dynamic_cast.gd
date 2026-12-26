@@ -16,6 +16,15 @@ static func resolve(spec: Dictionary, flags: Dictionary) -> void:
 			table.erase(key)
 			var who := named(key, flags)
 			if not who.is_empty(): table[who] = value
+	# Une main posée sur cet acteur le suit sous son vrai nom ; sans lui, le contact tombe.
+	for section: String in ["contacts", "contacts_heros"]:
+		if not spec.get(section) is Dictionary: continue
+		for hands: Dictionary in (spec[section] as Dictionary).values():
+			for side: String in hands.keys():
+				var target := str((hands[side] as Dictionary).get("acteur", ""))
+				if not target.begins_with("@"): continue
+				if named(target, flags).is_empty(): hands.erase(side)
+				else: hands[side]["acteur"] = named(target, flags)
 
 
 static func named(key: String, flags: Dictionary) -> String:

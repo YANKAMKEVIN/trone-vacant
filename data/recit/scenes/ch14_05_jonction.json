@@ -24,13 +24,17 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "jonction_fleches"
+      "id": "jonction_interpose"
     },
     {
       "dit": "sika",
       "texte": "(Une volée de flèches. {nom:fin.etre_cher} se jette entre elle et Kamé.) Non… Non !",
       "plan": "insert",
-      "objet": "chute"
+      "objet": "interpose"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "jonction_fleches"
     },
     {
       "dit": "kame",
@@ -53,13 +57,17 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "jonction_fleches"
+      "id": "jonction_interpose"
     },
     {
       "dit": "sika",
       "texte": "(Une volée de flèches. {nom:fin.etre_cher_blesse} se jette entre elle et Kamé, et tombe.)",
       "plan": "insert",
-      "objet": "chute"
+      "objet": "interpose"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "jonction_fleches"
     },
     {
       "dit": "kame",

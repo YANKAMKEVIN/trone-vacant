@@ -1613,3 +1613,16 @@ Limites : les chutes restent une pose à genoux repliée ; pas de couronne ni de
 | Fil noué poignets à 40 cm | `camp_fil` : jumeaux à 0,8 m, cadre `mains` resserré | banc `serment` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch13-v2.jpg`. Limites : le nœud lui-même n'est pas animé (pas de fil visible) ; la feuille se déplie toujours sans geste de doigts ; chambre scellée non reprise dans ce lot (clé, arme, lueur, table) ; le changement de moment recharge le lieu (fondu de lieu entre l'aveu et le serment).
+
+## Chapitre 14, le siège, bloquants de la relecture artistique (26/12)
+
+| Bloquant | Correction | Preuve |
+|---|---|---|
+| Mort de l'être cher illisible | `jonction_interpose` (course, bras écartés devant Alma) puis `jonction_fleches` (impact, clip `chute` tenu, Kamé et Alma à genoux, main de Kamé posée sur le corps) | banc `jmort` (Nafi) |
+| Blessé relevé en 0,6 s, de dos, sans contact | `jonction_releve` 5 s, main d'Alma sur le torse, lueur au sol, passage par un genou, de face | banc `jblesse` (Tidiane) |
+| Bakary « lève son bouclier » main vide | accessoire `bouclier` en main gauche | banc `plaine` |
+| Étondè, avant-bras devant le visage, chute verticale | bras levé sur le côté, chute étendue ralentie, cadre large | banc `porte` |
+| Lance qui pivote seule et réapparaît plus loin | Kamé s'avance jusqu'à la lance avant le geste | banc `conseil` |
+| Peaux vertes sous la lueur | points de lueur de `plaine_main` abaissés à 0,15 m | non revu au banc |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-siege-v2.jpg`. Limites : le clip `chute` est celui des combats, le corps tombe sur le dos bras ouverts quel que soit le personnage ; pas de flèches visibles ; Modou après son duel reste debout ; la herse et les hommes de Bakary ne sont pas montrés ; vu au banc seulement, pas en film continu.

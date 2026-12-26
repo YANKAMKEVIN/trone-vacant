@@ -64,7 +64,7 @@
   "motifs_valeurs_exclues": [
     "^[a-z0-9_./:#%\\-]+$",
     "^#[0-9A-Fa-f]{3,8}$",
-    "^res://",
+    "^@[a-z0-9_.|]+$", "^res://",
     "^user://"
   ],
   "cles_a_l_affichage": [
