@@ -1064,3 +1064,34 @@ et [repères](../qa/captures/campagne-2026-12-24/autel-retrait-controle.json).
   antérieurs à ce lot, à examiner dans le film continu.
 - Une reprise ancienne sans tableau place Aya directement au bord de la cour.
 - Pas de son jugé, pas de validation téléphone. **18/20 non validé.**
+
+## Chapitre 3 continu après les lots Soin et autel — `d6926cca` puis `bd2fb944`
+
+**Procédure.** Copie exacte de `build/qa-campagne/film-ch2-bbb807ee/chapitre2_region-save.json` (SHA-256 `d0262ba6…7f4d6`) dans l'emplacement `qa_session_ch3` d'un profil QA isolé ; aucun départ de débogage, aucun drapeau injecté. Rendu natif 1170×540, fenêtre minimisée dès sa création, pilote audio Dummy, 8 images/s, vidéo sans piste audio. Conducteur : bot à lecture temporisée (vitesse 1, combats à vitesse 1). La sauvegarde personnelle n'est pas touchée.
+
+**Premier film, `d6926cca`** : code 0, 200 s réelles, **15 004 images, 1 875,5 s**, session terminée, `problems` vide, 0 erreur au journal, 82 répliques repérées. Repères (image de début) : clé 130, exercice 561, quête de l'eau 3624, ruches 3917, Gorge 4518, Soin 5258 (choix 6413), calme 7456 (choix 7833), fougères 7999, chemin 9250, soldats 10332, fouille 11149, autel 11601 (choix 11902), mensonge 14384, retour du chapitre 4 14659.
+
+**Sortie vérifiée.** Sauvegarde `trone-vacant` v8 lisible avec somme de contrôle ; `chapitre3.fini`, `ch3.etape = fin`, `ch4.etape = gorge` ; quêtes eau, fougères et ruches `finie` ; aucun drapeau du chapitre 2 perdu ; équipe de Kamé (`equipes.kame`) identique octet pour octet ; Allégeance de Ndèye 10 → 13, soit le +3 compté une seule fois ; voies Soin et Vision ouvertes ; neuf combats gagnés. Le bot a joué « revenir » dans la Gorge et « rester cachée » à l'autel, et partagé la ration.
+
+**Défauts confirmés du jeu, corrigés.**
+
+1. *Caméra d'exploration dans les branches* (images 3816 et 11520 : une fourche sombre couvre un tiers de l'image). Seuls les troncs arrêtaient le bras de la caméra, et les arbres semés n'ont aucun corps. Chaque arbre à branches basses déclare maintenant sa ramure en deux étages, couronne et fourche ([CameraCanopy], champ `ramure` des formes, semis compris) ; la caméra se pose devant, puis recule à 5 m/s. Ce volume n'est pas physique : ni le héros ni les rayons du jeu ne le rencontrent. Quatre commits (`7176ada5`, `9b7ff036`, `d559ec96`, `bd2fb944`), car trois films de contrôle ont montré tour à tour que les arbres de la cour étaient des semis, que la caméra passait sous la couronne à hauteur de fourche, puis que le banc dessinait après un pas de physique qui replaçait la caméra.
+2. *Coiffes blanches tachées de rose et fendues à la nuque* (Mère Aya image 192, Sœur Néné image 7560 ; même corps que Sœur Ahou et cinq autres). Le masque de peau du visage prenait le tissu ombré pour de la peau : `masque_repeint.py` accepte un plancher de chroma (6,5 – 9,5 ici) qui sort le tissu neutre du masque. Des texels noirs du fond dessinaient la fente : `couture_coiffe.py` les referme avec le tissu voisin (8 488 texels). `cdb42d0c`.
+3. *Maison des Soins* : « Mais j'ai peur de lui. » était un plan par-dessus la coiffe de Néné, Sika minuscule ; les pleurs de Sika n'avaient pas son visage. Plans imposés (`rapproche`, `gros_plan`) et humeurs posées. `96d6fd46`.
+
+**Film de confirmation, `bd2fb944`** : code 0, 180,7 s réelles, **15 004 images, 1 875,1 s**, session terminée, `problems` vide, 0 erreur ; sauvegarde de sortie identique à celle du premier film (toutes les clés de la charge utile). Avant / après aux mêmes images : `docs/qa/captures/campagne-2026-12-24/ch3-continu-camera-avant-apres.jpg` (3816, 11520) et `ch3-continu-coiffes-cadrage-avant-apres.jpg` (7560, 192). Films : `build/qa-campagne/film-ch3-bd2fb944/film.mp4` et `film-leger.mp4` (dossier ignoré par Git).
+
+**Défauts ouverts, par impact.**
+
+- *Récit* : l'arrivée des soldats (« des lances, une bannière rouge… ») et « Ses hommes se regroupent » ne sont que du texte sur un portrait ; aucun soldat à l'image.
+- *Continuité* : Ndèye, Tano et Ahou apparaissent comme alliés de combat alors que Sika explore seule (chiens du chemin, singes du belvédère) ; en branche cachée, Owona trouve Sika à l'autel, le duel se joue dans la cour, puis l'on revient à l'autel.
+- *Mise en scène* : la première image d'un dialogue de quête montre l'épaule de Sika en très gros plan avec le bouton PARLER encore visible (3624) ; les bannières SOIN et VISION n'arrivent qu'au retour du contrôle ; les personnages d'une scène disparaissent d'un coup à sa fin ; geste de salut des novices répété.
+- *Combat* : duel d'Owona long (environ 226 s à vitesse 1), un soldat tombé reste allongé tout du long.
+- *Interface* : l'astuce du bestiaire s'affiche deux fois (vers 8690 et 9024). Le titre de lieu reste pendant les scènes d'arrivée : c'est une demande de Kevin, donc pas un défaut, mais il tient environ une minute dans la Maison des Soins.
+- *Critique de l'équipe artistique (premier tour, 26/12)* : Soin refusé (9/20 des trois avis), autel refusé (13, 11 et 10/20). Second tour à faire avant le chapitre 4.
+
+**Conducteur automatique, pas le jeu** : la route de discrétion traverse le milieu de la cour à côté d'un soldat ; Sika tombe environ 40 s pendant l'exercice d'Ahou et Ndèye finit le combat. **Banc** : première image grise ; il dessine après un pas de physique (d'où le dernier commit caméra).
+
+**Tests.** `test_camera_canopy.gd` (4 tests : volumes déclarés, semis compris, calcul du recul, balayage 18 caps × 3 inclinaisons dans la vraie cour, dialogue laissé intact) ; test Python du plancher de chroma. Trois échecs de `test_skin_look` et `test_face_hd` n'apparaissent que lorsque ces suites tournent après d'autres (ordre) : elles passent seules, avec ou sans ces changements.
+
+**Limites.** Un seul parcours de choix filmé en continu (revenir, cachée, ration partagée) ; les autres branches sont couvertes par les films des lots Soin et autel. Le son et le toucher sur téléphone ne sont pas jugés. Le recul de caméra sous un arbre n'a été vu qu'aux deux endroits du film et en test. **Aucun 18/20 n'est validé** : un film vert n'est pas une validation artistique.
