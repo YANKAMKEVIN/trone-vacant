@@ -5929,6 +5929,48 @@
             "souffle": 0.2,
             "regard": "owona"
           }
+        ],
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -41.6,
+              -20.0
+            ],
+            "yaw": 60,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -41.6,
+              -20.0
+            ],
+            "yaw": 0.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 8.4,
+            "position": [
+              -41.7,
+              -31.5
+            ],
+            "yaw": 0.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 8.8,
+            "position": [
+              -41.7,
+              -31.5
+            ],
+            "yaw": 0.5,
+            "pose": "",
+            "souffle": 0.2
+          }
         ]
       },
       "poses": {
@@ -6294,6 +6336,48 @@
             "souffle": 0.2,
             "regard": "sika"
           }
+        ],
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -41.7,
+              -31.5
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              -41.7,
+              -31.5
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.9,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          }
         ]
       },
       "plans": [
@@ -6575,6 +6659,48 @@
             "pose": "",
             "souffle": 0.2,
             "regard": "sika"
+          }
+        ],
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -41.7,
+              -31.5
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              -41.7,
+              -31.5
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 9.6,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": 1.3,
+            "pose": "",
+            "souffle": 0.2
           }
         ]
       },
@@ -10746,6 +10872,970 @@
             96.6
           ],
           "champ": 44
+        }
+      ]
+    },
+    "autel_retrait_montree": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 8.6,
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "autel_cachette",
+        "autel_vision",
+        "autel_sika_se_montre"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -40.8,
+              -48.2
+            ],
+            "yaw": -150,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -40.8,
+              -48.2
+            ],
+            "yaw": -150,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "owona",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -40.8,
+              -48.2
+            ],
+            "yaw": -150,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "owona",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 6.0,
+            "position": [
+              -40.8,
+              -48.2
+            ],
+            "yaw": -150,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "mere_aya",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 8.6,
+            "position": [
+              -40.8,
+              -48.2
+            ],
+            "yaw": -150,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "mere_aya",
+            "depuis_joueur": true
+          }
+        ]
+      },
+      "acteurs": {
+        "owona": [
+          {
+            "temps": 0,
+            "position": [
+              -39.2,
+              -47.2
+            ],
+            "yaw": 58,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              -39.2,
+              -47.2
+            ],
+            "yaw": 58,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              -39.2,
+              -47.2
+            ],
+            "yaw": 58,
+            "pose": "sursaut",
+            "souffle": 0.2,
+            "contact": 0.7,
+            "regard": "sika"
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              -38.82,
+              -46.96
+            ],
+            "yaw": 58,
+            "pose": "blesse",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -38.27,
+              -46.62
+            ],
+            "yaw": 58,
+            "pose": "blesse",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -38.27,
+              -46.62
+            ],
+            "yaw": 58,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 4.699999999999999,
+            "position": [
+              -38.27,
+              -46.62
+            ],
+            "yaw": 58,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 7.3,
+            "position": [
+              -38.27,
+              -46.62
+            ],
+            "yaw": 58,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 8.2,
+            "position": [
+              -38.27,
+              -46.62
+            ],
+            "yaw": 58,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 8.6,
+            "position": [
+              -38.27,
+              -46.62
+            ],
+            "yaw": 58,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          }
+        ],
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": -30.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": -30.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 5.6,
+            "position": [
+              -39.8,
+              -43.8
+            ],
+            "yaw": -30.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              -39.8,
+              -43.8
+            ],
+            "yaw": -28.6,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 8.6,
+            "position": [
+              -39.8,
+              -43.8
+            ],
+            "yaw": -28.6,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          }
+        ]
+      },
+      "contacts": {
+        "owona": {
+          "Right": {
+            "acteur": "owona",
+            "os": "Spine1",
+            "decalage": [
+              0.007,
+              0.0,
+              -0.219
+            ]
+          }
+        }
+      },
+      "pieds_au_sol": {
+        "owona": true
+      },
+      "vitesses_marche": {
+        "owona": 1.5
+      },
+      "poses": {
+        "sursaut": {
+          "Spine": [
+            10,
+            0,
+            10
+          ],
+          "Spine2": [
+            8,
+            0,
+            6
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -8,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -8,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -8,
+            0,
+            0
+          ],
+          "RightLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "blesse": {
+          "Spine": [
+            22,
+            8,
+            9
+          ],
+          "Spine2": [
+            13,
+            0,
+            5
+          ],
+          "Head": [
+            -10,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -17,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            32,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -14,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -13,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -12,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -28,
+            0,
+            0
+          ]
+        },
+        "blesse_tenu": {
+          "Spine": [
+            15,
+            6,
+            7
+          ],
+          "Spine2": [
+            9,
+            0,
+            4
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -11,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            21,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -9,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -8,
+            0,
+            0
+          ],
+          "RightLeg": [
+            15,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -7,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "tendue": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -26,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -26,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.3,
+          "de": [
+            -41.0,
+            1.3,
+            -49.2
+          ],
+          "a": [
+            -41.084,
+            1.3,
+            -49.292
+          ],
+          "regard": [
+            -38.9,
+            1.05,
+            -46.9
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 5.3,
+          "de": [
+            -38.9,
+            1.6,
+            -49.0
+          ],
+          "regard": [
+            -39.2,
+            1.15,
+            -43.5
+          ],
+          "champ": 43
+        }
+      ]
+    },
+    "autel_retrait_cachee": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 10.4,
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "autel_cachette",
+        "autel_vision",
+        "autel_owona_contourne"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -40.4,
+              -51.8
+            ],
+            "yaw": -295,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -40.4,
+              -51.8
+            ],
+            "yaw": -295,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "owona",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              -40.4,
+              -51.8
+            ],
+            "yaw": -295,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "owona",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 8.0,
+            "position": [
+              -40.4,
+              -51.8
+            ],
+            "yaw": -295,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "mere_aya",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 10.4,
+            "position": [
+              -40.4,
+              -51.8
+            ],
+            "yaw": -295,
+            "pose": "tendue",
+            "souffle": 0.2,
+            "regard": "mere_aya",
+            "depuis_joueur": true
+          }
+        ]
+      },
+      "acteurs": {
+        "owona": [
+          {
+            "temps": 0,
+            "position": [
+              -41.5,
+              -52.3
+            ],
+            "yaw": -115,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              -41.5,
+              -52.3
+            ],
+            "yaw": -115,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              -41.5,
+              -52.3
+            ],
+            "yaw": -115,
+            "pose": "sursaut",
+            "souffle": 0.2,
+            "contact": 0.7,
+            "regard": "sika"
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              -41.91,
+              -52.49
+            ],
+            "yaw": -115,
+            "pose": "blesse",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -42.5,
+              -52.76
+            ],
+            "yaw": -115,
+            "pose": "blesse",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -42.5,
+              -52.76
+            ],
+            "yaw": -115,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 6.699999999999999,
+            "position": [
+              -42.5,
+              -52.76
+            ],
+            "yaw": -115,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 9.1,
+            "position": [
+              -42.5,
+              -52.76
+            ],
+            "yaw": -115,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 10.0,
+            "position": [
+              -42.5,
+              -52.76
+            ],
+            "yaw": -115,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          },
+          {
+            "temps": 10.4,
+            "position": [
+              -42.5,
+              -52.76
+            ],
+            "yaw": -115,
+            "pose": "blesse_tenu",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "sika"
+          }
+        ],
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": 8.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 2.3,
+            "position": [
+              -41.9,
+              -40.2
+            ],
+            "yaw": 8.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 7.6,
+            "position": [
+              -43.3,
+              -49.4
+            ],
+            "yaw": 8.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 8.299999999999999,
+            "position": [
+              -43.3,
+              -49.4
+            ],
+            "yaw": -13.4,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          },
+          {
+            "temps": 10.4,
+            "position": [
+              -43.3,
+              -49.4
+            ],
+            "yaw": -13.4,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "owona"
+          }
+        ]
+      },
+      "contacts": {
+        "owona": {
+          "Left": {
+            "acteur": "owona",
+            "os": "Spine1",
+            "decalage": [
+              0.18,
+              0.0,
+              -0.126
+            ]
+          }
+        }
+      },
+      "pieds_au_sol": {
+        "owona": true
+      },
+      "vitesses_marche": {
+        "owona": 1.5
+      },
+      "poses": {
+        "sursaut": {
+          "Spine": [
+            10,
+            0,
+            -10
+          ],
+          "Spine2": [
+            8,
+            0,
+            -6
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -8,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -8,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -8,
+            0,
+            0
+          ],
+          "RightLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "blesse": {
+          "Spine": [
+            22,
+            -8,
+            -9
+          ],
+          "Spine2": [
+            13,
+            0,
+            -5
+          ],
+          "Head": [
+            -10,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -17,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            32,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -14,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -13,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -12,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -28,
+            0,
+            0
+          ]
+        },
+        "blesse_tenu": {
+          "Spine": [
+            15,
+            -6,
+            -7
+          ],
+          "Spine2": [
+            9,
+            0,
+            -4
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -11,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            21,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -9,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -8,
+            0,
+            0
+          ],
+          "RightLeg": [
+            15,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -7,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "tendue": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -26,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -26,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.3,
+          "de": [
+            -39.3,
+            1.35,
+            -53.2
+          ],
+          "a": [
+            -39.184,
+            1.35,
+            -53.224000000000004
+          ],
+          "regard": [
+            -42.2,
+            1.05,
+            -52.6
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 7.1000000000000005,
+          "de": [
+            -45.6,
+            1.6,
+            -53.6
+          ],
+          "regard": [
+            -42.6,
+            1.1,
+            -50.6
+          ],
+          "champ": 48
         }
       ]
     }

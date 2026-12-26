@@ -96,6 +96,13 @@
       "groupe": "owona_montree"
     },
     {
+      "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "autel_retrait_montree"
+    },
+    {
       "aller": "apres"
     },
     {
@@ -115,6 +122,13 @@
     {
       "evenement": "combat",
       "groupe": "owona"
+    },
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "autel_retrait_cachee"
     },
     {
       "etiquette": "apres"
