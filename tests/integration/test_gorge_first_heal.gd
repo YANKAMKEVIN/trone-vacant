@@ -199,6 +199,45 @@ func test_the_glow_waits_for_the_story_and_stays_small_under_real_hands() -> voi
 	assert_false(place.state.flags.has("allegeance.ndeye"))
 	place.free()
 
+func test_the_bite_marks_one_forearm_and_the_heal_closes_that_same_mark() -> void:
+	var place := await _place()
+	place.state.flags["deblocage.voie.soin"] = true
+	var bite := _take(place, "gorge_dernier_chien")
+	bite.playing = true
+	for at: float in [2.0, 5.0]:
+		bite._apply(at)
+		await wait_process_frames(3)
+		bite._apply(at)
+		var mark: Node3D = bite.objects.morsure.node
+		assert_eq(mark.visible, at > 3.3, "la trace n'existe qu'après la morsure (%.1f s)" % at)
+	var fallen: PerformancePose = bite.actors.ndeye.pose
+	var ground := place.layout.ground_y(-97.75, 96.95)
+	assert_lt((fallen.last_points["Head"] as Vector3).y - ground, .5, "Ndèye est à terre, sur le flanc")
+	var forearm := (fallen.last_points["RightForeArm"] as Vector3).lerp(fallen.last_points["RightHand"], .5)
+	assert_lt((bite.objects.morsure.node as Node3D).global_position.distance_to(forearm), .08, "la trace est sur l'avant-bras mordu")
+	assert_true(bite.get_node("Reperes/chute").has_meta("camera_insert"), "la réplique de la chute garde le cadre de la prise")
+	bite.playing = false
+	bite.settle()
+	var heal := _take(place, "gorge_premier_soin")
+	heal.playing = true
+	for at: float in [5.0, 6.6]:
+		heal._apply(at)
+		await wait_process_frames(4)
+		heal._apply(at)
+	var lying: PerformancePose = heal.actors.ndeye.pose
+	forearm = (lying.last_points["RightForeArm"] as Vector3).lerp(lying.last_points["RightHand"], .5)
+	assert_lt((heal.objects.lueur.node as Node3D).global_position.distance_to(forearm), .1, "la lueur naît sur la plaie, pas à côté des mains")
+	for side: String in ["LeftHand", "RightHand"]:
+		assert_lt((heal.hero.pose.last_points[side] as Vector3).distance_to(forearm), .16, side + " posée sur l'avant-bras")
+	heal._apply(8.4)
+	await wait_process_frames(2)
+	heal._apply(8.4)
+	assert_false((heal.objects.morsure.node as Node3D).visible, "le Soin a refermé la trace")
+	assert_true(heal.get_node("Reperes/soin").has_meta("camera_insert"), "la réplique du Soin garde les trois corps entiers")
+	heal.playing = false
+	heal.settle()
+	place.free()
+
 func test_sika_really_reaches_the_ferns_then_each_return_is_physical() -> void:
 	for branch: String in ["gorge_sika_revient", "gorge_ndeye_retrouve"]:
 		var place := await _place()
@@ -212,6 +251,8 @@ func test_sika_really_reaches_the_ferns_then_each_return_is_physical() -> void:
 		assert_gt(_flat(place.player).distance_to(start), 5.0, "Sika a vraiment quitté Ndèye")
 		assert_gt(place.player.global_position.z, 103.0, "elle est dans les fougères de la paroi")
 		assert_gt(_flat(place.player).distance_to(_flat(ndeye)), 5.0)
+		assert_lt(_flat(place.player).distance_to(Vector2(-97.7, 104.1)), .6, "elle est dans la touffe, pas à côté")
+		assert_lt((flight.hero.pose.last_points["Head"] as Vector3).y - place.player.global_position.y, .8, "accroupie : les frondes lui arrivent aux épaules")
 		var back := _take(place, branch)
 		back.settle()
 		await wait_process_frames(3)

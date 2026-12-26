@@ -46,7 +46,9 @@
     },
     {
       "dit": "sika",
-      "texte": "(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)"
+      "texte": "(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)",
+      "plan": "insert",
+      "objet": "chute"
     },
     {
       "dit": "tano",
@@ -73,7 +75,9 @@
     },
     {
       "dit": "sika",
-      "texte": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)"
+      "texte": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)",
+      "plan": "insert",
+      "objet": "soin"
     },
     {
       "notification": "Nouvelle voie : SOIN",

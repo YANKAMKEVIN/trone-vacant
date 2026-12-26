@@ -29,6 +29,7 @@
   ],
   "cles_exclues": [
     "paumes_ouvertes",
+    "vers",
     "os",
     "id",
     "si",
