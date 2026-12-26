@@ -1388,3 +1388,14 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch3-soin-chute.jpg`, cli
 
 Limites : la coupe reste un raccord, pas un mouvement continu du flanc au dos (essayé : le corps décolle pendant le mélange des deux poses) ; la scène complète n'a pas été refilmée après le dernier réglage du redressement.
 
+## Chapitre 4, rempart de Kossa (critique artistique, 26/12)
+
+Critique : 14/20, deux points.
+
+1. **L'enfant debout alors que le texte la dit couchée.** Le texte n'est pas touché : elle est couchée sur le dos (`couchee`, posée au sol par `_sol`) dans les cinq prises du rempart, sur une natte. La natte est une ressource existante du projet (`assets/decor/interieurs/natte_tissee.glb`, déjà utilisée à la maison de soins), posée comme objet de prise : aucune ressource nouvelle.
+2. **L'arrêt de Sika, quatre images cachées par la tête du soldat et la hampe.** La caméra du premier plan est décalée d'un mètre à gauche (le soldat reste en amorce à droite, Sika est dégagée), Sika arrive en courant (`allures.sika: run`), freine sur une pose tenue 0,4 s, puis ouvre les bras ; le plan dure 3,5 s au lieu de 2,5.
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch4-rempart-tour2.jpg`, clip `build/qa-campagne/derniere-passe/ch4-rempart-tour2.mp4` ; scène réelle finie (1 397 images, combat compris, 0 erreur). `tests/unit/test_ch4_rempart_child.gd` 3/3 ; 11 tests du chapitre 4 verts ; robot 3D `chapitre4_region` réussi.
+
+Limites : la hampe de la lance traverse encore le cadre pendant une demi-seconde à l'arrivée de Sika ; la tête de l'enfant n'est pas sur le traversin ; avant le début de la scène, l'enfant est encore debout dans la place (la pose n'existe que pendant les prises).
+

@@ -15112,8 +15112,11 @@
           "actif": true
         }
       },
-      "duree": 4.8,
+      "duree": 5.8,
       "debut_heros_courant": true,
+      "allures": {
+        "sika": "run"
+      },
       "heros": {
         "sika": [
           {
@@ -15152,7 +15155,7 @@
             "regard": "soldat_lance"
           },
           {
-            "temps": 1.75,
+            "temps": 1.7,
             "position": [
               94.0,
               52.65
@@ -15163,18 +15166,29 @@
             "regard": "soldat_lance"
           },
           {
-            "temps": 2.0,
+            "temps": 1.95,
             "position": [
               94.0,
               52.65
             ],
             "yaw": -115.7,
-            "pose": "",
+            "pose": "freine",
             "souffle": 0.2,
             "regard": "soldat_lance"
           },
           {
-            "temps": 2.4,
+            "temps": 2.35,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "freine",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 2.8,
             "position": [
               94.0,
               52.65
@@ -15185,7 +15199,7 @@
             "regard": "soldat_lance"
           },
           {
-            "temps": 4.8,
+            "temps": 5.8,
             "position": [
               94.0,
               52.65
@@ -15231,7 +15245,7 @@
             "regard": "sika"
           },
           {
-            "temps": 4.8,
+            "temps": 5.8,
             "position": [
               96.6,
               53.9
@@ -15240,6 +15254,28 @@
             "pose": "lance_levee",
             "souffle": 0.2,
             "regard": "sika"
+          }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.8,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
           }
         ]
       },
@@ -15255,9 +15291,105 @@
             "acteur": "soldat_lance",
             "os": "RightHand"
           }
+        ],
+        "natte": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              92.1475,
+              0,
+              51.788
+            ],
+            "rotation_deg": [
+              0,
+              -25.400000000000006,
+              0
+            ]
+          }
         ]
       },
       "poses": {
+        "freine": {
+          "Hips": [
+            -8,
+            0,
+            0
+          ],
+          "Spine": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -34,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            40,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            10,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            24
+          ],
+          "RightArm": [
+            0,
+            0,
+            -24
+          ]
+        },
+        "couchee": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            25,
+            0
+          ],
+          "Head": [
+            0,
+            30,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ]
+        },
         "rempart": {
           "Spine": [
             7,
@@ -15358,18 +15490,18 @@
       },
       "plans": [
         {
-          "duree": 2.5,
+          "duree": 3.5,
           "de": [
-            97.48,
+            96.9,
             1.6,
-            55.08
+            55.9
           ],
           "regard": [
             94.0,
-            1.1,
+            1.05,
             52.65
           ],
-          "champ": 40
+          "champ": 42
         },
         {
           "duree": 2.3,
@@ -15449,9 +15581,110 @@
             "souffle": 0.2,
             "regard": "sika"
           }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          }
         ]
       },
       "poses": {
+        "freine": {
+          "Hips": [
+            -8,
+            0,
+            0
+          ],
+          "Spine": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -34,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            40,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            10,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            24
+          ],
+          "RightArm": [
+            0,
+            0,
+            -24
+          ]
+        },
+        "couchee": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            25,
+            0
+          ],
+          "Head": [
+            0,
+            30,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ]
+        },
         "rempart": {
           "Spine": [
             7,
@@ -15517,6 +15750,23 @@
             "temps": 0,
             "acteur": "soldat_lance",
             "os": "RightHand"
+          }
+        ],
+        "natte": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              92.1475,
+              0,
+              51.788
+            ],
+            "rotation_deg": [
+              0,
+              -25.400000000000006,
+              0
+            ]
           }
         ]
       },
@@ -15773,6 +16023,28 @@
             "souffle": 0.2,
             "regard": "soldat_lance"
           }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          }
         ]
       },
       "vitesses_marche": {
@@ -15780,6 +16052,85 @@
         "soldat_lance_b": 3.4
       },
       "poses": {
+        "freine": {
+          "Hips": [
+            -8,
+            0,
+            0
+          ],
+          "Spine": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -34,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            40,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            10,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            24
+          ],
+          "RightArm": [
+            0,
+            0,
+            -24
+          ]
+        },
+        "couchee": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            25,
+            0
+          ],
+          "Head": [
+            0,
+            30,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ]
+        },
         "rempart": {
           "Spine": [
             7,
@@ -15845,6 +16196,23 @@
             "temps": 0,
             "acteur": "soldat_lance",
             "os": "RightHand"
+          }
+        ],
+        "natte": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              92.1475,
+              0,
+              51.788
+            ],
+            "rotation_deg": [
+              0,
+              -25.400000000000006,
+              0
+            ]
           }
         ]
       },
@@ -15950,6 +16318,28 @@
             "pose": "lance_repos",
             "souffle": 0.2
           }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          }
         ]
       },
       "objets": {
@@ -15961,9 +16351,105 @@
             "acteur": "soldat_lance",
             "os": "RightHand"
           }
+        ],
+        "natte": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              92.1475,
+              0,
+              51.788
+            ],
+            "rotation_deg": [
+              0,
+              -25.400000000000006,
+              0
+            ]
+          }
         ]
       },
       "poses": {
+        "freine": {
+          "Hips": [
+            -8,
+            0,
+            0
+          ],
+          "Spine": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -34,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            40,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            10,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            24
+          ],
+          "RightArm": [
+            0,
+            0,
+            -24
+          ]
+        },
+        "couchee": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            25,
+            0
+          ],
+          "Head": [
+            0,
+            30,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ]
+        },
         "rempart": {
           "Spine": [
             7,
@@ -16115,6 +16601,28 @@
             "pose": "lance_levee",
             "souffle": 0.2
           }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.3,
+            "position": [
+              92.6,
+              52.0
+            ],
+            "yaw": -115.4,
+            "pose": "couchee",
+            "souffle": 0.2
+          }
         ]
       },
       "objets": {
@@ -16126,9 +16634,105 @@
             "acteur": "soldat_lance",
             "os": "RightHand"
           }
+        ],
+        "natte": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              92.1475,
+              0,
+              51.788
+            ],
+            "rotation_deg": [
+              0,
+              -25.400000000000006,
+              0
+            ]
+          }
         ]
       },
       "poses": {
+        "freine": {
+          "Hips": [
+            -8,
+            0,
+            0
+          ],
+          "Spine": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -34,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            40,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            10,
+            0,
+            0
+          ],
+          "RightLeg": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            24
+          ],
+          "RightArm": [
+            0,
+            0,
+            -24
+          ]
+        },
+        "couchee": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            25,
+            0
+          ],
+          "Head": [
+            0,
+            30,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ]
+        },
         "rempart": {
           "Spine": [
             7,
@@ -19185,6 +19789,30 @@
         "pendant": "ch3_06_autel"
       },
       {
+        "id": "chercheur_autel_a",
+        "personnage": "chercheur_a",
+        "corps": "garde_essomba",
+        "position": [
+          -43.2,
+          -43.3
+        ],
+        "orientation_deg": 100,
+        "si": "ch3.etape=fouille",
+        "pendant": "ch3_06_autel"
+      },
+      {
+        "id": "chercheur_autel_b",
+        "personnage": "chercheur_b",
+        "corps": "garde_essomba",
+        "position": [
+          -47.4,
+          -45.9
+        ],
+        "orientation_deg": -60,
+        "si": "ch3.etape=fouille",
+        "pendant": "ch3_06_autel"
+      },
+      {
         "id": "ewane_chemin",
         "personnage": "ewane",
         "corps": "capitaine_essomba",
@@ -19243,30 +19871,6 @@
         "orientation_deg": 0,
         "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
         "pendant": "ch4_07_ewane"
-      },
-      {
-        "id": "chercheur_autel_a",
-        "personnage": "chercheur_a",
-        "corps": "garde_essomba",
-        "position": [
-          -43.2,
-          -43.3
-        ],
-        "orientation_deg": 100,
-        "si": "ch3.etape=fouille",
-        "pendant": "ch3_06_autel"
-      },
-      {
-        "id": "chercheur_autel_b",
-        "personnage": "chercheur_b",
-        "corps": "garde_essomba",
-        "position": [
-          -47.4,
-          -45.9
-        ],
-        "orientation_deg": -60,
-        "si": "ch3.etape=fouille",
-        "pendant": "ch3_06_autel"
       }
     ]
   },
