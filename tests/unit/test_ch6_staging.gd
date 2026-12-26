@@ -69,7 +69,7 @@ func test_the_chapter_opens_in_a_pirogue_on_the_water() -> void:
 	var steps: Array = _json("res://data/recit/scenes/ch6_01_reve.json").etapes
 	var order: Array[String] = []
 	for step: Dictionary in steps:
-		if step.has("evenement"): order.append(str(step.get("id", step.evenement)))
+		if step.has("evenement") and str(step.evenement) != "rejoint": order.append(str(step.get("id", step.evenement)))
 	assert_eq(order, ["chenal_pose", "reve", "carton", "chenal_pirogue", "chenal_rive"] as Array[String])
 	var takes: Dictionary = _json("res://data/recit/interpretation_3d.json").scenes
 	var boat := {}

@@ -4,6 +4,11 @@
   "lieu": "lisiere",
   "etapes": [
     {
+      "evenement": "rejoint",
+      "combattant": "ndeye",
+      "niveau_relatif": 0
+    },
+    {
       "evenement": "carton",
       "texte": "La Forêt des Racines.",
       "duree": 2.5

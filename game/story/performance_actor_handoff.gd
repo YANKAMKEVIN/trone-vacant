@@ -20,5 +20,6 @@ static func _release(take: ScenePerformance, who: String, deferred: bool) -> voi
    face.look(Vector3.INF)
    face.feel("")
   actor.model.remove_meta("garde_pose")
+  if take.place.followers != null: take.place.followers.release(actor.body)
   if actor.model.life != null: actor.model.life.external = actor.life
  take.actors.erase(who)

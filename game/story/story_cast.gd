@@ -109,7 +109,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	body.add_child(collider)
 	add_child(body)
 	members.append({"si": str(data.get("si", "")), "pendant": str(data.get("pendant", "")),
-		"body": body, "who": who, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
+		"body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 
 func _volume() -> MeshInstance3D:

@@ -51,20 +51,40 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "bois_entree"
+    },
+    {
       "dit": "bakary",
-      "texte": "(Bakary entre dans le cercle, à pied, avec ses hommes.) Assez. Enchaînez le capitaine Zoa."
+      "texte": "(Bakary entre dans le cercle, à pied, avec ses hommes.) Assez. Enchaînez le capitaine Zoa.",
+      "plan": "insert",
+      "objet": "bakary"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "bois_chaines"
     },
     {
       "dit": "zoa",
-      "texte": "Le général Essomba saura que tu as laissé faire !"
+      "texte": "Le général Essomba saura que tu as laissé faire !",
+      "plan": "insert",
+      "objet": "zoa"
     },
     {
       "dit": "bakary",
-      "texte": "Le général Essomba saura que tu as perdu. C'est tout ce qu'il saura."
+      "texte": "Le général Essomba saura que tu as perdu. C'est tout ce qu'il saura.",
+      "plan": "insert",
+      "objet": "bakary"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "bois_regard"
     },
     {
       "dit": "bakary",
-      "texte": "(Il regarde Sika, longtemps.) Toi. Mes hommes te regardent. Je dois me battre devant eux. Viens à la lisière brûlée."
+      "texte": "(Il regarde Sika, longtemps.) Toi. Mes hommes te regardent. Je dois me battre devant eux. Viens à la lisière brûlée.",
+      "plan": "insert",
+      "objet": "bakary"
     },
     {
       "cinematique": false

@@ -80,6 +80,9 @@ CROWD = {
     # Le sommet : Zoa attend sur son terrain de combat ; Bakary n'entre qu'une fois Zoa vaincu.
     "bois_zoa": ("zoa", "capitaine_essomba", [-55.6, -110.6], -101, "ch8.etape=montee & ch8.choix=bois", ""),
     "bois_bakary": ("bakary", "bakary", [-54.2, -106.6], -52, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
+    # Ses hommes entrent derrière lui et saisissent le capitaine : l'arrestation se voit.
+    "bois_homme_a": ("soldat_lance", "garde_essomba", [-57.6, -99.6], 170, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
+    "bois_homme_b": ("soldat_lance", "garde_essomba", [-55.4, -99.2], 170, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
     "clairiere_zoa": ("zoa", "capitaine_essomba", [57.4, -112.2], 101, "ch8.etape=montee & ch8.choix=paix", ""),
     "clairiere_kassoum": ("kassoum", "kassoum", [50.4, -107.2], -54, "ch8.etape=montee & ch8.choix=paix", ""),
     "clairiere_bakary": ("bakary", "bakary", [56.0, -108.4], 61, "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu", ""),

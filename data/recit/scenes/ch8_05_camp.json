@@ -4,12 +4,24 @@
   "lieu": "camp_rebelle",
   "etapes": [
     {
-      "dit": "kassoum",
-      "texte": "Yandé ! Qui t'a dit d'amener quelqu'un ici ? … Doublez la garde à l'entrée."
+      "evenement": "jeu_scene",
+      "id": "camp_cri"
     },
     {
       "dit": "kassoum",
-      "texte": "Tout le monde ici a perdu quelqu'un. Moi, je ne sais même plus qui je peux perdre encore. Il y a une oreille de Zoa parmi nous."
+      "texte": "Yandé ! Qui t'a dit d'amener quelqu'un ici ? … Doublez la garde à l'entrée.",
+      "plan": "insert",
+      "objet": "kassoum"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "camp_soupcon"
+    },
+    {
+      "dit": "kassoum",
+      "texte": "Tout le monde ici a perdu quelqu'un. Moi, je ne sais même plus qui je peux perdre encore. Il y a une oreille de Zoa parmi nous.",
+      "plan": "insert",
+      "objet": "kassoum"
     },
     {
       "dit": "yande",

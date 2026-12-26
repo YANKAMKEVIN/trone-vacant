@@ -154,6 +154,22 @@ func _add(id: String) -> void:
 		"speed": 0.0, "yaw": 0.0, "gait": "idle"})
 
 
+## Une prise dirige un compagnon visible : le suivi le lâche jusqu'à la fin du tableau.
+func hold(who: String) -> Dictionary:
+	for f: Dictionary in followers:
+		var story_id := str(BattleCatalog.shared().fighters.get(str(f.id), {}).get("personnage_recit", f.id))
+		if who in [str(f.id), str(f.figure), story_id] and (f.body as Node3D).is_visible_in_tree():
+			f["tenu"] = true
+			_set_gait(f, "idle", 0.0)
+			return {"frame": f.model, "skeleton": (f.model as CharacterModel).skeleton, "model": f.model, "body": f.body}
+	return {}
+
+
+func release(body: Node3D) -> void:
+	for f: Dictionary in followers:
+		if f.body == body: f.erase("tenu")
+
+
 ## Remet chaque compagnon à sa place derrière le héros, sans marcher (arrivée, téléportation).
 func snap() -> void:
 	var hero := place.player
@@ -164,6 +180,7 @@ func snap() -> void:
 
 func _snap_one(rank: int) -> void:
 	var f: Dictionary = followers[rank]
+	if f.has("tenu"): return
 	var slot := _clear_slot(rank)
 	(f.body as Node3D).global_position = _grounded(slot, slot.y)
 	f.speed = 0.0
@@ -180,6 +197,7 @@ func _physics_process(delta: float) -> void:
 	# Les répliques cadrent des corps stables ; le rattrapage reprend après le panneau.
 	if place.story != null and place.story.panel.visible:
 		for f: Dictionary in followers:
+			if f.has("tenu"): continue
 			f.speed = 0.0
 			if f.gait != "idle": _set_gait(f, "idle", 1.0)
 			(f.body as Node3D).visible = not _shown_by_story(str(f.figure))
@@ -190,6 +208,7 @@ func _physics_process(delta: float) -> void:
 	trail.max_speed = maxf(_max_speed, hero_velocity.length() + CATCH_UP)
 	for rank in followers.size():
 		var f: Dictionary = followers[rank]
+		if f.has("tenu"): continue
 		var body: Node3D = f.body
 		var goal := _clear_slot(rank)
 		var aside := trail.make_way(body.global_position, hero.global_position, hero_velocity)

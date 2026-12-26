@@ -71,6 +71,7 @@ func run() -> void:
 	_insert_marks()
 	for who: String in spec.get("acteurs", {}):
 		var body := StagingCast.find(place, place.story.cast, who)
+		if body.get("model") == null and place.followers != null: body = place.followers.hold(who)
 		var model: CharacterModel = body.get("model")
 		if model == null or body.get("body") == null:
 			continue

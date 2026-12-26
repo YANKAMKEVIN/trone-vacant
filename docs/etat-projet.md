@@ -91,7 +91,9 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitres 5 et 6, troisième tour (26/12)** : le carton de nuit du serment tient son noir jusqu'au rêve ; Owona dit « C'était toi » sur les deux genoux, bascule depuis les genoux et l'eau jaillit (objet de prise `gerbe`). Restent ouverts au chapitre 6 : pagaie, personnages posés sur l'eau, sauvetage sans contact.
 
-Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitres 7 et 8, second tour (26/12)** : coup de Bilé, génuflexion du Colosse, Bilé tenu, arrestation de Zoa, regard de Bakary, Kassoum cadré. Ndèye rejoint enfin l'équipe en partie continue (`rejoint` au départ du chapitre 4). Une prise peut diriger les compagnons qui suivent le héros et deux figurants du même rôle. Restent : combat du Colosse sombre, modèle du Doyen, variante « paix » du chapitre 8, interface du combat du bois.
+
+Suite : chapitre 10 (film continu à refaire depuis la fin du chapitre 9). Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 

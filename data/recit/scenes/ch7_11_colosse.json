@@ -42,18 +42,32 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "colosse_cle"
+    },
+    {
       "dit": "kame",
       "interlocuteur": "colosse",
-      "texte": "(Le Colosse s'arrête, la tête penchée vers la clé, puis met un genou à terre.)"
+      "texte": "(Le Colosse s'arrête, la tête penchée vers la clé, puis met un genou à terre.)",
+      "plan": "insert",
+      "objet": "genou"
     },
     {
       "dit": "abena",
       "interlocuteur": "colosse",
-      "texte": "Il… il s'incline devant toi."
+      "texte": "Il… il s'incline devant toi.",
+      "plan": "insert",
+      "objet": "colosse"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "colosse_pris"
     },
     {
       "dit": "bile",
-      "texte": "(Pris.) Modou me pendra pour ça."
+      "texte": "(Pris.) Modou me pendra pour ça.",
+      "plan": "insert",
+      "objet": "bile"
     },
     {
       "dit": "kame",
@@ -63,6 +77,21 @@
       "evenement": "acte",
       "province": "collines_de_fer",
       "acte": "colosse_vaincu"
+    },
+    {
+      "pose": {
+        "ch7.etape": "serment"
+      }
+    },
+    {
+      "lieu": "sombe",
+      "moment": "jour",
+      "eclairage": "",
+      "position": [
+        2.5,
+        4.0
+      ],
+      "orientation": 3.14
     },
     {
       "aller": "eteint",
@@ -86,22 +115,7 @@
       "etiquette": "suite"
     },
     {
-      "pose": {
-        "ch7.etape": "serment"
-      }
-    },
-    {
       "cinematique": false
-    },
-    {
-      "lieu": "sombe",
-      "moment": "jour",
-      "eclairage": "",
-      "position": [
-        2.5,
-        4.0
-      ],
-      "orientation": 3.14
     }
   ]
 }

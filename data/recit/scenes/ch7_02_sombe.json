@@ -15,8 +15,18 @@
       "texte": "Le charbon n'est pas arrivé, intendant, je vous jure…"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "sombe_menace"
+    },
+    {
       "dit": "bile",
-      "texte": "Alors tu forgeras avec tes mains. (Il le frappe.)"
+      "texte": "Alors tu forgeras avec tes mains. (Il le frappe.)",
+      "plan": "insert",
+      "objet": "coup"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "sombe_coup"
     },
     {
       "dit": "tidiane",
@@ -24,7 +34,9 @@
     },
     {
       "dit": "apprenti",
-      "texte": "Parce que celui qui l'a pendu reviendra voir s'il est toujours là."
+      "texte": "Parce que celui qui l'a pendu reviendra voir s'il est toujours là.",
+      "plan": "insert",
+      "objet": "apprenti"
     },
     {
       "dit": "kame",

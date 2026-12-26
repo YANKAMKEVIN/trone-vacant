@@ -4,6 +4,11 @@
   "lieu": "chenal_roseaux",
   "etapes": [
     {
+      "evenement": "rejoint",
+      "combattant": "ndeye",
+      "niveau_relatif": 0
+    },
+    {
       "cinematique": true
     },
     {

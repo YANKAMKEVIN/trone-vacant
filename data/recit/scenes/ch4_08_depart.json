@@ -37,6 +37,11 @@
       }
     },
     {
+      "evenement": "rejoint",
+      "combattant": "ndeye",
+      "niveau_relatif": 0
+    },
+    {
       "notification": "Ndèye part avec Sika",
       "ton": "progres"
     },

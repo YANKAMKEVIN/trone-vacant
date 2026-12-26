@@ -20,7 +20,8 @@ static func find(place: Place, cast: StoryCast, id: String) -> Dictionary:
 	if cast != null:
 		for m: Dictionary in cast.members:
 			var body: Node3D = m.body
-			if str(m.get("who", "")) != id or not body.is_visible_in_tree():
+			# Deux soldats du même rôle se dirigent par leur identifiant de distribution.
+			if id not in [str(m.get("who", "")), str(m.get("id", ""))] or not body.is_visible_in_tree():
 				continue
 			for child in body.get_children():
 				if child is CharacterModel:
