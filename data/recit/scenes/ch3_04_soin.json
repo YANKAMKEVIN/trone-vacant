@@ -52,7 +52,9 @@
     },
     {
       "dit": "tano",
-      "texte": "Ndèye ! Ndèye, réponds !"
+      "texte": "Ndèye ! Ndèye, réponds !",
+      "plan": "insert",
+      "objet": "appel"
     },
     {
       "evenement": "reve",
@@ -85,7 +87,9 @@
     },
     {
       "dit": "ndeye",
-      "texte": "Sika… Qu'est-ce que… Tes mains…"
+      "texte": "Sika… Qu'est-ce que… Tes mains…",
+      "plan": "insert",
+      "objet": "mains"
     },
     {
       "evenement": "jeu_scene",
@@ -146,14 +150,18 @@
     },
     {
       "dit": "ndeye",
-      "texte": "(Ndèye la trouve entre les fougères.) Te voilà. Tu trembles. Moi aussi, va."
+      "texte": "(Ndèye la trouve entre les fougères.) Te voilà. Tu trembles. Moi aussi, va.",
+      "plan": "insert",
+      "objet": "retrouvee"
     },
     {
       "etiquette": "meute"
     },
     {
       "dit": "tano",
-      "texte": "Ils reviennent ! Toute la meute !"
+      "texte": "Ils reviennent ! Toute la meute !",
+      "plan": "insert",
+      "objet": "meute"
     },
     {
       "cinematique": false
