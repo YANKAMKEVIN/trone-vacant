@@ -29,7 +29,7 @@ plus, la coiffure Meshy était la seule surface du dessus de la tête : le visag
      front (elles couvrent la lisière en dents de scie peinte), spirale de boucle, deux torons ;
    - `tresses` (Alma) : tresses fines nées sous le bandeau, aucune devant le visage, qui suivent
      la pente du crâne puis tombent sans traverser la tête ni le corps, trois torons ;
-   - `ras` (Sékou) : petites boucles blanches couchées vers l'arrière ;
+   - `ras` : petites boucles couchées vers l'arrière (Sékou jusqu'au 26 décembre) ;
    - `locks` (Kamé) : locks du dessus qui retombent vers l'avant sur le front, côtés rasés ;
      avec `cartes`, chaque ligne porte un ruban peint (mèches plates) au lieu d'un tube.
 4. **Texture des mèches** (`texture.meches`) : torons en hélice, sillons sombres, fibres ; le tube
@@ -80,6 +80,19 @@ rasé, locks fines qui tombent sur le front et d'un côté. Chaîne :
 Tidiane garde ses vanilles, avec le profil renflé de la v2 (`renflement`,
 `effilage`, sans retombée). Reflets des mèches : `meches_reflet` 0,15 pour tous.
 
+**Sékou : couronne fermée (style `couronne`, `couronne.py`, 26 décembre)** : la calotte `ras` était en
+plaques, décollée du crâne (fente noire, plaque blanche au sommet), et la peinture gardait une tache au
+front et un disque gris sous l'oreille. `python3 tools/assets/coiffure/couronne.py sekou --source GLB_AVANT`
+(la version d'avant : `git show 250c4731:assets/personnages/sekou/sekou.glb`) :
+1. une pièce de crâne lisse, tirée d'une sphère géodésique, remplace dans `Visage` les gros triangles du
+   dessus ; même carte UV, normales fondues avec celles du front et de la nuque ;
+2. la couronne est une coque fermée, à relief de petites touffes, qui part du crâne et y revient ;
+3. `retouche_visage.py` recouvre les ratés de la peinture par de la peau voisine ou en miroir, au ton du
+   bord. Réutilisable pour tout visage HD.
+Les corps qui empruntent celui de Sékou en profitent. Au foyer du refuge, l'orange de sa peau n'est **pas**
+un défaut du rendu logiciel : le rendu `mobile` (Vulkan) le montre aussi. Il vient du feu du lieu
+(`data/lieux/refuge_maitres.json`, `torches[0]`), à deux mètres du visage ; rien n'y est changé ici.
+
 ## Matière
 
 [SkinLook] reconnaît les matériaux `coiffure*` et met `meches` à 1 : contour et velours (faits
@@ -100,6 +113,8 @@ tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dial
   du lot : toutes jetées par le moteur), torons de la géométrie sur ceux de la texture, textures
   qui se répètent, écart des racines, couture des UV, crâne sous la coiffure malgré les morceaux
   égarés (bug de Tidiane), boucles rondes qui ne pendent pas, locks seulement sur le dessus, qui retombent vers l'avant sans traverser le crâne, atlas des cartes (locks et vide) et ruban couché sur la tête ; `test_hair_hd.gd` : la surface des cartes prend son shader.
+- `tools/assets/coiffure/test_couronne.py` (CI) : crâne de Sékou sans trou, cheveux à moins de 2 cm du
+  crâne, retouche au ton du bord.
 - `tests/integration/test_hair_hd.gd` : chaque héros réglé a sa coiffure HD à deux surfaces,
   `meches` sur elle seule, budget à part.
 - Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- kame_adulte tidiane alma_adulte sekou`.
@@ -108,4 +123,4 @@ tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dial
 
 - Kamé enfant et Alma enfant (pas de coiffure à part) et les personnages secondaires : même outil
   après `coiffure_a_part.py` s'ils passent en gros plan.
-- Tidiane : la houppe du sommet suit encore la forme Meshy ; Sékou : bord de la plaque de nuque.
+- Tidiane : la houppe du sommet suit encore la forme Meshy.
