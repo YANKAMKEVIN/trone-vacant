@@ -35,6 +35,7 @@ const SHADER: Shader = preload("res://game/world/wind_kit.gdshader")
 const GRAIN: String = "res://assets/decor/chapitre1/textures/monts_terre.jpg"
 ## Largeur au sol de chaque pièce telle que modelée (m) et sa collision : un cylindre (rayon, hauteur), des
 ## boîtes [x, y du bas, z, largeur, hauteur, profondeur], ou les deux ; rien si le lieu s'en charge.
+## `ramure` [rayon, bas, hauteur] : branches basses que la caméra contourne ([CameraCanopy]).
 const SHAPES := {
 	"case_fleur": {"largeur": 5.5, "rayon": 2.75, "hauteur": 2.8},
 	"grenier_vent": {"largeur": 3.0, "rayon": 1.5, "hauteur": 2.4},
@@ -48,8 +49,8 @@ const SHAPES := {
 	"pont_vent": {"largeur": 23.0, "boites": [[0, -0.4, 0, 23, 0.4, 3.6],
 		[0, 0, 1.85, 19.4, 1.0, 0.15], [0, 0, -1.85, 19.4, 1.0, 0.15], [-11.2, -1, 2.25, 1.2, 2, 1.0],
 		[-11.2, -1, -2.25, 1.2, 2, 1.0], [11.2, -1, 2.25, 1.2, 2, 1.0], [11.2, -1, -2.25, 1.2, 2, 1.0]]},
-	"acacia": {"largeur": 7.0, "rayon": 0.45, "hauteur": 3.0},
-	"acacia_b": {"largeur": 7.0, "rayon": 0.5, "hauteur": 3.0},
+	"acacia": {"largeur": 7.0, "rayon": 0.45, "hauteur": 3.0, "ramure": [1.3, 2.6, 2.2]},
+	"acacia_b": {"largeur": 7.0, "rayon": 0.5, "hauteur": 3.0, "ramure": [2.5, 1.4, 3.0]},
 	"acacia_c": {"largeur": 7.0, "rayon": 0.4, "hauteur": 3.0},
 	"baobab": {"largeur": 4.2, "rayon": 2.0, "hauteur": 6.0},
 	"bouche_caves": {"largeur": 5.0, "boites": [[-1.75, 0, 0, 1.4, 3, 2.4], [1.75, 0, 0, 1.4, 3, 2.4],
@@ -140,6 +141,8 @@ static func _colliders(body: StaticBody3D, shape: Dictionary, ratio: float) -> v
 		var box := BoxShape3D.new()
 		box.size = Vector3(b[3], b[4], b[5]) * ratio
 		_solid(body, box, Vector3(b[0], float(b[1]) + float(b[4]) / 2.0, b[2]) * ratio)
+	if shape.has("ramure"):
+		CameraCanopy.attach(body, shape.ramure, ratio)
 
 
 static func _solid(body: StaticBody3D, shape: Shape3D, at: Vector3) -> void:

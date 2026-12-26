@@ -33,6 +33,8 @@ var _tween: Tween
 var in_passage: bool = false
 var _settle: int = 0  ## images physiques avant de vérifier le recul d'une arrivée
 var _arrived: Vector3 = Vector3.ZERO
+## Recul que les ramures laissent à la caméra ([method _process]).
+var _canopy_room: float = INF
 
 
 func _ready() -> void:
@@ -106,6 +108,17 @@ func _physics_process(delta: float) -> void:
 		var moved := target.global_position.distance_to(_arrived) > 0.5
 		if _settle == 0 and not in_dialogue and not in_passage and not moved:
 			rotate_by(open_turn())
+
+
+## Après le bras à ressort : la caméra s'avance devant une ramure ([CameraCanopy]) au lieu de s'y loger.
+func _process(delta: float) -> void:
+	if arm == null or camera == null or in_dialogue or not camera.current:
+		_canopy_room = INF
+		return
+	var reach := arm.get_hit_length()
+	var room := CameraCanopy.room(get_tree(), arm.global_position, arm.global_basis.z, reach)
+	_canopy_room = room if room < _canopy_room else minf(room, _canopy_room + CameraCanopy.RELEASE * delta)
+	camera.position.z = minf(reach, _canopy_room)
 
 
 ## Course lancée : le champ s'ouvre un peu, on sent la vitesse (sauf « mouvements réduits »).
