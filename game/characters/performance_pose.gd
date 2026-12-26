@@ -96,7 +96,7 @@ func _process_modification_with_delta(delta: float) -> void:
 			elif bool(contacts[side].get("paume", false)):
 				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
 			else:
-				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight)
+				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight, bool(contacts[side].get("coude_serre", false)))
 	var wanted := _target(focus)
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))

@@ -11994,17 +11994,19 @@
           }
         ]
       },
+      "appoint": 1.15,
       "contacts": {
         "owona": {
           "Left": {
             "acteur": "owona",
             "os": "Spine1",
             "decalage": [
-              -0.201,
-              0.09,
-              0.039
+              -0.22,
+              0.16,
+              0.051
             ],
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "coude_serre": true
           }
         },
         "mere_aya": {
@@ -12674,17 +12676,19 @@
           }
         ]
       },
+      "appoint": 1.15,
       "contacts": {
         "owona": {
           "Left": {
             "acteur": "owona",
             "os": "Spine1",
             "decalage": [
-              0.195,
-              0.09,
-              -0.063
+              0.213,
+              0.16,
+              -0.077
             ],
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "coude_serre": true
           }
         },
         "mere_aya": {
@@ -12918,11 +12922,11 @@
             -52.75
           ],
           "de": [
-            -40.14,
-            1.45,
-            -53.87
+            -39.5,
+            1.42,
+            -53.1
           ],
-          "champ": 31
+          "champ": 34
         },
         "aya": {
           "point": [
@@ -12955,21 +12959,21 @@
         {
           "duree": 3.3,
           "de": [
-            -40.14,
-            1.45,
-            -53.87
+            -39.28,
+            1.42,
+            -52.9
           ],
           "a": [
-            -40.0656,
-            1.45,
-            -53.922799999999995
+            -39.181200000000004,
+            1.42,
+            -52.92
           ],
           "regard": [
-            -42.0,
-            1.25,
-            -52.55
+            -41.75,
+            1.22,
+            -52.4
           ],
-          "champ": 36
+          "champ": 40
         },
         {
           "duree": 7.1000000000000005,
@@ -16910,30 +16914,6 @@
         "pendant": "ch3_06_autel"
       },
       {
-        "id": "chercheur_autel_a",
-        "personnage": "chercheur_a",
-        "corps": "garde_essomba",
-        "position": [
-          -43.2,
-          -43.3
-        ],
-        "orientation_deg": 100,
-        "si": "ch3.etape=fouille",
-        "pendant": "ch3_06_autel"
-      },
-      {
-        "id": "chercheur_autel_b",
-        "personnage": "chercheur_b",
-        "corps": "garde_essomba",
-        "position": [
-          -47.4,
-          -45.9
-        ],
-        "orientation_deg": -60,
-        "si": "ch3.etape=fouille",
-        "pendant": "ch3_06_autel"
-      },
-      {
         "id": "ewane_chemin",
         "personnage": "ewane",
         "corps": "capitaine_essomba",
@@ -16992,6 +16972,30 @@
         "orientation_deg": 0,
         "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
         "pendant": "ch4_07_ewane"
+      },
+      {
+        "id": "chercheur_autel_a",
+        "personnage": "chercheur_a",
+        "corps": "garde_essomba",
+        "position": [
+          -43.2,
+          -43.3
+        ],
+        "orientation_deg": 100,
+        "si": "ch3.etape=fouille",
+        "pendant": "ch3_06_autel"
+      },
+      {
+        "id": "chercheur_autel_b",
+        "personnage": "chercheur_b",
+        "corps": "garde_essomba",
+        "position": [
+          -47.4,
+          -45.9
+        ],
+        "orientation_deg": -60,
+        "si": "ch3.etape=fouille",
+        "pendant": "ch3_06_autel"
       }
     ]
   },

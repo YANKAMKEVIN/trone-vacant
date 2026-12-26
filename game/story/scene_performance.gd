@@ -127,7 +127,7 @@ func run() -> void:
 	# Rebond doux des feux sur les corps seulement : pas de nouvelle ombre ni de décor surexposé.
 	var fill := OmniLight3D.new()
 	fill.light_color = Color("ffd9b2")
-	fill.light_energy = 0.65
+	fill.light_energy = float(spec.get("appoint", 0.65))  # `appoint` : un corps resté dans l'ombre du décor
 	fill.light_specular = 0.0
 	fill.omni_range = 6.0
 	fill.light_cull_mask = CharacterModel.CHARACTER_LAYER
@@ -347,7 +347,7 @@ func _binding(data: Dictionary) -> Dictionary:
 	var offset: Array = data.get("decalage", [0, 0, 0])
 	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),
 		"decalage": Vector3(offset[0], offset[1], offset[2]), "paume": bool(data.get("paume", false)),
-		"vers": str(data.get("vers", "")), "part": float(data.get("part", .5))}
+		"vers": str(data.get("vers", "")), "part": float(data.get("part", .5)), "coude_serre": bool(data.get("coude_serre", false))}
 
 
 func _world(p: Array) -> Vector3:

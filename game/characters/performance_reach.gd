@@ -4,7 +4,8 @@ extends RefCounted
 ## latéral ; une cible trop éloignée est bornée à la portée anatomique, jamais téléportée.
 
 
-static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, weight: float) -> float:
+## [param tucked] : coude collé au corps (main posée sur son propre flanc) au lieu d'être sorti.
+static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, weight: float, tucked: bool = false) -> float:
 	var ids: Array[int] = []
 	for part: String in ["Arm", "ForeArm", "Hand"]:
 		ids.append(DialoguePose.bone_of(skel, side + part))
@@ -19,7 +20,8 @@ static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, 
 		return INF
 	var forward := (target - a).normalized()
 	var distance := clampf(a.distance_to(target), absf(upper - lower) + 0.001, upper + lower - 0.001)
-	var pole := frame.global_basis.orthonormalized() * Vector3(-1 if side == "Left" else 1, -0.3, -0.15)
+	var out := -1.0 if side == "Left" else 1.0
+	var pole := frame.global_basis.orthonormalized() * (Vector3(out * 0.2, -1.0, 0.35) if tucked else Vector3(out, -0.3, -0.15))
 	var bend := (pole - forward * pole.dot(forward)).normalized()
 	if bend.length_squared() < 0.01:
 		bend = forward.cross(Vector3.UP).normalized()
