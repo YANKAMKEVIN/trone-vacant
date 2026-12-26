@@ -169,3 +169,8 @@ rasés, oreille peinte ramenée sur l'oreille modelée, peau plus foncée, épau
 Ngambi portent son corps : la peau de leurs textures (`variantes/`) est réécrite au même ton.
 Boué : tunique brique et galon sombre à chevrons, d'après son portrait. Tests :
 `tools/assets/test_reprise_personnage.py`.
+
+**Ngando** porte le corps de Koffi avec sa propre texture : `reprise_tenue.py`
+(`data/personnages/reprises_tenue.json`) ne change que `variantes/ngando.jpg` et lui donne son masque,
+`variantes/ngando_peau.png` : yeux d'adulte, boucles sombres et mates, cou au ton du visage. **À trancher** : sa
+figure 2D est un forgeron chauve à barbe grise en tablier ; ce corps-là n'existe pas en 3D.
