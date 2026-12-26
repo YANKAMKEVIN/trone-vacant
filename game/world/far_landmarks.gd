@@ -41,13 +41,26 @@ func _build_peak(mark: Dictionary) -> void:
 	var top := float(mark.sommet_y)
 	var radius := float(mark.get("rayon", 100.0))
 	var rock := scenery.shade(Color(String(mark.get("couleur", "#4a525c"))), distance)
+	var summit := Vector3(at.x, top, at.y)
+	# « forme » : « massif » : une montagne modelée au lieu du cône ([MountainMesh]).
+	if String(mark.get("forme", "")) == "massif":
+		add_child(scenery.mountains("Pic", [{"pied": Vector3(at.x, foot, at.y), "hauteur": top - foot,
+			"rayon": radius * float(mark.get("evasement", 1.9)), "graine": 5, "neige": float(mark.get("ligne_neige", 0.62)),
+			"brume": 0.5, "voile": FarLayout.veil(scenery.far.region, distance),
+			"roche": Color(String(mark.get("couleur", "#4a525c"))), "dessus": Color(String(mark.get("neige", "#e4e9f0")))}], 150.0))
+		_mark_life(mark, summit, distance)
+		return
 	var peak := _cone("Pic", radius, radius * 0.05, top - foot, PEAK_SIDES, rock)
 	peak.position = Vector3(at.x, (top + foot) * 0.5, at.y)
 	var cap_h := (top - foot) * 0.14
 	var snow := scenery.shade(Color(String(mark.get("neige", "#e4e9f0"))), distance)
 	var cap := _cone("Calotte", radius * 0.19, radius * 0.045, cap_h, PEAK_SIDES, snow)
 	cap.position = Vector3(at.x, top - cap_h * 0.5 + 0.5, at.y)
-	var summit := Vector3(at.x, top, at.y)
+	_mark_life(mark, summit, distance)
+
+
+## Ce qui vit sur le repère : la fumée du sommet, la lueur du feu aux moments dits.
+func _mark_life(mark: Dictionary, summit: Vector3, distance: float) -> void:
 	var smoke: Dictionary = mark.get("fumee", {})
 	if not smoke.is_empty():
 		add_child(_smoke(summit, smoke, distance))
@@ -83,13 +96,33 @@ func _build_buildings(group: Dictionary) -> void:
 	var spur_spec: Dictionary = group.get("eperon", {})
 	var rock := scenery.shade(Color(String(spur_spec.get("couleur", "#3b4148"))), at.length())
 	var lip := scenery.shade(Color(String(spur_spec.get("couleur_haut", "#7f968c"))), at.length())
-	var spur := _mesh("Eperon_" + String(group.id), _spur_mesh(float(spur_spec.get("rayon_bas", 40.0)),
+	if String(spur_spec.get("forme", "")) == "massif":
+		_crag(group, spur_spec, Vector3(at.x, ground, at.y), minf(ground - foot, float(spur_spec.get("profondeur", INF))))
+	else:
+		var spur := _mesh("Eperon_" + String(group.id), _spur_mesh(float(spur_spec.get("rayon_bas", 40.0)),
 		float(spur_spec.get("rayon_haut", 26.0)), minf(ground - foot, float(spur_spec.get("profondeur", INF))), rock, lip, String(group.id).hash()), Color.WHITE)
-	(spur.material_override as StandardMaterial3D).vertex_color_use_as_albedo = true
-	(spur.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
-	spur.position = Vector3(at.x, ground - 0.05, at.y)
+		(spur.material_override as StandardMaterial3D).vertex_color_use_as_albedo = true
+		(spur.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+		spur.position = Vector3(at.x, ground - 0.05, at.y)
+	# « torches » : [[x, y, z, taille], …] autour du groupe, allumées aux moments des fenêtres.
+	for torch: Array in group.get("torches", []):
+		if scenery.moment in (group.get("fenetres", {}) as Dictionary).get("moments", []):
+			var flame := Vector2(float(torch[0]), float(torch[2])).rotated(-cap)
+			add_child(_glow("Torche", Vector3(at.x + flame.x, ground + float(torch[1]), at.y + flame.y),
+				Color("ff9a48"), float(torch[3])))
 	var windows: Dictionary = group.get("fenetres", {})
 	var lit: bool = scenery.moment in windows.get("moments", [])
+	# « foyer » : {at [x, y, z], couleur, energie, portee} : les torches éclairent les façades, sans ombre.
+	if lit and group.has("foyer"):
+		var fire: Dictionary = group.foyer
+		var lamp := OmniLight3D.new()
+		lamp.name = "Foyer"
+		lamp.light_color = Color(String(fire.couleur))
+		lamp.light_energy = float(fire.energie)
+		lamp.omni_range = float(fire.portee)
+		var beside := Vector2(float(fire.at[0]), float(fire.at[2])).rotated(-cap)
+		lamp.position = Vector3(at.x + beside.x, ground + float(fire.at[1]), at.y + beside.y)
+		add_child(lamp)
 	for spec: Dictionary in group.get("batisses", []):
 		var placed := spec.duplicate(true)
 		var offset := Vector2(float(spec.position[0]), float(spec.position[2])).rotated(-cap)
@@ -110,6 +143,16 @@ func _build_buildings(group: Dictionary) -> void:
 			var size: Array = spec.get("taille", [3, 3, 3])
 			add_child(_glow("Fenetre_" + body.name, body.position + Vector3(0, float(size[2]) * 0.5, 0),
 				Color(String(windows.couleur)), 2.4))
+
+
+## Éperon modelé ([MountainMesh], « forme » : « massif ») : plateau d'herbe, parois à arêtes, pied dans la brume.
+func _crag(group: Dictionary, spec: Dictionary, top: Vector3, depth: float) -> void:
+	var wide := float(spec.get("rayon_bas", 60.0))
+	add_child(scenery.mountains("Eperon_" + String(group.id), [{"pied": top - Vector3(0, depth + 0.3, 0),
+		"hauteur": depth, "rayon": wide, "plateau": float(spec.get("rayon_haut", 26.0)) / wide,
+		"graine": String(group.id).hash() % 1000, "neige": 0.8, "brume": float(spec.get("brume", 0.75)),
+		"voile": float(spec.get("voile", FarLayout.veil(scenery.far.region, Vector2(top.x, top.z).length()))),
+		"roche": Color(String(spec.get("couleur", "#3b4148"))), "dessus": Color(String(spec.get("couleur_haut", "#556b5e")))}], 60.0))
 
 
 ## Éperon de roche sous un groupe lointain : plateau d'herbe ([param lip]), épaule, flancs

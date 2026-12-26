@@ -199,6 +199,12 @@ func painted_material() -> ShaderMaterial:
 			"halo", "lune_rayon"]:
 		material.set_shader_parameter(key, paint[key])
 	material.set_shader_parameter("astre_direction", SkyPaint.star_direction(profile.soleil_rotation))
+	var star: Dictionary = profile.astre
+	if star.has("deg"):
+		material.set_shader_parameter("astre_direction", PlaceSky.star(star.deg))
+	for pair: Array in [["rayon", "lune_rayon"], ["eclat", "lune_eclat"], ["halo", "halo"]]:
+		if star.has(pair[0]):
+			material.set_shader_parameter(pair[1], float(star[pair[0]]))
 	if not paint.lune.is_empty() and ResourceLoader.exists(paint.lune):
 		material.set_shader_parameter("lune", load(paint.lune))
 		material.set_shader_parameter("a_lune", true)
@@ -214,7 +220,7 @@ func _apply_fog(environment: Environment) -> void:
 	environment.fog_sky_affect = profile.brouillard_sur_ciel * (
 		float(SkyPaint.data().get("reglages", {}).get("brouillard_sur_ciel", 0.3))
 		if sky_material != null else 1.0)
-	environment.fog_sun_scatter = 0.15
+	environment.fog_sun_scatter = profile.diffusion
 	var height := float(profile.brouillard_hauteur)
 	environment.fog_height = height
 	environment.fog_height_density = float(profile.brume_basse) if height > 0.0 else 0.0

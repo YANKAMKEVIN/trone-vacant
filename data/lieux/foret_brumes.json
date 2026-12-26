@@ -4,14 +4,23 @@
   "nom": "La Forêt des brumes",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {"region": "monts_voiles", "lieu": "foret_des_brumes", "moment": "jour", "chapitre": 1, "etalonnage": {"nuit": {"exposition": 1.75, "brouillard": {"couleur": "#38496e", "densite": 0.022}}}},
+  "climat": {"region": "monts_voiles", "lieu": "foret_des_brumes", "moment": "jour", "chapitre": 1, "etalonnage": {"nuit": { "diffusion": 0.02, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [19, -14], "rayon": 0.055, "eclat": 0.6, "halo": 0.25},"exposition": 1.75, "brouillard": {"couleur": "#28385c", "densite": 0.022}}}},
   "lointain": {
     "origine": [
       -14,
       128
     ],
     "altitude": -16,
-    "cap_deg": 0
+    "cap_deg": 0,
+    "reglages": {
+      "pied_brume": 14.0,
+      "mer_nuages": {"altitude": -38.0, "rayon": 2000.0, "bancs": {"relief": 18.0, "tuile": 210.0, "calme": 70.0, "derive": 0.6, "moments": {"nuit": {"clair": "53699a", "sombre": "26365a"}}}},
+      "repere": {"forme": "massif"},
+      "voile": {"min": 0.3, "max": 0.75, "portee": 420.0},
+      "anneaux": {"pins": {"absent": true}, "contreforts": {"couleur": "#24323c", "boise": {"rangs": 3, "pas": 5.0, "hauteur": [6, 11], "descente": 0.95}}, "cretes": {"couleur": "#36405a", "fondu": 0.8}},
+      "panorama": {"ciel": [0.28, 0.5], "teintes": {"nuit": "#33446b"}},
+      "reperes_lieux": {"ecole": {"voile": {"nuit": 0.3}, "teinte": "ffdcb4", "torches": [[-2.2, 3.0, 14.6, 3.4], [2.6, 3.0, 14.6, 3.4]], "foyer": {"at": [0, 5, 17], "couleur": "#ff9a4a", "energie": 9.0, "portee": 38}, "eperon": {"forme": "massif", "rayon_haut": 26, "rayon_bas": 74, "couleur": "#55606e", "couleur_haut": "#33433d", "brume": 0.9, "voile": 0.7}}}
+    }
   },
   "plans": {"arrivee": {"depuis": [5, 14, 32], "vise": [0, 1, -8], "duree": 3.5}, "seuils": {"ecole_monts": {"depuis": [2, 7, -18], "vise": [14, 25, -150]}}},
   "size": {
@@ -47,6 +56,15 @@
       ]
     }
   ],
+  "dehors": {
+    "pins": [
+      {"id": "pins_proches", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 0, "leger": true, "semis": {"ecart": [1.6, 5], "pas": 7.5, "hauteur": [8, 11], "graine": 31}},
+      {"id": "pins_milieu", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 1, "leger": true, "dense": true, "semis": {"ecart": [4, 14], "pas": 7.5, "hauteur": [8.5, 13], "graine": 32}},
+      {"id": "pins_pente", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 2, "leger": true, "dense": true, "couronne": {"ecart": [14, 30], "nombre": 56, "hauteur": [9, 14], "graine": 33, "pente": [[0, -1], [14, -4], [22, -7], [30, -11], [50, -20]]}},
+      {"id": "pins_loin", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 3, "leger": true, "dense": true, "couronne": {"ecart": [30, 55], "nombre": 60, "hauteur": [11, 16], "graine": 34, "pente": [[0, -1], [14, -4], [22, -7], [30, -11], [56, -20]]}}
+    ],
+    "brumes": {"couleur": "5a73a6", "accord": 0.3, "opacite": 0.42, "nappes": [[-15, 1, 8, 30, 7], [15, 1, 2, 32, 7], [-14, 0, -16, 34, 8], [8, 0, -34, 46, 9], [-14, 3, -44, 60, 12], [24, 0, -40, 60, 12], [28, -6, -6, 50, 12], [0, 5, -60, 90, 16]]}
+  },
   "surfaces": {
     "terre": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
@@ -69,9 +87,9 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
       "tile_m": 3.0,
-      "roughness": 0.95
+      "relief": 0.6, "tint": "767c84", "roughness": 0.95
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_aiguilles.jpg",
@@ -79,7 +97,7 @@
       "roughness": 0.95
     },
     "stone": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_falaise.jpg",
+      "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
       "tile_m": 6.0
     },
     "bord_sol": {
@@ -91,7 +109,7 @@
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
       "tile_m": 2.2,
       "roughness": 0.95,
-      "tint": "6a5e50"
+      "tint": "41423a"
     }
   },
   "zones": [],
@@ -706,6 +724,7 @@
         "profondeur": 30.0
       }
     ],
+    "arete": {"pente": [0.26, 0.46], "relief": 0.5, "brume": [-24.0, -13.0]},
     "talus": {
       "hauteur": 3.6,
       "largeur": 6.5,

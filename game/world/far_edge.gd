@@ -32,7 +32,11 @@ static func build(layout: RoomLayout, far: FarScenery, parent: Node3D) -> MeshIn
 		SurfaceMaterial.build(lip_spec, "6e7a6a"),
 		SurfaceMaterial.build(surfaces.get("roche", {}), "5a5f66"),
 	]
-	for material in materials:
+	# Arête au-dessus des nuages : le bord prolonge la matière du sol, déjà projetée selon la pente.
+	var ridge := RidgeGround.join_haze(layout, parent.get_parent(), far.haze)
+	if ridge != null:
+		materials = [ridge, ridge]
+	for material in materials if ridge == null else ([] as Array[Material]):
 		(material as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 	var lip_rings := int(spec.get("anneaux_levre", 2))
 	var mesh := ArrayMesh.new()

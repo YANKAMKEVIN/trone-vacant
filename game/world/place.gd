@@ -98,6 +98,7 @@ func _ready() -> void:
 		add_child(sky)
 		KitWind.set_sky(sky.profile)
 		RunningWater.rain(get_node_or_null("Salle/EauVive"), sky.profile.effets)
+		PlaceOutside.tune(layout, self, sky.profile.brouillard_couleur)
 		far = FarScenery.create(layout.data, sky.profile)
 		if far != null:
 			add_child(far)

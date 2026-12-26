@@ -22,7 +22,7 @@
       "nappe": {"rameaux": 44, "taille": 0.4, "epaisseur": 0.24}
     }
   },
-  "nappe": {"rameaux": 46, "taille": 0.62, "epaisseur": 0.34, "dessous": 0.28},
+  "nappe": {"rameaux": 46, "taille": 0.62, "epaisseur": 0.34, "dessous": 0.28, "ton_dessous": 0.56, "ton_pied": 0.68},
   "racines": 5,
   "matieres": {
     "ecorce": "res://assets/decor/ekondo/ecorce.jpg",

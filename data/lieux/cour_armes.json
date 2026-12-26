@@ -11,6 +11,7 @@
     "chapitre": 1,
     "etalonnage": {
       "matin": {
+        "diffusion": 0.04,
         "brouillard": {
           "densite": 0.004,
           "couleur": "#eac3a8"

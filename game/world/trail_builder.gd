@@ -26,6 +26,8 @@ static func build(layout: RoomLayout, root: Node3D, floor_material: Material,
 	var worn: Dictionary = layout.trail.data.get("usure", {})
 	var ground := worn_material(worn, surfaces) if not worn.is_empty() \
 		else terrain_material(surfaces, floor_material)
+	if layout.trail.data.has("arete"):
+		ground = RidgeGround.material(layout.trail.data.arete, surfaces)
 	root.add_child(terrain(field, ground, worn))
 	var paths := Node3D.new()
 	paths.name = "Voies"

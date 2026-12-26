@@ -135,5 +135,28 @@ le baisser avant de toucher aux couleurs.
 - **Lointain réglé pour un seul lieu** : `lointain.reglages` (`voile`, `panorama`, `anneaux.<id>`) ; un anneau
   accepte `boise` ([FarWoods], versant de pins) et `fondu` (part de brume au bas du versant).
 
+## Crêtes, sentier et forêt des brumes (chapitres 1 et 2, second lot)
+
+Toutes ces options sont inactives par défaut : seuls les lieux qui les écrivent changent.
+
+- **Arête au-dessus des nuages** (`trace.arete`, [RidgeGround], `ridge_ground.gdshader`) : herbe projetée selon la
+  pente, roche à deux échelles, brume qui monte des nuages ; le bord naturel ([FarEdge]) prend la même matière.
+  `arete.brume` [bas, haut] en hauteur du lieu : au-dessous, rien ne pousse et la paroi est noyée.
+- **Arête étroite** : `trace.talus.hauteur` très négative (Crêtes : −26 m sur 10 m). Le praticable, sa collision et
+  les bords invisibles ne bougent pas ; seuls les objets posés hors du praticable sont à rapprocher (quatre pins).
+- **Mer de nuages en relief** (`mer_nuages.bancs`, [CloudSea]) et **pics** qui la percent (`pics`, [MountainMesh]),
+  dans `lointain.reglages` du lieu ; `mer_nuages.altitude` la remonte sous un lieu élevé.
+- **Repère et éperon modelés** : `repere.forme` et `reperes_lieux.<id>.eperon.forme` = `massif`. Un groupe lointain
+  accepte `torches` (halos) et `foyer` (une lumière sans ombre), allumés aux moments de ses fenêtres.
+- **Anneau `absent`** : remplacé par des pins modelés (`dehors.pins` avec `semis`, posés sur le terrain hors des voies).
+- **Panorama `ciel`** [début, fin] : la bande peinte cède plus bas au ciel peint. Elle cachait la lune et les étoiles.
+- **Lumière d'un lieu** (`climat.etalonnage.<moment>`) : `diffusion` (part de l'astre dans le brouillard) et `astre`
+  (`deg` [hauteur, cap], `rayon`, `eclat`, `halo`), pour l'œil seul : les ombres suivent toujours `azimut`.
+- **`dehors.brumes.accord`** : la couleur des bancs suit le brouillard du moment.
+- **Stèle gravée** ([RuneStele], `data/decor/stele_sommet.json`) : dalle de roche, signes creusés, filet turquoise.
+
+Appris : les « arbres blancs » de nuit venaient de la lumière de lune diffusée par le brouillard (0,15, commun à tous
+les lieux), multipliée par l'exposition 1,75 ; `diffusion` à 0,02 leur rend le bleu de la brume.
+
 Appris : dans un lot [EkondoMesh], un volume sans couleur de sommet fondu avec un bloc arrondi sort noir
 (`painted` lui donne du blanc) ; une peinture sombre et contrastée (falaise) ne fait pas une bonne pierre taillée.

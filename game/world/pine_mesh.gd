@@ -105,7 +105,8 @@ static func _roots(buf: ShapeBuffer, count: int, foot: float, tile: float, rng: 
 		buf.tube(path, radii, 6, tile * 0.6, Color(0.85, 0.84, 0.82))
 
 
-## Une nappe : rameaux dressés en dôme aplati, et une couche de dessous, sombre et couchée.
+## Une nappe : rameaux dressés en dôme aplati, et une couche de dessous, sombre et couchée. Clarté réglable :
+## `ton_dessous` (couche de dessous, 0.42) et `ton_pied` (pied des rameaux, 0.6).
 static func _pad(buf: ShapeBuffer, spec: Dictionary, centre: Vector3, radius: float,
 		rng: RandomNumberGenerator, light: bool) -> void:
 	var count := int(spec.rameaux)
@@ -127,20 +128,20 @@ static func _pad(buf: ShapeBuffer, spec: Dictionary, centre: Vector3, radius: fl
 		if i >= count - under:
 			at.y = centre.y - rng.randf_range(0.02, 0.1)
 			aim = (out + Vector3.UP * rng.randf_range(-0.28, 0.05)).normalized()
-			tone = 0.42
+			tone = float(spec.get("ton_dessous", 0.42))
 		tone *= rng.randf_range(0.85, 1.12)
 		# Pointes au soleil un peu plus jaunes, dessous plus froid.
 		var color := Color(tone * lerpf(0.92, 1.06, tone), tone, tone * lerpf(1.12, 0.92, tone), 0.0)
 		_sprig(buf, at, aim, (out * u * 0.9 + Vector3.UP).normalized(), size * rng.randf_range(0.8, 1.2),
-			color, rng.randf() * PI)
+			color, rng.randf() * PI, float(spec.get("ton_pied", 0.6)))
 
 
 ## Rameau : deux cartes croisées autour de [param aim], quatre triangles.
 static func _sprig(buf: ShapeBuffer, at: Vector3, aim: Vector3, normal: Vector3, size: float,
-		color: Color, spin: float) -> void:
+		color: Color, spin: float, foot: float) -> void:
 	var side := aim.cross(Vector3.UP if absf(aim.y) < 0.95 else Vector3.RIGHT).normalized().rotated(aim, spin)
 	var base := at - aim * size * 0.12
-	var dark := Color(color.r * 0.6, color.g * 0.62, color.b * 0.66, 0.0)
+	var dark := Color(color.r * foot, color.g * (foot + 0.02), color.b * (foot + 0.06), 0.0)
 	for k in 2:
 		var half := side.rotated(aim, k * PI / 2.0) * size * 0.5
 		var first := buf.verts.size()

@@ -53,18 +53,22 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 	}
 
 
-## La région vue d'un seul lieu : `lointain.reglages` du lieu ajuste `voile`, `panorama` et chaque anneau (par `id`)
-## sans toucher à la région partagée ni aux autres lieux.
+## La région vue d'un seul lieu : `lointain.reglages` du lieu ajuste `voile`, `panorama`, `mer_nuages`, `repere`,
+## `pied_brume`, chaque anneau et chaque groupe de `reperes_lieux` (par `id`), et ajoute des `pics`, sans toucher à la région partagée ni aux autres lieux.
 static func tuned(region: Dictionary, own: Dictionary) -> Dictionary:
 	if own.is_empty():
 		return region
 	var out := region.duplicate()
-	for key: String in ["voile", "panorama"]:
+	for key: String in ["voile", "panorama", "mer_nuages", "repere"]:
 		out[key] = (region.get(key, {}) as Dictionary).merged(own.get(key, {}), true)
-	var rings: Array = []
-	for ring: Dictionary in region.get("anneaux", []):
-		rings.append(ring.merged((own.get("anneaux", {}) as Dictionary).get(str(ring.get("id", "")), {}), true))
-	out["anneaux"] = rings
+	for key: String in ["pied_brume", "pics"]:
+		if own.has(key):
+			out[key] = own[key]
+	for key: String in ["anneaux", "reperes_lieux"]:
+		var items: Array = []
+		for item: Dictionary in region.get(key, []):
+			items.append(item.merged((own.get(key, {}) as Dictionary).get(str(item.get("id", "")), {}), true))
+		out[key] = items
 	return out
 
 

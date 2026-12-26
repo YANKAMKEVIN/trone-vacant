@@ -17,7 +17,8 @@ extends RefCounted
 ##   `rayon_tronc` : collision) ;
 ## - `pins` : pins modelés du dehors ([PineGrove]) ;
 ## - `pieux` : [[x, z, hauteur, rayon, penche (°)], …], pieux de bois nus, sans collision ;
-## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ;
+## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ; `accord` (0 à 1) : la couleur suit
+##   le brouillard du moment, éclairci d'autant ([method tune]) ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
@@ -54,6 +55,14 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 	if spec.has("foret_peinte"):
 		ForestLayers.build(spec.foret_peinte, node)
 	return node
+
+
+## Accorde les bancs de brume bâtis sous [param place] au brouillard du moment ([param haze]).
+static func tune(layout: RoomLayout, place: Node, haze: Color) -> void:
+	var spec: Dictionary = (layout.data.get("dehors", {}) as Dictionary).get("brumes", {})
+	var mist := place.get_node_or_null("Salle/Dehors/Brumes") as MultiMeshInstance3D
+	if spec.has("accord") and mist != null:
+		(mist.material_override as ShaderMaterial).set_shader_parameter("couleur", haze.lightened(float(spec.accord)))
 
 
 ## Emplacements (x, z, tour en radians, taille) d'une ligne : ses points, sinon son semis.

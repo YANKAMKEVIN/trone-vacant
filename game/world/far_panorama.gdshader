@@ -16,6 +16,8 @@ uniform float offset = 0.0;
 // Parts de la hauteur fondues en bas (brume) et en haut (ciel).
 uniform float haze_band = 0.28;
 uniform float sky_band = 0.3;
+// Hauteur où la bande a fini de céder au ciel peint et à la lune (1 : tout en haut).
+uniform float sky_end = 1.0;
 
 void fragment() {
 	float around = fract(UV.x + offset) * float(parts);
@@ -35,5 +37,5 @@ void fragment() {
 	float from_bottom = 1.0 - UV.y;
 	color = mix(haze.rgb, color, smoothstep(0.0, haze_band, from_bottom));
 	ALBEDO = color;
-	ALPHA = 1.0 - smoothstep(1.0 - sky_band, 1.0, from_bottom);
+	ALPHA = 1.0 - smoothstep(sky_end - sky_band, sky_end, from_bottom);
 }

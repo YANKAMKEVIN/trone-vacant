@@ -23,6 +23,8 @@ ciel des lieux en plein air était un dégradé de deux couleurs calculé par le
   aveuglant) ; **la lune** est à la place de la lumière de nuit, avec son halo : peinte
   (`lune.webp`, disque fondu au bord par l'outil ; un disque pâle tracé par le shader si l'image manque) ; les étoiles
   sont dans les peintures de nuit.
+- **Lune posée pour l'œil** : `climat.etalonnage.nuit.astre` d'un lieu (`deg` [hauteur, cap], `rayon`, `eclat`, `halo`)
+  la place dans le cadre du chemin (Sentier, Forêt des brumes) sans tourner la lumière ni les ombres.
 - **Emprunts** (`emprunts` de `ciel.json`) : tant qu'une région n'a pas sa peinture pour un
   moment, elle prend celle d'une région voisine (au plus trois sauts), recolorée par l'accord à
   ses propres couleurs. Aucun lieu ne retombe sur le dégradé du moteur. Depuis le 12 décembre,

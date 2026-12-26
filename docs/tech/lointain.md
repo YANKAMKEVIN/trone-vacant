@@ -117,6 +117,9 @@ sans arrêter Kamé).
 Ajouter le lointain à un lieu : une section `lointain` (origine, altitude, cap) ; à une région :
 un fichier `data/lointain/<region>.json` (copier celui des Monts, régler relief et couleurs).
 
+Réglages d'un seul lieu (`lointain.reglages`) : `voile`, `panorama`, `mer_nuages`, `repere`, `pied_brume`, `pics`, et
+chaque entrée d'`anneaux` ou de `reperes_lieux` par son `id`. Détail et exemples : `decors-en-profondeur.md`.
+
 ## Coût
 
 Environ 7 000 triangles opaques sans lumière et 41 appels de dessin (dont l'École), aucune ombre,
