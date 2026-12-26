@@ -1626,3 +1626,17 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch13-v2.jpg`. Limites 
 | Peaux vertes sous la lueur | points de lueur de `plaine_main` abaissés à 0,15 m | non revu au banc |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-siege-v2.jpg`. Limites : le clip `chute` est celui des combats, le corps tombe sur le dos bras ouverts quel que soit le personnage ; pas de flèches visibles ; Modou après son duel reste debout ; la herse et les hommes de Bakary ne sont pas montrés ; vu au banc seulement, pas en film continu.
+
+## Chapitre 14, le palais et les fins, bloquants de la relecture artistique (26/12)
+
+| Bloquant | Correction | Preuve |
+|---|---|---|
+| Dernière image : les mains ne se tiennent pas | `couronnement_mains` : contacts des deux mains vers un même point, plan serré puis plan taille | banc `couronnement` |
+| « La couronne sur la tête », sans couronne | accessoire `couronne.tscn` sur la tête de Kamé, insert `couronne` | banc `couronnement` |
+| Poignard lu comme une allégeance, coup de deux images | bras levé au-dessus de la tête, tenu 1 s, abattu et tenu 0,75 s | banc `anti` |
+| Riposte d'Essomba illisible, main vide | sabre en main, bras levé puis abattu, Ebongué encaisse et tombe étendu | banc `anti` |
+| Ngono en boule, main non jouée | chute étendue, Essomba à genoux, main tendue vers elle (contact) | banc `anti` |
+| Mort d'Essomba : gros plan renversé, Kamé debout | inserts `essomba_sol` et `kame_genou` refaits, Kamé à genoux dans `essomba_yeux_fermes` | banc `duel` |
+| Exil : silhouettes dans la salle vide, pas de lettre | jumeaux placés hors champ, lettre agrandie en main droite levée | banc `exil` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-palais-v2.jpg`. Ressource nouvelle : `assets/decor/recit/couronne.tscn`, maillages primitifs de Godot assemblés à la main pour ce jeu, sans source externe. Limites : la lettre reste peu lisible ; Ngono au sol est vue de dessus, pas de face ; le sabre d'Essomba apparaît au changement de plan ; pâleur d'Essomba sous la verrière non traitée ; retour en jeu caméra dans le dos non traité ; vu au banc seulement.

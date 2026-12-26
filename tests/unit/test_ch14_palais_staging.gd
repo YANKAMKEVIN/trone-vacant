@@ -69,8 +69,12 @@ func test_antechamber_plays_the_stabbing_in_order() -> void:
 	assert_eq(played, ANTECHAMBER)
 	var takes := _takes()
 	assert_eq(str(takes.antichambre_poignard.objets.poignard[0].arme), "couteau")
-	assert_eq(str((takes.antichambre_ngono.acteurs.ngono as Array).back().pose), "a_terre")
-	assert_eq(str((takes.antichambre_coup.acteurs.ebongue as Array).back().pose), "a_terre")
+	assert_eq(str((takes.antichambre_ngono.acteurs.ngono as Array).back().clip), "chute", "Ngono tombe étendue")
+	assert_eq(str((takes.antichambre_coup.acteurs.ebongue as Array).back().clip), "chute")
+	assert_eq(str(takes.antichambre_coup.objets.lame[0].acteur), "essomba", "on voit qui frappe")
+	assert_eq(str(takes.antichambre_fils.contacts.essomba.Right.acteur), "ngono", "la main tenue est jouée")
+	assert_true(ResourceLoader.exists(str(takes.couronnement_mains.objets.couronne[0].modele)), "la couronne existe")
+	assert_true(takes.couronnement_mains.contacts.sika.has("Right") and takes.couronnement_mains.contacts_heros.kame.has("Left"), "les mains se tiennent")
 
 
 func test_trigger_bodies_start_where_the_first_take_puts_them() -> void:

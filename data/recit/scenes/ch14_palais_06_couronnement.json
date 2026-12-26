@@ -24,7 +24,9 @@
       "dit": "kame",
       "texte": "(La couronne sur la tête, il cherche la main de sa sœur.) Je la porterai. Mais c'est toi qui me diras quand je la porte mal.",
       "humeur": "solennel",
-      "geste": ""
+      "geste": "",
+      "plan": "insert",
+      "objet": "couronne"
     },
     {
       "dit": "sika",
