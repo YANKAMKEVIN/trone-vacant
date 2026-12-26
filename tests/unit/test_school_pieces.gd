@@ -24,7 +24,8 @@ func test_the_school_has_its_high_hall_above_the_painted_range() -> void:
 	var data := RoomLayout.load_place("ecole_monts").data
 	var models: Array = data.props.map(
 		func(p: Dictionary) -> String: return str(p.model).get_file().get_basename())
-	assert_has(models, "grande_salle")
+	assert_does_not_have(models, "grande_salle", "la salle haute est bâtie dans le moteur ([GreatHall])")
+	assert_eq(str(DataFile.load_dict(str(data.architecture)).genre), "salle_monts")
 	assert_has(models, "rosace_cour")
 	assert_does_not_have(models, "pics_rocheux")
 	assert_true(bool(data.lointain.reglages.panorama.entier), "lointain peint entier")

@@ -164,11 +164,11 @@
       "roughness": 0.95
     },
     "floor": {
-      "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
+      "albedo": "res://assets/decor/chapitre1/textures/monts_dalles_douces.jpg",
       "tile_m": 4.6,
       "roughness": 0.9,
-      "tint": "95a2ff",
-      "clarte": 2.65,
+      "tint": "9aa4ee",
+      "clarte": 1.85,
       "plages": {
         "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
         "tile_m": 15.0
@@ -189,6 +189,13 @@
       "tile_m": 3.0,
       "roughness": 0.95,
       "tint": "c4b98c"
+    },
+    "galet": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 1.1,
+      "roughness": 0.95,
+      "tint": "98afea",
+      "clarte": 2.0
     }
   },
   "zones": [
@@ -196,37 +203,40 @@
       "id": "herbe_so",
       "surface": "herbe",
       "centre": [
-        -7.5,
-        12.0
+        -8.6,
+        12.6
       ],
       "taille": [
-        8.0,
-        5.5
-      ]
+        9.4,
+        6.4
+      ],
+      "fondu": 1.6
     },
     {
       "id": "herbe_se",
       "surface": "herbe",
       "centre": [
-        7.5,
-        12.0
+        8.6,
+        12.6
       ],
       "taille": [
-        8.0,
-        5.5
-      ]
+        9.4,
+        6.4
+      ],
+      "fondu": 1.6
     },
     {
       "id": "herbe_n",
       "surface": "herbe",
       "centre": [
-        0.0,
-        -13.8
+        0,
+        -14.1
       ],
       "taille": [
-        24.0,
-        2.4
-      ]
+        25,
+        3.2
+      ],
+      "fondu": 1.3
     }
   ],
   "props": [
@@ -359,19 +369,6 @@
       "collider_scale": 0.3
     },
     {
-      "id": "salle_haute",
-      "model": "res://assets/decor/montagne/grande_salle.glb",
-      "position": [
-        0,
-        -3.6,
-        -21.0
-      ],
-      "yaw_deg": 0,
-      "height": 12.0,
-      "collider": "none",
-      "cast_shadow": false
-    },
-    {
       "id": "rosace",
       "model": "res://assets/decor/montagne/rosace_cour.glb",
       "position": [
@@ -485,6 +482,14 @@
         7.6,
         0.5,
         2.4
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -500,6 +505,14 @@
         19.4,
         0.5,
         2.4
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -515,6 +528,14 @@
         7.6,
         0.5,
         2.4
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -530,6 +551,14 @@
         19.4,
         0.5,
         1.0
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -545,6 +574,14 @@
         10.0,
         0.5,
         1.0
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -560,6 +597,14 @@
         10.0,
         0.5,
         1.0
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -575,6 +620,14 @@
         10.0,
         0.5,
         0.9
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -590,6 +643,14 @@
         10.0,
         0.5,
         0.9
+      ],
+      "galets": [
+        "b8b0a4",
+        "a59c90",
+        "c4b8a6",
+        "958d84",
+        "aea89f",
+        "b5a590"
       ]
     },
     {
@@ -686,6 +747,70 @@
         2.4
       ],
       "sway": 0.04,
+      "alpha_cut": true
+    },
+    {
+      "id": "banniere_mat_o",
+      "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+      "position": [
+        -7.9,
+        7.0,
+        -19.36
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.05,
+        2.4
+      ],
+      "sway": 0.05,
+      "alpha_cut": true
+    },
+    {
+      "id": "banniere_mat_e",
+      "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+      "position": [
+        7.9,
+        7.0,
+        -19.36
+      ],
+      "yaw_deg": 0,
+      "size": [
+        1.05,
+        2.4
+      ],
+      "sway": 0.05,
+      "alpha_cut": true
+    },
+    {
+      "id": "banniere_salle_o",
+      "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+      "position": [
+        -3.05,
+        4.05,
+        -19.38
+      ],
+      "yaw_deg": 0,
+      "size": [
+        0.75,
+        1.9
+      ],
+      "sway": 0.05,
+      "alpha_cut": true
+    },
+    {
+      "id": "banniere_salle_e",
+      "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+      "position": [
+        3.05,
+        4.05,
+        -19.38
+      ],
+      "yaw_deg": 0,
+      "size": [
+        0.75,
+        1.9
+      ],
+      "sway": 0.05,
       "alpha_cut": true
     }
   ],
@@ -807,6 +932,43 @@
           ]
         },
         "dense": true
+      },
+      {
+        "id": "pins_sortie",
+        "modele": "res://data/decor/pin_monts.json",
+        "forme": "droit",
+        "variante": 1,
+        "leger": true,
+        "points": [
+          [
+            -2.6,
+            -5.2,
+            25,
+            0,
+            6.6
+          ],
+          [
+            1.4,
+            -7.0,
+            30,
+            0,
+            8.2
+          ],
+          [
+            4.6,
+            -5.0,
+            24,
+            0,
+            6.8
+          ],
+          [
+            -6.5,
+            -5.0,
+            27,
+            0,
+            8.0
+          ]
+        ]
       }
     ],
     "brumes": {
@@ -854,6 +1016,72 @@
           14
         ]
       ]
-    }
-  }
+    },
+    "touffes": [
+      {
+        "id": "herbe_muret_n",
+        "centre": [
+          0,
+          -14.1
+        ],
+        "taille": [
+          22,
+          0.7
+        ],
+        "nombre": 54,
+        "hauteur": [
+          0.18,
+          0.42
+        ],
+        "graine": 61,
+        "pied": "2f3a22",
+        "pointe": "8a9654",
+        "dense": true,
+        "y": 0.0
+      },
+      {
+        "id": "herbe_muret_so",
+        "centre": [
+          -7.6,
+          14.1
+        ],
+        "taille": [
+          7.6,
+          0.9
+        ],
+        "nombre": 26,
+        "hauteur": [
+          0.2,
+          0.45
+        ],
+        "graine": 62,
+        "pied": "2f3a22",
+        "pointe": "8a9654",
+        "dense": true,
+        "y": 0.0
+      },
+      {
+        "id": "herbe_muret_se",
+        "centre": [
+          7.6,
+          14.1
+        ],
+        "taille": [
+          7.6,
+          0.9
+        ],
+        "nombre": 26,
+        "hauteur": [
+          0.2,
+          0.45
+        ],
+        "graine": 63,
+        "pied": "2f3a22",
+        "pointe": "8a9654",
+        "dense": true,
+        "y": 0.0
+      }
+    ]
+  },
+  "architecture": "res://data/decor/salle_haute.json"
 }

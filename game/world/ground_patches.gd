@@ -9,7 +9,8 @@ extends RefCounted
 ## posée sur une autre), `solide` (collision : un bassin qu'on ne traverse pas), `couleur`
 ## (teinte si la texture manque), `metal` (reflet métallique, pour l'eau). Une zone `decal`
 ## (chemin d'une image à transparence : natte, cercle gravé) pose l'image entière à plat, sans
-## répétition ni collision, tournée de `yaw_deg`.
+## répétition ni collision, tournée de `yaw_deg`. `fondu` (m) : le bord s'efface dans le sol, d'un tracé
+## irrégulier, au lieu de finir en dalle nette.
 
 ## Épaisseur d'une zone sans « hauteur » [D] : juste au-dessus du sol, sans z-fighting.
 const DEFAULT_HEIGHT: float = 0.02
@@ -21,7 +22,12 @@ static func build(zones: Array, surfaces: Dictionary, parent: Node3D) -> Node3D:
 	root.name = "Zones"
 	parent.add_child(root)
 	for zone: Dictionary in zones:
-		root.add_child(place(zone, surfaces))
+		var node := place(zone, surfaces)
+		root.add_child(node)
+		if zone.has("fondu"):
+			# La dalle reste à son nom, cachée : la lumière cuite du lieu la retrouve par son chemin.
+			node.visible = false
+			root.add_child(faded(zone, surfaces))
 	return root
 
 
@@ -60,6 +66,37 @@ static func place(zone: Dictionary, surfaces: Dictionary) -> Node3D:
 	collider.position.y = shape.size.y / 2.0 - height / 2.0
 	body.add_child(collider)
 	return body
+
+
+## Nappe au bord fondu, à la matière d'un chemin ([SoftPath]) : grille fine dont l'opacité tombe vers le bord.
+static func faded(zone: Dictionary, surfaces: Dictionary) -> MeshInstance3D:
+	var fade := float(zone.fondu)
+	var half := Vector2(zone.taille[0], zone.taille[1]) / 2.0
+	var plane := PlaneMesh.new()
+	plane.size = half * 2.0
+	plane.subdivide_width = clampi(int(half.x * 2.0 / 0.35), 4, 80)
+	plane.subdivide_depth = clampi(int(half.y * 2.0 / 0.35), 4, 80)
+	var arrays := plane.get_mesh_arrays()
+	var noise := FastNoiseLite.new()
+	noise.seed = hash(str(zone.get("id", "")))
+	noise.frequency = 0.35
+	var tones := PackedColorArray()
+	for p: Vector3 in arrays[Mesh.ARRAY_VERTEX]:
+		# Coins arrondis : distance au rectangle rentré de `fondu`, puis un méandre.
+		var past := (Vector2(absf(p.x), absf(p.z)) - (half - Vector2.ONE * fade).max(Vector2.ZERO)).max(Vector2.ZERO).length()
+		var rim := maxf(half.x - absf(p.x), 0.0) * maxf(half.y - absf(p.z), 0.0)
+		var alpha := clampf(1.0 - past / fade + 0.75 * noise.get_noise_2d(p.x, p.z), 0.0, 1.0)
+		tones.append(Color(1, 1, 1, alpha if rim > 0.001 else 0.0))
+	arrays[Mesh.ARRAY_COLOR] = tones
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var instance := MeshInstance3D.new()
+	instance.name = str(zone.get("id", "zone")) + "_fondue"
+	instance.mesh = mesh
+	instance.material_override = SoftPath.material(surfaces.get(str(zone.surface), {}))
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.position = Vector3(zone.centre[0], float(zone.get("y", DEFAULT_HEIGHT)), zone.centre[1])
+	return instance
 
 
 ## Image posée à plat (son fond transparent découpé), juste au-dessus du sol.

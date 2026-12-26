@@ -6,26 +6,27 @@ extends RefCounted
 
 
 ## Mur de [param size] = longueur (x), hauteur, épaisseur, pied à y = 0, centré. Le faîte ondule.
-static func wall(size: Vector3, seed_value: int, tones: Array) -> ArrayMesh:
+## [param coarse] : grosseur des pierres (1 : comme la Cour d'armes ; 1,4 : deux fois moins de pierres).
+static func wall(size: Vector3, seed_value: int, tones: Array, coarse: float = 1.0) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var buf := ShapeBuffer.new()
 	# Âme sombre : aucun jour entre deux pierres.
-	buf.stone(KitShapes._block(Vector3(size.x, size.y * 0.86, size.z * 0.55), 0.02, 0.0, 0.0, 1, -INF, 1),
+	buf.stone(KitShapes._block(Vector3(size.x, size.y * 0.86, size.z * (0.55 if size.y / coarse < 2.0 else 0.4)), 0.02, 0.0, 0.0, 1, -INF, 1),
 		Transform3D(Basis(), Vector3(0, size.y * 0.43, 0)), Color(0.16, 0.15, 0.14))
-	var courses := maxi(2, roundi(size.y / 0.25))
+	var courses := maxi(2, roundi(size.y / (0.25 * coarse)))
 	var course_h := size.y / courses
 	for c in courses:
 		var x := -size.x / 2.0 - rng.randf() * 0.25
 		while x < size.x / 2.0 - 0.08:
-			var length := rng.randf_range(0.3, 0.72)
+			var length := rng.randf_range(0.3, 0.72) * coarse
 			var left := maxf(x, -size.x / 2.0)
 			var right := minf(x + length, size.x / 2.0)
 			x += length
 			if right - left < 0.14:
 				continue
 			var tall := course_h * rng.randf_range(0.98, 1.22)
-			var thick := size.z * rng.randf_range(0.86, 1.06) * (1.0 - 0.05 * c)
+			var thick := size.z * rng.randf_range(0.86, 1.06) * maxf(1.0 - 0.05 * c, 0.65)
 			var part := KitShapes._block(Vector3(right - left + 0.015, tall, thick), minf(0.11, tall * 0.42),
 				0.02, 0.05, rng.randi(), -course_h * (c + 0.5), 2)
 			var turn := Basis.from_euler(Vector3(rng.randf_range(-0.05, 0.05), rng.randf_range(-0.05, 0.05),

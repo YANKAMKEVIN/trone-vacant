@@ -47,6 +47,12 @@ static func materials_for(surfaces: Dictionary) -> Dictionary:
 		if key == "chaume":
 			material.metallic_specular = 0.08
 		materials[key] = material
+	# Pierre des murets en `galets` : la teinte de chaque pierre est dans ses sommets.
+	if surfaces.has("galet"):
+		materials["galet"] = SurfaceMaterial.build(surfaces.galet, FALLBACK.pierre_seche)
+		materials.galet.vertex_color_use_as_albedo = true
+		materials.galet.vertex_color_is_srgb = true
+		materials.galet.metallic_specular = 0.12
 	return materials
 
 
@@ -87,6 +93,11 @@ static func place(spec: Dictionary, materials: Dictionary,
 			body.add_to_group(TrailDressing.DENSE_GROUP)
 	else:
 		KitModeled.dress(body, kind, size, materials, keep_bake_proxies)
+		# `galets` (teintes) : le muret est en pierres sèches jointives ([DryStone]), sans jour entre elles.
+		if kind == "muret" and spec.has("galets"):
+			var stones := body.get_child(-1) as MeshInstance3D
+			stones.mesh = DryStone.wall(size, hash(body.name), spec.galets, 1.4)
+			stones.material_override = materials.get("galet", materials.pierre_seche)
 		if kind == "maison" and spec.has("motif"):
 			KitVillage.house_frieze(body, size, spec)
 	if not kind in KitVillage.LIGHT and not KitWind.is_light(kind):
