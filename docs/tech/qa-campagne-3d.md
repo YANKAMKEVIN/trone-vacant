@@ -1288,3 +1288,11 @@ Réponse au second tour de critique. Scènes réelles filmées par le banc muet 
 - Planches : `autel3-cachee.jpg`, `autel3-montree.jpg`, `soin3-morsure.jpg`, `soin3-cadres.jpg` dans `docs/qa/captures/campagne-2026-12-24/`.
 - Tests : `altar` 13/13, `gorge` 20/20 (nouveau `tests/unit/test_gorge_line_frames.gd`), `check_size`, `check_data`, `i18n` verts.
 - Limites : gueule du chien fermée (pas d'os de mâchoire) ; après la coupe le chien finit son attaque puis repart ; le grenier occupe encore environ 15 % du cadre du recul en branche montrée ; cadre « Tes mains… » où Sika est en partie devant Ndèye. Reports listés dans `docs/etat-projet.md`. Aucun 18/20 validé.
+
+## Chapitre 4, réponse au premier tour — `870e15a6`
+
+- Film continu depuis `film-ch3-bd2fb944/chapitre3_region-save.json` : 20 114 images, 2 514 s, terminé, 94 repères, 0 erreur ; dossier `build/qa-campagne/film-ch4-870e15a6/`.
+- Scènes réelles relues au banc : rempart (2 967 images, finie) et Ewané (7 399 images, finie, branche épargner).
+- Tests : `ch4_ewane_parley` 8/8 (lance dressée puis abaissée vers l'enfant, une seule lance d'une prise à l'autre, corps de Ndèye et Tano), 140 tests de région et de mise en scène, `gorge` et `altar` verts après la retouche des accessoires ; robots 3D et 2D du chapitre 4 réussis ; taille, données, traductions, budget verts.
+- Code : `game/story/performance_prop.gd` accepte une arme du registre `armes_combat.json` (aucune ressource nouvelle) et garde un objet sur son attache d'une prise à l'autre.
+- Limites : branche « Livrer » non refilmée ; l'enfant reste debout ; lumière de Kossa, Bassin et combats non repris. Aucun 18/20 validé.

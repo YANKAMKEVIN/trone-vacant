@@ -50,7 +50,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 - Chapitre 4 : Néné sans corps, combats longs.
 - Pour Kevin : place de la phrase « Un dernier chien bondit… », pose de victoire avant les répliques graves, âge apparent de Ndèye et Tano, glyphes restant allumés.
 
-Suite : bloquants du premier tour de critique du chapitre 4 (lance du soldat, genou d'Ewané, Ndèye à l'image, hommes de Kossa, entrée de Sika), puis chapitre 5 depuis `build/qa-campagne/film-ch4-11325f01/chapitre4_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 4, réponse au premier tour (26/12, `870e15a6`)** — les cinq bloquants sont corrigés et confirmés par un film continu (20 114 images, 2 514 s, terminé, 0 erreur) : le soldat tient une lance du registre et l'abaisse vers l'enfant ; Ndèye et Tano ont un corps au rempart et sont cadrés quand Ndèye parle ; Sika contourne la cheffe ; le genou d'Ewané se lit en plan large sous sa réplique ; les hommes de Kossa sont au centre sous « Donne-le-nous ». Visage serré, regard baissé pour la clé. Planche `ch4-tour2.jpg`. Restent ouverts : enfant debout au lieu de couchée, insert mains et eau au Bassin, lumière de Kossa trop rose, fuite marchée, relevé d'Ewané en quatre images, casque déjà porté, pose de victoire.
+
+Suite : chapitre 5 depuis `build/qa-campagne/film-ch4-11325f01/chapitre4_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
