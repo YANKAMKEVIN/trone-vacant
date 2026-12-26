@@ -5397,7 +5397,7 @@
             "glyphes": [
               {
                 "couleur": "38e6dc",
-                "epaisseur": 0.012,
+                "epaisseur": 0.013,
                 "points": [
                   [
                     0.13,
@@ -5543,7 +5543,7 @@
               },
               {
                 "couleur": "e9bd67",
-                "epaisseur": 0.009,
+                "epaisseur": 0.011,
                 "points": [
                   [
                     0.18,
@@ -5569,7 +5569,7 @@
               },
               {
                 "couleur": "e9bd67",
-                "epaisseur": 0.009,
+                "epaisseur": 0.011,
                 "points": [
                   [
                     -0.26,
@@ -5585,7 +5585,12 @@
                   ]
                 ]
               }
-            ]
+            ],
+            "sillon": {
+              "couleur": "12262b",
+              "opacite": 0.55,
+              "largeur": 2.1
+            }
           }
         ]
       },

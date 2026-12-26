@@ -130,3 +130,38 @@ func test_the_legacy_cour_keeps_its_original_altar_and_no_regional_effect() -> v
  assert_null(_take(place))
  assert_eq(place.state.flags, flags)
  place.free()
+
+func _luminance(color: Color) -> float:
+ var linear := color.srgb_to_linear()
+ return .2126 * linear.r + .7152 * linear.g + .0722 * linear.b
+
+func test_each_fine_stroke_sits_on_its_own_dark_groove_for_daylight() -> void:
+ var place := await _place(true)
+ var take := _take(place)
+ take._apply(4.0)
+ var root: Node3D = take.objects.vision.node
+ var spec: Dictionary = take.spec.objets.vision[0]
+ assert_lte(float(spec.energie), 1.8, "la lisibilité ne vient pas d'une lumière plus forte")
+ assert_eq(root.find_children("*", "Light3D", true, false).size(), 0, "aucune lumière ajoutée")
+ for i in root.get_child_count():
+  var stroke := root.get_child(i) as MeshInstance3D
+  var groove := stroke.get_node("Sillon") as MeshInstance3D
+  assert_eq(stroke.get_child_count(), 1, "un seul sillon par trait")
+  assert_lte(float(spec.glyphes[i].epaisseur), .014, "le trait reste fin")
+  var tint: Color = stroke.material_override.get_shader_parameter("teinte")
+  var shade: Color = groove.material_override.get_shader_parameter("teinte")
+  assert_true(tint.is_equal_approx(Color(str(spec.glyphes[i].couleur))), "turquoise et or d'origine")
+  assert_gt((_luminance(tint) + .05) / (_luminance(shade) + .05), 4.5, "contraste du trait sur son sillon")
+  assert_between(shade.a, .4, .7, "le sillon assombrit sans masquer la pierre")
+  assert_lt(groove.position.z, 0.0, "le sillon est sous le trait")
+  assert_lt(groove.material_override.render_priority, stroke.material_override.render_priority)
+  var wide := groove.mesh.get_aabb().size
+  var fine := stroke.mesh.get_aabb().size
+  assert_gt(wide.x + wide.y, fine.x + fine.y, "le sillon déborde du trait")
+  assert_lt(maxf(wide.x - fine.x, wide.y - fine.y), .04, "sans devenir un cartouche")
+  assert_eq(float(groove.material_override.get_shader_parameter("revelation")), 1.0)
+  assert_eq(float(groove.material_override.get_shader_parameter("energie")), 0.0)
+ take._apply(0.0)
+ for material: ShaderMaterial in take.objects.vision.materials:
+  assert_eq(float(material.get_shader_parameter("revelation")), 0.0, "le sillon apparaît avec le trait")
+ place.free()
