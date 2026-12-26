@@ -56,7 +56,11 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 Encore ouverts au chapitre 5 : branches Pardon, jugement de la mère, Issa délivré et variantes puits et vent non filmées en 3D ; intérieur du Grenier très sombre ; arrivée de Nafi sans jeu d'acteur. Les 0 cauri et le sac vide de l'équipe de Kamé en fin de film sont une limite du conducteur, pas une récompense perdue : les combats ne donnent pas de cauris, ils viennent des trouvailles du monde (quinze dans `savanes_region`, 470 cauris et six objets) et des quêtes annexes, que le conducteur du chemin principal ne ramasse pas ; les trois baumes de départ sont consommés en combat.
 
-Suite : chapitre 6 depuis `build/qa-campagne/film-ch5-b08a2a95/chapitre5_region-save.json` (sauvegarde antérieure aux trois retouches de cadre, sans effet sur l'état). Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 6 en continuité (26/12)** : film continu depuis la fin du chapitre 5, 28 992 images, 3 624 s, terminé, 0 erreur (`build/qa-campagne/film-ch6-6d905b97/`). Chapitre nettement moins mis en scène que le 5 : beaucoup d'actions sont racontées entre parenthèses sur le visage de Sika. Trois défauts corrigés : Ndèye, qui parlait une douzaine de fois sans corps, marche maintenant avec Sika aux Lacs (clé `compagnons` de `data/recit/declencheurs/lacs_region.json`, compagnon de route hors équipe) et elle est cadrée quand elle parle ; la chute d'Owona est jouée (prises `owona_genoux` et `owona_bascule`) ; Ébéné rejoint Nanga qui le serre contre lui (`nanga_ebene`). Sauvegarde de sortie : `chapitre6.fini`, Coumba dans l'équipe, 140 cauris. Robots 3D (Brume et Jour) et 2D réussis. Planche `docs/qa/captures/campagne-2026-12-24/ch6-corps.jpg`.
+
+Encore ouverts au chapitre 6 : le sommet du Grand Puits est un replat d'herbe, Owona bascule hors champ et non dans l'eau ; réveil dans la pirogue joué debout sur la berge ; Sadio absent du sauvetage de Coumba ; héron, torche du grenier, lampes du ponton, tunique et brume des puits seulement racontés ; « Un riziculteur » joué par un corps de femme ; branches Jour, Owona noyé et serment refusé non filmées.
+
+Suite : dernière passe demandée par l'équipe artistique sur les chapitres 3, 4 et 5, puis chapitre 7 depuis `build/qa-campagne/film-ch6-6d905b97/chapitre6_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
