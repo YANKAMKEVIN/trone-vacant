@@ -425,7 +425,8 @@
       "masque": "res://assets/personnages/tchakounte/tchakounte_peau.png",
       "mesuree": "594237",
       "correction": 0.9,
-      "cible": "ebene"
+      "cible": "ebene",
+      "masque_visage": "res://assets/personnages/tchakounte/tchakounte_visage_peau.png"
     },
     "tchami": {
       "masque": "res://assets/personnages/tchami/tchami_peau.png",
