@@ -54,7 +54,7 @@
     }
   ],
   "surfaces": {
-    "galet": {"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg", "tile_m": 1.1, "roughness": 0.95, "tint": "8fb0ff", "clarte": 2.0},
+    "galet": {"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg", "tile_m": 1.1, "roughness": 0.95, "tint": "98b2ec", "clarte": 2.5},
     "bord_sol": {"albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg", "tile_m": 3.0, "roughness": 0.95, "tint": "d2c39a"},
     "terre": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
