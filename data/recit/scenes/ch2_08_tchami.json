@@ -8,7 +8,26 @@
     },
     {
       "dit": "tchami",
-      "texte": "Le fils du roi. Enchanté. Je m'appelle Tchami, et je ne te veux aucun mal personnel."
+      "texte": "Le fils du roi. Enchanté. Je m'appelle Tchami, et je ne te veux aucun mal personnel.",
+      "se_tourne": true,
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          4.4,
+          1.7,
+          3.5
+        ],
+        "vise": [
+          -0.6,
+          1.0,
+          2.1
+        ],
+        "fov_deg": 44
+      },
+      "ecarter": {
+        "tidiane": 0.7
+      }
     },
     {
       "dit": "kame",
@@ -43,8 +62,20 @@
       "etiquette": "apres"
     },
     {
+      "cinematique": true
+    },
+    {
       "dit": "tchami",
-      "texte": "(À terre.) D'autres viendront. Tant que tu seras ici, ils monteront. Ton école brûlera pour toi, petit prince."
+      "texte": "(À terre.) D'autres viendront. Tant que tu seras ici, ils monteront. Ton école brûlera pour toi, petit prince.",
+      "au_sol": "tchami",
+      "plan": "plongee",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [0.0, 2.0, 4.8],
+        "vise": [-1.38, -0.05, 4.4],
+        "fov_deg": 34,
+        "lumiere": "rapproche"
+      }
     },
     {
       "choix": [
@@ -58,7 +89,8 @@
           "engage": "L'abattre",
           "aller": "abat"
         }
-      ]
+      ],
+      "hors_champ": true
     },
     {
       "etiquette": "epargne"
@@ -71,7 +103,15 @@
     },
     {
       "dit": "tchami",
-      "texte": "(Il se relève lentement.) Courtois jusqu'au bout. Ton père l'était aussi."
+      "texte": "(Il se relève lentement.) Courtois jusqu'au bout. Ton père l'était aussi.",
+      "plan": "plongee",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [0.0, 2.0, 4.8],
+        "vise": [-1.38, -0.05, 4.4],
+        "fov_deg": 34,
+        "lumiere": "rapproche"
+      }
     },
     {
       "aller": "fin"
@@ -87,14 +127,16 @@
     },
     {
       "dit": "tidiane",
-      "texte": "(Il détourne les yeux.) …"
+      "texte": "(Il détourne les yeux.) …",
+      "humeur": "tristesse"
     },
     {
       "etiquette": "fin"
     },
     {
       "dit": "kame",
-      "texte": "Il a raison. Tant que je suis ici, ils reviendront."
+      "texte": "Il a raison. Tant que je suis ici, ils reviendront.",
+      "humeur": "tristesse"
     },
     {
       "pose": {

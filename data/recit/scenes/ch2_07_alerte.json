@@ -8,19 +8,28 @@
     },
     {
       "dit": "tidiane",
-      "texte": "Kamé ! Des hommes montent par la Passe. Des chasseurs, une vingtaine."
+      "texte": "Kamé ! Des hommes montent par la Passe. Des chasseurs, une vingtaine.",
+      "humeur": "peur",
+      "se_tourne": true
     },
     {
       "dit": "sekou",
-      "texte": "Les chasseurs de Tchami. La Lance paie bien ceux qui cherchent les fils des rois."
+      "texte": "Les chasseurs de Tchami. La Lance paie bien ceux qui cherchent les fils des rois.",
+      "geste": "",
+      "se_tourne": true
     },
     {
       "dit": "kame",
-      "texte": "C'est moi qu'ils cherchent."
+      "texte": "C'est moi qu'ils cherchent.",
+      "interlocuteur": "sekou",
+      "se_tourne": true,
+      "plan": "rapproche"
     },
     {
       "dit": "sekou",
-      "texte": "Alors c'est toi qui décides comment on les reçoit."
+      "texte": "Alors c'est toi qui décides comment on les reçoit.",
+      "geste": "",
+      "se_tourne": true
     },
     {
       "cinematique": false
@@ -44,8 +53,14 @@
       "ton": "progres"
     },
     {
+      "cinematique": true
+    },
+    {
       "dit": "boue",
-      "texte": "On vient aussi ! On sait se battre, maintenant."
+      "texte": "On vient aussi ! On sait se battre, maintenant.",
+      "humeur": "vif",
+      "geste": "",
+      "se_tourne": true
     },
     {
       "choix": [
@@ -59,7 +74,15 @@
           "engage": "Engagés",
           "aller": "engages"
         }
-      ]
+      ],
+      "plan": "gros_plan",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [0.13, 1.6, 0.85],
+        "vise": [0.1, 1.53, -0.1],
+        "fov_deg": 30,
+        "lumiere": "gros_plan"
+      }
     },
     {
       "etiquette": "abri"
@@ -91,7 +114,9 @@
     },
     {
       "dit": "ela",
-      "texte": "Merci, Kamé ! On ne te décevra pas."
+      "texte": "Merci, Kamé ! On ne te décevra pas.",
+      "humeur": "joie",
+      "se_tourne": true
     },
     {
       "etiquette": "suite"

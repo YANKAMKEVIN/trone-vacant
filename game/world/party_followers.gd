@@ -104,6 +104,7 @@ func _physics_process(delta: float) -> void:
 		var aside := trail.make_way(body.global_position, hero.global_position, hero_velocity)
 		if aside != body.global_position:
 			goal = aside
+		goal += f.get("ecart", Vector3.ZERO)
 		var flat := Vector2(goal.x - body.global_position.x, goal.z - body.global_position.z)
 		if trail.too_far(flat.length()):
 			snap()

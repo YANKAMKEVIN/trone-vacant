@@ -143,7 +143,8 @@
       "recit": "ch2_tidiane_1",
       "si": "ch2.etape=veille & !recit.ch2_tidiane_1",
       "verbe": "PARLER",
-      "pnj": "tidiane"
+      "pnj": "tidiane",
+      "corps": "tidiane_adulte"
     },
     {
       "id": "tidiane_2",
@@ -155,7 +156,8 @@
       "recit": "ch2_tidiane_2",
       "si": "ch2.etape=veille & recit.ch2_tidiane_1 & !recit.ch2_tidiane_2",
       "verbe": "PARLER",
-      "pnj": "tidiane"
+      "pnj": "tidiane",
+      "corps": "tidiane_adulte"
     },
     {
       "id": "tidiane_3",
@@ -167,7 +169,8 @@
       "recit": "ch2_tidiane_3",
       "si": "ch2.etape=veille & recit.ch2_tidiane_2 & !recit.ch2_tidiane_3",
       "verbe": "PARLER",
-      "pnj": "tidiane"
+      "pnj": "tidiane",
+      "corps": "tidiane_adulte"
     },
     {
       "id": "sekou_veille",
@@ -179,7 +182,8 @@
       "recit": "ch2_07_alerte",
       "si": "ch2.etape=veille",
       "verbe": "PARLER",
-      "pnj": "sekou"
+      "pnj": "sekou",
+      "orientation_deg": 180
     },
     {
       "id": "foret_ch2",
@@ -228,10 +232,10 @@
       "id": "sekou_soir",
       "personnage": "sekou",
       "position": [
-        -1.5,
-        4.0
+        -1.1,
+        5.6
       ],
-      "orientation_deg": 160,
+      "orientation_deg": -155,
       "si": "ch1.etape=aveu | ch1.etape=marchand"
     },
     {
@@ -241,7 +245,7 @@
         1.5,
         8.5
       ],
-      "orientation_deg": -20,
+      "orientation_deg": 35,
       "si": "ch1.etape=aveu"
     },
     {
@@ -251,7 +255,7 @@
         1.4,
         -12.4
       ],
-      "orientation_deg": -120,
+      "orientation_deg": 135,
       "si": "ch1.etape=saut"
     },
     {
@@ -288,10 +292,10 @@
       "id": "boue_veille",
       "personnage": "boue",
       "position": [
-        4.2,
-        1.6
+        3.9,
+        3.0
       ],
-      "orientation_deg": 220,
+      "orientation_deg": 51,
       "si": "ch2.etape=veille"
     },
     {
@@ -301,47 +305,48 @@
         -4.0,
         2.0
       ],
-      "orientation_deg": 120,
-      "si": "ch2.etape=veille & recit.ch2_tidiane_3"
+      "orientation_deg": -28,
+      "si": "ch2.etape=veille & recit.ch2_tidiane_3",
+      "corps": "tidiane_adulte"
     },
     {
       "id": "sekou_depart",
       "personnage": "sekou",
       "position": [
-        -2.0,
-        -3.0
+        -1.2,
+        5.6
       ],
-      "orientation_deg": 0,
+      "orientation_deg": -153,
       "si": "ch2.etape=depart"
     },
     {
       "id": "ela_depart",
       "personnage": "ela",
       "position": [
-        3.0,
-        1.0
+        1.5,
+        5.8
       ],
-      "orientation_deg": 200,
+      "orientation_deg": 146,
       "si": "ch2.etape=depart"
     },
     {
       "id": "boue_depart",
       "personnage": "boue",
       "position": [
-        4.2,
-        1.6
+        3.0,
+        4.6
       ],
-      "orientation_deg": 220,
+      "orientation_deg": 139,
       "si": "ch2.etape=depart"
     },
     {
       "id": "ngando_depart",
       "personnage": "ngando",
       "position": [
-        2.5,
-        -1.0
+        -3.8,
+        4.2
       ],
-      "orientation_deg": 200,
+      "orientation_deg": -135,
       "si": "ch2.etape=depart"
     },
     {

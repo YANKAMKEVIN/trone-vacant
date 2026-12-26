@@ -36,6 +36,8 @@ var _glide_t: float = 0.0
 var _leaving: bool = false
 var _time: float = 0.0
 var _last_other: Dictionary = {}
+var _business: DialogueBusiness = DialogueBusiness.new()
+var _partners: DialoguePartners = DialoguePartners.new(_last_other)
 var _talk_until: Dictionary = {}
 var _moods: Dictionary = {}
 ## Visage de qui parle ([FaceLife]) : sa bouche suit les mots qui s'écrivent.
@@ -58,6 +60,7 @@ static func attach(target: StoryDirector) -> DialogueStaging:
 
 func _on_started(_scene_id: String) -> void:
 	cut = DialogueCut.new(settings)
+	_business.clear()
 	bodies.clear()
 	_last_other.clear()
 	_talk_until.clear()
@@ -81,6 +84,7 @@ func show_opening(framing: Dictionary) -> void:
 func _on_line(step: Dictionary) -> void:
 	if cut == null or place == null or place.player == null:
 		return
+	_business.apply(place, director.cast, step)
 	var choosing := StoryScene.kind_of(step) == "choix"
 	var hero := place.player.hero
 	var speaker := hero if choosing else str(step.get("dit", ""))
@@ -89,53 +93,37 @@ func _on_line(step: Dictionary) -> void:
 	# Deux PNJ peuvent se parler sans s’adresser au héros témoin.
 	var partner := str(step.get("interlocuteur", ""))
 	if partner == speaker or _body(partner).is_empty():
-		partner = _partner_for(speaker)
-	if who.is_empty():
+		partner = _partners.find(speaker, hero, _visible_ids(), _has_body, _face, PARTNER_REACH)
+	# « hors_champ » : l'image ne montre pas ce que dit le texte (à terre, sans clip).
+	var unseen := bool(step.get("hors_champ", false))
+	if choosing and unseen:
+		partner = ""
+	if who.is_empty() or (unseen and speaker != hero):
 		# Voix hors champ : on filme celui qui écoute (le héros), sans geste.
 		who = partner if not partner.is_empty() else (hero if not _body(hero).is_empty() else "")
 		partner = ""
 	if who.is_empty():
 		_to_follow()
 		return
-	var move := cut.choice(who, not partner.is_empty()) if choosing and not step.has("cadrage") else \
+	var move := cut.choice(who, not partner.is_empty(), str(step.get("plan", ""))) if choosing and not step.has("cadrage") else \
 		cut.next_line(who, mood, not partner.is_empty(),
 			DialogueCut.INSERT if choosing else str(step.get("plan", "")))
 	if bool(step.get("se_tourne", false)) and not partner.is_empty():
 		StagingCast.turn(_body(who), _face(partner))
 		StagingCast.turn(_body(partner), _face(who))
-	_act(who, partner, mood, step, who == speaker and not choosing)
+	_act(who, partner, mood, str(move.plan), step, who == speaker and not choosing)
 	_film(who, partner, move, step)
 	if not partner.is_empty() and who == speaker:
-		_last_other[who] = partner
-
-
-## Interlocuteur de [param speaker] : le dernier qui lui a parlé, sinon le héros, sinon le
-## personnage visible le plus proche.
-func _partner_for(speaker: String) -> String:
-	var hero := place.player.hero
-	for id: String in _last_other:
-		if _last_other[id] == speaker and id != speaker and not _body(id).is_empty():
-			return id
-	if _last_other.has(speaker) and not _body(str(_last_other[speaker])).is_empty():
-		return str(_last_other[speaker])
-	if speaker != hero and not _body(hero).is_empty():
-		return hero
-	var from := _face(speaker) if not _body(speaker).is_empty() else _face(hero)
-	var best := ""
-	var best_d := PARTNER_REACH
-	for id in _visible_ids():
-		if id == speaker or _body(id).is_empty():
-			continue
-		var d := _face(id).distance_to(from)
-		if d < best_d:
-			best = id
-			best_d = d
-	return best
+		_partners.remember(who, partner)
 
 
 ## Postures : celui qui parle prend l'humeur et regarde son interlocuteur, qui le regarde.
-func _act(who: String, partner: String, mood: String, step: Dictionary, speaking: bool) -> void:
-	var posture := DialogueCut.posture_of(mood, settings)
+func _act(who: String, partner: String, mood: String, kind: String, step: Dictionary,
+		speaking: bool) -> void:
+	if _business.is_down(who):
+		_set_voice(FaceLife.of(_body(who).get("frame")) if speaking else null)
+		return
+	var posture := DialogueCut.posture_for(mood, kind, settings)
 	if speaking:
 		_moods[who] = mood
 	var body := _body(who)
@@ -180,7 +168,9 @@ func _film(who: String, partner: String, move: Dictionary, step: Dictionary) -> 
 	var other := _face(partner) if not partner.is_empty() else DialogueFrame.ahead_of(face, _yaw_of(who))
 	var kind := str(move.plan)
 	var side := DialogueFrame.side_of(face, other, _current_eye())
-	var pose := DialogueLens.insert_pose(place, settings, step, face) if kind == DialogueCut.INSERT else {}
+	# Un « cadrage » écrit vaut pour n'importe quel plan (plongée, choix).
+	var written := kind == DialogueCut.INSERT or step.has("cadrage")
+	var pose := DialogueLens.insert_pose(place, settings, step, face) if written else {}
 	if pose.is_empty():
 		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
 		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
@@ -231,6 +221,7 @@ func _ray(from: Vector3, to: Vector3) -> Dictionary:
 
 func _on_finished(_scene_id: String) -> void:
 	cut = null
+	_business.clear()
 	_set_voice(null)
 	for id: String in bodies:
 		var frame: Variant = (bodies[id] as Dictionary).get("frame")
@@ -367,6 +358,10 @@ func _body(id: String) -> Dictionary:
 		found["pose"] = DialoguePose.attach(found.skeleton, found.frame)
 	bodies[id] = found
 	return found
+
+
+func _has_body(id: String) -> bool:
+	return not _body(id).is_empty()
 
 
 func _visible_ids() -> Array[String]:

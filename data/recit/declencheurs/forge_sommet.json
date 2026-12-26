@@ -61,6 +61,16 @@
   ],
   "acteurs": [
     {
+      "id": "ngando_arrivee",
+      "personnage": "ngando",
+      "position": [
+        1.2,
+        25.8
+      ],
+      "orientation_deg": 151,
+      "si": "ch2.etape=forge | ch2.etape=charbon & ch2.charbon=0"
+    },
+    {
       "id": "ngando_forge",
       "personnage": "ngando",
       "position": [
@@ -68,7 +78,7 @@
         -24.2
       ],
       "orientation_deg": 180,
-      "si": "ch2.etape=forge | ch2.etape=charbon & !ch2.charbon=3"
+      "si": "ch2.etape=charbon & !ch2.charbon=0 & !ch2.charbon=3"
     }
   ]
 }

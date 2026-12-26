@@ -60,10 +60,10 @@
       "id": "sekou_ch2",
       "personnage": "sekou",
       "position": [
-        -4.0,
-        3.0
+        -1.2,
+        5.0
       ],
-      "orientation_deg": 60,
+      "orientation_deg": -149,
       "si": "ch2.etape=maitrise"
     }
   ]

@@ -313,3 +313,10 @@ func test_gate_guards_hold_spears_and_run_to_their_combat_places() -> void:
 	for figure: Node3D in figures:
 		assert_almost_eq((figure.get_node("Lance") as Node3D).global_basis.y.normalized(), Vector3.UP,
 			Vector3.ONE * 0.01, "à l'arrêt, la lance se redresse")
+
+
+func test_a_line_off_screen_stays_on_the_one_who_listens() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	staging._on_line({"dit": "alma", "texte": "(À terre.)", "hors_champ": true})
+	assert_eq(str(staging.shot.get("qui", "")), "kame", "on ne montre pas debout qui est dit à terre")

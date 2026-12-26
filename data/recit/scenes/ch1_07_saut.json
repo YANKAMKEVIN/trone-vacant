@@ -9,7 +9,23 @@
     {
       "dit": "sekou",
       "texte": "Tu as tenu.",
-      "humeur": "fierte"
+      "humeur": "fierte",
+      "se_tourne": true,
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          3.0,
+          1.6,
+          1.6
+        ],
+        "vise": [
+          0.7,
+          0.95,
+          -0.7
+        ],
+        "fov_deg": 40
+      }
     },
     {
       "aller": "dur",

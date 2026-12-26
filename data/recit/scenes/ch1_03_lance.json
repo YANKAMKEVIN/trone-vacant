@@ -9,12 +9,30 @@
     {
       "dit": "sekou",
       "texte": "(Il défait un long paquet de toile près du feu.)",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "se_tourne": true,
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          -1.6,
+          1.45,
+          -2.3
+        ],
+        "vise": [
+          -0.8,
+          1.0,
+          0.2
+        ],
+        "fov_deg": 40
+      }
     },
     {
       "dit": "sekou",
       "texte": "Ton père s'est entraîné avec elle, ici, quand nous étions jeunes. Il disait qu'une lance sert à tenir l'ennemi loin de ceux qu'on aime.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "plan": "rapproche",
+      "geste": ""
     },
     {
       "dit": "kame",
@@ -24,7 +42,9 @@
     {
       "dit": "sekou",
       "texte": "Je t'apprendrai à te battre. Je ne t'apprendrai pas à haïr. Ça, tu l'as déjà appris tout seul, et c'est la seule leçon que je voudrais te faire oublier.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "plan": "rapproche",
+      "geste": ""
     },
     {
       "pose": {
@@ -38,7 +58,9 @@
     {
       "dit": "sekou",
       "texte": "Viens. La cour d'armes.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "plan": "rapproche",
+      "geste": ""
     },
     {
       "pose": {

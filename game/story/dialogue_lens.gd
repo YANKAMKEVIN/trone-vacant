@@ -44,7 +44,7 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 ## [param face] ; vide si l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
 static func insert_pose(place: Place, settings: Dictionary, step: Dictionary, face: Vector3) -> Dictionary:
 	var fixed := DialogueInsert.fixed(step.get("cadrage", {}),
-		(settings.get("plans", {}) as Dictionary).get("insert", {}))
+		(settings.get("plans", {}) as Dictionary).get("insert", {}), place.player.global_position)
 	if not fixed.is_empty():
 		return fixed
 	var id := str(step.get("objet", ""))

@@ -6,7 +6,23 @@
     {
       "dit": "sekou",
       "texte": "Où étiez-vous ?",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "se_tourne": true,
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          -4.8,
+          1.8,
+          -1.0
+        ],
+        "vise": [
+          0.2,
+          0.9,
+          -1.2
+        ],
+        "fov_deg": 40
+      }
     },
     {
       "choix": [
