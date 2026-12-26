@@ -63,7 +63,7 @@ func test_the_sealed_room_opens_the_kings_breath() -> void:
 	for flag in ["objet.testament", "objet.lettre_essomba", "deblocage.souffle_du_roi",
 			"deblocage.liee.garde_du_roi", "ch13.etape"]:
 		assert_true(room.contains(flag), flag)
-	var fire := JSON.stringify(DataFile.load_dict("res://data/recit/scenes/ch13_01_preuve.json"))
+	var fire := JSON.stringify(DataFile.load_dict("res://data/recit/scenes/ch13_01_serment.json"))
 	assert_true(fire.contains("deblocage.liee.bucher_jumeau"))
 	var akissi := JSON.stringify(DataFile.load_dict("res://data/recit/scenes/ch13_05_akissi.json"))
 	assert_true(akissi.contains("deblocage.liee.tourbillon"))

@@ -48,7 +48,7 @@
       "pose": {
         "preuve.sage_femme": true,
         "deblocage.liee.pas_d_avance": true,
-        "ch13.etape": "porte"
+        "ch13.etape": "serment"
       }
     },
     {
@@ -60,56 +60,17 @@
       "ton": "progres"
     },
     {
-      "evenement": "carton",
-      "texte": "Le soir, au feu de camp.",
-      "duree": 2.5
-    },
-    {
-      "evenement": "jeu_scene",
-      "id": "camp_braises"
-    },
-    {
-      "dit": "kame",
-      "texte": "(Il tend la main au-dessus des braises.) Demain on entre chez nous comme des voleurs.",
-      "plan": "insert",
-      "objet": "kame"
-    },
-    {
-      "evenement": "jeu_scene",
-      "id": "camp_fil"
-    },
-    {
-      "dit": "sika",
-      "texte": "(Elle noue un fil entre leurs deux poignets, comme les jeux d'enfants.) Alors on y entre liés. Ce qui brûle l'un brûle l'autre.",
-      "plan": "insert",
-      "objet": "mains"
-    },
-    {
-      "pose": {
-        "deblocage.liee.bucher_jumeau": true
-      }
-    },
-    {
-      "notification": "Attaque liée : Bûcher jumeau",
-      "ton": "progres"
-    },
-    {
-      "evenement": "carton",
-      "texte": "Une nuit sans lune.",
-      "duree": 3.0
-    },
-    {
       "cinematique": false
     },
     {
-      "lieu": "jardins_fleuve",
+      "lieu": "mbanda",
       "moment": "nuit",
       "eclairage": "",
       "position": [
         0.0,
-        -9.6
+        20.4
       ],
-      "orientation": 3.14
+      "orientation": 0.0
     }
   ]
 }

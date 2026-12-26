@@ -2,7 +2,7 @@ extends GutTest
 ## Chapitre 13 : la fille de la sage-femme a un corps, le serment au feu se joue, le garde sort
 ## avec sa lampe, et la chambre scellée se rallume avant qu'on y lise le testament.
 
-const SCENES := {"ch13_01_preuve": 7, "ch13_03_couloir": 2, "ch13_03_garde": 3, "ch13_04_chambre": 9}
+const SCENES := {"ch13_01_preuve": 5, "ch13_01_serment": 2, "ch13_03_couloir": 2, "ch13_03_garde": 3, "ch13_04_chambre": 9}
 
 func _json(path: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -75,3 +75,21 @@ func test_the_sealed_room_lights_up_then_gives_the_will_and_the_weapon() -> void
 	assert_true(weapon[0].has("point"), "posée sur la table")
 	assert_eq(str(weapon[-1].acteur), "kame", "puis dans sa main")
 	assert_eq(str(takes.scellee_arme.heros.kame[-1].pose), "arme")
+
+
+func test_the_oath_is_played_at_night_in_its_own_scene() -> void:
+	# Le carton dit « Le soir, au feu de camp » : le lieu doit se rallumer de nuit, donc la scène se coupe.
+	var proof: Array = _json("res://data/recit/scenes/ch13_01_preuve.json").etapes
+	assert_eq(str(proof[-1].get("lieu", "")), "mbanda")
+	assert_eq(str(proof[-1].get("moment", "")), "nuit")
+	assert_false(JSON.stringify(proof).contains("camp_fil"))
+	var found := false
+	for trigger: Dictionary in _json("res://data/recit/declencheurs/mbanda.ch13.json").declencheurs:
+		if str(trigger.recit) == "ch13_01_serment":
+			found = bool(trigger.get("arrivee", false)) and str(trigger.si) == "ch13.etape=serment"
+	assert_true(found)
+	var oath := JSON.stringify(_json("res://data/recit/scenes/ch13_01_serment.json").etapes)
+	assert_true(oath.contains("\"ch13.etape\":\"porte\""), "la suite du chapitre s'ouvre après le serment")
+	var takes := _takes()
+	var gap := absf(float(takes.camp_fil.heros.kame[-1].position[0]) - float(takes.camp_fil.acteurs.sika[-1].position[0]))
+	assert_lt(gap, 0.9, "les poignets se touchent pour le fil")

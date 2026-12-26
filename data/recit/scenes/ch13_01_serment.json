@@ -1,0 +1,63 @@
+{
+  "_doc": "Chapitre 13, étape 1 bis : le serment du fil, la nuit, au feu de camp de Mbanda (scène à part pour que le lieu se rallume de nuit ; liée 11, Bûcher jumeau).",
+  "id": "ch13_01_serment",
+  "lieu": "mbanda",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "evenement": "carton",
+      "texte": "Le soir, au feu de camp.",
+      "duree": 2.5
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "camp_braises"
+    },
+    {
+      "dit": "kame",
+      "texte": "(Il tend la main au-dessus des braises.) Demain on entre chez nous comme des voleurs.",
+      "plan": "insert",
+      "objet": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "camp_fil"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Elle noue un fil entre leurs deux poignets, comme les jeux d'enfants.) Alors on y entre liés. Ce qui brûle l'un brûle l'autre.",
+      "plan": "insert",
+      "objet": "mains"
+    },
+    {
+      "pose": {
+        "deblocage.liee.bucher_jumeau": true,
+        "ch13.etape": "porte"
+      }
+    },
+    {
+      "notification": "Attaque liée : Bûcher jumeau",
+      "ton": "progres"
+    },
+    {
+      "evenement": "carton",
+      "texte": "Une nuit sans lune.",
+      "duree": 3.0
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "lieu": "jardins_fleuve",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        -9.6
+      ],
+      "orientation": 3.14
+    }
+  ]
+}

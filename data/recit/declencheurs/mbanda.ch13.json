@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 13, étape 1 : la preuve, à Mbanda.",
+  "_doc": "Chapitre 13, étape 1 : la preuve, à Mbanda, puis le serment du fil à la nuit tombée.",
   "declencheurs": [
     {
       "id": "preuve",
@@ -10,6 +10,17 @@
       "rayon": 1.2,
       "recit": "ch13_01_preuve",
       "si": "ch13.etape=preuve",
+      "arrivee": true
+    },
+    {
+      "id": "serment",
+      "position": [
+        0.0,
+        20.4
+      ],
+      "rayon": 1.2,
+      "recit": "ch13_01_serment",
+      "si": "ch13.etape=serment",
       "arrivee": true
     }
   ],

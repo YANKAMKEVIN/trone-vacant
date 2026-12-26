@@ -1603,3 +1603,13 @@ Film continu `build/qa-campagne/film-ch14p-e6f17b51/` (de la cour à la fin du p
 | Fins : Essomba debout devant le trône à l'exil ; au couronnement, le griot sur le dos de Kamé et aucune main prise | `exil_trone`, `exil_colonne` (clé `hauteurs`, assis sur le siège, lettre en main, plan large final) ; `couronnement_fete`, `couronnement_mains` | bancs `exil`, `couronnement` |
 
 Limites : les chutes restent une pose à genoux repliée ; pas de couronne ni de Mariam portée ; lettre peu lisible ; corps d'Ebongué et de Ngono provisoires (Sékou et Ahou reteints) ; Akissi et les corps quittent la pièce à la fin de la scène sans transition ; la fin du prix fort n'a pas été retouchée (cadres existants jugés lisibles) ; brèche et Kouassi à la porte vus au film du siège, non retouchés. Vérifié au banc, pas encore en film continu.
+
+## Chapitre 13, bloquants de la relecture artistique (26/12)
+
+| Bloquant | Correction | Preuve |
+|---|---|---|
+| Serment : carton « Le soir, au feu de camp » puis plein jour blanc et brume | scène coupée : `ch13_01_preuve` finit par `lieu: mbanda, moment: nuit`, nouvelle scène `ch13_01_serment` à l'arrivée (`ch13.etape=serment`) | banc `serment` (nuit, braises, silhouettes), robots 3D et 2D du chapitre réussis |
+| Révélation sur Essomba dite de dos | cadre `kame` de `mbanda_fille` et `mbanda_lit` placé face à lui | banc `preuve` |
+| Fil noué poignets à 40 cm | `camp_fil` : jumeaux à 0,8 m, cadre `mains` resserré | banc `serment` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch13-v2.jpg`. Limites : le nœud lui-même n'est pas animé (pas de fil visible) ; la feuille se déplie toujours sans geste de doigts ; chambre scellée non reprise dans ce lot (clé, arme, lueur, table) ; le changement de moment recharge le lieu (fondu de lieu entre l'aveu et le serment).
