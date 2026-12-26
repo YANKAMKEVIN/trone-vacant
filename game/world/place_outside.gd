@@ -20,6 +20,7 @@ extends RefCounted
 ## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ; `accord` (0 à 1) : la couleur suit
 ##   le brouillard du moment, éclairci d'autant ([method tune]) ; `pres` [début, plein] (m) : rien devant le héros ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
+## - `pierres`, `dallages`, `enclos` : pierres isolées, cercles de dalles, muret bas du pourtour ([StoneWork]) ;
 ## - `falaises` : hautes parois modelées d'une gorge ([CliffWall]) ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
@@ -48,6 +49,7 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 		_trees(spec.arbres, node)
 	PineGrove.build(spec.get("pins", []), layout, node)
 	CliffWall.build(spec.get("falaises", []), surfaces, node)
+	StoneWork.build(layout, spec, surfaces, node)
 	if spec.has("pieux"):
 		node.add_child(_stakes(spec.pieux))
 	if spec.has("brumes"):

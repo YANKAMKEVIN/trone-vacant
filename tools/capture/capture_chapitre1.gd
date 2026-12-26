@@ -25,6 +25,8 @@ const SHOTS: Array[Dictionary] = [
 	{"nom": "ecole_monts_sud", "lieu": "ecole_monts", "moment": "jour", "kame": [0.0, 2.0], "cap_deg": 180.0, "regard_deg": -4.0},
 	{"nom": "cercle_rois_stele", "lieu": "cercle_rois", "moment": "jour", "vue": [0.8, 2.2, -2.2, 0.0, 1.7, -6.2]},
 	{"nom": "cercle_rois_joueur", "lieu": "cercle_rois", "moment": "jour", "kame": [0.0, 5.0], "regard_deg": -4.0},
+	{"nom": "ecole_monts_nuit", "lieu": "ecole_monts", "moment": "nuit", "kame": [0.0, 8.0], "regard_deg": -4.0},
+	{"nom": "cercle_rois_nuit", "lieu": "cercle_rois", "moment": "nuit", "kame": [0.0, 5.0], "regard_deg": -4.0},
 	{"nom": "cercle_rois_est", "lieu": "cercle_rois", "moment": "jour", "kame": [-1.0, 0.0], "cap_deg": -60.0, "regard_deg": -4.0},
 	{"lieu": "foret_brumes", "moment": "nuit", "vue": [0.0, 3.5, 24.0, 0.0, 1.0, 6.0]},
 	{"nom": "foret_brumes_joueur", "lieu": "foret_brumes", "moment": "nuit", "kame": [0.0, 20.0], "regard_deg": -4.0},

@@ -54,12 +54,12 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 
 
 ## La région vue d'un seul lieu : `lointain.reglages` du lieu ajuste `voile`, `panorama`, `mer_nuages`, `repere`,
-## `pied_brume`, `brumes` (couleur du voile lointain par moment), chaque anneau et chaque groupe de `reperes_lieux` (par `id`), et ajoute des `pics`, sans toucher à la région partagée ni aux autres lieux.
+## `bords` (lèvre du terrain), `pied_brume`, `brumes` (couleur du voile lointain par moment), chaque anneau et chaque groupe de `reperes_lieux` (par `id`), et ajoute des `pics`, sans toucher à la région partagée ni aux autres lieux.
 static func tuned(region: Dictionary, own: Dictionary) -> Dictionary:
 	if own.is_empty():
 		return region
 	var out := region.duplicate()
-	for key: String in ["voile", "panorama", "mer_nuages", "repere", "brumes"]:
+	for key: String in ["voile", "panorama", "mer_nuages", "repere", "brumes", "bords"]:
 		out[key] = (region.get(key, {}) as Dictionary).merged(own.get(key, {}), true)
 	for key: String in ["pied_brume", "pics"]:
 		if own.has(key):

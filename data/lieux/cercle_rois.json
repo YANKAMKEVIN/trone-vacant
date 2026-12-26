@@ -8,7 +8,8 @@
     "region": "monts_voiles",
     "lieu": "",
     "moment": "jour",
-    "chapitre": 1
+    "chapitre": 1,
+    "etalonnage": {"nuit": {"diffusion": 0.02, "brouillard": {"couleur": "#14293c", "densite": 0.018}}}
   },
   "lointain": {
     "origine": [
@@ -17,7 +18,7 @@
     ],
     "altitude": 10,
     "cap_deg": 0,
-    "reglages": {"pied_brume": 12.0, "mer_nuages": {"altitude": -26.0, "rayon": 2200.0, "bancs": {"relief": 18.0, "tuile": 230.0, "calme": 60.0, "derive": 0.7, "horizon": [0.02, 0.3]}}, "repere": {"forme": "fumee"}, "anneaux": {"pins": {"absent": true}, "contreforts": {"absent": true}, "cretes": {"absent": true}}, "panorama": {"entier": true, "elevation_bas": -6.0, "elevation_haut": 28.0, "brume": 0.55}}
+    "reglages": {"bords": {"anneaux_levre": 4, "sol": {"albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg", "tile_m": 3.0, "roughness": 0.95}, "anneaux": [{"ecart": 0.0, "hauteur": -0.04}, {"ecart": 5.0, "bruit": 1.2, "hauteur": -0.4, "bruit_hauteur": 0.5}, {"ecart": 6.0, "bruit": 2.0, "hauteur": -1.8, "bruit_hauteur": 1.2}, {"ecart": 5.0, "bruit": 3.0, "hauteur": -4.0, "bruit_hauteur": 1.6}, {"ecart": 4.0, "bruit": 4.0, "hauteur": -10.0, "bruit_hauteur": 3.0}, {"ecart": 14.0, "bruit": 8.0, "hauteur": -26.0, "bruit_hauteur": 8.0}, {"ecart": 26.0, "bruit": 14.0, "mer": -6.0}]}, "pied_brume": 12.0, "mer_nuages": {"altitude": -26.0, "rayon": 2200.0, "bancs": {"relief": 18.0, "tuile": 230.0, "calme": 60.0, "derive": 0.7, "horizon": [0.02, 0.3]}}, "repere": {"forme": "fumee"}, "anneaux": {"pins": {"absent": true}, "contreforts": {"absent": true}, "cretes": {"absent": true}}, "panorama": {"entier": true, "elevation_bas": -6.0, "elevation_haut": 28.0, "brume": 0.55}}
   },
   "plans": {"arrivee": {"depuis": [9, 7, 12], "vise": [0, 1, 0]}},
   "size": {
@@ -53,6 +54,7 @@
     }
   ],
   "surfaces": {
+    "galet": {"albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg", "tile_m": 1.1, "roughness": 0.95, "tint": "98b2ec", "clarte": 2.5},
     "bord_sol": {"albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg", "tile_m": 3.0, "roughness": 0.95, "tint": "d2c39a"},
     "terre": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
@@ -286,5 +288,13 @@
     "qualite": "moyen",
     "rebonds": 2,
     "densite": 0.5
+  },
+  "dehors": {
+    "enclos": [{"id": "muret_pourtour", "taille": [16.9, 16.9], "coin": 3.6, "hauteur": 0.72, "epaisseur": 0.5, "teintes": ["a9adb0", "91979c", "b8b9b6", "848a90"], "vides": [[180, 10]], "graine": 17}],
+    "touffes": [
+      {"id": "herbe_n", "centre": [0, -7.9], "taille": [11, 0.7], "nombre": 34, "hauteur": [0.18, 0.4], "graine": 71, "pied": "2f3a22", "pointe": "8a9654", "y": 0.0, "dense": true},
+      {"id": "herbe_o", "centre": [-7.9, 0], "taille": [0.7, 11], "nombre": 30, "hauteur": [0.18, 0.4], "graine": 72, "pied": "2f3a22", "pointe": "8a9654", "y": 0.0, "dense": true},
+      {"id": "herbe_e", "centre": [7.9, 0], "taille": [0.7, 11], "nombre": 30, "hauteur": [0.18, 0.4], "graine": 73, "pied": "2f3a22", "pointe": "8a9654", "y": 0.0, "dense": true}
+    ]
   }
 }

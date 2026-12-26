@@ -61,3 +61,12 @@ func test_surface_options_stay_off_by_default() -> void:
 	var stained := SurfaceMaterial.build(plain.merged({"clarte": 2.0, "plages": {"albedo": plain.albedo, "tile_m": 10.0}}), "ffffff")
 	assert_true(stained.detail_enabled)
 	assert_almost_eq(stained.albedo_color.r, Color("808080").r * 2.0, 0.001)
+
+
+## Bug : le ravin passait sous la case ouest de la porte, posée douze mètres trop bas.
+func test_the_gate_houses_stand_on_the_same_ground() -> void:
+	var layout := RoomLayout.load_place("passe_basse")
+	var gate := layout.ground_y(0.0, -31.0)
+	for house: Dictionary in layout.data.batisses:
+		if str(house.type) == "maison":
+			assert_almost_eq(layout.ground_y(house.position[0], house.position[2]), gate, 1.0, str(house.id))

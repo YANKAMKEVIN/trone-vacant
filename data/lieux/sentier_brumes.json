@@ -4,7 +4,7 @@
   "nom": "Le Sentier des brumes",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {"region": "monts_voiles", "lieu": "sentier_des_brumes", "moment": "nuit", "chapitre": 1, "etalonnage": {"nuit": { "diffusion": 0.02, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [14, 9], "rayon": 0.07, "eclat": 0.62, "halo": 0.3},"exposition": 1.75, "brouillard": {"couleur": "#14293c", "densite": 0.022}}}},
+  "climat": {"region": "monts_voiles", "lieu": "sentier_des_brumes", "moment": "nuit", "chapitre": 1, "etalonnage": {"nuit": {"ombre_opacite": 0.55, "diffusion": 0.02, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [14, 9], "rayon": 0.07, "eclat": 0.62, "halo": 0.3},"exposition": 1.75, "brouillard": {"couleur": "#14293c", "densite": 0.022}}}},
   "lointain": {
     "origine": [
       0,
@@ -19,7 +19,7 @@
       "brumes": {"nuit": "#2b313c"}, "voile": {"min": 0.25, "max": 0.75, "portee": 420.0},
       "anneaux": {"pins": {"absent": true}, "contreforts": {"absent": true}, "cretes": {"absent": true}},
       "panorama": {"entier": true, "elevation_bas": -6.0, "elevation_haut": 19.0, "brume": 0.3, "ciel": [0.6, 0.76], "teintes": {"nuit": "#333c4e"}},
-      "reperes_lieux": {"ecole": {"visible_des": 88.0, "voile": {"nuit": 0.3}, "teinte": "ffdcb4", "teintes": {"chaume": "a9bfe6"}, "torches": [[-2.2, 2.4, 14.6, 1.5], [2.6, 2.4, 14.6, 1.5]], "fenetres": {"couleur": "#ffb35c", "moments": ["soir", "nuit"], "halo": 1.0, "facade": true}, "foyer": {"at": [0, 5, 17], "couleur": "#ff9a4a", "energie": 9.0, "portee": 38}, "eperon": {"forme": "massif", "rayon_haut": 26, "rayon_bas": 74, "couleur": "#55606e", "couleur_haut": "#33433d", "brume": 0.7, "voile": 0.7}}}
+      "reperes_lieux": {"ecole": {"visible_des": 88.0, "voile": {"nuit": 0.3}, "teinte": "ffdcb4", "teintes": {"chaume": "b9c4d2"}, "torches": [[-2.2, 2.4, 14.6, 1.5], [2.6, 2.4, 14.6, 1.5]], "fenetres": {"couleur": "#ffb35c", "moments": ["soir", "nuit"], "halo": 1.0, "facade": true}, "foyer": {"at": [0, 6.5, 19], "couleur": "#ffa860", "energie": 2.6, "portee": 38}, "eperon": {"forme": "massif", "rayon_haut": 26, "rayon_bas": 74, "couleur": "#55606e", "couleur_haut": "#33433d", "brume": 0.7, "voile": 0.7}}}
     }
   },
   "plans": {"arrivee": {"depuis": [7, 9, 36], "vise": [0, 12, -82], "duree": 3.5}, "seuils": {"refuge_maitres": {"depuis": [3, 6, -14], "vise": [0, 12, -82]}, "cour_armes": {"depuis": [3, 6, -14], "vise": [0, 12, -82]}}},
@@ -799,6 +799,7 @@
     "bords_fondus": 0.7,
     "arete": {"pente": [0.24, 0.44], "relief": 0.5, "incline": true, "brume": [-24.0, -12.0]},
     "reliefs": [
+      {"centre": [10.4, -23.0], "rayon": 5.5, "hauteur": -2.2},
       {"centre": [-2, 13], "rayon": 10, "hauteur": -2.6},
       {"centre": [0, 0], "rayon": 8, "hauteur": -2.4},
       {"centre": [-1, -15], "rayon": 8, "hauteur": -2.4}

@@ -72,3 +72,16 @@ func test_prop_tint_darkens_its_own_copy_only() -> void:
 	var other := plain.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	assert_eq((other.get_active_material(0) as BaseMaterial3D).albedo_color, Color.WHITE,
 		"le modèle partagé n'est pas touché")
+
+
+func test_a_faded_edge_can_wander() -> void:
+	var zone := {"id": "essai", "surface": "herbe", "centre": [0, 0], "taille": [20, 4], "fondu": 1.0}
+	var plain: PackedColorArray = _faded(zone).mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	zone.meandre = 0.0
+	assert_eq(_faded(zone).mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR], plain, "inactif par défaut")
+	zone.meandre = 1.5
+	assert_ne(_faded(zone).mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR], plain)
+
+
+func _faded(zone: Dictionary) -> MeshInstance3D:
+	return autofree(GroundPatches.faded(zone, {"herbe": {"albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg"}}))

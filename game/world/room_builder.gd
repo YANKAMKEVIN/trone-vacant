@@ -62,6 +62,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 		var plan := DataFile.load_dict(architecture)
 		if str(plan.get("genre", "")) == "cour_monts":
 			MountainYard.build(plan, surfaces, root)
+		elif str(plan.get("genre", "")) == "salle_monts":
+			GreatHall.build(plan, surfaces, root)
 		else:
 			EkondoCourtyard.build(plan, surfaces.merged(plan.get("surfaces", {}), true), root)
 	WallHangings.build(layout.data.get("hangings", []), root)
