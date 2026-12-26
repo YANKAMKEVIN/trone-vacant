@@ -15,8 +15,18 @@
       "si": "!serment.grand_fleuve=jure"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "porte_etonde"
+    },
+    {
       "dit": "etonde",
-      "texte": "(Les pirogues du Grand Fleuve frappent la herse.) Le fleuve vous doit une porte. Montez !"
+      "texte": "(Les pirogues du Grand Fleuve frappent la herse.) Le fleuve vous doit une porte. Montez !",
+      "plan": "insert",
+      "objet": "etonde"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "porte_tombe"
     },
     {
       "notification": "Mère Étondè tombe en première ligne.",

@@ -48479,6 +48479,1927 @@
           ]
         }
       }
+    },
+    "conseil_lance": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.2,
+      "appoint": 0.9,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              92.0,
+              -72.0
+            ],
+            "yaw": -22.6,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              92.0,
+              -72.0
+            ],
+            "yaw": -22.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              92.0,
+              -72.0
+            ],
+            "yaw": -22.6,
+            "pose": "plante",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              92.0,
+              -72.0
+            ],
+            "yaw": -22.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              92.0,
+              -72.0
+            ],
+            "yaw": -22.6,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              90.8,
+              -72.7
+            ],
+            "yaw": -73.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              90.8,
+              -72.7
+            ],
+            "yaw": -73.6,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ahou": [
+          {
+            "temps": 0,
+            "position": [
+              94.6,
+              -73.8
+            ],
+            "yaw": 124.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "kame"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              94.6,
+              -73.8
+            ],
+            "yaw": 124.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "kame"
+          }
+        ]
+      },
+      "objets": {
+        "lance_pere": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "kame",
+            "os": "RightHand"
+          },
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 1.9,
+            "point": [
+              92.5,
+              0.0,
+              -73.2
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "inserts": {
+        "lance": {
+          "point": [
+            92.5,
+            1.0,
+            -73.2
+          ],
+          "de": [
+            93.8,
+            1.3,
+            -70.4
+          ],
+          "champ": 34
+        },
+        "sika": {
+          "point": [
+            90.8,
+            1.5,
+            -72.7
+          ],
+          "de": [
+            92.9,
+            1.5,
+            -74.2
+          ],
+          "champ": 30
+        },
+        "ahou": {
+          "point": [
+            94.6,
+            1.38,
+            -73.8
+          ],
+          "de": [
+            92.9,
+            1.45,
+            -72.2
+          ],
+          "champ": 30
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.2,
+          "de": [
+            93.8,
+            1.3,
+            -70.4
+          ],
+          "regard": [
+            92.2,
+            1.1,
+            -72.6
+          ],
+          "champ": 40
+        }
+      ],
+      "poses": {
+        "plante": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "RightArm": [
+            -40,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "plaine_lance": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.8,
+      "appoint": 0.6,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "leve",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "leve",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "objets": {
+        "lance_pere": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "kame",
+            "os": "RightHand"
+          }
+        ]
+      },
+      "inserts": {
+        "kame": {
+          "point": [
+            0.0,
+            1.7,
+            113.0
+          ],
+          "de": [
+            0.9,
+            1.3,
+            110.4
+          ],
+          "champ": 34
+        },
+        "sika": {
+          "point": [
+            -1.5,
+            1.6,
+            113.6
+          ],
+          "de": [
+            -2.3,
+            1.3,
+            111.0
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.8,
+          "de": [
+            1.6,
+            0.9,
+            109.6
+          ],
+          "regard": [
+            -0.2,
+            1.9,
+            113.0
+          ],
+          "champ": 40
+        }
+      ],
+      "poses": {
+        "leve": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "RightArm": [
+            -78,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ],
+          "Head": [
+            -8,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "plaine_main": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.8,
+      "appoint": 0.6,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "main_levee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "main_levee",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "objets": {
+        "ligne": [
+          {
+            "type": "lueur",
+            "temps": 1.8,
+            "point": [
+              -1.5,
+              2.3,
+              113.2
+            ],
+            "couleur": "38e6dc",
+            "energie": 3.0,
+            "portee": 9.0
+          }
+        ]
+      },
+      "inserts": {
+        "kame": {
+          "point": [
+            0.0,
+            1.7,
+            113.0
+          ],
+          "de": [
+            0.9,
+            1.3,
+            110.4
+          ],
+          "champ": 34
+        },
+        "sika": {
+          "point": [
+            -1.5,
+            1.6,
+            113.6
+          ],
+          "de": [
+            -2.3,
+            1.3,
+            111.0
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.8,
+          "de": [
+            -3.2,
+            0.9,
+            110.2
+          ],
+          "regard": [
+            -1.3,
+            1.9,
+            113.4
+          ],
+          "champ": 40
+        }
+      ],
+      "poses": {
+        "main_levee": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "RightArm": [
+            -140,
+            0,
+            14
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "plaine_bakary": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.6,
+      "appoint": 0.6,
+      "acteurs": {
+        "bakary": [
+          {
+            "temps": 0,
+            "position": [
+              9.0,
+              104.0
+            ],
+            "yaw": 151.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              9.0,
+              104.0
+            ],
+            "yaw": 151.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              9.0,
+              104.0
+            ],
+            "yaw": 151.7,
+            "pose": "bouclier",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              9.0,
+              104.0
+            ],
+            "yaw": 151.7,
+            "pose": "bouclier",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "inserts": {
+        "bakary": {
+          "point": [
+            9.0,
+            1.75,
+            104.0
+          ],
+          "de": [
+            7.6,
+            1.2,
+            106.6
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.6,
+          "de": [
+            7.6,
+            1.2,
+            106.6
+          ],
+          "regard": [
+            9.0,
+            1.75,
+            104.0
+          ],
+          "champ": 38
+        }
+      ],
+      "poses": {
+        "bouclier": {
+          "Spine": [
+            -5,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -150,
+            0,
+            -12
+          ],
+          "LeftForeArm": [
+            -24,
+            0,
+            0
+          ],
+          "Head": [
+            -14,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "porte_etonde": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.0,
+      "appoint": 0.8,
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "montez",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "montez",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "inserts": {
+        "etonde": {
+          "point": [
+            95.4,
+            1.55,
+            -9.6
+          ],
+          "de": [
+            93.4,
+            1.5,
+            -11.6
+          ],
+          "champ": 32
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.0,
+          "de": [
+            93.4,
+            1.5,
+            -11.6
+          ],
+          "regard": [
+            95.4,
+            1.55,
+            -9.6
+          ],
+          "champ": 36
+        }
+      ],
+      "poses": {
+        "montez": {
+          "Spine": [
+            4,
+            0,
+            0
+          ],
+          "RightArm": [
+            -95,
+            0,
+            20
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "porte_tombe": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.2,
+      "appoint": 0.8,
+      "restaure_avant": [
+        "porte_etonde"
+      ],
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "montez",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              95.4,
+              -9.6
+            ],
+            "yaw": 45.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "etonde": true
+      },
+      "inserts": {
+        "etonde": {
+          "point": [
+            95.4,
+            1.55,
+            -9.6
+          ],
+          "de": [
+            93.4,
+            1.5,
+            -11.6
+          ],
+          "champ": 32
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.2,
+          "de": [
+            93.4,
+            1.3,
+            -11.6
+          ],
+          "regard": [
+            95.4,
+            0.6,
+            -9.6
+          ],
+          "champ": 40
+        }
+      ],
+      "poses": {
+        "montez": {
+          "Spine": [
+            4,
+            0,
+            0
+          ],
+          "RightArm": [
+            -95,
+            0,
+            20
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "a_terre": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            38,
+            0,
+            0
+          ],
+          "Spine2": [
+            22,
+            0,
+            0
+          ],
+          "Head": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -20,
+            0,
+            -24
+          ],
+          "RightArm": [
+            10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -96,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "jonction_fleches": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.6,
+      "appoint": 0.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 58.0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 20.2,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 20.2,
+            "pose": "aupres",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 20.2,
+            "pose": "aupres",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -122.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -45.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -45.0,
+            "pose": "aupres",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -45.0,
+            "pose": "aupres",
+            "souffle": 0.2
+          }
+        ],
+        "@fin.etre_cher|fin.etre_cher_blesse": [
+          {
+            "temps": 0,
+            "position": [
+              3.4,
+              -62.6
+            ],
+            "yaw": 43.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -0.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -0.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "@fin.etre_cher|fin.etre_cher_blesse": true,
+        "sika": true
+      },
+      "vitesses_marche": {
+        "@fin.etre_cher|fin.etre_cher_blesse": 5.0
+      },
+      "allures": {
+        "@fin.etre_cher|fin.etre_cher_blesse": "run"
+      },
+      "inserts": {
+        "chute": {
+          "point": [
+            -0.7,
+            0.5,
+            -66.9
+          ],
+          "de": [
+            -2.6,
+            1.5,
+            -69.6
+          ],
+          "champ": 38
+        },
+        "sika": {
+          "point": [
+            -1.6,
+            1.2,
+            -66.0
+          ],
+          "de": [
+            -1.0,
+            1.2,
+            -68.4
+          ],
+          "champ": 34
+        },
+        "kame": {
+          "point": [
+            0.0,
+            0.72,
+            -65.0
+          ],
+          "de": [
+            1.3,
+            0.8,
+            -67.6
+          ],
+          "champ": 34
+        },
+        "debout": {
+          "point": [
+            0.0,
+            1.35,
+            -65.0
+          ],
+          "de": [
+            0.5,
+            1.4,
+            -67.6
+          ],
+          "champ": 34
+        },
+        "releve": {
+          "point": [
+            -0.7,
+            1.2,
+            -66.4
+          ],
+          "de": [
+            -2.6,
+            1.4,
+            -69.6
+          ],
+          "champ": 44
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.6,
+          "de": [
+            -2.6,
+            1.5,
+            -69.6
+          ],
+          "regard": [
+            -0.7,
+            0.9,
+            -66.4
+          ],
+          "champ": 44
+        }
+      ],
+      "poses": {
+        "a_terre": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            38,
+            0,
+            0
+          ],
+          "Spine2": [
+            22,
+            0,
+            0
+          ],
+          "Head": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -20,
+            0,
+            -24
+          ],
+          "RightArm": [
+            10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -96,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "aupres": {
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -44,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "RightArm": [
+            -50,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "jonction_releve": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.0,
+      "appoint": 0.8,
+      "restaure_avant": [
+        "jonction_fleches"
+      ],
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 20.2,
+            "pose": "aupres",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 20.2,
+            "pose": "aupres",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": 20.2,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -45.0,
+            "pose": "aupres",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -45.0,
+            "pose": "aupres",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -45.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "@fin.etre_cher|fin.etre_cher_blesse": [
+          {
+            "temps": 0,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -0.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -0.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -159.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -0.7,
+              -66.9
+            ],
+            "yaw": -159.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "@fin.etre_cher|fin.etre_cher_blesse": true,
+        "sika": true
+      },
+      "objets": {
+        "soin": [
+          {
+            "type": "lueur",
+            "temps": 0.4,
+            "point": [
+              -0.7,
+              0.7,
+              -66.9
+            ],
+            "couleur": "38e6dc",
+            "energie": 2.4,
+            "portee": 3.0
+          }
+        ]
+      },
+      "inserts": {
+        "chute": {
+          "point": [
+            -0.7,
+            0.5,
+            -66.9
+          ],
+          "de": [
+            -2.6,
+            1.5,
+            -69.6
+          ],
+          "champ": 38
+        },
+        "sika": {
+          "point": [
+            -1.6,
+            1.2,
+            -66.0
+          ],
+          "de": [
+            -1.0,
+            1.2,
+            -68.4
+          ],
+          "champ": 34
+        },
+        "kame": {
+          "point": [
+            0.0,
+            0.72,
+            -65.0
+          ],
+          "de": [
+            1.3,
+            0.8,
+            -67.6
+          ],
+          "champ": 34
+        },
+        "debout": {
+          "point": [
+            0.0,
+            1.35,
+            -65.0
+          ],
+          "de": [
+            0.5,
+            1.4,
+            -67.6
+          ],
+          "champ": 34
+        },
+        "releve": {
+          "point": [
+            -0.7,
+            1.2,
+            -66.4
+          ],
+          "de": [
+            -2.6,
+            1.4,
+            -69.6
+          ],
+          "champ": 44
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.0,
+          "de": [
+            -2.6,
+            1.5,
+            -69.6
+          ],
+          "regard": [
+            -0.7,
+            0.9,
+            -66.4
+          ],
+          "champ": 40
+        }
+      ],
+      "poses": {
+        "a_terre": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            38,
+            0,
+            0
+          ],
+          "Spine2": [
+            22,
+            0,
+            0
+          ],
+          "Head": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -20,
+            0,
+            -24
+          ],
+          "RightArm": [
+            10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -96,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "aupres": {
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -44,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "RightArm": [
+            -50,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "plaine_repos": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 0.8,
+      "appoint": 0.2,
+      "restaure_avant": [
+        "plaine_lance",
+        "plaine_main"
+      ],
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              0.0,
+              113.0
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -1.5,
+              113.6
+            ],
+            "yaw": -1.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "inserts": {
+        "kame": {
+          "point": [
+            0.0,
+            1.7,
+            113.0
+          ],
+          "de": [
+            0.9,
+            1.3,
+            110.4
+          ],
+          "champ": 34
+        },
+        "sika": {
+          "point": [
+            -1.5,
+            1.6,
+            113.6
+          ],
+          "de": [
+            -2.3,
+            1.3,
+            111.0
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 0.8,
+          "de": [
+            1.6,
+            0.9,
+            109.6
+          ],
+          "regard": [
+            -0.2,
+            1.7,
+            113.0
+          ],
+          "champ": 40
+        }
+      ],
+      "poses": {}
+    },
+    "jonction_debout": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 1.2,
+      "appoint": 0.4,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": -10.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              0.0,
+              -65.0
+            ],
+            "yaw": -10.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -52.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              -1.6,
+              -66.0
+            ],
+            "yaw": -52.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "inserts": {
+        "chute": {
+          "point": [
+            -0.7,
+            0.5,
+            -66.9
+          ],
+          "de": [
+            -2.6,
+            1.5,
+            -69.6
+          ],
+          "champ": 38
+        },
+        "sika": {
+          "point": [
+            -1.6,
+            1.2,
+            -66.0
+          ],
+          "de": [
+            -1.0,
+            1.2,
+            -68.4
+          ],
+          "champ": 34
+        },
+        "kame": {
+          "point": [
+            0.0,
+            0.72,
+            -65.0
+          ],
+          "de": [
+            1.3,
+            0.8,
+            -67.6
+          ],
+          "champ": 34
+        },
+        "debout": {
+          "point": [
+            0.0,
+            1.35,
+            -65.0
+          ],
+          "de": [
+            0.5,
+            1.4,
+            -67.6
+          ],
+          "champ": 34
+        },
+        "releve": {
+          "point": [
+            -0.7,
+            1.2,
+            -66.4
+          ],
+          "de": [
+            -2.6,
+            1.4,
+            -69.6
+          ],
+          "champ": 44
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.2,
+          "de": [
+            0.5,
+            1.4,
+            -67.6
+          ],
+          "regard": [
+            0.0,
+            1.35,
+            -65.0
+          ],
+          "champ": 36
+        }
+      ],
+      "poses": {}
     }
   },
   "distribution": {

@@ -16,6 +16,7 @@ ACTORS = {"messager_fin": (C, "messager_fin", [90.6, -84.4], -149.7, {}), "sekou
 DUEL_O, NUIT = "ch11.etape=duel_sika | ch11.etape=cle", "ch11.etape=nuit"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
 CROWD = {
+    "ahou_conseil": ("ahou", "ahou", [94.6, -73.8], 110, "chapitre13.fini & !ch14.etape & unite.veilleuses", "ch14_01_conseil"),
     "bakary_camp": ("bakary", "bakary", [92.6, -81.0], 157, "ch12.mariam=faite", "ch12_bakary_camp"),
     "messager": ("messager", "messager", [119, 134.6], 30, "ch11.etape=rive_est & !recit.ch11_01_message"), "refugie": ("refugie", "berger_terres", [-117, -134.6], 210, "ch11.etape=rive_ouest & !recit.ch11_02_rumeur"),
     "sika_rive": ("sika", "alma_adulte", [-8, 4.6], 90, "ch11.etape=duel_kame"), "ndeye_rive": ("ndeye", "ndeye", [-11, 6.8], 90, "ch11.etape=duel_kame | " + DUEL_O), "kame_rive": ("kame", "kame_adulte", [8, 4.6], -90, DUEL_O), "tidiane_rive": ("tidiane", "tidiane_adulte", [11, 6.8], -90, DUEL_O),

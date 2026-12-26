@@ -1563,3 +1563,19 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch13.jpg` ; cl
 Essai abandonné : déplacer le serment au camp de l'Aube par une étape `lieu` en milieu de scène arrêtait la scène au banc ; le serment reste à Mbanda.
 
 Limites : pas de feu ni de soir pour le serment ; table et salle en volumes neutres ; l'arme du roi reprend la lance du jeu ; salle du trône, jardins et retour au camp non repris. Validation fonctionnelle seulement.
+
+## Chapitre 14, le siège, premier tour (26/12)
+
+Film continu : `build/qa-campagne/film-ch14-33242cbe/` (35 répliques, 1358 s, 0 erreur, partie de `film-ch13-12dc5698`). Il couvre le conseil, la plaine, Modou, la brèche, la porte du fleuve, Kouassi, la jonction et l'entrée dans la cour du palais.
+
+Trois défauts les plus pénalisants, tous de la même famille : les moments écrits du siège n'étaient que des gros plans de visage.
+
+1. **Le conseil.** « Kamé plante la lance de son père » : aucune lance. Prise `conseil_lance` : la lance passe de la main au sol devant la tente et y reste. Sœur Ahou n'avait pas de corps (réplique sur un plan vide) : acteur `ahou_conseil`, présent seulement si `unite.veilleuses`.
+2. **La plaine et la porte.** `plaine_lance` (Kamé lève la lance) ou `plaine_main` (Alma lève la main, lueur turquoise) selon le choix du joueur, puis `plaine_repos` qui rabaisse le bras avant la bataille (sinon le geste restait figé jusqu'au duel de Modou). Bakary (`bakary_plaine`) lève son bouclier dans `plaine_bakary`. Mère Étondè (`etonde_porte`, seulement si le Grand Fleuve a juré) montre la herse puis tombe (`porte_tombe`) avant la notification de sa mort.
+3. **La jonction.** L'être cher qui se jette devant les flèches n'existait pas à l'image, et il change d'une partie à l'autre. Nouveau : un acteur de prise nommé `@fin.etre_cher|fin.etre_cher_blesse` est résolu par `game/story/performance_dynamic_cast.gd` (26 lignes) vers le personnage que le drapeau désigne ; treize corps `cher_<id>` (un par candidat de `data/armee/fins.json`) n'apparaissent que pendant la scène. `jonction_fleches` : il court, tombe, les jumeaux s'agenouillent ; `jonction_releve` : lueur du soin, il se relève (fins sans prix fort) ; `jonction_debout` : les jumeaux se relèvent avant « Le palais ».
+
+Piège trouvé : une prise sans `plans` arrête le script (`scene_performance.gd`, `_apply`) ; le test du chapitre l'interdit. La lance tenue suit la prise de combat : bras levé à la verticale, elle se couche vers la caméra ; le geste « levé » garde donc le bras à mi-hauteur, lance droite.
+
+Preuves : banc, `ch14-conseil.mp4`, `ch14-plaine-signal.mp4` (variante Alma), `ch14-plaine-bakary-modou.mp4`, `ch14-porte.mp4`, `ch14-jonction-prix-fort.mp4` (Nafi tombe), `ch14-jonction-blesse.mp4` (Tidiane se relève), 0 erreur de script ; planche `docs/qa/captures/campagne-2026-12-24/relecture-ch14.jpg`. `tests/unit/test_ch14_staging.gd` 5/5 ; tailles, données, traductions vérifiées.
+
+Limites : aucune flèche visible ; la chute est une pose à genoux repliée, pas un corps étendu ; la lueur d'Alma sur la ligne se voit peu de jour ; le geste d'Étondè lit comme une main au visage ; Sékou garde le cadrage par défaut ; la brèche, Kouassi, la cour et les trois fins du palais ne sont pas repris ; modèles d'Étondè inchangés (un autre fil s'en charge). Priorité suivante : les bloquants de la relecture artistique du chapitre 11 (eau du gué brûlée, mains qui ne se touchent pas), puis le palais.

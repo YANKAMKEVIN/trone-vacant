@@ -27,7 +27,11 @@ ACTORS = {
     "bakary_palais": (C14, "bakary_palais", [-2.6, -69], 170, {}), "awa_palais": (C14, "awa_palais", [2.4, -91], 0, {}), "etonde_aube": (C14, "etonde_aube", [3.4, -74.4], 200, {}), "bakary_couronnement": (C14, "bakary_couronnement", [-4, -70.6], 150, {}), "awa_couronnement": (C14, "awa_couronnement", [4, -70.6], 210, {}),
 }
 SIEGE, BREACH = "ch14.etape=plaine", "ch14.etape=breche"
+DEAR = {k: k for k in ["ela", "boue", "ndeye", "nafi", "coumba", "abena", "yande", "ekwalla", "tamo", "awa", "koffi", "yao"]} | {"tidiane": "tidiane_adulte"}
 CROWD = {
+    "bakary_plaine": ("bakary", "bakary", [9, 104], 30, "ch14.etape=plaine & bakary.change_de_camp", "ch14_02_plaine"),
+    "etonde_porte": ("etonde", "etonde", [95.4, -9.6], 100, "ch14.etape=porte & serment.grand_fleuve=jure", "ch14_04_porte"),
+    **{"cher_" + k: (k, c, [3.4, -62.6], 130, "fin.etre_cher=%s | fin.etre_cher_blesse=%s" % (k, k), "ch14_05_jonction") for k, c in DEAR.items()},
     "garde_patrouille": ("garde_lance", "garde_essomba", [-104.4, 79.6], 123, "ch12.etape=rallier", "ch12_awa_01_patrouille"),
     "modou": ("modou", "modou", [0, 69], 0, SIEGE), "lance_p0": ("soldat_lance", "garde_essomba", [-4, 66], 0, SIEGE), "lance_p1": ("soldat_lance", "lancier_casque", [4, 66], 0, SIEGE), "lance_p2": ("soldat_lance", "lancier_bouclier", [-8, 64.6], 0, SIEGE), "lance_p3": ("soldat_lance", "lancier_bouclier", [8, 64.6], 0, SIEGE),
     "lance_b0": ("soldat_lance", "lancier_bouclier", [-44, 34], 0, BREACH), "lance_b1": ("soldat_lance", "garde_essomba", [-38, 34], 0, BREACH), "kouassi_tour": ("kouassi", "kouassi", [92, -28], 0, "ch14.etape=porte"),

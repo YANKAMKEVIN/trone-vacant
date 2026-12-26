@@ -1,0 +1,25 @@
+extends RefCounted
+## Un acteur de prise nommé `@drapeau|autre_drapeau` est le personnage que le premier de ces
+## drapeaux désigne (l'être cher du siège, `fin.etre_cher` : il change d'une partie à l'autre).
+## Sans drapeau posé, l'acteur est retiré de la prise, avec ses réglages.
+
+const SECTIONS := ["acteurs", "pieds_au_sol", "vitesses_marche", "allures"]
+
+
+static func resolve(spec: Dictionary, flags: Dictionary) -> void:
+	for section: String in SECTIONS:
+		if not spec.get(section) is Dictionary: continue
+		var table: Dictionary = spec[section]
+		for key: String in table.keys():
+			if not key.begins_with("@"): continue
+			var value: Variant = table[key]
+			table.erase(key)
+			var who := named(key, flags)
+			if not who.is_empty(): table[who] = value
+
+
+static func named(key: String, flags: Dictionary) -> String:
+	for flag: String in key.substr(1).split("|"):
+		var who := str(flags.get(flag, ""))
+		if not who.is_empty() and who != "false": return who
+	return ""

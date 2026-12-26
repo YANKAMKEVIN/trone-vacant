@@ -28,6 +28,7 @@
     {"id": "boue_retour", "personnage": "boue", "position": [95.4, -75.1], "orientation_deg": 132.4, "si": "ch13.etape=sekou", "pendant": "ch13_06_freres"},
     {"id": "koffi_camp", "personnage": "koffi", "position": [95.6, -80], "orientation_deg": 200, "si": "ch13.koffi=rejoint"},
     {"id": "yao_camp", "personnage": "yao", "position": [88.4, -80.4], "orientation_deg": 160, "si": "ch13.yao=rejoint"},
+    {"id": "ahou_conseil", "personnage": "ahou", "corps": "ahou", "position": [94.6, -73.8], "orientation_deg": 110, "si": "chapitre13.fini & !ch14.etape & unite.veilleuses", "pendant": "ch14_01_conseil"},
     {"id": "bakary_camp", "personnage": "bakary", "corps": "bakary", "position": [92.6, -81.0], "orientation_deg": 157, "si": "ch12.mariam=faite", "pendant": "ch12_bakary_camp"},
     {"id": "messager", "personnage": "messager", "corps": "messager", "position": [119, 134.6], "orientation_deg": 30, "si": "ch11.etape=rive_est & !recit.ch11_01_message"},
     {"id": "refugie", "personnage": "refugie", "corps": "berger_terres", "position": [-117, -134.6], "orientation_deg": 210, "si": "ch11.etape=rive_ouest & !recit.ch11_02_rumeur"},

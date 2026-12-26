@@ -11,12 +11,20 @@
       "texte": "La veille du siège."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "conseil_lance"
+    },
+    {
       "dit": "kame",
-      "texte": "(Kamé plante la lance de son père devant la grande tente.) Elle a attendu sept ans chez Sékou. Elle attendra encore une nuit ici."
+      "texte": "(Kamé plante la lance de son père devant la grande tente.) Elle a attendu sept ans chez Sékou. Elle attendra encore une nuit ici.",
+      "plan": "insert",
+      "objet": "lance"
     },
     {
       "dit": "sika",
-      "texte": "Entrons. Ils sont tous là. Ceux qui sont venus, en tout cas."
+      "texte": "Entrons. Ils sont tous là. Ceux qui sont venus, en tout cas.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "aller": "sans_sekou",
@@ -35,7 +43,9 @@
     },
     {
       "dit": "ahou",
-      "texte": "La bannière des Veilleuses ne s'était jamais levée pour une guerre. Elle se lève pour vous deux."
+      "texte": "La bannière des Veilleuses ne s'était jamais levée pour une guerre. Elle se lève pour vous deux.",
+      "plan": "insert",
+      "objet": "ahou"
     },
     {
       "etiquette": "sans_ahou"

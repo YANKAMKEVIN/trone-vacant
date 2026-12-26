@@ -11,8 +11,14 @@
       "si": "ch14.ouvre=alma"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "plaine_lance"
+    },
+    {
       "dit": "kame",
-      "texte": "(Kamé lève la lance de son père. Toute la ligne de l'Aube la voit.) Pour ceux qui ne sont pas rentrés. En avant."
+      "texte": "(Kamé lève la lance de son père. Toute la ligne de l'Aube la voit.) Pour ceux qui ne sont pas rentrés. En avant.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "aller": "ouverte"
@@ -21,11 +27,21 @@
       "etiquette": "ouvre_alma"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "plaine_main"
+    },
+    {
       "dit": "sika",
-      "texte": "(Alma lève la main. Une lueur turquoise court sur la ligne de l'Aube.) Pour ceux qui ne sont pas rentrés. En avant."
+      "texte": "(Alma lève la main. Une lueur turquoise court sur la ligne de l'Aube.) Pour ceux qui ne sont pas rentrés. En avant.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "etiquette": "ouverte"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "plaine_repos"
     },
     {
       "aller": "pas_d_emissaire",
@@ -90,8 +106,14 @@
       "si": "!bakary.change_de_camp"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "plaine_bakary"
+    },
+    {
       "dit": "bakary",
-      "texte": "(Au plus fort de la mêlée, Bakary lève son bouclier vers le ciel. Ses hommes le suivent.) Mariam est libre. Je tiens ma promesse."
+      "texte": "(Au plus fort de la mêlée, Bakary lève son bouclier vers le ciel. Ses hommes le suivent.) Mariam est libre. Je tiens ma promesse.",
+      "plan": "insert",
+      "objet": "bakary"
     },
     {
       "pose": {

@@ -23,12 +23,20 @@
       "si": "!fin.issue=prix_fort"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "jonction_fleches"
+    },
+    {
       "dit": "sika",
-      "texte": "(Une volée de flèches. {nom:fin.etre_cher} se jette entre elle et Kamé.) Non… Non !"
+      "texte": "(Une volée de flèches. {nom:fin.etre_cher} se jette entre elle et Kamé.) Non… Non !",
+      "plan": "insert",
+      "objet": "chute"
     },
     {
       "dit": "kame",
-      "texte": "{nom:fin.etre_cher}, reste avec nous. Reste avec nous…"
+      "texte": "{nom:fin.etre_cher}, reste avec nous. Reste avec nous…",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "evenement": "tombe"
@@ -44,23 +52,43 @@
       "etiquette": "blesse"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "jonction_fleches"
+    },
+    {
       "dit": "sika",
-      "texte": "(Une volée de flèches. {nom:fin.etre_cher_blesse} se jette entre elle et Kamé, et tombe.)"
+      "texte": "(Une volée de flèches. {nom:fin.etre_cher_blesse} se jette entre elle et Kamé, et tombe.)",
+      "plan": "insert",
+      "objet": "chute"
     },
     {
       "dit": "kame",
-      "texte": "{nom:fin.etre_cher_blesse} ! Relève-toi. Relève-toi !"
+      "texte": "{nom:fin.etre_cher_blesse} ! Relève-toi. Relève-toi !",
+      "plan": "insert",
+      "objet": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "jonction_releve"
     },
     {
       "dit": "sika",
-      "texte": "(Alma pose la main sur la blessure. La lueur passe.) Le souffle revient. {nom:fin.etre_cher_blesse} se relève."
+      "texte": "(Alma pose la main sur la blessure. La lueur passe.) Le souffle revient. {nom:fin.etre_cher_blesse} se relève.",
+      "plan": "insert",
+      "objet": "releve"
     },
     {
       "etiquette": "personne"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "jonction_debout"
+    },
+    {
       "dit": "kame",
-      "texte": "Le palais. Essomba est dedans."
+      "texte": "Le palais. Essomba est dedans.",
+      "plan": "insert",
+      "objet": "debout"
     },
     {
       "pose": {

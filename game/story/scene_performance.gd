@@ -46,6 +46,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 	take.place = d.place
 	take.spec = data.duplicate(true)
 	take.spec.merge(take.spec.get("lieux", {}).get(d.place.layout.id, {}), true)
+	preload("res://game/story/performance_dynamic_cast.gd").resolve(take.spec, d.host.state.flags)
 	preload("res://game/story/performance_actor_handoff.gd").release_previous(d.place, take.spec)
 	take.id = key
 	take.instant = restore_only
