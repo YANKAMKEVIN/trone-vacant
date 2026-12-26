@@ -14,9 +14,11 @@ ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE / "coiffure"), str(HERE / "visage")]
 import coiffure_hd as hd  # noqa: E402
 from corps_etonde import image_de, lire  # noqa: E402
+from couronne import carte_rayons, geodesique  # noqa: E402
+from couronne import lire as rayons  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from ras import tresses  # noqa: E402
-from reprise_personnage import encolure, miroir, plis, unir  # noqa: E402
+from reprise_personnage import PART_HAUT, centre_uv, encolure, miroir, plis, unir  # noqa: E402
 from retouche_visage import LUMA, ellipse, flou  # noqa: E402
 from texture import hex_rgb  # noqa: E402
 
@@ -72,6 +74,25 @@ class ReprisesTest(unittest.TestCase):
         gltf, blob = read_glb(str(ROOT / "assets/personnages/ramata/ramata.glb"))
         p = lire(gltf, blob, gltf["nodes"][hd.find(gltf, "Visage")])["pos"]
         self.assertGreater(p[p[:, 1] < 1.62, 2].min(), -0.12)
+
+
+    def test_grown_tidiane_matches_the_child(self) -> None:
+        # Défaut d'origine : peau claire, chignon brun. Enfant : peau foncée, torsades noires.
+        image = peinture("tidiane_adulte")
+        self.assertLess(image[40:240].max(-1).mean(), 0.16)
+        self.assertLess((image[665, 1235] @ LUMA), 0.4)
+
+    def test_grown_tidiane_has_a_closed_skull(self) -> None:
+        # Crâne repris de Boué : aucune direction vide au-dessus du visage, ni pointe derrière le cou.
+        gltf, blob = read_glb(str(ROOT / "assets/personnages/tidiane_adulte/tidiane_adulte.glb"))
+        m = lire(gltf, blob, gltf["nodes"][hd.find(gltf, "Visage")])
+        centre, _ = centre_uv(m["pos"], m["uv"], PART_HAUT)
+        d = geodesique(12)[0]
+        rayon = rayons(carte_rayons(m["pos"], m["tri"], centre), d[(d[:, 1] > -0.4) & (d[:, 1] < 0.99)])
+        self.assertGreater(rayon.min(), 0.05)
+        cou = m["pos"][m["pos"][:, 1] < centre[1] - 0.08] - centre
+        self.assertGreater(cou[:, 2].min(), -0.11)
+        self.assertTrue(np.allclose(np.linalg.norm(m["nrm"], axis=1), 1, atol=0.02))
 
 
 class OutilsTest(unittest.TestCase):

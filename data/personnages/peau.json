@@ -445,7 +445,7 @@
     },
     "tidiane_adulte": {
       "masque": "res://assets/personnages/tidiane_adulte/tidiane_adulte_peau.png",
-      "mesuree": "422e27",
+      "mesuree": "6a4430",
       "correction": 0.9,
       "cible": "cacao",
       "masque_visage": "res://assets/personnages/tidiane_adulte/tidiane_adulte_visage_peau.png"

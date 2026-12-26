@@ -10,7 +10,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "visage")]
 from couronne import bosses, carte_rayons, doux, geodesique, lire, lisser, marge, normales  # noqa: E402
-from maillage import head_uv  # noqa: E402
+from maillage import PART_HAUT, head_uv  # noqa: E402
 from meches import unit  # noqa: E402
 from tete import nearest  # noqa: E402
 
@@ -81,7 +81,12 @@ def chignon(r: dict, centre: np.ndarray, coque_: dict, creux: float) -> dict:
     ecrase = d - axe * (d @ axe)[:, None] * (1 - r["aplati"])
     milieu = centre + np.array(r["place"])
     pos = milieu + ecrase * float(r["rayon_m"]) * (0.86 + 0.14 * onde + 0.03 * np.sin(tour * 14))[:, None]
+    w = np.repeat(coque_["w"][nearest(milieu[None], coque_["pos"])], len(pos), 0)
+    return poser(pos, normales(pos, tri), tri, w, centre, creux)
+
+
+def poser(pos: np.ndarray, nrm: np.ndarray, tri: np.ndarray, w: np.ndarray, centre: np.ndarray, creux: float) -> dict:
+    """Pièce posée sur la carte UV de la tête (le point ajouté donne la même échelle en hauteur)."""
     uv, tri_uv, extra = head_uv(np.vstack([pos, centre - [0, creux, 0]]), tri, centre)
     src = np.minimum(np.concatenate([np.arange(len(pos) + 1), extra]), len(pos) - 1)
-    w = np.repeat(coque_["w"][nearest(milieu[None], coque_["pos"])], len(src), 0)
-    return {"pos": pos[src], "nrm": normales(pos, tri)[src], "uv": uv.astype(float), "w": w, "tri": tri_uv}
+    return {"pos": pos[src], "nrm": nrm[src], "uv": uv.astype(float), "w": w[src], "tri": tri_uv}

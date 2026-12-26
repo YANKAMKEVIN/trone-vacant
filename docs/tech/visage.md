@@ -167,7 +167,11 @@ l'autre, joue orange, crâne à facettes. L'outil, sans génération, part du GL
 Ramata : queue en « corne » retirée, tresses collées et chignon (`tools/assets/coiffure/ras.py`), côtés
 rasés, oreille peinte ramenée sur l'oreille modelée, peau plus foncée, épaulière et sangle de cuir. Yandé et
 Ngambi portent son corps : la peau de leurs textures (`variantes/`) est réécrite au même ton.
-Boué : tunique brique et galon sombre à chevrons, d'après son portrait. Tests :
+Boué : tunique brique et galon sombre à chevrons, d'après son portrait.
+Tidiane adulte : ses cheveux étaient sculptés d'un bloc, sans crâne dessous. Seul son visage est gardé ; le
+crâne et les oreilles viennent de Boué, tournés, mis à l'échelle et raccordés (`coiffure/torsades.py`, options
+`crane` et `torsades`). Torsades noires et côtés ras comme Tidiane enfant, peau foncée, plastron de cuir brun.
+Tests :
 `tools/assets/test_reprise_personnage.py`.
 
 **Ngando** porte le corps de Koffi avec sa propre texture : `reprise_tenue.py`

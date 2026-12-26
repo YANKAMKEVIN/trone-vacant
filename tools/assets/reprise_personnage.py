@@ -34,6 +34,7 @@ from glb_alleger import read_glb  # noqa: E402
 from maillage import PART_HAUT  # noqa: E402
 from meches import unit  # noqa: E402
 from ras import cheveux, chignon, coiffe, coque  # noqa: E402
+from torsades import crane, torsades  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
 from retouche_visage import LUMA, centre_uv, champ, ellipse, flou, recouvrir  # noqa: E402
 from texture import hex_rgb  # noqa: E402
@@ -187,6 +188,9 @@ def boite(pos: np.ndarray, b: dict) -> np.ndarray:
         long = np.hypot(x1 - x0, y1 - y0)
         ecart = ((pos[..., 0] - x0) * (y1 - y0) - (pos[..., 1] - y0) * (x1 - x0)) / long
         out &= np.abs(ecart) < demi
+    if "rond" in b:  # anneau, médaillon : [x, y, rayon]
+        x0, y0, rayon = b["rond"]
+        out &= np.hypot(pos[..., 0] - x0, pos[..., 1] - y0) < rayon
     return out
 
 
@@ -243,6 +247,8 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
         ici = boite(pos, z)
         if "rouge" in z:  # étoffe reconnue à sa couleur, taches comblées
             ici &= flou((teinte[..., 1] < z["rouge"]).astype(float), 3) > 0.45
+        if "vert" in z:
+            ici &= flou((teinte[..., 1] > z["vert"]).astype(float), 2) > 0.5
         if "sous" in z:
             ici &= encolure(pos, r["encolures"][z["sous"]]) <= 0
         if "sur" in z:
@@ -261,10 +267,15 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
             trait = np.abs((tour + np.abs((loin / m["large_m"]) % 1 - 0.5) * m["creux"]) % 1 - 0.5) < m["demi"]
             neuf = np.where(trait[..., None], hex_rgb(m["couleur"]), neuf)
         image = np.where(ici[..., None], neuf, image)
-    ton = np.clip(ombre(flou(lum, 2), 26, 0.35), 0.85, 1.1)[..., None]
+    ton = np.clip(ombre(flou(lum, 2), 26, 0.35), *r.get("ton", [0.85, 1.1]))[..., None]
     image = np.where(peau[..., None], hex_rgb(r["peau"]) * ton, image)
     masque = (peau & plein).astype(float)
     return dilate(np.where(plein[..., None], image, 0), plein, 10), dilate(masque[..., None], plein, 10)[..., 0]
+
+
+def ajouter(piece: dict, autre: dict) -> dict:
+    n = len(piece["pos"])
+    return {k: np.vstack([piece[k], autre[k] + (n if k == "tri" else 0)]) for k in CLES}
 
 
 def main() -> int:
@@ -286,6 +297,10 @@ def main() -> int:
         for b in c["ote"]:
             dehors |= boite(piece["pos"][piece["tri"]].mean(1)[None] - centre, b)[0]
         piece["tri"] = piece["tri"][~dehors]
+    if "crane" in c:
+        autre, bloc = read_glb(str(ROOT / c["crane"]["modele"]))
+        m = lire(autre, bloc, autre["nodes"][hd.find(autre, "Visage")])
+        piece = crane(piece, m, centre_uv(m["pos"], m["uv"], PART_HAUT)[0], c["crane"], centre, creux)
     d = directions(peinte.shape[:2], piece["uv"], piece["tri"], piece["pos"] - centre)
     face, masque_v = tete(peinte, d, r["tete"])
     h, w = image.shape[:2]
@@ -294,9 +309,10 @@ def main() -> int:
     poils = [coque(piece, c, centre, creux)]
     if "chignon" in c:
         poils.append(chignon(c["chignon"], centre, poils[0], creux))
+    if "torsades" in c:
+        poils.append(torsades(poils[0], c["torsades"], centre))
     for p in poils:
-        n = len(piece["pos"])
-        piece = {k: np.vstack([piece[k], p[k] + (n if k == "tri" else 0)]) for k in CLES}
+        piece = ajouter(piece, p)
     out = bytearray(blob)
     for noeud, prim, m in zip(noeuds, prims, (corps, piece)):
         gltf["meshes"][noeud["mesh"]]["primitives"] = [hd._primitive(gltf, out, souder(m), prim["material"])]
