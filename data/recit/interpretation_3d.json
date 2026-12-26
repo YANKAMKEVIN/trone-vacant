@@ -15159,6 +15159,54 @@
             "pose": "",
             "souffle": 0.2
           }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              95.5,
+              51.6
+            ],
+            "yaw": -137.4,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              95.5,
+              51.6
+            ],
+            "yaw": -137.4,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          }
+        ],
+        "tano": [
+          {
+            "temps": 0,
+            "position": [
+              96.6,
+              50.7
+            ],
+            "yaw": -144.2,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              96.6,
+              50.7
+            ],
+            "yaw": -144.2,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          }
         ]
       },
       "vitesses_marche": {
