@@ -31,6 +31,7 @@ from crane import inpaint  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from meches import unit  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
+from reprise_personnage import morceaux, plis  # noqa: E402
 from retouche_visage import LUMA, champ, ellipse, flou, poils  # noqa: E402
 from tete import nearest  # noqa: E402
 from texture import hex_rgb  # noqa: E402
@@ -94,6 +95,7 @@ def toque(tete: np.ndarray, r: dict, poids: np.ndarray) -> dict:
     plein = np.maximum(1 - t ** r["bombe"], 0) ** (1 / r["bombe"])
     plein[0] = 0.93  # ourlet rentré : la toque a une épaisseur
     sommet = float(r["haut_y"])
+    plein = plein * (1 - float(r.get("fuseau", 0)) * t)
     pos = np.stack([cx + np.sin(a) * tour * plein[:, None], bas + (sommet - bas) * t[:, None],
                     cz + np.cos(a) * tour * plein[:, None]], -1)
     v = np.concatenate([[0.98], np.linspace(0.96, 0.02, len(t) - 1)])[:, None] * r["uv_v"] * np.ones(len(a))
@@ -148,9 +150,9 @@ def peindre_tete(image: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
     peau = peau * hex_rgb(r["peau"]) / ref
     # Cou : tendons de part et d'autre, creux au milieu, ombre sous la mâchoire.
     angle = np.degrees((np.arange(forme[1]) / forme[1] - 0.5) * 2 * np.pi)[None]
-    relief = 0.13 * np.exp(-((np.abs(angle) - 34 - (v - 0.95) * -300) / 7) ** 2) \
-        - 0.10 * np.exp(-((np.abs(angle) - 50 - (v - 0.95) * -300) / 9) ** 2) + 0.12 * np.exp(-(angle / 11) ** 2)
-    peau = peau * (1 - (relief + 0.16 * (1 - doux(v, 0.925, 0.955))) * doux(v, 0.90, 0.925))[..., None]
+    relief = 0.22 * np.exp(-((np.abs(angle) - 34 - (v - 0.95) * -300) / 7) ** 2) \
+        - 0.15 * np.exp(-((np.abs(angle) - 50 - (v - 0.95) * -300) / 9) ** 2) + 0.20 * np.exp(-(angle / 11) ** 2)
+    peau = peau * (1 - (relief + 0.30 * (1 - doux(v, 0.925, 0.955))) * doux(v, 0.90, 0.925))[..., None]
     poil = np.zeros(forme)
     for z in r["poils"]:
         zone = champ(forme, z["zones"], z["bord_px"]) * (1 - champ(forme, z["sauf"], 5))
@@ -167,6 +169,7 @@ def peindre_tete(image: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
     yy, xx = np.mgrid[0:h, 0:forme[1]]
     bande = yy / (t["uv_v"] * forme[0])
     trame = 0.93 + 0.07 * np.sin(xx * 1.05) * np.sin(yy * 1.05)
+    trame = trame * (1 - float(t.get("cotes", 0)) * (0.5 + 0.5 * np.cos(xx * 2 * np.pi * 64 / forme[1])) ** 3 * (bande < 0.62))
     out = hex_rgb(t["etoffe"]) * trame[..., None]
     chevron = np.abs(((xx / 32 + 0.0) % 1) - 0.5) * 2
     motif = (np.abs(bande - 0.72 - 0.10 * chevron) < 0.025) | (np.abs(bande - 0.66) < 0.012) | (np.abs(bande - 0.90) < 0.015)
@@ -195,6 +198,33 @@ def peindre_corps(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict
     out = np.where(bras[..., None], hex_rgb(r["peau"]) * ton[..., None], out)
     out = dilate(np.where(plein[..., None], out, 0), plein, 8)
     return out, dilate(bras.astype(float)[..., None], plein, 8)[..., 0]
+
+
+def tablier(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, lab: np.ndarray, r: dict) -> np.ndarray:
+    """Cuir du tablier et des bretelles repeint uni, ses plis gardés : la peinture d'origine y laissait des
+    pavés roses et gris. Trous noirs comblés ; boutons et tache de teinture gardés."""
+    x, y = np.abs(pos[..., 0]), pos[..., 1]
+    ech = image.shape[0] / 1024
+    lum = image @ LUMA
+    torse = plein & (y > 0.9) & (x < 0.2)
+    image = dilate(np.where((torse & (lum < 0.05))[..., None], 0, image), plein & ~(torse & (lum < 0.05)), int(24 * ech))
+    vert = image[..., 1] / np.maximum(image.max(-1), 0.03)
+    cuir = torse & (flou((vert > r["vert"]).astype(float), int(4 * ech)) > 0.5)
+    b = r["bretelles"]
+    cuir |= torse & (y > b["y"]) & (x > b["x"][0]) & (x < b["x"][1])
+    cuir |= torse & (y > 1.1) & (y < b["bavette_y"]) & (x < b["x"][1])
+    cuir &= ~(torse & (y > b["bavette_y"]) & (x < b["x"][0]))
+    boutons = np.zeros(plein.shape, bool)
+    for bx, by, rayon in r["boutons"]:
+        boutons |= np.hypot(x - bx, y - by) < rayon
+    tx, ty, tr = r["tache"]
+    bleu = np.exp(-(np.hypot(pos[..., 0] - tx, y - ty) / tr) ** 2 * (1 + 0.5 * np.sin(pos[..., 0] * 190) * np.sin(y * 230)))
+    bleu = (bleu * 0.55 * (pos[..., 2] > 0))[..., None]
+    teinte = hex_rgb(r["couleur"]) * (1 - bleu) + hex_rgb(r["teinture"]) * bleu
+    neuf = teinte * plis(flou(lum, int(3 * ech)), cuir & ~boutons, lab, int(26 * ech), 0.7)[..., None]
+    neuf = neuf * (1 + 0.03 * flou(np.random.default_rng(3).normal(0, 1, plein.shape), 1) * 2)[..., None]
+    k = np.where(plein, flou((cuir & ~boutons).astype(float), 1), 0)[..., None]
+    return image * (1 - k) + neuf * k
 
 
 def tete_du_donneur(r: dict, poids: np.ndarray) -> tuple[dict, np.ndarray]:
@@ -233,6 +263,11 @@ def greffer(source: Path, sortie: Path, r: dict) -> dict:
     ids, bary, _ = rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
     pos = interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
     peinture, masque = peindre_corps(image, pos, ids >= 0, r["corps"])
+    if "tablier" in r["corps"]:
+        lab = morceaux(corps["tri"], corps["uv"], ids)
+        cuir = tablier(image, pos, ids >= 0, lab, r["corps"]["tablier"])
+        torse = ((ids >= 0) & (pos[..., 1] > 0.9) & (np.abs(pos[..., 0]) < 0.2))[..., None]
+        peinture = dilate(np.where(torse & (masque[..., None] < 0.5), cuir, peinture), ids >= 0, 8)
     c = corps["pos"][corps["tri"]]
     ote = (c[..., 1].mean(1) > r["coupe_y"]) & (np.abs(c[..., 0]).max(1) < 0.13)
     ote |= (c[..., 1].mean(1) > r["coupe_menton_y"]) & (c[..., 2].mean(1) > 0) & (np.abs(c[..., 0]).max(1) < 0.09)

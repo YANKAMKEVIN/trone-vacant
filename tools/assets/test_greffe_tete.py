@@ -49,7 +49,7 @@ class GreffeTest(unittest.TestCase):
         t = gt.toque(crane, R["toque"], np.array([1.0]))
         rayon = np.hypot(t["pos"][:, 0] / 0.08, (t["pos"][:, 2] - R["toque"]["axe_z"]) / 0.1)
         mur = (t["pos"][:, 1] > R["toque"]["bas_y"] + 0.002) & (t["pos"][:, 1] < R["toque"]["bas_y"] + 0.02)
-        self.assertGreater(rayon[mur].min(), 0.97)
+        self.assertGreater(rayon[mur].min(), 0.95)  # la toque se resserre vers le haut
         dehors = t["pos"] - [0, 1.66, R["toque"]["axe_z"]]
         self.assertGreater(((t["nrm"] * dehors).sum(1)[mur] > 0).mean(), 0.99)
 
@@ -58,6 +58,24 @@ class GreffeTest(unittest.TestCase):
         gt.rentrer(pos, np.ones(2), R["cou"])
         self.assertLess(abs(pos[0, 0]), np.interp(1.45, *np.array(R["cou"]["anneaux"]).T[:2]))
         self.assertEqual(pos[1, 0], 0.0)
+
+
+class TablierTest(unittest.TestCase):
+    def test_straps_are_even_leather(self) -> None:
+        """Défaut : pavés roses et gris sur les bretelles, visibles de près."""
+        dossier = Path(__file__).resolve().parents[2] / "assets/personnages/tchakounte"
+        for nom in ("tchakounte", "tchakounte_haut"):
+            gltf, blob = gt.read_glb(str(dossier / f"{nom}.glb"))
+            noeud = gltf["nodes"][gt.hd.body_index(gltf)]
+            corps = gt.lire(gltf, blob, noeud)
+            image = gt.image_de(gltf, blob, gltf["meshes"][noeud["mesh"]]["primitives"][0])[1]
+            h, w = image.shape[:2]
+            ids, bary, _ = gt.rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
+            pos = gt.interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
+            x, y = np.abs(pos[..., 0]), pos[..., 1]
+            cuir = image[(ids >= 0) & (x > 0.075) & (x < 0.098) & (y > 1.375) & (y < 1.43)]
+            teinte = cuir[:, 1] / np.maximum(cuir[:, 0], 0.03)
+            self.assertLess(np.ptp(np.percentile(teinte, [5, 95])), 0.08, nom)
 
 
 if __name__ == "__main__":
