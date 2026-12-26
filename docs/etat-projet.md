@@ -95,7 +95,9 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitre 10, premier tour (26/12)** : film continu complet sans blocage ; le tribut (coups à l'image), le soin de Tamo, la Pierre du serment (paume, glyphes, Grand Aigle) et le Feu-signal (fuite de Ngambi, demi-clé, flamme turquoise) sont mis en scène. Nouvel objet de prise `flamme`. Restent : feux non persistants dans la région, pas de vache ni de cheval, autres actions racontées.
 
-Suite : chapitre 11 depuis `build/qa-campagne/film-ch10-93e74a1c/chapitre10_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 11, premier tour (26/12)** : au gué, on joue enfin Kamé sur sa rive (l'ancien corps était Sika, avec son double en face) ; Kamé reste à l'image pour la clé, le nom d'Alma et la main tendue (à genoux tous les deux, nouvel objet de prise `cle_aube`) ; Kouassi entre par l'est et recule blessé ; la nuit se passe assis autour du feu, les mains d'Alma sur le bras de Kamé (lueur du Soin, braise qui monte). Restent : lance de Kamé absente des prises, chant sans musique propre, lanciers de Kouassi raides.
+
+Suite : chapitre 12 depuis `build/qa-campagne/film-ch11-d2fddedd/chapitre11_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 

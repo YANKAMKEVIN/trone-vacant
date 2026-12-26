@@ -33393,6 +33393,6303 @@
           "champ": 52
         }
       ]
+    },
+    "gue_autre_berge": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 5.0,
+      "appoint": 0.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -30.0,
+              6.6
+            ],
+            "yaw": -82.2,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -25.6,
+              6.0
+            ],
+            "yaw": -90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -25.6,
+              6.0
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -28.2,
+              7.9
+            ],
+            "yaw": -88.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -28.2,
+              7.9
+            ],
+            "yaw": -88.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -29.6,
+              5.0
+            ],
+            "yaw": -91.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -29.6,
+              5.0
+            ],
+            "yaw": -91.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -30.6,
+              8.6
+            ],
+            "yaw": -87.4,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -30.6,
+              8.6
+            ],
+            "yaw": -87.4,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              25.6,
+              6.0
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              25.6,
+              6.0
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              27.8,
+              7.7
+            ],
+            "yaw": 88.2,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              27.8,
+              7.7
+            ],
+            "yaw": 88.2,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "sika": 1.5
+      },
+      "inserts": {
+        "berge": {
+          "point": [
+            25.6,
+            1.1,
+            6.6
+          ],
+          "de": [
+            -24.4,
+            1.6,
+            6.6
+          ],
+          "champ": 6
+        },
+        "kame_est": {
+          "point": [
+            25.6,
+            1.52,
+            6.0
+          ],
+          "de": [
+            22.5,
+            1.5,
+            4.5
+          ],
+          "champ": 32
+        },
+        "tidiane_est": {
+          "point": [
+            27.8,
+            1.5,
+            7.7
+          ],
+          "de": [
+            24.9,
+            1.5,
+            7.5
+          ],
+          "champ": 32
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.6,
+          "de": [
+            -33.6,
+            2.3,
+            10.2
+          ],
+          "regard": [
+            -10,
+            0.6,
+            5.4
+          ],
+          "champ": 42
+        },
+        {
+          "duree": 2.4,
+          "de": [
+            -24.4,
+            1.6,
+            6.6
+          ],
+          "regard": [
+            25.6,
+            1.1,
+            6.6
+          ],
+          "champ": 6
+        }
+      ]
+    },
+    "gue_kame_entre": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 4.2,
+      "appoint": 0.8,
+      "restaure_avant": [
+        "gue_autre_berge"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -25.6,
+              6.0
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              -25.6,
+              6.0
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -28.2,
+              7.9
+            ],
+            "yaw": -88.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              -28.2,
+              7.9
+            ],
+            "yaw": -88.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -29.6,
+              5.0
+            ],
+            "yaw": -91.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              -29.6,
+              5.0
+            ],
+            "yaw": -91.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -30.6,
+              8.6
+            ],
+            "yaw": -87.4,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              -30.6,
+              8.6
+            ],
+            "yaw": -87.4,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              25.6,
+              6.0
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.5,
+            "position": [
+              25.6,
+              6.0
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              19.4,
+              5.3
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              27.8,
+              7.7
+            ],
+            "yaw": 88.2,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              27.8,
+              7.7
+            ],
+            "yaw": 88.2,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              23.2,
+              7.0
+            ],
+            "yaw": 88.2,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "kame": 1.5,
+        "tidiane": 1.5
+      },
+      "inserts": {
+        "kame_eau": {
+          "point": [
+            19.4,
+            1.5,
+            5.3
+          ],
+          "de": [
+            15.8,
+            1.2,
+            6.7
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 4.2,
+          "de": [
+            15.0,
+            1.5,
+            4.4
+          ],
+          "regard": [
+            24.0,
+            1.2,
+            5.8
+          ],
+          "regard_fin": [
+            19.4,
+            1.2,
+            5.3
+          ],
+          "champ": 40
+        }
+      ]
+    },
+    "gue_defi": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 4.0,
+      "appoint": 0.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              8.0,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              3.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              3.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              8.6,
+              6.9
+            ],
+            "yaw": 79.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              8.6,
+              6.9
+            ],
+            "yaw": 79.1,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              10.4,
+              3.4
+            ],
+            "yaw": 95.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              10.4,
+              3.4
+            ],
+            "yaw": 95.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "abena": [
+          {
+            "temps": 0,
+            "position": [
+              11.6,
+              6.0
+            ],
+            "yaw": 84.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              11.6,
+              6.0
+            ],
+            "yaw": 84.6,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -8.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -3.3,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              -3.3,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -8.4,
+              6.9
+            ],
+            "yaw": -78.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              -8.4,
+              6.9
+            ],
+            "yaw": -78.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "kame": 1.5,
+        "sika": 1.5
+      },
+      "inserts": {
+        "kame": {
+          "point": [
+            3.3,
+            1.55,
+            4.6
+          ],
+          "de": [
+            -4.6,
+            1.62,
+            5.55
+          ],
+          "champ": 22
+        },
+        "sika": {
+          "point": [
+            -3.3,
+            1.5,
+            4.6
+          ],
+          "de": [
+            4.6,
+            1.65,
+            5.55
+          ],
+          "champ": 22
+        },
+        "profil": {
+          "point": [
+            0.0,
+            1.15,
+            4.6
+          ],
+          "de": [
+            0.0,
+            1.35,
+            13.2
+          ],
+          "champ": 40
+        }
+      },
+      "plans": [
+        {
+          "duree": 4.0,
+          "de": [
+            1.6,
+            1.5,
+            13.4
+          ],
+          "regard": [
+            0.0,
+            1.15,
+            4.6
+          ],
+          "champ": 40,
+          "a": [
+            0.0,
+            1.35,
+            13.2
+          ]
+        }
+      ]
+    },
+    "gue_genou_sika": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        },
+        "genou": {
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "genou_leve": {
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            -12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "souffle": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 3.2,
+      "appoint": 0.8,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              2.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              2.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "souffle",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              2.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "souffle",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "acteurs": {
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              8.6,
+              6.9
+            ],
+            "yaw": 77.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              8.6,
+              6.9
+            ],
+            "yaw": 77.6,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              10.4,
+              3.4
+            ],
+            "yaw": 95.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              10.4,
+              3.4
+            ],
+            "yaw": 95.6,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "abena": [
+          {
+            "temps": 0,
+            "position": [
+              11.6,
+              6.0
+            ],
+            "yaw": 84.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              11.6,
+              6.0
+            ],
+            "yaw": 84.1,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "genou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "genou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "genou_leve",
+            "souffle": 0.2,
+            "regard": "kame"
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -8.4,
+              6.9
+            ],
+            "yaw": -70.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -8.4,
+              6.9
+            ],
+            "yaw": -70.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -5.2,
+              6.4
+            ],
+            "yaw": -70.5,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "sika": true
+      },
+      "vitesses_marche": {
+        "ndeye": 1.6
+      },
+      "inserts": {
+        "kame": {
+          "point": [
+            2.3,
+            1.55,
+            4.6
+          ],
+          "de": [
+            -3.4,
+            1.0,
+            5.7
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.2,
+          "de": [
+            -0.2,
+            1.05,
+            9.4
+          ],
+          "regard": [
+            0.1,
+            0.95,
+            4.6
+          ],
+          "champ": 40
+        }
+      ]
+    },
+    "gue_sika_releve": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        },
+        "genou": {
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "genou_leve": {
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            -12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "souffle": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 3.4,
+      "appoint": 0.8,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "genou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "genou_leve",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "souffle",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -1.9,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              2.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              2.3,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "sika": true
+      },
+      "inserts": {
+        "sika": {
+          "point": [
+            -1.9,
+            1.5,
+            4.6
+          ],
+          "de": [
+            2.7,
+            1.62,
+            5.9
+          ],
+          "champ": 30
+        },
+        "ndeye": {
+          "point": [
+            -4.4,
+            1.5,
+            6.4
+          ],
+          "de": [
+            -1.5,
+            1.5,
+            5.4
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.4,
+          "de": [
+            -4.6,
+            0.85,
+            7.6
+          ],
+          "regard": [
+            -1.2,
+            1.0,
+            4.6
+          ],
+          "regard_fin": [
+            -1.2,
+            1.3,
+            4.6
+          ],
+          "champ": 40
+        }
+      ]
+    },
+    "gue_a_genoux": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "a_genoux": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            22,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "a_genoux_cou": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            18,
+            0,
+            24
+          ],
+          "RightForeArm": [
+            -132,
+            0,
+            0
+          ]
+        },
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 3.6,
+      "appoint": 0.9,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_cou",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_cou",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "kame": true
+      },
+      "plans": [
+        {
+          "duree": 3.6,
+          "de": [
+            0.0,
+            1.3,
+            11.4
+          ],
+          "a": [
+            0.0,
+            0.95,
+            8.4
+          ],
+          "regard": [
+            0.0,
+            1.0,
+            4.6
+          ],
+          "regard_fin": [
+            0.0,
+            0.8,
+            4.6
+          ],
+          "champ": 36
+        }
+      ]
+    },
+    "gue_cle": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "a_genoux": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            22,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "a_genoux_cou": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            26,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            18,
+            0,
+            24
+          ],
+          "RightForeArm": [
+            -132,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 6.2,
+      "appoint": 0.9,
+      "restaure_avant": [
+        "gue_a_genoux"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_cou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_cou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.2,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "kame": true
+      },
+      "objets": {
+        "cle_gue": [
+          {
+            "type": "cle_aube",
+            "temps": 0,
+            "de_a": [
+              0.36,
+              0.035,
+              4.4799999999999995
+            ],
+            "de_b": [
+              -0.36,
+              0.035,
+              4.72
+            ],
+            "vers": [
+              0.0,
+              0.04,
+              4.6
+            ],
+            "depart": 1.0,
+            "jonction": 3.8,
+            "blanc": 5.6,
+            "echelle": 1.8,
+            "energie": 1.5,
+            "portee": 1.7
+          }
+        ]
+      },
+      "inserts": {
+        "cle": {
+          "point": [
+            0.0,
+            0.05,
+            4.6
+          ],
+          "de": [
+            0.0,
+            1.5,
+            5.75
+          ],
+          "champ": 30
+        }
+      },
+      "plans": [
+        {
+          "duree": 6.2,
+          "de": [
+            0.0,
+            1.5,
+            5.75
+          ],
+          "regard": [
+            0.0,
+            0.05,
+            4.6
+          ],
+          "champ": 30,
+          "a": [
+            0.0,
+            1.2,
+            5.5
+          ]
+        }
+      ]
+    },
+    "gue_alma": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "a_genoux": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            22,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "a_genoux_leve": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            2,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -16,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 2.8,
+      "appoint": 0.9,
+      "restaure_avant": [
+        "gue_cle"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2,
+            "regard": "kame"
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2,
+            "regard": "kame"
+          }
+        ]
+      },
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "kame": true
+      },
+      "objets": {
+        "cle_gue": [
+          {
+            "type": "cle_aube",
+            "temps": 0,
+            "de_a": [
+              0.36,
+              0.035,
+              4.4799999999999995
+            ],
+            "de_b": [
+              -0.36,
+              0.035,
+              4.72
+            ],
+            "vers": [
+              0.0,
+              0.04,
+              4.6
+            ],
+            "depart": -2,
+            "jonction": -1,
+            "blanc": 0.0,
+            "echelle": 1.8,
+            "energie": 0.0
+          }
+        ]
+      },
+      "inserts": {
+        "kame": {
+          "point": [
+            0.68,
+            1.28,
+            4.6
+          ],
+          "de": [
+            -1.18,
+            1.26,
+            5.6
+          ],
+          "champ": 28
+        },
+        "sika": {
+          "point": [
+            -0.68,
+            1.02,
+            4.6
+          ],
+          "de": [
+            1.18,
+            1.2,
+            5.6
+          ],
+          "champ": 28
+        },
+        "rives": {
+          "point": [
+            0.0,
+            1.0,
+            4.6
+          ],
+          "de": [
+            0.0,
+            1.9,
+            11.6
+          ],
+          "champ": 56
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.8,
+          "de": [
+            -1.18,
+            1.26,
+            5.6
+          ],
+          "regard": [
+            0.68,
+            1.28,
+            4.6
+          ],
+          "champ": 28,
+          "acteur_vise": "kame"
+        }
+      ]
+    },
+    "gue_main_tendue": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "a_genoux_leve": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            2,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "a_genoux_tend": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            18,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -58,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 2.6,
+      "appoint": 0.9,
+      "restaure_avant": [
+        "gue_alma"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_tend",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_tend",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "kame": true
+      },
+      "paumes_ouvertes": {
+        "kame": [
+          "Right"
+        ]
+      },
+      "objets": {
+        "cle_gue": [
+          {
+            "type": "cle_aube",
+            "temps": 0,
+            "de_a": [
+              0.36,
+              0.035,
+              4.4799999999999995
+            ],
+            "de_b": [
+              -0.36,
+              0.035,
+              4.72
+            ],
+            "vers": [
+              0.0,
+              0.04,
+              4.6
+            ],
+            "depart": -2,
+            "jonction": -1,
+            "blanc": 0.0,
+            "echelle": 1.8,
+            "energie": 0.0
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.6,
+          "de": [
+            0.0,
+            0.95,
+            8.4
+          ],
+          "regard": [
+            0.0,
+            0.8,
+            4.6
+          ],
+          "champ": 32
+        }
+      ]
+    },
+    "gue_mains": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "a_genoux_leve": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            2,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "a_genoux_prend": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -52,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -52,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "a_genoux_tend": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            18,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -6,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -16,
+            0,
+            0
+          ],
+          "RightArm": [
+            -58,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 3.0,
+      "appoint": 0.9,
+      "restaure_avant": [
+        "gue_main_tendue"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_leve",
+            "souffle": 0.2,
+            "contact": 0
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_prend",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -0.68,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "a_genoux_prend",
+            "souffle": 0.2,
+            "contact": 1,
+            "regard": "kame"
+          }
+        ]
+      },
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -4.4,
+              6.4
+            ],
+            "yaw": -67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -8.0,
+              3.2
+            ],
+            "yaw": -99.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "yande": [
+          {
+            "temps": 0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -9.2,
+              5.9
+            ],
+            "yaw": -82.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              -9.6,
+              7.4
+            ],
+            "yaw": -73.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              4.4,
+              6.4
+            ],
+            "yaw": 67.8,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_tend",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_tend",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              0.68,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "a_genoux_tend",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "contacts_heros": {
+        "sika": {
+          "Right": {
+            "acteur": "kame",
+            "os": "RightHand",
+            "decalage": [
+              0,
+              0.03,
+              0
+            ]
+          },
+          "Left": {
+            "acteur": "kame",
+            "os": "RightHand",
+            "decalage": [
+              0,
+              -0.03,
+              0
+            ]
+          }
+        }
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "kame": true
+      },
+      "paumes_ouvertes": {
+        "kame": [
+          "Right"
+        ]
+      },
+      "objets": {
+        "cle_gue": [
+          {
+            "type": "cle_aube",
+            "temps": 0,
+            "de_a": [
+              0.36,
+              0.035,
+              4.4799999999999995
+            ],
+            "de_b": [
+              -0.36,
+              0.035,
+              4.72
+            ],
+            "vers": [
+              0.0,
+              0.04,
+              4.6
+            ],
+            "depart": -2,
+            "jonction": -1,
+            "blanc": 0.0,
+            "echelle": 1.8,
+            "energie": 0.0
+          }
+        ]
+      },
+      "inserts": {
+        "mains": {
+          "point": [
+            0.0,
+            0.85,
+            4.6
+          ],
+          "de": [
+            0.0,
+            1.0,
+            7.0
+          ],
+          "champ": 30
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.0,
+          "de": [
+            0.0,
+            1.0,
+            8.0
+          ],
+          "a": [
+            0.0,
+            1.0,
+            7.0
+          ],
+          "regard": [
+            0.0,
+            0.85,
+            4.6
+          ],
+          "champ": 30
+        }
+      ]
+    },
+    "kouassi_entree": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        },
+        "ordre": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "RightArm": [
+            -82,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 5.0,
+      "appoint": 0.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              2.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              2.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              2.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              0.7,
+              6.2
+            ],
+            "yaw": -81.2,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              0.7,
+              6.2
+            ],
+            "yaw": -81.2,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              -0.9,
+              3.0
+            ],
+            "yaw": -97.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -0.9,
+              3.0
+            ],
+            "yaw": -97.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              -2.4,
+              6.6
+            ],
+            "yaw": -81.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -2.4,
+              6.6
+            ],
+            "yaw": -81.5,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -2.0,
+              2.2
+            ],
+            "yaw": -100.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -2.0,
+              2.2
+            ],
+            "yaw": -100.5,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kouassi": [
+          {
+            "temps": 0,
+            "position": [
+              22.5,
+              5.4
+            ],
+            "yaw": 86.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              11.0,
+              4.6
+            ],
+            "yaw": 86.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              11.0,
+              4.6
+            ],
+            "yaw": 86.0,
+            "pose": "ordre",
+            "souffle": 0.2
+          }
+        ],
+        "lance_a": [
+          {
+            "temps": 0,
+            "position": [
+              25.0,
+              7.0
+            ],
+            "yaw": 88.4,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              14.0,
+              6.7
+            ],
+            "yaw": 80.1,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "lance_b": [
+          {
+            "temps": 0,
+            "position": [
+              25.0,
+              3.6
+            ],
+            "yaw": 85.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              14.0,
+              2.7
+            ],
+            "yaw": 99.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "kouassi": 1.5,
+        "lance_a": 1.5,
+        "lance_b": 1.5
+      },
+      "inserts": {
+        "kouassi": {
+          "point": [
+            11.0,
+            1.72,
+            4.6
+          ],
+          "de": [
+            7.7,
+            1.45,
+            5.8
+          ],
+          "champ": 32
+        },
+        "jumeaux": {
+          "point": [
+            1.35,
+            1.5,
+            5.4
+          ],
+          "de": [
+            5.6,
+            1.55,
+            6.9
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 5.0,
+          "de": [
+            -1.6,
+            1.75,
+            8.6
+          ],
+          "regard": [
+            16.0,
+            1.3,
+            5.0
+          ],
+          "regard_fin": [
+            11.0,
+            1.4,
+            4.6
+          ],
+          "champ": 42
+        }
+      ]
+    },
+    "kouassi_retraite": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "blesse": {
+          "Spine": [
+            19,
+            -9,
+            -15
+          ],
+          "Spine2": [
+            11,
+            0,
+            -8
+          ],
+          "Head": [
+            2,
+            0,
+            6
+          ],
+          "LeftUpLeg": [
+            -6,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            30,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -20,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -26,
+            0,
+            0
+          ],
+          "RightLeg": [
+            34,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -8,
+            0,
+            0
+          ],
+          "RightArm": [
+            8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            14,
+            0,
+            -26
+          ],
+          "LeftForeArm": [
+            -96,
+            0,
+            0
+          ]
+        },
+        "garde": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -10,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            8,
+            0,
+            0
+          ]
+        },
+        "souffle": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 5.2,
+      "appoint": 0.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              2.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              2.0,
+              4.6
+            ],
+            "yaw": -90.0,
+            "pose": "souffle",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              0.7,
+              6.2
+            ],
+            "yaw": -81.2,
+            "pose": "garde",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              0.7,
+              6.2
+            ],
+            "yaw": -81.2,
+            "pose": "garde",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              -0.9,
+              3.0
+            ],
+            "yaw": -97.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              -0.9,
+              3.0
+            ],
+            "yaw": -97.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              -2.4,
+              6.6
+            ],
+            "yaw": -81.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              -2.4,
+              6.6
+            ],
+            "yaw": -81.5,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              -2.0,
+              2.2
+            ],
+            "yaw": -100.5,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              -2.0,
+              2.2
+            ],
+            "yaw": -100.5,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "kouassi": [
+          {
+            "temps": 0,
+            "position": [
+              11.0,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "blesse",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              13.2,
+              4.6
+            ],
+            "yaw": 90.0,
+            "pose": "blesse",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              13.2,
+              4.6
+            ],
+            "yaw": -95.1,
+            "pose": "blesse",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              24.5,
+              5.6
+            ],
+            "yaw": -95.1,
+            "pose": "blesse",
+            "souffle": 0.2
+          }
+        ],
+        "lance_a": [
+          {
+            "temps": 0,
+            "position": [
+              14.0,
+              6.7
+            ],
+            "yaw": 80.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              14.0,
+              6.7
+            ],
+            "yaw": 80.1,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.3,
+            "position": [
+              14.0,
+              6.7
+            ],
+            "yaw": -91.6,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              25.0,
+              7.0
+            ],
+            "yaw": -91.6,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "lance_b": [
+          {
+            "temps": 0,
+            "position": [
+              14.0,
+              2.7
+            ],
+            "yaw": 99.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              14.0,
+              2.7
+            ],
+            "yaw": 99.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.3,
+            "position": [
+              14.0,
+              2.7
+            ],
+            "yaw": -94.7,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              25.0,
+              3.6
+            ],
+            "yaw": -94.7,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "kouassi": 1.5,
+        "lance_a": 1.6,
+        "lance_b": 1.6
+      },
+      "inserts": {
+        "jumeaux": {
+          "point": [
+            1.35,
+            1.5,
+            5.4
+          ],
+          "de": [
+            5.6,
+            1.55,
+            6.9
+          ],
+          "champ": 34
+        },
+        "recul": {
+          "point": [
+            13.2,
+            1.4,
+            4.6
+          ],
+          "de": [
+            3.6,
+            1.7,
+            7.4
+          ],
+          "champ": 26
+        }
+      },
+      "plans": [
+        {
+          "duree": 5.2,
+          "de": [
+            3.6,
+            1.7,
+            7.4
+          ],
+          "regard": [
+            11.0,
+            1.3,
+            4.6
+          ],
+          "regard_fin": [
+            19.0,
+            1.2,
+            5.2
+          ],
+          "champ": 26
+        }
+      ]
+    },
+    "nuit_cercle": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "assis": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -34,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 4.6,
+      "appoint": 1.0,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -19.4,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -19.4,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 21.5,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 21.5,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "kame": true,
+        "sika": true,
+        "tidiane": true,
+        "ndeye": true,
+        "nafi": true,
+        "coumba": true
+      },
+      "objets": {
+        "feu_gue": [
+          {
+            "type": "flamme",
+            "temps": 0,
+            "point": [
+              40.0,
+              0.3,
+              25.0
+            ],
+            "taille": 0.32,
+            "couleur": "ff9a40",
+            "portee": 6,
+            "energie": 1.0
+          }
+        ]
+      },
+      "inserts": {
+        "ndeye": {
+          "point": [
+            38.4,
+            0.92,
+            24.2
+          ],
+          "de": [
+            40.05,
+            1.1,
+            26.03
+          ],
+          "champ": 30
+        },
+        "tidiane": {
+          "point": [
+            38.3,
+            1.05,
+            25.7
+          ],
+          "de": [
+            40.08,
+            1.1,
+            23.99
+          ],
+          "champ": 30
+        },
+        "galette": {
+          "point": [
+            40.05,
+            1.0,
+            26.88
+          ],
+          "de": [
+            38.9,
+            1.25,
+            24.9
+          ],
+          "champ": 36
+        },
+        "cercle": {
+          "point": [
+            40.0,
+            0.75,
+            25.2
+          ],
+          "de": [
+            40.3,
+            1.55,
+            20.4
+          ],
+          "champ": 44
+        }
+      },
+      "plans": [
+        {
+          "duree": 4.6,
+          "de": [
+            40.6,
+            2.6,
+            17.6
+          ],
+          "a": [
+            40.3,
+            1.55,
+            20.4
+          ],
+          "regard": [
+            40.0,
+            0.75,
+            25.2
+          ],
+          "champ": 46
+        }
+      ]
+    },
+    "nuit_galette": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "assis": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -34,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "assis_offre": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -34,
+            0,
+            0
+          ],
+          "RightArm": [
+            -48,
+            0,
+            16
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 2.4,
+      "appoint": 1.0,
+      "restaure_avant": [
+        "nuit_cercle"
+      ],
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -19.4,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -92.0,
+            "pose": "assis_offre",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -92.0,
+            "pose": "assis_offre",
+            "souffle": 0.2,
+            "regard": "coumba"
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 21.5,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 88.0,
+            "pose": "assis",
+            "souffle": 0.2,
+            "regard": "nafi"
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 88.0,
+            "pose": "assis",
+            "souffle": 0.2,
+            "regard": "nafi"
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "kame": true,
+        "sika": true,
+        "tidiane": true,
+        "ndeye": true,
+        "nafi": true,
+        "coumba": true
+      },
+      "objets": {
+        "feu_gue": [
+          {
+            "type": "flamme",
+            "temps": 0,
+            "point": [
+              40.0,
+              0.3,
+              25.0
+            ],
+            "taille": 0.32,
+            "couleur": "ff9a40",
+            "portee": 6,
+            "energie": 1.0
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.4,
+          "de": [
+            38.9,
+            1.25,
+            24.9
+          ],
+          "regard": [
+            40.05,
+            1.0,
+            26.88
+          ],
+          "champ": 36
+        }
+      ]
+    },
+    "nuit_braise": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "assis": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -34,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "assis_bras": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -34,
+            0,
+            -14
+          ],
+          "LeftForeArm": [
+            -52,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "assis_soigne": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -46,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -46,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 6.4,
+      "appoint": 1.0,
+      "restaure_avant": [
+        "nuit_galette"
+      ],
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis_bras",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis_bras",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": -18.4,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": -18.4,
+            "pose": "assis_soigne",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": -18.4,
+            "pose": "assis_soigne",
+            "souffle": 0.2,
+            "contact": 1
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -19.4,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -19.4,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 21.5,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 21.5,
+            "pose": "assis",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "contacts": {
+        "sika": {
+          "Right": {
+            "acteur": "kame",
+            "os": "LeftForeArm",
+            "vers": "LeftHand",
+            "part": 0.3,
+            "decalage": [
+              0,
+              0.045,
+              0
+            ]
+          },
+          "Left": {
+            "acteur": "kame",
+            "os": "LeftForeArm",
+            "vers": "LeftHand",
+            "part": 0.7,
+            "decalage": [
+              0,
+              0.045,
+              0
+            ]
+          }
+        }
+      },
+      "pieds_au_sol": {
+        "kame": true,
+        "sika": true,
+        "tidiane": true,
+        "ndeye": true,
+        "nafi": true,
+        "coumba": true
+      },
+      "objets": {
+        "feu_gue": [
+          {
+            "type": "flamme",
+            "temps": 0,
+            "point": [
+              40.0,
+              0.3,
+              25.0
+            ],
+            "taille": 0.32,
+            "couleur": "ff9a40",
+            "portee": 6,
+            "energie": 1.0
+          }
+        ],
+        "braise": [
+          {
+            "type": "flamme",
+            "point": [
+              40.0,
+              0.3,
+              25.0
+            ],
+            "taille": 0.6,
+            "couleur": "ffc060",
+            "portee": 8,
+            "energie": 1.5,
+            "temps": 3.0
+          }
+        ],
+        "lueur_bras": [
+          {
+            "type": "soin",
+            "soigneuse": "sika",
+            "temps": 0,
+            "cible": {
+              "acteur": "kame",
+              "os": "LeftForeArm",
+              "vers": "LeftHand",
+              "part": 0.5,
+              "decalage": [
+                0,
+                0.06,
+                0
+              ]
+            },
+            "debut": 2.4,
+            "fin": 5.2,
+            "reste": 0.4,
+            "lumiere": 0.9,
+            "portee": 0.9,
+            "energie": 2.2,
+            "filaments": 7,
+            "epaisseur": 0.011,
+            "rayon_max": 0.2,
+            "couleurs": [
+              "e9bd67",
+              "38e6dc",
+              "ffd98a"
+            ],
+            "couleur_lumiere": "ffe0a0"
+          }
+        ]
+      },
+      "inserts": {
+        "bras": {
+          "point": [
+            41.7,
+            0.9,
+            25.3
+          ],
+          "de": [
+            40.45,
+            1.0,
+            25.3
+          ],
+          "champ": 30
+        },
+        "kame": {
+          "point": [
+            41.85,
+            1.25,
+            24.85
+          ],
+          "de": [
+            40.61,
+            1.2,
+            25.65
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 6.4,
+          "de": [
+            40.45,
+            1.0,
+            25.3
+          ],
+          "regard": [
+            41.7,
+            0.9,
+            25.3
+          ],
+          "champ": 52
+        }
+      ]
+    },
+    "nuit_chanson": {
+      "actif": false,
+      "lieux": {
+        "gue_region": {
+          "actif": true
+        }
+      },
+      "poses": {
+        "assis": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -34,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "assis_bras": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -34,
+            0,
+            -14
+          ],
+          "LeftForeArm": [
+            -52,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "assis_chante": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            2,
+            0,
+            0
+          ],
+          "Head": [
+            -10,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -34,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -34,
+            0,
+            0
+          ]
+        },
+        "assis_ecoute": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            20,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "assis_soigne": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            16,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -46,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -46,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        }
+      },
+      "duree": 7.0,
+      "appoint": 1.0,
+      "restaure_avant": [
+        "nuit_braise"
+      ],
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 94.6,
+            "pose": "assis_bras",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 161.6,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              41.85,
+              24.85
+            ],
+            "yaw": 161.6,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": -18.4,
+            "pose": "assis_soigne",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis_chante",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              41.55,
+              25.75
+            ],
+            "yaw": 64.2,
+            "pose": "assis_chante",
+            "souffle": 0.2
+          }
+        ],
+        "tidiane": [
+          {
+            "temps": 0,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -67.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -90.9,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              38.3,
+              25.7
+            ],
+            "yaw": -90.9,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.6,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.2,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              38.4,
+              24.2
+            ],
+            "yaw": -116.2,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          }
+        ],
+        "nafi": [
+          {
+            "temps": 0,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -19.4,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -63.4,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              39.35,
+              26.85
+            ],
+            "yaw": -63.4,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          }
+        ],
+        "coumba": [
+          {
+            "temps": 0,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": 21.5,
+            "pose": "assis",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": -34.8,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              40.75,
+              26.9
+            ],
+            "yaw": -34.8,
+            "pose": "assis_ecoute",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "kame": true,
+        "sika": true,
+        "tidiane": true,
+        "ndeye": true,
+        "nafi": true,
+        "coumba": true
+      },
+      "objets": {
+        "feu_gue": [
+          {
+            "type": "flamme",
+            "temps": 0,
+            "point": [
+              40.0,
+              0.3,
+              25.0
+            ],
+            "taille": 0.32,
+            "couleur": "ff9a40",
+            "portee": 6,
+            "energie": 1.0
+          }
+        ],
+        "braise": [
+          {
+            "type": "flamme",
+            "point": [
+              40.0,
+              0.3,
+              25.0
+            ],
+            "taille": 0.6,
+            "couleur": "ffc060",
+            "portee": 8,
+            "energie": 1.5,
+            "temps": 0
+          }
+        ]
+      },
+      "inserts": {
+        "chant": {
+          "point": [
+            40.0,
+            0.75,
+            25.2
+          ],
+          "de": [
+            40.5,
+            2.3,
+            18.4
+          ],
+          "champ": 44
+        },
+        "alma": {
+          "point": [
+            41.55,
+            1.18,
+            25.75
+          ],
+          "de": [
+            40.68,
+            1.15,
+            24.55
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.0,
+          "de": [
+            40.68,
+            1.15,
+            24.55
+          ],
+          "regard": [
+            41.55,
+            1.18,
+            25.75
+          ],
+          "champ": 34,
+          "acteur_vise": "sika"
+        },
+        {
+          "duree": 4.0,
+          "de": [
+            40.3,
+            1.55,
+            20.4
+          ],
+          "a": [
+            40.5,
+            2.3,
+            18.4
+          ],
+          "regard": [
+            40.0,
+            0.75,
+            25.2
+          ],
+          "champ": 44
+        }
+      ]
     }
   },
   "distribution": {

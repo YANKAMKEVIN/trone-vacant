@@ -7,8 +7,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gue_autre_berge"
+    },
+    {
       "dit": "sika",
-      "texte": "Il est là. Sur l'autre berge. (La pluie ne tombe pas encore ; l'orage gronde sans eau.)"
+      "texte": "Il est là. Sur l'autre berge. (La pluie ne tombe pas encore ; l'orage gronde sans eau.)",
+      "plan": "insert",
+      "objet": "berge"
     },
     {
       "evenement": "carton",
@@ -17,20 +23,31 @@
     },
     {
       "dit": "kame",
-      "texte": "La guérisseuse. Elle nous attendait."
+      "texte": "La guérisseuse. Elle nous attendait.",
+      "plan": "insert",
+      "objet": "kame_est"
     },
     {
       "dit": "tidiane",
-      "texte": "Kamé, regarde-la. Elle ne se tient pas comme une servante de la Lance."
+      "texte": "Kamé, regarde-la. Elle ne se tient pas comme une servante de la Lance.",
+      "plan": "insert",
+      "objet": "tidiane_est"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gue_kame_entre"
     },
     {
       "dit": "kame",
-      "texte": "Je regarde la clé à son cou. (Il entre dans l'eau.)"
+      "texte": "Je regarde la clé à son cou. (Il entre dans l'eau.)",
+      "plan": "insert",
+      "objet": "kame_eau"
     },
     {
       "pose": {
         "ch11.etape": "duel_kame",
-        "objectif": "Reprendre la clé de sa sœur"
+        "objectif": "Reprendre la clé de sa sœur",
+        "heros": "kame"
       }
     },
     {

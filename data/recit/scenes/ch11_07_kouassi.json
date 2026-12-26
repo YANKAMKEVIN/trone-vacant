@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "kouassi_entree"
+    },
+    {
       "dit": "kouassi",
-      "texte": "Deux. Essomba voulait un survivant, il en aura deux à pendre. Refermez."
+      "texte": "Deux. Essomba voulait un survivant, il en aura deux à pendre. Refermez.",
+      "plan": "insert",
+      "objet": "kouassi"
     },
     {
       "dit": "sika",
-      "texte": "Kamé. Ta lance, ma foudre. Je sens où elle doit tomber."
+      "texte": "Kamé. Ta lance, ma foudre. Je sens où elle doit tomber.",
+      "plan": "insert",
+      "objet": "jumeaux"
     },
     {
       "evenement": "foyer"
@@ -34,12 +42,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "kouassi_retraite"
+    },
+    {
       "dit": "kame",
-      "texte": "Il recule. Il reviendra."
+      "texte": "Il recule. Il reviendra.",
+      "plan": "insert",
+      "objet": "recul"
     },
     {
       "dit": "sika",
-      "texte": "Qu'il revienne. Cette fois on était deux."
+      "texte": "Qu'il revienne. Cette fois on était deux.",
+      "plan": "insert",
+      "objet": "jumeaux"
     },
     {
       "pose": {

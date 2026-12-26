@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gue_defi"
+    },
+    {
       "dit": "kame",
-      "texte": "Rends-moi ce que tu as pris sur elle."
+      "texte": "Rends-moi ce que tu as pris sur elle.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "Je n'ai rien pris à personne. Approche, chasseur."
+      "texte": "Je n'ai rien pris à personne. Approche, chasseur.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "evenement": "foyer"
@@ -34,8 +42,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gue_genou_sika"
+    },
+    {
       "dit": "kame",
-      "texte": "Tu pares mes coups avant que je les donne. Qui t'a appris à te battre ?"
+      "texte": "Tu pares mes coups avant que je les donne. Qui t'a appris à te battre ?",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "evenement": "carton",

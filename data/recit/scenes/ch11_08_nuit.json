@@ -7,24 +7,46 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "nuit_cercle"
+    },
+    {
       "dit": "ndeye",
-      "texte": "Alors c'est lui, le chasseur. Il mange comme un chasseur, en tout cas."
+      "texte": "Alors c'est lui, le chasseur. Il mange comme un chasseur, en tout cas.",
+      "plan": "insert",
+      "objet": "ndeye"
     },
     {
       "dit": "tidiane",
-      "texte": "Il a appris à manger aux Monts. On n'y laisse rien dans l'écuelle."
+      "texte": "Il a appris à manger aux Monts. On n'y laisse rien dans l'écuelle.",
+      "plan": "insert",
+      "objet": "tidiane"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "nuit_galette"
     },
     {
       "dit": "nafi",
-      "texte": "(Elle tend à Coumba une galette.) Vous traversez souvent les fleuves la nuit, chez vous ?"
+      "texte": "(Elle tend à Coumba une galette.) Vous traversez souvent les fleuves la nuit, chez vous ?",
+      "plan": "insert",
+      "objet": "galette"
     },
     {
       "dit": "coumba",
-      "texte": "Seulement quand quelqu'un nous attend de l'autre côté."
+      "texte": "Seulement quand quelqu'un nous attend de l'autre côté.",
+      "plan": "insert",
+      "objet": "galette"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "nuit_braise"
     },
     {
       "dit": "sika",
-      "texte": "Montre ton bras. (Ses mains s'allument sur la plaie de Kamé ; la braise du foyer monte avec elles.)"
+      "texte": "Montre ton bras. (Ses mains s'allument sur la plaie de Kamé ; la braise du foyer monte avec elles.)",
+      "plan": "insert",
+      "objet": "bras"
     },
     {
       "pose": {
@@ -37,11 +59,19 @@
     },
     {
       "dit": "kame",
-      "texte": "Tu chantais. Au palais, avant. Je n'ai jamais su la fin."
+      "texte": "Tu chantais. Au palais, avant. Je n'ai jamais su la fin.",
+      "plan": "insert",
+      "objet": "bras"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "nuit_chanson"
     },
     {
       "dit": "sika",
-      "texte": "(Elle chante la chanson des jumeaux, entière, pour la première fois depuis sept ans.)"
+      "texte": "(Elle chante la chanson des jumeaux, entière, pour la première fois depuis sept ans.)",
+      "plan": "insert",
+      "objet": "chant"
     },
     {
       "evenement": "foyer"

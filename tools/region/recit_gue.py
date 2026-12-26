@@ -13,10 +13,15 @@ TRIGGERS = {
     "freres": (C13, "freres", ENTRY, {}), "conseil_arrivee": (C14, "conseil_arrivee", ENTRY, {}), "conseil": (C14, "conseil", [77, -70.4], {"rayon": 3.0}),
 }
 ACTORS = {"messager_fin": (C, "messager_fin", [90.6, -84.4], -149.7, {}), "sekou_camp": (C13, "sekou", [90, -76.4], -155.6, {}), "ela_retour": (C13, "ela_retour", [88.4, -74.7], -126.9, {}), "boue_retour": (C13, "boue_retour", [95.4, -75.1], 132.4, {}), "koffi_camp": (C13, "koffi", [95.6, -80], 200, {}), "yao_camp": (C13, "yao", [88.4, -80.4], 160, {})}
+DUEL_O, NUIT = "ch11.etape=duel_sika | ch11.etape=cle", "ch11.etape=nuit"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
 CROWD = {
     "messager": ("messager", "messager", [119, 134.6], 30, "ch11.etape=rive_est & !recit.ch11_01_message"), "refugie": ("refugie", "berger_terres", [-117, -134.6], 210, "ch11.etape=rive_ouest & !recit.ch11_02_rumeur"),
-    "sika_rive": ("sika", "alma_adulte", [-8, 4.6], 90, "ch11.etape=gue | ch11.etape=duel_kame"), "ndeye_rive": ("ndeye", "ndeye", [-11, 6.8], 90, "ch11.etape=duel_kame"), "kame_rive": ("kame", "kame_adulte", [8, 4.6], -90, "ch11.etape=duel_sika"), "tidiane_rive": ("tidiane", "tidiane_adulte", [11, 6.8], -90, "ch11.etape=duel_sika"),
+    "sika_rive": ("sika", "alma_adulte", [-8, 4.6], 90, "ch11.etape=duel_kame"), "ndeye_rive": ("ndeye", "ndeye", [-11, 6.8], 90, "ch11.etape=duel_kame | " + DUEL_O), "kame_rive": ("kame", "kame_adulte", [8, 4.6], -90, DUEL_O), "tidiane_rive": ("tidiane", "tidiane_adulte", [11, 6.8], -90, DUEL_O),
+    "kame_berge": ("kame", "kame_adulte", [25.6, 6.0], -90, "ch11.etape=gue"), "tidiane_berge": ("tidiane", "tidiane_adulte", [27.8, 7.7], -90, "ch11.etape=gue"),
+    # Le cercle du feu et Alma face à Kouassi : des corps posés, car deux compagnons seulement suivent le héros.
+    "alma_nuit": ("sika", "alma_adulte", [41.55, 25.75], -64, NUIT), "tidiane_nuit": ("tidiane", "tidiane_adulte", [38.3, 25.7], 68, NUIT), "ndeye_nuit": ("ndeye", "ndeye", [38.4, 24.2], 117, NUIT), "nafi_nuit": ("nafi", "nafi", [39.35, 26.85], 19, NUIT), "coumba_nuit": ("coumba", "coumba", [40.75, 26.9], -22, NUIT),
+    "alma_gue": ("sika", "alma_adulte", [0.7, 6.2], 90, "ch11.etape=kouassi"),
     "kouassi": ("kouassi", "kouassi", [15, 4.6], -90, "ch11.etape=kouassi"), "lance_a": ("soldat_lance", "garde_essomba", [18, 6.4], -90, "ch11.etape=kouassi"), "lance_b": ("soldat_lance", "lancier_casque", [18, 2.6], -90, "ch11.etape=kouassi"),
 }
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)

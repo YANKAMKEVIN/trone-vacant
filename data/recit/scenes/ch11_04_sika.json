@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gue_sika_releve"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle se relève, le souffle court.) Il sait ce que je vais faire. Il le sait toujours."
+      "texte": "(Elle se relève, le souffle court.) Il sait ce que je vais faire. Il le sait toujours.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "ndeye",
-      "texte": "Sika, ses pieds ! Il garde le poids à gauche, comme toi."
+      "texte": "Sika, ses pieds ! Il garde le poids à gauche, comme toi.",
+      "plan": "insert",
+      "objet": "ndeye"
     },
     {
       "evenement": "foyer"
@@ -39,13 +47,23 @@
       "duree": 3.0
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gue_a_genoux"
+    },
+    {
       "pose": {
         "ch11.etape": "cle"
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "gue_cle"
+    },
+    {
       "dit": "kame",
-      "texte": "(Les deux moitiés glissent dans l'eau du gué, se cherchent, s'emboîtent. La veine turquoise s'allume, puis la clé devient blanche.)"
+      "texte": "(Les deux moitiés glissent dans l'eau du gué, se cherchent, s'emboîtent. La veine turquoise s'allume, puis la clé devient blanche.)",
+      "plan": "insert",
+      "objet": "cle"
     },
     {
       "evenement": "reve",
@@ -63,24 +81,46 @@
       }
     },
     {
-      "dit": "kame",
-      "texte": "… Alma."
-    },
-    {
-      "dit": "sika",
-      "texte": "Personne ne m'a appelée comme ça depuis sept ans."
+      "evenement": "jeu_scene",
+      "id": "gue_alma"
     },
     {
       "dit": "kame",
-      "texte": "Je t'ai lâché la main. Au fleuve. J'avais douze ans et j'ai lâché ta main."
+      "texte": "… Alma.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "Tu as lâché ma main. Tu ne l'as jamais lâchée dans ta tête."
+      "texte": "Personne ne m'a appelée comme ça depuis sept ans.",
+      "plan": "insert",
+      "objet": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gue_main_tendue"
+    },
+    {
+      "dit": "kame",
+      "texte": "Je t'ai lâché la main. Au fleuve. J'avais douze ans et j'ai lâché ta main.",
+      "plan": "insert",
+      "objet": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gue_mains"
+    },
+    {
+      "dit": "sika",
+      "texte": "Tu as lâché ma main. Tu ne l'as jamais lâchée dans ta tête.",
+      "plan": "insert",
+      "objet": "mains"
     },
     {
       "dit": "tidiane",
-      "texte": "(Tidiane et Ndèye se regardent, d'une rive à l'autre, sans rien dire.)"
+      "texte": "(Tidiane et Ndèye se regardent, d'une rive à l'autre, sans rien dire.)",
+      "plan": "insert",
+      "objet": "rives"
     },
     {
       "notification": "Sika est Alma",
