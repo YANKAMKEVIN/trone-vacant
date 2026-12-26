@@ -44,6 +44,11 @@ func _ready() -> void:
 	arm = SpringArm3D.new()
 	arm.name = "Bras"
 	arm.spring_length = float(settings.get("distance", 6.0))
+	var after := AfterArm.new()
+	after.name = "ApresBras"
+	after.rig = self
+	after.process_physics_priority = 1
+	add_child(after)
 	arm.margin = 0.3
 	var probe := SphereShape3D.new()
 	probe.radius = 0.3
@@ -110,8 +115,10 @@ func _physics_process(delta: float) -> void:
 			rotate_by(open_turn())
 
 
-## Après le bras à ressort : la caméra s'avance devant une ramure ([CameraCanopy]) au lieu de s'y loger.
-func _process(delta: float) -> void:
+## Après le bras à ressort ([AfterArm], même pas de physique) : la caméra s'avance devant une ramure
+## ([CameraCanopy]) au lieu de s'y loger. Fait dans le pas de physique, pour que toute image dessinée
+## ensuite la voie, quel que soit l'ordre du rendu.
+func clear_canopy(delta: float) -> void:
 	if arm == null or camera == null or in_dialogue or not camera.current:
 		_canopy_room = INF
 		return
@@ -247,3 +254,11 @@ func _add_fill_light() -> void:
 	light.light_cull_mask = 1 << (KameModel.CHARACTER_LAYER - 1)
 	light.shadow_enabled = false
 	camera.add_child(light)
+
+
+## Passe après le bras à ressort, qui replace la caméra à chaque pas de physique.
+class AfterArm extends Node:
+	var rig: FollowCamera
+
+	func _physics_process(delta: float) -> void:
+		rig.clear_canopy(delta)

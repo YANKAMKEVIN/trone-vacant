@@ -95,7 +95,6 @@ func test_the_follow_camera_stays_out_of_the_frangipani_in_the_court() -> void:
 			cam.rotation.y = cam.yaw
 			cam.snap()
 			await wait_physics_frames(2)
-			cam._process(0.0)  # comme avant chaque image dessinée, après le bras à ressort
 			var eye := cam.camera.global_position
 			var length := cam.camera.position.z
 			for mark in marks:
@@ -122,10 +121,8 @@ func test_cinematic_and_dialogue_cameras_are_left_alone() -> void:
 	cam.rotation.y = cam.yaw
 	cam.snap()
 	await wait_physics_frames(2)
-	cam._process(0.0)
 	assert_lt(cam.camera.position.z, cam.arm.get_hit_length() - 0.3, "en exploration, ce cap passe par la ramure")
 	cam.in_dialogue = true
 	await wait_physics_frames(2)
-	cam._process(0.0)
 	assert_almost_eq(cam.camera.position.z, cam.arm.get_hit_length(), 0.01, "le plan de dialogue garde son bras")
 	cam.in_dialogue = false
