@@ -13,10 +13,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE / "coiffure"), str(HERE / "visage")]
 import coiffure_hd as hd  # noqa: E402
-from corps_etonde import image_de  # noqa: E402
+from corps_etonde import image_de, lire  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
+from ras import tresses  # noqa: E402
 from reprise_personnage import encolure, miroir, plis, unir  # noqa: E402
 from retouche_visage import LUMA, ellipse, flou  # noqa: E402
+from texture import hex_rgb  # noqa: E402
 
 REPRISES = json.loads((ROOT / "data/personnages/reprises.json").read_text(encoding="utf-8"))["personnages"]
 
@@ -55,7 +57,32 @@ class ReprisesTest(unittest.TestCase):
                 self.assertLess(m[y // 2, x // 2, 0], 0.3, id_)
 
 
+    def test_shared_body_keeps_one_skin(self) -> None:
+        # Yandé et Ngambi portent le corps de Ramata : bras pâles sous un visage foncé sinon.
+        for id_, r in REPRISES.items():
+            m = Image.open(ROOT / f"assets/personnages/{id_}/{id_}_peau.png").convert("RGB")
+            for nom in r.get("variantes", []):
+                image = Image.open(ROOT / f"assets/personnages/variantes/{nom}.jpg").convert("RGB")
+                peau = np.asarray(m.resize(image.size))[..., 0] > 250
+                ton = np.median((np.asarray(image, float) / 255)[peau], 0)
+                self.assertLess(np.abs(ton - hex_rgb(r["corps"]["peau"])).max(), 0.06, nom)
+
+    def test_no_sculpted_tail_left(self) -> None:
+        # Queue de cheveux de Ramata en « corne » : rien ne dépasse derrière la tête sous le chignon.
+        gltf, blob = read_glb(str(ROOT / "assets/personnages/ramata/ramata.glb"))
+        p = lire(gltf, blob, gltf["nodes"][hd.find(gltf, "Visage")])["pos"]
+        self.assertGreater(p[p[:, 1] < 1.62, 2].min(), -0.12)
+
+
 class OutilsTest(unittest.TestCase):
+    def test_braids_meet_at_the_bun(self) -> None:
+        r = {"vers": [0, 0.75, -0.75], "nombre": 26, "brins": 60}
+        t = np.linspace(-0.6, 0.6, 400)
+        front = np.stack([np.sin(t), np.full(400, 0.8), np.cos(t)], 1)
+        relief, _ = tresses(front / np.linalg.norm(front, axis=1, keepdims=True), r)
+        sillons = np.count_nonzero(np.diff((relief < 0.4).astype(int)) == 1)
+        self.assertGreaterEqual(sillons, 3)
+
     def test_mirror_keeps_the_good_half(self) -> None:
         image = np.zeros((4, 100, 3))
         image[:, 60:] = 1

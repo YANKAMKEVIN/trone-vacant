@@ -164,5 +164,8 @@ l'autre, joue orange, crâne à facettes. L'outil, sans génération, part du GL
 - tenue : les fils sombres du bord des morceaux d'atlas sont effacés, l'étoffe est reteinte par zone 3D
   avec ses plis (mesurés morceau par morceau).
 
+Ramata : queue en « corne » retirée, tresses collées et chignon (`tools/assets/coiffure/ras.py`), côtés
+rasés, oreille peinte ramenée sur l'oreille modelée, peau plus foncée, épaulière et sangle de cuir. Yandé et
+Ngambi portent son corps : la peau de leurs textures (`variantes/`) est réécrite au même ton.
 Boué : tunique brique et galon sombre à chevrons, d'après son portrait. Tests :
 `tools/assets/test_reprise_personnage.py`.

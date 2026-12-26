@@ -8,6 +8,7 @@ La repeinture de leur visage n'a pris que d'un côté : l'autre garde des éclat
 2. cheveux ras : une coque à petites touffes, sur la même carte UV, remplace le crâne à facettes ;
 3. corps : fils sombres au bord des morceaux d'atlas effacés, peau unie, étoffes reteintes par zone.
 
+Relancer : remettre d'abord la peinture d'avant des « variantes » (git), l'outil les réécrit.
 Usage : python3 tools/assets/reprise_personnage.py <id> --source GLB_AVANT
 (réglages : data/personnages/reprises.json)"""
 from __future__ import annotations
@@ -27,14 +28,14 @@ import coiffure_hd as hd  # noqa: E402
 from boucles import CLES, souder  # noqa: E402
 from coiffure_a_part import write_glb  # noqa: E402
 from corps_etonde import image_de, lire, lisser_bord, ombre, remplacer  # noqa: E402
-from couronne import (bosses, carte_rayons, doux, geodesique, lisser, marge, normales)  # noqa: E402
-from couronne import lire as lire_rayon  # noqa: E402
+from couronne import doux, marge  # noqa: E402
+from crane import inpaint  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
-from maillage import PART_HAUT, head_uv  # noqa: E402
+from maillage import PART_HAUT  # noqa: E402
 from meches import unit  # noqa: E402
+from ras import cheveux, chignon, coiffe, coque  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
 from retouche_visage import LUMA, centre_uv, champ, ellipse, flou, recouvrir  # noqa: E402
-from tete import nearest  # noqa: E402
 from texture import hex_rgb  # noqa: E402
 
 
@@ -48,17 +49,21 @@ def miroir(image: np.ndarray, axe: float, bon: str) -> np.ndarray:
     return image * k + autre * (1 - k)
 
 
+def sans_eclats(image: np.ndarray, ou: np.ndarray, seuil: float) -> np.ndarray:
+    """Écailles jaunes ou claires de la repeinture, comblées par la peau qui les entoure."""
+    jaune = np.minimum(image[..., 0], image[..., 1]) - 0.6 * image[..., 2]
+    ecaille = ou & (jaune - flou(jaune, 14) > seuil)
+    large = flou(ecaille.astype(float), 3) > 0.04
+    k = flou(large.astype(float), 2)[..., None]
+    return image * (1 - k) + flou(inpaint(image, large), 2) * k
+
+
 def unir(image: np.ndarray, sain: np.ndarray, ton: np.ndarray, rayon: int, force: float) -> np.ndarray:
     """Grandes taches de couleur ramenées à [ton] : la moyenne d'alentour, prise dans la peau [sain] seule
     (sourcils, yeux et bouche ne comptent pas), est divisée ; les traits gardent leur contraste."""
     p = sain.astype(float)
     bas = flou(image * p[..., None], rayon) / np.maximum(flou(p, rayon), 0.02)[..., None]
     return image * np.clip(ton / np.maximum(bas, 0.02), 0.45, 2.2) ** force
-
-
-def cheveux(d: np.ndarray, r: dict) -> np.ndarray:
-    """Degrés au-dessus de la lisière, à peine ondulée."""
-    return marge(d, r["lisiere"]) + 0.8 * np.sin(29 * d[..., 0] + 9 * d[..., 1]) + 0.6 * np.sin(43 * d[..., 1])
 
 
 def directions(forme: tuple[int, int], uv: np.ndarray, tri: np.ndarray, d: np.ndarray) -> np.ndarray:
@@ -92,6 +97,8 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
     ovale = np.array(r["visage"], float)
     ovale = np.concatenate([ovale, np.stack([2 * axe - ovale[::-1, 0], ovale[::-1, 1]], 1)]).tolist()
     dedans = champ(forme, [ovale], 2) > 0.5
+    if "eclats" in r:
+        image = sans_eclats(image, dedans & (traits < 0.5), float(r["eclats"]))
     lum = image @ LUMA
     sain = dedans & (traits < 0.5) & (lum > 0.4 * np.median(lum[dedans]))
     ton = hex_rgb(r["peau"])
@@ -103,6 +110,7 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
             k = flou(ellipse(forme, cx, y, rx, ry).astype(float), 6)
             image = image * (creuse ** (force * k))[..., None]
     fondu = np.clip(flou(dedans.astype(float), int(r["fondu_px"])) * 2 - 1, 0, 1)[..., None]
+    avant = image
     grain = 1 + 0.05 * flou(np.random.default_rng(4).normal(0, 1, forme), 1)[..., None]
     image = image * fondu + ton * grain * (1 - fondu)
     # Oreilles : creux seuls, au ton de la peau.
@@ -110,11 +118,24 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
         for cx in (x, 2 * axe - x):
             k = flou(ellipse(forme, cx, y, rx, ry).astype(float), 5)[..., None]
             image = image * (1 - k * (1 - np.array(r["creux_ton"])))
+    # Oreille peinte à côté de l'oreille modelée : ramenée dessus, au ton de la peau, des deux côtés.
+    for o in r.get("oreilles", []):
+        (x, y, rx, ry), (dx, dy) = o["zone"], o["de"]
+        src = np.roll(avant, (-dy, -dx), (0, 1))
+        for miroite in (False, True):
+            zone = ellipse(forme, 2 * axe - x if miroite else x, y, rx, ry)
+            pris = miroir(src, axe, "gauche") if miroite else src
+            k = flou(zone.astype(float), 4)[..., None]
+            image = image * (1 - k) + pris * ton / np.median(pris[zone], 0) * k
     c = r["cheveux"]
+    if "duvet" in c:  # côtés rasés : ombre de cheveux
+        bas = marge(d, c["duvet"]["lisiere"]) + 3 * flou(np.random.default_rng(7).normal(0, 1, forme), 2)
+        ombre_ = (doux(bas, -7, 14) * c["duvet"]["force"])[..., None]
+        image = image * (1 - ombre_) + hex_rgb(c["couleur"]) * ombre_
     bord = cheveux(d, c) + 1.6 * flou(np.random.default_rng(5).normal(0, 1, forme), 1) * 3
     part = doux(bord, -c["fondu_deg"], c["fondu_deg"])[..., None]
-    touffe = 1 + 0.55 * flou(np.random.default_rng(6).normal(0, 1, forme), 1)[..., None]
-    image = image * (1 - part) + hex_rgb(c["couleur"]) * np.clip(touffe, 0.5, 1.6) * part
+    touffe = coiffe(d, c, np.random.default_rng(6), flou)[..., None]
+    image = image * (1 - part) + hex_rgb(c["couleur"]) * touffe * part
     # Yeux hors de la peau, ternis : le matériau lirait de l'or dans un blanc de l'œil jaune.
     yeux = np.zeros(forme)
     for x, y, rx, ry in r["yeux"]:
@@ -127,29 +148,6 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
     image = haut - (haut - image) * (np.minimum(1, 0.38 / np.maximum(sature, 1e-3)) * large + 1 - large)
     peau = (1 - part) * (1 - yeux)
     return image, np.concatenate([np.where(part > 0.5, 0, peau), peau * 0, peau * 0], -1)
-
-
-def coque(piece: dict, r: dict, centre: np.ndarray, creux: float) -> dict:
-    """Cheveux ras : crâne lissé, relevé de petites touffes, sur la carte UV de la tête."""
-    d, tri = geodesique(int(r["finesse"]))
-    q = piece["pos"][piece["tri"]].reshape(-1, 3)
-    rayon = lire_rayon(carte_rayons(q, np.arange(len(q)).reshape(-1, 3), centre), d)
-    dans = cheveux(d, r)
-    lisse = lisser(rayon, tri, doux(dans, -2, 6) * 0.9, int(r["passes"]))
-    garde = (dans[tri] > -4).any(1) & (rayon[tri] > 0).all(1)
-    utile, local = np.unique(tri[garde], return_inverse=True)
-    local = local.reshape(-1, 3)
-    base = centre + d[utile] * np.maximum(lisse, rayon)[utile][:, None]
-    relief = bosses(base, float(r["touffe_m"]), np.random.default_rng(3))
-    haut = -0.006 + doux(dans[utile], -3, 5) * (0.006 + r["epaisseur_m"] + r["relief_m"] * relief)
-    pos = base + d[utile] * haut[:, None]
-    nrm = unit(normales(pos, local) * r["normales"] + normales(base, local) * (1 - r["normales"]))
-    # Un point posé à la hauteur du bas de la tête donne la même échelle à la carte.
-    uv, tri_uv, extra = head_uv(np.vstack([pos, centre - [0, creux, 0]]), local, centre)
-    src = np.concatenate([np.arange(len(pos) + 1), extra])
-    src = np.minimum(src, len(pos) - 1)
-    w = piece["w"][nearest(pos, piece["pos"])]
-    return {"pos": pos[src], "nrm": nrm[src], "uv": uv.astype(float), "w": w[src], "tri": tri_uv}
 
 
 def morceaux(tri: np.ndarray, uv: np.ndarray, ids: np.ndarray) -> np.ndarray:
@@ -178,12 +176,17 @@ def coeur(lab: np.ndarray, marge_px: int) -> np.ndarray:
 
 
 def boite(pos: np.ndarray, b: dict) -> np.ndarray:
-    """Texels d'une boîte : |x|, y, z entre les bornes données (mètres, pose de repos)."""
+    """Texels d'une boîte : |x| (ou X, signé), y, z entre les bornes données (mètres, pose de repos)."""
     out = np.ones(pos.shape[:2], bool)
-    for axe, k in (("x", 0), ("y", 1), ("z", 2)):
+    for axe, k in (("x", 0), ("X", 0), ("y", 1), ("z", 2)):
         if axe in b:
-            v = np.abs(pos[..., 0]) if k == 0 else pos[..., k]
+            v = np.abs(pos[..., 0]) if axe == "x" else pos[..., k]
             out &= (v >= b[axe][0]) & (v <= b[axe][1])
+    if "bande" in b:  # sangle : [x, y] de ses deux bouts, demi-largeur
+        (x0, y0), (x1, y1), demi = b["bande"]
+        long = np.hypot(x1 - x0, y1 - y0)
+        ecart = ((pos[..., 0] - x0) * (y1 - y0) - (pos[..., 1] - y0) * (x1 - x0)) / long
+        out &= np.abs(ecart) < demi
     return out
 
 
@@ -231,7 +234,11 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
     teinte = image / np.maximum(image.max(-1, keepdims=True), 0.03)
     peau = np.zeros(ids.shape, bool)
     for b in r["peau_zones"]:
-        peau |= boite(pos, b)
+        ici = boite(pos, b)
+        if "teinte" in b:  # chair reconnue à sa couleur, entre deux étoffes
+            vert = teinte[..., 1]
+            ici &= flou(((vert > b["teinte"][0]) & (vert < b["teinte"][1])).astype(float), 3) > 0.5
+        peau |= ici
     for z in r["zones"]:
         ici = boite(pos, z)
         if "rouge" in z:  # étoffe reconnue à sa couleur, taches comblées
@@ -240,6 +247,8 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
             ici &= encolure(pos, r["encolures"][z["sous"]]) <= 0
         if "sur" in z:
             ici &= encolure(pos, r["encolures"][z["sur"]]) > 0
+        for b in z.get("sauf", []):
+            ici &= ~boite(pos, b)
         if z.get("lisse"):
             ici = lisser_bord(ici.astype(float), corps, atlas, int(z["lisse"])) > 0.5
         peau &= ~ici
@@ -271,15 +280,23 @@ def main() -> int:
     i_corps, image = image_de(gltf, blob, prims[0])
     i_tete, peinte = image_de(gltf, blob, prims[1])
     centre, creux = centre_uv(piece["pos"], piece["uv"], PART_HAUT)
+    c = r["tete"]["cheveux"]
+    if "ote" in c:  # queue ou mèches sculptées d'un bloc
+        dehors = np.zeros(len(piece["tri"]), bool)
+        for b in c["ote"]:
+            dehors |= boite(piece["pos"][piece["tri"]].mean(1)[None] - centre, b)[0]
+        piece["tri"] = piece["tri"][~dehors]
     d = directions(peinte.shape[:2], piece["uv"], piece["tri"], piece["pos"] - centre)
     face, masque_v = tete(peinte, d, r["tete"])
     h, w = image.shape[:2]
     ids, bary, _ = rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
     tenue, masque = corps_repeint(image, corps, (ids, bary), r["corps"])
-    if "finesse" in r["tete"]["cheveux"]:
-        poils = coque(piece, r["tete"]["cheveux"], centre, creux)
+    poils = [coque(piece, c, centre, creux)]
+    if "chignon" in c:
+        poils.append(chignon(c["chignon"], centre, poils[0], creux))
+    for p in poils:
         n = len(piece["pos"])
-        piece = {k: np.vstack([piece[k], poils[k] + (n if k == "tri" else 0)]) for k in CLES}
+        piece = {k: np.vstack([piece[k], p[k] + (n if k == "tri" else 0)]) for k in CLES}
     out = bytearray(blob)
     for noeud, prim, m in zip(noeuds, prims, (corps, piece)):
         gltf["meshes"][noeud["mesh"]]["primitives"] = [hd._primitive(gltf, out, souder(m), prim["material"])]
@@ -288,6 +305,13 @@ def main() -> int:
     gltf, propre = hd.compact(gltf, bytes(out))
     dossier = ROOT / "assets/personnages" / args.id
     write_glb(str(dossier / f"{args.id}.glb"), gltf, propre)
+    # Autres personnages sur ce corps (autre tenue) : la peau de leur texture suit celle du corps.
+    for nom in r.get("variantes", []):
+        chemin = ROOT / "assets/personnages/variantes" / f"{nom}.jpg"
+        autre = np.asarray(Image.open(chemin).convert("RGB").resize((w, h)), float) / 255
+        k = np.clip(flou(masque, 1), 0, 1)[..., None]
+        neuve = np.where(masque[..., None] > 0.5, tenue, autre * (1 - k) + tenue * k)
+        Image.fromarray((np.clip(neuve, 0, 1) * 255).astype(np.uint8)).save(chemin, quality=88)
     masque = np.stack([masque, masque * 0, masque * 0], -1)
     for nom, m, taille in ((f"{args.id}_peau", masque, (512, 512)), (f"{args.id}_visage_peau", masque_v, (1024, 512))):
         petit = Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).resize(taille, Image.BOX)
