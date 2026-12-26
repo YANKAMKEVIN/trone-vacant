@@ -13,7 +13,9 @@
     },
     {
       "dit": "sika",
-      "texte": "Mais j'ai peur de lui."
+      "texte": "Mais j'ai peur de lui.",
+      "humeur": "peur",
+      "plan": "rapproche"
     },
     {
       "dit": "nene",
@@ -36,7 +38,9 @@
     },
     {
       "dit": "sika",
-      "texte": "(Sika pleure. Elle ne sait pas pourquoi.)"
+      "texte": "(Sika pleure. Elle ne sait pas pourquoi.)",
+      "humeur": "tristesse",
+      "plan": "gros_plan"
     },
     {
       "cinematique": false
