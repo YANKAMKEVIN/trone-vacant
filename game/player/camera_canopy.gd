@@ -17,7 +17,7 @@ const RELEASE: float = 5.0
 
 
 ## Ramures des pièces qui ne se posent qu'en semis (sans forme de collision) [D].
-const LOOSE := {"jeune_arbre": [1.7, 1.9, 2.2]}
+const LOOSE := {"jeune_arbre": [1.7, 1.9, 2.2, 0.9, 1.2, 0.7]}
 
 
 ## Ramure [rayon, bas, hauteur] d'une pièce de semis, vide si elle n'en a pas.
@@ -29,16 +29,20 @@ static func of_piece(piece: String) -> Array:
 	return KitWind.shape_of(piece).get("ramure", [])
 
 
-## Déclare la ramure d'une pièce posée : [param spec] = [rayon, bas, hauteur] à l'échelle 1.
+## Déclare la ramure d'une pièce posée : [param spec] = [rayon, bas, hauteur] à l'échelle 1, répété
+## pour chaque étage (la couronne, puis la fourche plus étroite sous elle).
 static func attach(body: Node3D, spec: Array, ratio: float) -> Marker3D:
-	var mark := Marker3D.new()
-	mark.name = "Ramure"
-	mark.position = Vector3(0.0, float(spec[1]) * ratio, 0.0)
-	mark.set_meta("rayon", float(spec[0]) * ratio)
-	mark.set_meta("hauteur", float(spec[2]) * ratio)
-	mark.add_to_group(GROUP)
-	body.add_child(mark)
-	return mark
+	var first: Marker3D = null
+	for i in range(0, spec.size() - 2, 3):
+		var mark := Marker3D.new()
+		mark.name = "Ramure" if i == 0 else "Ramure%d" % (i / 3)
+		mark.position = Vector3(0.0, float(spec[i + 1]) * ratio, 0.0)
+		mark.set_meta("rayon", float(spec[i]) * ratio)
+		mark.set_meta("hauteur", float(spec[i + 2]) * ratio)
+		mark.add_to_group(GROUP)
+		body.add_child(mark)
+		first = mark if first == null else first
+	return first
 
 
 ## Recul libre depuis [param from] le long de [param direction] (unitaire), au plus [param length] :

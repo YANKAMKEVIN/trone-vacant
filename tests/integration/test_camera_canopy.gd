@@ -32,26 +32,32 @@ func _marks(place: Place) -> Array[Marker3D]:
 func test_low_branched_trees_declare_a_canopy_that_is_not_a_physics_body() -> void:
 	for kind: String in ["frangipanier", "arbre_marais", "acacia", "acacia_b"]:
 		var spec: Array = KitWind.shape_of(kind).get("ramure", [])
-		assert_eq(spec.size(), 3, "%s déclare rayon, bas, hauteur" % kind)
+		assert_true(spec.size() >= 3 and spec.size() % 3 == 0, "%s déclare rayon, bas, hauteur par étage" % kind)
 		assert_gt(float(spec[0]), float(KitWind.shape_of(kind).rayon), "%s : plus large que le tronc" % kind)
-		assert_gt(float(spec[1]), 1.3, "%s : le héros passe dessous" % kind)
+		assert_gt(float(spec[1]), 1.3, "%s : la couronne commence au-dessus du héros" % kind)
 	var place := await _place()
 	var marks := _marks(place)
 	var posed: Array[Marker3D] = []
 	for mark in marks:
 		if mark.get_parent() is StaticBody3D:
 			posed.append(mark)
-	assert_eq(posed.size(), 6, "les six frangipaniers posés de la Source")
+	assert_eq(posed.size(), 12, "les six frangipaniers posés de la Source : couronne et fourche")
 	# Les arbres semés (sans corps) déclarent aussi la leur : ce sont eux que le film montrait.
-	assert_eq(marks.size(), 6 + 150 + 46 + 52, "jeunes arbres, frangipaniers et arbres du marais semés")
+	assert_eq(marks.size(), 2 * (6 + 150 + 46 + 52), "jeunes arbres, frangipaniers et arbres du marais semés")
 	assert_eq(CameraCanopy.of_piece("fougere"), [], "une fougère n'arrête pas la caméra")
 	for mark in posed:
 		for sibling: Node in mark.get_parent().get_children():
 			var solid := sibling as CollisionShape3D
 			if solid != null and solid.shape is CylinderShape3D:
 				assert_lt((solid.shape as CylinderShape3D).radius, 0.6, "seul le tronc est solide")
-		assert_between(float(mark.get_meta("rayon")), 1.8, 2.6)
-		assert_gt(mark.global_position.y, place.layout.ground_y(mark.global_position.x, mark.global_position.z) + 1.5)
+		var crown := mark.name == &"Ramure"
+		var over := mark.global_position.y - place.layout.ground_y(mark.global_position.x, mark.global_position.z)
+		if crown:
+			assert_between(float(mark.get_meta("rayon")), 1.8, 2.6)
+			assert_gt(over, 1.5, "la couronne passe au-dessus du héros")
+		else:
+			assert_between(float(mark.get_meta("rayon")), 0.9, 1.3, "la fourche : étroite, autour du tronc")
+			assert_between(over, 0.9, 1.4, "elle commence là où les branches quittent le tronc")
 
 
 func test_room_stops_before_the_canopy_and_is_free_elsewhere() -> void:
