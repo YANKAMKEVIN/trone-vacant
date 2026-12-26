@@ -1233,3 +1233,43 @@ recul ; `test_altar_vision_glyphs.gd` : sillon décalé. 13 tests de l'autel ver
 
 **Aucun 18/20 n'est validé.**
 
+## Chapitre 4 continu — `d52622d0` puis `11325f01`
+
+Départ : copie exacte de `build/qa-campagne/film-ch3-bd2fb944/chapitre3_region-save.json` (sortie réelle du chapitre 3), profil QA isolé, rendu natif, fenêtre minimisée dès sa création, pilote audio Dummy, film sans piste audio. Robot `chapitre4_region`, aucun départ de débogage.
+
+| Film | Commit | Images | Durée de jeu | Fin | Erreurs |
+|---|---|---|---|---|---|
+| Premier passage | `d52622d0` | 19 852 | 2 481 s | parcours terminé, chapitre 5 atteint | 0 |
+| Contrôle final | `11325f01` | 20 098 | 2 512 s | parcours terminé, chapitre 5 atteint | 0 |
+
+La sauvegarde de sortie du contrôle final est identique à celle du premier passage, à la durée de jeu près (`build/qa-campagne/film-ch4-11325f01/chapitre4_region-save.json`) : mêmes drapeaux, même équipe, mêmes récompenses, même choix. Quatre films intermédiaires (`93f4bbcb`, `5cd3b0b0`, `da5de963`, `847d7fea`) ont servi à régler le rempart.
+
+### Trois défauts retenus et corrigés
+
+1. **Le capitaine Ewané n'était pas à l'image** (`ch4_07_ewane`). Ses répliques tombaient sur le portrait de Sika, seule sur le Chemin des pèlerins. Il a maintenant un corps (`capitaine_essomba`), deux soldats et deux hommes de Kossa, distribués seulement pendant la scène. Quatre prises : il descend le chemin et s'arrête à distance de parole ; après le combat il est à genoux et les hommes de Kossa montent derrière les soldats ; selon le choix il repart avec ses soldats ou il est emmené, encadré par les deux villageois. La rencontre est jouée sur le plat du chemin (z ≥ 38) : la première mise en place, sur la pente, donnait des plongées.
+2. **Rempart de Kossa** (`ch4_05_rempart`). « (Elle est devant l'enfant sans savoir comment.) » et les répliques suivantes étaient filmées dans le dos de Tano. Sika marche maintenant se placer bras ouverts entre l'enfant et le soldat, qui avance lance levée ; elle tient sa place après le fragment de mémoire ; après le combat les deux soldats s'enfuient vers le chemin, filmés par-dessus son épaule, et les deux dernières répliques gardent un cadre de groupe (Sika, l'enfant, la cheffe). Le second soldat a reçu un identifiant de corps distinct (`soldat_lance_b`) pour pouvoir être dirigé.
+3. **Première réplique de Mère Aya au Bassin** (`ch4_02_maitrise`). Elle tournait le dos à l'arrivée de Sika : la caméra montrait sa nuque. Son orientation de départ est retournée (`aya_maitrise`).
+
+Aucune réplique, aucun choix, aucun combat, aucune trace (`trace.misericorde`, `trace.durete`), aucun déblocage (`deblocage.voie.rempart`) n'a changé. Les prises sont inactives hors de `source_region` : la 2D et l'ancien lieu `chemin_pelerins` ne les jouent pas.
+
+Planches : `docs/qa/captures/campagne-2026-12-24/ch4-aya-rempart.jpg` et `ch4-ewane.jpg` (images du film de contrôle final).
+
+### Vérifications
+
+- `tests/integration/test_ch4_ewane_parley.gd` : 7 tests, 65 assertions (ordre des prises autour des répliques et du combat pour les deux choix, traces et étape inchangées, Ewané et ses soldats à niveau et à distance de parole, genou posé, hommes de Kossa derrière les soldats, départ ou remise, Sika sur la ligne enfant-soldat bras ouverts, fuite des deux soldats, cadres écrits présents).
+- `tools/test.sh -f region,ch4,dialogue_staging,linked_contact,story_cast` : 121 tests, 120 verts. L'écart est `test_linked_contact` (« bouclier_d_orage : contact du partenaire », 0,775 pour 0,93 ± 0,09). Il passe quand il est lancé seul (24 tests sur 24 avec `dialogue_staging`) et échoue quand la machine est chargée par un film en parallèle : il dépend du temps réel, pas de ce lot. À rendre déterministe dans un lot à part.
+- `test_dialogue_staging`, en écart dans la suite complète précédente, repasse : l'erreur venait d'une lecture du fichier de prises pendant sa réécriture.
+- Robot 3D `chapitre4_region` : BOT RÉUSSI. Robot 2D `chapitre4` : BOT RÉUSSI (270 s, 40 sauvegardes relues).
+- `check_size` (1 729 fichiers ≤ 400 lignes), `check_data` (2 113), `i18n` (5 034 textes), `check_budget` : verts.
+
+### Défauts ouverts du chapitre 4
+
+- Dans le film continu, Ndèye et Tano ne sont pas visibles au rempart après le combat : la prise les place, mais le robot ne les a pas à cet endroit du parcours. À revoir avec un parcours humain.
+- « (Une fille au collier. Sa main se pose sur la clé, sous sa tunique.) » : le plan reste sur le visage de Sika, la main sur la clé n'est pas montrée.
+- Sœur Néné parle sans corps à l'image ; la réplique du villageois est dite par un des deux hommes de Kossa sans plan sur lui.
+- Soldats vaincus allongés sur le chemin pendant la scène d'Ewané.
+- Combats longs avec le robot : siège 575 s, Ewané 372 s, rempart 253 s, varan 196 s. Rythme réel non jugé.
+- Pose de victoire bâton levé avant les répliques graves du rempart.
+- Une villageoise d'ambiance (porteuse d'eau) se tient près du rempart : les cadres l'évitent, elle n'est pas dirigée.
+- Non vérifié : téléphone, son, niveau moyen, anglais à l'image. Aucun 18/20 validé.
+
