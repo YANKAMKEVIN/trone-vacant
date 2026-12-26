@@ -3,8 +3,10 @@ extends RefCounted
 ## de la plaie. Rien n'apparaît avant le déblocage du récit ; aucun flash, aucun nouvel asset.
 
 static func update(take: ScenePerformance, key: String, phases: Array, at: float) -> void:
-	if take.place.player.hero != "sika" or not bool(take.place.state.flags.get("deblocage.voie.soin", false)): return
 	var spec: Dictionary = phases[0]
+	# Après les retrouvailles, Kamé mène et Alma soigne à ses côtés (`soigneuse` : son corps est là).
+	var healer := take.place.player.hero == "sika" or take.actors.has(str(spec.get("soigneuse", "")))
+	if not healer or not bool(take.place.state.flags.get("deblocage.voie.soin", false)): return
 	var entry: Dictionary = take.objects.get(key, {})
 	var root: Node3D = entry.get("node")
 	if not is_instance_valid(root):
