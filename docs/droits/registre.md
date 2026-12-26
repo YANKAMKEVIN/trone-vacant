@@ -230,3 +230,5 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 | `docs/boutique/bande_annonce/*.mp4` (bande-annonce Play Store FR et EN) | Montage `tools/boutique_montage.py` (ffmpeg, Pillow) de prises du jeu 2D (images originales du projet, `tools/boutique_bande_annonce.sh`) ; musique `assets/audio/musique/regions/capitale_jour.ogg` (KH Music Pro, ligne des musiques de régions ci-dessus : mêmes droits, mention FluidR3_GM CC BY 3.0 si le chœur y figure) ; polices Marcellus et Barlow Semi Condensed (OFL) | aucun compte | 2026-12-21 | vert | Aucun asset tiers ajouté |
 
 **Couronne du couronnement (26/12).** `assets/decor/recit/couronne.tscn` : bandeau, sept pointes et perle assemblés à partir des maillages primitifs de Godot (tore, prisme, sphère), écrits à la main pour ce jeu. Création originale, aucune source externe, aucune licence tierce.
+
+**Lettre de l’exil (27/12).** `assets/decor/recit/lettre.tscn` : feuille et sceau faits de maillages primitifs de Godot, écrits à la main pour ce jeu. Création originale, aucune source externe. La couronne `couronne.tscn` a été refaite en bandeau, même origine.

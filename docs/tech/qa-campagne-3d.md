@@ -1644,3 +1644,18 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-palais-v2.jpg`. R
 ## Contrôle automatique des visages sous le panneau (26/12)
 
 `DialogueLens.panel_drop(pose, visage)` rend de combien baisser la visée d'un insert pour que le menton de celui qui parle remonte au-dessus du panneau ; `insert_pose` l'appelle pour chaque insert de prise et écrit un avertissement « Visage sous le panneau : prise X insert Y baisser Z ». Procédure : lancer les robots 3D, chercher cette phrase dans leurs journaux, baisser de Z la hauteur du `point` de l'insert nommé, relancer. État au 26/12 : 40 cadres corrigés (chapitres 4, 7, 10, 12, 13, 14), 0 signalement au second passage sur les 14 robots des chapitres 4 à 14. Réserve du chapitre 11 levée au banc (« … Alma. », nuit). Limites : inserts de prise seulement ; pas de jugement sur les mèches, les profils ou les dos ; prologue et chapitres 1 à 3 non passés.
+
+## Seconds tours des chapitres 13 et 14 (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Chutes sautées (Nafi, Étondè, Ebongué) | clip `chute` joué sans `clip_fin`, puis tenu avec `clip_fin` | bancs `jmort`, `porte`, `anti` |
+| Blessé : de couché à bras en l'air | pose `assis` intermédiaire, prise de 6 s | banc `jblesse` |
+| Main de Kamé au-dessus du corps, corps sous le panneau | Kamé rapproché, contact à 2 cm, cadre abaissé | banc `jmort` |
+| Essomba planté dans le corps d'Ebongué, sabre détaché | frappe à 1,1 m, départ debout | banc `anti` |
+| Kamé jamais un genou au sol | pose à un genou reprise de l'antichambre, cadre large | banc `duel` |
+| Couronne lue comme un bac | bandeau d'or sur le front | banc `couronnement` |
+| Lettre absente | feuille `lettre.tscn` en main gauche, cadre sur le roi assis | banc `exil` |
+| Visage de Kamé coupé pendant le serment | plan plus large sur `camp_fil` | banc `serment` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch13-ch14-v3.jpg`. Ressources nouvelles, originales, faites de maillages primitifs de Godot : `couronne.tscn` (refaite) et `lettre.tscn`. Limites : dans le plan au sol, le visage d'Essomba reste tourné tête vers la caméra ; bras clairs d'Essomba non traités ; mains des jumeaux doigts ouverts ; Ngono vue de dessus ; vu au banc seulement.

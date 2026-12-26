@@ -91,6 +91,6 @@ func test_trigger_bodies_start_where_the_first_take_puts_them() -> void:
 func test_exile_king_sits_with_the_letter() -> void:
 	var take := _takes().exil_trone as Dictionary
 	assert_eq(str(take.acteurs.essomba[0].pose), "assis_trone")
-	assert_eq(str(take.objets.lettre_roi[0].type), "lettre")
+	assert_true(ResourceLoader.exists(str(take.objets.lettre_roi[0].modele)), "la lettre est une feuille tenue en main")
 	assert_eq(str(take.objets.lettre_roi[0].acteur), "essomba")
 	assert_almost_eq(float(take.hauteurs.essomba), 1.0, 0.01, "le sol du lieu ignore l'estrade et le siège")
