@@ -9,7 +9,7 @@
     {
       "dit": "tidiane",
       "texte": "Kamé ! Des hommes montent par la Passe. Des chasseurs, une vingtaine.",
-      "humeur": "vif",
+      "humeur": "peur",
       "se_tourne": true
     },
     {
@@ -53,6 +53,9 @@
       "ton": "progres"
     },
     {
+      "cinematique": true
+    },
+    {
       "dit": "boue",
       "texte": "On vient aussi ! On sait se battre, maintenant.",
       "humeur": "vif",
@@ -71,7 +74,15 @@
           "engage": "Engagés",
           "aller": "engages"
         }
-      ]
+      ],
+      "plan": "gros_plan",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [0.13, 1.6, 0.85],
+        "vise": [0.1, 1.53, -0.1],
+        "fov_deg": 30,
+        "lumiere": "gros_plan"
+      }
     },
     {
       "etiquette": "abri"

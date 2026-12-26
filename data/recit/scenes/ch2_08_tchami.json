@@ -24,6 +24,9 @@
           2.1
         ],
         "fov_deg": 44
+      },
+      "ecarter": {
+        "tidiane": 0.7
       }
     },
     {
@@ -59,9 +62,20 @@
       "etiquette": "apres"
     },
     {
+      "cinematique": true
+    },
+    {
       "dit": "tchami",
       "texte": "(À terre.) D'autres viendront. Tant que tu seras ici, ils monteront. Ton école brûlera pour toi, petit prince.",
-      "hors_champ": true
+      "au_sol": "tchami",
+      "plan": "plongee",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [0.0, 2.0, 4.8],
+        "vise": [-1.38, -0.05, 4.4],
+        "fov_deg": 34,
+        "lumiere": "rapproche"
+      }
     },
     {
       "choix": [
@@ -90,7 +104,14 @@
     {
       "dit": "tchami",
       "texte": "(Il se relève lentement.) Courtois jusqu'au bout. Ton père l'était aussi.",
-      "hors_champ": true
+      "plan": "plongee",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [0.0, 2.0, 4.8],
+        "vise": [-1.38, -0.05, 4.4],
+        "fov_deg": 34,
+        "lumiere": "rapproche"
+      }
     },
     {
       "aller": "fin"

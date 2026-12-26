@@ -20,7 +20,8 @@
     },
     {
       "dit": "kame",
-      "texte": "Vous ne me retenez pas ?"
+      "texte": "Vous ne me retenez pas ?",
+      "plan": "rapproche"
     },
     {
       "dit": "sekou",
@@ -39,11 +40,14 @@
     {
       "dit": "kame",
       "texte": "Garde le feu allumé.",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "plan": "rapproche"
     },
     {
       "dit": "ngando",
-      "texte": "(Il pose la main sur la masse.) Elle est à toi. La Forge te reconnaîtra."
+      "texte": "(Il pose la main sur la masse.) Elle est à toi. La Forge te reconnaîtra.",
+      "geste": "",
+      "plan": "epaule"
     },
     {
       "evenement": "quitte",

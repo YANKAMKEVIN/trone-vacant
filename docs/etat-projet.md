@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-26._
 
+## Dialogues des chapitres 1 et 2 en 3D : revue croisée (26/12)
+
+Mise en scène des deux chapitres reprise sur trois tours (branche `claude/ch1-2-dialogues`) : regards et destinataires, cadrages écrits, bandes de cinéma continues, Tchami montré à terre, léopard dans la brume, compagnon écarté de Kamé (`au_sol`, `figurants`, `ecarter`, plan `plongee`, [D]). Notes sur la mise en scène : DA **9 et 11**, puis **13 et 12** ; animateur **9 et 6**, puis **13 et 14** ; troisième tour non jugé. **Reportés** : gestes sans clip cachés par le cadre (chute de Kamé, Tchami qui se relève, resté couché à l'image, objets en main), porte du monastère d'un seul bloc (personne ne peut s'y encadrer), visages (crânes, cheveux de Kamé enfant), fenêtre violette du refuge. Non vérifié : téléphone, mouvement réel.
+
 ## Équipe d'agents et critique croisée (25/12)
 
 Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (DA et animateur sous Fable jusqu'au lundi 28/12, exception de Kevin, **à repasser ensuite à Opus et Sonnet** ; metteur en scène sous Sonnet). Éprouvé sur le prologue (ci-dessous). Postes suivants possibles : combat, QA, scénariste, lumière, son.

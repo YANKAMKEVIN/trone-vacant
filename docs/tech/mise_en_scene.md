@@ -76,7 +76,15 @@ en attendant.
   plan écrit d'une scène à déclencheur à rayon (le héros n'entre pas toujours au même point) ;
   le plan suit aussi la région continue.
 - **`hors_champ`** (réplique ou choix) : on reste sur le héros qui écoute, quand l'image
-  contredirait le texte (Tchami « à terre » n'a pas de clip).
+  contredirait le texte.
+- **`cadrage` sur tout plan** : un cadrage écrit vaut aussi pour une plongée ou un choix, pas
+  seulement pour un insert.
+- **`au_sol`** (personnage) : il reste à terre jusqu'à la fin de la scène, dernière image du clip
+  « chute » ; nuque et tête reprennent leur pose de repos, sinon le crâne passe sous le sol.
+  Il n'y a pas de clip pour se relever. Plan **`plongee`** (2,1 m, 50°, 1,5 m de haut [D]).
+- **`ecarter`** ({compagnon: mètres}) : le compagnon ne colle plus à l'épaule du héros.
+- **`figurants`** ([{corps, position, orientation_deg, depuis_heros}]) : des corps le temps
+  d'une réplique (le léopard dans la brume). Code : `game/story/dialogue_business.gd`.
 - **`plans.gros_plan.penche_max_deg`** (8° [D]) : la tête baissée de la tristesse ne passe plus
   sous le panneau.
 - **Destinataire** : le dernier qui a parlé au locuteur ([DialoguePartners]), et non le premier.

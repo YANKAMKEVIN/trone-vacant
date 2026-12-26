@@ -19,6 +19,9 @@
       "groupe": "ramata"
     },
     {
+      "cinematique": true
+    },
+    {
       "aller": "perdu",
       "si": "!issue.ramata=victoire"
     },

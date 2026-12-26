@@ -24,7 +24,18 @@
           -2.8
         ],
         "fov_deg": 40
-      }
+      },
+      "figurants": [
+        {
+          "corps": "leopard_brumes",
+          "depuis_heros": true,
+          "position": [
+            -0.4,
+            -4.6
+          ],
+          "orientation_deg": 180
+        }
+      ]
     },
     {
       "dit": "kame",
@@ -69,7 +80,18 @@
           -2.8
         ],
         "fov_deg": 40
-      }
+      },
+      "figurants": [
+        {
+          "corps": "leopard_brumes",
+          "depuis_heros": true,
+          "position": [
+            -1.1,
+            -6.4
+          ],
+          "orientation_deg": 55
+        }
+      ]
     },
     {
       "attendre": 1.0

@@ -33,7 +33,8 @@
     {
       "dit": "sekou",
       "texte": "Parce qu'un jour, quelqu'un arrive dans la nuit et a besoin d'un feu. Ce soir, c'est toi.",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "plan": "rapproche"
     },
     {
       "evenement": "foyer"
