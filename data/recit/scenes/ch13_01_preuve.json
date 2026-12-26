@@ -7,24 +7,42 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "mbanda_fille"
+    },
+    {
       "dit": "fille_sage_femme",
-      "texte": "Ma mère a écrit avant de mourir. Elle disait que la vérité devait attendre que les enfants de l'Aube soient grands."
+      "texte": "Ma mère a écrit avant de mourir. Elle disait que la vérité devait attendre que les enfants de l'Aube soient grands.",
+      "plan": "insert",
+      "objet": "fille"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "mbanda_lit"
     },
     {
       "dit": "sika",
-      "texte": "(Elle déplie la feuille et lit.) « L'enfant de la première épouse est venu avant son terme. Je l'ai tenu dans mes mains : c'était bien le fils du roi. »"
+      "texte": "(Elle déplie la feuille et lit.) « L'enfant de la première épouse est venu avant son terme. Je l'ai tenu dans mes mains : c'était bien le fils du roi. »",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "kame",
-      "texte": "Essomba est le fils de notre père. Personne n'a menti sur ça."
+      "texte": "Essomba est le fils de notre père. Personne n'a menti sur ça.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "Alors le roi ne l'a pas écarté pour son sang. Il l'a écarté pour autre chose."
+      "texte": "Alors le roi ne l'a pas écarté pour son sang. Il l'a écarté pour autre chose.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "fille_sage_femme",
-      "texte": "La porte du fleuve. Ma mère y passait pour les accouchements de nuit. Le troisième pilier ne ferme plus depuis vingt ans."
+      "texte": "La porte du fleuve. Ma mère y passait pour les accouchements de nuit. Le troisième pilier ne ferme plus depuis vingt ans.",
+      "plan": "insert",
+      "objet": "fille"
     },
     {
       "pose": {
@@ -47,12 +65,24 @@
       "duree": 2.5
     },
     {
+      "evenement": "jeu_scene",
+      "id": "camp_braises"
+    },
+    {
       "dit": "kame",
-      "texte": "(Il tend la main au-dessus des braises.) Demain on entre chez nous comme des voleurs."
+      "texte": "(Il tend la main au-dessus des braises.) Demain on entre chez nous comme des voleurs.",
+      "plan": "insert",
+      "objet": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "camp_fil"
     },
     {
       "dit": "sika",
-      "texte": "(Elle noue un fil entre leurs deux poignets, comme les jeux d'enfants.) Alors on y entre liés. Ce qui brûle l'un brûle l'autre."
+      "texte": "(Elle noue un fil entre leurs deux poignets, comme les jeux d'enfants.) Alors on y entre liés. Ce qui brûle l'un brûle l'autre.",
+      "plan": "insert",
+      "objet": "mains"
     },
     {
       "pose": {

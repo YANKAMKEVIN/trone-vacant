@@ -7,8 +7,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "scellee_cle"
+    },
+    {
       "dit": "sika",
-      "texte": "(Les deux moitiés de la clé s'emboîtent dans la porte. Les glyphes s'allument l'un après l'autre, turquoise et or, jusqu'au plafond.)"
+      "texte": "(Les deux moitiés de la clé s'emboîtent dans la porte. Les glyphes s'allument l'un après l'autre, turquoise et or, jusqu'au plafond.)",
+      "plan": "insert",
+      "objet": "salle"
     },
     {
       "evenement": "son",
@@ -16,35 +22,63 @@
     },
     {
       "dit": "awa",
-      "texte": "Tout le palais vient de se réveiller. Il faudra faire vite."
+      "texte": "Tout le palais vient de se réveiller. Il faudra faire vite.",
+      "plan": "insert",
+      "objet": "awa"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "scellee_table"
     },
     {
       "dit": "kame",
-      "texte": "(Sur la table de pierre, un rouleau scellé à son nom et au nom d'Alma.) Le testament."
+      "texte": "(Sur la table de pierre, un rouleau scellé à son nom et au nom d'Alma.) Le testament.",
+      "plan": "insert",
+      "objet": "table"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "scellee_lit"
     },
     {
       "dit": "sika",
-      "texte": "(Elle lit.) « J'ai choisi Kamé, non parce qu'il est le plus fort, mais parce qu'enfant il partageait tout avec sa sœur. Un roi qui partage est suivi. Un roi qui prend est craint. »"
+      "texte": "(Elle lit.) « J'ai choisi Kamé, non parce qu'il est le plus fort, mais parce qu'enfant il partageait tout avec sa sœur. Un roi qui partage est suivi. Un roi qui prend est craint. »",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "sika",
-      "texte": "« Kamé portera la couronne, Alma portera la Source. Ensemble, ou pas du tout. »"
+      "texte": "« Kamé portera la couronne, Alma portera la Source. Ensemble, ou pas du tout. »",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "kame",
-      "texte": "« Essomba est mon fils. La sage-femme me l'a juré. Je regrette ma froideur. Je garde mon choix, parce qu'il gouverne par la peur. »"
+      "texte": "« Essomba est mon fils. La sage-femme me l'a juré. Je regrette ma froideur. Je garde mon choix, parce qu'il gouverne par la peur. »",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "(Une seconde lettre, jamais envoyée, adressée à Essomba.) « Je voulais te dire… Tu étais… » Il ne l'a jamais finie."
+      "texte": "(Une seconde lettre, jamais envoyée, adressée à Essomba.) « Je voulais te dire… Tu étais… » Il ne l'a jamais finie.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "kame",
-      "texte": "On la lui portera."
+      "texte": "On la lui portera.",
+      "plan": "insert",
+      "objet": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "scellee_arme"
     },
     {
       "dit": "kame",
-      "texte": "(Il prend l'arme du roi, posée sous le testament ; un souffle chaud lui remonte le bras.)"
+      "texte": "(Il prend l'arme du roi, posée sous le testament ; un souffle chaud lui remonte le bras.)",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "pose": {
@@ -69,7 +103,9 @@
     },
     {
       "dit": "awa",
-      "texte": "(Des tambours, partout dans le palais.) L'alarme. Par la salle du trône : c'est le seul chemin qui ne passe pas par les casernes."
+      "texte": "(Des tambours, partout dans le palais.) L'alarme. Par la salle du trône : c'est le seul chemin qui ne passe pas par les casernes.",
+      "plan": "insert",
+      "objet": "awa"
     },
     {
       "cinematique": false

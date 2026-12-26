@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couloir_jarre"
+    },
+    {
       "dit": "kame",
-      "texte": "(Il regarde la jarre où il se cachait.) Elle m'arrive au genou."
+      "texte": "(Il regarde la jarre où il se cachait.) Elle m'arrive au genou.",
+      "plan": "insert",
+      "objet": "jarre"
     },
     {
       "dit": "awa",
-      "texte": "L'alcôve, à gauche, à mi-couloir. Une servante y tient debout. Deux, en se serrant. Et le Voile pour le reste."
+      "texte": "L'alcôve, à gauche, à mi-couloir. Une servante y tient debout. Deux, en se serrant. Et le Voile pour le reste.",
+      "plan": "insert",
+      "objet": "awa"
     },
     {
       "objectif": "Passer le couloir des servantes"

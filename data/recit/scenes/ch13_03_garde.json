@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couloir_garde"
+    },
+    {
       "dit": "garde_lance",
-      "texte": "(Il sort d'une porte basse, une lampe à la main.) Qui va là ?"
+      "texte": "(Il sort d'une porte basse, une lampe à la main.) Qui va là ?",
+      "plan": "insert",
+      "objet": "garde"
     },
     {
       "dit": "kame",
-      "texte": "Trop tard pour se cacher. Alma !"
+      "texte": "Trop tard pour se cacher. Alma !",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "cinematique": false
@@ -25,8 +33,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couloir_souffle"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle souffle.) Ton orage sur mon Rempart. Ils se sont brûlé les mains rien qu'à nous frapper."
+      "texte": "(Elle souffle.) Ton orage sur mon Rempart. Ils se sont brûlé les mains rien qu'à nous frapper.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "pose": {
@@ -40,7 +54,9 @@
     },
     {
       "dit": "awa",
-      "texte": "La chambre du roi est au bout. Personne ne l'a ouverte depuis sept ans."
+      "texte": "La chambre du roi est au bout. Personne ne l'a ouverte depuis sept ans.",
+      "plan": "insert",
+      "objet": "awa"
     },
     {
       "objectif": "Ouvrir la chambre scellée"

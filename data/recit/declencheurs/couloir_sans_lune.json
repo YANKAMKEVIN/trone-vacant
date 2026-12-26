@@ -35,5 +35,17 @@
       "verbe": "OUVRIR"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "garde_lampe",
+      "personnage": "garde_lance",
+      "corps": "lancier_casque",
+      "position": [
+        1.6,
+        -10.6
+      ],
+      "orientation_deg": -141.0,
+      "pendant": "ch13_03_garde"
+    }
+  ]
 }
