@@ -105,6 +105,12 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 				problems.append("plan insert sans « objet » ni « cadrage »")
 			if step.has("hors_champ") and not step.hors_champ is bool:
 				problems.append("hors_champ attend vrai ou faux")
+			if step.has("au_sol") and not characters.has(str(step.au_sol)):
+				problems.append("au_sol : personnage inconnu « %s »" % step.au_sol)
+			if not step.get("ecarter", {}) is Dictionary:
+				problems.append("ecarter attend {personnage: mètres}")
+			if not step.get("figurants", []) is Array:
+				problems.append("figurants attend une liste")
 		"choix":
 			var options: Variant = step["choix"]
 			if not options is Array or (options as Array).size() < MIN_CHOICES \

@@ -11,12 +11,13 @@ extends RefCounted
 ## - le même locuteur continue : on se rapproche de lui, en glissant ;
 ## - humeur forte (colère, tristesse, peur, surprise, solennel) : gros plan ;
 ## - après [code]max_serres[/code] plans serrés de suite, un plan large pour respirer ;
-## - une réplique peut imposer son plan (« plan » de l'étape).
+## - une réplique ou un choix peut imposer son plan (« plan » de l'étape) ; « plongee » filme de
+##   haut qui est à terre.
 ## Choix : contrechamp sur le héros qui décide (par-dessus l'épaule de son interlocuteur).
 
 const PATH: String = "res://data/recit/mise_en_scene.json"
-const KINDS: Array[String] = ["large", "epaule", "rapproche", "gros_plan"]
-const TIGHT: Array[String] = ["rapproche", "gros_plan"]
+const KINDS: Array[String] = ["large", "epaule", "rapproche", "gros_plan", "plongee"]
+const TIGHT: Array[String] = ["rapproche", "gros_plan", "plongee"]
 ## Plan d'insert : gros plan sur un objet du lieu (réplique avec « objet »), voix hors champ.
 const INSERT: String = "insert"
 const NEUTRAL: String = "neutre"
@@ -113,8 +114,10 @@ func next_line(speaker: String, mood: String, partner: bool, forced: String = ""
 
 
 ## Plan d'un choix : contrechamp sur le héros [param hero], par-dessus l'épaule de l'autre.
-func choice(hero: String, partner: bool) -> Dictionary:
-	return next_line(hero, NEUTRAL, partner, "epaule" if partner else "rapproche")
+func choice(hero: String, partner: bool, forced: String = "") -> Dictionary:
+	if forced.is_empty():
+		forced = "epaule" if partner else "rapproche"
+	return next_line(hero, NEUTRAL, partner, forced)
 
 
 func _pick(speaker: String, mood: String, partner: bool, forced: String) -> String:

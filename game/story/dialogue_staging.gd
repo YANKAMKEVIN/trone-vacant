@@ -36,6 +36,7 @@ var _glide_t: float = 0.0
 var _leaving: bool = false
 var _time: float = 0.0
 var _last_other: Dictionary = {}
+var _business: DialogueBusiness = DialogueBusiness.new()
 var _partners: DialoguePartners = DialoguePartners.new(_last_other)
 var _talk_until: Dictionary = {}
 var _moods: Dictionary = {}
@@ -59,6 +60,7 @@ static func attach(target: StoryDirector) -> DialogueStaging:
 
 func _on_started(_scene_id: String) -> void:
 	cut = DialogueCut.new(settings)
+	_business.clear()
 	bodies.clear()
 	_last_other.clear()
 	_talk_until.clear()
@@ -82,6 +84,7 @@ func show_opening(framing: Dictionary) -> void:
 func _on_line(step: Dictionary) -> void:
 	if cut == null or place == null or place.player == null:
 		return
+	_business.apply(place, director.cast, step)
 	var choosing := StoryScene.kind_of(step) == "choix"
 	var hero := place.player.hero
 	var speaker := hero if choosing else str(step.get("dit", ""))
@@ -102,7 +105,7 @@ func _on_line(step: Dictionary) -> void:
 	if who.is_empty():
 		_to_follow()
 		return
-	var move := cut.choice(who, not partner.is_empty()) if choosing and not step.has("cadrage") else \
+	var move := cut.choice(who, not partner.is_empty(), str(step.get("plan", ""))) if choosing and not step.has("cadrage") else \
 		cut.next_line(who, mood, not partner.is_empty(),
 			DialogueCut.INSERT if choosing else str(step.get("plan", "")))
 	if bool(step.get("se_tourne", false)) and not partner.is_empty():
@@ -117,6 +120,9 @@ func _on_line(step: Dictionary) -> void:
 ## Postures : celui qui parle prend l'humeur et regarde son interlocuteur, qui le regarde.
 func _act(who: String, partner: String, mood: String, kind: String, step: Dictionary,
 		speaking: bool) -> void:
+	if _business.is_down(who):
+		_set_voice(FaceLife.of(_body(who).get("frame")) if speaking else null)
+		return
 	var posture := DialogueCut.posture_for(mood, kind, settings)
 	if speaking:
 		_moods[who] = mood
@@ -162,7 +168,9 @@ func _film(who: String, partner: String, move: Dictionary, step: Dictionary) -> 
 	var other := _face(partner) if not partner.is_empty() else DialogueFrame.ahead_of(face, _yaw_of(who))
 	var kind := str(move.plan)
 	var side := DialogueFrame.side_of(face, other, _current_eye())
-	var pose := DialogueLens.insert_pose(place, settings, step, face) if kind == DialogueCut.INSERT else {}
+	# Un « cadrage » écrit vaut pour n'importe quel plan (plongée, choix).
+	var written := kind == DialogueCut.INSERT or step.has("cadrage")
+	var pose := DialogueLens.insert_pose(place, settings, step, face) if written else {}
 	if pose.is_empty():
 		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
 		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))
@@ -213,6 +221,7 @@ func _ray(from: Vector3, to: Vector3) -> Dictionary:
 
 func _on_finished(_scene_id: String) -> void:
 	cut = null
+	_business.clear()
 	_set_voice(null)
 	for id: String in bodies:
 		var frame: Variant = (bodies[id] as Dictionary).get("frame")

@@ -14,7 +14,7 @@ static func find(place: Place, cast: StoryCast, id: String) -> Dictionary:
 	if place.followers != null:
 		for f: Dictionary in place.followers.followers:
 			var shown := (f.body as Node3D).is_visible_in_tree()
-			if shown and id in [str(f.id), str(f.figure), _story_id(f)]:
+			if shown and id in [str(f.id), str(f.figure), story_id(f)]:
 				var model: CharacterModel = f.model
 				return {"frame": model, "skeleton": model.skeleton, "model": null, "body": null}
 	if cast != null:
@@ -38,7 +38,7 @@ static func visible_ids(place: Place, cast: StoryCast) -> Array[String]:
 	if place.followers != null:
 		for f: Dictionary in place.followers.followers:
 			if (f.body as Node3D).is_visible_in_tree():
-				ids.append(_story_id(f))
+				ids.append(story_id(f))
 	if cast != null:
 		for m: Dictionary in cast.members:
 			if (m.body as Node3D).is_visible_in_tree() and not ids.has(str(m.get("who", ""))):
@@ -47,7 +47,7 @@ static func visible_ids(place: Place, cast: StoryCast) -> Array[String]:
 
 
 ## Identité narrative explicite d'un profil d'équipe ; aucun rapprochement par nom traduit.
-static func _story_id(follower: Dictionary) -> String:
+static func story_id(follower: Dictionary) -> String:
 	var profile: Dictionary = BattleCatalog.shared().fighters.get(str(follower.id), {})
 	return str(profile.get("personnage_recit", follower.id))
 
