@@ -119,8 +119,15 @@ tout (assets 294 Mo). Coût sur le S21 à mesurer avec le lot (gros plan de dial
   `meches` sur elle seule, budget à part.
 - Planche : `godot --path . -s tools/capture/planche_gros_plan.gd -- kame_adulte tidiane alma_adulte sekou`.
 
+## Kamé enfant : coque crépue (`boucles.py`, 26 décembre)
+
+Les grosses boucles sculptées dans le corps (pâte à modeler, reflets roses et blanchis) sont retirées.
+Une coque fermée à petites touffes, sombre et mate, prend leur place (nœud « Coiffure »), calculée sans
+génération. Lisière, relief et peinture autour de l'oreille : `data/personnages/boucles.json` [D].
+L'outil part toujours du GLB et du masque d'avant (`--source`, `--masque`). Test : `test_boucles.py`.
+
 ## Reste à faire
 
-- Kamé enfant et Alma enfant (pas de coiffure à part) et les personnages secondaires : même outil
+- Alma enfant (pas de coiffure à part) et les personnages secondaires : même outil
   après `coiffure_a_part.py` s'ils passent en gros plan.
 - Tidiane : la houppe du sommet suit encore la forme Meshy.

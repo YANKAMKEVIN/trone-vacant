@@ -1,0 +1,75 @@
+{
+ "_doc": "Cheveux courts crépus refaits en coque (tools/assets/coiffure/boucles.py, docs/tech/coiffure.md), pour les corps d'un seul tenant. centre, bas_y, portee_m : la tête ; finesse : sphère géodésique ; passes : lissage du volume ; lisiere : ligne des cheveux (longitude depuis la face, élévation, en degrés), fondu_deg : largeur du bord ; touffe_m, relief_m, epaisseur_m : petites touffes ; duvet : jusqu'où la peinture sombre descend sous la lisière (longitude, degrés) ; oreille : au-dessus de cette ligne, les anciennes boucles ternes sont peintes aussi, sauf l'oreille (plus loin du centre que pavillon_m) ; retire, rentre_m : anciennes boucles ôtées ou rentrées. Valeurs [D] du 26 décembre.",
+ "tetes": {
+  "kame": {
+   "centre": [
+    0,
+    1.22,
+    -0.02
+   ],
+   "bas_y": 1.12,
+   "portee_m": 0.2,
+   "finesse": 30,
+   "passes": 14,
+   "touffe_m": 0.0105,
+   "relief_m": 0.0075,
+   "epaisseur_m": 0.0005,
+   "graine": 5,
+   "duvet": [
+    [0, -10],
+    [58, -10],
+    [66, -9],
+    [80, -12],
+    [87, -3],
+    [106, -3],
+    [112, -14],
+    [130, -10],
+    [140, -4],
+    [180, -4]
+   ],
+   "oreille": [
+    [60, 8],
+    [66, -3],
+    [74, -8],
+    [84, -5],
+    [90, 0],
+    [98, 0],
+    [102, -4],
+    [106, -18],
+    [118, -24],
+    [135, -24]
+   ],
+   "pavillon_m": 0.0885,
+   "pavillon_deg": [1, 6],
+   "retire": 0.0,
+   "rentre_m": 0.012,
+   "couleur": "1d1512",
+   "peinture": "181615",
+   "reflet": "4a382d",
+   "tuiles": 14,
+   "fondu_deg": 7,
+   "lisiere": [
+    [0, 41],
+    [28, 40],
+    [44, 37],
+    [56, 30],
+    [64, 22],
+    [72, 12],
+    [80, 5],
+    [87, 1],
+    [95, 3],
+    [103, 10],
+    [108, 4],
+    [114, -6],
+    [122, -14],
+    [130, -23],
+    [140, -31],
+    [180, -34]
+   ],
+   "onde": 0.35,
+   "grain": 2.2,
+   "fondu_duvet_deg": 9,
+   "clair_max": 0.8
+  }
+ }
+}

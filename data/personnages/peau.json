@@ -121,7 +121,7 @@
     "jeune_ekok": {"masque": "res://assets/personnages/modou/modou_peau.png", "mesuree": "894d2f", "correction": 0.6, "cible": "acajou"},
     "ancien_ekok": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "cacao", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
     "guerisseuse": {"masque": "res://assets/personnages/coumba/coumba_peau.png", "mesuree": "4a2e25", "correction": 0.9, "cible": "acajou"},
-    "yande": {"masque": "res://assets/personnages/ramata/ramata_peau.png", "mesuree": "56382a", "correction": 0.9, "cible": "acajou", "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"},
+    "yande": {"masque": "res://assets/personnages/ramata/ramata_peau.png", "mesuree": "64402d", "correction": 0.9, "cible": "acajou", "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"},
     "kassoum": {"masque": "res://assets/personnages/frere_tamo/frere_tamo_peau.png", "mesuree": "35221c", "correction": 0.9, "cible": "ebene"},
     "ma_ekobo": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "acajou", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
     "forgeron": {"masque": "res://assets/personnages/koffi/koffi_peau.png", "mesuree": "8d5237", "correction": 0.6, "cible": "ebene"},
@@ -138,7 +138,7 @@
     "akwa": {"masque": "res://assets/personnages/ela/ela_peau.png", "mesuree": "49322a", "correction": 0.9, "cible": "acajou", "masque_visage": "res://assets/personnages/ela/ela_visage_peau.png"},
     "ndjock": {"masque": "res://assets/personnages/frere_tamo/frere_tamo_peau.png", "mesuree": "35221c", "correction": 0.9, "cible": "ebene"},
     "eyenga": {"masque": "res://assets/personnages/seydou/seydou_peau.png", "mesuree": "925235", "correction": 0.6, "cible": "ebene"},
-    "ngambi": {"masque": "res://assets/personnages/ramata/ramata_peau.png", "mesuree": "56382a", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"},
+    "ngambi": {"masque": "res://assets/personnages/ramata/ramata_peau.png", "mesuree": "64402d", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"},
     "tamo": {"masque": "res://assets/personnages/modou/modou_peau.png", "mesuree": "894d2f", "correction": 0.6, "cible": "cacao"},
     "mvondo": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "ebene", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
     "bilong": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
@@ -154,7 +154,7 @@
     "passeur_lacs": {"masque": "res://assets/personnages/sekou/sekou_peau.png", "mesuree": "7d5242", "correction": 0.6, "cible": "ebene", "masque_visage": "res://assets/personnages/sekou/sekou_visage_peau.png", "masque_buste": "res://assets/personnages/sekou/sekou_buste_peau.png"},
     "vieille_remedes": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
     "bintou": {"masque": "res://assets/personnages/fatou/fatou_peau.png", "mesuree": "905532", "correction": 0.6, "cible": "ebene"},
-    "ngando": {"masque": "res://assets/personnages/koffi/koffi_peau.png", "mesuree": "8d5237", "correction": 0.6, "cible": "ebene"},
+    "ngando": {"masque": "res://assets/personnages/variantes/ngando_peau.png", "mesuree": "8d5237", "correction": 0.6, "cible": "ebene"},
     "nene": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "cacao", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
     "veilleuse": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "ebene", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
     "mere_aya": {"masque": "res://assets/personnages/ahou/ahou_peau.png", "mesuree": "573b32", "correction": 0.9, "cible": "cacao", "masque_visage": "res://assets/personnages/ahou/ahou_visage_peau.png"},
@@ -225,7 +225,7 @@
     },
     "boue": {
       "masque": "res://assets/personnages/boue/boue_peau.png",
-      "mesuree": "47302a",
+      "mesuree": "70442f",
       "correction": 0.9,
       "cible": "cacao",
       "masque_visage": "res://assets/personnages/boue/boue_visage_peau.png"
@@ -396,7 +396,7 @@
     },
     "ramata": {
       "masque": "res://assets/personnages/ramata/ramata_peau.png",
-      "mesuree": "56382a",
+      "mesuree": "64402d",
       "correction": 0.9,
       "cible": "acajou",
       "masque_visage": "res://assets/personnages/ramata/ramata_visage_peau.png"
@@ -445,7 +445,7 @@
     },
     "tidiane_adulte": {
       "masque": "res://assets/personnages/tidiane_adulte/tidiane_adulte_peau.png",
-      "mesuree": "422e27",
+      "mesuree": "6a4430",
       "correction": 0.9,
       "cible": "cacao",
       "masque_visage": "res://assets/personnages/tidiane_adulte/tidiane_adulte_visage_peau.png"

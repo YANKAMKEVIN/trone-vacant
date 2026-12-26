@@ -151,3 +151,32 @@ même outil unit la peau des bras et garde le cuir du tablier sous le seuil de l
 repeinture de trois vues de la tête, comme les visages du lot A14). Relancer :
 `python3 tools/assets/greffe_tete.py tchakounte --sources DOSSIER` avec les deux GLB de `250c4731`.
 Contrôle : `tools/assets/test_greffe_tete.py`.
+
+### Personnages nommés repris (`reprise_personnage.py`, `data/personnages/reprises.json`)
+
+La repeinture des humains TRELLIS n'avait pris que sur une moitié du visage : éclats noirs sur
+l'autre, joue orange, crâne à facettes. L'outil, sans génération, part du GLB d'avant (`--source`) :
+
+- la bonne moitié est reportée en miroir et les grandes taches sont ramenées au ton de la peau
+  (mesuré hors sourcils, yeux et bouche) ; cou, tempes et bras prennent ce ton ;
+- cheveux ras : coque lissée sur la même carte UV, comptée dans le budget du visage, de couleur neutre et
+  hors du masque (le velours des chevelures y fait un halo blond, un brun saturé brille comme du cuir) ;
+- tenue : les fils sombres du bord des morceaux d'atlas sont effacés, l'étoffe est reteinte par zone 3D
+  avec ses plis (mesurés morceau par morceau).
+
+Ramata : queue en « corne » retirée, tresses collées et chignon (`tools/assets/coiffure/ras.py`), côtés
+rasés, oreille peinte ramenée sur l'oreille modelée, peau plus foncée ; tunique, sangle et épaulière gardées telles quelles (option `garde`). Yandé et
+Ngambi portent son corps : la peau de leurs textures (`variantes/`) est réécrite au même ton.
+Boué : tunique brique et galon sombre à chevrons, d'après son portrait.
+Tidiane adulte : ses cheveux étaient sculptés d'un bloc, sans crâne dessous. Seul son visage est gardé ; le
+crâne et les oreilles viennent de Boué, tournés, mis à l'échelle et raccordés (`coiffure/torsades.py`, options
+`crane` et `torsades`). Torsades noires et courtes, tempes en dégradé, yeux bruns repeints, plastron de cuir à sangles et rivets.
+`modele_visage.py` (options `modele`, `oeil`, `lisses`, `sellerie`) peint les creux et arêtes du visage d'après le
+relief du maillage. Cheveux ras de Boué en dégradé (`ras`, `couvre`, `fondu_haut_deg`) : la peau s'y devine.
+Tests :
+`tools/assets/test_reprise_personnage.py`.
+
+**Ngando** porte le corps de Koffi avec sa propre texture : `reprise_tenue.py`
+(`data/personnages/reprises_tenue.json`) ne change que `variantes/ngando.jpg` et lui donne son masque,
+`variantes/ngando_peau.png` : yeux d'adulte, boucles sombres et mates, cou au ton du visage. **À trancher** : sa
+figure 2D est un forgeron chauve à barbe grise en tablier ; ce corps-là n'existe pas en 3D.
