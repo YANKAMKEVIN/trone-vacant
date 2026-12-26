@@ -26,7 +26,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Gorge / premier Soin** (reprise après Codex, 26/12) : huit prises jouent la cueillette avec un vrai panier, l’alerte de Tano, le dernier chien, Ndèye qui s’interpose et tombe, les mains de Sika sur la plaie avec une lueur turquoise / or fine, le redressement, la fuite dans les fougères, les deux retours et le panier porté par Tano. Répliques, choix, combats, +3 / 0 et déblocage inchangés ; 2D et ancien lieu intacts. **8 tests / 256 assertions** dédiés ; suite locale **3 138 / 3 140** sous charge de capture, les deux écarts relancés verts (**80 tests / 3 520 assertions**) ; chapitre 3 rejoué en 3D et 2D. Deux films natifs muets par le vrai récit, combats compris : **5 587 et 5 543 images** (233 s / 231 s), relus. Reste approximatif : pose couchée en croix, pas de plaie dessinée, chien sans morsure tenue, notification du Soin tardive. [Preuves et limites](tech/qa-campagne-3d.md#gorge--le-premier-soin-se-joue-dans-les-corps). **18/20 non validé.**
 
-Suite : retrait blessé d’Owona / approche d’Aya et contraste des glyphes de jour, puis film continu du chapitre 3 et chapitre 4. Aucun âge de Mariam inventé.
+**Autel / après le duel** (26/12) : Owona recule courbé, une main au flanc, et garde cette posture pendant les répliques ; Mère Aya marche réellement depuis la porte et s’arrête à trois mètres de lui avant son portrait ; chaque glyphe de la Vision repose sur un sillon sombre qui le rend lisible en plein jour, sans lumière ajoutée. Choix, duels, +4 / 0 et déblocage inchangés. **6 nouveaux tests**, 21 tests de l’autel et 135 tests voisins verts ; chapitre 3 rejoué en 3D et 2D. Deux films natifs muets de jour par le vrai récit : **4 163 et 3 695 images**. Restent : soldats absents, recul sans animation dédiée, disparition sèche des personnages en fin de scène. [Preuves et limites](tech/qa-campagne-3d.md#autel--owona-recule-blessé-aya-vient-de-la-porte-glyphes-lisibles-de-jour). **18/20 non validé.**
+
+Suite : film continu du chapitre 3 depuis la sauvegarde réelle du chapitre 2, puis chapitre 4. Aucun âge de Mariam inventé.
 
 ## Dernière passe vérifiée — 25/12
 

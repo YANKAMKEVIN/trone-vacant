@@ -980,3 +980,87 @@ et [repères](../qa/captures/campagne-2026-12-24/gorge-soin-controle.json).
 - La notification « Nouvelle voie : SOIN » n’apparaît à l’écran qu’au retour à la main, après
   le second combat, et non au moment du Soin : à examiner dans le film continu.
 - Pas de son jugé, pas de validation téléphone. **18/20 non validé.**
+
+## Autel — Owona recule blessé, Aya vient de la porte, glyphes lisibles de jour
+
+Trois défauts encore ouverts après les lots de l’autel, constatés sur un film témoin du
+récit avant correction ([Owona neutre](../qa/captures/campagne-2026-12-24/autel-retrait-avant.jpg)
+pendant « Il recule, la main sur le flanc », et Mère Aya qui répond depuis la porte, à 32 m
+du duel) :
+
+1. **Owona blessé.** Une prise par branche (`autel_retrait_montree`, `autel_retrait_cachee`)
+   suit le duel d’origine. Owona sursaute, recule d’un peu plus d’un mètre à l’opposé de
+   Sika, le buste plié du côté touché, une main posée sur le flanc (contact mesuré sur son
+   propre buste), genoux fléchis, pieds au sol. Aucune chute. La posture n’est pas rendue à
+   la fin de la prise : il la garde pendant ses deux répliques et celle d’Aya, puis regarde
+   Sika. La main change de côté selon la branche pour rester visible de la caméra.
+2. **Mère Aya.** Son corps part de sa vraie place à la porte. Elle marche dans la cour
+   pendant la cachette puis pendant la sortie de Sika ou le contournement d’Owona, et
+   attend au bord de la cour pendant le duel. Après le duel, un plan large la montre
+   finir son trajet entre les novices et la grande borne, puis s’arrêter face à Owona, à
+   3,2 m (Sika montrée) ou 3,4 m (Sika cachée, côté ouest de l’autel). Son portrait
+   n’arrive qu’ensuite, à cette place. Jamais plus de 3 m/s, aucun saut de position.
+3. **Glyphes de jour.** L’or pâle se perdait sur la stèle claire en plein soleil. Chaque
+   trait repose maintenant sur un sillon sombre à peine plus large (2,1 fois le trait, 55 %
+   d’opacité), révélé avec lui ; turquoise `38e6dc` et or `e9bd67` inchangés, traits de 13
+   et 11 mm. Aucune lumière, aucune émission relevée, aucun écran blanc : le contraste
+   vient du fond local. Le sillon disparaît de lui-même sur la pierre sombre du soir.
+
+Répliques, choix, groupes `owona_montree` / `owona`, +4 pour Ndèye ou 0, déblocage de la
+Vision et étapes inchangés. Les prises de la cachette et des deux sorties ne changent que
+par l’ajout d’Aya en marche. Mouvements réduits, toucher pour passer et reprise donnent
+les tableaux finaux. La 2D et l’ancienne cour ignorent ces prises. Aucun nouvel asset.
+
+**Tests** : `tests/integration/test_altar_aftermath.gd`, cinq tests / 4 264 assertions :
+ordre duel → retrait de la bonne branche → trois répliques d’origine, un seul retrait,
++4 / 0 ; recul court sans décor ni retour vers Sika, main à moins de 5 cm de sa cible
+entre hanche et poitrine et hors du corps, tête abaissée d’au moins 6 cm, posture tenue
+après la prise ; Aya suivie tous les dixièmes de seconde depuis la porte à travers les
+trois prises (aucun saut, décor, novices, Owona et Sika à plus de 90 cm), vue en marche
+par la caméra plus d’une seconde sans décor devant elle, arrêt entre 2,5 et 4 m face à
+Owona, rien entre eux ; sauvegarde relue dans un lieu neuf, deux fois, sans prise en
+double, bonus ni duel rejoué ; mouvements réduits, fin de scène qui libère tout le monde,
+ancienne cour inchangée. Un sixième test dans `test_altar_vision_glyphs.gd` vérifie le
+sillon (un par trait, sous le trait, contraste de luminance supérieur à 4,5, couleurs et
+énergie d’origine, aucune lumière, révélé avec le trait).
+Avec les deux autres fichiers de l’autel : **3 scripts / 21 tests / 6 905 assertions**.
+Suites voisines (Gorge, prises, reprises, plans, inserts) : **20 scripts / 135 tests /
+5 274 assertions**. Chapitre 3 rejoué en entier par les bots, **3D et 2D réussis**.
+Tailles, données, traductions (aucun texte nouveau) et budget vérifiés.
+
+**Films natifs muets par le vrai récit**, de la cachette au retour à la main, duel compris,
+de jour : Sika montrée **4 163 images / 173,458 s**, Sika cachée **3 695 images /
+153,958 s**, 24 images/s, une seule piste vidéo, Dummy, fenêtre minimisée dès la création,
+profil QA isolé, aucune erreur au journal. Scène finie dans les deux cas ; Allégeance de
+Ndèye **4** puis **0**, Vision débloquée, bon duel gagné sans défaite de l’IA, étape
+`mensonge`. Duels joués par l’IA du banc à vitesse 4, non jugés. Films et journaux dans
+`build/qa-campagne/reprise-ch3/autel-final/`. Relecture : planches à 1,5 image/s des
+séquences après duel et de la Vision, arrêts sur les contacts, comparaison avec le film
+témoin.
+[Recul, Sika montrée](../qa/captures/campagne-2026-12-24/autel-retrait-montree-recul.jpg),
+[Aya arrive](../qa/captures/campagne-2026-12-24/autel-retrait-montree-aya.jpg),
+[portrait d’Owona courbé](../qa/captures/campagne-2026-12-24/autel-retrait-montree-portrait.jpg),
+[portrait d’Aya à sa nouvelle place](../qa/captures/campagne-2026-12-24/autel-retrait-aya-portrait.jpg),
+[regard vers Sika](../qa/captures/campagne-2026-12-24/autel-retrait-montree-regard.jpg),
+[recul, Sika cachée](../qa/captures/campagne-2026-12-24/autel-retrait-cachee-recul.jpg),
+[Aya contourne l’autel](../qa/captures/campagne-2026-12-24/autel-retrait-cachee-aya.jpg),
+[glyphes de jour dans le récit](../qa/captures/campagne-2026-12-24/autel-glyphes-jour-recit.jpg),
+[avant / après de jour](../qa/captures/campagne-2026-12-24/autel-glyphes-jour-avant-apres.jpg),
+[jour haut, jour bas, soir, nuit](../qa/captures/campagne-2026-12-24/autel-glyphes-moments-niveaux.jpg)
+et [repères](../qa/captures/campagne-2026-12-24/autel-retrait-controle.json).
+
+**Ce qui reste approximatif** :
+
+- « Ses hommes se regroupent derrière lui » n’est pas joué : aucun soldat n’a de corps
+  dans cette scène.
+- Le recul utilise le clip de marche ralenti, joué à reculons, et non une animation de
+  recul dédiée ; aucune marque de blessure sur le vêtement.
+- Sika montrée, la grande borne blanche occupe le quart droit du plan large d’Aya.
+  Sika cachée, Owona est vu de dos pendant l’arrivée d’Aya et Sika reste masquée.
+- Le trajet d’Aya avant le duel se déroule hors champ ou en arrière-plan : c’est le
+  dernier tiers, après le duel, qui est cadré.
+- À la fin de la scène, Owona, Aya et les novices disparaissent d’un coup au retour à la
+  main, et « Nouvelle voie : VISION » ne s’affiche qu’à ce moment : comportements
+  antérieurs à ce lot, à examiner dans le film continu.
+- Une reprise ancienne sans tableau place Aya directement au bord de la cour.
+- Pas de son jugé, pas de validation téléphone. **18/20 non validé.**

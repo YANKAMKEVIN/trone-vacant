@@ -1,0 +1,181 @@
+{
+  "lot": "autel : retrait blessé d'Owona, venue d'Aya, glyphes de jour",
+  "cadence": 24,
+  "moment": "jour",
+  "audio": "pilote Dummy, vidéo sans piste audio",
+  "fenetre": "minimisée dès la création",
+  "profil": "QA isolé",
+  "combats": "joués par l'IA du banc à vitesse 4",
+  "branches": {
+    "montree": {
+      "images": 4163,
+      "secondes": 173.458,
+      "scene_finie": true,
+      "defaites_ia_rejouees": 0,
+      "avant": {
+        "allegeance": 0,
+        "cauris": 0
+      },
+      "apres": {
+        "allegeance": 4,
+        "cachee": false,
+        "cauris": 0,
+        "etape": "mensonge",
+        "lieu": "source_region",
+        "montree": true,
+        "owona": false,
+        "owona_montree": true,
+        "vision": true
+      },
+      "reperes": [
+        {
+          "image": 13,
+          "repere": "scène lancée"
+        },
+        {
+          "image": 13,
+          "repere": "autel_cachette"
+        },
+        {
+          "image": 224,
+          "repere": "(L'autel. Un soldat tourne l'angle du dortoir. Il n'y a plus nulle part où aller.)"
+        },
+        {
+          "image": 470,
+          "repere": "autel_vision"
+        },
+        {
+          "image": 570,
+          "repere": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)"
+        },
+        {
+          "image": 660,
+          "repere": "(Au milieu de la cour, les soldats poussent les novices en rang. Ndèye se débat.) Lâchez-moi ! Elle n'est pas là, votre fillette !"
+        },
+        {
+          "image": 743,
+          "repere": "choix affiché"
+        },
+        {
+          "image": 805,
+          "repere": "autel_sika_se_montre"
+        },
+        {
+          "image": 953,
+          "repere": "Laissez-les. C'est moi que vous regardez."
+        },
+        {
+          "image": 1031,
+          "repere": "(Glacé, soudain.) Tiens donc. Elle parle."
+        },
+        {
+          "image": 1109,
+          "repere": "combat début"
+        },
+        {
+          "image": 3663,
+          "repere": "autel_retrait_montree"
+        },
+        {
+          "image": 3663,
+          "repere": "combat fin"
+        },
+        {
+          "image": 3869,
+          "repere": "(Il recule, la main sur le flanc. Ses hommes se regroupent derrière lui.)"
+        },
+        {
+          "image": 3947,
+          "repere": "Vous voyez bien : des novices qui se défendent. Celle que vous cherchez n'est pas ici."
+        },
+        {
+          "image": 4025,
+          "repere": "(Il regarde Sika longtemps.) … Je me suis trompé d'enfant. Pour cette fois."
+        }
+      ]
+    },
+    "cachee": {
+      "images": 3695,
+      "secondes": 153.958,
+      "scene_finie": true,
+      "defaites_ia_rejouees": 0,
+      "avant": {
+        "allegeance": 0,
+        "cauris": 0
+      },
+      "apres": {
+        "allegeance": 0,
+        "cachee": true,
+        "cauris": 0,
+        "etape": "mensonge",
+        "lieu": "source_region",
+        "montree": false,
+        "owona": true,
+        "owona_montree": false,
+        "vision": true
+      },
+      "reperes": [
+        {
+          "image": 13,
+          "repere": "scène lancée"
+        },
+        {
+          "image": 13,
+          "repere": "autel_cachette"
+        },
+        {
+          "image": 224,
+          "repere": "(L'autel. Un soldat tourne l'angle du dortoir. Il n'y a plus nulle part où aller.)"
+        },
+        {
+          "image": 470,
+          "repere": "autel_vision"
+        },
+        {
+          "image": 570,
+          "repere": "(Sous ses yeux, les glyphes de l'autel s'allument, turquoise et or. Personne d'autre ne les voit. Et elle voit les pieds du soldat tourner.)"
+        },
+        {
+          "image": 660,
+          "repere": "(Au milieu de la cour, les soldats poussent les novices en rang. Ndèye se débat.) Lâchez-moi ! Elle n'est pas là, votre fillette !"
+        },
+        {
+          "image": 743,
+          "repere": "choix affiché"
+        },
+        {
+          "image": 805,
+          "repere": "autel_owona_contourne"
+        },
+        {
+          "image": 1035,
+          "repere": "(Il contourne l'autel sans un bruit.) Te voilà."
+        },
+        {
+          "image": 1113,
+          "repere": "combat début"
+        },
+        {
+          "image": 3152,
+          "repere": "autel_retrait_cachee"
+        },
+        {
+          "image": 3152,
+          "repere": "combat fin"
+        },
+        {
+          "image": 3401,
+          "repere": "(Il recule, la main sur le flanc. Ses hommes se regroupent derrière lui.)"
+        },
+        {
+          "image": 3479,
+          "repere": "Vous voyez bien : des novices qui se défendent. Celle que vous cherchez n'est pas ici."
+        },
+        {
+          "image": 3557,
+          "repere": "(Il regarde Sika longtemps.) … Je me suis trompé d'enfant. Pour cette fois."
+        }
+      ]
+    }
+  }
+}
