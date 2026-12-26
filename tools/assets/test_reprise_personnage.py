@@ -18,6 +18,7 @@ from couronne import carte_rayons, geodesique  # noqa: E402
 from couronne import lire as rayons  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from ras import tresses  # noqa: E402
+from raster import interpolate, rasterize  # noqa: E402
 from reprise_personnage import PART_HAUT, centre_uv, encolure, miroir, plis, unir  # noqa: E402
 from retouche_visage import LUMA, ellipse, flou  # noqa: E402
 from texture import hex_rgb  # noqa: E402
@@ -68,6 +69,21 @@ class ReprisesTest(unittest.TestCase):
                 peau = np.asarray(m.resize(image.size))[..., 0] > 250
                 ton = np.median((np.asarray(image, float) / 255)[peau], 0)
                 self.assertLess(np.abs(ton - hex_rgb(r["corps"]["peau"])).max(), 0.06, nom)
+
+    def test_no_pale_skin_left_at_the_armhole(self) -> None:
+        # Liseré blanc de Ramata : l'ancienne chair claire restait entre la tunique et le bras.
+        gltf, blob = read_glb(str(ROOT / "assets/personnages/ramata/ramata.glb"))
+        noeud = gltf["nodes"][hd.body_index(gltf)]
+        corps = lire(gltf, blob, noeud)
+        image = image_de(gltf, blob, gltf["meshes"][noeud["mesh"]]["primitives"][0])[1]
+        h, w = image.shape[:2]
+        ids, bary, _ = rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
+        pos = interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
+        x, y = pos[..., 0], pos[..., 1]
+        bord = (ids >= 0) & (np.abs(x) > 0.13) & (np.abs(x) < 0.2) & (y > 1.28) & (y < 1.38)
+        sature = 1 - image.min(-1) / np.maximum(image.max(-1), 0.03)
+        pale = bord & (image @ LUMA > 0.42) & (sature > 0.3) & (image[..., 1] > 0.6 * image[..., 0])
+        self.assertLess(pale.sum() / bord.sum(), 0.01)
 
     def test_no_sculpted_tail_left(self) -> None:
         # Queue de cheveux de Ramata en « corne » : rien ne dépasse derrière la tête sous le chignon.

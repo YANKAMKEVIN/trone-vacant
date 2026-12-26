@@ -233,6 +233,7 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
     plein = ids >= 0
     pos = interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
     lab = morceaux(corps["tri"], corps["uv"], ids)
+    avant = image
     image = dilate(image, coeur(lab, int(r["fil_px"])), int(r["fil_px"]) * 3)
     lum = image @ LUMA
     teinte = image / np.maximum(image.max(-1, keepdims=True), 0.03)
@@ -242,6 +243,8 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
         if "teinte" in b:  # chair reconnue à sa couleur, entre deux étoffes
             vert = teinte[..., 1]
             ici &= flou(((vert > b["teinte"][0]) & (vert < b["teinte"][1])).astype(float), 3) > 0.5
+        if "sature" in b:  # ni métal, ni cuir gris
+            ici &= flou((1 - teinte.min(-1) > b["sature"]).astype(float), 2) > 0.5
         peau |= ici
     for z in r["zones"]:
         ici = boite(pos, z)
@@ -267,6 +270,12 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
             trait = np.abs((tour + np.abs((loin / m["large_m"]) % 1 - 0.5) * m["creux"]) % 1 - 0.5) < m["demi"]
             neuf = np.where(trait[..., None], hex_rgb(m["couleur"]), neuf)
         image = np.where(ici[..., None], neuf, image)
+    if "garde" in r:  # étoffe et cuir d'origine ; seule la chair claire restée au bord passe à la peau
+        clair = (avant @ LUMA > r["garde"]["clair"]) & (1 - teinte.min(-1) > r["garde"]["sature"])
+        peau |= (flou(peau.astype(float), int(r["garde"]["bord_px"])) > 0.02) & clair & (teinte[..., 1] > 0.6)
+        for b in r["garde"]["sauf"]:
+            peau &= ~boite(pos, b)
+        image = avant
     ton = np.clip(ombre(flou(lum, 2), 26, 0.35), *r.get("ton", [0.85, 1.1]))[..., None]
     image = np.where(peau[..., None], hex_rgb(r["peau"]) * ton, image)
     masque = (peau & plein).astype(float)

@@ -165,7 +165,7 @@ l'autre, joue orange, crâne à facettes. L'outil, sans génération, part du GL
   avec ses plis (mesurés morceau par morceau).
 
 Ramata : queue en « corne » retirée, tresses collées et chignon (`tools/assets/coiffure/ras.py`), côtés
-rasés, oreille peinte ramenée sur l'oreille modelée, peau plus foncée, épaulière et sangle de cuir. Yandé et
+rasés, oreille peinte ramenée sur l'oreille modelée, peau plus foncée ; tunique, sangle et épaulière gardées telles quelles (option `garde`). Yandé et
 Ngambi portent son corps : la peau de leurs textures (`variantes/`) est réécrite au même ton.
 Boué : tunique brique et galon sombre à chevrons, d'après son portrait.
 Tidiane adulte : ses cheveux étaient sculptés d'un bloc, sans crâne dessous. Seul son visage est gardé ; le
