@@ -4,20 +4,25 @@ extends RefCounted
 ## ses limites invisibles : terre, arbres en vrais volumes sur plusieurs plans, bancs de brume,
 ## forêt peinte tout au fond ([ForestLayers]). L'eau vient de `nappes` ([RunningWater]).
 ##
-## - `terres` : [{centre [x, z], taille [l, p], y, surface}], dalles sans collision ;
+## - `terres` : [{centre [x, z], taille [l, p], y, surface, rive}], dalles sans collision ; `rive` :
+##   ampleur (m) des méandres du bord nord, qui plonge sous l'eau au lieu de finir en ligne droite ;
 ## - `bosquets` : [{id, piece, points [[x, z, tour (°), taille]] ou un semis (`centre`, `taille`,
 ##   `nombre`, `hauteur` = tailles [min, max], `graine`, `eviter`), y, loin, ombre, teinte, rayon,
-##   dense}] : une pièce modelée des régions ([KitWind.file]) répétée, un appel de dessin par
+##   dense, ecorce}] : une pièce modelée des régions ([KitWind.file]) répétée, un appel de dessin par
 ##   ligne. `rayon` : collision en cylindre au pied de chaque exemplaire (m, à sa taille) ;
 ##   `loin` : version lointaine ; `finesse` « legere » : jamais la version détaillée du haut ; `dense` : masqué au niveau bas ;
+##   `ecorce` : écorce en relief sur le bois ;
 ## - `touffes` : mêmes champs de semis, `hauteur` en mètres, `pied` et `pointe` (couleurs) ;
 ## - `arbres` : arbres d'[EkondoVegetation] (`modele` : fichier de réglages, `teinte`, `arbres` ;
 ##   `rayon_tronc` : collision) ;
+## - `pieux` : [[x, z, hauteur, rayon, penche (°)], …], pieux de bois nus, sans collision ;
 ## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
 const MIST_SHADER: Shader = preload("res://game/world/mist_bank.gdshader")
+const BARK_SHADER: Shader = preload("res://game/world/bark_kit.gdshader")
+const BARK: String = "res://assets/decor/ekondo/ecorce%s.jpg"
 const MIST_IMAGE: Texture2D = preload("res://assets/fx/brume.webp")
 ## Hauteur des collisions de tronc [D].
 const TRUNK_HEIGHT: float = 4.0
@@ -38,6 +43,8 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 		node.add_child(_tufts(layout, tufts))
 	if spec.has("arbres"):
 		_trees(spec.arbres, node)
+	if spec.has("pieux"):
+		node.add_child(_stakes(spec.pieux))
 	if spec.has("brumes"):
 		node.add_child(_mist(spec.brumes))
 	for swarm: Dictionary in spec.get("lucioles", []):
@@ -62,11 +69,67 @@ static func _ground(spec: Dictionary, surfaces: Dictionary) -> MeshInstance3D:
 	plane.size = Vector2(spec.taille[0], spec.taille[1])
 	var ground := MeshInstance3D.new()
 	ground.name = "Terre"
-	ground.mesh = plane
+	ground.mesh = _shore(plane.size, float(spec.rive)) if spec.has("rive") else plane
 	ground.material_override = SurfaceMaterial.build(surfaces.get(str(spec.surface), {}), "10161a")
+	# Vue rasante vers la lune : une terre qui brille virait au gris-blanc.
+	(ground.material_override as StandardMaterial3D).metallic_specular = 0.05
 	ground.position = Vector3(spec.centre[0], float(spec.get("y", -0.1)), spec.centre[1])
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return ground
+
+
+## Dalle dont le bord nord (−z) ondule de [param sway] m et descend en pente sous l'eau.
+static func _shore(size: Vector2, sway: float) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var steps := maxi(int(size.x), 8)
+	for i in steps + 1:
+		var x := size.x * (float(i) / steps - 0.5)
+		var edge := -size.y / 2.0 + sway * (0.6 * sin(x * 0.55 + 0.8) + 0.4 * sin(x * 1.37))
+		for point: Vector3 in [Vector3(x, 0, size.y / 2.0), Vector3(x, 0, edge),
+				Vector3(x, -0.6, edge - 1.6)]:
+			tool.set_normal(Vector3.UP)
+			tool.add_vertex(point)
+	for i in steps:
+		for row in 2:
+			var a := i * 3 + row
+			for index: int in [a, a + 1, a + 3, a + 3, a + 1, a + 4]:
+				tool.add_index(index)
+	return tool.commit()
+
+
+## Pieux nus plantés au bord de l'eau : un appel de dessin.
+static func _stakes(stakes: Array) -> MultiMeshInstance3D:
+	var pole := CylinderMesh.new()
+	pole.top_radius = 0.75
+	pole.bottom_radius = 1.0
+	pole.height = 1.0
+	pole.radial_segments = 8
+	pole.rings = 1
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = pole
+	multi.instance_count = stakes.size()
+	for i in stakes.size():
+		var s: Array = stakes[i]
+		var tilt := Basis(Vector3(0.6, 0, 0.8), deg_to_rad(float(s[4])))
+		multi.set_instance_transform(i, Transform3D(tilt * Basis().scaled(Vector3(s[3], s[2], s[3])),
+			Vector3(s[0], float(s[2]) / 2.0 - 0.5, s[1])))
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "Pieux"
+	instance.multimesh = multi
+	instance.material_override = SurfaceMaterial.build(
+		{"albedo": BARK % "", "tile_m": 0.8, "tint": "8a7c80", "relief": 0.6}, "4a3c36")
+	return instance
+
+
+## Matière des pièces de région avec l'écorce peinte et son relief sur le bois.
+static func _bark() -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = BARK_SHADER
+	material.set_shader_parameter("ecorce", load(BARK % ""))
+	material.set_shader_parameter("relief", load(BARK % "_normal"))
+	return material
 
 
 static func _grove(layout: RoomLayout, spec: Dictionary, root: Node3D) -> void:
@@ -80,7 +143,7 @@ static func _grove(layout: RoomLayout, spec: Dictionary, root: Node3D) -> void:
 		mesh = RegionScatter.piece_mesh(piece)
 	var placed := spots(spec, layout)
 	var instance := _repeat(layout, mesh, placed, spec)
-	instance.material_override = KitWind.material()
+	instance.material_override = _bark() if bool(spec.get("ecorce", false)) else KitWind.material()
 	if not bool(spec.get("ombre", false)):
 		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(instance)

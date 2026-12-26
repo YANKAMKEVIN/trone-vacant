@@ -9,6 +9,7 @@ uniform sampler2D pente_texture : source_color, filter_linear_mipmap_anisotropic
 uniform vec4 prairie_tint : source_color = vec4(1.0);
 uniform vec4 battue_tint : source_color = vec4(1.0);
 uniform vec4 pente_tint : source_color = vec4(1.0);
+uniform float prairie_sourde = 0.0; // de nuit, l'œil perd les couleurs : 0 peinte, 1 grise
 uniform float prairie_scale = 0.3;
 uniform float battue_scale = 0.4;
 uniform float pente_scale = 0.25;
@@ -26,10 +27,11 @@ void vertex() {
 void fragment() {
 	vec2 at = world_pos.xz;
 	vec3 grass = texture(prairie_texture, at * prairie_scale).rgb;
+	float blade = dot(grass, vec3(0.4, 0.45, 0.15)) - 0.45;
+	grass = mix(grass, vec3(dot(grass, vec3(0.3, 0.5, 0.2))), prairie_sourde);
 	vec3 dirt = texture(battue_texture, at * battue_scale).rgb;
 	vec3 rock = texture(pente_texture, at * pente_scale).rgb;
 	// Les brins clairs résistent, les creux sombres cèdent à la terre.
-	float blade = dot(grass, vec3(0.4, 0.45, 0.15)) - 0.45;
 	float worn = smoothstep(0.35, 0.65, COLOR.r - blade * 0.7);
 	// Grandes taches douces : la répétition des textures ne se lit plus.
 	float patch_tone = 0.88 + 0.12 * sin(at.x * 0.21 + sin(at.y * 0.17) * 2.0)

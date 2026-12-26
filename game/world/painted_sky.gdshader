@@ -41,6 +41,7 @@ uniform sampler2D lune : source_color, filter_linear;
 // Sans lune peinte : un disque clair, assombri au bord, aux mers plus sombres.
 uniform bool a_lune = false;
 uniform float lune_rayon = 0.045;
+uniform float lune_eclat = 1.6; // au-delà de 1, le disque blanchit et perd ses mers
 
 vec3 painted(vec2 uv) {
 	return textureLod(peinture, uv, 0.0).rgb;
@@ -96,7 +97,7 @@ void sky() {
 				moon = texture(lune, uv).rgb;
 			}
 			float disc = smoothstep(0.5, 0.47, length(uv - 0.5));
-			color = mix(color, moon * astre_couleur.rgb * 1.6, disc);
+			color = mix(color, moon * astre_couleur.rgb * lune_eclat, disc);
 		}
 		color += astre_couleur.rgb * pow(max(facing, 0.0), 300.0) * halo * 0.6;
 	} else {

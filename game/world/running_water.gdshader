@@ -20,6 +20,8 @@ uniform float banks = 1.0;        // 1 : ruisseau (rives sur les côtés) ; 0 : 
 uniform vec3 moon_direction = vec3(0.0, 0.2, -1.0);
 uniform vec4 moon_color : source_color = vec4(0.8, 0.87, 1.0, 1.0);
 uniform float moon_path = 0.0;
+uniform float moon_edge = 0.988;  // cosinus du bord de la traînée : plus près de 1, plus étroite
+uniform float glint = 0.7;        // éclat spéculaire (0.7 : plein jour)
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -100,12 +102,12 @@ void fragment() {
 	if (moon_path > 0.0) {
 		// L'eau sous la lune brille par éclats, dans l'axe de l'astre vu d'ici.
 		vec2 ahead = normalize((INV_VIEW_MATRIX * vec4(-VIEW, 0.0)).xz);
-		float axis = smoothstep(0.988, 1.0, dot(ahead, normalize(moon_direction.xz)));
+		float axis = smoothstep(moon_edge, 1.0, dot(ahead, normalize(moon_direction.xz)));
 		float spark = smoothstep(0.42, 0.72, h * 0.6 + fine * 0.4 + axis * 0.12);
 		EMISSION = moon_color.rgb * axis * (0.12 + spark) * moon_path * fade;
 	}
 	ROUGHNESS = mix(0.04, 0.5, white);
-	SPECULAR = 0.7;
+	SPECULAR = glint;
 	METALLIC = 0.0;
 	ALPHA = clamp(opacity * fade + white * 0.3 + fresnel * 0.25, 0.0, 1.0);
 }

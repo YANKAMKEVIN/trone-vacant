@@ -5,7 +5,8 @@ extends Node
 ##
 ## Section `ciel.peint` : {`region`, `moment`} choisissent la peinture ([SkyPaint]) ; `astre_deg`
 ## [hauteur, cap] place la lune (cap 0 : au nord, −z ; positif : vers l'est), à côté de la lumière
-## `moon` du lieu, qui peut tomber de plus haut ; `energie`, `brouillard` (part du brouillard sur le
+## `moon` du lieu, qui peut tomber de plus haut ; `astre_rayon` (radians), `astre_eclat` et `halo`
+## remplacent la lune commune ; `energie`, `brouillard` (part du brouillard sur le
 ## ciel). Sans cette section, le dégradé du lieu reste.
 
 var _time: float = 0.0
@@ -28,6 +29,9 @@ static func paint(world: WorldEnvironment, data: Dictionary) -> bool:
 			"bande", "derive", "derive_proche", "proche", "energie", "nuit", "astre_couleur",
 			"halo", "lune_rayon"]:
 		material.set_shader_parameter(key, look[key])
+	for pair: Array in [["astre_rayon", "lune_rayon"], ["astre_eclat", "lune_eclat"], ["halo", "halo"]]:
+		if wanted.has(pair[0]):
+			material.set_shader_parameter(pair[1], float(wanted[pair[0]]))
 	material.set_shader_parameter("astre_direction", star(wanted.get("astre_deg", [35.0, 0.0])))
 	if not look.lune.is_empty() and ResourceLoader.exists(look.lune):
 		material.set_shader_parameter("lune", load(look.lune))

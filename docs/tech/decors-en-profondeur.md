@@ -109,3 +109,12 @@ Un lieu à ciel ouvert sans climat s'ouvre par ses données seules, sans toucher
 Règles apprises : la caméra de jeu ne voit pas au-delà de 80 m, tout le fond tient en deçà ; une
 version `_loin` vue à moins de 25 m montre ses triangles ; deux bancs de brume larges qui coupent un
 panneau peint laissent une arête droite. Contrôle : `tools/capture/capture_decor_prologue.gd`.
+
+Réglages de nuit du second tour (tous [D], par défaut sans effet ailleurs) : `ciel.peint` accepte
+`astre_rayon`, `astre_eclat` et `halo` ; une nappe, `eclat` et `lune.demi_angle_deg` (traînée
+étroite) ; `trace.usure`, `sourde` (mousses moins vives) et `au_dela` (terre
+prolongée hors du lieu, pour l'œil seul) ; un objet teinté, `reflet` (feuilles
+mates sous la lune) ; une terre, `rive` (bord d'eau irrégulier) ; un bosquet, `ecorce`
+(`bark_kit.gdshader`) ; `dehors.pieux`. Un arbre d'[EkondoVegetation] a ses propres `reglages`.
+Appris : le reflet spéculaire de la lune blanchit l'eau, les terres et les fougères vues à contre-jour ;
+le baisser avant de toucher aux couleurs.

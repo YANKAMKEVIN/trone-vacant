@@ -74,6 +74,28 @@
           "color": "ffa24a",
           "energy": 3.0,
           "range": 9.0
+        },
+        {
+          "position": [
+            -1.9,
+            1.4,
+            -8.7
+          ],
+          "color": "ffb070",
+          "energy": 2.4,
+          "range": 3.6,
+          "flame": false
+        },
+        {
+          "position": [
+            1.9,
+            1.4,
+            -8.7
+          ],
+          "color": "ffb070",
+          "energy": 2.4,
+          "range": 3.6,
+          "flame": false
         }
       ],
       "moon": {
@@ -91,7 +113,7 @@
       },
       "ambient": {
         "color": "3a4270",
-        "energy": 1.25,
+        "energy": 1.6,
         "exposure": 1.3
       },
       "contexte": "La porte du fleuve · la nuit"
@@ -108,7 +130,11 @@
         10.0,
         1.5
       ],
-      "brouillard": 0.1
+      "brouillard": 0.1,
+      "astre_rayon": 0.023,
+      "astre_eclat": 0.95,
+      "halo": 0.6,
+      "energie": 0.8
     }
   },
   "brume": {
@@ -161,11 +187,11 @@
       "id": "parterre_ouest",
       "surface": "herbe",
       "centre": [
-        -7.0,
+        -7.225,
         0.0
       ],
       "taille": [
-        6.0,
+        5.55,
         24.0
       ]
     },
@@ -173,13 +199,39 @@
       "id": "parterre_est",
       "surface": "herbe",
       "centre": [
-        7.0,
+        7.225,
         0.0
       ],
       "taille": [
-        6.0,
+        5.55,
         24.0
       ]
+    },
+    {
+      "id": "bordure_est",
+      "surface": "bord",
+      "centre": [
+        4.5,
+        0.0
+      ],
+      "taille": [
+        0.34,
+        24.0
+      ],
+      "hauteur": 0.16
+    },
+    {
+      "id": "bordure_ouest",
+      "surface": "bord",
+      "centre": [
+        -4.5,
+        0.0
+      ],
+      "taille": [
+        0.34,
+        24.0
+      ],
+      "hauteur": 0.16
     },
     {
       "id": "bassin_bord",
@@ -285,56 +337,64 @@
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         -5.0,
-        0.0,
+        -0.58,
         -2.0
       ],
       "yaw_deg": 0,
-      "height": 1.2,
+      "height": 1.62,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_2",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         5.2,
-        0.0,
+        -0.54,
         1.0
       ],
       "yaw_deg": 70,
-      "height": 1.1,
+      "height": 1.49,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_3",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         -8.6,
-        0.0,
+        -0.63,
         -1.5
       ],
       "yaw_deg": 140,
-      "height": 1.3,
+      "height": 1.76,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_4",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         8.8,
-        0.0,
+        -0.58,
         -3.0
       ],
       "yaw_deg": 210,
-      "height": 1.2,
+      "height": 1.62,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "palmier_o",
@@ -347,7 +407,9 @@
       "yaw_deg": 0,
       "height": 4.5,
       "collider": "cylinder",
-      "collider_scale": 0.15
+      "collider_scale": 0.15,
+      "tint": "9080c0",
+      "reflet": 0.05
     },
     {
       "id": "palmier_e",
@@ -360,7 +422,9 @@
       "yaw_deg": 90,
       "height": 4.8,
       "collider": "cylinder",
-      "collider_scale": 0.15
+      "collider_scale": 0.15,
+      "tint": "9080c0",
+      "reflet": 0.05
     },
     {
       "id": "palmier_rive_o",
@@ -374,7 +438,9 @@
       "height": 6.4,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "9080c0",
+      "reflet": 0.05
     },
     {
       "id": "palmier_rive_e",
@@ -388,7 +454,9 @@
       "height": 7.0,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "9080c0",
+      "reflet": 0.05
     },
     {
       "id": "palmier_dehors_o",
@@ -402,7 +470,9 @@
       "height": 7.0,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "9080c0",
+      "reflet": 0.05
     }
   ],
   "hangings": [],
@@ -418,9 +488,9 @@
         36.0
       ],
       "y": -0.35,
-      "couleur": "22304c",
-      "fond": "0a1222",
-      "ciel": "5a6a94",
+      "couleur": "262e36",
+      "fond": "0c1218",
+      "ciel": "3e4858",
       "reflet": 0.4,
       "opacite": 0.97,
       "lune": {
@@ -428,8 +498,10 @@
           10.0,
           1.5
         ],
-        "force": 1.1
-      }
+        "force": 0.42,
+        "demi_angle_deg": 3.0
+      },
+      "eclat": 0.12
     },
     {
       "id": "bassin",
@@ -442,18 +514,20 @@
         2.9
       ],
       "y": 0.335,
-      "couleur": "24424a",
-      "fond": "0c1e28",
-      "ciel": "56647c",
-      "reflet": 0.4,
+      "couleur": "1c3038",
+      "fond": "0a161c",
+      "ciel": "3c4a5c",
+      "reflet": 0.35,
       "opacite": 0.8,
       "lune": {
         "astre_deg": [
           10.0,
           1.5
         ],
-        "force": 0.3
-      }
+        "force": 0.2,
+        "demi_angle_deg": 5.0
+      },
+      "eclat": 0.35
     }
   ],
   "dehors": {
@@ -492,7 +566,8 @@
           4.4
         ],
         "y": -0.1,
-        "surface": "terre_nuit"
+        "surface": "terre_nuit",
+        "rive": 0.9
       },
       {
         "centre": [
@@ -520,8 +595,8 @@
             0,
             -7.5
           ],
-          "hauteur": 6.6,
-          "rayon": 3.1,
+          "hauteur": 10.5,
+          "rayon": 5.0,
           "graine": 713,
           "forme": "etale",
           "inclinaison": [
@@ -529,7 +604,11 @@
             0.2
           ],
           "orientation": -18,
-          "rayon_tronc": 0.5
+          "rayon_tronc": 0.7,
+          "reglages": {
+            "feuilles_par_houppier": 520,
+            "taille_feuille": 0.62
+          }
         },
         {
           "id": "manguier_ne",
@@ -538,8 +617,8 @@
             0,
             -7.0
           ],
-          "hauteur": 6.4,
-          "rayon": 3.0,
+          "hauteur": 10.2,
+          "rayon": 5.0,
           "graine": 715,
           "forme": "penche",
           "inclinaison": [
@@ -547,7 +626,11 @@
             0.2
           ],
           "orientation": 25,
-          "rayon_tronc": 0.5
+          "rayon_tronc": 0.7,
+          "reglages": {
+            "feuilles_par_houppier": 520,
+            "taille_feuille": 0.62
+          }
         },
         {
           "id": "manguier_so",
@@ -727,17 +810,17 @@
       {
         "id": "herbes_ouest",
         "centre": [
-          -7.0,
+          -7.4,
           0.0
         ],
         "taille": [
-          5.6,
+          5.0,
           23.4
         ],
-        "nombre": 900,
+        "nombre": 1700,
         "hauteur": [
           0.14,
-          0.34
+          0.42
         ],
         "graine": 5,
         "pied": "1c2c34",
@@ -747,17 +830,17 @@
       {
         "id": "herbes_est",
         "centre": [
-          7.0,
+          7.4,
           0.0
         ],
         "taille": [
-          5.6,
+          5.0,
           23.4
         ],
-        "nombre": 900,
+        "nombre": 1700,
         "hauteur": [
           0.14,
-          0.34
+          0.42
         ],
         "graine": 6,
         "pied": "1c2c34",
@@ -766,50 +849,50 @@
       }
     ],
     "brumes": {
-      "couleur": "8093c8",
-      "opacite": 0.7,
+      "couleur": "7488bc",
+      "opacite": 1.0,
       "nappes": [
         [
-          -7,
-          0.6,
-          -27,
-          22,
-          3.2
+          -6,
+          0.9,
+          -30,
+          26,
+          3.4
         ],
         [
-          10,
-          0.5,
-          -33,
-          26,
-          3.6
+          9,
+          0.9,
+          -35,
+          30,
+          3.8
         ],
         [
           0,
-          0.9,
+          1.2,
+          -45,
+          36,
+          5.5
+        ],
+        [
+          -22,
+          1.2,
           -44,
           30,
-          5
+          5.5
         ],
         [
-          -24,
+          22,
+          1.2,
+          -44,
+          30,
+          5.5
+        ],
+        [
           1,
-          -42,
-          26,
-          5
-        ],
-        [
-          24,
-          1,
-          -42,
-          26,
-          5
-        ],
-        [
-          -2,
-          0.2,
-          -21,
-          12,
-          1.5
+          1.0,
+          -49,
+          40,
+          6.5
         ]
       ]
     },

@@ -31,9 +31,9 @@
         2.0,
         13.0
       ],
-      "color": "ff8a3a",
-      "energy": 2.2,
-      "range": 8
+      "color": "ff9a4a",
+      "energy": 6.0,
+      "range": 8.5
     },
     {
       "position": [
@@ -41,9 +41,9 @@
         2.0,
         -13.0
       ],
-      "color": "ff8a3a",
-      "energy": 2.2,
-      "range": 8
+      "color": "ff9a4a",
+      "energy": 6.0,
+      "range": 8.5
     }
   ],
   "moon": {
@@ -56,7 +56,7 @@
     "energy": 1.3,
     "remplissage": {
       "couleur": "6a74c0",
-      "energie": 0.6
+      "energie": 0.9
     }
   },
   "ambient": {
@@ -75,7 +75,11 @@
         9.5,
         -5.0
       ],
-      "brouillard": 0.1
+      "brouillard": 0.1,
+      "astre_rayon": 0.023,
+      "astre_eclat": 0.95,
+      "halo": 0.6,
+      "energie": 0.8
     }
   },
   "brume": {
@@ -113,7 +117,14 @@
       "albedo": "res://assets/decor/prologue/textures/foret_sol.jpg",
       "tile_m": 3.0,
       "roughness": 1.0,
-      "tint": "4a5478"
+      "tint": "2c3452"
+    },
+    "battue_rive": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 4.6,
+      "roughness": 1.0,
+      "tint": "54473f",
+      "relief": 0.0
     }
   },
   "zones": [],
@@ -129,7 +140,9 @@
       "yaw_deg": 0,
       "height": 5.0,
       "collider": "cylinder",
-      "collider_scale": 0.15
+      "collider_scale": 0.15,
+      "tint": "8474b4",
+      "reflet": 0.05
     },
     {
       "id": "palmier_3",
@@ -142,111 +155,127 @@
       "yaw_deg": 150,
       "height": 4.8,
       "collider": "cylinder",
-      "collider_scale": 0.15
+      "collider_scale": 0.15,
+      "tint": "8474b4",
+      "reflet": 0.05
     },
     {
       "id": "fourre",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         -4.9,
-        -0.12,
+        -0.73,
         -5.4
       ],
       "yaw_deg": 30,
-      "height": 1.5,
+      "height": 2.03,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_2",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         -5.3,
-        -0.12,
+        -0.63,
         12.0
       ],
       "yaw_deg": 100,
-      "height": 1.3,
+      "height": 1.76,
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false,
-      "dense": true
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_3",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         -2.6,
-        -0.12,
+        -0.58,
         -8.2
       ],
       "yaw_deg": 200,
-      "height": 1.2,
+      "height": 1.62,
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false,
-      "dense": true
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_4",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         5.0,
-        -0.12,
+        -0.68,
         -8.0
       ],
       "yaw_deg": 10,
-      "height": 1.4,
+      "height": 1.89,
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false,
-      "dense": true
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_5",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         2.2,
-        -0.12,
+        -0.63,
         17.5
       ],
       "yaw_deg": 250,
-      "height": 1.3,
+      "height": 1.76,
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false,
-      "dense": true
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_6",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         -5.2,
-        -0.12,
+        -0.58,
         3.4
       ],
       "yaw_deg": 160,
-      "height": 1.2,
+      "height": 1.62,
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false,
-      "dense": true
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "fougere_7",
       "model": "res://assets/decor/prologue/fougere.glb",
       "position": [
         1.0,
-        -0.12,
+        -0.63,
         -18.6
       ],
       "yaw_deg": 80,
-      "height": 1.3,
+      "height": 1.76,
       "collider": "none",
       "collider_scale": 1.0,
       "cast_shadow": false,
-      "dense": true
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     },
     {
       "id": "torche_1",
@@ -288,7 +317,9 @@
       "height": 6.5,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8474b4",
+      "reflet": 0.05
     },
     {
       "id": "palmier_rive_e",
@@ -302,7 +333,145 @@
       "height": 6.0,
       "collider": "none",
       "collider_scale": 1.0,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "8474b4",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_1",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -7.0,
+        -0.54,
+        15.2
+      ],
+      "yaw_deg": 20,
+      "height": 2.0,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_2",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -6.6,
+        -0.46,
+        11.6
+      ],
+      "yaw_deg": 140,
+      "height": 1.7,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_3",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -7.4,
+        -0.57,
+        8.2
+      ],
+      "yaw_deg": 250,
+      "height": 2.1,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_4",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -6.8,
+        -0.46,
+        1.0
+      ],
+      "yaw_deg": 80,
+      "height": 1.7,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_5",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        -7.0,
+        -0.51,
+        -7.8
+      ],
+      "yaw_deg": 10,
+      "height": 1.9,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_6",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        6.9,
+        -0.51,
+        13.0
+      ],
+      "yaw_deg": 200,
+      "height": 1.9,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_7",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        6.6,
+        -0.46,
+        3.0
+      ],
+      "yaw_deg": 310,
+      "height": 1.7,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
+    },
+    {
+      "id": "grande_fougere_8",
+      "model": "res://assets/decor/prologue/fougere.glb",
+      "position": [
+        6.8,
+        -0.49,
+        -6.4
+      ],
+      "yaw_deg": 120,
+      "height": 1.8,
+      "collider": "none",
+      "collider_scale": 1.0,
+      "cast_shadow": false,
+      "dense": true,
+      "tint": "8070a8",
+      "reflet": 0.05
     }
   ],
   "hangings": [],
@@ -390,7 +559,19 @@
       "roche": "floor",
       "debord": 0.7,
       "bruit": 0.6,
-      "retrait": 0.45
+      "retrait": 0.45,
+      "sourde": 0.65,
+      "au_dela": {
+        "de": [
+          -4.5,
+          -17.8
+        ],
+        "a": [
+          -4.0,
+          -22.5
+        ],
+        "demi_largeur": 0.95
+      }
     },
     "prairie": {
       "densite": 3.0,
@@ -403,7 +584,18 @@
         0.42
       ],
       "vides": 0.25,
-      "graine": 8
+      "graine": 8,
+      "au_dela": {
+        "de": [
+          -4.5,
+          -17.8
+        ],
+        "a": [
+          -4.0,
+          -22.5
+        ],
+        "demi_largeur": 0.95
+      }
     }
   },
   "nappes": [
@@ -418,9 +610,9 @@
         29.0
       ],
       "y": -0.32,
-      "couleur": "22304c",
-      "fond": "0a1222",
-      "ciel": "5a6a94",
+      "couleur": "262e36",
+      "fond": "0c1218",
+      "ciel": "3e4858",
       "reflet": 0.4,
       "opacite": 0.97,
       "lune": {
@@ -428,8 +620,10 @@
           9.5,
           -5.0
         ],
-        "force": 1.1
-      }
+        "force": 0.5,
+        "demi_angle_deg": 4.0
+      },
+      "eclat": 0.12
     }
   ],
   "dehors": {
@@ -445,6 +639,32 @@
         ],
         "y": -0.3,
         "surface": "terre_nuit"
+      },
+      {
+        "centre": [
+          0,
+          -20.9
+        ],
+        "taille": [
+          110,
+          4.0
+        ],
+        "y": -0.12,
+        "surface": "terre_nuit",
+        "rive": 1.0
+      },
+      {
+        "centre": [
+          -4.05,
+          -22.6
+        ],
+        "taille": [
+          2.7,
+          1.5
+        ],
+        "y": -0.105,
+        "surface": "battue_rive",
+        "rive": 0.35
       }
     ],
     "bosquets": [
@@ -471,15 +691,16 @@
             0.45
           ],
           [
-            0.6,
-            -15.6,
+            8.2,
+            -17.0,
             300,
-            0.4
+            0.42
           ]
         ],
         "rayon": 1.5,
         "ombre": true,
-        "teinte": "d8dcf4"
+        "teinte": "d8dcf4",
+        "ecorce": true
       },
       {
         "id": "racines_dedans",
@@ -516,7 +737,8 @@
             0.7
           ]
         ],
-        "teinte": "c4ccf4"
+        "teinte": "c4ccf4",
+        "ecorce": true
       },
       {
         "id": "premier_plan",
@@ -584,7 +806,8 @@
             0.7
           ]
         ],
-        "teinte": "c4ccf4"
+        "teinte": "c4ccf4",
+        "ecorce": true
       },
       {
         "id": "second_plan",
@@ -652,7 +875,8 @@
             0.7
           ]
         ],
-        "teinte": "98a6dc"
+        "teinte": "98a6dc",
+        "ecorce": true
       },
       {
         "id": "troisieme_plan",
@@ -721,12 +945,6 @@
             1.2
           ],
           [
-            -5.6,
-            -21.6,
-            70,
-            0.9
-          ],
-          [
             -1.6,
             -21.5,
             140,
@@ -767,6 +985,12 @@
             -21.4,
             190,
             1.4
+          ],
+          [
+            -7.4,
+            -20.6,
+            50,
+            1.2
           ]
         ],
         "y": -0.1,
@@ -820,18 +1044,18 @@
         "id": "sousbois_o",
         "piece": "fougere",
         "centre": [
-          -9.8,
+          -11.0,
           0
         ],
         "taille": [
-          7.0,
+          6.4,
           44
         ],
         "dense": true,
         "nombre": 70,
         "hauteur": [
-          0.9,
-          1.9
+          0.8,
+          1.3
         ],
         "graine": 10,
         "teinte": "c4ccf4"
@@ -840,58 +1064,38 @@
         "id": "taros_o",
         "piece": "taro",
         "centre": [
-          -10,
+          -11.0,
           0
         ],
         "taille": [
-          5.6,
+          6.4,
           44
         ],
         "dense": true,
         "nombre": 34,
         "hauteur": [
           0.8,
-          1.5
+          1.3
         ],
         "graine": 20,
-        "teinte": "c4ccf4"
-      },
-      {
-        "id": "jeunes_o",
-        "piece": "jeune_arbre",
-        "centre": [
-          -12.0,
-          -1
-        ],
-        "taille": [
-          9.0,
-          46
-        ],
-        "dense": true,
-        "nombre": 26,
-        "hauteur": [
-          0.7,
-          1.5
-        ],
-        "graine": 30,
         "teinte": "c4ccf4"
       },
       {
         "id": "sousbois_e",
         "piece": "fougere",
         "centre": [
-          9.8,
+          11.0,
           0
         ],
         "taille": [
-          7.0,
+          6.4,
           44
         ],
         "dense": true,
         "nombre": 70,
         "hauteur": [
-          0.9,
-          1.9
+          0.8,
+          1.3
         ],
         "graine": 12,
         "teinte": "c4ccf4"
@@ -900,95 +1104,117 @@
         "id": "taros_e",
         "piece": "taro",
         "centre": [
-          10,
+          11.0,
           0
         ],
         "taille": [
-          5.6,
+          6.4,
           44
         ],
         "dense": true,
         "nombre": 34,
         "hauteur": [
           0.8,
-          1.5
+          1.3
         ],
         "graine": 22,
-        "teinte": "c4ccf4"
-      },
-      {
-        "id": "jeunes_e",
-        "piece": "jeune_arbre",
-        "centre": [
-          12.0,
-          -1
-        ],
-        "taille": [
-          9.0,
-          46
-        ],
-        "dense": true,
-        "nombre": 26,
-        "hauteur": [
-          0.7,
-          1.5
-        ],
-        "graine": 32,
         "teinte": "c4ccf4"
       }
     ],
     "brumes": {
-      "couleur": "7f92c6",
-      "opacite": 0.6,
+      "couleur": "7488bc",
+      "opacite": 1.0,
       "nappes": [
         [
           -9,
-          0.8,
-          -6,
-          10,
-          1.8
-        ],
-        [
-          8,
-          0.8,
-          2,
-          11,
-          2
-        ],
-        [
+          0.7,
           9,
-          0.8,
-          -13,
           12,
-          2
-        ],
-        [
-          -10,
-          0.8,
-          9,
-          10,
-          1.8
-        ],
-        [
-          -3,
-          0.4,
-          -28,
-          22,
           2.4
         ],
         [
+          -9.5,
+          0.7,
+          1,
+          13,
+          2.4
+        ],
+        [
+          -9,
+          0.7,
+          -8,
+          13,
+          2.4
+        ],
+        [
+          8.5,
+          0.7,
+          6,
+          12,
+          2.4
+        ],
+        [
+          8.5,
+          0.7,
+          -3,
+          13,
+          2.6
+        ],
+        [
+          8.5,
+          0.7,
+          -12,
+          13,
+          2.4
+        ],
+        [
+          -14,
+          1.0,
+          14,
+          16,
+          3.2
+        ],
+        [
+          -14,
+          1.0,
+          -3,
+          18,
+          3.4
+        ],
+        [
+          14,
+          1.0,
+          10,
+          16,
+          3.2
+        ],
+        [
+          14,
+          1.0,
+          -8,
+          18,
+          3.4
+        ],
+        [
+          -3,
+          0.5,
+          -29,
+          24,
+          2.8
+        ],
+        [
           8,
-          0.8,
-          -41,
-          28,
-          4.5
+          1.0,
+          -43,
+          30,
+          5
         ],
         [
           -15,
-          0.8,
-          -40,
-          28,
-          4.5
+          1.0,
+          -43,
+          30,
+          5
         ]
       ]
     },
@@ -1074,6 +1300,36 @@
           "miroir": false
         }
       ]
-    }
+    },
+    "pieux": [
+      [
+        -5.5,
+        -22.6,
+        1.9,
+        0.085,
+        5
+      ],
+      [
+        -5.2,
+        -24.3,
+        1.7,
+        0.08,
+        -6
+      ],
+      [
+        -2.7,
+        -22.9,
+        2.1,
+        0.09,
+        -4
+      ],
+      [
+        -2.5,
+        -24.8,
+        1.6,
+        0.08,
+        7
+      ]
+    ]
   }
 }

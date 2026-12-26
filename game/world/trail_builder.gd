@@ -71,6 +71,8 @@ static func worn_material(worn: Dictionary, surfaces: Dictionary) -> ShaderMater
 			material.set_shader_parameter(pair[0] + "_texture", load(path))
 		material.set_shader_parameter(pair[0] + "_tint", Color(str(spec.get("tint", "ffffff"))))
 		material.set_shader_parameter(pair[0] + "_scale", 1.0 / maxf(float(spec.get("tile_m", 3.0)), 0.01))
+	# `sourde` : de nuit, l'herbe peinte perd sa couleur vive (0 : telle que peinte).
+	material.set_shader_parameter("prairie_sourde", float(worn.get("sourde", 0.0)))
 	return material
 
 
@@ -80,6 +82,17 @@ static func wear_at(d: float, at: Vector2, worn: Dictionary, noise: FastNoiseLit
 	var reach := maxf(float(worn.get("debord", 1.6)), 0.1)
 	var ragged := d + float(worn.get("retrait", 0.0)) + noise.get_noise_2dv(at) * float(worn.get("bruit", 1.4))
 	return 1.0 - smoothstep(-reach * 0.5, reach, ragged)
+
+
+## Distance de [param at] au passage prolongé hors du lieu (`usure.au_dela` : `de`, `a` [x, z],
+## `demi_largeur`) : la terre continue sous les yeux, pas sous les pieds ; infinie sans ce champ.
+static func beyond(at: Vector2, worn: Dictionary) -> float:
+	if not worn.has("au_dela"):
+		return INF
+	var from := Vector2(worn.au_dela.de[0], worn.au_dela.de[1])
+	var to := Vector2(worn.au_dela.a[0], worn.au_dela.a[1])
+	return at.distance_to(Geometry2D.get_closest_point_to_segment(at, from, to)) \
+		- float(worn.au_dela.demi_largeur)
 
 
 ## Terrain : un maillage de la grille, et sa collision en carte de hauteurs. [param worn] : la
@@ -96,7 +109,8 @@ static func terrain(field: TrailField, material: Material, worn: Dictionary = {}
 		for column in field.columns:
 			var at := field.point(column, row)
 			if not worn.is_empty():
-				tool.set_color(Color(wear_at(field.f[field.index(column, row)], at, worn, noise), 0, 0))
+				var d := minf(field.f[field.index(column, row)], beyond(at, worn))
+				tool.set_color(Color(wear_at(d, at, worn, noise), 0, 0))
 			# UV2 : le terrain vu du ciel, pour la lumière cuite ([BakedLight]).
 			tool.set_uv2(Vector2(float(column) / float(field.columns - 1),
 				float(row) / float(field.rows - 1)))

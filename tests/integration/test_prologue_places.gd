@@ -110,6 +110,49 @@ func test_escape_has_a_painted_night_sky() -> void:
 		place.free()
 
 
+## Second tour de critique : la nuit reste une nuit. L'eau ne passe pas la lune en clarté, la lune
+## est petite, et rien ne garde le vert vif du plein jour.
+func test_night_keeps_its_values() -> void:
+	for id: String in ["jardins_fleuve", "foret_fleuve"]:
+		var place := _place(id)
+		var world := place.get_node("Lumieres/Ambiance") as WorldEnvironment
+		var sky := world.environment.sky.sky_material as ShaderMaterial
+		assert_lt(float(sky.get_shader_parameter("lune_rayon")), 0.03, "%s : petite lune" % id)
+		var river := place.get_node("Salle/EauVive/fleuve") as MeshInstance3D
+		var water := river.material_override as ShaderMaterial
+		assert_lt(float(water.get_shader_parameter("moon_path")),
+			float(sky.get_shader_parameter("lune_eclat")), "%s : reflet sous la valeur de la lune" % id)
+		assert_gt(float(water.get_shader_parameter("moon_edge")), 0.995, "%s : traînée étroite" % id)
+		for prop: Dictionary in place.layout.data.props:
+			if str(prop.model).get_file() in ["fougere.glb", "palmier.glb"]:
+				assert_true(prop.has("tint"), "%s : %s teinté de nuit" % [id, prop.id])
+		place.free()
+
+
+## Les soldats de la porte ont une lumière chaude devant eux, sans ombre ni flamme de plus.
+func test_gate_soldiers_are_lit_from_the_front() -> void:
+	var state := GameState.new()
+	state.place = "jardins_fleuve"
+	state.flags = {"eclairage": "nuit"}
+	var place := Place.create(state)
+	add_child_autofree(place)
+	var found := 0
+	for light in place.get_node("Lumieres").find_children("Torche*", "OmniLight3D", true, false):
+		var at := (light as OmniLight3D).position
+		if absf(at.x) < 3.0 and at.z > -10.0:
+			found += 1
+			assert_false(bool(light.get_meta("casts_shadow")), "sans ombre")
+			assert_gt(light.light_color.r, light.light_color.b, "chaude")
+	assert_eq(found, 2, "un appoint par soldat")
+
+
+## Le sentier de la forêt va jusqu'à l'eau pour l'œil, mais le tracé reste dans le lieu.
+func test_forest_path_reaches_the_water() -> void:
+	var worn: Dictionary = RoomLayout.load_place("foret_fleuve").data.trace.usure
+	assert_lt(TrailBuilder.beyond(Vector2(-4.1, -21.0), worn), 0.0, "terre battue jusqu'à la rive")
+	assert_eq(TrailBuilder.beyond(Vector2(-4.1, -21.0), {}), INF, "rien sans le réglage")
+
+
 ## Texture peinte d'un sol ou d'un mur : matériau simple, ou sol usé d'un lieu tracé.
 func _painting(material: Material) -> Texture2D:
 	if material is ShaderMaterial:
