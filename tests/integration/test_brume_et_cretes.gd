@@ -3,6 +3,8 @@ extends GutTest
 ## matières partagées par le bord, budget des trois niveaux à tous les moments montrés.
 
 const PLACES := {"cretes": "jour", "sentier_brumes": "nuit", "foret_brumes": "nuit"}
+## Lieux voisins, tenus au même budget seulement.
+const NEIGHBORS: Array[String] = ["passe_basse", "ecole_monts", "cercle_rois"]
 
 
 func after_each() -> void:
@@ -110,7 +112,7 @@ func test_paths_melt_into_the_ground_and_bridges_do_not() -> void:
 
 func test_every_tier_budget_holds_at_every_moment() -> void:
 	var budget := PerfBudget.load_default()
-	for id: String in PLACES:
+	for id: String in PLACES.keys() + NEIGHBORS:
 		for moment: String in ["matin", "jour", "soir", "nuit"]:
 			var place := await _place(id, moment)
 			for tier in Graphics.tiers.order:

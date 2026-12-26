@@ -192,3 +192,23 @@ Toutes ces options sont inactives par défaut ; valeurs [D].
 
 Appris : une couleur de brouillard presque neutre (`#1f2736`) vire au mauve sous l'exposition de nuit ; `#14293c` reste
 bleu-gris. Au niveau bas, `dense` masque les touffes de crête et les pins du rebord (budget de 250 000 triangles).
+
+## Pierre posée, salle haute, bords adoucis (chapitres 1 et 2, quatrième lot)
+
+Toutes ces options sont inactives par défaut ; valeurs [D].
+
+- **Salle haute des Monts** (`architecture` genre `salle_monts`, [GreatHall], `data/decor/salle_haute.json`) : bâtisse
+  du point focal de l'École, soubassement et terrasse de pierre sèche, enduit, chaume, portique et bannières.
+- **Pierres autour d'un lieu** ([StoneWork], matière `galet` du lieu, sans ombre portée) : `dehors.pierres` (rochers sur
+  une lèvre ou une corniche), `dehors.dallages` (cercles de dalles presque au ras du sol, sans collision) et
+  `dehors.enclos` (muret bas qui suit un rectangle aux coins ronds ; seuls ses coins arrêtent le héros).
+- **Murets en galets** (`galets` sur une bâtisse `muret`) : une seule matière avec les murs voisins.
+- **Zone au bord fondu** (`fondu`, m) : le pavage s'efface dans l'herbe ; la dalle d'origine reste, cachée, pour sa
+  lumière cuite.
+- **Lèvre propre à un lieu** (`lointain.reglages.bords`) : mêmes clés que `bords` de la région. Un petit lieu rond a
+  besoin d'un `bruit` faible, sinon son bord d'herbe s'ouvre d'une encoche.
+- **Pins lointains sobres** (`dehors.pins[].sobre`, 0 à 1) : retire le bleu de la brume, cobalt de nuit.
+
+Appris : un éperon lointain en aplat se lit comme un panneau translucide derrière les cases ; en `forme` `massif`, abaissé
+par `altitude`, l'École redevient un village sur sa colline. Un rocher posé sur la crête d'un ravin semble flotter vu de
+côté : le reculer d'un mètre vers le sol plat, ou l'enfoncer dans la pente.

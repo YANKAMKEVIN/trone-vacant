@@ -54,13 +54,21 @@ static func veiled(paint: ShaderMaterial, share: float) -> ShaderMaterial:
 	return own
 
 
-## Donne la brume du moment ([param haze]) aux lignes voilées bâties sous [param place].
+## Donne la brume du moment ([param haze]) aux lignes voilées bâties sous [param place] ;
+## `sobre` (0 à 1) en retire le bleu, qui virait au cobalt de nuit.
 static func tune(specs: Array, place: Node, haze: Color) -> void:
 	for spec: Dictionary in specs:
 		for key in 4 if spec.has("voile") else 0:
 			var batch := place.get_node_or_null("Salle/Dehors/%s_%d" % [spec.id, key]) as MultiMeshInstance3D
 			if batch != null:
-				(batch.material_override as ShaderMaterial).set_shader_parameter("brume", haze)
+				(batch.material_override as ShaderMaterial).set_shader_parameter("brume",
+					sober(haze, float(spec.get("sobre", 0.0))))
+
+
+## [param haze] ramenée de la part [param share] vers le gris de même clarté.
+static func sober(haze: Color, share: float) -> Color:
+	var gray := haze.get_luminance()
+	return haze.lerp(Color(gray, gray, gray), share)
 
 
 ## Pieds (x, y, z) et hauteur (w) des arbres d'une ligne, sans le moteur : les mêmes à chaque visite.

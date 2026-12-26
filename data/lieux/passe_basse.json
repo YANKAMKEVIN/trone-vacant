@@ -1524,6 +1524,7 @@
       },
       {
         "id": "berge_haute",
+        "dense": true,
         "graine": 5,
         "points": [
           [
@@ -1630,6 +1631,7 @@
       },
       {
         "id": "corniche_camp",
+        "dense": true,
         "graine": 9,
         "points": [
           [

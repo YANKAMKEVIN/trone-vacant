@@ -39,3 +39,12 @@ func test_far_and_near_school_share_their_thatch_tint() -> void:
 	for place: String in ["sentier_brumes", "foret_brumes"]:
 		var school: Dictionary = RoomLayout.load_place(place).data.lointain.reglages.reperes_lieux.ecole
 		assert_true((school.teintes as Dictionary).has("chaume"), place)
+
+
+## Au bord du plateau de la Forêt, la brume de nuit teignait les pins en cobalt.
+func test_far_pines_can_lose_the_blue_of_the_night() -> void:
+	var haze := Color("14293c")
+	assert_eq(PineGrove.sober(haze, 0.0), haze, "inactif par défaut")
+	var calm := PineGrove.sober(haze, 0.7)
+	assert_lt(calm.s, haze.s * 0.6)
+	assert_almost_eq(calm.get_luminance(), haze.get_luminance(), 0.01)
