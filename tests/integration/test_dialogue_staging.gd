@@ -294,7 +294,22 @@ func test_gate_guards_hold_spears_and_run_to_their_combat_places() -> void:
 	assert_false(field.running("soldats_porte"), "en faction tant qu'on n'a pas répondu")
 	field.approach("soldats_porte")
 	assert_true(field.running("soldats_porte"))
+	# Bogue : la lance restait debout, talon au ras du sol, pendant la course (perche qui glisse).
+	await wait_process_frames(3)
+	var lift := deg_to_rad(float(ArmamentMesh.data().course.angle_deg))
+	var strides: Array[float] = []
+	for figure: Node3D in figures:
+		var shaft := (figure.get_node("Lance") as Node3D).global_basis.y.normalized()
+		assert_almost_eq(asin(shaft.y), lift, 0.02, "lance portée, inclinée")
+		assert_gt(shaft.dot(-figure.global_basis.z.normalized()), 0.7, "pointe vers l'avant")
+		var player := (figure.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer)
+		strides.append(player.current_animation_position / player.current_animation_length)
+	assert_almost_eq(absf(strides[0] - strides[1]), 0.5, 0.1, "pas du même pied")
 	await wait_until(func() -> bool: return not field.running("soldats_porte"), 8.0)
 	for figure: Node3D in figures:
 		assert_almost_eq(figure.position, figure.get_meta("place_combat") as Vector3,
 			Vector3.ONE * 0.05, "arrivé à sa place de combat")
+	await wait_process_frames(2)
+	for figure: Node3D in figures:
+		assert_almost_eq((figure.get_node("Lance") as Node3D).global_basis.y.normalized(), Vector3.UP,
+			Vector3.ONE * 0.01, "à l'arrêt, la lance se redresse")

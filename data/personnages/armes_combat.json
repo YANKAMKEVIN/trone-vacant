@@ -375,6 +375,11 @@
       ]
     }
   },
+  "course": {
+    "_doc": "Gardes postés qui courent à leurs places (SentryPost) [D] : angle_deg = hampe au-dessus de l'horizontale, pointe vers l'avant ; decalage_foulee = part du cycle de course d'écart entre deux gardes.",
+    "angle_deg": 35,
+    "decalage_foulee": 0.5
+  },
   "porteurs": {
     "kame": "lance",
     "alma": "baton",

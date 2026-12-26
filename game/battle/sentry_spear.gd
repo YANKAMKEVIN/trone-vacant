@@ -1,14 +1,14 @@
 class_name SentrySpear
 extends Node3D
 ## La lance d'une sentinelle hors combat : tenue verticale à côté de la main, talon au sol ; en
-## course, portée droite à hauteur de main ([SentryPost]). L'arme est celle de
-## `armes_combat.json`, comme au combat ([BattleEquipment]).
+## course, tenue à la main, pointe vers l'avant et le haut (`course.angle_deg`, [SentryPost]).
+## L'arme est celle de `armes_combat.json`, comme au combat ([BattleEquipment]).
 
 var skeleton: Skeleton3D
 var bone: int = -1
 ## Distance du talon à la prise (m).
 var grip_height: float = 0.65
-## En course : la lance suit la main, talon décollé.
+## En course : la lance suit la main, talon décollé, penchée vers l'avant.
 var carried: bool = false
 
 
@@ -38,4 +38,7 @@ func _process(_delta: float) -> void:
 		return
 	var hand := skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
 	var figure := get_parent() as Node3D
+	# Repère du garde, qui regarde vers −z : la hampe (+y) bascule vers l'avant pendant la course.
+	var lift := float((ArmamentMesh.data().get("course", {}) as Dictionary).get("angle_deg", 35.0))
+	basis = Basis(Vector3.RIGHT, deg_to_rad(lift - 90.0)) if carried else Basis.IDENTITY
 	global_position = Vector3(hand.x, hand.y if carried else figure.global_position.y + grip_height, hand.z)
