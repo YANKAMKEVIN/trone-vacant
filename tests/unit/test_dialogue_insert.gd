@@ -78,6 +78,9 @@ func test_every_insert_in_the_story_targets_a_prop_of_its_place() -> void:
 		for step: Variant in scene.get("etapes", []):
 			if step is Dictionary and str((step as Dictionary).get("plan", "")) == DialogueCut.INSERT:
 				found += 1
+				if (step as Dictionary).has("cadrage"):  # plan fixe écrit, sans objet
+					assert_false(DialogueInsert.fixed(step.cadrage, {}).is_empty(), "%s : cadrage" % path)
+					continue
 				var focus := DialogueInsert.focus(place.get("props", []), str(step.get("objet", "")))
 				assert_false(focus.is_empty(), "%s : objet « %s » absent de %s" % [path, step.get("objet", ""), lieu])
 	assert_gt(found, 0, "le récit contient des plans d'insert")

@@ -9,11 +9,14 @@
     {
       "dit": "soldat_lance",
       "texte": "Halte ! Personne ne sort du palais.",
+      "plan": "insert",
+      "cadrage": {"oeil": [0.0, 2.4, 0.9], "vise": [0.0, 1.7, -10.6], "fov_deg": 34.0},
       "humeur": "colere"
     },
     {
       "dit": "fatou",
       "texte": "Derrière moi, les enfants.",
+      "plan": "rapproche",
       "humeur": "solennel"
     },
     {
@@ -36,11 +39,13 @@
     {
       "dit": "alma",
       "texte": "Je… je n'ai rien fait. C'est sorti de mes mains, tout seul.",
+      "plan": "rapproche",
       "humeur": "peur"
     },
     {
       "dit": "fatou",
       "texte": "Plus tard. Courez !",
+      "plan": "rapproche",
       "humeur": "peur"
     },
     {
@@ -49,16 +54,19 @@
     {
       "dit": "soldat_lance",
       "texte": "Deux enfants ! Ils sont deux, vers le fleuve !",
+      "plan": "rapproche",
       "humeur": "colere"
     },
     {
       "dit": "fatou",
       "texte": "Ils cherchent deux enfants. Séparés, vous avez une chance. Je la protège, prince. Je te le jure.",
+      "plan": "rapproche",
       "humeur": "solennel"
     },
     {
       "dit": "alma",
       "texte": "Kamé, ne me lâche pas !",
+      "plan": "gros_plan",
       "humeur": "peur"
     },
     {

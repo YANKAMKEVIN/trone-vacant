@@ -39,9 +39,15 @@ static func set_focus(context: Node, camera: Camera3D, settings: Dictionary, kin
 	camera.attributes = attrs
 
 
-## Pose du plan d'insert sur l'objet [param id] du lieu, vu du côté de [param face] ; vide si
-## l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
-static func insert_pose(place: Place, settings: Dictionary, id: String, face: Vector3) -> Dictionary:
+## Pose du plan d'insert de la réplique [param step] : son « cadrage » écrit (plan fixe : ce que
+## disent les images quand personne n'est à filmer), sinon l'« objet » du lieu vu du côté de
+## [param face] ; vide si l'objet n'existe pas (le plan retombe alors sur un plan rapproché).
+static func insert_pose(place: Place, settings: Dictionary, step: Dictionary, face: Vector3) -> Dictionary:
+	var fixed := DialogueInsert.fixed(step.get("cadrage", {}),
+		(settings.get("plans", {}) as Dictionary).get("insert", {}))
+	if not fixed.is_empty():
+		return fixed
+	var id := str(step.get("objet", ""))
 	var focus := DialogueInsert.focus(place.layout.data.get("props", []), id)
 	if focus.is_empty():
 		push_warning("Plan d'insert : objet « %s » inconnu dans %s" % [id, place.layout.id])

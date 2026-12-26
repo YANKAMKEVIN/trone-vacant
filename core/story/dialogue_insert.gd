@@ -18,6 +18,19 @@ static func focus(props: Array, id: String) -> Dictionary:
 	return {}
 
 
+## Plan fixe écrit dans la réplique ({"oeil": [x, y, z], "vise": [x, y, z], "fov_deg"}), en
+## mètres dans le lieu ; vide s'il manque l'œil ou la visée.
+static func fixed(framing: Variant, spec: Dictionary) -> Dictionary:
+	if not framing is Dictionary:
+		return {}
+	var eye: Array = (framing as Dictionary).get("oeil", [])
+	var aim: Array = (framing as Dictionary).get("vise", [])
+	if eye.size() != 3 or aim.size() != 3:
+		return {}
+	return {"oeil": Vector3(eye[0], eye[1], eye[2]), "vise": Vector3(aim[0], aim[1], aim[2]),
+		"fov": float((framing as Dictionary).get("fov_deg", spec.get("fov_deg", 34.0)))}
+
+
 ## Pose de la caméra : {"oeil", "vise", "fov"}. Elle se place du côté de [param from] (le visage
 ## de celui qui parle), écartée de « angle_deg » pour ne pas filmer de face, à une distance
 ## proportionnelle à la taille de l'objet.

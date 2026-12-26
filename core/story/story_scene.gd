@@ -97,8 +97,9 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 				problems.append("humeur inconnue « %s »" % step.humeur)
 			if step.has("plan") and not (str(step.plan) in DialogueCut.KINDS or str(step.plan) == DialogueCut.INSERT):
 				problems.append("plan inconnu « %s »" % step.plan)
-			if str(step.get("plan", "")) == DialogueCut.INSERT and str(step.get("objet", "")).is_empty():
-				problems.append("plan insert sans « objet »")
+			if str(step.get("plan", "")) == DialogueCut.INSERT and str(step.get("objet", "")).is_empty() \
+					and DialogueInsert.fixed(step.get("cadrage", {}), {}).is_empty():
+				problems.append("plan insert sans « objet » ni « cadrage »")
 		"choix":
 			var options: Variant = step["choix"]
 			if not options is Array or (options as Array).size() < MIN_CHOICES \

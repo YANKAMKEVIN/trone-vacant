@@ -17,6 +17,9 @@ func _place(flags: Dictionary = {"eclairage": "fete", "prologue.en_cours": true}
 	var place := Place.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)
+	# À l'arrivée, le nom du lieu reste seul avant la première réplique.
+	if place.story.is_playing():
+		await wait_until(func() -> bool: return place.story.panel.visible, 6.0)
 	return place
 
 
@@ -204,3 +207,52 @@ func test_insert_on_an_unknown_prop_falls_back_to_a_close_shot() -> void:
 	staging._on_started("essai")
 	staging._on_line({"dit": "alma", "texte": "Rien.", "plan": "insert", "objet": "absent"})
 	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "objet introuvable : plan rapproché")
+
+
+func test_prologue_place_name_leaves_before_the_first_line() -> void:
+	var state := GameState.new()
+	state.place = "appartements_aube"
+	state.position = Vector3(0, 0, 5)
+	state.flags = {"eclairage": "fete", "prologue.en_cours": true}
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	var story := place.story
+	assert_true(story.title.is_showing())
+	assert_true(story.is_playing())
+	assert_false(story.panel.visible, "le nom du lieu d'abord, sans réplique")
+	await wait_until(func() -> bool: return story.panel.visible, 5.0)
+	assert_almost_eq(story.title.modulate.a, 0.0, 0.01, "le nom est parti avant la première réplique")
+
+
+func test_gate_shot_shows_the_two_guards_flanking_the_arch() -> void:
+	var state := GameState.new()
+	state.place = "jardins_fleuve"
+	state.position = Vector3(0, 0, 10)
+	state.flags = {"eclairage": "nuit", "prologue.en_cours": true}
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_until(func() -> bool: return place.story.panel.visible, 8.0)
+	var staging := place.story.staging
+	assert_eq(str(staging.shot.get("plan", "")), "insert", "« Halte ! » : on voit la porte, pas Kamé")
+	var field: EncounterField = place.get_node("Rencontres")
+	var figures: Array = field.guards[0].figures
+	assert_eq(figures.size(), 2)
+	assert_lt((figures[0] as Node3D).position.x, -0.5, "un soldat à gauche de l'arche")
+	assert_gt((figures[1] as Node3D).position.x, 0.5, "l'autre à droite")
+	var camera := staging.camera
+	var aim := camera.global_position - camera.global_transform.basis.z
+	for figure: Node3D in figures:
+		var head := figure.global_position + Vector3.UP * 1.6
+		var h := DialogueFrame.screen_height(camera.global_position, aim, camera.fov, head)
+		assert_between(h, -0.4, 0.8, "la tête du soldat est au-dessus du panneau (%.2f)" % h)
+
+
+## Une seule image la plus serrée par scène forte (le dernier mot de Nalé).
+func test_nale_farewell_has_a_single_close_up() -> void:
+	var tight := 0
+	for step: Dictionary in StoryCatalog.shared().scene("prologue_07").steps:
+		if step.has("dit"):
+			assert_true(step.has("plan"), "chaque réplique a son plan écrit")
+			tight += 1 if str(step.get("plan", "")) == "gros_plan" else 0
+	assert_eq(tight, 1)
