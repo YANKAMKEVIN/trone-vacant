@@ -63,3 +63,11 @@ func test_a_place_can_have_its_own_lip() -> void:
 	assert_eq((own.bords.anneaux as Array).size(), 1)
 	assert_gt((region.bords.anneaux as Array).size(), 1, "région partagée inchangée")
 	assert_true(own.bords.has("sol"), "le reste est gardé")
+
+
+func test_loose_slabs_need_no_ring() -> void:
+	var spec: Dictionary = _specs("ecole_monts", "dallages")[0]
+	var slabs := _build("ecole_monts", {"dallages": [spec]}).get_node(str(spec.id)) as MeshInstance3D
+	var box := slabs.mesh.get_aabb()
+	assert_gt(box.size.x, 18.0, "tout le pied de la terrasse")
+	assert_between(slabs.position.y + box.end.y, 0.02, 0.09, "presque au ras du pavé")

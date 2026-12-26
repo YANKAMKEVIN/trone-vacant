@@ -204,7 +204,7 @@ Toutes ces options sont inactives par défaut ; valeurs [D].
   `dehors.enclos` (muret bas qui suit un rectangle aux coins ronds ; seuls ses coins arrêtent le héros).
 - **Murets en galets** (`galets` sur une bâtisse `muret`) : une seule matière avec les murs voisins.
 - **Zone au bord fondu** (`fondu`, m) : le pavage s'efface dans l'herbe ; la dalle d'origine reste, cachée, pour sa
-  lumière cuite.
+  lumière cuite. `meandre` (m) : larges avancées et reculs du bord.
 - **Lèvre propre à un lieu** (`lointain.reglages.bords`) : mêmes clés que `bords` de la région. Un petit lieu rond a
   besoin d'un `bruit` faible, sinon son bord d'herbe s'ouvre d'une encoche.
 - **Pins lointains sobres** (`dehors.pins[].sobre`, 0 à 1) : retire le bleu de la brume, cobalt de nuit.
@@ -212,3 +212,6 @@ Toutes ces options sont inactives par défaut ; valeurs [D].
 Appris : un éperon lointain en aplat se lit comme un panneau translucide derrière les cases ; en `forme` `massif`, abaissé
 par `altitude`, l'École redevient un village sur sa colline. Un rocher posé sur la crête d'un ravin semble flotter vu de
 côté : le reculer d'un mètre vers le sol plat, ou l'enfoncer dans la pente.
+
+Appris : des joints effacés au milieu d'un pavage venaient de la texture, dont les bords avaient été fondus l'un dans
+l'autre (pierres dédoublées). `tools/assets/raccord_texture.py` recoud le centre net de l'image, sans génération.

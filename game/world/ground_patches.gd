@@ -10,7 +10,7 @@ extends RefCounted
 ## (teinte si la texture manque), `metal` (reflet métallique, pour l'eau). Une zone `decal`
 ## (chemin d'une image à transparence : natte, cercle gravé) pose l'image entière à plat, sans
 ## répétition ni collision, tournée de `yaw_deg`. `fondu` (m) : le bord s'efface dans le sol, d'un tracé
-## irrégulier, au lieu de finir en dalle nette.
+## irrégulier, au lieu de finir en dalle nette ; `meandre` (m) y ajoute de larges avancées et reculs.
 
 ## Épaisseur d'une zone sans « hauteur » [D] : juste au-dessus du sol, sans z-fighting.
 const DEFAULT_HEIGHT: float = 0.02
@@ -71,6 +71,7 @@ static func place(zone: Dictionary, surfaces: Dictionary) -> Node3D:
 ## Nappe au bord fondu, à la matière d'un chemin ([SoftPath]) : grille fine dont l'opacité tombe vers le bord.
 static func faded(zone: Dictionary, surfaces: Dictionary) -> MeshInstance3D:
 	var fade := float(zone.fondu)
+	var drift := float(zone.get("meandre", 0.0))
 	var half := Vector2(zone.taille[0], zone.taille[1]) / 2.0
 	var plane := PlaneMesh.new()
 	plane.size = half * 2.0
@@ -84,6 +85,7 @@ static func faded(zone: Dictionary, surfaces: Dictionary) -> MeshInstance3D:
 	for p: Vector3 in arrays[Mesh.ARRAY_VERTEX]:
 		# Coins arrondis : distance au rectangle rentré de `fondu`, puis un méandre.
 		var past := (Vector2(absf(p.x), absf(p.z)) - (half - Vector2.ONE * fade).max(Vector2.ZERO)).max(Vector2.ZERO).length()
+		past += drift * noise.get_noise_2d(p.x * 1.7 + 40.0, p.z * 0.6)
 		var rim := maxf(half.x - absf(p.x), 0.0) * maxf(half.y - absf(p.z), 0.0)
 		var alpha := clampf(1.0 - past / fade + 0.75 * noise.get_noise_2d(p.x, p.z), 0.0, 1.0)
 		tones.append(Color(1, 1, 1, alpha if rim > 0.001 else 0.0))

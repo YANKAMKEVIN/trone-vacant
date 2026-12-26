@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## - `pierres` : [{id, points [[x, z, taille], …], graine, enfonce (part cachée sous le sol)}], chacune sur le terrain ;
 ## - `dallages` : [{id, centre [x, z], anneaux [[rayon, nombre, largeur], …], epaisseur, graine}], cercles de dalles
-##   presque au ras du sol : on marche dessus ;
+##   presque au ras du sol : on marche dessus ; `points` [[x, z, largeur], …] (autour du centre) : dalles éparses ;
 ## - `enclos` : [{id, taille [l, p], coin (rayon), hauteur, epaisseur, vides [[cap (°), demi-angle], …], graine}],
 ##   muret bas de pierre sèche qui suit un rectangle aux coins ronds ; seuls ses coins arrêtent le héros, les bords
 ##   droits étant déjà tenus par ceux du lieu.
@@ -76,7 +76,12 @@ static func _paving(spec: Dictionary) -> ArrayMesh:
 	rng.seed = int(spec.get("graine", 1))
 	var deep := float(spec.get("epaisseur", 0.1))
 	var buf := ShapeBuffer.new()
-	for ring: Array in spec.anneaux:
+	for p: Array in spec.get("points", []):
+		var wide := float(p[2])
+		var slab := KitShapes._block(Vector3(wide, deep, wide * rng.randf_range(0.6, 0.85)), minf(0.04, deep * 0.45), 0.02, 0.05, rng.randi(), -INF, 2)
+		buf.stone(slab, Transform3D(Basis(Vector3.UP, rng.randf_range(-0.5, 0.5)), Vector3(p[0], rng.randf_range(-0.012, 0.012), p[1])),
+			DryStone._tone(spec.get("teintes", TONES), rng))
+	for ring: Array in spec.get("anneaux", []):
 		var count := int(ring[1])
 		for i in count:
 			var angle := TAU * (i + rng.randf_range(-0.1, 0.1)) / count
