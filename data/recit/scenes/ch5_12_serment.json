@@ -51,6 +51,10 @@
       "province": "hautes_savanes"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "serment_place"
+    },
+    {
       "aller": "jure",
       "si": "serment.hautes_savanes=jure"
     },
@@ -61,7 +65,9 @@
     {
       "dit": "assiatou",
       "texte": "Tu as gagné un combat, prince. Pas encore un peuple.",
-      "humeur": "fierte"
+      "humeur": "fierte",
+      "plan": "insert",
+      "objet": "assiatou"
     },
     {
       "aller": "koffi"
@@ -72,7 +78,9 @@
     {
       "dit": "assiatou",
       "texte": "Tu nous as fait une promesse, prince. Garde tes serments.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "plan": "insert",
+      "objet": "assiatou"
     },
     {
       "aller": "koffi"
@@ -83,7 +91,9 @@
     {
       "dit": "assiatou",
       "texte": "Les Savanes ont juré à ton père parce qu'il nous avait épargnés. Elles te jurent parce que tu nous as aidés. Ce n'est pas la même chose, et c'est mieux.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "plan": "insert",
+      "objet": "assiatou"
     },
     {
       "notification": "Les Hautes Savanes ont juré",
@@ -100,7 +110,9 @@
       "dit": "koffi",
       "texte": "Le Grenier est à toi. Les Savanes, pas encore. Quand Essomba viendra, ce sera important.",
       "humeur": "doute",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "aller": "koffi_reponse"
@@ -112,26 +124,38 @@
       "dit": "koffi",
       "texte": "Tu as gagné une province. Essomba en a six. Quand il viendra, souviens-toi que je t'avais prévenu.",
       "humeur": "doute",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "etiquette": "koffi_reponse"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "serment_vers_koffi"
+    },
+    {
       "dit": "kame",
       "texte": "Et toi, quand il viendra, de quel côté tu seras ?",
-      "humeur": "question"
+      "humeur": "question",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "koffi",
       "texte": "Du côté des greniers. Comme toujours.",
-      "humeur": "fierte"
+      "humeur": "fierte",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "dit": "nafi",
       "texte": "Les greniers sont rouverts. Les enfants mangent ce soir. Moi, je viens avec toi : il reste des greniers ailleurs.",
       "humeur": "joie",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "nafi"
     },
     {
       "evenement": "carton",
@@ -159,6 +183,16 @@
     },
     {
       "objectif": "Repose-toi au foyer de Kélenga"
+    },
+    {
+      "lieu": "kelenga",
+      "position": [
+        0.0,
+        4.5
+      ],
+      "orientation": 0.0,
+      "moment": "nuit",
+      "eclairage": ""
     }
   ]
 }

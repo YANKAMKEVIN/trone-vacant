@@ -7,22 +7,32 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "conseil_place"
+    },
+    {
       "dit": "koffi",
       "texte": "La loi d'Essomba pend les déserteurs. Livrez-les-moi, et le Tribut de cette lune sera divisé par deux.",
       "humeur": "fierte",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "assiatou",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "dit": "ancien",
       "texte": "Un enfant est mort. Les Anciens demandent justice.",
       "humeur": "tristesse",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "assiatou",
+      "plan": "insert",
+      "objet": "ancien"
     },
     {
       "dit": "jeune",
       "texte": "Ce sont des soldats. Ils connaissent le fort. Les Jeunes demandent qu'on les garde.",
       "humeur": "vif",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "assiatou",
+      "plan": "insert",
+      "objet": "jeune"
     },
     {
       "aller": "avec_mere",
@@ -31,7 +41,9 @@
     {
       "dit": "assiatou",
       "texte": "Le voyageur les a pris. Que le voyageur décide.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "plan": "insert",
+      "objet": "assiatou"
     },
     {
       "cinematique": false
@@ -58,12 +70,16 @@
       "dit": "kadi",
       "texte": "Il avait onze ans. Il gardait les chèvres. Dis-moi, prince, ce que vaut ta clémence pour lui.",
       "humeur": "tristesse",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "kadi"
     },
     {
       "dit": "assiatou",
       "texte": "Le voyageur les a pris. Que le voyageur décide, ou qu'il laisse décider la mère.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "plan": "insert",
+      "objet": "assiatou"
     },
     {
       "cinematique": false
@@ -102,16 +118,24 @@
       "acte": "justice"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "conseil_verdict"
+    },
+    {
       "dit": "koffi",
       "texte": "Tu as respecté ta parole devant la Lance. Je m'en souviendrai.",
       "humeur": "neutre",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "dit": "nafi",
       "texte": "Sept hommes qui avaient faim. Tu les donnes à celui qui nous affame.",
       "humeur": "colere",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "nafi"
     },
     {
       "aller": "suite"
@@ -130,15 +154,23 @@
       "acte": "pardon"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "conseil_verdict"
+    },
+    {
       "dit": "chef_deserteurs",
       "texte": "Tu nous gardes ? Alors on te doit la vie. Le Grenier, on le connaît : il y a un passage par les caves.",
-      "humeur": "surprise"
+      "humeur": "surprise",
+      "plan": "insert",
+      "objet": "chef_deserteurs"
     },
     {
       "dit": "koffi",
       "texte": "Je vais devoir mentir à Essomba. Je n'aime pas mentir, prince. Ça se paie.",
       "humeur": "doute",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "aller": "suite"
@@ -157,50 +189,70 @@
       "acte": "jugement_mere"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "conseil_mere"
+    },
+    {
       "dit": "kadi",
       "texte": "Tu vivras. Tu travailleras mes champs jusqu'à ta mort. Chaque grain, tu le planteras pour lui.",
       "humeur": "solennel",
-      "interlocuteur": "bouba"
+      "interlocuteur": "bouba",
+      "plan": "insert",
+      "objet": "kadi"
     },
     {
       "dit": "bouba",
       "texte": "Je resterai. Mais je voudrais qu’un jour vous me laissiez partir.",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "plan": "insert",
+      "objet": "bouba"
     },
     {
       "dit": "nafi",
       "texte": "Pour toute sa vie ? On lui laisse vivre, mais qui décide encore pour lui ?",
       "humeur": "doute",
-      "interlocuteur": "kadi"
+      "interlocuteur": "kadi",
+      "plan": "insert",
+      "objet": "nafi"
     },
     {
       "dit": "kadi",
       "texte": "Ne m’appelle pas clémente. Mon fils n’aura plus une seule saison.",
       "humeur": "tristesse",
-      "interlocuteur": "nafi"
+      "interlocuteur": "nafi",
+      "plan": "insert",
+      "objet": "kadi"
     },
     {
       "dit": "kame",
       "texte": "Ce jugement devra pouvoir être revu. Devant le village. Pas dans le secret d’une maison.",
       "humeur": "solennel",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "assiatou",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "assiatou",
       "texte": "Je l’entends. Kadi aussi devra répondre au village.",
       "humeur": "solennel",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "assiatou"
     },
     {
       "dit": "chef_deserteurs",
       "texte": "Les autres te suivront, prince. Et le Grenier a un passage par les caves.",
-      "humeur": "neutre"
+      "humeur": "neutre",
+      "plan": "insert",
+      "objet": "chef_deserteurs"
     },
     {
       "dit": "koffi",
       "texte": "Une mère a refusé la corde. Le village devra revoir son jugement. Et moi, je devrai quand même mentir à Essomba.",
       "humeur": "doute",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "assiatou",
+      "plan": "insert",
+      "objet": "koffi"
     },
     {
       "aller": "suite"

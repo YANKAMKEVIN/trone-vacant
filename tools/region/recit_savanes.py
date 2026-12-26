@@ -122,6 +122,9 @@ CROWD = {
     "serment_koffi": ("koffi", "koffi", [4.6, 5.2], 135, "ch5.etape=serment", ""),
     "serment_tiemoko": ("tiemoko", "tiemoko", [-1.2, 5.2], -145, "ch5.etape=serment", ""),
     "serment_issa": ("issa", "issa", [.7, 7.8], 180, "ch5.etape=serment & ch5.issa=delivre", ""),
+    # Tidiane suit Kamé : sans corps de scène il s'arrête devant Assiatou et bouche son cadre.
+    "serment_tidiane": ("tidiane", "tidiane_adulte", [3.5, 9.3], 28, "ch5.etape=serment", ""),
+    "conseil_tidiane": ("tidiane", "tidiane_adulte", [3.2, 9.6], 22, "ch5.etape=conseil", ""),
     "camp_chef": ("chef_deserteurs", "deserteur_chef", [100.8, -49.4], -120, "ch5.etape=camp", "attendre"),
     "tiemoko_epreuve": ("tiemoko", "tiemoko", [-127.4, -10.0], 45, OPEN + " & secret.savanes_inscription & !recit.ch5_06_epreuve", "veiller"),
     "epreuve_soldat": ("soldat_lance", "lancier_casque", [-134.0, -16.6], -138, OPEN + " & secret.savanes_inscription & !combat.falaises", "veiller"),

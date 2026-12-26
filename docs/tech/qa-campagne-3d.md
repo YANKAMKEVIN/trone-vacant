@@ -1399,3 +1399,17 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch4-rempart-tour2.jpg`, 
 
 Limites : la hampe de la lance traverse encore le cadre pendant une demi-seconde à l'arrivée de Sika ; la tête de l'enfant n'est pas sur le traversin ; avant le début de la scène, l'enfant est encore debout dans la place (la pose n'existe que pendant les prises).
 
+## Chapitre 5, conseil et serment : qui parle à qui (critique artistique, 26/12)
+
+Critique : 13 à 15/20. Trois points repris, sur les deux scènes de la place.
+
+1. **Regards vers l'objectif ou le ciel, personne ne sait qui est où.** Les deux scènes passaient par les cadres automatiques du dialogue. Chacune s'ouvre maintenant sur une prise (`conseil_place`, `serment_place`) : Kamé entre et se place face à Assiatou, plan large de situation, puis chaque réplique a son cadre écrit (`plan: insert`, un cadre par personne). Les corps et les regards sont tournés vers l'interlocuteur : au conseil Koffi, l'Ancien et la Jeune plaident devant Assiatou, puis tout le cercle se tourne vers Kamé après son choix (`conseil_verdict`), ou vers Kadi et Bouba quand la mère juge (`conseil_mere`) ; au serment Kamé se tourne vers Koffi pour sa question (`serment_vers_koffi`). Les visages sont cadrés au tiers haut, au-dessus de la boîte de dialogue.
+2. **Assiatou en profil perdu au serment.** Son cadre est pris de trois quarts face, à une vingtaine de degrés de son axe, coiffe entière, le brasero hors du champ.
+3. **La place en plein jour autour du rêve.** Deux causes. Le carton « Cette nuit-là, Kamé rêve. » laissait voir la place : le jeton `NUIT` est translucide (84 %), le carton est désormais opaque (`game/story/story_card.gd`, vaut pour tous les cartons). Et après le rêve on revenait sur la place au soleil : la scène se termine maintenant par un passage à Kélenga de nuit, comme le conseil, et l'écran reste noir entre la fin du rêve et ce passage (`StoryCard.hold`, seulement si la scène voyage ensuite). Le chapitre 6 repart au matin (`ch6_00_raccord`).
+
+Constat annexe : Tidiane, qui suit Kamé, s'arrêtait devant Assiatou et bouchait son cadre. Il a un corps de scène au conseil et au serment, derrière Kamé (`conseil_tidiane`, `serment_tidiane`).
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch5-tour2.jpg` (conseil en haut, serment en bas) ; clips `build/qa-campagne/ch5-tour2/ch5-conseil-tour2.mp4` (branche Pardon, 853 images) et `ch5-serment-tour2.mp4` (1 291 images), scènes finies sans erreur ; la branche Justice du conseil a aussi été filmée. `tests/unit/test_ch5_council_staging.gd` 4/4 ; 286 tests du chapitre, du récit et des régions verts ; robot 3D `chapitre5_region` et robot 2D `chapitre5_justice` (455 s, 55 sauvegardes) réussis ; données, traductions et tailles valides.
+
+Limites : le fût de l'arbre occupe encore le bord gauche du cadre d'Assiatou ; les regards sont fixés par groupe de répliques, pas réplique par réplique ; les branches Mère et Issa délivré ne sont pas filmées ; le réveil de nuit n'est pas visible au banc (il ne joue pas les voyages), il est prouvé par les robots et reste à voir dans un film continu ; même clip de parole pour tous, Nafi isolée de sa texture et flamme du foyer non repris ici.
+

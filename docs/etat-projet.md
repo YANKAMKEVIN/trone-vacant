@@ -85,6 +85,8 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitre 4, rempart (26/12)** : l'enfant est couchée sur une natte dans toutes les prises, comme le dit le texte ; Sika arrive en courant, freine à vue et la caméra ne la cache plus derrière le soldat. Tests et robot 3D verts.
 
+**Chapitre 5, conseil et serment (26/12)** : plan de situation puis un cadre écrit par réplique, corps et regards tournés vers l'interlocuteur, Tidiane placé hors des champs, carton de nuit opaque et réveil de nuit après le rêve. Tests, robots 3D et 2D verts. Le réveil de nuit reste à voir dans un film continu.
+
 Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12

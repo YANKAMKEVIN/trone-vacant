@@ -17,7 +17,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade = ColorRect.new()
-	shade.color = UiTokens.color("NUIT")
+	# Opaque : le jeton NUIT laisse passer le décor, et un carton de nuit montrait la place en plein jour.
+	shade.color = Color(UiTokens.color("NUIT"), 1.0)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
@@ -41,6 +42,13 @@ func play(text: String, seconds: float = DEFAULT_S) -> void:
 	await tween.finished
 	visible = false
 	done.emit()
+
+
+## Tient l'écran noir, sans texte, jusqu'à ce que le lieu soit remplacé (fin de rêve avant un voyage).
+func hold() -> void:
+	line.text = ""
+	modulate.a = 1.0
+	visible = true
 
 
 func is_showing() -> bool:
