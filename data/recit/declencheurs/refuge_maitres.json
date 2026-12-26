@@ -51,10 +51,10 @@
       "id": "sekou_refuge",
       "personnage": "sekou",
       "position": [
-        -1.4,
-        -1.2
+        0.2,
+        2.7
       ],
-      "orientation_deg": 135,
+      "orientation_deg": -76,
       "si": "ch1.etape=foyer | ch1.etape=lance"
     }
   ]

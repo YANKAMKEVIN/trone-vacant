@@ -9,7 +9,22 @@
     {
       "dit": "kame",
       "texte": "(Deux yeux dans la brume. Puis deux autres, plus haut. Le léopard.)",
-      "humeur": "peur"
+      "humeur": "peur",
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          1.2,
+          1.8,
+          2.4
+        ],
+        "vise": [
+          -0.4,
+          0.55,
+          -2.8
+        ],
+        "fov_deg": 40
+      }
     },
     {
       "dit": "kame",
@@ -39,7 +54,22 @@
     {
       "dit": "kame",
       "texte": "(L'aube. Le léopard recule, se retourne, et la brume l'efface.)",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          1.2,
+          1.8,
+          2.4
+        ],
+        "vise": [
+          -0.4,
+          0.55,
+          -2.8
+        ],
+        "fov_deg": 40
+      }
     },
     {
       "attendre": 1.0

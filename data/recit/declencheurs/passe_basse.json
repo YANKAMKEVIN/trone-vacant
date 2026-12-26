@@ -40,10 +40,10 @@
       "id": "tchami",
       "personnage": "tchami",
       "position": [
-        0.6,
-        30.2
+        1.6,
+        24.4
       ],
-      "orientation_deg": 0,
+      "orientation_deg": -16,
       "si": "ch2.etape=passe"
     },
     {

@@ -9,7 +9,23 @@
     {
       "dit": "sekou",
       "texte": "(Il défait un long paquet de toile près du feu.)",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "se_tourne": true,
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          -1.6,
+          1.45,
+          -2.3
+        ],
+        "vise": [
+          -0.8,
+          1.0,
+          0.2
+        ],
+        "fov_deg": 40
+      }
     },
     {
       "dit": "sekou",

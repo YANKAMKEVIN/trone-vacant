@@ -12,7 +12,8 @@
     {
       "dit": "sekou",
       "texte": "(Il tend un bol fumant, puis pose une couverture sur les épaules de l'enfant.) Mange.",
-      "humeur": "tendresse"
+      "humeur": "tendresse",
+      "se_tourne": true
     },
     {
       "dit": "sekou",

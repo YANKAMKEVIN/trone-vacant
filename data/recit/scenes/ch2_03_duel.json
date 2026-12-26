@@ -8,7 +8,8 @@
     },
     {
       "dit": "ramata",
-      "texte": "Le vent te pousse. Laisse-le faire, et frappe quand il te ramène."
+      "texte": "Le vent te pousse. Laisse-le faire, et frappe quand il te ramène.",
+      "se_tourne": true
     },
     {
       "cinematique": false
@@ -23,7 +24,9 @@
     },
     {
       "dit": "ramata",
-      "texte": "(Elle rit, une fois.) Bien. Très bien."
+      "texte": "(Elle rit, une fois.) Bien. Très bien.",
+      "humeur": "joie",
+      "se_tourne": true
     },
     {
       "aller": "suite"
@@ -33,7 +36,8 @@
     },
     {
       "dit": "ramata",
-      "texte": "Tu tiens encore ton sabre comme une lance. Ça passera."
+      "texte": "Tu tiens encore ton sabre comme une lance. Ça passera.",
+      "se_tourne": true
     },
     {
       "etiquette": "suite"

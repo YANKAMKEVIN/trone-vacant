@@ -9,7 +9,22 @@
     {
       "dit": "kame",
       "texte": "Une lumière…",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          6.8,
+          1.7,
+          -1.6
+        ],
+        "vise": [
+          0.0,
+          0.9,
+          -3.2
+        ],
+        "fov_deg": 36
+      }
     },
     {
       "attendre": 1.2
@@ -17,7 +32,22 @@
     {
       "dit": "kame",
       "texte": "(Ses jambes lâchent. La porte s'ouvre sur une silhouette et un feu.)",
-      "humeur": "tristesse"
+      "humeur": "tristesse",
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          0.0,
+          1.2,
+          -0.4
+        ],
+        "vise": [
+          2.5,
+          1.35,
+          -5.4
+        ],
+        "fov_deg": 30
+      }
     },
     {
       "attendre": 1.0

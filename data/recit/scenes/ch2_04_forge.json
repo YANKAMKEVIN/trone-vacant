@@ -5,7 +5,8 @@
   "etapes": [
     {
       "dit": "ngando",
-      "texte": "Prends ça. La masse de la Forge."
+      "texte": "Prends ça. La masse de la Forge.",
+      "se_tourne": true
     },
     {
       "pose": {

@@ -29,10 +29,10 @@
       "id": "ramata",
       "personnage": "ramata",
       "position": [
-        0,
-        -30.2
+        1.2,
+        -25.6
       ],
-      "orientation_deg": 0,
+      "orientation_deg": -159,
       "si": "ch2.etape=cretes"
     }
   ]

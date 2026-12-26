@@ -5,7 +5,23 @@
   "etapes": [
     {
       "dit": "sekou",
-      "texte": "Sept ans. Montre-moi ce que tu sais faire."
+      "texte": "Sept ans. Montre-moi ce que tu sais faire.",
+      "se_tourne": true,
+      "plan": "insert",
+      "cadrage": {
+        "depuis_heros": true,
+        "oeil": [
+          2.5,
+          1.55,
+          -2.85
+        ],
+        "vise": [
+          -0.6,
+          1.15,
+          -1.0
+        ],
+        "fov_deg": 42
+      }
     },
     {
       "evenement": "combat",
@@ -13,7 +29,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Ton corps sait des choses que ta tête ignore encore."
+      "texte": "Ton corps sait des choses que ta tête ignore encore.",
+      "se_tourne": true
     },
     {
       "aller": "choisir",
@@ -21,7 +38,8 @@
     },
     {
       "dit": "sekou",
-      "texte": "Tu m'as menti, une fois. Tu avais douze ans, et tu revenais de la Forêt."
+      "texte": "Tu m'as menti, une fois. Tu avais douze ans, et tu revenais de la Forêt.",
+      "humeur": "solennel"
     },
     {
       "dit": "kame",

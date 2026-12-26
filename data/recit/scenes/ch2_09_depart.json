@@ -8,11 +8,15 @@
     },
     {
       "dit": "kame",
-      "texte": "Tant que je suis ici, ils reviendront."
+      "texte": "Tant que je suis ici, ils reviendront.",
+      "se_tourne": true,
+      "interlocuteur": "sekou"
     },
     {
       "dit": "sekou",
-      "texte": "Je sais."
+      "texte": "Je sais.",
+      "geste": "",
+      "se_tourne": true
     },
     {
       "dit": "kame",
@@ -20,15 +24,22 @@
     },
     {
       "dit": "sekou",
-      "texte": "Je t'ai appris à choisir. Ce serait une mauvaise leçon de choisir à ta place."
+      "texte": "Je t'ai appris à choisir. Ce serait une mauvaise leçon de choisir à ta place.",
+      "humeur": "tendresse",
+      "geste": "",
+      "se_tourne": true,
+      "plan": "rapproche"
     },
     {
       "dit": "ela",
-      "texte": "Tu reviendras ?"
+      "texte": "Tu reviendras ?",
+      "humeur": "tristesse",
+      "se_tourne": true
     },
     {
       "dit": "kame",
-      "texte": "Garde le feu allumé."
+      "texte": "Garde le feu allumé.",
+      "humeur": "tendresse"
     },
     {
       "dit": "ngando",

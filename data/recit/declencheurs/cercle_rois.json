@@ -85,7 +85,8 @@
         -5.0
       ],
       "orientation_deg": 180,
-      "si": "ch2.etape=commandement"
+      "si": "ch2.etape=commandement",
+      "corps": "tidiane_adulte"
     }
   ]
 }
