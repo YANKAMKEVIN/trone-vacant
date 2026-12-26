@@ -1,0 +1,33 @@
+{
+  "_doc": "Grande stèle du Cercle des Rois (CH1_CERCLE_ROIS_JOUR), modelée dans le moteur ([RuneStele], champs : stele_sommet.json) : dalle de roche grise, glyphes creusés en V (`gravure`) où dort un filet turquoise. Valeurs [D].",
+  "genre": "stele",
+  "hauteur": 3.4,
+  "variantes": 1,
+  "taille": [1.25, 3.4, 0.62],
+  "retrait": 0.2,
+  "trait": [0.1, 0.026],
+  "signes": [
+    ["trait", 0.5, 0.4, 0.0],
+    ["chevron", 0.78, 0.3, 0.12],
+    ["chevron", 0.98, 0.3, 0.12],
+    ["carre", 1.42, 0.24, 0.2],
+    ["losange", 1.42, 0.12, 0.12],
+    ["trait", 1.78, 0.36, 0.0],
+    ["spirale", 2.14, 0.22, 0.22],
+    ["trait", 2.48, 0.32, 0.0],
+    ["losange", 2.86, 0.24, 0.24],
+    ["losange", 2.86, 0.11, 0.11]
+  ],
+  "matieres": {
+    "roche": {
+      "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
+      "tile_m": 1.5,
+      "relief": 1.0,
+      "tint": "d2cec4"
+    },
+    "creux": "6a6f6c",
+    "lueur": "1fa89b",
+    "energie": 0.3
+  },
+  "gravure": true
+}

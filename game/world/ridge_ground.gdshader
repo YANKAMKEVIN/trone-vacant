@@ -13,6 +13,8 @@ uniform vec4 roche_teinte : source_color = vec4(1.0);
 uniform float herbe_echelle = 0.33;
 uniform float roche_echelle = 0.2;
 uniform float relief = 0.8;
+// Deux plans de plus, à 45° : sans eux, un talus moyen est vu de biais par les trois axes et l'herbe s'allonge.
+uniform bool incline = false;
 uniform vec2 pente = vec2(0.22, 0.4);
 uniform vec2 brume_y = vec2(-100.0, -99.0);
 uniform vec4 brume : source_color = vec4(0.78, 0.82, 0.87, 1.0);
@@ -51,7 +53,24 @@ void fragment() {
 		mat2 tour = mat2(vec2(0.79, 0.61), vec2(-0.61, 0.79)) * (herbe_echelle * 0.63);
 		vec3 autre = textureGrad(herbe_image, tour * lieu.xz, tour * dx.xz, tour * dy.xz).rgb * herbe_teinte.rgb;
 		float tache = smoothstep(-0.25, 0.35, sin(lieu.x * 0.73 + 1.7 * sin(lieu.z * 0.41)) * sin(lieu.z * 0.67 - lieu.x * 0.19));
-		herbe = mix(herbe, autre, tache * w.y);
+		if (incline) {
+			vec3 e = lieu * herbe_echelle;
+			vec3 ex = dx * herbe_echelle;
+			vec3 ey = dy * herbe_echelle;
+			vec2 sens = vec2(n.x < 0.0 ? -1.0 : 1.0, n.z < 0.0 ? -1.0 : 1.0);
+			// Le long de la pente : x (ou z) et y, comptés sur le plan à 45°.
+			vec3 vx = vec3(0.7071 * sens.x, -0.7071, 0.0);
+			vec3 vz = vec3(0.0, -0.7071, 0.7071 * sens.y);
+			vec2 biais = pow(max(vec2(abs(n.x), abs(n.z)) + n.y, 0.0) * 0.7071, vec2(14.0));
+			vec3 axes = pow(abs(n), vec3(14.0));
+			float somme = axes.x + axes.y + axes.z + biais.x + biais.y;
+			vec3 plans = trois(herbe_image, e, axes, ex, ey);
+			plans += textureGrad(herbe_image, vec2(e.z, dot(e, vx)), vec2(ex.z, dot(ex, vx)), vec2(ey.z, dot(ey, vx))).rgb * biais.x;
+			plans += textureGrad(herbe_image, vec2(e.x, dot(e, vz)), vec2(ex.x, dot(ex, vz)), vec2(ey.x, dot(ey, vz))).rgb * biais.y;
+			herbe = plans / somme * herbe_teinte.rgb;
+			tache *= smoothstep(0.82, 0.94, n.y);
+		}
+		herbe = mix(herbe, autre, incline ? tache : tache * w.y);
 		// Grandes plages plus vertes ou plus sèches : le motif ne se compte plus.
 		float plage = 0.5 + 0.5 * sin(lieu.x * 0.31 + 1.3 * sin(lieu.z * 0.23)) * sin(lieu.z * 0.27 + lieu.x * 0.11);
 		couleur = herbe * mix(vec3(0.78, 0.86, 0.72), vec3(1.08, 1.02, 0.94), plage) * (1.0 - raide);
@@ -72,7 +91,8 @@ void fragment() {
 		NORMAL = normalize((VIEW_MATRIX * vec4(pli, 0.0)).xyz);
 	}
 	float noye = 1.0 - smoothstep(brume_y.x, brume_y.y, lieu.y + 1.4 * sin(lieu.x * 0.21) * sin(lieu.z * 0.17 + 1.0));
-	ALBEDO = couleur * (1.0 - noye);
+	// Teinte des sommets (parois modelées, [CliffWall]) : fentes sombres, coulées de mousse ; blanche ailleurs.
+	ALBEDO = couleur * COLOR.rgb * (1.0 - noye);
 	EMISSION = brume.rgb * noye;
 	ROUGHNESS = 0.96;
 	SPECULAR = 0.12 * (1.0 - noye);

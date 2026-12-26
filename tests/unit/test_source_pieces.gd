@@ -24,7 +24,7 @@ func test_each_piece_keeps_its_size_and_stays_cheap() -> void:
 
 
 func test_cliffs_reach_below_the_ground() -> void:
-	for place: String in ["bassin_source", "cour_novices", "passe_basse"]:
+	for place: String in ["bassin_source", "cour_novices"]:
 		var cliffs: Array = RoomLayout.load_place(place).data.props.filter(
 			func(p: Dictionary) -> bool: return str(p.model).get_file().begins_with("paroi_"))
 		assert_gt(cliffs.size(), 2, "parois de " + place)

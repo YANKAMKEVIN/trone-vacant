@@ -12,7 +12,7 @@ extends RefCounted
 ##   ligne. `rayon` : collision en cylindre au pied de chaque exemplaire (m, à sa taille) ;
 ##   `loin` : version lointaine ; `finesse` « legere » : jamais la version détaillée du haut ; `dense` : masqué au niveau bas ;
 ##   `ecorce` : écorce en relief sur le bois ;
-## - `touffes` : mêmes champs de semis, `hauteur` en mètres, `pied` et `pointe` (couleurs) ;
+## - `touffes` : mêmes champs de semis, `hauteur` en mètres, `pied` et `pointe` (couleurs) ; ou `crete` ([CrestTufts]) ;
 ## - `arbres` : arbres d'[EkondoVegetation] (`modele` : fichier de réglages, `teinte`, `arbres` ;
 ##   `rayon_tronc` : collision) ;
 ## - `pins` : pins modelés du dehors ([PineGrove]) ;
@@ -20,6 +20,7 @@ extends RefCounted
 ## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ; `accord` (0 à 1) : la couleur suit
 ##   le brouillard du moment, éclairci d'autant ([method tune]) ; `pres` [début, plein] (m) : rien devant le héros ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
+## - `falaises` : hautes parois modelées d'une gorge ([CliffWall]) ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
 const MIST_SHADER: Shader = preload("res://game/world/mist_bank.gdshader")
@@ -46,6 +47,7 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 	if spec.has("arbres"):
 		_trees(spec.arbres, node)
 	PineGrove.build(spec.get("pins", []), layout, node)
+	CliffWall.build(spec.get("falaises", []), surfaces, node)
 	if spec.has("pieux"):
 		node.add_child(_stakes(spec.pieux))
 	if spec.has("brumes"):
@@ -59,7 +61,10 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 
 ## Accorde les bancs de brume bâtis sous [param place] au brouillard du moment ([param haze]).
 static func tune(layout: RoomLayout, place: Node, haze: Color) -> void:
-	var spec: Dictionary = (layout.data.get("dehors", {}) as Dictionary).get("brumes", {})
+	CliffWall.tune(place, haze)
+	var outside: Dictionary = layout.data.get("dehors", {})
+	PineGrove.tune(outside.get("pins", []), place, haze)
+	var spec: Dictionary = outside.get("brumes", {})
 	var mist := place.get_node_or_null("Salle/Dehors/Brumes") as MultiMeshInstance3D
 	if spec.has("accord") and mist != null:
 		(mist.material_override as ShaderMaterial).set_shader_parameter("couleur", haze.lightened(float(spec.accord)))
@@ -67,6 +72,8 @@ static func tune(layout: RoomLayout, place: Node, haze: Color) -> void:
 
 ## Emplacements (x, z, tour en radians, taille) d'une ligne : ses points, sinon son semis.
 static func spots(spec: Dictionary, layout: RoomLayout = null) -> Array[Vector4]:
+	if spec.has("crete"):
+		return CrestTufts.spots(spec.crete, layout)
 	if not spec.has("points"):
 		return SceneryScatter.points(spec, layout)
 	var out: Array[Vector4] = []

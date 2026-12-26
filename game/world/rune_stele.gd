@@ -2,7 +2,8 @@ class_name RuneStele
 extends RefCounted
 ## Stèle gravée modelée (`genre` « stele », [ModeledProp]) : une dalle de roche au faîte cassé, amincie
 ## vers le haut, et des signes creusés sur ses deux grandes faces, un filet de lumière au fond.
-## Trois matières : roche, creux sombre, lueur (trois appels de dessin).
+## Trois matières : roche, creux sombre, lueur (trois appels de dessin). `gravure` : le creux prend la lumière
+## comme une entaille en V (un bord dans l'ombre, l'autre éclairé) au lieu d'un aplat posé.
 
 ## Les gravures se posent juste devant le grain de la roche [D].
 const LIFT: float = 0.02
@@ -27,7 +28,10 @@ static func build(spec: Dictionary) -> ArrayMesh:
 	for sign: Array in spec.signes:
 		for line in strokes(str(sign[0]), float(sign[2]), float(sign[3])):
 			for face: float in [1.0, -1.0]:
-				_stroke(groove, line, float(sign[1]), float(spec.trait[0]), size, taper, face, LIFT)
+				if bool(spec.get("gravure", false)):
+					_notch(groove, line, float(sign[1]), float(spec.trait[0]), size, taper, face)
+				else:
+					_stroke(groove, line, float(sign[1]), float(spec.trait[0]), size, taper, face, LIFT)
 				_stroke(glow, line, float(sign[1]), float(spec.trait[1]), size, taper, face, LIFT * 1.6)
 	var out := slab.mesh()
 	for part: ShapeBuffer in [groove, glow]:
@@ -64,6 +68,26 @@ static func _stroke(buf: ShapeBuffer, line: PackedVector2Array, middle: float, w
 			var depth := size.z * 0.5 * (1.0 - taper * y / size.y) + 0.035 + lift
 			buf.add(Vector3(corner.x * face, y, depth * face), Vector3(0, 0, face), Vector3.RIGHT, Color.WHITE, Vector2.ZERO)
 		buf.indices.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
+
+
+## Entaille en V : deux versants par trait, dont les normales se font face ; la lumière du lieu creuse le signe.
+static func _notch(buf: ShapeBuffer, line: PackedVector2Array, middle: float, wide: float, size: Vector3,
+		taper: float, face: float) -> void:
+	for i in line.size() - 1:
+		var along := (line[i + 1] - line[i]).normalized() * wide * 0.5
+		var side := along.orthogonal()
+		for slope: float in [1.0, -1.0]:
+			var first := buf.verts.size()
+			var inward := -side.normalized() * slope
+			var normal := Vector3(inward.x * face, inward.y, 0.75 * face).normalized()
+			for corner: Vector2 in [line[i] - along, line[i] - along + side * slope,
+					line[i + 1] + along + side * slope, line[i + 1] + along]:
+				var y := middle + corner.y
+				var depth := size.z * 0.5 * (1.0 - taper * y / size.y) + 0.035 + LIFT
+				buf.add(Vector3(corner.x * face, y, depth * face), normal, Vector3.RIGHT, Color.WHITE, Vector2.ZERO)
+			var turn := slope * face > 0.0
+			buf.indices.append_array([first, first + 1, first + 2, first, first + 2, first + 3] if turn
+				else [first, first + 2, first + 1, first, first + 3, first + 2])
 
 
 static func _paint(mesh: ArrayMesh, looks: Dictionary) -> void:

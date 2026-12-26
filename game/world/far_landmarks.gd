@@ -88,10 +88,13 @@ func _build_buildings(group: Dictionary) -> void:
 	var source := RoomLayout.load_place(String(group.get("surfaces_de", "")))
 	var materials := KitBuildings.materials_for(source.data.get("surfaces", {}))
 	# « voile » (0 à 1, par moment) : à la place du brouillard du moteur, qui effacerait le groupe, une part de
-	# brume fixée par les données ; « teinte » règle ses matières.
+	# brume fixée par les données ; « teinte » règle ses matières,
+	# « teintes » {matière: couleur} l'une d'elles.
 	var veil := float((group.get("voile", {}) as Dictionary).get(scenery.moment, -1.0))
-	for material: StandardMaterial3D in materials.values():
-		material.albedo_color *= Color(str(group.get("teinte", "ffffff")))
+	var own: Dictionary = group.get("teintes", {})
+	for key: String in materials:
+		var material: StandardMaterial3D = materials[key]
+		material.albedo_color *= Color(str(own.get(key, group.get("teinte", "ffffff"))))
 		if veil >= 0.0:
 			material.albedo_color = material.albedo_color * Color(1.0 - veil, 1.0 - veil, 1.0 - veil)
 			material.disable_fog = true

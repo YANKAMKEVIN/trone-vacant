@@ -18,9 +18,14 @@ func test_each_piece_keeps_its_size_and_stays_cheap() -> void:
 		assert_between(triangles, 50, int(PIECES[id][1]), "triangles de " + id)
 
 
-func test_the_school_has_its_high_hall_and_peaks() -> void:
-	var models: Array = RoomLayout.load_place("ecole_monts").data.props.map(
+## Les piliers gris à chapeaux verts (`pics_rocheux`) ont quitté le champ : la peinture entière du lointain et la
+## mer de nuages les remplacent (lot 3 des décors).
+func test_the_school_has_its_high_hall_above_the_painted_range() -> void:
+	var data := RoomLayout.load_place("ecole_monts").data
+	var models: Array = data.props.map(
 		func(p: Dictionary) -> String: return str(p.model).get_file().get_basename())
 	assert_has(models, "grande_salle")
 	assert_has(models, "rosace_cour")
-	assert_gt(models.count("pics_rocheux"), 3, "pics au loin")
+	assert_does_not_have(models, "pics_rocheux")
+	assert_true(bool(data.lointain.reglages.panorama.entier), "lointain peint entier")
+	assert_true((data.lointain.reglages.mer_nuages as Dictionary).has("bancs"), "mer de nuages en relief")

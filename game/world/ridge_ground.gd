@@ -5,7 +5,8 @@ extends RefCounted
 ## des parois. Sans cette section, le terrain garde [method TrailBuilder.terrain_material].
 ##
 ## `arete` : {pente [début, fin] (1 − normale.y où la roche prend le dessus), relief (0 à 1),
-## brume [bas, haut] (m, hauteurs du lieu où la paroi est noyée puis dégagée)}.
+## brume [bas, haut] (m, hauteurs du lieu où la paroi est noyée puis dégagée), incline (vrai : l'herbe
+## est lue aussi sur deux plans à 45°, un talus moyen ne l'allonge plus)}.
 
 const SHADER: Shader = preload("res://game/world/ridge_ground.gdshader")
 
@@ -24,6 +25,7 @@ static func material(spec: Dictionary, surfaces: Dictionary) -> ShaderMaterial:
 	if ResourceLoader.exists(normal):
 		paint.set_shader_parameter("roche_relief", load(normal))
 	paint.set_shader_parameter("relief", float(spec.get("relief", 0.8)))
+	paint.set_shader_parameter("incline", bool(spec.get("incline", false)))
 	var steep: Array = spec.get("pente", [0.22, 0.4])
 	paint.set_shader_parameter("pente", Vector2(steep[0], steep[1]))
 	var mist: Array = spec.get("brume", [-100.0, -99.0])
