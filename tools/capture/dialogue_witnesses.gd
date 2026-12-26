@@ -9,6 +9,8 @@ const LINE_TIMEOUT_S: float = 30.0
 const WALL_TIMEOUT_MS: int = 240_000
 ## Temps de jeu laissé, caméra posée, à la posture et au regard [D].
 const HOLD_S: float = 0.8
+## Découverte du paysage d'une première venue, au plus [D].
+const ARRIVAL_TIMEOUT_S: float = 30.0
 
 
 static func load_all() -> Array:
@@ -30,6 +32,29 @@ static func state_for(witness: Dictionary) -> GameState:
 	if witness.has("equipe"):
 		state.party = PartyState.from_dict(witness.equipe)
 	return state
+
+
+## Attend que le lieu ait fini d'arriver : sa scène d'arrivée joue, ou son nom est montré sans
+## elle. Jouer la scène plus tôt fait poser le nom du lieu au milieu des répliques, ce que le jeu
+## ne fait pas. [param on_title] : appelé quand la scène attend derrière le nom du lieu.
+static func arrive(tree: SceneTree, story: Node, on_title: Callable = Callable()) -> void:
+	var started := Time.get_ticks_msec()
+	var waited := 0.0
+	var seen := false
+	RenderingServer.render_loop_enabled = false
+	while waited < ARRIVAL_TIMEOUT_S and Time.get_ticks_msec() - started < WALL_TIMEOUT_MS:
+		await tree.process_frame
+		waited += tree.root.get_process_delta_time()
+		if not story.is_playing():
+			if story.title.is_showing():
+				break
+			continue
+		if story.panel.visible:
+			break
+		if not seen and on_title.is_valid() and DialogueCut.clears_title(story.runner.scene.id):
+			RenderingServer.render_loop_enabled = true
+			seen = await on_title.call()
+	RenderingServer.render_loop_enabled = true
 
 
 ## Vrai quand la scène attend la fin d'un combat : sans joueur, il ne finira jamais.

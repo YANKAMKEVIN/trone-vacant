@@ -18,3 +18,16 @@ func test_waiting_for_a_line_stops_when_the_scene_starts_a_fight() -> void:
 	place.story.panel.tap()
 	assert_eq(await Witnesses.settle(get_tree(), place.story), "combat", "le combat rend la main")
 	assert_true(RenderingServer.render_loop_enabled, "le dessin reprend après l'attente")
+
+
+## Joué trop tôt, le récit recevait le nom du lieu au milieu des répliques.
+func test_the_arrival_scene_starts_by_itself_with_the_place_name_already_up() -> void:
+	var witness := {"scene": "ch1_02_foyer", "lieu": "refuge_maitres", "position": [1.8, 2.2],
+		"moment": "nuit", "drapeaux": {"prologue.fini": true, "ch1.etape": "foyer"}}
+	var place := Place.create(Witnesses.state_for(witness))
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	await Witnesses.arrive(get_tree(), place.story)
+	assert_true(place.story.is_playing(), "la scène d'arrivée joue")
+	assert_eq(place.story.runner.scene.id, "ch1_02_foyer")
+	assert_true(place.story.title.is_showing(), "le nom du lieu est déjà posé")

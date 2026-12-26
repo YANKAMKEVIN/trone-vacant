@@ -3,7 +3,7 @@ extends SceneTree
 ## réplique de quelques scènes témoins, une fois sa caméra posée. Interface gardée (le panneau
 ## montre que le visage tient au-dessus), texte entier et caméra posée. Résultat : build/captures/dialogue_<scène>_<n>.png.
 ## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_dialogue.gd
-##         -- [--graphismes=haut] [--lignes=6] [scène…]
+##         -- [--graphismes=haut] [--lignes=6] [--langue=fr] [scène…]
 ## (sans écran : xvfb-run -s "-screen 0 2340x1080x24" godot …)
 
 const Witnesses := preload("res://tools/capture/dialogue_witnesses.gd")
@@ -18,13 +18,18 @@ func _run() -> void:
 	var tier := "haut"
 	var max_lines := 6
 	var only: Array[String] = []
+	var language := "fr"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--graphismes="):
 			tier = arg.get_slice("=", 1)
+		elif arg.begins_with("--langue="):
+			language = arg.get_slice("=", 1)
 		elif arg.begins_with("--lignes="):
 			max_lines = int(arg.get_slice("=", 1))
 		else:
 			only.append(arg)
+	# Les réglages suivent la langue de la machine : les planches se relisent en français.
+	load("res://core/i18n/i18n.gd").call("set_language", language)
 	var graphics: Node = root.get_node("Graphics")
 	graphics.apply(tier)
 	for witness: Dictionary in Witnesses.load_all():
@@ -41,7 +46,7 @@ func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
 	root.add_child(place)
 	graphics.apply_to_scene(place)
 	var label := Witnesses.label_of(witness)
-	await _arrival(place, label)
+	await Witnesses.arrive(self, place.story, _opening.bind(place.story, label))
 	if not place.story.is_playing():
 		place.story.play(witness.scene)
 	if not place.story.is_playing() or place.story.runner.scene.id != str(witness.scene):
@@ -68,27 +73,6 @@ func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
 			place.story.panel.tap()
 	place.queue_free()
 	await process_frame
-
-
-## Attend la scène d'arrivée du lieu (découverte du paysage, carton) ; photographie au passage le
-## nom du lieu quand il est seul (prologue).
-func _arrival(place: Node, label: String) -> void:
-	var opened := false
-	var waited := 0.0
-	var started := Time.get_ticks_msec()
-	RenderingServer.render_loop_enabled = false
-	while waited < 6.0 and Time.get_ticks_msec() - started < 60_000:
-		await process_frame
-		waited += root.get_process_delta_time()
-		var story: Node = place.story
-		if not story.is_playing():
-			continue
-		if story.panel.visible:
-			break
-		if not opened and load("res://core/story/dialogue_cut.gd").clears_title(story.runner.scene.id):
-			RenderingServer.render_loop_enabled = true
-			opened = await _opening(story, label)
-	RenderingServer.render_loop_enabled = true
 
 
 func _shoot(story: Node, label: String, shown: int) -> void:
