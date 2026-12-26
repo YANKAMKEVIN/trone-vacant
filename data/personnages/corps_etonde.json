@@ -17,6 +17,9 @@
   "epaule_x": 0.24,
   "col_y": 1.41,
   "gorge_y": 1.385,
+  "ourlet_teinte": "23488c",
+  "encolure": {"z": -0.045, "devant": 1.343, "dos": 1.352, "haut": 1.43, "large": 0.1, "creux": 2.4, "bas_y": 1.2, "ourlet_m": 0.005,
+   "emmanchure": [[1.2, 0.215], [1.3, 0.2], [1.36, 0.181], [1.42, 0.17]]},
   "miettes_px": 40,
   "reprise": [-0.06, 0.04, 0.53, 0.72],
   "lignes": [

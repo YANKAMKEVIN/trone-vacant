@@ -44,6 +44,23 @@ class EtondeTest(unittest.TestCase):
         valeurs = masque[np.minimum((main[:, 1] * h).astype(int), h - 1), np.minimum((main[:, 0] * w).astype(int), w - 1)]
         self.assertGreater((valeurs > 0.5).mean(), 0.95)
 
+    def test_neckline_is_a_clean_curve(self) -> None:
+        """Défaut : encolure en bande bleu sombre à bord déchiqueté."""
+        r = json.loads((ROOT / "data/personnages/corps_etonde.json").read_text(encoding="utf-8"))["tenue"]
+        gltf, blob = read_glb(str(DOSSIER / "etonde.glb"))
+        noeud = gltf["nodes"][hd.body_index(gltf)]
+        corps = ce.lire(gltf, blob, noeud)
+        image = ce.image_de(gltf, blob, gltf["meshes"][noeud["mesh"]]["primitives"][0])[1]
+        h, w = image.shape[:2]
+        ids, bary, _ = ce.rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
+        pos = ce.interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
+        ecart = ce.bord_robe(pos, r["encolure"])
+        haut = (ids >= 0) & (pos[..., 1] > 1.25)
+        bleu = image[..., 2] > image[..., 0] * 1.3
+        self.assertGreater(bleu[haut & (ecart < -0.004)].mean(), 0.97)
+        self.assertLess(bleu[haut & (ecart > 0.004)].mean(), 0.02)
+        self.assertLess((image[haut & (ecart < -0.012)][:, 2] < 0.5).mean(), 0.05)  # plus de bande sombre
+
     def test_ray_stops_at_the_first_surface(self) -> None:
         pos = np.array([[-1, -1, 0], [1, -1, 0], [0, 1, 0], [-1, -1, 1], [1, -1, 1], [0, 1, 1]], float)
         tri = np.array([[0, 1, 2], [3, 4, 5]])

@@ -77,6 +77,15 @@ def lisser_bord(peau: np.ndarray, corps: dict, atlas: tuple, passes: int) -> np.
     return out
 
 
+def bord_robe(pos: np.ndarray, r: dict) -> np.ndarray:
+    """Distance (m) au bord de la robe, positive sur la peau : encolure en U et emmanchures."""
+    x = np.abs(pos[..., 0])
+    bas = np.where(pos[..., 2] > r["z"], r["devant"], r["dos"])
+    col = np.where(x < r["large"], pos[..., 1] - bas - (x / r["large"]) ** r["creux"] * (r["haut"] - bas), -1)
+    ys, xs = np.array(r["emmanchure"], float).T
+    return np.maximum(col, x - np.interp(pos[..., 1], ys, xs))
+
+
 def tenue(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict, bords) -> tuple[np.ndarray, np.ndarray]:
     """(texture du corps, masque de peau) ; [pos] : place 3D de chaque texel ; [bords] : lisse la limite."""
     lum = image @ LUMA
@@ -95,13 +104,20 @@ def tenue(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict, bords)
     limite = bords(peau.astype(float))
     ourle = plein & (bras | cou) & (limite > r["ourle"][0]) & (limite < 0.5) & ~bracelet
     peau = np.where(bras | cou, limite >= 0.5, peau) & ~bracelet
+    if "encolure" in r:  # bords de la robe tracés en 3D : une courbe nette, un ourlet fin et régulier
+        ecart = bord_robe(pos, r["encolure"])
+        haut_ = y > r["encolure"]["bas_y"]
+        peau = np.where(haut_, ecart > 0, peau & pied) & ~bracelet
+        ourle = plein & haut_ & (ecart <= 0) & (ecart > -r["encolure"]["ourlet_m"])
     ceinture = ~bras & ~pied & (y > r["ceinture_y"][0]) & (y < r["ceinture_y"][1])
     plis = ombre(lum, 14, 0.8)[..., None]
+    if "encolure" in r:  # les ombres peintes des coutures d'Ahou dessinaient des bandes sombres
+        plis = np.where(haut_[..., None], np.clip(plis, 0.96, 1.06), plis)
     blanc = vagues(y, np.arctan2(pos[..., 0], z), r)
     blanc = np.where(ceinture, 0, blanc)[..., None]
     out = (hex_rgb(r["etoffe"]) * (1 - blanc) + hex_rgb(r["motif"]) * blanc) * plis
     out = np.where(ceinture[..., None], hex_rgb(r["ceinture"]) * plis, out)
-    out = np.where(ourle[..., None], hex_rgb(r["ceinture"]), out)
+    out = np.where(ourle[..., None], hex_rgb(r.get("ourlet_teinte", r["ceinture"])), out)
     rang = np.floor(x / 0.009).astype(int) % 4 == 0
     perles = np.where(rang[..., None], hex_rgb(r["cauri"]), hex_rgb(r["corail"]))
     perles = perles * (0.72 + 0.28 * np.abs(np.sin(x / 0.009 * np.pi)))[..., None]
