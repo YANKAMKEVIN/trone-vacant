@@ -54,6 +54,19 @@ def crane(piece: dict, modele: dict, centre_modele: np.ndarray, r: dict, centre:
     ecart = (poids @ ecart) / poids.sum(1)
     dans = distance(d, r)
     rayon = np.linalg.norm(pos, axis=1) * taille + ecart * doux(dans, -r["fondu_deg"], 0) - 0.0006 * (dans > 0)
+    if "oreilles" in r:  # moins décollées : ce qui dépasse de la ligne devant-derrière l'oreille est réduit
+        o = r["oreilles"]
+        lon = np.degrees(np.arctan2(d[:, 0], d[:, 2])) - r["axe_deg"]
+        elev = np.arcsin(np.clip(d[:, 1], -1, 1))
+        carte = carte_rayons(d * rayon[:, None], tri, np.zeros(3))
+        bords = []
+        for a in o["entre_deg"]:
+            la = np.radians(np.sign(lon) * a + r["axe_deg"])
+            bords.append(lire(carte, np.stack([np.sin(la) * np.cos(elev), np.sin(elev), np.cos(la) * np.cos(elev)], 1)))
+        t = np.clip((np.abs(lon) - o["entre_deg"][0]) / (o["entre_deg"][1] - o["entre_deg"][0]), 0, 1)
+        fond = bords[0] * (1 - t) + bords[1] * t
+        sort = np.where((t > 0) & (t < 1) & (bords[0] > 0) & (bords[1] > 0), np.maximum(rayon - fond, 0), 0)
+        rayon = rayon - sort * (1 - o["garde"])
     pos = centre + d * rayon[:, None]
     nrm = normales(pos, tri)
     proche = nearest(pos, piece["pos"])
@@ -90,7 +103,7 @@ def torsades(calotte: dict, r: dict, centre: np.ndarray) -> dict:
         nrm = unit(t["nrm"] + d * r["masse"])
         m = len(t["pos"])
         lon, elev = np.arctan2(d[0], d[2]), np.arcsin(d[1])
-        elev = min(elev + np.radians(8), np.pi / 2)  # couleur prise au-dessus de la lisière
+        elev = max(elev, np.radians(68))  # couleur prise au sommet, où les cheveux sont pleins
         uv = np.repeat([[0.5 + lon / (2 * np.pi), max(0.02, PART_HAUT * (1 - elev / (np.pi / 2)))]], m, 0)
         w = np.repeat(calotte["w"][nearest(racine[None], calotte["pos"])], m, 0)
         parts.append({"pos": t["pos"], "nrm": nrm, "uv": uv, "w": w, "tri": t["tri"] + n})

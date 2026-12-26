@@ -33,6 +33,7 @@ from crane import inpaint  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from maillage import PART_HAUT  # noqa: E402
 from meches import unit  # noqa: E402
+from modele_visage import lisser_taches, modeler, rayons_peints, sellerie, yeux_bruns  # noqa: E402
 from ras import cheveux, chignon, coiffe, coque  # noqa: E402
 from torsades import crane, torsades  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
@@ -83,7 +84,7 @@ def directions(forme: tuple[int, int], uv: np.ndarray, tri: np.ndarray, d: np.nd
     return unit(out)
 
 
-def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
+def tete(image: np.ndarray, d: np.ndarray, r: dict, rayon: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """(peinture de la tête, masque de peau). Les cheveux ras restent hors du masque : le velours des
     chevelures y poserait un halo blond ; leur couleur neutre évite le reflet du cuir."""
     forme, axe = image.shape[:2], float(r["axe"])
@@ -91,6 +92,7 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
         image = recouvrir(image, copie, axe)
     if r.get("bon"):
         image = miroir(image, axe, r["bon"])
+    image = lisser_taches(image, r.get("lisses", []), axe)
     traits = np.zeros(forme)
     for x, y, rx, ry in r["traits"]:
         for cx in (x, 2 * axe - x):
@@ -128,13 +130,18 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
             pris = miroir(src, axe, "gauche") if miroite else src
             k = flou(zone.astype(float), 4)[..., None]
             image = image * (1 - k) + pris * ton / np.median(pris[zone], 0) * k
+    if "modele" in r:
+        image = modeler(image, rayon, r["modele"] | {"axe": axe})
     c = r["cheveux"]
     if "duvet" in c:  # côtés rasés : ombre de cheveux
         bas = marge(d, c["duvet"]["lisiere"]) + 3 * flou(np.random.default_rng(7).normal(0, 1, forme), 2)
         ombre_ = (doux(bas, -7, 14) * c["duvet"]["force"])[..., None]
         image = image * (1 - ombre_) + hex_rgb(c["couleur"]) * ombre_
     bord = cheveux(d, c) + 1.6 * flou(np.random.default_rng(5).normal(0, 1, forme), 1) * 3
-    part = doux(bord, -c["fondu_deg"], c["fondu_deg"])[..., None]
+    part = doux(bord, -c["fondu_deg"], c["fondu_deg"])
+    if "fondu_haut_deg" in c:  # dégradé : la peau se devine sous les cheveux ras, de plus en plus denses
+        part = c["ras"] * part + (c["couvre"] - c["ras"]) * doux(bord, 0, c["fondu_haut_deg"])
+    part = part[..., None]
     touffe = coiffe(d, c, np.random.default_rng(6), flou)[..., None]
     image = image * (1 - part) + hex_rgb(c["couleur"]) * touffe * part
     # Yeux hors de la peau, ternis : le matériau lirait de l'or dans un blanc de l'œil jaune.
@@ -147,6 +154,8 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndar
     sature = 1 - image.min(-1, keepdims=True) / np.maximum(haut, 1e-3)
     large = np.clip(flou(yeux[..., 0], 5) * 3, 0, 1)[..., None]
     image = haut - (haut - image) * (np.minimum(1, 0.38 / np.maximum(sature, 1e-3)) * large + 1 - large)
+    if "oeil" in r:
+        image = yeux_bruns(image, r["oeil"], axe)
     peau = (1 - part) * (1 - yeux)
     return image, np.concatenate([np.where(part > 0.5, 0, peau), peau * 0, peau * 0], -1)
 
@@ -270,6 +279,11 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
             trait = np.abs((tour + np.abs((loin / m["large_m"]) % 1 - 0.5) * m["creux"]) % 1 - 0.5) < m["demi"]
             neuf = np.where(trait[..., None], hex_rgb(m["couleur"]), neuf)
         image = np.where(ici[..., None], neuf, image)
+    if "sellerie" in r:
+        cuir = boite(pos, r["sellerie"]["ou"]) & ~peau & (teinte[..., 1] < 0.93)
+        for b in r["sellerie"]["sauf"]:
+            cuir &= ~boite(pos, b)
+        image = sellerie(image, pos, cuir, r["sellerie"])
     if "garde" in r:  # étoffe et cuir d'origine ; seule la chair claire restée au bord passe à la peau
         clair = (avant @ LUMA > r["garde"]["clair"]) & (1 - teinte.min(-1) > r["garde"]["sature"])
         peau |= (flou(peau.astype(float), int(r["garde"]["bord_px"])) > 0.02) & clair & (teinte[..., 1] > 0.6)
@@ -311,7 +325,7 @@ def main() -> int:
         m = lire(autre, bloc, autre["nodes"][hd.find(autre, "Visage")])
         piece = crane(piece, m, centre_uv(m["pos"], m["uv"], PART_HAUT)[0], c["crane"], centre, creux)
     d = directions(peinte.shape[:2], piece["uv"], piece["tri"], piece["pos"] - centre)
-    face, masque_v = tete(peinte, d, r["tete"])
+    face, masque_v = tete(peinte, d, r["tete"], rayons_peints(piece, peinte.shape[:2], centre, creux))
     h, w = image.shape[:2]
     ids, bary, _ = rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
     tenue, masque = corps_repeint(image, corps, (ids, bary), r["corps"])
