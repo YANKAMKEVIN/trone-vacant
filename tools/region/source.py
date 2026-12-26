@@ -165,6 +165,12 @@ def main():
     hills = X < edge_of_hills()
     shallow = (h < level + .1) & (h > level - .95) & (planks == 0) & ~hills
     sows, blocs = atelier.scatter(decor.semis(shallow, (h > level + .25) & ~hills & (planks == 0), hills, GORGE > .5), kind, np.where(planks > 0, 9, slope), solid, 8, False)
+    # Un rocher du semis tombait sur le talus de la Gorge : posé au centre, il flottait côté pente,
+    # dans le champ des scènes du chapitre 3. Retiré après le tirage, pour ne déplacer aucun autre semis.
+    for row in sows:
+        if row["piece"] == "rocher_monts":
+            row["points"] = [q for q in row["points"] if math.hypot(q[0] + 88.3, q[1] - 86.6) > .5]
+    blocs = [b for b in blocs if not (b["id"].startswith("rocher_monts_") and math.hypot(b["position"][0] + 88.28, b["position"][2] - 86.58) < .5)]
     s = Soil(SIZE)
     for width, pts in [*ROUTES.values(), *QUAIS.values()]:
         s.track([tuple(p[:2]) for p in curve(pts)[::4]], width * 1.15)
