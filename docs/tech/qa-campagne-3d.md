@@ -1168,3 +1168,68 @@ gardent le cadre de la prise. 17 tests de la Gorge verts.
 - Âge apparent de Ndèye et Tano (lus adultes) : décision de Kevin.
 
 **Aucun 18/20 n'est validé.**
+
+## Autel — après le duel, second tour après la critique de l'équipe artistique
+
+Premier tour refusé (13, 11 et 10/20). Ce tour reprend les trois points bloquants et la plupart des
+points « à corriger ». Répliques, choix, duels, +4 / 0, déblocage de la Vision et sauvegarde
+inchangés ; trois répliques reçoivent seulement un cadre (`plan`, `objet`, `interlocuteur`).
+
+**Ce qui change à l'image.**
+
+1. *Owona blessé, branche « se montrer »* : pose refaite (buste enroulé sur la main, épaule du
+   côté touché tombée, tête basse, poids sur la jambe opposée, pieds décalés), paume ouverte à plat
+   sous les côtes, doigts étendus, coude collé. Plus de poing sur la hanche.
+2. *Un seul flanc* : le flanc gauche dans les deux branches, sans miroir.
+3. *La blessure reste à l'image pendant les répliques* : « (Il recule, la main sur le flanc…) » est
+   un plan mi-cuisse où l'on voit la main, les deux soldats et Aya ; la réplique d'Aya est prise
+   par-dessus l'épaule d'Owona, Aya de face à trois mètres, mains jointes ; « Je me suis trompé
+   d'enfant » est le plan le plus serré, depuis le côté de Sika, Owona regarde Sika. Ces cadres sont
+   écrits dans la prise (`inserts` `retrait`, `aya`, `aveu`) et ne dépendent plus de la caméra de
+   dialogue automatique. Même côté de la ligne Sika-Owona que le recul.
+4. *« Ses hommes se regroupent derrière lui »* : deux soldats (`chercheur_a`, `chercheur_b`, corps
+   `garde_essomba` déjà présent dans la cour) marchent à 2 m/s jusque derrière Owona et s'y
+   tiennent, tournés vers Sika. Aucun texte changé.
+5. *Grenier blanc* : hors champ en branche cachée ; en branche montrée il reste une amorce au bord
+   droit du plan de recul (moins de 10 % du cadre) et il sort des trois répliques.
+6. *Mère Aya* : entre en marchant dans le plan du recul (visible avant son portrait), s'arrête à
+   environ trois mètres, mains jointes devant elle.
+7. *Glyphes* : sillon sombre élargi (2,1 → 2,9 fois le trait) et décalé de 4 à 6 mm vers le bas et
+   la droite, pour lire un creux et non un autocollant ; toujours sans émission ni lumière ajoutée.
+
+**Preuves.** Deux films natifs muets par le vrai récit, duel compris (profil QA isolé, fenêtre
+minimisée, audio Dummy) : « se montrer » **4 163 images**, « rester cachée » **3 695 images** ;
+sorties `montree` / `cachee`, Allégeance 4 / 0, `ch3.etape = mensonge`, Vision ouverte. Journal :
+aucune erreur en jeu ; la branche cachée affiche à la fermeture « 4 resources still in use at
+exit » (fuite de fin de processus, sans effet sur le film). Planches dans
+`docs/qa/captures/campagne-2026-12-24/` :
+
+- `autel2-recul-montree-jeu-2img.jpg`, `autel2-recul-cachee-jeu-2img.jpg` : le recul toutes les
+  2 images depuis la caméra du jeu (60 images à partir de 3663 et de 3152) ;
+- `autel2-recul-montree-profil-2img.jpg` (profil droit, ligne de sol) et
+  `autel2-recul-cachee-profil-2img.jpg` (vue haute de côté : un buisson bouche le profil strict) ;
+- `autel2-raccord-duel-retrait.jpg` : 16 images consécutives autour de la fin du duel, par branche ;
+- `autel2-pose-tenue-1img-s.jpg` : une image par seconde pendant les trois répliques, par branche ;
+- `autel2-aya-arrivee.jpg` : fin de marche et arrêt d'Aya, une image sur trois ;
+- `autel2-aya-face-owona-large.jpg` : plan large d'Aya arrêtée face à Owona, par branche ;
+- `autel2-glyphes-moments-niveaux.jpg` : jour, crépuscule, nuit × niveaux haut et bas, légendés.
+
+**Tests.** `test_altar_aftermath.gd` : main gauche dans les deux branches, buste abaissé tenu après
+la prise, nouveau test des deux soldats (visibles, venus de leur poste, derrière Owona par rapport
+à Sika, hors décor, pas confondus) et des trois cadres écrits, Aya vue en marche par la caméra du
+recul ; `test_altar_vision_glyphs.gd` : sillon décalé. 13 tests de l'autel verts.
+
+**Non traité, à juger.**
+
+- Le recul reste une interpolation de pose, sans clip de blessure dédié (la critique suggérait un
+  clip Mixamo) ; la mâchoire serrée n'est pas posée.
+- Peaux d'Aya (trois teintes) et d'Owona (crâne orange) : non reprises, relèvent de la charte
+  `peaux.md`.
+- Les glyphes restent visibles après le duel ; herbe vert acide et lumière dure du lieu ; cadence
+  de marche d'Aya non mesurée contre son cycle.
+- En profil, le grenier est tout près d'Owona en branche montrée : la mise en place tient au
+  cadre, pas à un espace dégagé.
+- Les deux soldats disparaissent avec les autres personnages à la fin de la scène, d'un coup.
+
+**Aucun 18/20 n'est validé.**
+

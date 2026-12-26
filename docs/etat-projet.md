@@ -32,7 +32,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Gorge / premier Soin, second tour** (26/12) : morsure tenue de profil sur l'avant-bras, trace sombre sur la manchette refermée par le Soin, chute sur le flanc, deux paumes sur la plaie avec la lueur centrée, assise un pied à plat, plan de Sika seule devant ses mains, fuite accroupie dans la touffe, retrouvailles lisibles, rocher flottant retiré, deux répliques de récit recadrées. Deux films natifs (5 640 et 5 625 images, 0 erreur), neuf planches image par image, 17 tests de la Gorge verts. Non repris : visages de Ndèye et Tano, peau de Sika, décor large, panier. [Détail](tech/qa-campagne-3d.md#gorge--premier-soin-second-tour-après-la-critique-de-léquipe-artistique). **18/20 non validé.**
 
-Suite : second tour de l'autel, puis chapitre 4 filmé depuis `build/qa-campagne/film-ch3-bd2fb944/chapitre3_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Autel / après le duel, second tour** (26/12) : Owona se lit blessé dans les deux branches (buste enroulé, paume ouverte au flanc gauche, sans miroir), ses deux hommes viennent se regrouper derrière lui, Mère Aya entre en marchant et s'arrête mains jointes, les trois répliques gardent un cadre écrit (main au flanc visible, Aya par-dessus l'épaule d'Owona, aveu en plan serré vers Sika), sillon des glyphes élargi et décalé. Deux films natifs (4 163 et 3 695 images), neuf planches dont le recul toutes les 2 images et les glyphes légendés, 13 tests de l'autel verts. Non repris : clip de blessure dédié, peaux d'Aya et d'Owona, lumière du lieu. [Détail](tech/qa-campagne-3d.md#autel--après-le-duel-second-tour-après-la-critique-de-léquipe-artistique). **18/20 non validé.**
+
+Suite : chapitre 4 filmé depuis `build/qa-campagne/film-ch3-bd2fb944/chapitre3_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
