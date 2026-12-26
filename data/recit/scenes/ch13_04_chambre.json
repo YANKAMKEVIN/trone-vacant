@@ -22,9 +22,7 @@
     },
     {
       "dit": "awa",
-      "texte": "Tout le palais vient de se réveiller. Il faudra faire vite.",
-      "plan": "insert",
-      "objet": "awa"
+      "texte": "Tout le palais vient de se réveiller. Il faudra faire vite."
     },
     {
       "evenement": "jeu_scene",

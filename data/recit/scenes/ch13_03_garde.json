@@ -54,9 +54,7 @@
     },
     {
       "dit": "awa",
-      "texte": "La chambre du roi est au bout. Personne ne l'a ouverte depuis sept ans.",
-      "plan": "insert",
-      "objet": "awa"
+      "texte": "La chambre du roi est au bout. Personne ne l'a ouverte depuis sept ans."
     },
     {
       "objectif": "Ouvrir la chambre scellée"

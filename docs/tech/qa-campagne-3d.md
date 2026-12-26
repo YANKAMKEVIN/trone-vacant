@@ -1555,11 +1555,11 @@ Film continu : `qa-film-next.py 13 chapitre13_region` depuis la sauvegarde du ch
 Trois défauts retenus et corrigés :
 
 1. **La preuve et le serment.** La fille de la sage-femme n'avait pas de modèle (gélule bleue) : corps `riziculteuse`. `mbanda_fille`/`mbanda_lit` : elle tend la feuille, Alma la déplie (objet `lettre`). `camp_braises`/`camp_fil` : Kamé tend la main, Alma noue le fil, plan sur les mains, compagnons écartés.
-2. **Le garde du couloir.** Corps posé `garde_lampe` ; `couloir_garde` le fait sortir avec une lueur de lampe ; `couloir_jarre` montre la jarre ; `couloir_souffle` replace Kamé après le combat (il restait où le combat l'avait laissé, cadres faux).
+2. **Le garde du couloir.** Corps posé `garde_lampe` ; `couloir_garde` le fait sortir avec une lueur de lampe ; `couloir_jarre` montre la jarre ; `couloir_souffle` amène Kamé du côté de la caméra après le combat pour qu'Alma, qui se tourne vers lui, soit de face, et couche le garde battu. Le film continu de vérification (`build/qa-campagne/film-ch13-12dc5698/`, 57 répliques, 0 erreur) a montré qu'Awa n'obéit pas aux cadres posés tant qu'elle marche : ses répliques du couloir et de la chambre reprennent le cadrage par défaut, qui la montre.
 3. **La chambre scellée.** `scellee_cle` (clé de l'Aube qui se joint, six lueurs turquoise et or qui montent, plan large), `scellee_table` (table de pierre ajoutée au lieu, lueur dorée), `scellee_lit` (testament déplié), `scellee_arme` (l'arme passe de la table à la main de Kamé, lueur chaude).
 
-Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch13.jpg` ; clips `build/qa-campagne/relecture-ch13/ch13-{preuve,couloir,garde,chambre}.mp4`, sans erreur de script. `tests/unit/test_ch13_staging.gd` 4/4, `-f chapter13` 18/18, tailles, données, traductions vérifiées.
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch13.jpg` ; clips `build/qa-campagne/relecture-ch13/ch13-{preuve,couloir,garde,chambre}.mp4`, sans erreur de script. `tests/unit/test_ch13_staging.gd` 4/4, `-f chapter13` 18/18, tailles, données, traductions vérifiées ; robots `chapitre13_region` (3D) et `chapitre13` (2D) réussis sur `12dc5698`.
 
 Essai abandonné : déplacer le serment au camp de l'Aube par une étape `lieu` en milieu de scène arrêtait la scène au banc ; le serment reste à Mbanda.
 
-Limites : pas de feu ni de soir pour le serment ; table et salle en volumes neutres ; l'arme du roi reprend la lance du jeu ; au banc Awa n'est pas dans l'équipe, ses cadres sont à vérifier dans le film continu ; salle du trône, jardins et retour au camp non repris. Validation fonctionnelle seulement.
+Limites : pas de feu ni de soir pour le serment ; table et salle en volumes neutres ; l'arme du roi reprend la lance du jeu ; salle du trône, jardins et retour au camp non repris. Validation fonctionnelle seulement.

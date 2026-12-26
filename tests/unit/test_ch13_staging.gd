@@ -2,7 +2,7 @@ extends GutTest
 ## Chapitre 13 : la fille de la sage-femme a un corps, le serment au feu se joue, le garde sort
 ## avec sa lampe, et la chambre scellée se rallume avant qu'on y lise le testament.
 
-const SCENES := {"ch13_01_preuve": 7, "ch13_03_couloir": 2, "ch13_03_garde": 4, "ch13_04_chambre": 10}
+const SCENES := {"ch13_01_preuve": 7, "ch13_03_couloir": 2, "ch13_03_garde": 3, "ch13_04_chambre": 9}
 
 func _json(path: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -39,7 +39,9 @@ func test_the_midwife_s_daughter_and_the_guard_have_a_body() -> void:
 	var takes := _takes()
 	assert_eq(str(takes.couloir_garde.acteurs.garde_lance[-1].pose), "lampe")
 	assert_eq(str(takes.couloir_garde.objets.lampe[0].type), "lueur", "une lampe à la main")
-	assert_false(takes.couloir_souffle.has("debut_heros_courant"), "après le combat, Kamé est replacé")
+	var after: Array = takes.couloir_souffle.heros.kame
+	assert_gt(float(after[-1].position[1]), float(takes.couloir_souffle.acteurs.sika[0].position[1]), "après le combat, Kamé vient du côté de la caméra : Alma lui fait face")
+	assert_eq(str(takes.couloir_souffle.acteurs.garde_lance[-1].pose), "a_terre", "le garde battu ne reste pas debout")
 
 func test_the_proof_and_the_oath_are_played() -> void:
 	var takes := _takes()
