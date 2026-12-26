@@ -28,11 +28,11 @@ A = lambda who: {"corps": who}
 ACTORS = {
     "ndeye_reveil": (R, "ndeye_reveil", [-60, -32.4], 60, {}), "ahou_exercice": (R, "ahou_exercice", [-43, -40.6], 180, {}), "ndeye_exercice": (R, "ndeye_exercice", [-47.4, -40], 180, {}), "tano_exercice": (R, "tano_exercice", [-40, -39], 200, {}), "ndeye_gorge": (R, "ndeye_gorge", [-56, -17], 130, {}),
     "owona_porte": (R, "owona_porte", [-39.4, -18], 60, {}), "aya_porte": (R, "aya_porte", [-41.6, -20], 60, A("mere_aya")), "aya_soir": (R, "aya_soir", [-55, -30.8], -90, A("mere_aya")), "aya_cour": (R, "aya_cour", [-52, -20.6], 100, A("mere_aya")),
-    "aya_bassin": (B, "aya_bassin", [-45, -85.6], 0, A("mere_aya")), "aya_maitrise": (B4, "aya_bassin", [-45, -85.6], 0, A("mere_aya")), "ndeye_bassin": (B4, "ndeye_bassin", [-47.4, -80.6], 160, {}), "tano_bassin": (B4, "tano_bassin", [-42.8, -80.4], 200, {}), "messager_bassin": (B4, "messager_bassin", [-41, -82.6], 220, A("messager")),
+    "aya_bassin": (B, "aya_bassin", [-45, -85.6], 0, A("mere_aya")), "aya_maitrise": (B4, "aya_bassin", [-45, -85.6], 180, A("mere_aya")), "ndeye_bassin": (B4, "ndeye_bassin", [-47.4, -80.6], 160, {}), "tano_bassin": (B4, "tano_bassin", [-42.8, -80.4], 200, {}), "messager_bassin": (B4, "messager_bassin", [-41, -82.6], 220, A("messager")),
     **{f"{n}_depart": (R4, f"{n}_depart", at, turn, A(body) if body else {}) for n, at, turn, body in (("aya", [-46.6, -25], 10, "mere_aya"), ("ndeye", [-43.2, -24], -10, ""), ("tano", [-47.6, -22.6], 60, ""), ("ahou", [-42.2, -22], -60, ""), ("nene", [-43.6, -20.4], -140, "nene"))},
     "veilleuse_terrasses": (T, "veilleuse_terrasses", [-91.4, -27], 170, A("veilleuse")), "ndeye_fond": (G4, "ndeye_gorge", [-96.4, 91.6], 200, {}), "tano_fond": (G4, "tano_gorge", [-99.6, 91.8], 160, {}),
     "ahou_siege": (P4, "ahou_siege", [-36, -8.4], 60, {}), "nene_siege": (P4, "nene_siege", [-31.4, -11.6], -30, A("nene")), "tano_siege": (P4, "tano_siege", [-33.4, -5.6], 30, {}), "ndeye_siege": (P4, "ndeye_siege", [-36.4, -11.6], 60, {}), "veilleuse_pont": (P, "veilleuse_pont", [40.6, 55.4], 90, A("veilleuse")),
-    "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, (A("garde_essomba") | {"combat": "soldats_kossa"})), "soldat_2": (K, "soldat_2", [101, 57], 190, (A("lancier_casque") | {"combat": "soldats_kossa"})), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
+    "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, (A("garde_essomba") | {"combat": "soldats_kossa"})), "soldat_2": (K, "soldat_2", [101, 57], 190, (A("lancier_casque") | {"combat": "soldats_kossa", "personnage": "soldat_lance_b"})), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
 }
 SICK, OPEN = "ch4.etape=fievre_kossa | ch4.etape=digue", "recit.ch4_03_kossa & !recit.ch4_05_rempart"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
@@ -89,7 +89,7 @@ def stealth():
 
 
 if __name__ == "__main__":
-    pose(source.PLACE, "recit_source", "chapitres 3 et 4", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("chiens_retour", "varans_1", "belvedere_singes"), trial_if="chapitre4.fini & !ch4.etape",
+    pose(source.PLACE, "recit_source", "chapitres 3 et 4", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, extras={"ndeye_rempart": ("ndeye", [92.9, 50.5], 235, "ch4.etape=rempart"), "tano_rempart": ("tano", [91.6, 50.9], 240, "ch4.etape=rempart")}, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("chiens_retour", "varans_1", "belvedere_singes"), trial_if="chapitre4.fini & !ch4.etape",
          folk_if={"novice": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_a": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "enfant_b": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "pelerin": "!ch3.etape=fouille & !ch4.etape=siege", "kossa_riz": "!ch4.etape", "enfant_k": "!ch4.etape=rempart"})
     write("data/recit/discretion/source_region.json", {"_doc": "Écrit par tools/region/recit_source.py : la Cour fouillée (chapitre 3) dans la région. Valeurs [D].", "passages": stealth()}, 1)
     DRY = "kossa.digue_reparee | !ch4.etape"

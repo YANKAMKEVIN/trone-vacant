@@ -30,11 +30,12 @@ def doubles(trigger, actor):
     return gap < 3.2 and (who == actor["personnage"] or actor["personnage"] == "villageois" or trigger["pnj"] is True) and any(holds(actor.get("si"), f) for f in flags_of(trigger.get("si")))
 
 
-def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None, trial_if=None):
+def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), crowd=None, sounds=(), trial=(), herds=(), folk_if=None, twins=None, slides=None, trial_if=None, extras=None, companions=None):
     """triggers : id → (lieu, id d'origine, [x, z], changements) ; actors : id → (lieu, id, [x, z], orientation, changements) ;
     fights : id → (lieu, centre, orientation, regard[, changements]) : dans une région, un groupe se poste loin du héros ; son étape peut donc
     commencer sous ses yeux, d'où un `si` élargi à l'étape d'avant ; twins : combats posés à deux endroits, id → (condition, (lieu, centre, orientation, regard, condition)) ;
     slides : id → (dx, dz), le terrain glisse pour que le milieu du groupe barre le chemin (`test_region_guards.gd` donne l'écart) ;
+    extras : corps du récit sans tenue d'emprunt ; companions : compagnons de route hors équipe ([{id, si}]) ;
     trial : combats du départ d'essai, hors de l'histoire ; folk_if : préfixe d'habitant → condition."""
     load, write, words = outil.load, outil.write, f"Écrit par tools/region/{tool}.py : "
     old = {p: load(f"data/recit/declencheurs/{p}.json") for p in {t[0] for t in [*triggers.values(), *actors.values()]}}
@@ -45,6 +46,8 @@ def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), 
     out = [{**outil.merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in triggers.items()] + list(own)
     who = [{**outil.merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in actors.items()]
     who += [{"id": k, "personnage": name, "corps": body, "position": at, "orientation_deg": turn, "si": si} for k, (name, body, at, turn, si) in (crowd or {}).items()]
+    # extras : corps du récit sans tenue d'emprunt, id → (personnage, [x, z], orientation, condition).
+    who += [{"id": k, "personnage": name, "position": at, "orientation_deg": turn, "si": si} for k, (name, at, turn, si) in (extras or {}).items()]
     for t in out:
         if t.get("pnj") and any(doubles(t, a) for a in who):
             del t["pnj"]
@@ -55,7 +58,7 @@ def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), 
         raise SystemExit(f"personnage inconnu (data/recit/personnages.json) : {sorted(strangers - set(known))}")
     said = [{k: v for k, v in (("id", i), ("position", at), ("rayon", r), ("dit", w), ("texte", text), ("si", si)) if v != ""} for i, at, r, w, text, si in lines]
     write(f"data/recit/declencheurs/{place}.json", words + f"{chapter} posé dans la région, d'après les lieux d'origine. en_marchant : répliques de route [D].",
-          {"declencheurs": out, "acteurs": who, "en_marchant": said})
+          {"declencheurs": out, **({"compagnons": list(companions)} if companions else {}), "acteurs": who, "en_marchant": said})
 
     def fight(key, p, centre, yaw, look, more=None, variant=0):
         """`variant` : un même poste peut avoir deux rencontres, de jour et de nuit."""

@@ -93,7 +93,7 @@ def stealth():
 
 
 if __name__ == "__main__":
-    pose(lacs.PLACE, "recit_lacs", "chapitre 6", TRIGGERS, {}, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("anguilles_1", "terrasse_1", "silure"), folk_if={"garde_": GUARDS, "blesse": "!ch6.etape | " + CARE + " | " + NIGHT})
+    pose(lacs.PLACE, "recit_lacs", "chapitre 6", TRIGGERS, {}, FIGHTS, LINES, PEOPLE, crowd=CROWD, companions=[{"id": "ndeye", "si": "!chapitre6.fini"}], sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("anguilles_1", "terrasse_1", "silure"), folk_if={"garde_": GUARDS, "blesse": "!ch6.etape | " + CARE + " | " + NIGHT})
     write("data/recit/discretion/lacs_region.json", {"_doc": "Écrit par tools/region/recit_lacs.py : les deux passages discrets du chapitre 6 dans la région, jamais actifs ensemble. Valeurs [D].", "passages": stealth()}, 1)
     write("data/regions/lacs_recit.json", {
         "_doc": "Le chapitre 6 dans la région ([RegionStory]), écrit par tools/region/recit_lacs.py ; mêmes champs que savanes_recit.json. Les puits soufflent à peine ; le choix de la Brume les rallume tous, celui du Jour les laisse dormir jusqu'au serment. Valeurs [D].",

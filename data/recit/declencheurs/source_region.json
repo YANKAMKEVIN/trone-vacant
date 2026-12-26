@@ -79,10 +79,8 @@
     {"id": "veilleuse_pont", "personnage": "veilleuse", "position": [40.6, 55.4], "orientation_deg": 90, "si": "!chapitre3.fini", "corps": "veilleuse"},
     {"id": "cheffe_soir", "personnage": "cheffe_kossa", "position": [94.4, 50.6], "orientation_deg": 0, "si": "ch4.etape=rempart", "corps": "cheffe_kossa"},
     {"id": "soldat_1", "personnage": "soldat_lance", "position": [99, 55], "orientation_deg": 180, "si": "ch4.etape=rempart", "corps": "garde_essomba", "combat": "soldats_kossa"},
-    {"id": "soldat_2", "personnage": "soldat_lance_b", "position": [101, 57], "orientation_deg": 190, "si": "ch4.etape=rempart", "corps": "lancier_casque", "combat": "soldats_kossa"},
+    {"id": "soldat_2", "position": [101, 57], "orientation_deg": 190, "si": "ch4.etape=rempart", "corps": "lancier_casque", "combat": "soldats_kossa", "personnage": "soldat_lance_b"},
     {"id": "enfant_soir", "personnage": "villageois", "position": [92.6, 52], "orientation_deg": 40, "si": "ch4.etape=rempart", "corps": "enfant_place"},
-    {"id": "ndeye_rempart", "personnage": "ndeye", "position": [92.9, 50.5], "orientation_deg": 235, "si": "ch4.etape=rempart"},
-    {"id": "tano_rempart", "personnage": "tano", "position": [91.6, 50.9], "orientation_deg": 240, "si": "ch4.etape=rempart"},
     {"id": "porteur", "personnage": "porteur_eau", "corps": "batelier", "position": [-33.6, -42], "orientation_deg": -30, "si": "!ch4.etape"},
     {"id": "cheffe", "personnage": "cheffe_kossa", "corps": "cheffe_kossa", "position": [87.2, 56.4], "orientation_deg": 40, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "mere_malade", "personnage": "mere_kossa", "corps": "mere_kossa", "position": [82.8, 71.2], "orientation_deg": 80, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
@@ -90,7 +88,9 @@
     {"id": "malade", "personnage": "villageois", "corps": "jeune_ekok", "position": [113.8, 65.4], "orientation_deg": -90, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "pecheur_kossa", "personnage": "pecheur_kossa", "corps": "pecheur", "position": [89.8, 87], "orientation_deg": 130, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"},
     {"id": "semeuse", "personnage": "femme_riz", "corps": "pecheuse", "position": [104.4, 87], "orientation_deg": 170, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"},
-    {"id": "guerisseuse_kossa", "personnage": "guerisseuse_kossa", "corps": "guerisseuse", "position": [90.4, 46.6], "orientation_deg": 40, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"}
+    {"id": "guerisseuse_kossa", "personnage": "guerisseuse_kossa", "corps": "guerisseuse", "position": [90.4, 46.6], "orientation_deg": 40, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"},
+    {"id": "ndeye_rempart", "personnage": "ndeye", "position": [92.9, 50.5], "orientation_deg": 235, "si": "ch4.etape=rempart"},
+    {"id": "tano_rempart", "personnage": "tano", "position": [91.6, 50.9], "orientation_deg": 240, "si": "ch4.etape=rempart"}
   ],
   "en_marchant": [
     {"id": "sou_bassin", "position": [-45, -58], "rayon": 5, "dit": "sika", "texte": "(L'eau chante, là-haut. Les novices n'ont pas le droit. Elle chante quand même.)", "si": "ch3.etape=bassin"},
