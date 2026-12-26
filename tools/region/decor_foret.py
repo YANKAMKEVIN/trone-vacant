@@ -119,6 +119,10 @@ def forest(kind, slope, chemin, lit, keep_out, count=190):
     return trees, blocs, away, wet
 
 
+# Scènes jouées sur un chemin : aucune grande feuille entre l'objectif et les acteurs (x, z, rayon).
+SCENES = [(0, 38, 4.5)]
+
+
 def scatter(trees, away, wet, slope, solid):
     """Semis : la futaie, et un sous-bois serré le long des chemins, clair au cœur de la forêt."""
     rng = np.random.default_rng(21)
@@ -151,5 +155,7 @@ def scatter(trees, away, wet, slope, solid):
                 blocs.append(hidden(f"rocher_{len(points)}", x, z, 1.8 * k, 1.6 * k, round(1.1 * k + .3, 2), yaw))
             elif piece_ == "tronc_couche":
                 blocs.append(hidden(f"couche_{len(points)}", x, z, 5.8 * k, 1.0 * k, round(.95 * k + .3, 2), yaw))
+        if piece_ in ("taro", "jeune_arbre"):  # retiré après le tirage : le reste du semis ne bouge pas
+            points = [q for q in points if not any(math.hypot(q[0] - a, q[1] - b) < r for a, b, r in SCENES)]
         sows.append({"piece": piece_, "portee": view, "points": points, **({} if shade else {"ombre": False}), **({"loin": SOUS_BOIS[piece_], "case": 24} if piece_ in SOUS_BOIS else {})})
     return sows, blocs

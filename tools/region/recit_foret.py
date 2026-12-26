@@ -59,7 +59,7 @@ ACTORS = {
     "enfant": ("ekok", "enfant", [-6.6, 10.6], 120, {"corps": "enfant_bleu"}),
     "yande": ("ekok", "yande", [5.0, 9.0], -100, {"corps": "yande"}),
     "femme_grenier": ("ekok", "femme_grenier", [16.6, -5.4], -60, {"corps": "pileuse"}),
-    "kassoum": ("camp_rebelle", "kassoum", [117.5, -30.5], -40, {"corps": "kassoum"}),
+    "kassoum": ("camp_rebelle", "kassoum", [117.5, -30.5], 132, {"corps": "kassoum"}),  # face à l'entrée du camp
     "guerisseuse": ("camp_rebelle", "guerisseuse", [110.6, -28.6], 30, {"corps": "guerisseuse"}),
     "gardien": ("vieux_fromager", "gardien", [95.4, 66.6], 60, {"corps": "ancien_ekok"}),
     "bakary_brulee": ("lisiere_brulee", "bakary", [-82, 103], 0, {}),
@@ -77,6 +77,12 @@ CROWD = {
     "serment_ekobo": ("ma_ekobo", "ma_ekobo", [2.4, 4.6], 170, "ch8.etape=serment", ""),
     "serment_yande": ("yande", "yande", [4.8, 6.8], -110, "ch8.etape=serment", ""),
     "serment_ancien": ("ancien", "ancien_ekok", [-2.4, 5.4], 130, "ch8.etape=serment", ""),
+    # Le sommet : Zoa attend sur son terrain de combat ; Bakary n'entre qu'une fois Zoa vaincu.
+    "bois_zoa": ("zoa", "capitaine_essomba", [-55.6, -110.6], -101, "ch8.etape=montee & ch8.choix=bois", ""),
+    "bois_bakary": ("bakary", "bakary", [-54.2, -106.6], -52, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
+    "clairiere_zoa": ("zoa", "capitaine_essomba", [57.4, -112.2], 101, "ch8.etape=montee & ch8.choix=paix", ""),
+    "clairiere_kassoum": ("kassoum", "kassoum", [50.4, -107.2], -54, "ch8.etape=montee & ch8.choix=paix", ""),
+    "clairiere_bakary": ("bakary", "bakary", [56.0, -108.4], 61, "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu", ""),
     "camp_blesse": ("jeune_rebelle", "jeune_ekok", [113.8, -21.6], -120, "ch8.pas>=5 & !ch8.pas>=8", ""),
 }
 FIGHTS = {  # lieu d'origine, centre, orientation, regard

@@ -73,7 +73,11 @@ Encore ouverts au chapitre 6 : le sommet du Grand Puits est un replat d'herbe, O
 
 Encore ouverts au chapitre 7 : Colosse qui ne s'agenouille pas, gestes racontés (coup à l'apprenti, registre au feu, marteau, corde du gibet), Bilé sans modèle propre, intérieurs en volumes neutres très sombres, film continu non refait après retouches.
 
-Suite : chapitre 8 depuis `build/qa-campagne/film-ch7-b10675ed/chapitre7_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 8 en continuité (26/12)** : film continu depuis la fin du chapitre 7, 27 414 images, 3 427 s, terminé (`build/qa-campagne/film-ch8-9457c768/`). Trois défauts corrigés par les générateurs : Zoa et Bakary ont un corps au sommet dans les deux branches, Kassoum fait face à l'entrée de son camp, plus de grande feuille devant l'arrivée à Ekok. Vérifications : nouveau `tests/unit/test_ch8_cast.gd` 3/3 ; 273 tests de récit, de distribution et de région verts ; robots 3D `chapitre8_region` et `chapitre8_region_paix` réussis ; robot 2D `chapitre8_bois` réussi (539 s, 57 sauvegardes relues ; le parcours 2D `chapitre8` n'existe pas) ; 1 736 fichiers ≤ 400 lignes, 2 113 données valides, traductions complètes, budget d'assets respecté.
+
+Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et Bakary à cheval seulement racontés, modèle de Bakary très jeune, lisière brûlée sombre à l'ouverture, film continu non refait après retouches.
+
+Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
