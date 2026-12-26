@@ -68,6 +68,14 @@ def crane(piece: dict, modele: dict, centre_modele: np.ndarray, r: dict, centre:
         sort = np.where((t > 0) & (t < 1) & (bords[0] > 0) & (bords[1] > 0), np.maximum(rayon - fond, 0), 0)
         rayon = rayon - sort * (1 - o["garde"])
     pos = centre + d * rayon[:, None]
+    if "machoire" in r:  # l'angle de la mâchoire du modèle débordait du cou en bourrelet sous l'oreille
+        m = r["machoire"]
+        lon = np.abs(np.degrees(np.arctan2(d[:, 0], d[:, 2])) - r["axe_deg"])
+        elev = np.degrees(np.arcsin(np.clip(d[:, 1], -1, 1)))
+        rentre = m["rentre_m"] * doux(-elev, *m["sous"]) + m["ourlet_m"] * doux(-elev, *m["ourlet"])
+        pos = pos - unit(d * [1, 0, 1]) * (rentre * doux(lon, *m["lon"]))[:, None]
+        # Le bord du bas descend et plonge dans le cou : rentré seul, il laissait une fente.
+        pos[:, 1] -= m["descend_m"] * doux(lon, *m["lon"]) * doux(-elev, *m["bas"])
     nrm = normales(pos, tri)
     proche = nearest(pos, piece["pos"])
     k = doux(dans, -6, 0)[:, None]
@@ -90,15 +98,18 @@ def torsades(calotte: dict, r: dict, centre: np.ndarray) -> dict:
     p = p.reshape(-1, 3)
     p = p[marge(unit(p - centre), r["zone"]) > 0]
     parts, n = [], 0
-    k = np.linspace(0, 1, int(r["segments"]) + 1)
+    k = np.linspace(0, 1, int(r["segments"]) + 1) ** 0.7
+    bout = np.interp(k, [0, 0.5, 0.8, 1], [0.95, 1.05, 0.85, 0.3])  # bout rond, pas une pointe d'éclat
     for racine in p[poisson(p, float(r["ecart_m"]), rng)]:
         d = unit(racine - centre)
-        long = float(r["longueur_m"]) * rng.uniform(0.75, 1.2)
+        # Au bord, les torsades sont plus courtes et ne retombent pas : pas de dents sur le front.
+        plein = float(doux(marge(d[None], r["zone"]), 0, r["bord_deg"])[0])
+        long = float(r["longueur_m"]) * rng.uniform(0.75, 1.2) * (0.45 + 0.55 * plein)
         part = unit(d + np.array([d[0], 0, d[2]]) * r["dehors"] + rng.normal(0, r["desordre"], 3))
         pts = racine - d * 0.002 + part * (long * k)[:, None]
-        pts[:, 1] -= r["retombe"] * long * k ** 2
-        rayon = float(r["rayon_m"]) * (1 - 0.35 * k ** 2) * rng.uniform(0.9, 1.1)
-        t = tube(pts, rayon, int(r["cotes"]), 2, 0.22, rng.uniform(0, 6))
+        pts[:, 1] -= r["retombe"] * plein * long * k ** 2
+        rayon = float(r["rayon_m"]) * bout * rng.uniform(0.9, 1.1) * (0.7 + 0.3 * plein)
+        t = tube(pts, rayon, int(r["cotes"]), 0, 0.0, rng.uniform(0, 6))
         # Normales penchées vers le dehors de la tête : la masse prend la lumière, pas chaque pointe.
         nrm = unit(t["nrm"] + d * r["masse"])
         m = len(t["pos"])

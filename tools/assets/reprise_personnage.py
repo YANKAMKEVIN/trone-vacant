@@ -33,8 +33,8 @@ from crane import inpaint  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from maillage import PART_HAUT  # noqa: E402
 from meches import unit  # noqa: E402
-from modele_visage import lisser_taches, modeler, rayons_peints, sellerie, yeux_bruns  # noqa: E402
-from ras import cheveux, chignon, coiffe, coque  # noqa: E402
+from modele_visage import lisser_normales, lisser_taches, modeler, rayons_peints, sellerie, yeux_bruns  # noqa: E402
+from ras import cheveux, chignon, coiffe, coque, sommet  # noqa: E402
 from torsades import crane, torsades  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
 from retouche_visage import LUMA, centre_uv, champ, ellipse, flou, recouvrir  # noqa: E402
@@ -81,6 +81,8 @@ def directions(forme: tuple[int, int], uv: np.ndarray, tri: np.ndarray, d: np.nd
     out = np.stack(np.broadcast_arrays(np.sin(lon)[None], pente[:, None], np.cos(lon)[None]), -1).copy()
     bas = (v[:, None] >= PART_HAUT) & (ids >= 0)
     out[bas] = maille[bas]
+    # Texels vides sous le menton : du cou, pas des cheveux (le noir débordait en pointillé sur la nuque).
+    out[(v[:, None] >= PART_HAUT) & (ids < 0)] = [0, -1, 0]
     return unit(out)
 
 
@@ -144,6 +146,9 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict, rayon: np.ndarray) -> tuple[
     part = part[..., None]
     touffe = coiffe(d, c, np.random.default_rng(6), flou)[..., None]
     image = image * (1 - part) + hex_rgb(c["couleur"]) * touffe * part
+    if "neutre" in c:  # peau sous des cheveux ras : un brun sombre saturé luirait comme du cuir
+        gris = (image @ LUMA)[..., None]
+        image = gris + (image - gris) * (1 - 0.85 * doux(part, *c["neutre"]))
     # Yeux hors de la peau, ternis : le matériau lirait de l'or dans un blanc de l'œil jaune.
     yeux = np.zeros(forme)
     for x, y, rx, ry in r["yeux"]:
@@ -156,8 +161,11 @@ def tete(image: np.ndarray, d: np.ndarray, r: dict, rayon: np.ndarray) -> tuple[
     image = haut - (haut - image) * (np.minimum(1, 0.38 / np.maximum(sature, 1e-3)) * large + 1 - large)
     if "oeil" in r:
         image = yeux_bruns(image, r["oeil"], axe)
-    peau = (1 - part) * (1 - yeux)
-    return image, np.concatenate([np.where(part > 0.5, 0, peau), peau * 0, peau * 0], -1)
+    peau = np.where(part > 0.5, 0, 1 - part)
+    if "masque_deg" in c:  # sans grain : un masque moucheté pose des points de cuir luisant sous les cheveux ras
+        peau = 1 - doux(cheveux(d, c), *c["masque_deg"])[..., None]
+    peau = peau * (1 - yeux)
+    return image, np.concatenate([peau, peau * 0, peau * 0], -1)
 
 
 def morceaux(tri: np.ndarray, uv: np.ndarray, ids: np.ndarray) -> np.ndarray:
@@ -203,7 +211,8 @@ def boite(pos: np.ndarray, b: dict) -> np.ndarray:
     return out
 
 
-def plis(lum: np.ndarray, ici: np.ndarray, lab: np.ndarray, rayon: int, force: float) -> np.ndarray:
+def plis(lum: np.ndarray, ici: np.ndarray, lab: np.ndarray, rayon: int, force: float,
+         plancher: float = 0.45) -> np.ndarray:
     """Plis d'une étoffe : clarté rapportée à celle d'alentour dans le même morceau d'atlas ; les morceaux
     peints plus clairs que leurs voisins ne se voient plus."""
     out = np.ones(lum.shape)
@@ -215,9 +224,18 @@ def plis(lum: np.ndarray, ici: np.ndarray, lab: np.ndarray, rayon: int, force: f
         case = slice(y0, ys.max() + rayon + 1), slice(x0, xs.max() + rayon + 1)
         p = (ici & (lab == n))[case].astype(float)
         bas = flou(lum[case] * p, rayon) / np.maximum(flou(p, rayon), 0.02)
-        k = np.clip(lum[case] / np.maximum(bas, 0.03), 0.45, 1.3) ** force
+        k = np.clip(lum[case] / np.maximum(bas, 0.03), plancher, 1.3) ** force
         out[case] = np.where(p > 0, k, out[case])
     return out
+
+
+def combler(lum: np.ndarray, ici: np.ndarray, autre: np.ndarray) -> np.ndarray:
+    """Clarté de l'étoffe [ici] sans ses accrocs : une [autre] couleur, ou une fente bien plus sombre que
+    l'étoffe d'alentour ; elle y est prise autour."""
+    p = ici.astype(float)
+    bas = flou(lum * p, 14) / np.maximum(flou(p, 14), 0.02)
+    large = flou((ici & (autre | (lum < 0.72 * bas))).astype(float), 2) > 0.08
+    return np.where(large, flou(inpaint(np.repeat(lum[..., None], 3, -1), large | ~ici), 2)[..., 0], lum)
 
 
 def encolure(pos: np.ndarray, b: dict) -> np.ndarray:
@@ -270,7 +288,11 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
         if z.get("lisse"):
             ici = lisser_bord(ici.astype(float), corps, atlas, int(z["lisse"])) > 0.5
         peau &= ~ici
-        neuf = hex_rgb(z["couleur"]) * plis(flou(lum, 1), ici, lab, 22, float(z["plis"]))[..., None]
+        clair = lum
+        if "accroc" in z:  # fentes et éclats d'une autre couleur dans l'étoffe : comblés avant les plis
+            clair = combler(lum, ici, teinte[..., 1] >= z["accroc"])
+        neuf = plis(flou(clair, 1), ici, lab, 22, float(z["plis"]), float(z.get("plancher", 0.45)))[..., None]
+        neuf = hex_rgb(z["couleur"]) * neuf
         neuf = neuf * tisser(pos, float(z.get("tissu", 0)))[..., None]
         if "motif" in z:  # chevrons autour du cou
             m = z["motif"]
@@ -320,6 +342,8 @@ def main() -> int:
         for b in c["ote"]:
             dehors |= boite(piece["pos"][piece["tri"]].mean(1)[None] - centre, b)[0]
         piece["tri"] = piece["tri"][~dehors]
+    if "normales" in r["tete"]:
+        piece["nrm"] = lisser_normales(piece, r["tete"]["normales"], float(r["tete"]["axe"]), peinte.shape[:2])
     if "crane" in c:
         autre, bloc = read_glb(str(ROOT / c["crane"]["modele"]))
         m = lire(autre, bloc, autre["nodes"][hd.find(autre, "Visage")])
@@ -330,10 +354,20 @@ def main() -> int:
     ids, bary, _ = rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
     tenue, masque = corps_repeint(image, corps, (ids, bary), r["corps"])
     poils = [coque(piece, c, centre, creux)]
+    if "sommet_deg" in c:
+        poils[0] = sommet(poils[0], centre, float(c["sommet_deg"]))
     if "chignon" in c:
         poils.append(chignon(c["chignon"], centre, poils[0], creux))
     if "torsades" in c:
         poils.append(torsades(poils[0], c["torsades"], centre))
+    if "enfonce_m" in c:  # crâne d'origine rentré sous la coque : ses facettes la perçaient en points noirs
+        rayons = piece["pos"] - centre
+        piece["pos"] = piece["pos"] - unit(rayons) * (doux(cheveux(unit(rayons), c), 7, 13) * c["enfonce_m"])[:, None]
+    if "cache_deg" in c:  # crâne entièrement couvert par la coque : ses triangles vont aux torsades
+        couvert = cheveux(unit(piece["pos"] - centre), c) > c["cache_deg"]
+        piece["tri"] = piece["tri"][~couvert[piece["tri"]].all(1)]
+    # La carte se répète : au bas du cou, le noir du sommet du crâne bavait en pointillé.
+    piece["uv"][:, 1] = np.minimum(piece["uv"][:, 1], 0.985)
     for p in poils:
         piece = ajouter(piece, p)
     out = bytearray(blob)

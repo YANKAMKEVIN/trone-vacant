@@ -70,6 +70,20 @@ def coque(piece: dict, r: dict, centre: np.ndarray, creux: float) -> dict:
     return {"pos": pos[src], "nrm": nrm[src], "uv": uv.astype(float), "w": w[src], "tri": tri_uv}
 
 
+def sommet(coque_: dict, centre: np.ndarray, deg: float) -> dict:
+    """Sommet du crâne peint à plat, d'après l'arrière de la tête : au pôle, la carte s'étire tant que le
+    moteur y lit la moyenne de toute la tête, une tache brune sur des cheveux noirs."""
+    d = unit(coque_["pos"] - centre)
+    haut = (d[:, 1] > np.sin(np.radians(deg)))[coque_["tri"]].all(1)
+    vieux, local = np.unique(coque_["tri"][haut], return_inverse=True)
+    bout = {k: coque_[k][vieux] for k in ("pos", "nrm", "uv", "w")}
+    m = 1 / np.linalg.norm(bout["pos"] - centre, axis=1).mean()
+    ecart = (bout["pos"] - centre)[:, [0, 2]] * m
+    bout["uv"] = np.array([0.9, 0.2]) + ecart * [1 / (2 * np.pi), PART_HAUT / (np.pi / 2)]
+    tri = np.vstack([coque_["tri"][~haut], local.reshape(-1, 3) + len(coque_["pos"])])
+    return {k: np.vstack([coque_[k], bout[k]]) for k in bout} | {"tri": tri}
+
+
 def chignon(r: dict, centre: np.ndarray, coque_: dict, creux: float) -> dict:
     """Chignon de tresses enroulées : boule aplatie, une tresse en spirale en relief."""
     d, tri = geodesique(int(r["finesse"]))

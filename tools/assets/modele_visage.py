@@ -81,6 +81,31 @@ def yeux_bruns(image: np.ndarray, r: dict, axe: float) -> np.ndarray:
     return image
 
 
+def lisser_normales(piece: dict, zones: list, axe: float, forme: tuple[int, int], passes: int = 14) -> np.ndarray:
+    """Normales adoucies dans les ellipses [zones] (pixels, des deux côtés de l'axe) : un pli du maillage
+    y accrochait un trait de lumière, comme une larme."""
+    _, point = np.unique(np.round(piece["pos"], 5), axis=0, return_inverse=True)
+    point = point.reshape(-1)
+    t = point[piece["tri"]]
+    n = np.zeros((point.max() + 1, 3))
+    np.add.at(n, point, piece["nrm"])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    for _ in range(passes):
+        somme = n.copy()
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            np.add.at(somme, t[:, a], n[t[:, b]])
+            np.add.at(somme, t[:, b], n[t[:, a]])
+        n = somme / np.maximum(np.linalg.norm(somme, axis=1, keepdims=True), 1e-9)
+    h, w = forme
+    x, y = piece["uv"][:, 0] % 1 * w, piece["uv"][:, 1] * h
+    k = np.zeros(len(x))
+    for cx, cy, rx, ry in zones:
+        for c in (cx, 2 * axe - cx):
+            k = np.maximum(k, np.clip(1.6 * (1 - np.hypot((x - c) / rx, (y - cy) / ry)), 0, 1))
+    out = piece["nrm"] * (1 - k[:, None]) + n[point] * k[:, None]
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
 def sellerie(image: np.ndarray, pos: np.ndarray, ou: np.ndarray, r: dict) -> np.ndarray:
     """Plastron : sangles en relief (bord sombre, arête claire) et rivets de laiton, d'après la fiche."""
     x, y = pos[..., 0], pos[..., 1]
