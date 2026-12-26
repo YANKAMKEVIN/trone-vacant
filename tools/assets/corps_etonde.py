@@ -274,9 +274,11 @@ def lire(gltf: dict, blob: bytes, noeud: dict) -> dict:
     return out
 
 
-def remplacer(gltf: dict, out: bytearray, index: int, image: np.ndarray, nom: str) -> None:
+def remplacer(gltf: dict, out: bytearray, index: int, image: np.ndarray, nom: str,
+              qualite: int = 90, couleur: int = 0) -> None:
     buf = io.BytesIO()
-    Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8)).save(buf, "JPEG", quality=90, subsampling=0)
+    Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8)).save(buf, "JPEG", quality=qualite,
+                                                                       subsampling=couleur)
     gltf["images"][index] = {"bufferView": hd._view(gltf, out, buf.getvalue()), "mimeType": "image/jpeg", "name": nom}
 
 

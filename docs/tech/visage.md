@@ -151,3 +151,18 @@ même outil unit la peau des bras et garde le cuir du tablier sous le seuil de l
 repeinture de trois vues de la tête, comme les visages du lot A14). Relancer :
 `python3 tools/assets/greffe_tete.py tchakounte --sources DOSSIER` avec les deux GLB de `250c4731`.
 Contrôle : `tools/assets/test_greffe_tete.py`.
+
+### Personnages nommés repris (`reprise_personnage.py`, `data/personnages/reprises.json`)
+
+La repeinture des humains TRELLIS n'avait pris que sur une moitié du visage : éclats noirs sur
+l'autre, joue orange, crâne à facettes. L'outil, sans génération, part du GLB d'avant (`--source`) :
+
+- la bonne moitié est reportée en miroir et les grandes taches sont ramenées au ton de la peau
+  (mesuré hors sourcils, yeux et bouche) ; cou, tempes et bras prennent ce ton ;
+- cheveux ras : coque lissée sur la même carte UV, comptée dans le budget du visage, de couleur neutre et
+  hors du masque (le velours des chevelures y fait un halo blond, un brun saturé brille comme du cuir) ;
+- tenue : les fils sombres du bord des morceaux d'atlas sont effacés, l'étoffe est reteinte par zone 3D
+  avec ses plis (mesurés morceau par morceau).
+
+Boué : tunique brique et galon sombre à chevrons, d'après son portrait. Tests :
+`tools/assets/test_reprise_personnage.py`.

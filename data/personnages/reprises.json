@@ -1,0 +1,287 @@
+{
+ "_doc": "Reprises de personnages nommés (tools/assets/reprise_personnage.py, docs/tech/visage.md). tete : pixels de la texture 2 048 × 1 024 (axe du visage, bon : moitié gardée puis reportée en miroir, visage : demi-contour de la peau gardée, traits : ellipses laissées hors de la mesure du ton, contraste : ellipses refoncées et force, creux : oreilles) ; cheveux : lisiere (longitude depuis la face, élévation, degrés), coque de cheveux ras (finesse, touffe_m, relief_m, epaisseur_m) ; corps : boîtes en mètres dans la pose de repos (|x|, y, z), zones d'étoffe reteintes (rouge : seuil vert / maximum qui reconnaît l'étoffe), encolures (creux devant et derrière). Valeurs [D] du 26 décembre.",
+ "personnages": {
+  "boue": {
+   "tete": {
+    "axe": 1031,
+    "bon": "droite",
+    "peau": "70442f",
+    "unir": 0.7,
+    "rayon_px": 46,
+    "fondu_px": 26,
+    "traits": [
+     [
+      1195,
+      415,
+      100,
+      34
+     ],
+     [
+      1195,
+      478,
+      78,
+      36
+     ],
+     [
+      1031,
+      790,
+      125,
+      60
+     ],
+     [
+      1031,
+      640,
+      90,
+      45
+     ]
+    ],
+    "visage": [
+     [
+      1031,
+      165
+     ],
+     [
+      1200,
+      170
+     ],
+     [
+      1330,
+      210
+     ],
+     [
+      1350,
+      330
+     ],
+     [
+      1400,
+      480
+     ],
+     [
+      1390,
+      640
+     ],
+     [
+      1330,
+      780
+     ],
+     [
+      1230,
+      900
+     ],
+     [
+      1120,
+      970
+     ],
+     [
+      1031,
+      985
+     ]
+    ],
+    "yeux": [
+     [
+      1195,
+      482,
+      40,
+      13
+     ]
+    ],
+    "creux": [
+     [
+      1628,
+      590,
+      22,
+      46
+     ]
+    ],
+    "creux_ton": [
+     0.55,
+     0.45,
+     0.42
+    ],
+    "cheveux": {
+     "couleur": "171616",
+     "fondu_deg": 2.5,
+     "finesse": 22,
+     "passes": 10,
+     "touffe_m": 0.006,
+     "relief_m": 0.0022,
+     "epaisseur_m": 0.001,
+     "lisiere": [
+      [
+       0,
+       48
+      ],
+      [
+       25,
+       47
+      ],
+      [
+       45,
+       43
+      ],
+      [
+       55,
+       36
+      ],
+      [
+       62,
+       18
+      ],
+      [
+       72,
+       6
+      ],
+      [
+       82,
+       10
+      ],
+      [
+       90,
+       24
+      ],
+      [
+       108,
+       22
+      ],
+      [
+       118,
+       0
+      ],
+      [
+       130,
+       -25
+      ],
+      [
+       180,
+       -30
+      ]
+     ],
+     "normales": 0.2
+    },
+    "contraste": [
+     [
+      1195,
+      418,
+      100,
+      34,
+      0.8
+     ],
+     [
+      1195,
+      482,
+      70,
+      26,
+      0.5
+     ],
+     [
+      1031,
+      790,
+      125,
+      45,
+      0.15
+     ]
+    ],
+    "joues": [
+     [
+      1235,
+      640
+     ]
+    ]
+   },
+   "corps": {
+    "peau": "70442f",
+    "fil_px": 3,
+    "peau_zones": [
+     {
+      "x": [
+       0.165,
+       0.9
+      ],
+      "y": [
+       1.1,
+       1.4
+      ]
+     },
+     {
+      "x": [
+       0,
+       0.13
+      ],
+      "y": [
+       1.3,
+       1.6
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "x": [
+       0,
+       0.235
+      ],
+      "y": [
+       0.5,
+       1.42
+      ],
+      "rouge": 0.68,
+      "sous": "dehors",
+      "couleur": "7d3a27",
+      "plis": 0.85,
+      "tissu": 0.07
+     },
+     {
+      "x": [
+       0,
+       0.15
+      ],
+      "y": [
+       1.2,
+       1.42
+      ],
+      "sur": "dehors",
+      "sous": "dedans",
+      "couleur": "2c1d18",
+      "plis": 0.0,
+      "motif": {
+       "z": -0.03,
+       "nombre": 15,
+       "large_m": 0.026,
+       "couleur": "7a4a30",
+       "creux": 2.6,
+       "demi": 0.13
+      }
+     },
+     {
+      "x": [
+       0.475,
+       0.655
+      ],
+      "y": [
+       1.1,
+       1.4
+      ],
+      "couleur": "5d4436",
+      "plis": 0.8,
+      "lisse": 2
+     }
+    ],
+    "encolures": {
+     "dehors": {
+      "z": -0.02,
+      "devant": 1.262,
+      "dos": 1.274,
+      "haut": 1.362,
+      "large": 0.142
+     },
+     "dedans": {
+      "z": -0.02,
+      "devant": 1.306,
+      "dos": 1.312,
+      "haut": 1.362,
+      "large": 0.08
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+"""Personnages repris par le calcul (reprise_personnage.py) : visage sans éclats, peau unie, cheveux sombres."""
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path[:0] = [str(HERE), str(HERE / "coiffure"), str(HERE / "visage")]
+import coiffure_hd as hd  # noqa: E402
+from corps_etonde import image_de  # noqa: E402
+from glb_alleger import read_glb  # noqa: E402
+from reprise_personnage import encolure, miroir, plis, unir  # noqa: E402
+from retouche_visage import LUMA, ellipse, flou  # noqa: E402
+
+REPRISES = json.loads((ROOT / "data/personnages/reprises.json").read_text(encoding="utf-8"))["personnages"]
+
+
+def peinture(id_: str) -> np.ndarray:
+    gltf, blob = read_glb(str(ROOT / f"assets/personnages/{id_}/{id_}.glb"))
+    noeud = gltf["nodes"][hd.find(gltf, "Visage")]
+    return image_de(gltf, blob, gltf["meshes"][noeud["mesh"]]["primitives"][0])[1]
+
+
+class ReprisesTest(unittest.TestCase):
+    def test_no_dark_flakes_left_on_the_cheeks(self) -> None:
+        # Le défaut d'origine : une joue couverte d'éclats noirs, l'autre peinte en orange.
+        for id_, r in REPRISES.items():
+            image, t = peinture(id_), r["tete"]
+            lum = image @ LUMA
+            for x, y in t["joues"]:
+                for cx in (x, 2 * t["axe"] - x):
+                    joue = ellipse(lum.shape, cx, y, 45, 45)
+                    fin = np.abs(lum - flou(lum, 6))[joue]
+                    self.assertLess(np.percentile(fin, 99), 0.06, f"{id_} : joue en {cx}")
+
+    def test_both_cheeks_share_one_tone(self) -> None:
+        for id_, r in REPRISES.items():
+            image, t = peinture(id_), r["tete"]
+            for x, y in t["joues"]:
+                a, b = (image[ellipse(image.shape[:2], cx, y, 45, 45)].mean(0) for cx in (x, 2 * t["axe"] - x))
+                self.assertLess(np.abs(a - b).max(), 0.05, id_)
+
+    def test_mask_says_skin_on_cheeks_and_never_on_eyes(self) -> None:
+        for id_, r in REPRISES.items():
+            m = np.asarray(Image.open(ROOT / f"assets/personnages/{id_}/{id_}_visage_peau.png").convert("RGB")) / 255
+            for x, y in r["tete"]["joues"]:
+                self.assertGreater(m[y // 2, x // 2, 0], 0.9, id_)
+            for x, y, *_ in r["tete"]["yeux"]:
+                self.assertLess(m[y // 2, x // 2, 0], 0.3, id_)
+
+
+class OutilsTest(unittest.TestCase):
+    def test_mirror_keeps_the_good_half(self) -> None:
+        image = np.zeros((4, 100, 3))
+        image[:, 60:] = 1
+        out = miroir(image, 50, "droite")
+        self.assertTrue(np.allclose(out[:, 80], 1) and np.allclose(out[:, 20], 1))
+        self.assertTrue(np.allclose(out[:, 55], 0, atol=0.01))
+
+    def test_even_tone_removes_a_wide_stain(self) -> None:
+        image = np.full((80, 80, 3), 0.4)
+        image[:, 40:] *= [1.5, 1.0, 0.7]
+        out = unir(image, np.ones((80, 80), bool), np.array([0.4, 0.4, 0.4]), 6, 1.0)
+        self.assertLess(np.abs(out[40, 70] - 0.4).max(), 0.01)
+
+    def test_folds_ignore_the_neighbour_piece(self) -> None:
+        lum = np.full((60, 60), 0.2)
+        lum[:, 30:] = 0.6
+        lab = np.where(np.arange(60)[None] < 30, 1, 2) * np.ones((60, 1), int)
+        self.assertTrue(np.allclose(plis(lum, np.ones((60, 60), bool), lab, 8, 1.0), 1, atol=0.01))
+
+    def test_neckline_is_lower_in_front(self) -> None:
+        b = {"z": 0, "devant": 1.25, "dos": 1.3, "haut": 1.35, "large": 0.12}
+        h = encolure(np.array([[[0, 1.28, 0.1], [0, 1.28, -0.1], [0.2, 1.4, 0]]]), b)[0]
+        self.assertTrue(h[0] > 0 > h[1] and h[2] < 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
