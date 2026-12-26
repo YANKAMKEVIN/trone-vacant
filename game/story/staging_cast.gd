@@ -52,6 +52,18 @@ static func _story_id(follower: Dictionary) -> String:
 	return str(profile.get("personnage_recit", follower.id))
 
 
+## Tourne tout le corps [param body] vers [param point] (le regard seul s'arrête à 55°).
+static func turn(body: Dictionary, point: Vector3) -> void:
+	var holder: Variant = body.get("body")
+	var node: Node3D = holder if holder is Node3D else body.frame
+	var way := point - node.global_position
+	var yaw := atan2(-way.x, -way.z)
+	if node is Player:
+		(node as Player).set_facing(yaw)
+	else:
+		node.global_rotation.y = yaw
+
+
 ## Visage du corps [param body] dans le monde : l'os de la tête, ou [param volume_face] mètres
 ## au-dessus d'un volume neutre.
 static func face_of(body: Dictionary, volume_face: float) -> Vector3:

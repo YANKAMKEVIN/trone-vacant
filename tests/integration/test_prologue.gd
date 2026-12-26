@@ -88,6 +88,8 @@ func test_garden_scene_fights_the_soldiers_then_resumes() -> void:
 		place.story.panel.tap()
 		place.story.panel.tap()
 		await wait_process_frames(1)
+	# Les soldats courent jusqu'à leurs places avant que le combat ne s'ouvre.
+	await wait_until(func() -> bool: return field.busy, 8.0)
 	assert_true(field.busy, "la scène lance le combat")
 	assert_true(place.story.is_playing(), "la scène attend la fin du combat")
 	Engine.time_scale = 8.0

@@ -2,6 +2,7 @@
   "_doc": "Prologue, scène 7 : les derniers mots de Nalé (dossier 00) et le choix de la main, gardé par Kevin, mémorisé dans prologue.main pour une réplique plus tard.",
   "id": "prologue_07",
   "lieu": "appartements_aube",
+  "ouverture": {"oeil": [1.7, 1.9, -0.9], "vise": [-0.22, 0.95, -3.52], "fov_deg": 37.0},
   "etapes": [
     {
       "cinematique": true
@@ -27,10 +28,12 @@
     {
       "dit": "kame",
       "texte": "Je te le promets.",
-      "plan": "rapproche",
+      "plan": "insert",
+      "cadrage": {"oeil": [-0.7, 1.55, -4.15], "vise": [0.0, 1.05, -3.0], "fov_deg": 32.0, "lumiere": "rapproche"},
       "humeur": "solennel"
     },
     {
+      "cadrage": {"oeil": [-1.3, 1.9, -1.2], "vise": [1.0, 0.9, -3.2], "fov_deg": 40.0},
       "choix": [
         {
           "texte": "Prendre la main de Nalé.",
@@ -49,7 +52,9 @@
     {
       "dit": "nale",
       "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés.",
-      "plan": "rapproche",
+      "plan": "insert",
+      "cadrage": {"oeil": [1.05, 1.6, -2.3], "vise": [0.0, 1.35, -3.75], "fov_deg": 30.0, "lumiere": "gros_plan"},
+      "geste": "",
       "humeur": "tendresse"
     },
     {
@@ -68,6 +73,7 @@
       "dit": "fatou",
       "texte": "Elle est partie. Venez, par les jardins. C'est la seule porte qu'ils ne gardent pas.",
       "plan": "rapproche",
+      "se_tourne": true,
       "humeur": "peur"
     },
     {
