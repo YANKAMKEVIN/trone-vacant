@@ -47,6 +47,15 @@ class BouclesTest(unittest.TestCase):
         image = np.asarray(Image.open(io.BytesIO(self.blob[a:a + v["byteLength"]])).convert("L"), float) / 255
         self.assertLess(np.percentile(image, 95), 0.35)
 
+    def test_front_hairline_has_no_teeth(self) -> None:
+        # Défaut d'origine : lisière du front en dents de scie, vagues de plus de deux degrés.
+        lon, elev = np.meshgrid(np.radians(np.linspace(-26, 26, 80)), np.radians(np.linspace(34, 46, 400)))
+        d = np.stack([np.sin(lon) * np.cos(elev), np.sin(elev), np.cos(lon) * np.cos(elev)], -1).reshape(-1, 3)
+        bord = np.degrees(elev[(lisiere(d, self.r).reshape(elev.shape) > 0).argmax(0), 0])
+        self.assertLess(np.ptp(bord), 2.4)
+        m = np.asarray(Image.open(DOSSIER / "kame_peau.png").convert("RGB"))
+        self.assertEqual(m[..., 1].max(), 0)  # le velours blanchissait la peinture du bord
+
     def test_mask_never_says_skin_and_hair_together(self) -> None:
         m = np.asarray(Image.open(DOSSIER / "kame_peau.png").convert("RGB"), float) / 255
         self.assertLess(((m[..., 0] > 0.6) & (m[..., 1] > 0.6)).mean(), 0.001)

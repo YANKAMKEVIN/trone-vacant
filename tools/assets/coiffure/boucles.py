@@ -46,7 +46,7 @@ def lisiere(d: np.ndarray, r: dict) -> np.ndarray:
     """Dans les cheveux (1), dehors (-1) : au-dessus de la ligne « lisiere » (longitude, élévation), à
     peine ondulée ; zéro sur la ligne."""
     onde = 1.1 * np.sin(31 * d[:, 0] + 11 * d[:, 1]) + 0.8 * np.sin(47 * d[:, 1] - 37 * d[:, 0] + 20 * d[:, 2])
-    return np.clip((marge(d, r["lisiere"]) + onde) / float(r["fondu_deg"]), -1, 1)
+    return np.clip((marge(d, r["lisiere"]) + onde * float(r.get("onde", 1))) / float(r["fondu_deg"]), -1, 1)
 
 
 def souder(piece: dict) -> dict:
@@ -74,6 +74,7 @@ def coque(corps: dict, r: dict) -> tuple[dict, np.ndarray, np.ndarray]:
     base = centre + d[utile] * lisse[utile][:, None]
     monte = doux(dans[utile], -0.15, 0.55)
     relief = bosses(base, float(r["touffe_m"]), np.random.default_rng(int(r["graine"])))
+    relief = relief * doux(dans[utile], 0.2, 1.0)  # le bord reste lisse : aucune dent au front
     haut = -0.004 + monte * (0.004 + float(r["epaisseur_m"]) + float(r["relief_m"]) * relief)
     pos = base + d[utile] * haut[:, None]
     nrm = unit(normales(pos, local) * 0.75 + d[utile] * 0.25)
@@ -108,7 +109,7 @@ def main() -> int:
     corps["tri"] = corps["tri"][~(sommets[corps["tri"]] > r["retire"]).all(1)]
     vers = corps["pos"] - centre
     corps["pos"] = corps["pos"] - unit(vers) * (doux(sommets, 0.0, 0.5) * r["rentre_m"])[:, None]
-    # Peinture : cheveux restants sombres, et le masque les dit cheveux, jamais peau.
+    # Peinture : cheveux restants sombres et neutres, hors du masque de peau.
     index = gltf["textures"][gltf["materials"][prim["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]
     vue = gltf["bufferViews"][gltf["images"][index]["bufferView"]]
     a = vue.get("byteOffset", 0)
@@ -126,7 +127,7 @@ def main() -> int:
     xs, ys = np.array(r["duvet"], float).T
     bas = np.interp(cote, xs, ys)
     grain = flou(np.random.default_rng(2).normal(0, 1, (h, w)), 1) * 2.5
-    part = np.where(champ > -1.01, doux(sous + grain * (sous < 1), bas, bas + 3.5), 0) * (ids >= 0)
+    part = np.where(champ > -1.01, doux(sous + grain * float(r.get("grain", 1)) * (sous < 1), bas, bas + float(r.get("fondu_duvet_deg", 3.5))), 0) * (ids >= 0)
     part *= rayon < r["portee_m"]
     # Anciennes boucles ternes autour de l'oreille : peintes aussi, la peau (plus rouge) reste.
     elev = angles(direction)[1]
@@ -136,10 +137,10 @@ def main() -> int:
     rouge = flou(image[..., 0] - image[..., 2], 2)
     terne = np.maximum(1 - doux(rouge, 0.18, 0.26), 1 - doux(flou(clair, 2), 0.24, 0.3))
     terne = np.maximum(terne, doux(monte, 13, 15))
-    pavillon = (np.abs(cote - 100) < 12) & (elev < np.interp(cote, [96, 103], [3, 11])) & (rayon > r["pavillon_m"])  # l'oreille, dos compris
+    pavillon = (np.abs(cote - 100) < 12) & (elev < np.interp(cote, [96, 103], r["pavillon_deg"])) & (rayon > r["pavillon_m"])  # l'oreille, dos compris
     part = np.maximum(part, zone * terne * ~pavillon)
     part = flou(part, 1)[..., None]
-    fonce = texture.hex_rgb(r["couleur"]) * np.clip(0.8 + 0.4 * (clair / np.maximum(flou(clair, 8), 0.05) - 1), 0.6, 1.2)[..., None]
+    fonce = texture.hex_rgb(r.get("peinture", r["couleur"])) * np.clip(0.8 + 0.4 * (clair / np.maximum(flou(clair, 8), 0.05) - 1), 0.6, float(r.get("clair_max", 1.2)))[..., None]
     image = image * (1 - part) + fonce * part
     out = bytearray(blob)
     buf = io.BytesIO()
@@ -158,7 +159,7 @@ def main() -> int:
     write_glb(str(dossier / f"{args.id}.glb"), gltf, propre)
     p = np.asarray(masque, float) / 255
     petit = np.asarray(Image.fromarray((part[..., 0] * 255).astype(np.uint8)).resize((m, m), Image.BOX), float) / 255
-    vert = np.maximum(petit, p[..., 1] * (petit > 0.02))
+    vert = np.zeros_like(petit)  # peinture sombre : ni peau ni velours, qui la rendrait grise
     neuf = np.stack([p[..., 0] * (1 - petit), vert, np.zeros_like(petit)], -1)
     Image.fromarray((neuf * 255).astype(np.uint8)).save(dossier / f"{args.id}_peau.png", optimize=True)
     print(json.dumps({"id": args.id, "corps": len(corps["tri"]), "coiffure": len(piece["tri"])}))
