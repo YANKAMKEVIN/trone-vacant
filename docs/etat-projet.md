@@ -79,6 +79,8 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitre 6, second tour (26/12)** : les trois bloquants de la critique artistique sont corrigés. Sika et Ndèye ouvrent le chapitre dans une pirogue sur l'eau, Owona bascule du bord du plateau jusque dans le lac, il dit « C'était toi » à genoux et le repêchage est joué. Tests, robot 3D et robot 2D verts. Restent la pirogue immobile, la peau de Ndèye, l'étreinte de Nanga et la lumière (détail dans `docs/tech/qa-campagne-3d.md`).
 
+**Chapitre 3, autel (26/12)** : la main droite d'Owona croise le buste et tient la blessure sous les côtes, du côté de la caméra, dans les deux branches ; test ajouté. Reste l'ombre du dortoir sur la branche cachée.
+
 Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12

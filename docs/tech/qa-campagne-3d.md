@@ -1366,3 +1366,11 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch6-tour2.jpg` ; clips `
 
 Encore ouverts au chapitre 6 : la pirogue ne bouge pas et ne tangue pas (un objet de prise ne s'anime pas en continu) ; Ndèye reste assise pendant le débarquement puis réapparaît derrière Sika ; pas d'éclaboussure ; peau de Ndèye, étreinte de Nanga, insert du collier, lampes du ponton et ciel brûlé non repris ; film continu non refait.
 
+## Chapitre 3, autel : la main d'Owona (critique artistique, 26/12)
+
+Critique : 12/20, refusé sur un point, la main à la hanche, coude sorti, du côté que la caméra ne voit pas, et les bras qui pendent à la dernière réplique. La blessure reste au flanc gauche (même duel, pas de miroir), mais la caméra des deux branches est à sa droite : la main gauche était donc cachée par le buste. La main droite croise maintenant le buste et se plaque sous les côtes, coude serré (`contacts.owona.Right`, lié à sa propre `Spine1`), en plus de la main gauche. Elle tient pendant les trois répliques, aveu compris.
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch3-autel-main.jpg` (branche montrée en haut, cachée en dessous) ; clips `build/qa-campagne/derniere-passe/ch3-autel-main-montree.mp4` et `ch3-autel-main-cachee.mp4` ; scènes réelles finies (4 163 et 3 695 images, duel compris). `tests/integration/test_altar_aftermath.gd` 14/14 avec un test nouveau sur les deux mains.
+
+Limite : dans la branche cachée, Owona reste dans l'ombre portée du dortoir sur les plans larges ; la main se lit surtout au plan de l'aveu.
+

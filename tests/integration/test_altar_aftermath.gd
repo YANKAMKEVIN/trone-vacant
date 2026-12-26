@@ -267,3 +267,13 @@ func test_reduced_motion_settles_and_the_end_frees_everyone() -> void:
 	for key: String in ["autel_retrait_montree", "autel_retrait_cachee"]: assert_null(_take(legacy, key))
 	assert_eq(legacy.player.position, position)
 	legacy.free()
+
+
+func test_his_other_hand_crosses_to_the_wound_on_the_side_the_camera_sees() -> void:
+	for branch: Dictionary in BRANCHES.values():
+		var spec: Dictionary = DataFile.load_dict(ScenePerformance.STORY_PATH).scenes[str(branch.retrait)]
+		var hold: Dictionary = spec.contacts.owona
+		assert_true(hold.has("Left") and hold.has("Right"), "les deux mains tiennent le flanc")
+		assert_eq(str(hold.Right.os), "Spine1")
+		assert_gt(float(hold.Right.decalage[1]), float(hold.Left.decalage[1]), "sous les côtes, plus haut que la hanche")
+		assert_true(bool(hold.Right.get("coude_serre", false)), "le coude ne sort pas")

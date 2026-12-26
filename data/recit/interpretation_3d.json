@@ -12101,6 +12101,17 @@
             ],
             "doigts_etendus": true,
             "coude_serre": true
+          },
+          "Right": {
+            "acteur": "owona",
+            "os": "Spine1",
+            "decalage": [
+              -0.191,
+              0.25,
+              -0.072
+            ],
+            "doigts_etendus": true,
+            "coude_serre": true
           }
         },
         "mere_aya": {
@@ -12780,6 +12791,17 @@
               0.213,
               0.16,
               -0.077
+            ],
+            "doigts_etendus": true,
+            "coude_serre": true
+          },
+          "Right": {
+            "acteur": "owona",
+            "os": "Spine1",
+            "decalage": [
+              0.198,
+              0.25,
+              0.048
             ],
             "doigts_etendus": true,
             "coude_serre": true
