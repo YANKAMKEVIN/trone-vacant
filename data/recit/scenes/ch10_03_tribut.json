@@ -7,20 +7,34 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "tribut_corde"
+    },
+    {
       "dit": "sika",
-      "texte": "(En bas, devant un enclos presque vide, des hommes du clan emmènent une vache. Un jeune berger s'accroche à la corde.)"
+      "texte": "(En bas, devant un enclos presque vide, des hommes du clan emmènent une vache. Un jeune berger s'accroche à la corde.)",
+      "plan": "insert",
+      "objet": "groupe"
     },
     {
       "dit": "collecteur",
-      "texte": "Le tribut est doublé cette saison. Ordre du chef. Pour nourrir une armée."
+      "texte": "Le tribut est doublé cette saison. Ordre du chef. Pour nourrir une armée.",
+      "plan": "insert",
+      "objet": "collecteur"
     },
     {
       "dit": "ndeye",
       "texte": "Une armée ? Quelle armée ? Personne n'en a parlé au festin."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "tribut_coup"
+    },
+    {
       "dit": "sika",
-      "texte": "(Le berger ne lâche pas. Un collecteur lève son bâton, et frappe, et frappe encore. Puis ils s'en vont avec la vache.)"
+      "texte": "(Le berger ne lâche pas. Un collecteur lève son bâton, et frappe, et frappe encore. Puis ils s'en vont avec la vache.)",
+      "plan": "insert",
+      "objet": "tamo"
     },
     {
       "evenement": "indice",

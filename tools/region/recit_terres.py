@@ -40,7 +40,7 @@ CROWD = {
     "tamo": ("tamo", "tamo", [113.4, 51.2], -130, "ch10.etape=vallee"), "bilong": ("bilong", "bilong", [101.2, 61.8], 120, "ch10.etape=vallee_soir"), "berger_1": ("berger", "berger", [78, 58.6], 110, "ch10.chant=1"),
     "veuve": ("veuve", "veuve", [112.2, 64.8], 180, "ch10.etape=vallee_soir"), "berger_2": ("berger", "berger", [88.8, -26.8], 120, "ch10.etape=bergeries"), "berger_3": ("berger", "berger", [11.4, -73], -120, "ch10.chant=3"),
     "mvondo_pierre": ("mvondo", "mvondo", [3.4, -78.6], -40, KNOWN), "ayissi_pierre": ("ayissi", "ayissi", [-3.6, -78.4], 40, KNOWN),
-    "eyenga_fort": ("eyenga", "eyenga", [-98, -57.6], 100, "ch10.etape=fort & hautes_terres.choix=hospitalite"), "ngambi": ("ngambi", "ngambi", [-70.4, -101], 0, "ch10.etape=tour & !combat.ngambi"),
+    "eyenga_fort": ("eyenga", "eyenga", [-98, -57.6], 100, "ch10.etape=fort & hautes_terres.choix=hospitalite"), "ngambi": ("ngambi", "ngambi", [-70.4, -101], 0, "ch10.etape=tour"),
 }
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)
 CLIFF = {"si": "ch10.etape=cretes & hautes_terres.choix=renvoi | ch10.etape=fort & hautes_terres.choix=renvoi"}

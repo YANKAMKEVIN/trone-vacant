@@ -93,7 +93,9 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitres 7 et 8, second tour (26/12)** : coup de Bilé, génuflexion du Colosse, Bilé tenu, arrestation de Zoa, regard de Bakary, Kassoum cadré. Ndèye rejoint enfin l'équipe en partie continue (`rejoint` au départ du chapitre 4). Une prise peut diriger les compagnons qui suivent le héros et deux figurants du même rôle. Restent : combat du Colosse sombre, modèle du Doyen, interface du combat du bois.
 
-Suite : chapitre 10 (film continu à refaire depuis la fin du chapitre 9). Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 10, premier tour (26/12)** : film continu complet sans blocage ; le tribut (coups à l'image), le soin de Tamo, la Pierre du serment (paume, glyphes, Grand Aigle) et le Feu-signal (fuite de Ngambi, demi-clé, flamme turquoise) sont mis en scène. Nouvel objet de prise `flamme`. Restent : feux non persistants dans la région, pas de vache ni de cheval, autres actions racontées.
+
+Suite : chapitre 11 depuis `build/qa-campagne/film-ch10-93e74a1c/chapitre10_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 

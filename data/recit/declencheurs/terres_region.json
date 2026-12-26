@@ -73,7 +73,7 @@
     {"id": "mvondo_pierre", "personnage": "mvondo", "corps": "mvondo", "position": [3.4, -78.6], "orientation_deg": -40, "si": "hautes_terres.lettres & !seconde_trahison_dejouee"},
     {"id": "ayissi_pierre", "personnage": "ayissi", "corps": "ayissi", "position": [-3.6, -78.4], "orientation_deg": 40, "si": "hautes_terres.lettres & !seconde_trahison_dejouee"},
     {"id": "eyenga_fort", "personnage": "eyenga", "corps": "eyenga", "position": [-98, -57.6], "orientation_deg": 100, "si": "ch10.etape=fort & hautes_terres.choix=hospitalite"},
-    {"id": "ngambi", "personnage": "ngambi", "corps": "ngambi", "position": [-70.4, -101], "orientation_deg": 0, "si": "ch10.etape=tour & !combat.ngambi"}
+    {"id": "ngambi", "personnage": "ngambi", "corps": "ngambi", "position": [-70.4, -101], "orientation_deg": 0, "si": "ch10.etape=tour"}
   ],
   "en_marchant": [
     {"id": "ter_vue", "position": [22, 122], "rayon": 6, "dit": "coumba", "texte": "Pas un arbre droit. Même les plantes se bouchent les oreilles, ici."},

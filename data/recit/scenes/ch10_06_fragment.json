@@ -7,8 +7,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "pierre_paume"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle pose la paume sur la pierre froide. Les glyphes s'allument sous la mousse, un à un.)"
+      "texte": "(Elle pose la paume sur la pierre froide. Les glyphes s'allument sous la mousse, un à un.)",
+      "plan": "insert",
+      "objet": "paume"
     },
     {
       "evenement": "reve",
@@ -43,8 +49,14 @@
       "ton": "progres"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "pierre_aigle"
+    },
+    {
       "dit": "sika",
-      "texte": "(Une ombre passe sur le plateau. Le Grand Aigle d'ardoise descend, ailes ouvertes, et le vent la frappe de face.)"
+      "texte": "(Une ombre passe sur le plateau. Le Grand Aigle d'ardoise descend, ailes ouvertes, et le vent la frappe de face.)",
+      "plan": "insert",
+      "objet": "aigle"
     },
     {
       "dit": "tamo",
@@ -55,8 +67,14 @@
       "groupe": "aigle_epreuve"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "pierre_aigle_pose"
+    },
+    {
       "dit": "sika",
-      "texte": "(L'aigle se pose sur la Pierre et la regarde longtemps. Quand il repart, elle sait qu'il reviendra si elle l'appelle.)"
+      "texte": "(L'aigle se pose sur la Pierre et la regarde longtemps. Quand il repart, elle sait qu'il reviendra si elle l'appelle.)",
+      "plan": "insert",
+      "objet": "aigle"
     },
     {
       "pose": {

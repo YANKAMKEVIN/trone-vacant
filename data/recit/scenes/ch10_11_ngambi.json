@@ -15,16 +15,34 @@
       "cinematique": true
     },
     {
-      "dit": "sika",
-      "texte": "(Ngambi recule jusqu'au parapet, saute sur le toit de la baraque, et file vers le sud, dans le vent.)"
+      "evenement": "jeu_scene",
+      "id": "ngambi_fuite"
     },
     {
       "dit": "sika",
-      "texte": "(Au sommet, le foyer de glyphes, froid depuis vingt ans. Elle lève la demi-clé.)"
+      "texte": "(Ngambi recule jusqu'au parapet, saute sur le toit de la baraque, et file vers le sud, dans le vent.)",
+      "plan": "insert",
+      "objet": "ngambi"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "feu_cle"
     },
     {
       "dit": "sika",
-      "texte": "(Une grande flamme turquoise se lève. Puis, au loin, une autre, sur la crête suivante. Puis une autre.)"
+      "texte": "(Au sommet, le foyer de glyphes, froid depuis vingt ans. Elle lève la demi-clé.)",
+      "plan": "insert",
+      "objet": "cle"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "feu_flamme"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Une grande flamme turquoise se lève. Puis, au loin, une autre, sur la crête suivante. Puis une autre.)",
+      "plan": "insert",
+      "objet": "flamme"
     },
     {
       "dit": "yande",

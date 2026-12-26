@@ -4,8 +4,14 @@
   "lieu": "vallee",
   "etapes": [
     {
+      "evenement": "jeu_scene",
+      "id": "tamo_soin"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle pose les mains sur ses côtes. La lumière vient, douce. Il serre les dents et ne dit rien.)"
+      "texte": "(Elle pose les mains sur ses côtes. La lumière vient, douce. Il serre les dents et ne dit rien.)",
+      "plan": "insert",
+      "objet": "tamo"
     },
     {
       "dit": "tamo",
