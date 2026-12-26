@@ -60,7 +60,16 @@ Encore ouverts au chapitre 5 : branches Pardon, jugement de la mère, Issa déli
 
 Encore ouverts au chapitre 6 : le sommet du Grand Puits est un replat d'herbe, Owona bascule hors champ et non dans l'eau ; réveil dans la pirogue joué debout sur la berge ; Sadio absent du sauvetage de Coumba ; héron, torche du grenier, lampes du ponton, tunique et brume des puits seulement racontés ; « Un riziculteur » joué par un corps de femme ; branches Jour, Owona noyé et serment refusé non filmées.
 
-Suite : dernière passe demandée par l'équipe artistique sur les chapitres 3, 4 et 5, puis chapitre 7 depuis `build/qa-campagne/film-ch6-6d905b97/chapitre6_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Dernière passe sur les chapitres 3, 4 et 5 (26/12, `f3be1d3e` à `09e6d0e1`)** — réponse à l'équipe artistique, détail dans le [dossier QA](tech/qa-campagne-3d.md).
+- Soin : le chien prend son élan, bondit et reste accroché à l'avant-bras, coupe sur le contact ; Ndèye repose au sol (bassin, épaule, tête, jambes), ombre attachée.
+- Autel : main d'Owona sous les côtes, coude collé, éclairée ; branche cachée de trois quarts face.
+- Chapitre 4 : villageois près d'Ewané, genou lisible, lance abaissée vers l'enfant, course et arrêt de Sika filmés.
+- Chapitre 5 : Nafi sur la place face à Koffi, corps de jeune femme, braseros sous les feux du conseil, coupe franche au serment, gorge de Nafi nettoyée.
+- Les générateurs de région reproduisent les données ; l'image blanche du serment venait de l'outil de capture, corrigé.
+- Vérifications : suite complète 3 170/3 172 (286 742 assertions, 509 scripts, 2 196 s) ; les deux rouges passent seuls (17/17) et dépendent de l'ordre : marge de 2 mm entre le visage de Sika et la lueur du Soin, nœud de coiffure HD de Tidiane (non touché par cette passe) — à stabiliser ; robots 3D des chapitres 3, 4, 5 et 6 réussis ; robots 2D `chapitre5_justice` (455 s, 54 sauvegardes), `chapitre5_pardon` (497 s, 64) et `chapitre6` (454 s, 55) réussis ; taille 1 733 fichiers ≤ 400 lignes, 2 113 données valides, 5 034 textes traduits, budget d'assets respecté.
+- Limites ouvertes : mâchoire des bêtes (équipe), gueule au poignet plutôt qu'à mi-avant-bras, chute d'un seul mouvement sans animation dédiée, un seul geste de parole, regards et plan de situation du conseil, branches du chapitre 5 non filmées, Grenier sombre, films continus 3 à 5 non refaits. Aucun 18/20 validé.
+
+Suite : chapitre 7 depuis `build/qa-campagne/film-ch6-6d905b97/chapitre6_region-save.json`. Aucun âge de Mariam inventé.
 
 ## Dernière passe vérifiée — 25/12
 
