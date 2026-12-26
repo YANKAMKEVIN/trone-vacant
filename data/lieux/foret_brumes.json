@@ -4,7 +4,7 @@
   "nom": "La Forêt des brumes",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {"region": "monts_voiles", "lieu": "foret_des_brumes", "moment": "jour", "chapitre": 1, "etalonnage": {"nuit": { "diffusion": 0.02, "ombre_opacite": 0.5, "ambiance": "#6f86b8", "brume_altitude": -8.0, "contre_jour": {"couleur": "#4a608c", "energie": 0.8}, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [19, -14], "rayon": 0.055, "eclat": 0.6, "halo": 0.25},"exposition": 1.75, "brouillard": {"couleur": "#14293c", "densite": 0.022}}}},
+  "climat": {"region": "monts_voiles", "lieu": "foret_des_brumes", "moment": "jour", "chapitre": 1, "etalonnage": {"nuit": { "diffusion": 0.02, "ombre_opacite": 0.5, "ambiance": "#8fa6d2", "brume_altitude": -8.0, "contre_jour": {"couleur": "#4a608c", "energie": 0.8}, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [19, -14], "rayon": 0.055, "eclat": 0.6, "halo": 0.25},"exposition": 1.75, "brouillard": {"couleur": "#14293c", "densite": 0.022}}}},
   "lointain": {
     "origine": [
       -14,
@@ -91,11 +91,11 @@
     "roche": {
       "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
       "tile_m": 3.0,
-      "relief": 0.6, "tint": "767c84", "roughness": 0.95
+      "relief": 0.6, "tint": "8d8b62", "roughness": 0.95
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_aiguilles.jpg",
-      "tile_m": 3.0,
+      "clarte": 1.7, "tile_m": 3.0,
       "roughness": 0.95
     },
     "stone": {
@@ -104,7 +104,7 @@
     },
     "bord_sol": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_aiguilles.jpg",
-      "tile_m": 3.0,
+      "clarte": 1.7, "tile_m": 3.0,
       "roughness": 0.95
     },
     "chemin": {
