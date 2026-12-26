@@ -1095,3 +1095,76 @@ et [repères](../qa/captures/campagne-2026-12-24/autel-retrait-controle.json).
 **Tests.** `test_camera_canopy.gd` (4 tests : volumes déclarés, semis compris, calcul du recul, balayage 18 caps × 3 inclinaisons dans la vraie cour, dialogue laissé intact) ; test Python du plancher de chroma. Trois échecs de `test_skin_look` et `test_face_hd` n'apparaissent que lorsque ces suites tournent après d'autres (ordre) : elles passent seules, avec ou sans ces changements.
 
 **Limites.** Un seul parcours de choix filmé en continu (revenir, cachée, ration partagée) ; les autres branches sont couvertes par les films des lots Soin et autel. Le son et le toucher sur téléphone ne sont pas jugés. Le recul de caméra sous un arbre n'a été vu qu'aux deux endroits du film et en test. **Aucun 18/20 n'est validé** : un film vert n'est pas une validation artistique.
+
+## Gorge — premier Soin, second tour après la critique de l'équipe artistique
+
+Premier tour refusé (9/20 des trois avis, `equipe-agents/chapitre3/`). Ce tour reprend les huit
+points bloquants et une partie des points « à corriger ». Répliques, choix, combats, +3 / 0,
+déblocage et sauvegarde inchangés ; seules deux répliques de récit reçoivent un cadre (`plan`).
+
+**Ce qui change à l'image.**
+
+1. *Morsure* (`contact`) : pose tenue de profil. Ndèye fait face au chien, dos à Sika, bras droit
+   en garde ; le chien se cabre (22°) sur l'image d'attaque de son clip, figée 0,3 s, la gueule
+   sur l'avant-bras droit. La caméra reste du même côté de la ligne Sika-chien que le plan `cause`
+   (plus de saut d'axe).
+2. *Chute* : Ndèye finit couchée sur le flanc, bras mordu replié vers l'objectif ; Sika recule,
+   mains à la bouche, visage de peur ; Tano court et pose un genou. Cadre du côté de la tête.
+3. *Où est la blessure* : l'avant-bras droit partout. Une trace sombre de trois sillons
+   (`performance_mark.gd`, type `marque`, sans rouge) apparaît sur la manchette à la morsure, reste
+   pendant la chute et le début du Soin, et se referme sous les mains (fondu de 1,3 s).
+4. *Mains* : Sika pose un genou sans lame sous la robe, deux paumes sur l'avant-bras (cibles au
+   tiers et aux deux tiers du membre réellement posé) ; la lueur naît sur la plaie et non à côté
+   (`performance_heal.gd` lisait l'os au repos, il lit maintenant le point posé), sept filaments or
+   et turquoise, portée 0,95 m, énergie 1,0.
+5. *Redressement* : Ndèye s'assoit un pied à plat, une main en appui au sol derrière le bassin,
+   puis regarde son bras. Tano a les mains sur les cuisses (plus de poings levés).
+6. *Surprise* : plan poitrine de Sika seule, paumes ouvertes sous son regard, humeur `surprise`
+   puis `peur`.
+7. *Fuite* : Sika court jusqu'à la touffe de la paroi et s'y tapit ; plan de trois quarts dos,
+   frondes aux épaules, Ndèye et Tano au fond.
+8. *Retours* : « rester cachée » se filme par-dessus la touffe, Ndèye accroupie à découvert, les
+   deux corps lisibles ; « revenir » montre Sika debout tête basse devant Ndèye assise, Tano
+   s'écarte hors du cadre.
+9. *Rocher flottant* des Monts au-dessus de la pente : retiré (`rocher_monts` 130 → 129 points,
+   bloc `rocher_monts_84`), filtre équivalent dans `tools/region/source.py`. **Limite** : le
+   générateur (Blender, scipy) n'a pas été relancé ici ; le JSON a été retouché à la main à
+   l'identique de ce que le filtre produit.
+10. *Répliques de récit* : « (Un dernier chien bondit…) » et « (Les mains de Sika s'allument…) »
+    montraient une main ou une tête géante au premier plan (caméra de dialogue automatique entre
+    trois corps serrés). Elles gardent le cadre écrit de la prise (`inserts` `chute` et `soin`).
+
+**Outils du moteur ajoutés** : `cabre` et `fige` pour un animal en prise ; `vers` / `part` pour
+viser un point entre deux os (mains, lueur, marque) ; `humeur` posée sur Sika dans ses prises.
+
+**Preuves.** Deux films natifs muets par le vrai récit, combats compris, profil QA isolé, fenêtre
+minimisée, audio Dummy : « revenir » **5 640 images**, « rester cachée » **5 625 images**, 0 erreur
+au journal ; sorties `revenue` / `attendue`, Allégeance 3 / 0, `ch3.etape = calme`. Planches dans
+`docs/qa/captures/campagne-2026-12-24/` :
+
+- `gorge-soin2-morsure-jeu-24ips.jpg` et `gorge-soin2-morsure-profil-24ips.jpg` : 56 images
+  consécutives à 24 images/s, de 0,5 s avant le contact à la chute, depuis la caméra du jeu et de
+  profil avec la ligne de sol ;
+- `gorge-soin2-mains-jeu.jpg` et `gorge-soin2-mains-dessus.jpg` : agenouillement et pose des
+  mains, une image sur trois, caméra du jeu et vue de dessus ;
+- `gorge-soin2-redressement.jpg`, `gorge-soin2-fuite-jeu.jpg`, `gorge-soin2-retour-jeu.jpg`,
+  `gorge-soin2-retrouvee-jeu.jpg`, `gorge-soin2-fuite-retour-profil.jpg`.
+
+**Tests.** `test_gorge_first_heal.gd` : la trace n'existe qu'après la morsure, à moins de 8 cm du
+milieu de l'avant-bras posé ; Ndèye à terre ; la lueur à moins de 10 cm de la plaie ; chaque main
+de Sika à moins de 16 cm ; trace refermée ; Sika dans la touffe et accroupie ; les deux répliques
+gardent le cadre de la prise. 17 tests de la Gorge verts.
+
+**Non traité, à juger.**
+
+- *Visages de Ndèye et de Tano* (orbites sombres, plaques) : texture d'origine à une dizaine de
+  pixels par centimètre, sans visage HD. Le remède est la chaîne `tools/assets/visage/` (lot à
+  part, budget `visage`), pas cette scène.
+- *Peau de Sika* orange saturé, décor des plans larges (terre étirée, grotte en blocs, cascade en
+  rayures), boule jaune au-dessus de la jarre, panier fermé à trois pots : non repris.
+- *Alerte de Tano* et *cueillette* : cadres et doigts inchangés.
+- La morsure est une pose tenue 1 s, sans clip de morsure ; la chute passe de debout à couchée en
+  une dizaine d'images par interpolation de pose, sans clip de chute dédié.
+- Âge apparent de Ndèye et Tano (lus adultes) : décision de Kevin.
+
+**Aucun 18/20 n'est validé.**

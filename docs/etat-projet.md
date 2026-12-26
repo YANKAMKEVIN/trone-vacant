@@ -30,7 +30,9 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Chapitre 3 continu** (26/12) : filmé en rendu natif muet depuis la copie exacte de la sauvegarde du chapitre 2, sans départ de débogage : 15 004 images, 1 875 s, parcours fini, sauvegarde de sortie vérifiée (chapitre fini, trois quêtes finies, équipe de Kamé identique, +3 de Ndèye compté une fois). Trois défauts du jeu corrigés et confirmés par un film de contrôle au commit `bd2fb944` : la caméra d'exploration ne se loge plus dans les branches (ramures déclarées, arbres semés compris), les coiffes blanches de Mère Aya et Sœur Néné ne sont plus tachées de rose ni fendues, la peur et les pleurs de Sika sont cadrés sur son visage dans la Maison des Soins. Défauts ouverts et limites : `docs/tech/qa-campagne-3d.md`, section « Chapitre 3 continu après les lots Soin et autel ». L'équipe artistique a refusé au premier tour le Soin (9/20) et l'autel (10 à 13/20) ; critiques dans le dossier partagé `equipe-agents/chapitre3/`.
 
-Suite : second tour du Soin et de l'autel d'après ces critiques, puis chapitre 4 filmé depuis `build/qa-campagne/film-ch3-bd2fb944/chapitre3_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Gorge / premier Soin, second tour** (26/12) : morsure tenue de profil sur l'avant-bras, trace sombre sur la manchette refermée par le Soin, chute sur le flanc, deux paumes sur la plaie avec la lueur centrée, assise un pied à plat, plan de Sika seule devant ses mains, fuite accroupie dans la touffe, retrouvailles lisibles, rocher flottant retiré, deux répliques de récit recadrées. Deux films natifs (5 640 et 5 625 images, 0 erreur), neuf planches image par image, 17 tests de la Gorge verts. Non repris : visages de Ndèye et Tano, peau de Sika, décor large, panier. [Détail](tech/qa-campagne-3d.md#gorge--premier-soin-second-tour-après-la-critique-de-léquipe-artistique). **18/20 non validé.**
+
+Suite : second tour de l'autel, puis chapitre 4 filmé depuis `build/qa-campagne/film-ch3-bd2fb944/chapitre3_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
