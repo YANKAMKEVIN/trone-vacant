@@ -13477,37 +13477,47 @@
               33.2,
               52.4
             ],
-            "yaw": 2.0,
+            "yaw": 29.4,
             "pose": "",
             "souffle": 0.2
           },
           {
-            "temps": 1.5,
+            "temps": 1.0,
             "position": [
               33.2,
               52.4
             ],
-            "yaw": 2.0,
+            "yaw": 29.4,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              30.5,
+              47.6
+            ],
+            "yaw": 29.4,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 6.0,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": 2.0,
+            "yaw": -5.3,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 6.5,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": -6.0,
+            "yaw": -83.2,
             "pose": "bras_croises",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13515,10 +13525,10 @@
           {
             "temps": 7.2,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": -6.0,
+            "yaw": -83.2,
             "pose": "bras_croises",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13531,37 +13541,37 @@
               35.6,
               53.2
             ],
-            "yaw": 10.7,
+            "yaw": -3.0,
             "pose": "",
             "souffle": 0.2
           },
           {
-            "temps": 2.0,
+            "temps": 1.4,
             "position": [
               35.6,
               53.2
             ],
-            "yaw": 10.7,
+            "yaw": -3.0,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 6.6,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": 10.7,
+            "yaw": -3.0,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 7.0,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": 14.0,
+            "yaw": 75.5,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13569,10 +13579,10 @@
           {
             "temps": 7.2,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": 14.0,
+            "yaw": 75.5,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13583,8 +13593,8 @@
         "ewane": true
       },
       "vitesses_marche": {
-        "villageois": 1.9,
-        "villageois_b": 1.9
+        "villageois": 2.1,
+        "villageois_b": 2.1
       },
       "poses": {
         "genou": {
@@ -13777,12 +13787,12 @@
         "genou": {
           "point": [
             33.2,
-            0.5,
+            0.05,
             44.2
           ],
           "de": [
             29.9,
-            1.4,
+            1.55,
             40.6
           ],
           "champ": 42
@@ -13802,16 +13812,16 @@
         },
         "hommes": {
           "point": [
-            32.9,
-            1.2,
-            47.2
+            30.9,
+            1.3,
+            43.3
           ],
           "de": [
-            34.3,
-            1.1,
-            41.3
+            33.1,
+            1.5,
+            40.4
           ],
-          "champ": 40
+          "champ": 30
         }
       },
       "plans": [
@@ -13998,10 +14008,10 @@
           {
             "temps": 0,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": -6.0,
+            "yaw": -83.2,
             "pose": "bras_croises",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14009,10 +14019,10 @@
           {
             "temps": 0.6,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": 71.6,
+            "yaw": 173.7,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14023,7 +14033,7 @@
               30.6,
               46.0
             ],
-            "yaw": 71.6,
+            "yaw": 173.7,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14055,10 +14065,10 @@
           {
             "temps": 0,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": 14.0,
+            "yaw": 75.5,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14066,10 +14076,10 @@
           {
             "temps": 0.8,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": -73.1,
+            "yaw": -147.8,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14080,7 +14090,7 @@
               37.8,
               46.4
             ],
-            "yaw": -73.1,
+            "yaw": -147.8,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14476,10 +14486,10 @@
           {
             "temps": 0,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": -6.0,
+            "yaw": -83.2,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14487,10 +14497,10 @@
           {
             "temps": 0.8,
             "position": [
-              33.0,
-              46.8
+              30.9,
+              43.3
             ],
-            "yaw": 6.7,
+            "yaw": -93.4,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14501,7 +14511,7 @@
               32.6,
               43.4
             ],
-            "yaw": 6.7,
+            "yaw": -93.4,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14531,10 +14541,10 @@
           {
             "temps": 0,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": 14.0,
+            "yaw": 75.5,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14542,10 +14552,10 @@
           {
             "temps": 1.0,
             "position": [
-              34.5,
-              47.4
+              36.1,
+              43.7
             ],
-            "yaw": 4.4,
+            "yaw": 84.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14556,7 +14566,7 @@
               34.2,
               43.5
             ],
-            "yaw": 4.4,
+            "yaw": 84.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -15683,7 +15693,7 @@
           "actif": true
         }
       },
-      "duree": 1.2,
+      "duree": 2.3,
       "debut_heros_courant": true,
       "heros": {
         "sika": [
@@ -15699,7 +15709,7 @@
             "depuis_joueur": true
           },
           {
-            "temps": 1.2,
+            "temps": 2.3,
             "position": [
               94.0,
               52.65
@@ -15724,7 +15734,17 @@
             "souffle": 0.2
           },
           {
-            "temps": 0.9,
+            "temps": 0.5,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_repos",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.5,
             "position": [
               99.0,
               55.0
@@ -15734,7 +15754,7 @@
             "souffle": 0.2
           },
           {
-            "temps": 1.2,
+            "temps": 2.3,
             "position": [
               99.0,
               55.0
@@ -15817,21 +15837,21 @@
       "inserts": {
         "menace": {
           "point": [
-            97.0,
-            1.1,
-            53.9
+            92.6,
+            0.85,
+            52.0
           ],
           "de": [
-            98.2,
-            1.45,
-            58.6
+            100.6,
+            1.75,
+            56.75
           ],
-          "champ": 44
+          "champ": 36
         }
       },
       "plans": [
         {
-          "duree": 1.2,
+          "duree": 1.7,
           "de": [
             98.2,
             1.45,
@@ -15843,6 +15863,20 @@
             53.9
           ],
           "champ": 44
+        },
+        {
+          "duree": 0.6,
+          "de": [
+            100.6,
+            1.75,
+            56.75
+          ],
+          "regard": [
+            92.6,
+            0.85,
+            52.0
+          ],
+          "champ": 36
         }
       ]
     },

@@ -101,7 +101,7 @@ func test_ewane_comes_down_with_two_soldiers_and_faces_sika_on_level_ground() ->
 		assert_true(take.get_node("Reperes/" + key).has_meta("camera_insert"), "cadre écrit " + key)
 	place.free()
 
-func test_ewane_kneels_and_the_men_of_kossa_come_up_behind_the_soldiers() -> void:
+func test_ewane_kneels_and_the_men_of_kossa_come_up_beside_him() -> void:
 	var place := await _place(EWANE, Vector2(34.6, 34), "ch4_07_ewane")
 	var first := _take(place, "chemin_ewane_parle")
 	await _end(first)
@@ -116,8 +116,11 @@ func test_ewane_kneels_and_the_men_of_kossa_come_up_behind_the_soldiers() -> voi
 	assert_gt(tall - float(take.actors.ewane.pose.last_points.Head.y), .35, "à genoux")
 	for i in 2:
 		assert_gt(_flat(men[i]).distance_to(from[i]), 3.0, "l'homme de Kossa monte")
-		assert_gt(_flat(men[i]).distance_to(sika), _flat(_body(place, "soldat_ewane_a")).distance_to(sika), "derrière les soldats")
-		assert_lt(_flat(men[i]).distance_to(_flat(ewane)), 6.0)
+		# Ils viennent à hauteur du capitaine : au second plan, un soldat les masquait à demi.
+		assert_gt(_flat(men[i]).distance_to(sika), 3.0, "sans dépasser le capitaine")
+		assert_lt(_flat(men[i]).distance_to(_flat(ewane)), 3.2, "à hauteur du capitaine")
+		for guard: String in ["soldat_ewane_a", "soldat_ewane_b"]:
+			assert_gt(_flat(men[i]).distance_to(_flat(_body(place, guard))), 1.2, "dégagé de " + guard)
 	for key: String in ["genou", "cle", "hommes"]:
 		assert_true(take.get_node("Reperes/" + key).has_meta("camera_insert"), "cadre écrit " + key)
 	place.free()
