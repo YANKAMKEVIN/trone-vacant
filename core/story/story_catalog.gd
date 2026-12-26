@@ -70,6 +70,11 @@ static func walking_lines(place: String) -> Array[Dictionary]:
 
 
 ## Fichiers de déclencheurs du lieu [param place] : `<lieu>.json` d'abord, puis ses parts.
+## Compagnons de route du récit ([{id, si}]) : ils marchent avec le héros sans être dans l'équipe.
+static func travel_companions(place: String) -> Array[Dictionary]:
+	return _entries(place, "compagnons")
+
+
 static func trigger_files(place: String) -> Array[String]:
 	var files: Array[String] = []
 	var parts: Array[String] = []
@@ -122,6 +127,9 @@ func validate_all() -> Array[String]:
 	for file: String in places:
 		for trigger in triggers(file):
 			errors.append_array(_check_trigger(file, trigger))
+		for mate in travel_companions(file):
+			if not characters.has(str(mate.get("id", ""))):
+				errors.append("declencheurs/%s, compagnon %s : personnage inconnu" % [file, mate.get("id", "?")])
 		for actor in actors(file):
 			if not characters.has(str(actor.get("personnage", ""))):
 				errors.append("declencheurs/%s, acteur %s : personnage inconnu" % [file, actor.get("id", "?")])

@@ -8,8 +8,14 @@
       "si": "!ch6.ebene_deserte"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "nanga_ebene"
+    },
+    {
       "dit": "nanga",
-      "texte": "(Ébéné est là. Le vieux chef le serre contre lui sans rien dire, longtemps.)"
+      "texte": "(Ébéné est là. Le vieux chef le serre contre lui sans rien dire, longtemps.)",
+      "plan": "insert",
+      "objet": "etreinte"
     },
     {
       "evenement": "acte",

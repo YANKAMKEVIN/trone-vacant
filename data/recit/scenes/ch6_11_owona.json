@@ -46,12 +46,22 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "owona_genoux"
+    },
+    {
       "dit": "sika",
       "texte": "(Owona tombe à genoux. Le collier glisse hors du pagne.)"
     },
     {
       "dit": "owona",
-      "texte": "C'était toi. Il y a sept ans. La vieille m'a regardé dans les yeux, et je l'ai crue."
+      "texte": "C'était toi. Il y a sept ans. La vieille m'a regardé dans les yeux, et je l'ai crue.",
+      "plan": "insert",
+      "objet": "owona"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "owona_bascule"
     },
     {
       "dit": "sika",

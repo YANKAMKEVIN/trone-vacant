@@ -26,8 +26,8 @@ static var _natural: Dictionary = {}
 
 ## Pose les suiveurs de [param target] (aucun si le héros est seul). Rend le nœud, ou null.
 static func attach(target: Place) -> PartyFollowers:
-	var ids := companions(target.state.party, BattleCatalog.shared().fighters,
-		FollowTrail.load_default().max_followers)
+	var ids := with_guests(target.state, companions(target.state.party,
+		BattleCatalog.shared().fighters, FollowTrail.load_default().max_followers))
 	if ids.is_empty() and target.state.party.reserve.is_empty():
 		return null
 	var node := PartyFollowers.new()
@@ -52,6 +52,20 @@ static func companions(party: PartyState, fighters: Dictionary, limit: int) -> A
 		if figure != "" and CharacterModel.has_model(figure):
 			result.append(id)
 	return result
+
+
+## Ajoute à [param ids] les compagnons de route du récit pour ce lieu (Ndèye aux Lacs) : ils
+## marchent avec le héros sans faire partie de l'équipe, dans la limite des corps visibles.
+static func with_guests(state: GameState, ids: Array[String]) -> Array[String]:
+	var limit := FollowTrail.load_default().max_followers
+	var fighters := BattleCatalog.shared().fighters
+	for mate: Dictionary in StoryCatalog.travel_companions(state.place):
+		var id := str(mate.get("id", ""))
+		if ids.size() >= limit or id in ids or state.party.has_member(id): continue
+		if not StoryScene.holds(str(mate.get("si", "")), state.flags): continue
+		var figure := str((fighters.get(id, {}) as Dictionary).get("figure", ""))
+		if figure != "" and CharacterModel.has_model(figure): ids.append(id)
+	return ids
 
 
 ## La région reste chargée après un recrutement : ses corps suivent la nouvelle équipe.
@@ -91,7 +105,8 @@ func focus(who: String) -> bool:
 
 
 func refresh(snap_all: bool = true) -> void:
-	var wanted := companions(place.state.party, BattleCatalog.shared().fighters, trail.max_followers)
+	var wanted := with_guests(place.state,
+		companions(place.state.party, BattleCatalog.shared().fighters, trail.max_followers))
 	var travelling := place.state.party.active + place.state.party.reserve
 	if _speaker_id in travelling and _speaker_id not in wanted and trail.max_followers > 0:
 		if wanted.size() >= trail.max_followers: wanted.resize(trail.max_followers - 1)

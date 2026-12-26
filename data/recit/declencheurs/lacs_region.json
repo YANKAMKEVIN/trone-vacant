@@ -41,6 +41,9 @@
     {"id": "colonne", "position": [-98, -59.4], "recit": "ch6_10_colonne", "si": "ch6.etape=colonne", "auto": true, "rayon": 5.0},
     {"id": "owona", "position": [-82.6, -96], "recit": "ch6_11_owona", "si": "ch6.etape=colonne", "auto": true, "rayon": 3.0}
   ],
+  "compagnons": [
+    {"id": "ndeye", "si": "!chapitre6.fini"}
+  ],
   "acteurs": [
     {"id": "owona", "personnage": "owona", "corps": "owona", "position": [1.6, 15.4], "orientation_deg": 0, "si": "ch6.etape=mbanda & !recit.ch6_02_patrouille"},
     {"id": "lance_a", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [-1.6, 14.6], "orientation_deg": 10, "si": "ch6.etape=mbanda & !recit.ch6_02_patrouille"},
