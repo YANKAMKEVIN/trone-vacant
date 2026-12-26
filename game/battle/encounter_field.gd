@@ -105,16 +105,34 @@ func follow_story(at: Vector2) -> void:
 
 
 ## « postes » d'un groupe : où se tient chaque garde avant le combat ([x, z, regard en degrés]),
-## quand le récit les veut ailleurs que sur leurs places de combat (deux soldats de part et
-## d'autre d'une porte).
-func _station(figure: Node3D, entry: Dictionary, index: int) -> void:
+## en faction avec l'arme qu'il aura au combat ([SentryPost]).
+func _station(figure: Node3D, entry: Dictionary, profile: String, index: int) -> void:
 	var posts: Array = entry.get("postes", [])
 	if index >= posts.size():
 		return
 	var post: Array = posts[index]
+	figure.set_meta("place_combat", figure.position)
 	figure.position = Vector3(float(post[0]), place.layout.ground_y(float(post[0]), float(post[1])),
 		float(post[1]))
 	figure.rotation.y = deg_to_rad(float(post[2]))
+	SentryPost.stand(figure, str(ArmamentMesh.data().porteurs.get(profile, "")), index)
+
+
+## Les gardes postés du groupe [param id] courent à leurs places de combat.
+func approach(id: String) -> void:
+	for g in guards:
+		if String(g.get("id", "")) != id:
+			continue
+		var yaw: float = (g["origin"] as Transform3D).basis.get_euler().y + PI / 2.0
+		for figure: Node3D in g["figures"]:
+			if figure.has_meta("place_combat"):
+				SentryPost.run(figure, figure.get_meta("place_combat"), yaw, float(g["course"]))
+
+
+## Vrai tant qu'un garde du groupe [param id] court encore.
+func running(id: String) -> bool:
+	return guards.any(func(g: Dictionary) -> bool:
+		return String(g.get("id", "")) == id and (g["figures"] as Array).any(SentryPost.running))
 
 
 ## Vrai si le moment [param now] convient à la condition [param wanted] d'un groupe : vide
@@ -178,7 +196,7 @@ func _post(entry: Dictionary) -> Dictionary:
 		figure.name = "Garde_" + c.uid.replace("#", "_")
 		figure.position = origin * (spots[c.uid] as Vector3)
 		figure.rotation.y = regard
-		_station(figure, entry, figures.size())
+		_station(figure, entry, c.base_id, figures.size())
 		add_child(figure)
 		if place.layout.region != null:
 			for mesh: GeometryInstance3D in figure.find_children("*", "GeometryInstance3D", true, false):
@@ -189,7 +207,7 @@ func _post(entry: Dictionary) -> Dictionary:
 	return {"id": String(entry["id"]), "rencontre": String(entry["rencontre"]), "origin": origin, "poste": centre,
 		"camera": terrain.get("camera", {}),
 		"figures": figures, "watch": EncounterWatch.create(middle, regard, _settings), "repit": 0.0,
-		"portee": float(_settings.get("portee", 6.0))}
+		"portee": float(_settings.get("portee", 6.0)), "course": float(entry.get("course_m_s", 4.5))}
 
 
 func _physics_process(delta: float) -> void:

@@ -19,6 +19,7 @@ static func attach(target: StoryDirector) -> StoryBattle:
 	battle.name = "Combat"
 	battle.director = target
 	target.add_child(battle)
+	target.line_presented.connect(battle._on_line)
 	return battle
 
 
@@ -32,11 +33,22 @@ func start(step: Dictionary) -> void:
 		director.resume.call_deferred()
 		return
 	_step = step
+	var id := str(step.get("groupe", ""))
+	# Des gardes en course : le combat s'ouvre quand ils sont arrivés.
+	while field.has_method("running") and field.call("running", id):
+		await get_tree().process_frame
 	field.connect("resolved", _on_resolved, CONNECT_ONE_SHOT)
 	# Le combat 2D s'ouvre derrière son rideau : sa scène n'existe qu'à « engaged ».
 	field.connect("engaged", func(_id: String, _opening: String) -> void:
 		(field.get("battle_scene") as BattleScene).script_pause = _moment, CONNECT_ONE_SHOT)
 	field.call("engage", group, "normal")
+
+
+## Réplique avec « approche » : le groupe nommé vient à sa place de combat pendant qu'on parle.
+func _on_line(step: Dictionary) -> void:
+	var field: Node = director.host.root().get_node_or_null("Rencontres")
+	if step.has("approche") and field != null and field.has_method("approach"):
+		field.call("approach", str(step["approche"]))
 
 
 ## Moment écrit : la réplique prévue, le temps de la lire, puis le combat reprend.

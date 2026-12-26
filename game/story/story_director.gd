@@ -188,6 +188,7 @@ func _open(first: Dictionary) -> void:
 	if clears and _title_first and title.is_showing():
 		_title_first = false
 		_waiting_event = true
+		staging.show_opening(runner.scene.opening)
 		var data: Dictionary = DialogueCut.shared().get("titre_lieu", {})
 		title.dismiss(float(data.get("tenue", 1.6)), float(data.get("fondu", 0.4)), func() -> void:
 			_waiting_event = false

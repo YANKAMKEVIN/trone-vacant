@@ -66,6 +66,17 @@ func _on_started(_scene_id: String) -> void:
 	reduced_motion = Settings.values.switch("mouvements_reduits") if Settings.values != null else false
 
 
+## Plan fixe d'ouverture d'une scène (`ouverture`), pendant que le nom du lieu est seul.
+func show_opening(framing: Dictionary) -> void:
+	var pose := DialogueInsert.fixed(framing, {})
+	if pose.is_empty():
+		return
+	shot = pose.merged({"plan": "ouverture", "qui": "", "face": pose.vise})
+	_ensure_camera()
+	_apply(shot)
+	camera.make_current()
+
+
 ## Une réplique ou un choix est montré : plan, posture et regard.
 func _on_line(step: Dictionary) -> void:
 	if cut == null or place == null or place.player == null:
@@ -86,8 +97,12 @@ func _on_line(step: Dictionary) -> void:
 	if who.is_empty():
 		_to_follow()
 		return
-	var move := cut.choice(who, not partner.is_empty()) if choosing else \
-		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
+	var move := cut.choice(who, not partner.is_empty()) if choosing and not step.has("cadrage") else \
+		cut.next_line(who, mood, not partner.is_empty(),
+			DialogueCut.INSERT if choosing else str(step.get("plan", "")))
+	if bool(step.get("se_tourne", false)) and not partner.is_empty():
+		StagingCast.turn(_body(who), _face(partner))
+		StagingCast.turn(_body(partner), _face(who))
 	_act(who, partner, mood, step, who == speaker and not choosing)
 	_film(who, partner, move, step)
 	if not partner.is_empty() and who == speaker:
@@ -144,7 +159,10 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 			listener.feel(str(_moods.get(partner, "")), LISTENING)
 			listener.look(_face(who))
 	var model: CharacterModel = body.get("model")
-	var gesture := str(posture.get("geste", ""))
+	# « geste » d'une réplique : celui de l'humeur ne convient pas toujours ("" : bras au repos).
+	var gesture := str(step.get("geste", posture.get("geste", "")))
+	if speaking and model != null and step.has("geste") and gesture == "":
+		model.play("idle")
 	if speaking and model != null and gesture != "" and model.entry.get("clips", {}).has(gesture):
 		model.play(gesture)
 		_talk_until[who] = _time + clampf(str(step.get("texte", "")).length() / LETTERS_PER_S, 0.8, 6.0)
@@ -178,7 +196,7 @@ func _film(who: String, partner: String, move: Dictionary, step: Dictionary) -> 
 		side = DialogueFrame.side_of(face, other, _current_eye())
 		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
 		pose = _unblocked(pose, face, kind, other, side)
-	if bool(move.get("garde", false)) and not shot.is_empty():
+	if bool(move.get("garde", false)) and not shot.is_empty() and not step.has("cadrage"):
 		return
 	var entering := shot.is_empty()
 	shot = pose.merged({"plan": kind, "qui": who, "face": face}, true)
@@ -195,7 +213,9 @@ func _film(who: String, partner: String, move: Dictionary, step: Dictionary) -> 
 		if entering:
 			_apply(_from)
 	DialogueLens.set_focus(self, camera, settings, kind, face)
-	_set_key(kind, face, shot.oeil as Vector3, side)
+	# Un plan fixe écrit peut garder la lumière du visage de qui parle.
+	var lit := str(pose.get("lumiere", ""))
+	_set_key(lit if lit != "" else kind, face, shot.oeil as Vector3, side)
 	camera.make_current()
 
 

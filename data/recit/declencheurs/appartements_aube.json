@@ -106,7 +106,7 @@
       "personnage": "nale",
       "position": [
         0.0,
-        -5.0
+        -3.75
       ],
       "orientation_deg": 180,
       "si": "recit.prologue_06 & !recit.prologue_07"
@@ -115,20 +115,20 @@
       "id": "alma_nale",
       "personnage": "alma",
       "position": [
-        1.1,
-        -3.6
+        1.0,
+        -3.2
       ],
-      "orientation_deg": 38,
+      "orientation_deg": 55,
       "si": "recit.prologue_06 & !recit.prologue_07"
     },
     {
       "id": "fatou_nale",
       "personnage": "fatou",
       "position": [
-        -1.2,
-        -3.4
+        -1.0,
+        -3.0
       ],
-      "orientation_deg": -37,
+      "orientation_deg": 180,
       "si": "recit.prologue_06 & !recit.prologue_07"
     }
   ]
