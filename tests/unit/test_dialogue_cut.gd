@@ -120,3 +120,16 @@ func test_close_ups_are_closer_than_medium_shots() -> void:
 
 func test_ahead_of_follows_the_facing_convention() -> void:
 	assert_almost_eq(DialogueFrame.ahead_of(Vector3.ZERO, 0.0, 2.0), Vector3(0, 0, -2), Vector3.ONE * 0.001)
+
+
+func test_only_prologue_scenes_clear_the_place_name() -> void:
+	assert_true(DialogueCut.clears_title("prologue_07"))
+	assert_false(DialogueCut.clears_title("ch1_01_porte"))
+
+
+func test_written_framing_needs_an_eye_and_an_aim() -> void:
+	var shot := DialogueInsert.fixed({"oeil": [0, 2, 1], "vise": [0, 1, -10], "fov_deg": 30}, {})
+	assert_eq(shot.oeil, Vector3(0, 2, 1))
+	assert_eq(shot.vise, Vector3(0, 1, -10))
+	assert_eq(shot.fov, 30.0)
+	assert_true(DialogueInsert.fixed({"oeil": [0, 2, 1]}, {}).is_empty())

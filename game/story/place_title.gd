@@ -80,6 +80,18 @@ func _release(_scene_id: String = "") -> void:
 	_tween.tween_property(self, "modulate:a", 0.0, UiTokens.duration("lieu_effacement"))
 
 
+## Le nom seul [param hold] secondes, puis effacé en [param fade] secondes, puis [param then] :
+## la première réplique n'arrive qu'une fois l'image libre.
+func dismiss(hold: float, fade: float, then: Callable) -> void:
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "modulate:a", 1.0, UiTokens.duration("panneau_max"))
+	_tween.tween_interval(hold)
+	_tween.tween_property(self, "modulate:a", 0.0, fade)
+	_tween.tween_callback(then)
+
+
 ## Efface tout de suite (un combat commence).
 func hide_now() -> void:
 	if _tween != null:

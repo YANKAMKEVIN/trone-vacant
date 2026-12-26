@@ -104,6 +104,19 @@ func follow_story(at: Vector2) -> void:
 			return
 
 
+## « postes » d'un groupe : où se tient chaque garde avant le combat ([x, z, regard en degrés]),
+## quand le récit les veut ailleurs que sur leurs places de combat (deux soldats de part et
+## d'autre d'une porte).
+func _station(figure: Node3D, entry: Dictionary, index: int) -> void:
+	var posts: Array = entry.get("postes", [])
+	if index >= posts.size():
+		return
+	var post: Array = posts[index]
+	figure.position = Vector3(float(post[0]), place.layout.ground_y(float(post[0]), float(post[1])),
+		float(post[1]))
+	figure.rotation.y = deg_to_rad(float(post[2]))
+
+
 ## Vrai si le moment [param now] convient à la condition [param wanted] d'un groupe : vide
 ## (toujours), « nuit », ou « !nuit » (tout sauf la nuit). Les bergeries du chapitre 10 : les
 ## lycaons de nuit sous la Nuit glacée, ou de jour après « Attendre » au foyer (dossier 10).
@@ -165,6 +178,7 @@ func _post(entry: Dictionary) -> Dictionary:
 		figure.name = "Garde_" + c.uid.replace("#", "_")
 		figure.position = origin * (spots[c.uid] as Vector3)
 		figure.rotation.y = regard
+		_station(figure, entry, figures.size())
 		add_child(figure)
 		if place.layout.region != null:
 			for mesh: GeometryInstance3D in figure.find_children("*", "GeometryInstance3D", true, false):

@@ -9,21 +9,25 @@
     {
       "dit": "griot",
       "texte": "Deux enfants nés sous la même lune,",
+      "plan": "rapproche",
       "humeur": "solennel"
     },
     {
       "dit": "griot",
       "texte": "deux moitiés d'un même destin.",
+      "plan": "rapproche",
       "humeur": "solennel"
     },
     {
       "dit": "griot",
       "texte": "Si l'une se perd dans la brume,",
+      "plan": "rapproche",
       "humeur": "solennel"
     },
     {
       "dit": "griot",
       "texte": "l'autre l'attend au bout du chemin.",
+      "plan": "gros_plan",
       "humeur": "solennel"
     },
     {

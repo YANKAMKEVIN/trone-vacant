@@ -89,7 +89,7 @@ func _on_line(step: Dictionary) -> void:
 	var move := cut.choice(who, not partner.is_empty()) if choosing else \
 		cut.next_line(who, mood, not partner.is_empty(), str(step.get("plan", "")))
 	_act(who, partner, mood, step, who == speaker and not choosing)
-	_film(who, partner, move, str(step.get("objet", "")))
+	_film(who, partner, move, step)
 	if not partner.is_empty() and who == speaker:
 		_last_other[who] = partner
 
@@ -157,12 +157,12 @@ func _set_voice(face: FaceLife) -> void:
 
 
 ## Cadre [param who] (face à [param partner]) selon [param move] de [DialogueCut].
-func _film(who: String, partner: String, move: Dictionary, object: String = "") -> void:
+func _film(who: String, partner: String, move: Dictionary, step: Dictionary) -> void:
 	var face := _face(who)
 	var other := _face(partner) if not partner.is_empty() else DialogueFrame.ahead_of(face, _yaw_of(who))
 	var kind := str(move.plan)
 	var side := DialogueFrame.side_of(face, other, _current_eye())
-	var pose := DialogueLens.insert_pose(place, settings, object, face) if kind == DialogueCut.INSERT else {}
+	var pose := DialogueLens.insert_pose(place, settings, step, face) if kind == DialogueCut.INSERT else {}
 	if pose.is_empty():
 		kind = "rapproche" if kind == DialogueCut.INSERT else kind  # objet introuvable
 		var far := float(((settings.get("plans", {}) as Dictionary).get("epaule", {}) as Dictionary).get("ecart_max", 99.0))

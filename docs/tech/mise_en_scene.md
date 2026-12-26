@@ -38,10 +38,15 @@ Les personnages :
 - il joue son animation « parler » pendant la réplique (si son modèle l'a), puis revient au repos ;
 - celui qui écoute garde un peu de sa dernière humeur.
 
+**Plan fixe écrit** : `"plan": "insert"` avec `"cadrage": {"oeil": [x, y, z], "vise": [x, y, z], "fov_deg": 34}` (mètres dans le lieu) filme ce que l'auteur montre quand personne n'est à filmer. Première réplique de `prologue_08` : les deux soldats de part et d'autre de l'arche pendant le « Halte ! » (sinon la caméra gardait Kamé sous le nom d'un soldat). Leurs places d'avant le combat sont les `postes` du groupe (`data/battle/placements/jardins_fleuve.json`).
+
+**Nom du lieu avant la scène (prologue, 3D)** : `titre_lieu` (préfixes de scènes, `tenue`, `fondu`) : le nom reste seul sur le plan d'exploration, qui situe les corps, puis s'efface avant la première réplique. Les autres chapitres et le jeu 2D le gardent pendant la scène d'arrivée (retour de Kevin du 14/12 sur la 2D).
+
 ## Données (`data/recit/mise_en_scene.json`, toutes [D])
 
 | Clé | Rôle |
 |---|---|
+| `titre_lieu` | scènes (préfixes) dont le nom du lieu s'efface avant la première réplique, `tenue` et `fondu` |
 | `plans` | distance, angle, hauteur, champ et cadrage de chaque plan (dont `insert` : distance minimale, facteur selon la taille de l'objet, angle, hauteur, champ) |
 | `regles` | `max_serres` (plans serrés avant un large), `fortes` (humeurs en gros plan) |
 | `transitions` | durées des glissés (entrée, sortie, rapprochement, retour au large) |

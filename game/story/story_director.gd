@@ -49,6 +49,8 @@ var dream: StoryDream
 var subtitle: WalkingSubtitle
 ## Cinématique en motion design en cours ([CinematicGate]), null sinon.
 var motion: MotionPlayer
+## La scène d'arrivée qui démarre laisse d'abord le nom du lieu seul (voir [method _open]).
+var _title_first: bool = false
 var _wait: float = 0.0
 var _waiting_event: bool = false
 var _inside: Dictionary = {}
@@ -142,8 +144,10 @@ func _arrive() -> void:
 			return
 	for trigger in triggers:
 		if trigger.get("arrivee", false) and available(trigger):
+			_title_first = _clears_title(str(trigger.recit))
 			play(str(trigger.recit))
-			title.keep_until(scene_finished)
+			if not _clears_title(str(trigger.recit)):
+				title.keep_until(scene_finished)
 			return
 
 
@@ -172,15 +176,33 @@ func play(scene_id: String) -> bool:
 	bars.set_shown(runner.cinematic)
 	_waiting_event = host.play_opening(scene_id, _open.bind(first))
 	if not _waiting_event:
-		_present(first)
+		_open(first)
 	return true
 
 
-## Première réplique, après l'ouverture filmée.
+## Première réplique, après l'ouverture filmée et, à l'arrivée, le nom du lieu s'il part avant.
 func _open(first: Dictionary) -> void:
+	if runner == null:
+		return
+	var clears := _clears_title(runner.scene.id)
+	if clears and _title_first and title.is_showing():
+		_title_first = false
+		_waiting_event = true
+		var data: Dictionary = DialogueCut.shared().get("titre_lieu", {})
+		title.dismiss(float(data.get("tenue", 1.6)), float(data.get("fondu", 0.4)), func() -> void:
+			_waiting_event = false
+			if runner != null:
+				_present(first))
+		return
+	if clears:
+		title.hide_now()
 	_waiting_event = false
-	if runner != null:
-		_present(first)
+	_present(first)
+
+
+## En 3D seulement : le jeu 2D garde le nom du lieu pendant la scène d'arrivée.
+func _clears_title(scene_id: String) -> bool:
+	return staging != null and DialogueCut.clears_title(scene_id)
 
 
 ## Reprend la scène après une étape « evenement ».
