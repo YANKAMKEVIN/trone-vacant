@@ -53,6 +53,10 @@
       }
     },
     {
+      "evenement": "jeu_scene",
+      "id": "tour_levier"
+    },
+    {
       "dit": "yao",
       "texte": "(Il pose la main sur le levier de la chaîne, et l'abaisse.) Je ne choisis pas. Pas encore. Passe, petit frère, avant que je change d'avis.",
       "plan": "insert",
@@ -65,12 +69,16 @@
       "objet": "kame"
     },
     {
-      "cinematique": false
-    },
-    {
       "pose": {
         "ch9.etape": "serment"
       }
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "tour_chaine"
+    },
+    {
+      "cinematique": false
     },
     {
       "lieu": "itondo",

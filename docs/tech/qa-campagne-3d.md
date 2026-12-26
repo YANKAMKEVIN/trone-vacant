@@ -1518,3 +1518,19 @@ Points refusés par l'équipe artistique sur les clips des seconds tours, repris
 Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10.jpg` ; clips `build/qa-campagne/relecture-ch7-10/`. Tests : `test_ch7_staging`, `test_ch8_arrest_staging`, `test_ch10_staging` complétés (26 tests verts sur les trois chapitres, aucun « Parse Error ») ; robots 3D `chapitre7_region_fourneau`, `chapitre8_region`, `chapitre8_region_paix`, `chapitre10_region` réussis ; données, tailles et traductions valides. Aucune donnée partagée avec la 2D n'a changé de texte.
 
 Limites : le visage de Ndèye reste pâle au tribut en plein jour ; au seuil du bois, un totem borde encore le cadre selon l'angle ; les plans de crêtes montrent des flammes agrandies, pas un vrai relais de feux ; ces clips sont des scènes de banc, pas un nouveau film continu.
+
+## Relecture artistique : reprise du chapitre 9 (26/12)
+
+Les clips refusés dataient d'avant la correction des compagnons ; les scènes ont été rejouées au banc sur le code courant, l'embuscade de nuit, puis reprises.
+
+- **Nuque de Kamé devant Modou** : le cadre de Modou est pris devant Kamé, de côté, la lance au premier plan.
+- **Passagers debout, personne ne pousse** : les passagers sont assis depuis la correction des compagnons ; la poussée est filmée de profil, près de la proue, Pa Eboa arc-bouté qui avance de soixante-dix centimètres.
+- **Sacrifice sans coup ni chute** : Modou porte un coup d'estoc tenu (`estoc`), Pa Eboa chancelle, plie le genou et finit étendu (`a_terre`) ; un second plan serré prend le relais du plan d'Ekwalla à 1,6 s. La prise passe à 5,2 s.
+- **Saut de Modou illisible** : premier plan sur lui qui recule jusqu'au bord, second plan de profil sur la berge jusqu'à l'eau, avec une gerbe à l'entrée (prise de 5,6 s).
+- **Levier et chaîne jamais montrés** : nouvelle prise `tour_levier` (Yao va au levier, pose la main, l'abaisse ; le levier est une perche existante qui bascule). La chaîne cédait déjà quand l'étape passe (`eau.cede`), mais la scène partait aussitôt à Itôndo : la prise `tour_chaine` vient après la pose de l'étape et montre la chaîne qui s'enfonce avant le voyage.
+- **Mère Étondè, bras dorés et visage cireux** : non corrigé. Elle partage le corps de Yandé (`ramata`), dont les bras portent une armure dorée ; changer les teintes de sa tenue ne suffit pas (essai annulé). Il lui faut un corps ou une matière à elle : à confier à la passe modèles.
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch9.jpg` ; clips `build/qa-campagne/relecture-ch9/` (`ch9-embuscade-nuit`, `ch9-tour`), scènes finies sans erreur de script. `tests/unit/test_ch9_staging.gd` 5/5.
+
+Limites : la pirogue ne glisse toujours pas ; le levier est une perche plantée, pas une pièce du treuil ; Modou court dans l'eau plus qu'il ne plonge ; la gerbe est petite dans le cadre ; le festin n'a pas changé.
+
