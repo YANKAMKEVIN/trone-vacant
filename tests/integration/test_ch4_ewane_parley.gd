@@ -156,3 +156,37 @@ func test_sika_stands_arms_open_between_the_child_and_the_spear() -> void:
 	for key: String in ["devant", "protegee", "apres"]:
 		assert_true(take.get_node("Reperes/" + key).has_meta("camera_insert"), "cadre écrit " + key)
 	place.free()
+
+func test_after_the_fight_both_soldiers_run_from_the_village() -> void:
+	var place := await _place(REMPART, Vector2(97, 47.6), "ch4_05_rempart")
+	var first := _take(place, "kossa_rempart_devant")
+	await _end(first)
+	first.settle()
+	var hold := _take(place, "kossa_rempart_tient")
+	await _end(hold)
+	assert_gt((hold.hero.pose.last_points.LeftHand as Vector3).distance_to(hold.hero.pose.last_points.RightHand), .8, "elle tient sa place, bras ouverts")
+	hold.settle()
+	var men: Array[Node3D] = [_body(place, "soldat_lance"), _body(place, "soldat_lance_b")]
+	var from: Array[float] = [_flat(men[0]).distance_to(_flat(place.player)), _flat(men[1]).distance_to(_flat(place.player))]
+	var take := _take(place, "kossa_rempart_fuite")
+	await _end(take)
+	for i in 2:
+		assert_gt(_flat(men[i]).distance_to(_flat(place.player)), from[i] + 4.0, "le soldat s'enfuit")
+	assert_lt((take.hero.pose.last_points.LeftHand as Vector3).distance_to(take.hero.pose.last_points.RightHand), .8, "elle a baissé les bras")
+	place.free()
+
+func test_the_rampart_scene_keeps_its_lines_fragment_fight_and_unlock() -> void:
+	var flags := {}
+	var runner := StoryRunner.new(StoryCatalog.shared().scene("ch4_05_rempart"), flags, null, true)
+	runner.start()
+	var seen: Array[String] = []
+	for i in 60:
+		var step := runner.current()
+		if step.is_empty(): break
+		if step.has("evenement"):
+			var tag := str(int(step.fragment)) if step.has("fragment") else str(step.get("id", step.get("groupe", "")))
+			seen.append(str(step.evenement) + " " + tag)
+		runner.advance()
+	assert_eq(seen, ["jeu_scene kossa_rempart_devant", "reve 3", "jeu_scene kossa_rempart_tient", "combat soldats_kossa", "jeu_scene kossa_rempart_fuite"])
+	assert_true(bool(flags.get("deblocage.voie.rempart", false)))
+	assert_eq(str(flags.get("ch4.etape", "")), "tombeau")

@@ -14811,15 +14811,15 @@
         "protegee": {
           "point": [
             94.0,
-            1.4,
+            1.42,
             52.65
           ],
           "de": [
-            95.2,
+            94.13,
             1.45,
-            53.6
+            54.48
           ],
-          "champ": 26
+          "champ": 28
         },
         "apres": {
           "point": [
@@ -14863,6 +14863,396 @@
             53.3
           ],
           "champ": 45
+        }
+      ]
+    },
+    "kossa_rempart_tient": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 1.4,
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "kossa_rempart_devant"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "rempart",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "rempart",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          }
+        ]
+      },
+      "acteurs": {
+        "soldat_lance": [
+          {
+            "temps": 0,
+            "position": [
+              96.6,
+              53.9
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              96.6,
+              53.9
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "poses": {
+        "rempart": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            42
+          ],
+          "RightArm": [
+            0,
+            0,
+            -42
+          ],
+          "LeftForeArm": [
+            -6,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "lance_levee": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -70,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ]
+        }
+      },
+      "inserts": {
+        "protegee": {
+          "point": [
+            94.0,
+            1.42,
+            52.65
+          ],
+          "de": [
+            94.13,
+            1.45,
+            54.48
+          ],
+          "champ": 28
+        },
+        "devant": {
+          "point": [
+            95.3,
+            1.1,
+            53.3
+          ],
+          "de": [
+            93.5,
+            1.3,
+            57.1
+          ],
+          "champ": 45
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.4,
+          "de": [
+            94.13,
+            1.45,
+            54.48
+          ],
+          "regard": [
+            94.0,
+            1.42,
+            52.65
+          ],
+          "champ": 28
+        }
+      ]
+    },
+    "kossa_rempart_fuite": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.6,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "rempart",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "rempart",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -128.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -128.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "soldat_lance": [
+          {
+            "temps": 0,
+            "position": [
+              96.6,
+              53.9
+            ],
+            "yaw": 64.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.4,
+            "position": [
+              96.6,
+              53.9
+            ],
+            "yaw": -132.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              103.6,
+              60.4
+            ],
+            "yaw": -132.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              103.6,
+              60.4
+            ],
+            "yaw": -132.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "soldat_lance_b": [
+          {
+            "temps": 0,
+            "position": [
+              101.0,
+              57.0
+            ],
+            "yaw": 59.2,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.2,
+            "position": [
+              101.0,
+              57.0
+            ],
+            "yaw": -136.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              106.4,
+              62.6
+            ],
+            "yaw": -136.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              106.4,
+              62.6
+            ],
+            "yaw": -136.0,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "soldat_lance": 3.4,
+        "soldat_lance_b": 3.4
+      },
+      "poses": {
+        "rempart": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            42
+          ],
+          "RightArm": [
+            0,
+            0,
+            -42
+          ],
+          "LeftForeArm": [
+            -6,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "lance_levee": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -70,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ]
+        }
+      },
+      "inserts": {
+        "devant": {
+          "point": [
+            95.3,
+            1.1,
+            53.3
+          ],
+          "de": [
+            93.5,
+            1.3,
+            57.1
+          ],
+          "champ": 45
+        },
+        "apres": {
+          "point": [
+            94.0,
+            1.3,
+            52.65
+          ],
+          "de": [
+            95.9,
+            1.5,
+            54.9
+          ],
+          "champ": 34
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.6,
+          "de": [
+            91.9,
+            1.55,
+            56.3
+          ],
+          "regard": [
+            96.2,
+            1.1,
+            54.1
+          ],
+          "champ": 56
         }
       ]
     }

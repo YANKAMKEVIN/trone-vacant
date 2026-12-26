@@ -39,6 +39,10 @@
       ]
     },
     {
+      "evenement": "jeu_scene",
+      "id": "kossa_rempart_tient"
+    },
+    {
       "dit": "sika",
       "texte": "(Quelqu'un l'a protégée, comme ça, un jour. Elle ne sait plus qui.)",
       "plan": "insert",
@@ -59,6 +63,10 @@
     {
       "evenement": "combat",
       "groupe": "soldats_kossa"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "kossa_rempart_fuite"
     },
     {
       "dit": "ndeye",

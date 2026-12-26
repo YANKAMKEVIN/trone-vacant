@@ -79,7 +79,7 @@
     {"id": "veilleuse_pont", "personnage": "veilleuse", "position": [40.6, 55.4], "orientation_deg": 90, "si": "!chapitre3.fini", "corps": "veilleuse"},
     {"id": "cheffe_soir", "personnage": "cheffe_kossa", "position": [94.4, 50.6], "orientation_deg": 0, "si": "ch4.etape=rempart", "corps": "cheffe_kossa"},
     {"id": "soldat_1", "personnage": "soldat_lance", "position": [99, 55], "orientation_deg": 180, "si": "ch4.etape=rempart", "corps": "garde_essomba", "combat": "soldats_kossa"},
-    {"id": "soldat_2", "personnage": "soldat_lance", "position": [101, 57], "orientation_deg": 190, "si": "ch4.etape=rempart", "corps": "lancier_casque", "combat": "soldats_kossa"},
+    {"id": "soldat_2", "personnage": "soldat_lance_b", "position": [101, 57], "orientation_deg": 190, "si": "ch4.etape=rempart", "corps": "lancier_casque", "combat": "soldats_kossa"},
     {"id": "enfant_soir", "personnage": "villageois", "position": [92.6, 52], "orientation_deg": 40, "si": "ch4.etape=rempart", "corps": "enfant_place"},
     {"id": "porteur", "personnage": "porteur_eau", "corps": "batelier", "position": [-33.6, -42], "orientation_deg": -30, "si": "!ch4.etape"},
     {"id": "cheffe", "personnage": "cheffe_kossa", "corps": "cheffe_kossa", "position": [87.2, 56.4], "orientation_deg": 40, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
