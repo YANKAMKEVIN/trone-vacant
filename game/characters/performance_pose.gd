@@ -9,6 +9,8 @@ var breath: float = 0.0
 var clock: float = 0.0
 var last_foot_error: float = 0.0
 var last_hip_drop: float = 0.0
+## Hauteur de chaque appui d'un corps couché au-dessus du sol, après correction (mesure de test).
+var last_lying: Dictionary = {}
 var last_face: Vector3 = Vector3.INF
 var last_hands: Dictionary = {}
 ## Les poses modifiées sont temporaires dans Godot : exporter leurs points réels pour les partenaires.
@@ -42,6 +44,10 @@ static func attach_skeleton(skeleton: Skeleton3D, body: Node3D) -> PerformancePo
 	pose.frame = body
 	skeleton.add_child(pose)
 	return pose
+
+
+## Appuis d'un corps couché (`_sol`).
+const LYING: Array[String] = ["Hips", "Spine2", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot"]
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -82,11 +88,28 @@ func _process_modification_with_delta(delta: float) -> void:
 		skel.set_bone_pose_rotation(turn[0], DialoguePose.local_turn(
 			skel.get_bone_pose_rotation(turn[0]), turn[1], to_skel, turn[2]))
 	var lift := _feet_y(skel, feet) - height
+	# `_sol` [poids, épaisseur] : corps couché. Le point le plus bas du tronc, de la tête et des
+	# membres se pose au sol, au lieu des seuls pieds : le buste ne flotte plus au-dessus de son ombre.
+	var lying: Array = angles.get("_sol", [])
+	if lying.size() >= 2 and float(lying[0]) > 0.0:
+		var low := INF
+		for name_: String in LYING:
+			var bone := DialoguePose.bone_of(skel, name_)
+			if bone >= 0:
+				low = minf(low, (skel.global_transform * skel.get_bone_global_pose(bone)).origin.y)
+		if low < INF:
+			lift = lerpf(lift, low - (frame.global_position.y + float(lying[1])), clampf(float(lying[0]), 0.0, 1.0))
 	last_hip_drop = lift
 	var parent := skel.get_bone_parent(hips)
 	var parent_basis := skel.global_basis * (skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis())
 	skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) - parent_basis.inverse() * Vector3.UP * lift)
 	last_foot_error = absf(_feet_y(skel, feet) - height)
+	last_lying.clear()
+	if lying.size() >= 2 and float(lying[0]) > 0.0:
+		for name_: String in LYING:
+			var bone := DialoguePose.bone_of(skel, name_)
+			if bone >= 0:
+				last_lying[name_] = (skel.global_transform * skel.get_bone_global_pose(bone)).origin.y - frame.global_position.y
 	for side: String in open_palms: PerformanceReach.offer(skel, frame, side)
 	for side: String in contacts:
 		var target := _target(contacts[side])

@@ -25,6 +25,8 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	var point := Vector2(from.position[0], from.position[1]).lerp(Vector2(to.position[0], to.position[1]), k)
 	# Un bond reste une parabole courte entre deux appuis au sol.
 	var hop := float(from.get("bond", 0.0)) * 4.0 * k * (1.0 - k)
+	# `hauteur` : corps tenu en l'air (m), le temps qu'une gueule reste accrochée à un bras.
+	hop += lerpf(float(from.get("hauteur", 0.0)), float(to.get("hauteur", 0.0)), k)
 	beast.position = Vector3(point.x, take.place.layout.ground_y(point.x, point.y) + hop, point.y)
 	beast.rotation.y = lerp_angle(deg_to_rad(float(from.yaw)), deg_to_rad(float(to.yaw)), smoothstep(0.0, 1.0, k))
 	# `cabre` : l'avant-train se lève (degrés), pour qu'une gueule atteigne un bras tendu.
