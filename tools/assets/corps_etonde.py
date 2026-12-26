@@ -25,7 +25,7 @@ ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE / "coiffure"), str(HERE / "visage")]
 import coiffure_hd as hd  # noqa: E402
 from coiffure_a_part import write_glb  # noqa: E402
-from couronne import doux, geodesique  # noqa: E402
+from couronne import doux, geodesique, lisser  # noqa: E402
 from crane import inpaint  # noqa: E402
 from glb_alleger import accessor_array, read_glb  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
@@ -58,8 +58,27 @@ def vagues(haut: np.ndarray, tour: np.ndarray, r: dict) -> np.ndarray:
     return out
 
 
-def tenue(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
-    """(texture du corps, masque de peau) ; [pos] : place 3D de chaque texel."""
+def lisser_bord(peau: np.ndarray, corps: dict, atlas: tuple, passes: int) -> np.ndarray:
+    """Limite peau / étoffe (0 à 1) relue sur les sommets soudés et lissée de voisin en voisin : le bord
+    suit le maillage, sans les dents de la classification au texel. [atlas] : (ids, barycentriques)."""
+    ids, bary = atlas
+    _, soude = np.unique(np.round(corps["pos"], 4), axis=0, return_inverse=True)
+    tri = soude.reshape(-1)[corps["tri"]]
+    dans = ids >= 0
+    n = tri.max() + 1
+    somme, nombre = np.zeros(n), np.zeros(n)
+    for k in range(3):
+        poids = bary[..., k][dans] ** 2
+        somme += np.bincount(tri[ids[dans], k], weights=poids * peau[dans], minlength=n)
+        nombre += np.bincount(tri[ids[dans], k], weights=poids, minlength=n)
+    champ_ = lisser(somme / np.maximum(nombre, 1e-9) + 1.0, tri, np.full(n, 0.5), passes) - 1.0
+    out = np.zeros(ids.shape)
+    out[dans] = (champ_[tri[ids[dans]]] * bary[dans]).sum(-1)
+    return out
+
+
+def tenue(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict, bords) -> tuple[np.ndarray, np.ndarray]:
+    """(texture du corps, masque de peau) ; [pos] : place 3D de chaque texel ; [bords] : lisse la limite."""
     lum = image @ LUMA
     chroma = image.max(-1) - image.min(-1)
     x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
@@ -73,13 +92,16 @@ def tenue(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict) -> tup
     peau = loin | (bras & ~clair_ou_bleu) | (cou & brun)
     # Taches isolées absorbées ; hors du cou et des bras, tout est étoffe.
     peau = ((flou(peau.astype(float), 3) > 0.5) & (bras | cou)) | pied | loin
-    peau &= ~bracelet
+    limite = bords(peau.astype(float))
+    ourle = plein & (bras | cou) & (limite > r["ourle"][0]) & (limite < 0.5) & ~bracelet
+    peau = np.where(bras | cou, limite >= 0.5, peau) & ~bracelet
     ceinture = ~bras & ~pied & (y > r["ceinture_y"][0]) & (y < r["ceinture_y"][1])
     plis = ombre(lum, 14, 0.8)[..., None]
     blanc = vagues(y, np.arctan2(pos[..., 0], z), r)
     blanc = np.where(ceinture, 0, blanc)[..., None]
     out = (hex_rgb(r["etoffe"]) * (1 - blanc) + hex_rgb(r["motif"]) * blanc) * plis
     out = np.where(ceinture[..., None], hex_rgb(r["ceinture"]) * plis, out)
+    out = np.where(ourle[..., None], hex_rgb(r["ceinture"]), out)
     rang = np.floor(x / 0.009).astype(int) % 4 == 0
     perles = np.where(rang[..., None], hex_rgb(r["cauri"]), hex_rgb(r["corail"]))
     perles = perles * (0.72 + 0.28 * np.abs(np.sin(x / 0.009 * np.pi)))[..., None]
@@ -110,6 +132,8 @@ def tete(image: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
     plein = image * fondu + ton * (1 - fondu)
     clarte = np.maximum(flou(plein @ LUMA, 40), 0.02)
     chair = plein * (np.clip((ton @ LUMA) / clarte, 0.75, 1.8) ** float(r["unir"]))[..., None]
+    # Même peau que le cou et les bras.
+    chair = chair * hex_rgb(r["peau"]) / ton
     # Cheveux gris de la lisière : gris chaud, sans grain ni reflet vert.
     gris = champ(forme, r["cheveux"], 5)[..., None]
     grain = np.random.default_rng(3).normal(0, 1, forme)
@@ -121,6 +145,14 @@ def tete(image: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
         ligne = np.maximum(ligne, 1 - doux(ecart, demi * 0.6, demi))
     foulard = hex_rgb(r["etoffe"]) * (1 - ligne[..., None]) + hex_rgb(r["motif"]) * ligne[..., None]
     foulard = foulard * ombre(flou(lum, 5), 30, 0.9)[..., None]
+    # Coins des yeux, hors du masque de peau : ternis, sinon le matériau y lit de l'or.
+    autour = np.zeros(forme)
+    for x, y, rx, ry in r["yeux"]:
+        autour = np.maximum(autour, flou(ellipse(forme, x, y, rx * 1.6, ry * 1.9).astype(float), 4))
+    haut = chair.max(-1, keepdims=True)
+    sature = 1 - chair.min(-1, keepdims=True) / np.maximum(haut, 1e-3)
+    part = np.minimum(1, 0.42 / np.maximum(sature, 1e-3)) * autour[..., None] + 1 - autour[..., None]
+    chair = haut - (haut - chair) * part
     out = chair * visage[..., None] + foulard * (1 - visage[..., None])
     masque = visage * (1 - gris[..., 0])
     for x, y, rx, ry in r["yeux"]:
@@ -261,7 +293,8 @@ def main() -> int:
     h, w = image.shape[:2]
     ids, bary, _ = rasterize((corps["uv"] % 1.0)[corps["tri"]] * [w, h], None, w, h)
     pos = interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
-    peinture, masque = tenue(image, pos, ids >= 0, r["tenue"])
+    peinture, masque = tenue(image, pos, ids >= 0, r["tenue"],
+                            lambda peau: lisser_bord(peau, corps, (ids, bary), r["tenue"]["ourle"][1]))
     # Deux cases unies de l'atlas, dans un coin vide, portent la couleur des perles.
     cases = {}
     for nom, (cx, cy) in r["colliers"]["cases"].items():

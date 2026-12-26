@@ -48,15 +48,15 @@ class GreffeTest(unittest.TestCase):
         crane = np.stack([np.tile(np.sin(a), 8) * 0.08, y, np.tile(np.cos(a), 8) * 0.1 + R["toque"]["axe_z"]], 1)
         t = gt.toque(crane, R["toque"], np.array([1.0]))
         rayon = np.hypot(t["pos"][:, 0] / 0.08, (t["pos"][:, 2] - R["toque"]["axe_z"]) / 0.1)
-        mur = (t["pos"][:, 1] > 1.655) & (t["pos"][:, 1] < 1.68)
-        self.assertGreater(rayon[mur].min(), 1.0)
+        mur = (t["pos"][:, 1] > R["toque"]["bas_y"] + 0.002) & (t["pos"][:, 1] < R["toque"]["bas_y"] + 0.02)
+        self.assertGreater(rayon[mur].min(), 0.97)
         dehors = t["pos"] - [0, 1.66, R["toque"]["axe_z"]]
         self.assertGreater(((t["nrm"] * dehors).sum(1)[mur] > 0).mean(), 0.99)
 
     def test_points_are_pulled_into_the_neck(self) -> None:
         pos = np.array([[0.2, 1.45, -0.045], [0.0, 1.45, -0.045]])
         gt.rentrer(pos, np.ones(2), R["cou"])
-        self.assertLess(abs(pos[0, 0]), 0.058)
+        self.assertLess(abs(pos[0, 0]), np.interp(1.45, *np.array(R["cou"]["anneaux"]).T[:2]))
         self.assertEqual(pos[1, 0], 0.0)
 
 

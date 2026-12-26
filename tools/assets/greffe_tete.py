@@ -121,7 +121,11 @@ def cou(r: dict, corps: dict, poids: np.ndarray) -> dict:
     v = np.linspace(0.985, 0.93, 14)[:, None] * np.ones(49)
     out = grille(pos, np.stack([np.broadcast_to(a / (2 * np.pi) + 0.5, v.shape), v], -1), np.zeros((14 * 49, 1)))
     monte = doux(out["pos"][:, 1], y[2], y[-3])[:, None]
-    out["w"] = corps["w"][nearest(out["pos"], corps["pos"])] * (1 - monte) + poids * monte
+    proche = nearest(out["pos"], corps["pos"])
+    out["w"] = corps["w"][proche] * (1 - monte) + poids * monte
+    # Au ras du torse, les normales du torse : aucune arête au raccord.
+    fond = (1 - doux(out["pos"][:, 1], y[1], y[7]))[:, None] * ((corps["nrm"][proche] * out["nrm"]).sum(1) > 0.2)[:, None]
+    out["nrm"] = unit(out["nrm"] * (1 - fond) + corps["nrm"][proche] * fond)
     return out
 
 
@@ -142,6 +146,11 @@ def peindre_tete(image: np.ndarray, r: dict) -> tuple[np.ndarray, np.ndarray]:
     loin = np.maximum(loin, 1 - doux(v, 0.20, 0.27))[..., None]
     peau = peau * (1 - loin) + ref * loin
     peau = peau * hex_rgb(r["peau"]) / ref
+    # Cou : tendons de part et d'autre, creux au milieu, ombre sous la mâchoire.
+    angle = np.degrees((np.arange(forme[1]) / forme[1] - 0.5) * 2 * np.pi)[None]
+    relief = 0.13 * np.exp(-((np.abs(angle) - 34 - (v - 0.95) * -300) / 7) ** 2) \
+        - 0.10 * np.exp(-((np.abs(angle) - 50 - (v - 0.95) * -300) / 9) ** 2) + 0.12 * np.exp(-(angle / 11) ** 2)
+    peau = peau * (1 - (relief + 0.16 * (1 - doux(v, 0.925, 0.955))) * doux(v, 0.90, 0.925))[..., None]
     poil = np.zeros(forme)
     for z in r["poils"]:
         zone = champ(forme, z["zones"], z["bord_px"]) * (1 - champ(forme, z["sauf"], 5))
