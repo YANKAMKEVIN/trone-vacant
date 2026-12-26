@@ -1,5 +1,5 @@
 {
-  "_doc": "Prologue, scène 2 : la chanson du griot à l'arrivée, les frères et sœurs à qui parler (« pnj » : leur modèle s'il existe, sinon un volume) ; acteurs : Seydou, Akissi et Mariam, qui répondent à côté de Modou, Kouassi et Bakary, la porte de la salle du trône.",
+  "_doc": "Prologue, scène 2 : la chanson du griot à l'arrivée, les frères et sœurs à qui parler (« pnj » : leur modèle s'il existe, sinon un volume) ; acteurs : Seydou, Akissi et Mariam, qui répondent à côté de Modou, Kouassi et Bakary, la porte de la salle du trône. Les deux couples du fond sont à 1,5 m en dedans des vasques (leurs flammes leur sortaient de la tête) [D].",
   "declencheurs": [
     {
       "id": "chanson",
@@ -41,7 +41,7 @@
     {
       "id": "modou",
       "position": [
-        -6.0,
+        -4.5,
         -4.0
       ],
       "rayon": 0.6,
@@ -54,7 +54,7 @@
     {
       "id": "kouassi",
       "position": [
-        6.0,
+        4.5,
         -4.0
       ],
       "rayon": 0.6,
@@ -107,7 +107,7 @@
       "id": "seydou_cour",
       "personnage": "seydou",
       "position": [
-        -6.8,
+        -5.3,
         -4.7
       ],
       "orientation_deg": -142,
@@ -117,7 +117,7 @@
       "id": "akissi_cour",
       "personnage": "akissi",
       "position": [
-        6.8,
+        5.3,
         -4.7
       ],
       "orientation_deg": 142,

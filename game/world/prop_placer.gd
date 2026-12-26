@@ -4,7 +4,7 @@ extends RefCounted
 ## position (pied de l'objet), orientation, hauteur voulue (mise à l'échelle uniforme depuis
 ## la boîte du modèle), collision simple (boîte, cylindre, aucune, ou `piliers` : un cylindre
 ## de `rayon` à chaque [x, z] de `piliers`, pour une charpente qu'on traverse entre ses poteaux)
-## et teinte éventuelle.
+## et teinte éventuelle (`tint`, avec `reflet` : éclat des feuilles sous la lune, 0 mat).
 ##
 ## Les modèles sont rangés dans `assets/decor/` (préparés par tools/assets/objets_salle.sh).
 
@@ -60,7 +60,7 @@ static func place(prop: Dictionary) -> Node3D:
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if tint != Color.WHITE:
-			_tint(mesh, tint)
+			_tint(mesh, tint, float(prop.get("reflet", -1.0)))
 	# « dense » : décor seul, masqué au niveau bas (à réserver aux objets sans collision).
 	if bool(prop.get("dense", false)):
 		body.add_to_group(TrailDressing.DENSE_GROUP)
@@ -70,13 +70,19 @@ static func place(prop: Dictionary) -> Node3D:
 
 ## Teinte multipliée à la couleur peinte (`tint`) : accorde un modèle à la lumière du lieu
 ## (l'écorce grise d'un fromager sous la lune). Matériaux copiés : le modèle partagé reste intact.
-static func _tint(mesh: MeshInstance3D, tint: Color) -> void:
+static func _tint(mesh: MeshInstance3D, tint: Color, shine: float = -1.0) -> void:
 	for surface in mesh.mesh.get_surface_count():
 		var material := mesh.get_active_material(surface) as BaseMaterial3D
 		if material == null:
 			continue
 		var copy := material.duplicate() as BaseMaterial3D
 		copy.albedo_color = copy.albedo_color * tint
+		if shine >= 0.0:
+			copy.metallic_specular = shine
+			copy.metallic = 0.0
+			copy.metallic_texture = null
+			copy.roughness_texture = null
+			copy.roughness = 1.0
 		mesh.set_surface_override_material(surface, copy)
 
 

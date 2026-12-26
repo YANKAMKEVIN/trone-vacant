@@ -39,8 +39,9 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	if not open and not layout.data.has("ciel"):
 		_box(root, "Plafond", Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0), stone, false)
 		_solid_slab(root, Vector3(w, 0.2, d), Vector3(0, h + 0.1, 0))
+	var hidden := open or bool(layout.data.get("murs", {}).get("invisibles", false))
 	for wall in _walls(root, layout, stone):
-		wall.get_child(0).visible = not open
+		wall.get_child(0).visible = not hidden
 	var column_model: String = layout.data.get("columns", {}).get("model", "")
 	for i in layout.columns.size():
 		var at := layout.columns[i]
@@ -68,11 +69,15 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	Waterfalls.build(layout.data.get("cascades", []), root)
 	PlaceSmoke.build(layout.data.get("fumees", []), root)
 	RunningWater.build(layout, root)
+	PlaceOutside.build(layout, root, surfaces)
 	return root
 
 
 ## Murs d'enceinte. « murs.hauteur » abaisse les murs (jardin, forêt), « murs.nord » donne au
 ## mur du fond sa propre hauteur (la falaise des Veilleuses) ; la hauteur du lieu sinon.
+## « murs.invisibles » : les murs retiennent sans se voir (la forêt continue derrière).
+## « murs.ouverture_nord » (`centre` x, `largeur`) : baie de toute la hauteur du mur du fond, que l'on
+## voit ouverte mais que l'on ne franchit pas : sa collision reste entière.
 static func _walls(root: Node3D, layout: RoomLayout, stone: Material) -> Array[Node3D]:
 	var walls: Dictionary = layout.data.get("murs", {})
 	var w := layout.size.x
@@ -80,12 +85,29 @@ static func _walls(root: Node3D, layout: RoomLayout, stone: Material) -> Array[N
 	var h := float(walls.get("hauteur", layout.size.y))
 	var north := float(walls.get("nord", h))
 	var t := WALL_THICKNESS
+	var back := _box(root, "MurNord", Vector3(w + 2 * t, north, t),
+		Vector3(0, north / 2, -d / 2 - t / 2), stone, true)
+	if walls.has("ouverture_nord"):
+		(back.get_child(0) as MeshInstance3D).mesh = _open_wall(Vector3(w + 2 * t, north, t),
+			walls.ouverture_nord)
 	return [
-		_box(root, "MurNord", Vector3(w + 2 * t, north, t), Vector3(0, north / 2, -d / 2 - t / 2),
-			stone, true),
+		back,
 		_box(root, "MurSud", Vector3(w + 2 * t, h, t), Vector3(0, h / 2, d / 2 + t / 2), stone, true),
 		_box(root, "MurOuest", Vector3(t, h, d), Vector3(-w / 2 - t / 2, h / 2, 0), stone, true),
 		_box(root, "MurEst", Vector3(t, h, d), Vector3(w / 2 + t / 2, h / 2, 0), stone, true)]
+
+
+## Mur percé d'une baie sur toute sa hauteur : les deux pans en un seul maillage.
+static func _open_wall(size: Vector3, gap: Dictionary) -> ArrayMesh:
+	var centre := float(gap.get("centre", 0.0))
+	var half := float(gap.get("largeur", 2.0)) / 2.0
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for span: Vector2 in [Vector2(-size.x / 2.0, centre - half), Vector2(centre + half, size.x / 2.0)]:
+		var box := BoxMesh.new()
+		box.size = Vector3(span.y - span.x, size.y, size.z)
+		tool.append_from(box, 0, Transform3D(Basis(), Vector3((span.x + span.y) / 2.0, 0, 0)))
+	return tool.commit()
 
 
 ## Colonne peinte : le modèle à la hauteur voulue, et un cylindre de collision du rayon du plan.

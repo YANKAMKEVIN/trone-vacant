@@ -40,6 +40,8 @@ var place: String = ""
 ## Scène vue une seule fois (drapeau `recit.<id>` posé à la fin).
 var once: bool = true
 var steps: Array[Dictionary] = []
+## Cadrage du plan d'avant la première réplique (« ouverture », mise en scène 3D), ou {}.
+var opening: Dictionary = {}
 ## Étiquette → index de l'étape.
 var labels: Dictionary = {}
 
@@ -49,6 +51,7 @@ static func from_data(data: Dictionary) -> StoryScene:
 	scene.id = str(data.get("id", ""))
 	scene.place = str(data.get("lieu", ""))
 	scene.once = bool(data.get("une_fois", true))
+	scene.opening = data.get("ouverture", {})
 	for step: Variant in data.get("etapes", []):
 		scene.steps.append(step if step is Dictionary else {})
 	for i in scene.steps.size():
@@ -97,8 +100,9 @@ func _check_step(step: Dictionary, characters: Dictionary) -> Array[String]:
 				problems.append("humeur inconnue « %s »" % step.humeur)
 			if step.has("plan") and not (str(step.plan) in DialogueCut.KINDS or str(step.plan) == DialogueCut.INSERT):
 				problems.append("plan inconnu « %s »" % step.plan)
-			if str(step.get("plan", "")) == DialogueCut.INSERT and str(step.get("objet", "")).is_empty():
-				problems.append("plan insert sans « objet »")
+			if str(step.get("plan", "")) == DialogueCut.INSERT and str(step.get("objet", "")).is_empty() \
+					and DialogueInsert.fixed(step.get("cadrage", {}), {}).is_empty():
+				problems.append("plan insert sans « objet » ni « cadrage »")
 		"choix":
 			var options: Variant = step["choix"]
 			if not options is Array or (options as Array).size() < MIN_CHOICES \

@@ -5,7 +5,8 @@ extends RefCounted
 ## pas Kamé (les `herbes` du tracé le font) et partent au niveau de graphismes bas.
 ##
 ## Champs : `densite` (touffes par m² au cœur d'un bouquet), `ecart` [min, max] (distance au
-## praticable, m), `hauteur` [min, max], `vides` (0 à 1 : part laissée nue), `graine`.
+## praticable, m), `hauteur` [min, max], `vides` (0 à 1 : part laissée nue), `graine`,
+## `au_dela` (passage prolongé hors du lieu, [method TrailBuilder.beyond]) : nu lui aussi.
 
 ## Brins d'une touffe et demi-largeur d'un brin au pied, en mètres [D].
 const BLADES: int = 13
@@ -49,7 +50,7 @@ static func points(field: TrailField, spec: Dictionary) -> Array[Vector4]:
 			var at := field.origin + Vector2(i + rng.randf(), j + rng.randf()) * step
 			var turn := rng.randf() * TAU
 			var luck := rng.randf()
-			var d := field.sample(field.f, at)
+			var d := minf(field.sample(field.f, at), TrailBuilder.beyond(at, spec))
 			if d < float(gap[0]) or d > float(gap[1]):
 				continue
 			var thick := clumps.get_noise_2dv(at) * 0.5 + 0.5

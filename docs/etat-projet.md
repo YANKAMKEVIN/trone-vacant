@@ -1,10 +1,19 @@
 # État du projet
 
-_Mis à jour le 2026-12-25._
+_Mis à jour le 2026-12-26._
 
 ## Équipe d'agents et critique croisée (25/12)
 
-Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (DA et animateur sous Fable jusqu'au lundi 28/12, exception de Kevin, **à repasser ensuite à Opus et Sonnet** ; metteur en scène sous Sonnet). **Pas encore éprouvé sur un vrai lot.** Postes suivants possibles : combat, QA, scénariste, lumière, son.
+Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (DA et animateur sous Fable jusqu'au lundi 28/12, exception de Kevin, **à repasser ensuite à Opus et Sonnet** ; metteur en scène sous Sonnet). Éprouvé sur le prologue (ci-dessous). Postes suivants possibles : combat, QA, scénariste, lumière, son.
+
+## Prologue en 3D repris par la revue croisée (26/12)
+
+État des lieux du directeur artistique : **7,5/20**, six bloquants. Deux tours de reprise sur les jardins et la forêt du fleuve et sur les scènes `prologue_01`, `02`, `07`, `08` ; second tour : **décor 15/20** (deux critiques), **mise en scène 13 et 14/20**. Pièces et verdicts : `equipe-agents/prologue/` des fichiers du projet.
+**Fait** : forêt en volume (écorce, brume, torches, rive), arche des jardins ouverte sur le fleuve, nuit tenue ; nom du lieu seul 1,6 s puis fondu 0,4 s avant la première réplique [D] ; plans par réplique ; soldats en faction lance en main (`postes` de `data/battle/placements/jardins_fleuve.json`) qui courent à l'arène lance inclinée à 35°, décalés d'une demi-foulée [D] (`course` de `data/personnages/armes_combat.json`).
+**Bloquants encore ouverts** : appartements de nuit noirs (scène 07 à ne pas montrer pour juger le rendu), cascade des Portes, cour nue.
+**Reportés** : gestes de dialogue (seuls `idle` et `talk` existent : tenue de lance doigts fermés, « Halte ! », bras protecteur de Fatou, peur et main tendue d'Alma, regarder ses mains, écoute) ; peur et écoute sur les visages (chantier visage, le froncement de Kamé vient du visage) ; lance des soldats mal tenue en combat (rotation générique, pas de garde à la lance) ; fougères en dents de scie, pieux lisses de la rive, brume à bord dur, seuil de l'arche vert de jour ; amorces de Kamé en 07 ; deux plans taille jumeaux en 02 ; Fatou ne passe pas devant les enfants.
+**Non vérifié** : téléphone (captures en OpenGL logiciel, en anglais), mouvement en continu.
+**À Kevin** : le nom du lieu reste-t-il pendant toute la scène d'arrivée comme en 2D ? Ndèye (14 ans) et Tano se lisent adultes.
 
 ## Hautes Savanes en région continue — branche `claude/kelenga-vitrine` (23/12, PR 419, brouillon)
 

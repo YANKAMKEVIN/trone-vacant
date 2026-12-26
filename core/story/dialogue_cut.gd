@@ -63,6 +63,15 @@ static func posture_of(mood: String, settings: Dictionary = shared()) -> Diction
 	return found if found is Dictionary else {}
 
 
+## Vrai si le nom du lieu doit s'effacer avant la première réplique de [param scene_id]
+## (section `titre_lieu` : préfixes d'identifiants).
+static func clears_title(scene_id: String, settings: Dictionary = shared()) -> bool:
+	for prefix: String in (settings.get("titre_lieu", {}) as Dictionary).get("scenes", []):
+		if scene_id.begins_with(prefix):
+			return true
+	return false
+
+
 ## Vrai si [param mood] est filmée en gros plan.
 func is_strong(mood: String) -> bool:
 	return mood in ((data.get("regles", {}) as Dictionary).get("fortes", []) as Array)

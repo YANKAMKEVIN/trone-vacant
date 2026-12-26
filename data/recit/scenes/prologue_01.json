@@ -6,6 +6,8 @@
     {
       "dit": "alma",
       "texte": "Compte jusqu'à dix. Et pas en regardant, Kamé !",
+      "plan": "insert",
+      "cadrage": {"oeil": [3.2, 2.05, 6.5], "vise": [0.45, 0.7, 4.4], "fov_deg": 38.0},
       "humeur": "joie"
     },
     {
@@ -16,6 +18,8 @@
     {
       "dit": "alma",
       "texte": "Tu dis ça à chaque fois. Et tu me trouves à chaque fois.",
+      "plan": "insert",
+      "cadrage": {"oeil": [0.95, 1.7, 5.45], "vise": [0.9, 0.9, 3.8], "fov_deg": 34.0, "lumiere": "rapproche"},
       "humeur": "tendresse"
     },
     {

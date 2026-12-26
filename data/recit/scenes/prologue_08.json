@@ -9,11 +9,16 @@
     {
       "dit": "soldat_lance",
       "texte": "Halte ! Personne ne sort du palais.",
+      "plan": "insert",
+      "cadrage": {"oeil": [0.0, 1.6, -6.0], "vise": [0.0, 1.25, -10.3], "fov_deg": 30.0},
       "humeur": "colere"
     },
     {
       "dit": "fatou",
       "texte": "Derrière moi, les enfants.",
+      "plan": "insert",
+      "cadrage": {"oeil": [0.5, 2.05, 12.0], "vise": [-0.2, -0.7, -4.0], "fov_deg": 36.0},
+      "approche": "soldats_porte",
       "humeur": "solennel"
     },
     {
@@ -36,11 +41,18 @@
     {
       "dit": "alma",
       "texte": "Je… je n'ai rien fait. C'est sorti de mes mains, tout seul.",
+      "plan": "insert",
+      "cadrage": {"oeil": [-2.0, 1.55, 9.4], "vise": [0.9, 0.65, 9.5], "fov_deg": 36.0, "lumiere": "rapproche"},
+      "geste": "",
+      "interlocuteur": "kame",
+      "se_tourne": true,
       "humeur": "peur"
     },
     {
       "dit": "fatou",
       "texte": "Plus tard. Courez !",
+      "plan": "rapproche",
+      "se_tourne": true,
       "humeur": "peur"
     },
     {
@@ -49,16 +61,25 @@
     {
       "dit": "soldat_lance",
       "texte": "Deux enfants ! Ils sont deux, vers le fleuve !",
+      "plan": "insert",
+      "cadrage": {"oeil": [-2.6, 1.45, 8.9], "vise": [0.55, 0.85, 9.6], "fov_deg": 36.0},
       "humeur": "colere"
     },
     {
       "dit": "fatou",
       "texte": "Ils cherchent deux enfants. Séparés, vous avez une chance. Je la protège, prince. Je te le jure.",
+      "plan": "epaule",
+      "interlocuteur": "kame",
+      "se_tourne": true,
       "humeur": "solennel"
     },
     {
       "dit": "alma",
       "texte": "Kamé, ne me lâche pas !",
+      "plan": "insert",
+      "cadrage": {"oeil": [-0.35, 1.45, 11.1], "vise": [0.95, 0.98, 9.25], "fov_deg": 28.0, "lumiere": "gros_plan"},
+      "interlocuteur": "kame",
+      "se_tourne": true,
       "humeur": "peur"
     },
     {

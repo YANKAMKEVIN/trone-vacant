@@ -20,6 +20,7 @@ func _place(place_id: String, flags: Dictionary, at := Vector3.ZERO) -> Place:
 
 func _read_to_end(place: Place, option := 0) -> void:
 	var guard := 0
+	await _first_line(place)
 	while place.story.is_playing() and guard < 100:
 		guard += 1
 		if place.story.card.is_showing():
@@ -32,6 +33,12 @@ func _read_to_end(place: Place, option := 0) -> void:
 			place.story.panel.tap()
 			place.story.panel.tap()
 		await wait_process_frames(1)
+
+
+## À l'arrivée, le nom du lieu passe avant la première réplique : on l'attend.
+func _first_line(place: Place) -> void:
+	if place.story.title.is_showing() and not place.story.panel.visible and place.story.is_playing():
+		await wait_until(func() -> bool: return place.story.panel.visible, 6.0)
 
 
 func test_arrival_scene_plays_and_shows_the_place_name() -> void:
@@ -74,12 +81,15 @@ func test_garden_scene_fights_the_soldiers_then_resumes() -> void:
 	field.autoplay = true
 	assert_eq(field.guards.size(), 1, "deux soldats barrent la porte")
 	assert_eq(place.story.runner.scene.id, "prologue_08")
+	await _first_line(place)
 	var guard := 0
 	while not field.busy and guard < 20:
 		guard += 1
 		place.story.panel.tap()
 		place.story.panel.tap()
 		await wait_process_frames(1)
+	# Les soldats courent jusqu'à leurs places avant que le combat ne s'ouvre.
+	await wait_until(func() -> bool: return field.busy, 8.0)
 	assert_true(field.busy, "la scène lance le combat")
 	assert_true(place.story.is_playing(), "la scène attend la fin du combat")
 	Engine.time_scale = 8.0

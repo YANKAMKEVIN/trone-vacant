@@ -17,6 +17,9 @@ func _place(flags: Dictionary = {"eclairage": "fete", "prologue.en_cours": true}
 	var place := Place.create(state)
 	add_child_autofree(place)
 	await wait_physics_frames(3)
+	# À l'arrivée, le nom du lieu reste seul avant la première réplique.
+	if place.story.is_playing():
+		await wait_until(func() -> bool: return place.story.panel.visible, 6.0)
 	return place
 
 
@@ -31,12 +34,12 @@ func _next_line(place: Place) -> void:
 	await wait_process_frames(2)
 
 
-func test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame() -> void:
+func test_first_line_frames_both_children_then_reverse_shot_cuts_to_kame() -> void:
 	var place := await _place()
 	var staging := place.story.staging
 	assert_not_null(staging, "la mise en scène 3D est branchée")
 	assert_true(place.story.is_playing())
-	assert_eq(str(staging.shot.get("plan", "")), "large", "Alma parle d'abord : plan large")
+	assert_eq(str(staging.shot.get("plan", "")), "insert", "Alma parle d'abord : plan à deux écrit")
 	assert_eq(str(staging.shot.get("qui", "")), "alma")
 	assert_true(staging.camera.current, "la caméra du dialogue filme")
 	await _skip_typing(place)
@@ -152,6 +155,8 @@ func test_wide_shot_has_no_side_light() -> void:
 	var place := await _place()
 	var staging := place.story.staging
 	Graphics.tier = "haut"
+	staging._on_started("large")
+	staging._on_line({"dit": "alma", "texte": "De loin.", "plan": "large"})
 	assert_eq(str(staging.shot.get("plan", "")), "large")
 	var light: SpotLight3D = staging._key.light
 	assert_false(light.visible, "plan large : pas de lumière latérale")
@@ -204,3 +209,107 @@ func test_insert_on_an_unknown_prop_falls_back_to_a_close_shot() -> void:
 	staging._on_started("essai")
 	staging._on_line({"dit": "alma", "texte": "Rien.", "plan": "insert", "objet": "absent"})
 	assert_eq(str(staging.shot.get("plan", "")), "rapproche", "objet introuvable : plan rapproché")
+
+
+func test_prologue_place_name_leaves_before_the_first_line() -> void:
+	var state := GameState.new()
+	state.place = "appartements_aube"
+	state.position = Vector3(0, 0, 5)
+	state.flags = {"eclairage": "fete", "prologue.en_cours": true}
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_physics_frames(3)
+	var story := place.story
+	assert_true(story.title.is_showing())
+	assert_true(story.is_playing())
+	assert_false(story.panel.visible, "le nom du lieu d'abord, sans réplique")
+	await wait_until(func() -> bool: return story.panel.visible, 5.0)
+	assert_almost_eq(story.title.modulate.a, 0.0, 0.01, "le nom est parti avant la première réplique")
+
+
+func test_gate_shot_shows_the_two_guards_flanking_the_arch() -> void:
+	var state := GameState.new()
+	state.place = "jardins_fleuve"
+	state.position = Vector3(0, 0, 10)
+	state.flags = {"eclairage": "nuit", "prologue.en_cours": true}
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_until(func() -> bool: return place.story.panel.visible, 8.0)
+	var staging := place.story.staging
+	assert_eq(str(staging.shot.get("plan", "")), "insert", "« Halte ! » : on voit la porte, pas Kamé")
+	var field: EncounterField = place.get_node("Rencontres")
+	var figures: Array = field.guards[0].figures
+	assert_eq(figures.size(), 2)
+	assert_lt((figures[0] as Node3D).position.x, -0.5, "un soldat à gauche de l'arche")
+	assert_gt((figures[1] as Node3D).position.x, 0.5, "l'autre à droite")
+	var camera := staging.camera
+	var aim := camera.global_position - camera.global_transform.basis.z
+	for figure: Node3D in figures:
+		var head := figure.global_position + Vector3.UP * 1.6
+		var h := DialogueFrame.screen_height(camera.global_position, aim, camera.fov, head)
+		assert_between(h, -0.4, 0.8, "la tête du soldat est au-dessus du panneau (%.2f)" % h)
+
+
+## Une seule image la plus serrée par scène forte (le dernier mot de Nalé).
+func test_nale_farewell_has_a_single_close_up() -> void:
+	var tight := 0
+	for step: Dictionary in StoryCatalog.shared().scene("prologue_07").steps:
+		if step.has("dit"):
+			assert_true(step.has("plan"), "chaque réplique a son plan écrit")
+			tight += 1 if str(step.get("plan", "")) == "gros_plan" else 0
+	assert_eq(tight, 1)
+
+
+func test_opening_and_turn_keys_stage_the_line() -> void:
+	var place := await _place()
+	var staging := place.story.staging
+	staging.show_opening({"oeil": [0.0, 2.0, 2.0], "vise": [0.0, 1.0, 0.0], "fov_deg": 40.0})
+	assert_eq(str(staging.shot.get("plan", "")), "ouverture", "le nom du lieu a son plan")
+	var body := StagingCast.find(place, place.story.cast, "alma")
+	var frame: Node3D = body.frame
+	var listener := StagingCast.face_of(StagingCast.find(place, place.story.cast, "kame"),
+		DialogueStaging.VOLUME_FACE)
+	(body.body as Node3D).global_rotation.y += PI
+	staging._on_started("tourne")
+	staging._on_line({"dit": "alma", "texte": "Toi.", "interlocuteur": "kame", "se_tourne": true})
+	var forward := -frame.global_transform.basis.z
+	var toward := listener - frame.global_position
+	toward.y = 0.0
+	assert_gt(forward.dot(toward.normalized()), 0.9, "se_tourne : Alma fait face à Kamé")
+
+
+## Les soldats tiennent leur lance, puis courent à leurs places avant que le combat ne s'ouvre.
+func test_gate_guards_hold_spears_and_run_to_their_combat_places() -> void:
+	var state := GameState.new()
+	state.place = "jardins_fleuve"
+	state.position = Vector3(0, 0, 10)
+	state.flags = {"eclairage": "nuit", "prologue.en_cours": true}
+	var place := Place.create(state)
+	add_child_autofree(place)
+	await wait_until(func() -> bool: return place.story.panel.visible, 8.0)
+	var field: EncounterField = place.get_node("Rencontres")
+	var figures: Array = field.guards[0].figures
+	for figure: Node3D in figures:
+		assert_not_null(figure.get_node_or_null("Lance"), "chaque soldat a sa lance")
+	assert_false(field.running("soldats_porte"), "en faction tant qu'on n'a pas répondu")
+	field.approach("soldats_porte")
+	assert_true(field.running("soldats_porte"))
+	# Bogue : la lance restait debout, talon au ras du sol, pendant la course (perche qui glisse).
+	await wait_process_frames(3)
+	var lift := deg_to_rad(float(ArmamentMesh.data().course.angle_deg))
+	var strides: Array[float] = []
+	for figure: Node3D in figures:
+		var shaft := (figure.get_node("Lance") as Node3D).global_basis.y.normalized()
+		assert_almost_eq(asin(shaft.y), lift, 0.02, "lance portée, inclinée")
+		assert_gt(shaft.dot(-figure.global_basis.z.normalized()), 0.7, "pointe vers l'avant")
+		var player := (figure.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer)
+		strides.append(player.current_animation_position / player.current_animation_length)
+	assert_almost_eq(absf(strides[0] - strides[1]), 0.5, 0.1, "pas du même pied")
+	await wait_until(func() -> bool: return not field.running("soldats_porte"), 8.0)
+	for figure: Node3D in figures:
+		assert_almost_eq(figure.position, figure.get_meta("place_combat") as Vector3,
+			Vector3.ONE * 0.05, "arrivé à sa place de combat")
+	await wait_process_frames(2)
+	for figure: Node3D in figures:
+		assert_almost_eq((figure.get_node("Lance") as Node3D).global_basis.y.normalized(), Vector3.UP,
+			Vector3.ONE * 0.01, "à l'arrêt, la lance se redresse")

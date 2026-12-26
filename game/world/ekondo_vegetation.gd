@@ -21,6 +21,24 @@ static func build(spec: Dictionary, root: Node3D, bark: Material, ground: Materi
 	return garden
 
 
+## Arbres seuls (`arbres` de [param spec], mêmes champs que la cour), sans terre ni sous-bois : un
+## autre lieu plante les siens (`reglages` d'un arbre : ses propres valeurs, un houppier plus fourni). `teinte` : couleur du lieu, multipliée aux feuilles et à l'écorce.
+static func plant(spec: Dictionary, root: Node3D) -> Node3D:
+	var garden := Node3D.new()
+	garden.name = "ArbresModeles"
+	root.add_child(garden)
+	var tint := Color(str(spec.get("teinte", "ffffff")))
+	var bark := SurfaceMaterial.build(spec.ecorce, "ffffff")
+	bark.albedo_color = bark.albedo_color * tint
+	bark.vertex_color_use_as_albedo = true
+	bark.vertex_color_is_srgb = true
+	var leaves := leaf_material(spec)
+	leaves.set_shader_parameter("teinte_lieu", tint)
+	for tree: Dictionary in spec.arbres:
+		_tree(tree, spec.merged(tree.get("reglages", {}), true), garden, bark, leaves)
+	return garden
+
+
 static func _tree(tree: Dictionary, spec: Dictionary, root: Node3D,
 		bark: Material, leaf_material: Material) -> void:
 	var node := Node3D.new()

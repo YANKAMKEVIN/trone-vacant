@@ -90,3 +90,31 @@ constituent pas un parcours complet de la caméra d’exploration et ne le rempl
 Preuve de référence : `docs/qa/cour-ekondo-massif-peint.md`, `native_v8/`. Intégration du
 lointain acceptée sur le cadrage du duel et les deux décalages contrôlés. Les autres scènes,
 les moments de nuit et les parcours complets de caméra ne sont pas validés par cet exemple.
+
+## Autour d'un petit lieu de nuit : `dehors` (jardins et forêt du fleuve)
+
+Un lieu à ciel ouvert sans climat s'ouvre par ses données seules, sans toucher au jeu :
+
+- **limites** : `murs.invisibles` (les murs retiennent sans se voir) et `murs.ouverture_nord` (baie
+  de toute la hauteur, `centre` et `largeur` ; la collision du mur reste entière) ;
+- **`dehors`** ([PlaceOutside]) : terres, `bosquets` (pièces modelées des régions, un appel de dessin
+  par ligne), `touffes`, `arbres` ([EkondoVegetation] `plant`), bancs de `brumes`, `lucioles`,
+  `foret_peinte` ([ForestLayers]) ; l'eau reste dans `nappes` ;
+- **ciel** : `ciel.peint` ([PlaceSky]) prend une peinture de [SkyPaint] et place la lune
+  (`astre_deg` : hauteur, cap), plus basse que la lumière qui fait les ombres [D] ;
+- **eau de nuit** : `ciel`, `reflet` et `lune` d'une nappe (traînée de lune, [RunningWater]) ;
+- **lumière** : `moon.remplissage`, lumière d'en face sans ombre, contre les aplats noirs à contre-jour ;
+- **sentier** : `trace.usure` avec `retrait` (l'herbe mange le bord).
+
+Règles apprises : la caméra de jeu ne voit pas au-delà de 80 m, tout le fond tient en deçà ; une
+version `_loin` vue à moins de 25 m montre ses triangles ; deux bancs de brume larges qui coupent un
+panneau peint laissent une arête droite. Contrôle : `tools/capture/capture_decor_prologue.gd`.
+
+Réglages de nuit du second tour (tous [D], par défaut sans effet ailleurs) : `ciel.peint` accepte
+`astre_rayon`, `astre_eclat` et `halo` ; une nappe, `eclat` et `lune.demi_angle_deg` (traînée
+étroite) ; `trace.usure`, `sourde` (mousses moins vives) et `au_dela` (terre
+prolongée hors du lieu, pour l'œil seul) ; un objet teinté, `reflet` (feuilles
+mates sous la lune) ; une terre, `rive` (bord d'eau irrégulier) ; un bosquet, `ecorce`
+(`bark_kit.gdshader`) ; `dehors.pieux`. Un arbre d'[EkondoVegetation] a ses propres `reglages`.
+Appris : le reflet spéculaire de la lune blanchit l'eau, les terres et les fougères vues à contre-jour ;
+le baisser avant de toucher aux couleurs.

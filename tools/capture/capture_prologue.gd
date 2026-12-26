@@ -1,7 +1,7 @@
 extends SceneTree
 ## Captures du prologue pour relecture (PR) : quelques moments posés directement (lieu,
 ## drapeaux, position de Kamé), vus par une caméra libre. Résultat : build/captures/prologue_*.png.
-## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_prologue.gd
+## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_prologue.gd [-- nom…]
 
 const SHOTS: Array[Dictionary] = [
 	{"nom": "nuit_fatou", "lieu": "appartements_aube", "drapeaux": {"eclairage": "nuit", "prologue.en_cours": true},
@@ -13,6 +13,12 @@ const SHOTS: Array[Dictionary] = [
 		"recit.prologue_05": true}, "kame": [0.0, 12.5], "vue": [1.2, 3.0, 13.0, 0.0, 1.0, 0.0]},
 	{"nom": "jardins", "lieu": "jardins_fleuve", "drapeaux": {"eclairage": "nuit", "prologue.en_cours": true,
 		"recit.prologue_08": false}, "kame": [0.0, 10.0], "vue": [2.5, 2.6, 11.5, 0.0, 1.0, 6.0]},
+	{"nom": "porte_fleuve", "lieu": "jardins_fleuve", "drapeaux": {"eclairage": "nuit",
+		"prologue.en_cours": true, "recit.prologue_08": true}, "kame": [0.0, 10.0],
+		"vue": [0.0, 2.6, 5.0, 0.0, 1.4, -11.0]},
+	{"nom": "cour", "lieu": "grande_cour", "drapeaux": {"eclairage": "fete",
+		"prologue.en_cours": true, "recit.prologue_02": true}, "kame": [0.0, 9.0],
+		"vue": [0.0, 8.0, 11.6, 0.0, 0.0, -3.0]},
 ]
 
 
@@ -22,7 +28,10 @@ func _init() -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://build/captures")
+	var only := OS.get_cmdline_user_args()
 	for shot in SHOTS:
+		if not only.is_empty() and not only.has(shot.nom):
+			continue
 		var state := GameState.new()
 		state.place = shot.lieu
 		state.position = Vector3(shot.kame[0], 0.0, shot.kame[1])

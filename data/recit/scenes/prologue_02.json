@@ -9,21 +9,28 @@
     {
       "dit": "griot",
       "texte": "Deux enfants nés sous la même lune,",
-      "humeur": "solennel"
+      "plan": "insert",
+      "cadrage": {"oeil": [2.4, 2.9, 11.6], "vise": [-0.4, 0.9, 3.0], "fov_deg": 48.0},
+      "humeur": "neutre"
     },
     {
       "dit": "griot",
       "texte": "deux moitiés d'un même destin.",
-      "humeur": "solennel"
+      "plan": "insert",
+      "cadrage": {"oeil": [1.25, 1.35, 7.95], "vise": [0.0, 1.1, 9.0], "fov_deg": 34.0, "lumiere": "rapproche"},
+      "humeur": "neutre"
     },
     {
       "dit": "griot",
       "texte": "Si l'une se perd dans la brume,",
-      "humeur": "solennel"
+      "plan": "insert",
+      "cadrage": {"oeil": [1.25, 1.35, 7.95], "vise": [0.0, 1.1, 9.0], "fov_deg": 34.0, "lumiere": "rapproche"},
+      "humeur": "neutre"
     },
     {
       "dit": "griot",
       "texte": "l'autre l'attend au bout du chemin.",
+      "plan": "gros_plan",
       "humeur": "solennel"
     },
     {
