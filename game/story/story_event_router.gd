@@ -25,8 +25,10 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		if await LakeVision.play(d, str(step.get("id", ""))):
 			# Le rêve se referme sur du noir : si la scène voyage ensuite, on ne revoit pas le lieu.
 			if _travels_after(d): d.card.hold()
+			else: d.card.release()
 			d.resume_visualized()
 		else:
+			d.card.release()
 			d.resume()
 		return
 	if event == "son":
@@ -38,7 +40,7 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		d.resume_later()
 		return
 	if event == "carton":
-		await d.card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)))
+		await d.card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)), _dreams_next(d))
 		d.resume()
 		return
 	if event == "motion":
@@ -95,3 +97,10 @@ static func _travels_after(d: StoryDirector) -> bool:
 	for i in range(d.runner.index + 1, steps.size()):
 		if (steps[i] as Dictionary).has("lieu") and not bool(steps[i].get("sur_place", false)): return true
 	return false
+
+
+## Vrai si l'étape suivante est un rêve en 3D : le carton garde alors son noir jusqu'à lui.
+static func _dreams_next(d: StoryDirector) -> bool:
+	if d.runner == null or not d.host.casts_3d(): return false
+	var steps: Array = d.runner.scene.steps
+	return d.runner.index + 1 < steps.size() and str((steps[d.runner.index + 1] as Dictionary).get("evenement", "")) == "vision3d"

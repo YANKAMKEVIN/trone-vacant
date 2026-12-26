@@ -47,6 +47,17 @@ func test_owona_kneels_then_falls_back_into_the_lake() -> void:
 	assert_gt(_ground(from[0], from[1]), 12.5, "il part du plateau")
 	assert_lt(_ground(to[0], to[1]), -0.3, "il finit dans l'eau du lac, qui est à zéro")
 	assert_true(takes.owona_bascule.inserts.has("lac"), "la réplique de la chute regarde l'eau")
+	# « C'était toi » se dit à genoux, les deux genoux au sol, la caméra à sa hauteur.
+	var knees: Dictionary = takes.owona_genoux.poses.genou_leve
+	assert_gt(float(knees.LeftLeg[0]), 100.0, "jambe gauche repliée")
+	assert_gt(float(knees.RightLeg[0]), 100.0, "jambe droite repliée")
+	var face: Dictionary = takes.owona_genoux.inserts.owona
+	assert_lt(float(face.de[1]) - float(face.point[1]), 0.2, "la caméra est à hauteur de son visage, pas au-dessus")
+	# La chute part des genoux et l'eau répond.
+	assert_eq(str(fall[2].pose), "bascule_g", "il bascule depuis les genoux, sans se relever")
+	var splash: Dictionary = takes.owona_bascule.objets.gerbe[0]
+	assert_eq(str(splash.type), "gerbe")
+	assert_almost_eq(float(splash.point[0]), float(fall[fall.size() - 1].position[0]), 0.6, "la gerbe jaillit où il tombe")
 	# Il tient le bord, dos au lac : derrière lui, le sol tombe.
 	var sika: Array = takes.owona_genoux.heros.sika[1].position
 	var away := Vector2(from[0] - sika[0], from[1] - sika[1]).normalized()

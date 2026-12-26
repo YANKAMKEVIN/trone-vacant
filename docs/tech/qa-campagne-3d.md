@@ -1425,3 +1425,15 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch9-tour1.jpg` ; clips `
 
 Limites : le banc joue ces scènes de jour, alors que l'embuscade a lieu de nuit en jeu réel (torches des gardes non jugées) ; la pirogue ne glisse pas, l'éloignement est suggéré par les coupes ; des racines de palétuvier traversent la poupe ; Pa Eboa finit à genoux, pas étendu ; la réplique finale d'Ekwalla n'a pas été filmée (le banc prend la branche « perte ») ; Yao ne touche aucun levier ; même clip de parole pour tous. Non repris ici : épreuve du gué, veillée, aveu aux salines, funérailles.
 
+## Chapitres 5 et 6, troisième tour : le noir avant le rêve, Owona à genoux (26/12)
+
+Deux bloquants relevés par l'équipe artistique sur les seconds tours.
+
+**Chapitre 5, serment.** Après le carton « Cette nuit-là, Kamé rêve », la place revenait en pleine lumière une demi-seconde avant le rêve. `StoryCard.play` garde maintenant son fond noir quand l'étape suivante est une vision (`keep`), seul le texte s'efface ; le routeur relâche le noir après le rêve, ou le tient si un voyage suit. Vérifié image par image sur `ch5-serment-tour3.mp4` : carton, noir, rêve, sans retour à la place. Test `test_the_night_card_keeps_its_black_until_the_dream`. Au conseil, les trois déserteurs et Tidiane regardent Assiatou pendant la délibération, la caméra du chef n'est plus sur l'axe de Kamé (données régénérées, non refilmées : limite).
+
+**Chapitre 6, Owona.** La pose « un genou à terre » reprise du chapitre 4 gardait le bassin à 0,76 m et se lisait debout de face : la réplique « C'était toi » semblait dite debout. Owona tombe maintenant sur les deux genoux (jambes repliées, appui au sol), relève la tête, et son gros plan est pris à hauteur de son visage. Il bascule depuis les genoux (`bascule_g`), sans se relever ; le deuxième plan de la chute est pris depuis la berge, face à la pente : le corps dévale vers l'objectif, entre dans l'eau, et une gerbe jaillit. La gerbe est un nouvel objet de prise, `{"type": "gerbe"}` (`game/story/performance_splash.gd`), qui réutilise les particules « eclaboussure » du combat : aucune ressource nouvelle.
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch5-ch6-tour3.jpg` ; clips `build/qa-campagne/ch6-tour3/` (repêché 1 050 images, noyé 991, serment 1 291), scènes finies, aucune erreur ; 253 tests verts (`ch6,ch5,card,story,cast,performance,lacs`) ; robots 3D `chapitre6_region` et `chapitre5_region` réussis, robots 2D `chapitre6` (454 s, 55 sauvegardes) et `chapitre5_justice` (455 s, 55 sauvegardes) réussis ; données, traductions et tailles valides.
+
+Limites : la gerbe n'a pas de cercles sur l'eau ni de son propre ; Owona dévale la pente sans vraie roulade (glissé à plat dos) ; non repris dans ce tour : pagaie en travers, Sika et Ndèye posées sur l'eau à l'ouverture, sauvetage sans contact, peau de Ndèye, ciel brûlé, collier, étreinte.
+

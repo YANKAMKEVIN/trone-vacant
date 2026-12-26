@@ -61,3 +61,16 @@ func test_the_dream_closes_on_the_night() -> void:
 	assert_true(card.is_showing())
 	assert_eq(card.line.text, "")
 	assert_almost_eq(card.modulate.a, 1.0, 0.001)
+
+func test_the_night_card_keeps_its_black_until_the_dream() -> void:
+	var card := StoryCard.new()
+	add_child_autofree(card)
+	await card.play("Cette nuit-là", 0.1, true)
+	assert_true(card.is_showing(), "le noir tient")
+	assert_almost_eq(card.modulate.a, 1.0, 0.001)
+	assert_almost_eq(card.line.modulate.a, 0.0, 0.001, "seul le texte s'est effacé")
+	await card.release()
+	assert_false(card.is_showing())
+	await card.play("Sept ans plus tard.", 0.1)
+	assert_false(card.is_showing(), "un carton ordinaire se lève toujours")
+	assert_almost_eq(card.line.modulate.a, 1.0, 0.001)

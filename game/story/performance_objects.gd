@@ -3,7 +3,7 @@ extends RefCounted
 
 const OWNERS := {"animal": "res://game/story/performance_animal.gd",
  "accessoire": "res://game/story/performance_prop.gd", "soin": "res://game/story/performance_heal.gd",
- "marque": "res://game/story/performance_mark.gd"}
+ "marque": "res://game/story/performance_mark.gd", "gerbe": "res://game/story/performance_splash.gd"}
 
 static func update(take: ScenePerformance, at: float) -> void:
  for key: String in take.spec.get("objets", {}):

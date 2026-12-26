@@ -89,6 +89,8 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitre 9, premier tour (26/12)** : Modou a un corps à l'embuscade et sur la tour (il saute dans le fleuve), le sacrifice de Pa Eboa se joue sur la berge devant une pirogue à flot, le festin d'Itôndo cadre Étondè, le villageois et Sahko. Détail et limites dans `docs/tech/qa-campagne-3d.md`.
 
+**Chapitres 5 et 6, troisième tour (26/12)** : le carton de nuit du serment tient son noir jusqu'au rêve ; Owona dit « C'était toi » sur les deux genoux, bascule depuis les genoux et l'eau jaillit (objet de prise `gerbe`). Restent ouverts au chapitre 6 : pagaie, personnages posés sur l'eau, sauvetage sans contact.
+
 Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
