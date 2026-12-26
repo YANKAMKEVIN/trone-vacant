@@ -36,6 +36,17 @@ class MasqueRepeintTest(unittest.TestCase):
         assert bas[:, 0].mean() < 0.05 and bas[:, 1].mean() < 0.05, "le tissu n'est ni peau ni cheveux"
 
 
+    def test_plancher_de_chroma_sort_la_coiffe_grise_du_masque(self) -> None:
+        w, h = TAILLE
+        a = np.zeros((h, w, 3), np.uint8)
+        a[:] = (88, 62, 52)                       # peau sombre, peu saturée
+        a[: int(0.3 * h), :] = (140, 136, 132)    # coiffe blanche dans l'ombre : gris moyen
+        sans = np.asarray(masque(Image.fromarray(a)), np.float64) / 255.0
+        avec = np.asarray(masque(Image.fromarray(a), (6.5, 9.5)), np.float64) / 255.0
+        assert sans[int(0.1 * h), :, 0].mean() > 0.2, "sans plancher, le tissu gris passait pour de la peau"
+        assert avec[int(0.1 * h), :, 0].mean() < 0.02, "avec plancher, la coiffe n'est plus teintée"
+        assert avec[int(0.5 * h), :, 0].mean() > 0.95, "le visage reste de la peau"
+
     def test_barbe_sombre_basse_pas_cheveux(self) -> None:
         w, h = TAILLE
         a = np.asarray(texture()).copy()

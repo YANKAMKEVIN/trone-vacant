@@ -9,7 +9,13 @@ milieu du visage (joues et nez, au centre de la carte UV), et la peau est ce qui
 (écart ΔE en Lab, fondu doux). Le canal des cheveux (vert) reste vide : la repeinture porte déjà
 les cheveux courts, foulards et barbes, que le relief du shader grisait d'un grain clair [D].
 
-Usage : masque_repeint.py assets/personnages/<id>/<id>_visage.jpg  → réécrit <id>_visage_peau.png
+Peau sombre et peu saturée sous une coiffe claire (Sœur Ahou et les sept personnages de son
+corps) : l'écart ΔE seul prenait le tissu gris ombré pour de la peau, et la correction de teinte
+tachait la coiffe blanche de rose. Deux nombres en option posent alors un plancher de chroma
+(nul en deçà du premier, plein au-delà du second) : le tissu, presque neutre, sort du masque [D].
+
+Usage : masque_repeint.py assets/personnages/<id>/<id>_visage.jpg [chroma_nul chroma_plein]
+        → réécrit <id>_visage_peau.png
 """
 from __future__ import annotations
 
@@ -46,7 +52,7 @@ def _relie_au_centre(peau: np.ndarray, w: int, h: int) -> np.ndarray:
     return np.asarray(relie.filter(ImageFilter.MaxFilter(5)), dtype=np.float64) / 255.0
 
 
-def masque(texture: Image.Image) -> Image.Image:
+def masque(texture: Image.Image, chroma: tuple[float, float] | None = None) -> Image.Image:
     small = texture.convert("RGB").resize(TAILLE, Image.LANCZOS)
     lab = srgb_vers_lab(np.asarray(small, dtype=np.float64))
     w, h = TAILLE
@@ -56,18 +62,22 @@ def masque(texture: Image.Image) -> Image.Image:
     ecart[..., 0] = np.where(ecart[..., 0] > 0, ecart[..., 0] * POIDS_CLAIR, ecart[..., 0])
     delta = np.linalg.norm(ecart, axis=-1)
     peau = np.clip((NUL - delta) / (NUL - PLEIN), 0.0, 1.0)
+    if chroma is not None:
+        sature = np.hypot(lab[..., 1], lab[..., 2])
+        peau *= np.clip((sature - chroma[0]) / max(chroma[1] - chroma[0], 1e-6), 0.0, 1.0)
     peau *= _relie_au_centre(peau, w, h)
     rgb = np.stack([peau, np.zeros_like(peau), np.zeros_like(peau)], -1)
     return Image.fromarray((rgb * 255).astype(np.uint8), "RGB")
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 4):
         print(__doc__)
         return 2
     tex = Path(sys.argv[1])
     out = tex.with_name(tex.stem + "_peau.png")
-    image = masque(Image.open(tex))
+    chroma = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) == 4 else None
+    image = masque(Image.open(tex), chroma)
     image.save(out, optimize=True)
     a = np.asarray(image, dtype=np.float64) / 255.0
     print(f"{out} : peau {a[..., 0].mean():.2f}, cheveux {a[..., 1].mean():.2f}")
