@@ -2,7 +2,7 @@ extends GutTest
 ## Après le duel de l'autel : Owona recule blessé, la main au flanc, et Mère Aya vient de la
 ## porte par la cour avant de parler. Les gestes n'offrent ni bonus ni combat.
 const BRANCHES := {
-	"montree": {"avant": "autel_sika_se_montre", "retrait": "autel_retrait_montree", "combat": "owona_montree", "main": "Right"},
+	"montree": {"avant": "autel_sika_se_montre", "retrait": "autel_retrait_montree", "combat": "owona_montree", "main": "Left"},
 	"cachee": {"avant": "autel_owona_contourne", "retrait": "autel_retrait_cachee", "combat": "owona", "main": "Left"}}
 const GATE := Vector2(-41.6, -20)
 var previous_flags: Dictionary
@@ -144,6 +144,35 @@ func test_owona_steps_back_bent_with_a_hand_on_his_flank_and_stays_so() -> void:
 		assert_true((take.actors.owona.model as Node).has_meta("garde_pose"))
 		assert_gt(tall - float(pose.last_points.Head.y), .06, name_ + " : pas de retour immédiat au neutre")
 		place.free()
+
+func test_his_men_gather_behind_him_and_each_line_keeps_an_authored_frame() -> void:
+	for name_: String in BRANCHES:
+		var branch: Dictionary = BRANCHES[name_]
+		var place := await _place()
+		_before_duel(place, branch)
+		await wait_process_frames(3)
+		var take := _take(place, str(branch.retrait))
+		var owona := _body(place, "owona")
+		var men: Array[Node3D] = [_body(place, "chercheur_a"), _body(place, "chercheur_b")]
+		var from: Array[Vector2] = [_flat(men[0]), _flat(men[1])]
+		take._apply(float(take.spec.duree))
+		await wait_process_frames(4)
+		var sika := _flat(place.player)
+		for i in 2:
+			assert_true(men[i].visible, name_ + " : soldat à l'image")
+			assert_gt(_flat(men[i]).distance_to(from[i]), 2.0, name_ + " : il vient jusqu'à son chef")
+			assert_between(_flat(men[i]).distance_to(_flat(owona)), .9, 3.2, name_ + " : regroupé près d'Owona")
+			assert_gt(_flat(men[i]).distance_to(sika), _flat(owona).distance_to(sika), name_ + " : derrière lui, pas devant")
+			assert_true(_decor(place, men[i].global_position).is_empty(), name_ + " : soldat hors du décor")
+		assert_gt(_flat(men[0]).distance_to(_flat(men[1])), .8, name_ + " : pas l'un dans l'autre")
+		for key: String in ["retrait", "aya", "aveu"]:
+			var mark := take.get_node_or_null("Reperes/" + key)
+			assert_not_null(mark, name_ + " : cadre " + key)
+			if mark != null: assert_true(mark.has_meta("camera_insert"), name_ + " : cadre écrit " + key)
+		place.free()
+	var text := FileAccess.get_file_as_string("res://data/recit/scenes/ch3_06_autel.json")
+	for key: String in ["retrait", "aya", "aveu"]:
+		assert_eq(text.count('"objet": "%s"' % key), 1, "réplique d'après-duel cadrée : " + key)
 
 func test_aya_walks_in_from_the_gate_and_stops_at_a_speaking_distance() -> void:
 	for name_: String in BRANCHES:

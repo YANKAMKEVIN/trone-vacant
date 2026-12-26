@@ -154,6 +154,7 @@ func test_each_fine_stroke_sits_on_its_own_dark_groove_for_daylight() -> void:
   assert_gt((_luminance(tint) + .05) / (_luminance(shade) + .05), 4.5, "contraste du trait sur son sillon")
   assert_between(shade.a, .4, .7, "le sillon assombrit sans masquer la pierre")
   assert_lt(groove.position.z, 0.0, "le sillon est sous le trait")
+  assert_between(Vector2(groove.position.x, groove.position.y).length(), .003, .012, "sillon décalé d'un côté : le trait se lit en creux")
   assert_lt(groove.material_override.render_priority, stroke.material_override.render_priority)
   var wide := groove.mesh.get_aabb().size
   var fine := stroke.mesh.get_aabb().size

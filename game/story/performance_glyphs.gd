@@ -36,7 +36,8 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
     under.name = "Sillon"
     under.mesh = FxMeshes.ribbon(points, float(glyph.get("epaisseur", .012)) * float(groove.get("largeur", 2.6)), Vector3(0, 0, 4), false)
     under.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    under.position.z = -.003
+    var shift: Array = groove.get("decalage", [0, 0])  # ombre décalée : le trait se lit en creux
+    under.position = Vector3(float(shift[0]), float(shift[1]), -.003)
     var shade := ShaderMaterial.new()
     shade.shader = material.shader
     shade.set_shader_parameter("teinte", Color(Color(str(groove.get("couleur", "12262b"))), float(groove.get("opacite", .6))))

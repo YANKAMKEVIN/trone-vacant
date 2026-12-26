@@ -138,15 +138,23 @@
     },
     {
       "dit": "owona",
-      "texte": "(Il recule, la main sur le flanc. Ses hommes se regroupent derrière lui.)"
+      "texte": "(Il recule, la main sur le flanc. Ses hommes se regroupent derrière lui.)",
+      "plan": "insert",
+      "objet": "retrait"
     },
     {
       "dit": "mere_aya",
-      "texte": "Vous voyez bien : des novices qui se défendent. Celle que vous cherchez n'est pas ici."
+      "texte": "Vous voyez bien : des novices qui se défendent. Celle que vous cherchez n'est pas ici.",
+      "plan": "insert",
+      "objet": "aya",
+      "interlocuteur": "owona"
     },
     {
       "dit": "owona",
-      "texte": "(Il regarde Sika longtemps.) … Je me suis trompé d'enfant. Pour cette fois."
+      "texte": "(Il regarde Sika longtemps.) … Je me suis trompé d'enfant. Pour cette fois.",
+      "plan": "insert",
+      "objet": "aveu",
+      "interlocuteur": "sika"
     },
     {
       "cinematique": false
