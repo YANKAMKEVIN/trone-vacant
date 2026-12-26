@@ -6,25 +6,7 @@ extends SceneTree
 ##         -- [--graphismes=haut] [--lignes=6] [scène…]
 ## (sans écran : xvfb-run -s "-screen 0 2340x1080x24" godot …)
 
-const WITNESSES: Array[Dictionary] = [
-	{"scene": "prologue_01", "lieu": "appartements_aube", "position": [0.0, 5.0],
-		"drapeaux": {"eclairage": "fete", "prologue.en_cours": true}},
-	# Kamé arrive de la scène 6 à (0, −3), près de Nalé (`prologue_06`, étape « lieu »).
-	{"scene": "prologue_07", "lieu": "appartements_aube", "position": [0.0, -3.0],
-		"drapeaux": {"eclairage": "nuit", "prologue.en_cours": true, "recit.prologue_04": true,
-			"recit.prologue_06": true}},
-	{"scene": "prologue_02", "lieu": "grande_cour", "position": [0.0, 9.0],
-		"drapeaux": {"eclairage": "fete", "prologue.en_cours": true}},
-	# S'arrête avant le combat : les deux répliques d'ouverture devant la porte du fleuve.
-	{"scene": "prologue_08", "lieu": "jardins_fleuve", "position": [0.0, 10.0], "lignes": 2,
-		"drapeaux": {"eclairage": "nuit", "prologue.en_cours": true}},
-	# La suite de la scène : le combat est déjà marqué gagné, les répliques s'enchaînent.
-	{"nom": "prologue_08_apres", "scene": "prologue_08", "lieu": "jardins_fleuve", "position": [0.0, 10.0],
-		"lignes": 7, "drapeaux": {"eclairage": "nuit", "prologue.en_cours": true,
-			"combat.soldats_porte": true}},
-	{"scene": "ch2_02_maitrise", "lieu": "cour_armes", "position": [0.0, 7.0],
-		"drapeaux": {"ch2.etape": "maitrise", "chapitre1.fini": true}},
-]
+const Witnesses := preload("res://tools/capture/dialogue_witnesses.gd")
 
 
 func _init() -> void:
@@ -45,40 +27,40 @@ func _run() -> void:
 			only.append(arg)
 	var graphics: Node = root.get_node("Graphics")
 	graphics.apply(tier)
-	for witness in WITNESSES:
-		if not only.is_empty() and not only.has(str(witness.get("nom", witness.scene))):
+	for witness: Dictionary in Witnesses.load_all():
+		if not only.is_empty() and not only.has(Witnesses.label_of(witness)):
 			continue
 		await _witness(witness, graphics, max_lines)
 	quit()
 
 
 func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
-	var state: RefCounted = load("res://core/state/game_state.gd").new()
-	state.place = witness.lieu
-	state.position = Vector3(witness.position[0], 0.0, witness.position[1])
-	state.flags = (witness.drapeaux as Dictionary).duplicate()
+	var state: RefCounted = Witnesses.state_for(witness)
 	load("res://core/party/hero_names.gd").set("flags", state.flags)
 	var place: Node = load("res://game/world/place.gd").create(state)
 	root.add_child(place)
 	graphics.apply_to_scene(place)
-	var opened := false
-	for i in 30:
-		await process_frame
-		if not opened and place.story.is_playing():
-			opened = await _opening(place.story, str(witness.get("nom", witness.scene)))
+	var label := Witnesses.label_of(witness)
+	await _arrival(place, label)
 	if not place.story.is_playing():
 		place.story.play(witness.scene)
-	var label := str(witness.get("nom", witness.scene))
+	if not place.story.is_playing() or place.story.runner.scene.id != str(witness.scene):
+		push_error("%s : la scène %s ne joue pas dans ce lieu" % [label, witness.scene])
+		place.queue_free()
+		await process_frame
+		return
 	var shown := 0
+	var skipped := int(witness.get("depuis", 0))
 	var limit := int(witness.get("lignes", max_lines))
 	while place.story.is_playing() and shown < limit:
-		if not await _settled(place.story):
+		var outcome: String = await Witnesses.settle(self, place.story)
+		if outcome != "replique":
+			if outcome != "fin":
+				push_error("%s : arrêt après %d répliques (%s)" % [label, shown, outcome])
 			break
 		shown += 1
-		var plan := str(place.story.staging.shot.get("plan", "epaule_exploration"))
-		var path := "res://build/captures/dialogue_%s_%d_%s.png" % [label, shown, plan]
-		root.get_viewport().get_texture().get_image().save_png(path)
-		print("Capture : ", path, " | titre du lieu a=%.2f" % place.story.title.modulate.a)
+		if shown > skipped:
+			await _shoot(place.story, label, shown)
 		if place.story.choices.visible:
 			place.story.choices.tap(0)
 			place.story.choices.tap(0)
@@ -86,6 +68,40 @@ func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
 			place.story.panel.tap()
 	place.queue_free()
 	await process_frame
+
+
+## Attend la scène d'arrivée du lieu (découverte du paysage, carton) ; photographie au passage le
+## nom du lieu quand il est seul (prologue).
+func _arrival(place: Node, label: String) -> void:
+	var opened := false
+	var waited := 0.0
+	var started := Time.get_ticks_msec()
+	RenderingServer.render_loop_enabled = false
+	while waited < 6.0 and Time.get_ticks_msec() - started < 60_000:
+		await process_frame
+		waited += root.get_process_delta_time()
+		var story: Node = place.story
+		if not story.is_playing():
+			continue
+		if story.panel.visible:
+			break
+		if not opened and load("res://core/story/dialogue_cut.gd").clears_title(story.runner.scene.id):
+			RenderingServer.render_loop_enabled = true
+			opened = await _opening(story, label)
+	RenderingServer.render_loop_enabled = true
+
+
+func _shoot(story: Node, label: String, shown: int) -> void:
+	for j in 4:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var shot: Dictionary = story.staging.shot
+	var plan := str(shot.get("plan", "epaule_exploration"))
+	var path := "res://build/captures/dialogue_%s_%d_%s.png" % [label, shown, plan]
+	root.get_viewport().get_texture().get_image().save_png(path)
+	var step: Dictionary = story.runner.current()
+	print("Capture : %s | dit=%s filme=%s | titre du lieu a=%.2f" % [path, step.get("dit", "(choix)"),
+		shot.get("qui", ""), story.title.modulate.a])
 
 
 ## L'image d'avant la première réplique, quand le nom du lieu y est seul.
@@ -96,26 +112,3 @@ func _opening(story: Node, label: String) -> bool:
 	root.get_viewport().get_texture().get_image().save_png(
 		"res://build/captures/dialogue_%s_0_ouverture.png" % label)
 	return true
-
-
-## Attend la réplique suivante, son texte entier et la caméra posée : une image prise en plein
-## glissé ne montre pas le plan annoncé. Faux si rien ne vient.
-func _settled(story: Node) -> bool:
-	for i in 600:
-		await process_frame
-		if not story.is_playing():
-			return false
-		var panel: Control = story.panel
-		if not panel.visible:
-			continue
-		if not story.choices.visible and not panel.is_waiting():
-			panel.tap()
-			continue
-		var staging: Node = story.staging
-		if float(staging.get("_glide")) > 0.0 or bool(staging.get("_leaving")):
-			continue
-		for j in 3:
-			await process_frame
-		await RenderingServer.frame_post_draw
-		return true
-	return false

@@ -91,7 +91,9 @@ concerné (il garde ses portraits).
 `tests/integration/test_dialogue_staging.gd` (le défi d'Alma : plan large, contrechamp coupé,
 visage cadré, regard, posture, animation « parler », retour à l'exploration, mouvements réduits,
 tête qui s'incline sur le squelette d'Alma). Les bots jouent toutes les scènes avec la mise en
-scène active. Captures : `tools/capture/capture_dialogue.gd` ; planche relue :
+scène active. Captures : `tools/capture/capture_dialogue.gd`, témoins (scène, lieu, place du héros,
+drapeaux) dans `data/capture/dialogues.json` ; une scène qui lance un combat s'arrête avant ou le
+marque gagné. Planche relue :
 `docs/tech/captures/mise_en_scene_dialogues.jpg` (contrechamp du défi d'Alma, gros plan et choix
 de la scène de Nalé).
 
