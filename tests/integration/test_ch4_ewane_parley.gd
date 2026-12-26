@@ -153,7 +153,7 @@ func test_sika_stands_arms_open_between_the_child_and_the_spear() -> void:
 	assert_between(sika.distance_to(soldier), 1.8, 3.6, "le soldat s'est avancé")
 	var points: Dictionary = take.hero.pose.last_points
 	assert_gt((points.LeftHand as Vector3).distance_to(points.RightHand), .8, "bras ouverts")
-	for key: String in ["devant", "protegee", "apres"]:
+	for key: String in ["devant", "protegee"]:
 		assert_true(take.get_node("Reperes/" + key).has_meta("camera_insert"), "cadre écrit " + key)
 	place.free()
 
@@ -173,6 +173,8 @@ func test_after_the_fight_both_soldiers_run_from_the_village() -> void:
 	for i in 2:
 		assert_gt(_flat(men[i]).distance_to(_flat(place.player)), from[i] + 4.0, "le soldat s'enfuit")
 	assert_lt((take.hero.pose.last_points.LeftHand as Vector3).distance_to(take.hero.pose.last_points.RightHand), .8, "elle a baissé les bras")
+	for key: String in ["ndeye", "apres"]:
+		assert_true(take.get_node("Reperes/" + key).has_meta("camera_insert"), "cadre écrit " + key)
 	place.free()
 
 func test_the_rampart_scene_keeps_its_lines_fragment_fight_and_unlock() -> void:
