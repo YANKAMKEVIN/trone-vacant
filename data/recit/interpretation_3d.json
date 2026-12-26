@@ -12894,6 +12894,1977 @@
           "champ": 48
         }
       ]
+    },
+    "chemin_ewane_parle": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 6.6,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "ferme",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "ferme",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ]
+      },
+      "acteurs": {
+        "ewane": [
+          {
+            "temps": 0,
+            "position": [
+              34.2,
+              49.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.4,
+            "position": [
+              34.2,
+              49.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 5.6,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "ferme",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "ferme",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ],
+        "soldat_ewane_a": [
+          {
+            "temps": 0,
+            "position": [
+              32.6,
+              50.6
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              32.6,
+              50.6
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.6,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.1,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "garde_a_vous",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "garde_a_vous",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ],
+        "soldat_ewane_b": [
+          {
+            "temps": 0,
+            "position": [
+              35.9,
+              51.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              35.9,
+              51.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 5.9,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "garde_a_vous",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "garde_a_vous",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "ewane": 1.75,
+        "soldat_ewane_a": 1.75,
+        "soldat_ewane_b": 1.75
+      },
+      "poses": {
+        "ferme": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "garde_a_vous": {
+          "Spine": [
+            -2,
+            0,
+            0
+          ]
+        }
+      },
+      "inserts": {
+        "ewane": {
+          "point": [
+            33.4,
+            1.45,
+            43.0
+          ],
+          "de": [
+            32.6,
+            1.5,
+            40.1
+          ],
+          "champ": 32
+        },
+        "face": {
+          "point": [
+            33.4,
+            1.15,
+            41.2
+          ],
+          "de": [
+            29.6,
+            1.35,
+            40.9
+          ],
+          "champ": 52
+        },
+        "casque": {
+          "point": [
+            33.4,
+            1.5,
+            43.0
+          ],
+          "de": [
+            32.8,
+            1.55,
+            40.7
+          ],
+          "champ": 26
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.6,
+          "de": [
+            32.2,
+            1.6,
+            36.6
+          ],
+          "a": [
+            32.3,
+            1.6,
+            36.8
+          ],
+          "regard": [
+            33.6,
+            1.2,
+            43.0
+          ],
+          "champ": 45
+        },
+        {
+          "duree": 3.0,
+          "de": [
+            29.6,
+            1.35,
+            40.9
+          ],
+          "regard": [
+            33.4,
+            1.15,
+            41.2
+          ],
+          "champ": 52
+        }
+      ]
+    },
+    "chemin_ewane_genou": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 7.2,
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "chemin_ewane_parle"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ]
+      },
+      "acteurs": {
+        "ewane": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou_leve",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou_leve",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ],
+        "soldat_ewane_a": [
+          {
+            "temps": 0,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "soldat_ewane_b": [
+          {
+            "temps": 0,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              33.2,
+              52.4
+            ],
+            "yaw": 21.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              33.2,
+              52.4
+            ],
+            "yaw": 21.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.0,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": 21.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.5,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": -27.6,
+            "pose": "bras_croises",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": -27.6,
+            "pose": "bras_croises",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ],
+        "villageois_b": [
+          {
+            "temps": 0,
+            "position": [
+              35.6,
+              53.2
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              35.6,
+              53.2
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": -0.0,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": 26.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": 26.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "ewane": true
+      },
+      "vitesses_marche": {
+        "villageois": 1.9,
+        "villageois_b": 1.9
+      },
+      "poses": {
+        "genou": {
+          "Spine": [
+            18,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "genou_leve": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "vaincu": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ]
+        },
+        "bras_croises": {
+          "Spine": [
+            -2,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "cle": {
+          "Spine": [
+            2,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts_heros": {
+        "sika": {
+          "Right": {
+            "acteur": "sika",
+            "os": "Spine2",
+            "decalage": [
+              0.0,
+              0.06,
+              0.14
+            ]
+          }
+        }
+      },
+      "inserts": {
+        "genou": {
+          "point": [
+            33.4,
+            0.8,
+            43.0
+          ],
+          "de": [
+            32.5,
+            1.1,
+            40.4
+          ],
+          "champ": 36
+        },
+        "cle": {
+          "point": [
+            33.4,
+            1.32,
+            39.4
+          ],
+          "de": [
+            32.7,
+            1.42,
+            41.1
+          ],
+          "champ": 27
+        },
+        "hommes": {
+          "point": [
+            33.4,
+            1.2,
+            47.3
+          ],
+          "de": [
+            32.7,
+            1.6,
+            40.0
+          ],
+          "champ": 42
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.2,
+          "de": [
+            32.5,
+            1.1,
+            40.4
+          ],
+          "regard": [
+            33.4,
+            0.8,
+            43.0
+          ],
+          "champ": 36
+        },
+        {
+          "duree": 4.0,
+          "de": [
+            29.2,
+            1.5,
+            40.2
+          ],
+          "regard": [
+            33.2,
+            1.0,
+            44.5
+          ],
+          "champ": 52
+        }
+      ]
+    },
+    "chemin_ewane_repart": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 6.4,
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "chemin_ewane_parle",
+        "chemin_ewane_genou"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "ferme",
+            "souffle": 0.2,
+            "regard": "ewane",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "ferme",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ]
+      },
+      "acteurs": {
+        "ewane": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou_leve",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": -176.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              34.0,
+              53.5
+            ],
+            "yaw": -176.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "soldat_ewane_a": [
+          {
+            "temps": 0,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.9,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": -174.1,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              32.6,
+              53.0
+            ],
+            "yaw": -174.1,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "soldat_ewane_b": [
+          {
+            "temps": 0,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": -170.5,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              35.9,
+              52.7
+            ],
+            "yaw": -170.5,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": -27.6,
+            "pose": "bras_croises",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": 26.6,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              30.6,
+              46.0
+            ],
+            "yaw": 26.6,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              30.6,
+              46.0
+            ],
+            "yaw": -43.0,
+            "pose": "bras_croises",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              30.6,
+              46.0
+            ],
+            "yaw": -43.0,
+            "pose": "bras_croises",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ],
+        "villageois_b": [
+          {
+            "temps": 0,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": 26.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": -63.4,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              37.8,
+              46.4
+            ],
+            "yaw": -63.4,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              37.8,
+              46.4
+            ],
+            "yaw": 52.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 6.4,
+            "position": [
+              37.8,
+              46.4
+            ],
+            "yaw": 52.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "ewane": true
+      },
+      "vitesses_marche": {
+        "ewane": 1.6,
+        "soldat_ewane_a": 1.6,
+        "soldat_ewane_b": 1.6,
+        "villageois": 1.4,
+        "villageois_b": 1.4
+      },
+      "poses": {
+        "genou_leve": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "vaincu": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ]
+        },
+        "bras_croises": {
+          "Spine": [
+            -2,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "ferme": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 6.4,
+          "de": [
+            32.0,
+            1.7,
+            36.4
+          ],
+          "regard": [
+            33.5,
+            1.1,
+            45.0
+          ],
+          "champ": 46
+        }
+      ]
+    },
+    "chemin_ewane_livre": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 7.0,
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "chemin_ewane_parle",
+        "chemin_ewane_genou"
+      ],
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.4,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": -64.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              35.3,
+              38.5
+            ],
+            "yaw": -64.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 2.1,
+            "position": [
+              35.3,
+              38.5
+            ],
+            "yaw": 157.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              35.3,
+              38.5
+            ],
+            "yaw": 157.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          }
+        ]
+      },
+      "acteurs": {
+        "ewane": [
+          {
+            "temps": 0,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou_leve",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "genou",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              33.4,
+              43.0
+            ],
+            "yaw": -176.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              34.1,
+              47.6
+            ],
+            "yaw": -176.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "soldat_ewane_a": [
+          {
+            "temps": 0,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              32.0,
+              44.8
+            ],
+            "yaw": 68.2,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              31.0,
+              44.4
+            ],
+            "yaw": 68.2,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              31.0,
+              44.4
+            ],
+            "yaw": -59.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              31.0,
+              44.4
+            ],
+            "yaw": -59.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "soldat_ewane_b": [
+          {
+            "temps": 0,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": 0,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              34.9,
+              45.0
+            ],
+            "yaw": -81.3,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              37.5,
+              44.6
+            ],
+            "yaw": -81.3,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              37.5,
+              44.6
+            ],
+            "yaw": 68.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              37.5,
+              44.6
+            ],
+            "yaw": 68.7,
+            "pose": "vaincu",
+            "souffle": 0.2
+          }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": -27.6,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              31.2,
+              47.2
+            ],
+            "yaw": -20.2,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              32.6,
+              43.4
+            ],
+            "yaw": -20.2,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              32.6,
+              43.4
+            ],
+            "yaw": -171.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              33.3,
+              48.0
+            ],
+            "yaw": -171.3,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "villageois_b": [
+          {
+            "temps": 0,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": 26.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              35.6,
+              47.5
+            ],
+            "yaw": 19.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              34.2,
+              43.5
+            ],
+            "yaw": 19.3,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ewane"
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              34.2,
+              43.5
+            ],
+            "yaw": -171.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              34.9,
+              48.1
+            ],
+            "yaw": -171.3,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "ewane": true
+      },
+      "vitesses_marche": {
+        "ewane": 1.9,
+        "villageois": 1.9,
+        "villageois_b": 1.9,
+        "soldat_ewane_a": 1.3,
+        "soldat_ewane_b": 1.3
+      },
+      "poses": {
+        "genou": {
+          "Spine": [
+            18,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            14,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "genou_leve": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            -6,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -14,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "vaincu": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 7.0,
+          "de": [
+            30.0,
+            1.6,
+            39.0
+          ],
+          "regard": [
+            33.8,
+            1.0,
+            44.5
+          ],
+          "champ": 50
+        }
+      ]
+    },
+    "kossa_rempart_devant": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 4.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.2,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance",
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "rempart",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": -115.7,
+            "pose": "rempart",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          }
+        ]
+      },
+      "acteurs": {
+        "soldat_lance": [
+          {
+            "temps": 0,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              96.6,
+              53.9
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 4.8,
+            "position": [
+              96.6,
+              53.9
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2,
+            "regard": "sika"
+          }
+        ]
+      },
+      "vitesses_marche": {
+        "soldat_lance": 1.8
+      },
+      "poses": {
+        "rempart": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            42
+          ],
+          "RightArm": [
+            0,
+            0,
+            -42
+          ],
+          "LeftForeArm": [
+            -6,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "lance_levee": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -70,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ]
+        }
+      },
+      "inserts": {
+        "devant": {
+          "point": [
+            95.3,
+            1.1,
+            53.3
+          ],
+          "de": [
+            93.5,
+            1.3,
+            57.1
+          ],
+          "champ": 45
+        },
+        "protegee": {
+          "point": [
+            94.0,
+            1.4,
+            52.65
+          ],
+          "de": [
+            95.2,
+            1.45,
+            53.6
+          ],
+          "champ": 26
+        },
+        "apres": {
+          "point": [
+            94.0,
+            1.25,
+            52.65
+          ],
+          "de": [
+            96.4,
+            1.5,
+            54.3
+          ],
+          "champ": 36
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.5,
+          "de": [
+            97.48,
+            1.6,
+            55.08
+          ],
+          "regard": [
+            94.0,
+            1.1,
+            52.65
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 2.3,
+          "de": [
+            93.5,
+            1.3,
+            57.1
+          ],
+          "regard": [
+            95.3,
+            1.1,
+            53.3
+          ],
+          "champ": 45
+        }
+      ]
     }
   },
   "distribution": {
@@ -13040,6 +15011,66 @@
         "orientation_deg": -60,
         "si": "ch3.etape=fouille",
         "pendant": "ch3_06_autel"
+      },
+      {
+        "id": "ewane_chemin",
+        "personnage": "ewane",
+        "corps": "capitaine_essomba",
+        "position": [
+          34.2,
+          49.0
+        ],
+        "orientation_deg": 0,
+        "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+        "pendant": "ch4_07_ewane"
+      },
+      {
+        "id": "soldat_ewane_a_chemin",
+        "personnage": "soldat_ewane_a",
+        "corps": "garde_essomba",
+        "position": [
+          32.6,
+          50.6
+        ],
+        "orientation_deg": 0,
+        "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+        "pendant": "ch4_07_ewane"
+      },
+      {
+        "id": "soldat_ewane_b_chemin",
+        "personnage": "soldat_ewane_b",
+        "corps": "garde_essomba",
+        "position": [
+          35.9,
+          51.0
+        ],
+        "orientation_deg": 0,
+        "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+        "pendant": "ch4_07_ewane"
+      },
+      {
+        "id": "villageois_chemin",
+        "personnage": "villageois",
+        "corps": "pecheur",
+        "position": [
+          33.2,
+          52.4
+        ],
+        "orientation_deg": 0,
+        "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+        "pendant": "ch4_07_ewane"
+      },
+      {
+        "id": "villageois_b_chemin",
+        "personnage": "villageois_b",
+        "corps": "paysan",
+        "position": [
+          35.6,
+          53.2
+        ],
+        "orientation_deg": 0,
+        "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+        "pendant": "ch4_07_ewane"
       }
     ]
   },

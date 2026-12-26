@@ -19,8 +19,14 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "kossa_rempart_devant"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle est devant l'enfant sans savoir comment.)"
+      "texte": "(Elle est devant l'enfant sans savoir comment.)",
+      "plan": "insert",
+      "objet": "devant"
     },
     {
       "evenement": "reve",
@@ -34,7 +40,9 @@
     },
     {
       "dit": "sika",
-      "texte": "(Quelqu'un l'a protégée, comme ça, un jour. Elle ne sait plus qui.)"
+      "texte": "(Quelqu'un l'a protégée, comme ça, un jour. Elle ne sait plus qui.)",
+      "plan": "insert",
+      "objet": "protegee"
     },
     {
       "cinematique": false
@@ -54,11 +62,15 @@
     },
     {
       "dit": "ndeye",
-      "texte": "Ils fuient vers le Chemin des pèlerins… vers le sanctuaire."
+      "texte": "Ils fuient vers le Chemin des pèlerins… vers le sanctuaire.",
+      "plan": "insert",
+      "objet": "devant"
     },
     {
       "dit": "sika",
-      "texte": "Ils reviendront. Il faut prévenir Mère Aya."
+      "texte": "Ils reviendront. Il faut prévenir Mère Aya.",
+      "plan": "insert",
+      "objet": "apres"
     },
     {
       "pose": {

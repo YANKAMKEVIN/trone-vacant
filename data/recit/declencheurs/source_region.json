@@ -60,7 +60,7 @@
     {"id": "aya_soir", "personnage": "mere_aya", "position": [-55, -30.8], "orientation_deg": -90, "si": "ch3.etape=mensonge", "corps": "mere_aya"},
     {"id": "aya_cour", "personnage": "mere_aya", "position": [-52, -20.6], "orientation_deg": 100, "si": "ch3.etape=exercice|ch3.etape=gorge|ch3.etape=calme|ch3.etape=chercheurs", "corps": "mere_aya"},
     {"id": "aya_bassin", "personnage": "mere_aya", "position": [-45, -85.6], "orientation_deg": 0, "si": "ch3.etape=bassin", "corps": "mere_aya"},
-    {"id": "aya_maitrise", "personnage": "mere_aya", "position": [-45, -85.6], "orientation_deg": 0, "si": "ch4.etape=maitrise", "corps": "mere_aya"},
+    {"id": "aya_maitrise", "personnage": "mere_aya", "position": [-45, -85.6], "orientation_deg": 180, "si": "ch4.etape=maitrise", "corps": "mere_aya"},
     {"id": "ndeye_bassin", "personnage": "ndeye", "position": [-47.4, -80.6], "orientation_deg": 160, "si": "ch4.etape=maitrise"},
     {"id": "tano_bassin", "personnage": "tano", "position": [-42.8, -80.4], "orientation_deg": 200, "si": "ch4.etape=maitrise"},
     {"id": "messager_bassin", "personnage": "messager", "position": [-41, -82.6], "orientation_deg": 220, "si": "ch4.etape=maitrise", "corps": "messager"},
