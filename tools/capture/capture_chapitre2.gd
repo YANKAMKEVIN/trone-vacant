@@ -14,6 +14,7 @@ const SHOTS: Array[Dictionary] = [
 	{"id": "cretes_milieu_joueur", "lieu": "cretes", "moment": "jour", "kame": [-1.0, 6.0], "regard_deg": -6.0},
 	{"id": "cretes_sommet_joueur", "lieu": "cretes", "moment": "jour", "kame": [0.0, -24.0], "regard_deg": -6.0},
 	{"id": "cretes_cairn_joueur", "lieu": "cretes", "moment": "jour", "kame": [11.5, -6.2], "cap_deg": -60.0, "regard_deg": -6.0},
+	{"id": "cretes_stele", "lieu": "cretes", "moment": "jour", "vue": [0.6, 9.2, -28.8, 0.0, 9.0, -33.0]},
 	{"id": "forge_arrivee", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 4.0, 33.0, 0.0, 1.0, 10.0]},
 	{"id": "forge_fourneau", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 5.2, -15.0, 0.0, 2.6, -26.0],
 		"drapeaux": {"forge.allumee": false, "deblocage.feu": false}},
@@ -23,6 +24,12 @@ const SHOTS: Array[Dictionary] = [
 	{"id": "passe_arrivee", "lieu": "passe_basse", "moment": "matin", "vue": [0.0, 11.0, -33.0, 0.0, 6.0, -12.0]},
 	{"id": "passe_camp", "lieu": "passe_basse", "moment": "matin", "vue": [3.0, 8.4, -1.5, -7.0, 6.0, -10.0]},
 	{"id": "passe_arene", "lieu": "passe_basse", "moment": "matin", "vue": [3.0, 5.0, 13.0, -3.0, 2.0, 26.0]},
+	{"id": "passe_haut", "lieu": "passe_basse", "moment": "matin", "vue": [1.0, 12.0, -31.0, -1.0, 6.5, -12.0]},
+	{"id": "passe_stele", "lieu": "passe_basse", "moment": "matin", "vue": [1.0, 9.7, -25.4, 3.1, 9.0, -28.6]},
+	{"id": "passe_arrivee_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [0.0, -28.0], "cap_deg": 180.0, "regard_deg": -6.0},
+	{"id": "passe_camp_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [1.5, -8.0], "cap_deg": 75.0, "regard_deg": -6.0},
+	{"id": "passe_descente_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [3.0, 10.0], "cap_deg": 180.0, "regard_deg": -6.0},
+	{"id": "passe_arene_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [1.5, 21.0], "cap_deg": 180.0, "regard_deg": -6.0},
 ]
 
 

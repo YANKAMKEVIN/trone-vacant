@@ -20,6 +20,7 @@ extends RefCounted
 ## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ; `accord` (0 à 1) : la couleur suit
 ##   le brouillard du moment, éclairci d'autant ([method tune]) ; `pres` [début, plein] (m) : rien devant le héros ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
+## - `falaises` : hautes parois modelées d'une gorge ([CliffWall]) ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
 const MIST_SHADER: Shader = preload("res://game/world/mist_bank.gdshader")
@@ -46,6 +47,7 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 	if spec.has("arbres"):
 		_trees(spec.arbres, node)
 	PineGrove.build(spec.get("pins", []), layout, node)
+	CliffWall.build(spec.get("falaises", []), surfaces, node)
 	if spec.has("pieux"):
 		node.add_child(_stakes(spec.pieux))
 	if spec.has("brumes"):
@@ -59,6 +61,7 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 
 ## Accorde les bancs de brume bâtis sous [param place] au brouillard du moment ([param haze]).
 static func tune(layout: RoomLayout, place: Node, haze: Color) -> void:
+	CliffWall.tune(place, haze)
 	var spec: Dictionary = (layout.data.get("dehors", {}) as Dictionary).get("brumes", {})
 	var mist := place.get_node_or_null("Salle/Dehors/Brumes") as MultiMeshInstance3D
 	if spec.has("accord") and mist != null:

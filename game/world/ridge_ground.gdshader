@@ -72,7 +72,8 @@ void fragment() {
 		NORMAL = normalize((VIEW_MATRIX * vec4(pli, 0.0)).xyz);
 	}
 	float noye = 1.0 - smoothstep(brume_y.x, brume_y.y, lieu.y + 1.4 * sin(lieu.x * 0.21) * sin(lieu.z * 0.17 + 1.0));
-	ALBEDO = couleur * (1.0 - noye);
+	// Teinte des sommets (parois modelées, [CliffWall]) : fentes sombres, coulées de mousse ; blanche ailleurs.
+	ALBEDO = couleur * COLOR.rgb * (1.0 - noye);
 	EMISSION = brume.rgb * noye;
 	ROUGHNESS = 0.96;
 	SPECULAR = 0.12 * (1.0 - noye);

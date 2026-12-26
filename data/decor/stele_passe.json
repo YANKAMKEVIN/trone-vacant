@@ -1,0 +1,30 @@
+{
+  "_doc": "Stèle gravée de l'arrivée à la Passe basse (CH2_PASSE_MATIN), modelée dans le moteur ([RuneStele], champs : stele_sommet.json) ; `gravure` : signes creusés en V. Valeurs [D].",
+  "genre": "stele",
+  "hauteur": 2.3,
+  "variantes": 1,
+  "taille": [0.86, 2.3, 0.46],
+  "retrait": 0.24,
+  "trait": [0.075, 0.02],
+  "signes": [
+    ["trait", 0.5, 0.2, 0.0],
+    ["chevron", 0.68, 0.2, 0.09],
+    ["carre", 0.98, 0.16, 0.13],
+    ["trait", 1.22, 0.2, 0.0],
+    ["chevron", 1.38, 0.17, 0.08],
+    ["losange", 1.76, 0.2, 0.2],
+    ["losange", 1.76, 0.09, 0.09]
+  ],
+  "matieres": {
+    "roche": {
+      "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
+      "tile_m": 1.5,
+      "relief": 1.0,
+      "tint": "c4beb2"
+    },
+    "creux": "6a6f6c",
+    "lueur": "1fa89b",
+    "energie": 0.35
+  },
+  "gravure": true
+}

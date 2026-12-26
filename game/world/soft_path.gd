@@ -11,7 +11,7 @@ static func material(surface: Dictionary) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = SHADER
 	paint.set_shader_parameter("image", load(str(surface.albedo)))
-	paint.set_shader_parameter("teinte", Color(str(surface.get("tint", "ffffff"))))
+	paint.set_shader_parameter("teinte", Color(str(surface.get("tint", "ffffff"))) * float(surface.get("clarte", 1.0)))
 	paint.set_shader_parameter("echelle", 1.0 / maxf(float(surface.get("tile_m", 2.0)), 0.01))
 	paint.set_shader_parameter("rugosite", float(surface.get("roughness", 0.95)))
 	# Avant les brumes et les halos : le chemin n'est jamais dessiné par-dessus une nappe.

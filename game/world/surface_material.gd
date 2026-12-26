@@ -3,6 +3,7 @@ extends RefCounted
 ## Matériaux peints de l'architecture d'une salle (sol, pierre, tapis), lus dans la section
 ## « surfaces » d'un lieu. La texture est projetée en coordonnées du monde (triplanaire) : la
 ## même taille de dalle ou de brique sur toutes les faces, sans dépendre des UV des volumes.
+## `clarte` éclaircit une peinture trop sombre au-delà de sa teinte (1 : telle que peinte).
 
 ## Taille d'une tuile de texture en mètres si le lieu ne la donne pas [D].
 const DEFAULT_TILE_M: float = 2.0
@@ -23,6 +24,8 @@ static func build(spec: Dictionary, fallback_hex: String, metallic: float = 0.0,
 	if texture == null:
 		return material
 	material.albedo_color = Color(str(spec.get("tint", "ffffff")))
+	if spec.has("clarte"):
+		material.albedo_color = Color(material.albedo_color * float(spec.clarte), 1.0)
 	material.albedo_texture = texture
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	material.uv1_triplanar = true
@@ -31,8 +34,23 @@ static func build(spec: Dictionary, fallback_hex: String, metallic: float = 0.0,
 	material.uv1_scale = scale_for(spec, texture.get_size())
 	var offset: Array = spec.get("offset", [0.0, 0.0, 0.0])
 	material.uv1_offset = Vector3(offset[0], offset[1], offset[2])
+	if spec.has("plages"):
+		_add_stains(material, spec.plages)
 	_add_relief(material, str(spec.albedo), float(spec.get("relief", 1.0)))
 	return material
+
+
+## Grandes plages usées par-dessus la peinture (`plages` : {albedo, tile_m}) : une seconde texture,
+## très large, module la première ; le motif d'un grand sol ne se compte plus. Absente par défaut.
+static func _add_stains(material: StandardMaterial3D, stains: Dictionary) -> void:
+	material.detail_enabled = true
+	material.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MUL
+	material.detail_albedo = _texture(str(stains.albedo))
+	material.detail_uv_layer = BaseMaterial3D.DETAIL_UV_2
+	material.uv2_triplanar = true
+	material.uv2_world_triplanar = true
+	material.uv2_scale = Vector3.ONE / maxf(float(stains.get("tile_m", 14.0)), 0.01)
+	material.uv2_offset = Vector3(0.37, 0.0, 0.61)
 
 
 ## Matière en relief : la carte de relief `<texture>_normal.jpg` et la rugosité
