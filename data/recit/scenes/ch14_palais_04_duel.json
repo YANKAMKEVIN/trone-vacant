@@ -144,14 +144,17 @@
     {
       "dit": "essomba",
       "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui.",
-      "plan": "rapproche",
+      "plan": "insert",
       "interlocuteur": "kame",
       "humeur": "tristesse",
-      "geste": ""
+      "geste": "",
+      "objet": "essomba_sol"
     },
     {
       "dit": "kame",
-      "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su."
+      "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su.",
+      "plan": "insert",
+      "objet": "kame_genou"
     },
     {
       "evenement": "jeu_scene",
@@ -160,8 +163,9 @@
     {
       "dit": "essomba",
       "texte": "(Il ne répond pas. Akissi lui ferme les yeux.)",
-      "plan": "rapproche",
-      "interlocuteur": "kame"
+      "plan": "insert",
+      "interlocuteur": "kame",
+      "objet": "veille"
     },
     {
       "pose": {

@@ -11,36 +11,48 @@
       "fin": "exil"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "exil_trone"
+    },
+    {
       "dit": "akissi",
       "texte": "(Dans la salle vide, à la lueur des braseros.) Ils sont partis par la porte du fleuve. Ensemble.",
-      "plan": "rapproche",
+      "plan": "insert",
       "interlocuteur": "essomba",
       "humeur": "solennel",
-      "geste": ""
+      "geste": "",
+      "objet": "akissi"
     },
     {
       "dit": "essomba",
       "texte": "(Assis sur le trône, la lettre dans la main.) Il m'écrivait, Akissi. Pendant tout ce temps.",
-      "plan": "rapproche",
+      "plan": "insert",
       "interlocuteur": "akissi",
       "humeur": "tristesse",
-      "geste": ""
+      "geste": "",
+      "objet": "essomba_assis"
     },
     {
       "dit": "akissi",
       "texte": "Tu lui répondras ?",
-      "plan": "rapproche",
+      "plan": "insert",
       "interlocuteur": "essomba",
       "humeur": "solennel",
-      "geste": ""
+      "geste": "",
+      "objet": "akissi"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "exil_colonne"
     },
     {
       "dit": "essomba",
       "texte": "(Il regarde la colonne où un enfant s'était caché, une nuit.) À qui ?",
-      "plan": "rapproche",
+      "plan": "insert",
       "interlocuteur": "akissi",
       "humeur": "tristesse",
-      "geste": ""
+      "geste": "",
+      "objet": "salle"
     },
     {
       "evenement": "carton",

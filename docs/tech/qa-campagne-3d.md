@@ -1592,3 +1592,14 @@ Relecture de l'équipe artistique : refusé, 11/20, cinq bloquants. Repris au ba
 
 Preuves : `ch11-cle-v2.mp4`, `ch11-kouassi-v2.mp4`, `ch11-nuit-v2.mp4`, planche `relecture-ch11-v2.jpg`. Test ajouté dans `test_ch11_staging.gd`. Limites : doigts non refermés (pas d'animation de doigts), peaux, ciel, feu de jour, bornes lisses et les autres points « sans bloquer » ne sont pas repris ; l'eau est un peu moins miroitante partout où ce matériau sert.
 
+## Chapitre 14, le palais et les trois fins, premier tour (26/12)
+
+Film continu `build/qa-campagne/film-ch14p-e6f17b51/` (de la cour à la fin du prix fort, 42 répliques, 1378 s, 0 erreur), puis banc scène par scène (antichambre, duel, exil, couronnement : 0 erreur de script). Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-palais.jpg`.
+
+| Défaut | Correction | Preuve |
+|---|---|---|
+| Antichambre : Ebongué et Ngono sans corps (volumes gris), le meurtre raconté par le seul texte | corps empruntés (`modeles.json`, ressources existantes), sept prises `antichambre_entree`, `_poignard`, `_ngono`, `_fils`, `_coup`, `_akissi`, `_range`, treize répliques cadrées | banc `anti`, test |
+| Mort d'Essomba : répliques sur un gros plan du torse vu du dessus | cadres `essomba_sol`, `kame_genou`, `veille` ajoutés aux prises existantes | banc `duel` |
+| Fins : Essomba debout devant le trône à l'exil ; au couronnement, le griot sur le dos de Kamé et aucune main prise | `exil_trone`, `exil_colonne` (clé `hauteurs`, assis sur le siège, lettre en main, plan large final) ; `couronnement_fete`, `couronnement_mains` | bancs `exil`, `couronnement` |
+
+Limites : les chutes restent une pose à genoux repliée ; pas de couronne ni de Mariam portée ; lettre peu lisible ; corps d'Ebongué et de Ngono provisoires (Sékou et Ahou reteints) ; Akissi et les corps quittent la pièce à la fin de la scène sans transition ; la fin du prix fort n'a pas été retouchée (cadres existants jugés lisibles) ; brèche et Kouassi à la porte vus au film du siège, non retouchés. Vérifié au banc, pas encore en film continu.

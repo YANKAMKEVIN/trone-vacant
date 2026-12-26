@@ -40,30 +40,30 @@
       "id": "essomba_antichambre",
       "personnage": "essomba",
       "position": [
-        0.0,
-        -5.2
+        0.2,
+        -3.0
       ],
-      "orientation_deg": 0,
+      "orientation_deg": 131.4,
       "si": "ch14.palais=antichambre"
     },
     {
       "id": "ebongue_antichambre",
       "personnage": "ebongue",
       "position": [
-        -1.6,
-        -2.6
+        -1.5,
+        -1.5
       ],
-      "orientation_deg": 60,
+      "orientation_deg": -48.6,
       "si": "ch14.palais=antichambre"
     },
     {
       "id": "ngono_antichambre",
       "personnage": "ngono",
       "position": [
-        1.4,
-        -3.4
+        1.7,
+        -3.2
       ],
-      "orientation_deg": -40,
+      "orientation_deg": 97.6,
       "si": "ch14.palais=antichambre"
     },
     {
@@ -74,7 +74,7 @@
         5.4
       ],
       "orientation_deg": -90,
-      "si": "ch14.palais=antichambre | ch14.palais=porte"
+      "si": "ch14.palais=antichambre"
     }
   ]
 }

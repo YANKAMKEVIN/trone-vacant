@@ -1,0 +1,92 @@
+extends GutTest
+## Chapitre 14, le palais : l'antichambre est jouée par des corps (Ebongué et Ngono n'étaient que des
+## volumes gris), la mort d'Essomba se lit à hauteur de visage, et les fins ont leur dernier geste.
+
+const TAKES_PATH := "res://data/recit/interpretation_3d.json"
+const SCENES := "res://data/recit/scenes/%s.json"
+const ANTECHAMBER: Array[String] = ["antichambre_entree", "antichambre_poignard", "antichambre_ngono",
+	"antichambre_fils", "antichambre_coup", "antichambre_akissi", "antichambre_range"]
+const ENDINGS: Array[String] = ["exil_trone", "exil_colonne", "couronnement_fete", "couronnement_mains"]
+
+
+func _json(path: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary
+
+
+func _takes() -> Dictionary:
+	return _json(TAKES_PATH).scenes as Dictionary
+
+
+func test_ebongue_and_ngono_have_a_body() -> void:
+	var models := _json("res://data/personnages/modeles.json")
+	for who: String in ["ebongue", "ngono"]:
+		assert_true(models.has(who), who)
+		if not models.has(who):
+			continue
+		assert_true(ResourceLoader.exists(str(models[who].model)), who + " : modèle")
+		assert_true(ResourceLoader.exists(str(models[who].tenue)), who + " : tenue")
+
+
+func test_every_new_take_is_playable() -> void:
+	var takes := _takes()
+	for id: String in ANTECHAMBER + ENDINGS:
+		assert_true(takes.has(id), id)
+		if not takes.has(id):
+			continue
+		var take := takes[id] as Dictionary
+		assert_false((take.get("plans", []) as Array).is_empty(), id + " : une prise sans plan arrête le script")
+		for group: String in ["acteurs", "heros"]:
+			for who: String in (take.get(group, {}) as Dictionary):
+				for frame: Dictionary in take[group][who]:
+					var pose := str(frame.get("pose", ""))
+					assert_true(pose == "" or (take.get("poses", {}) as Dictionary).has(pose), "%s : pose %s" % [id, pose])
+
+
+func test_scene_lines_use_inserts_of_the_take_just_played() -> void:
+	var takes := _takes()
+	for scene_id: String in ["ch14_palais_02_antichambre", "ch14_palais_04_duel", "ch14_palais_06_exil",
+			"ch14_palais_06_couronnement"]:
+		var last := ""
+		var framed := 0
+		for step: Dictionary in _json(SCENES % scene_id).etapes:
+			if str(step.get("evenement", "")) == "jeu_scene":
+				last = str(step.id)
+			if str(step.get("plan", "")) != "insert" or scene_id == "ch14_palais_06_prix_fort":
+				continue
+			framed += 1
+			assert_true(takes.has(last), "%s : prise %s" % [scene_id, last])
+			if takes.has(last):
+				assert_true((takes[last].get("inserts", {}) as Dictionary).has(str(step.objet)),
+					"%s : cadre %s absent de %s" % [scene_id, step.objet, last])
+		assert_gt(framed, 1, scene_id)
+
+
+func test_antechamber_plays_the_stabbing_in_order() -> void:
+	var played: Array[String] = []
+	for step: Dictionary in _json(SCENES % "ch14_palais_02_antichambre").etapes:
+		if str(step.get("evenement", "")) == "jeu_scene":
+			played.append(str(step.id))
+	assert_eq(played, ANTECHAMBER)
+	var takes := _takes()
+	assert_eq(str(takes.antichambre_poignard.objets.poignard[0].arme), "couteau")
+	assert_eq(str((takes.antichambre_ngono.acteurs.ngono as Array).back().pose), "a_terre")
+	assert_eq(str((takes.antichambre_coup.acteurs.ebongue as Array).back().pose), "a_terre")
+
+
+func test_trigger_bodies_start_where_the_first_take_puts_them() -> void:
+	var first := _takes().antichambre_entree as Dictionary
+	for actor: Dictionary in _json("res://data/recit/declencheurs/antichambre_trone.json").acteurs:
+		var who := str(actor.personnage)
+		if who == "akissi":
+			assert_eq(str(actor.si), "ch14.palais=antichambre", "Akissi suit Essomba : elle ne revient pas à la porte")
+		var start: Array = first.acteurs[who][0].position
+		assert_almost_eq(float(actor.position[0]), float(start[0]), 0.01, who)
+		assert_almost_eq(float(actor.position[1]), float(start[1]), 0.01, who)
+
+
+func test_exile_king_sits_with_the_letter() -> void:
+	var take := _takes().exil_trone as Dictionary
+	assert_eq(str(take.acteurs.essomba[0].pose), "assis_trone")
+	assert_eq(str(take.objets.lettre_roi[0].type), "lettre")
+	assert_eq(str(take.objets.lettre_roi[0].acteur), "essomba")
+	assert_almost_eq(float(take.hauteurs.essomba), 1.0, 0.01, "le sol du lieu ignore l'estrade et le siège")

@@ -189,7 +189,8 @@ func _apply(at: float) -> void:
 		var actor: Dictionary = actors[who]
 		var body := actor.body as Node3D
 		var p: Array = sample.position
-		body.position = Vector3(p[0], place.layout.ground_y(p[0], p[1]), p[1])
+		# `hauteurs` : un siège, une estrade que le sol du lieu ne connaît pas.
+		body.position = Vector3(p[0], place.layout.ground_y(p[0], p[1]) + float(spec.get("hauteurs", {}).get(who, 0.0)), p[1])
 		body.rotation.y = deg_to_rad(float(sample.yaw))
 		(actor.pose as PerformancePose).angles = sample.pose
 		(actor.pose as PerformancePose).breath = float(sample.get("souffle", 0.0))

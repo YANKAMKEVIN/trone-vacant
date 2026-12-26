@@ -11,8 +11,14 @@
       "fin": "couronnement"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couronnement_fete"
+    },
+    {
       "dit": "griot",
-      "texte": "(Les tambours de la fête reprennent, pour la première fois depuis sept ans.) Ekondo a un roi, et la Source a sa gardienne."
+      "texte": "(Les tambours de la fête reprennent, pour la première fois depuis sept ans.) Ekondo a un roi, et la Source a sa gardienne.",
+      "plan": "insert",
+      "objet": "fete"
     },
     {
       "dit": "kame",
@@ -96,10 +102,16 @@
       "etiquette": "sans_sekou"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couronnement_mains"
+    },
+    {
       "dit": "sika",
       "texte": "(Au balcon, la main dans celle de son frère, comme au gué.) Le trône n'est plus vacant.",
       "humeur": "tendresse",
-      "geste": ""
+      "geste": "",
+      "plan": "insert",
+      "objet": "mains"
     },
     {
       "evenement": "carton",

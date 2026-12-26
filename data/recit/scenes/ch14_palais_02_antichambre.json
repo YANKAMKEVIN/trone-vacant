@@ -7,44 +7,88 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "antichambre_entree"
+    },
+    {
       "dit": "ebongue",
-      "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous."
+      "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous.",
+      "plan": "insert",
+      "objet": "ebongue"
     },
     {
       "dit": "essomba",
-      "texte": "Tu parles comme un homme qui a déjà choisi."
+      "texte": "Tu parles comme un homme qui a déjà choisi.",
+      "plan": "insert",
+      "objet": "essomba"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "antichambre_poignard"
     },
     {
       "dit": "ebongue",
-      "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+      "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne.",
+      "plan": "insert",
+      "objet": "poignard"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "antichambre_ngono"
     },
     {
       "dit": "ngono",
-      "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+      "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non.",
+      "plan": "insert",
+      "objet": "ngono"
     },
     {
       "dit": "kame",
-      "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+      "texte": "(À la porte, trop tard d'un pas.) Ngono !",
+      "plan": "insert",
+      "objet": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "antichambre_fils"
     },
     {
       "dit": "ngono",
-      "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+      "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné.",
+      "plan": "insert",
+      "objet": "ngono"
     },
     {
       "dit": "essomba",
-      "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+      "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné.",
+      "plan": "insert",
+      "objet": "essomba_genou"
     },
     {
       "dit": "ngono",
-      "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+      "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)",
+      "plan": "insert",
+      "objet": "ngono"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "antichambre_coup"
     },
     {
       "dit": "essomba",
-      "texte": "(Il se relève. Un seul coup, sans un mot : Ebongué tombe.)"
+      "texte": "(Il se relève. Un seul coup, sans un mot : Ebongué tombe.)",
+      "plan": "insert",
+      "objet": "coup"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "antichambre_akissi"
     },
     {
       "dit": "akissi",
-      "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit."
+      "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit.",
+      "plan": "insert",
+      "objet": "akissi"
     },
     {
       "aller": "sans_preuve",
@@ -52,18 +96,28 @@
     },
     {
       "dit": "akissi",
-      "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait."
+      "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait.",
+      "plan": "insert",
+      "objet": "akissi"
     },
     {
       "etiquette": "sans_preuve"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "antichambre_range"
+    },
+    {
       "dit": "akissi",
-      "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle."
+      "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle.",
+      "plan": "insert",
+      "objet": "range"
     },
     {
       "dit": "essomba",
-      "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici."
+      "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici.",
+      "plan": "insert",
+      "objet": "essomba_dos"
     },
     {
       "pose": {
