@@ -130,7 +130,8 @@
     {
       "dit": "nafi",
       "texte": "Les greniers sont rouverts. Les enfants mangent ce soir. Moi, je viens avec toi : il reste des greniers ailleurs.",
-      "humeur": "joie"
+      "humeur": "joie",
+      "interlocuteur": "kame"
     },
     {
       "evenement": "carton",

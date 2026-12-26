@@ -105,7 +105,7 @@
       "dit": "koffi",
       "texte": "Tu as respecté ta parole devant la Lance. Je m'en souviendrai.",
       "humeur": "neutre",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "kame"
     },
     {
       "dit": "nafi",
@@ -137,7 +137,7 @@
       "dit": "koffi",
       "texte": "Je vais devoir mentir à Essomba. Je n'aime pas mentir, prince. Ça se paie.",
       "humeur": "doute",
-      "interlocuteur": "assiatou"
+      "interlocuteur": "kame"
     },
     {
       "aller": "suite"
