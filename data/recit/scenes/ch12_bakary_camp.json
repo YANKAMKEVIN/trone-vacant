@@ -7,24 +7,42 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "camp_bakary"
+    },
+    {
       "dit": "bakary",
-      "texte": "(Seul, sans sa lance.) On dit au palais que Mariam s'est envolée. Je voulais voir de mes yeux ceux qui lui ont donné des ailes."
+      "texte": "(Seul, sans sa lance.) On dit au palais que Mariam s'est envolée. Je voulais voir de mes yeux ceux qui lui ont donné des ailes.",
+      "plan": "insert",
+      "objet": "bakary"
     },
     {
       "dit": "sika",
-      "texte": "Tu m'as laissée partir, dans la forêt. Tu as dit que tu te souviendrais de moi."
+      "texte": "Tu m'as laissée partir, dans la forêt. Tu as dit que tu te souviendrais de moi.",
+      "plan": "insert",
+      "objet": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "camp_collier"
     },
     {
       "dit": "bakary",
-      "texte": "(Il la regarde longtemps, puis le collier.) Je savais que je t'avais déjà vue. La petite fille du palais."
+      "texte": "(Il la regarde longtemps, puis le collier.) Je savais que je t'avais déjà vue. La petite fille du palais.",
+      "plan": "insert",
+      "objet": "bakary"
     },
     {
       "dit": "kame",
-      "texte": "Ta promesse tient toujours ?"
+      "texte": "Ta promesse tient toujours ?",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "bakary",
-      "texte": "Au siège, quand le moment viendra, mes hommes lèveront leurs boucliers vers le ciel. Ce jour-là, je choisis mon camp."
+      "texte": "Au siège, quand le moment viendra, mes hommes lèveront leurs boucliers vers le ciel. Ce jour-là, je choisis mon camp.",
+      "plan": "insert",
+      "objet": "bakary"
     },
     {
       "pose": {

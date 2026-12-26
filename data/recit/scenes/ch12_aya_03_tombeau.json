@@ -7,20 +7,36 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "tombeau_grave"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle grave lettre après lettre, dans la pierre du tombeau sans nom.) Fatou. Elle m'a portée hors du palais."
+      "texte": "(Elle grave lettre après lettre, dans la pierre du tombeau sans nom.) Fatou. Elle m'a portée hors du palais.",
+      "plan": "insert",
+      "objet": "pierre"
     },
     {
       "dit": "kame",
-      "texte": "Elle m'a dit de courir. Je n'ai jamais su son nom."
+      "texte": "Elle m'a dit de courir. Je n'ai jamais su son nom.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "Maintenant il est écrit."
+      "texte": "Maintenant il est écrit.",
+      "plan": "insert",
+      "objet": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "tombeau_eau"
     },
     {
       "dit": "sika",
-      "texte": "(Elle pose la main sur la pierre ; Kamé y verse l'eau de la vasque. L'eau s'allume sous leurs doigts.)"
+      "texte": "(Elle pose la main sur la pierre ; Kamé y verse l'eau de la vasque. L'eau s'allume sous leurs doigts.)",
+      "plan": "insert",
+      "objet": "pierre"
     },
     {
       "pose": {
@@ -39,7 +55,9 @@
     },
     {
       "dit": "mere_aya",
-      "texte": "Les Veilleuses descendront avec vous. Nous avons assez gardé le silence."
+      "texte": "Les Veilleuses descendront avec vous. Nous avons assez gardé le silence.",
+      "plan": "insert",
+      "objet": "aya"
     },
     {
       "cinematique": false

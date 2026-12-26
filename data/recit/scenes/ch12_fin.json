@@ -7,22 +7,36 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "fin_messager"
+    },
+    {
       "dit": "messager",
       "texte": "(Hors d'haleine.) Ekondo a fermé ses portes à l'aube. Le roi sait que vous êtes deux, et que vous êtes ensemble.",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "messager"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "fin_redresse"
     },
     {
       "dit": "messager",
       "texte": "Il rappelle toutes ses unités. Les garnisons des provinces marchent déjà vers la capitale.",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "messager"
     },
     {
       "dit": "sika",
-      "texte": "Alors il a peur."
+      "texte": "Alors il a peur.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "kame",
-      "texte": "Ou il est prêt. (Il regarde l'allée des bannières.) Nous aussi, il faudra l'être."
+      "texte": "Ou il est prêt. (Il regarde l'allée des bannières.) Nous aussi, il faudra l'être.",
+      "plan": "insert",
+      "objet": "allee"
     },
     {
       "pose": {

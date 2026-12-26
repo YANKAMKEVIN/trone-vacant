@@ -7,12 +7,20 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "patrouille_halte"
+    },
+    {
       "dit": "garde_lance",
-      "texte": "Halte. Les faubourgs sont fermés depuis la lune dernière. Ordre du capitaine Kouassi."
+      "texte": "Halte. Les faubourgs sont fermés depuis la lune dernière. Ordre du capitaine Kouassi.",
+      "plan": "insert",
+      "objet": "garde"
     },
     {
       "dit": "kame",
-      "texte": "Kouassi est blessé, et il n'est pas ici."
+      "texte": "Kouassi est blessé, et il n'est pas ici.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "cinematique": false

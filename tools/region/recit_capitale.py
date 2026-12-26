@@ -28,6 +28,7 @@ ACTORS = {
 }
 SIEGE, BREACH = "ch14.etape=plaine", "ch14.etape=breche"
 CROWD = {
+    "garde_patrouille": ("garde_lance", "garde_essomba", [-104.4, 79.6], 123, "ch12.etape=rallier", "ch12_awa_01_patrouille"),
     "modou": ("modou", "modou", [0, 69], 0, SIEGE), "lance_p0": ("soldat_lance", "garde_essomba", [-4, 66], 0, SIEGE), "lance_p1": ("soldat_lance", "lancier_casque", [4, 66], 0, SIEGE), "lance_p2": ("soldat_lance", "lancier_bouclier", [-8, 64.6], 0, SIEGE), "lance_p3": ("soldat_lance", "lancier_bouclier", [8, 64.6], 0, SIEGE),
     "lance_b0": ("soldat_lance", "lancier_bouclier", [-44, 34], 0, BREACH), "lance_b1": ("soldat_lance", "garde_essomba", [-38, 34], 0, BREACH), "kouassi_tour": ("kouassi", "kouassi", [92, -28], 0, "ch14.etape=porte"),
 }

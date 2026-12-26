@@ -34,6 +34,17 @@
       ],
       "orientation_deg": 180,
       "si": "ch12.mariam=cellule"
+    },
+    {
+      "id": "geolier_garde",
+      "personnage": "geolier",
+      "corps": "lancier_veteran",
+      "position": [
+        0.0,
+        3.6
+      ],
+      "orientation_deg": 180.0,
+      "pendant": "ch12_mariam_05_geoles"
     }
   ]
 }

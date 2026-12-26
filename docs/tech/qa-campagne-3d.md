@@ -1534,3 +1534,16 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch9.jpg` ; cli
 
 Limites : la pirogue ne glisse toujours pas ; le levier est une perche plantée, pas une pièce du treuil ; Modou court dans l'eau plus qu'il ne plonge ; la gerbe est petite dans le cadre ; le festin n'a pas changé.
 
+## Chapitre 12, premier tour (26/12)
+
+Film continu : `qa-film-next.py 12 chapitre12_region` depuis la sauvegarde du chapitre 11, commit `9ab2d7d6`, profil QA isolé, fenêtre minimisée, audio Dummy. 84 répliques, 1 282 s, terminé sans erreur ; sauvegarde de sortie `build/qa-campagne/film-ch12-9ab2d7d6/chapitre12_region-save.json`.
+
+Trois défauts retenus et corrigés :
+
+1. **Des locuteurs sans corps.** La novice, le geôlier, Bakary et le garde des faubourgs parlaient sur le visage de Kamé ; Tidiane et le messager étaient mal cadrés. Corps posés `pendant` la scène (`novice_portes`, `aya_tombeau`, `geolier_garde`, `bakary_camp`, `garde_patrouille`) et un cadre par locuteur dans neuf scènes.
+2. **Des gestes écrits non joués.** `portes_novice`/`portes_ecart` (elle s'écarte), `aya_face`/`aya_ciseau` (le ciseau tendu et reçu), `tombeau_grave`/`tombeau_eau` (Alma grave à genoux, Kamé verse, gerbe et lueur turquoise sur la pierre, compagnons tenus hors du cadre), `camp_relais`/`camp_carte`, `camp_bakary`/`camp_collier` (il vient seul, mains ouvertes, baisse la tête), `fin_messager`/`fin_redresse` (course, essoufflement, plan sur l'allée des bannières), `geoles_garde`, `geoles_mariam` (elle se redresse), `patrouille_halte`.
+3. **Des visages dans l'ombre.** Lueurs d'appoint dans la chambre d'Aya et dans les geôles (objet `lueur`).
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch12.jpg` ; neuf clips `build/qa-campagne/relecture-ch12/ch12-*.mp4`, tous finis sans erreur de script. `tests/unit/test_ch12_staging.gd` 4/4, `-f chapter12` 36/36, tailles, données et traductions vérifiées ; robots `chapitre12_region` (3D) et `chapitre12` (2D) réussis.
+
+Limites : le modèle de Mariam mesure 1,15 m et se lit comme une enfant (aucun âge inventé, à trancher par la direction artistique) ; Alma reste en partie à contre-jour dans la chambre ; ni ciseau, ni carte, ni vasque portée ; au banc, Awa n'est pas dans l'équipe et sa réplique des geôles tombe sur Kamé (elle a son corps dans le film continu) ; les scènes de peur, de seconde, d'attaques liées, des toits et des appartements n'ont pas été reprises. Validation fonctionnelle seulement, pas artistique.

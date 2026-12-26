@@ -35,5 +35,28 @@
       "si": "voyage.carte & !chapitre12.fini & !ch12.aya=chambre & !ch12.aya=tombeau"
     }
   ],
-  "acteurs": []
+  "acteurs": [
+    {
+      "id": "novice_portes",
+      "personnage": "novice",
+      "corps": "novice",
+      "position": [
+        0.7,
+        3.3
+      ],
+      "orientation_deg": -156.0,
+      "pendant": "ch12_aya_01_portes"
+    },
+    {
+      "id": "aya_tombeau",
+      "personnage": "mere_aya",
+      "corps": "mere_aya",
+      "position": [
+        1.7,
+        4.4
+      ],
+      "orientation_deg": 117.0,
+      "pendant": "ch12_aya_03_tombeau"
+    }
+  ]
 }

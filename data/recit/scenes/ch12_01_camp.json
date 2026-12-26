@@ -7,20 +7,32 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "camp_relais"
+    },
+    {
       "dit": "kame",
-      "texte": "Mon père chassait ici avant ma naissance. Tidiane dit que le toit tient encore."
+      "texte": "Mon père chassait ici avant ma naissance. Tidiane dit que le toit tient encore.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "tidiane",
-      "texte": "Le toit, oui. Les murs, on verra."
+      "texte": "Le toit, oui. Les murs, on verra.",
+      "plan": "insert",
+      "objet": "tidiane"
     },
     {
       "dit": "sika",
-      "texte": "Un camp à deux jours de la capitale. Si Essomba l'apprend, il viendra."
+      "texte": "Un camp à deux jours de la capitale. Si Essomba l'apprend, il viendra.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "kame",
-      "texte": "Qu'il vienne. Il trouvera des bannières."
+      "texte": "Qu'il vienne. Il trouvera des bannières.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "evenement": "son",
@@ -28,19 +40,31 @@
     },
     {
       "dit": "sika",
-      "texte": "Avant les bannières, il y a des gens. Mère Aya, d'abord. Je lui dois une conversation."
+      "texte": "Avant les bannières, il y a des gens. Mère Aya, d'abord. Je lui dois une conversation.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "kame",
-      "texte": "Et Awa. Elle a tout vu, cette nuit-là. Si elle vit encore, elle sait comment on entre en ville."
+      "texte": "Et Awa. Elle a tout vu, cette nuit-là. Si elle vit encore, elle sait comment on entre en ville.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "Et Mariam, que la Lance garde au palais. Sans elle, Bakary ne bougera pas."
+      "texte": "Et Mariam, que la Lance garde au palais. Sans elle, Bakary ne bougera pas.",
+      "plan": "insert",
+      "objet": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "camp_carte"
     },
     {
       "dit": "tidiane",
-      "texte": "(Il déroule une vieille carte du royaume sur la table du relais.) Alors choisissez par où commencer."
+      "texte": "(Il déroule une vieille carte du royaume sur la table du relais.) Alors choisissez par où commencer.",
+      "plan": "insert",
+      "objet": "tidiane"
     },
     {
       "pose": {

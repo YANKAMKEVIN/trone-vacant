@@ -7,34 +7,43 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "aya_face"
+    },
+    {
       "dit": "mere_aya",
       "texte": "Tu as grandi depuis hier.",
       "interlocuteur": "sika",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "aya"
     },
     {
       "dit": "sika",
       "texte": "Sept ans. Tu m'as laissée croire pendant sept ans que je n'avais personne.",
       "interlocuteur": "mere_aya",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "mere_aya",
       "texte": "Je t'ai laissée vivre. Une princesse de l'Aube au sanctuaire, c'était un sanctuaire brûlé.",
       "interlocuteur": "sika",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "aya"
     },
     {
       "dit": "sika",
       "texte": "Tu savais mon nom. Tu savais celui de Fatou. Tu savais qu'il vivait, lui.",
       "interlocuteur": "mere_aya",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "mere_aya",
       "texte": "Je savais. Je me suis tue trois fois : pour ton nom, pour ta mère, pour ton frère. Chaque silence t'a gardée un an de plus.",
       "interlocuteur": "sika",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "aya"
     },
     {
       "aller": "sans_coffre",
@@ -44,7 +53,8 @@
       "dit": "sika",
       "texte": "J'avais vu le couteau. J'ai préféré ne pas comprendre.",
       "interlocuteur": "mere_aya",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "etiquette": "sans_coffre"
@@ -53,25 +63,33 @@
       "dit": "sika",
       "texte": "(Un long moment.) Je suis venue te dire que je t'en veux.",
       "interlocuteur": "mere_aya",
-      "plan": "gros_plan"
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "mere_aya",
       "texte": "Je sais.",
       "interlocuteur": "sika",
-      "plan": "gros_plan"
+      "plan": "insert",
+      "objet": "aya"
     },
     {
       "dit": "sika",
       "texte": "Et que je te pardonne. Ça, je ne savais pas que je le dirais.",
       "interlocuteur": "mere_aya",
-      "plan": "gros_plan"
+      "plan": "insert",
+      "objet": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "aya_ciseau"
     },
     {
       "dit": "mere_aya",
       "texte": "(Elle lui tend un ciseau de graveur.) Alors va finir ce que je n'ai pas osé faire.",
       "interlocuteur": "sika",
-      "plan": "rapproche"
+      "plan": "insert",
+      "objet": "ciseau"
     },
     {
       "pose": {

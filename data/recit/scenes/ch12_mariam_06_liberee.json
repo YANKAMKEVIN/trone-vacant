@@ -7,24 +7,34 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "geoles_mariam"
+    },
+    {
       "dit": "mariam",
       "texte": "(Elle se redresse contre le mur.) Si c'est Essomba qui vous envoie, dites-lui que je n'ai toujours rien à dire.",
-      "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "mariam"
     },
     {
       "dit": "sika",
-      "texte": "C'est nous qui venons. Kamé et Alma."
+      "texte": "C'est nous qui venons. Kamé et Alma.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "mariam",
       "texte": "(Un long silence.) Les enfants de l'Aube. On m'a jetée ici pour avoir prononcé vos noms.",
-      "plan": "rapproche",
-      "interlocuteur": "kame"
+      "interlocuteur": "kame",
+      "plan": "insert",
+      "objet": "mariam"
     },
     {
       "dit": "kame",
-      "texte": "Alors sortez avec nous, et vous les direz tout haut."
+      "texte": "Alors sortez avec nous, et vous les direz tout haut.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "awa",

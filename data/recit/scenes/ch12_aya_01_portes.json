@@ -7,24 +7,42 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "portes_novice"
+    },
+    {
       "dit": "novice",
-      "texte": "Sika ? On disait que tu étais partie avec un chasseur."
+      "texte": "Sika ? On disait que tu étais partie avec un chasseur.",
+      "plan": "insert",
+      "objet": "novice"
     },
     {
       "dit": "sika",
-      "texte": "Je suis partie avec mon frère. Et je m'appelle Alma."
+      "texte": "Je suis partie avec mon frère. Et je m'appelle Alma.",
+      "plan": "insert",
+      "objet": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "portes_ecart"
     },
     {
       "dit": "novice",
-      "texte": "(Elle s'écarte.) Mère Aya est dans sa chambre. Elle t'attend depuis que la clé a brillé : on a vu la lumière jusqu'ici."
+      "texte": "(Elle s'écarte.) Mère Aya est dans sa chambre. Elle t'attend depuis que la clé a brillé : on a vu la lumière jusqu'ici.",
+      "plan": "insert",
+      "objet": "novice"
     },
     {
       "dit": "kame",
-      "texte": "Tu veux que je t'attende ici ?"
+      "texte": "Tu veux que je t'attende ici ?",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "sika",
-      "texte": "Viens. Mais tu ne dis rien. Ça, c'est à moi."
+      "texte": "Viens. Mais tu ne dis rien. Ça, c'est à moi.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "pose": {

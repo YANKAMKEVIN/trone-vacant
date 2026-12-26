@@ -7,16 +7,26 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "geoles_garde"
+    },
+    {
       "dit": "geolier",
-      "texte": "L'escalier des servantes. Je savais qu'un jour quelqu'un s'en souviendrait."
+      "texte": "L'escalier des servantes. Je savais qu'un jour quelqu'un s'en souviendrait.",
+      "plan": "insert",
+      "objet": "geolier"
     },
     {
       "dit": "kame",
-      "texte": "Ouvre la dernière cellule, et tu remonteras par le même."
+      "texte": "Ouvre la dernière cellule, et tu remonteras par le même.",
+      "plan": "insert",
+      "objet": "kame"
     },
     {
       "dit": "geolier",
-      "texte": "La dernière cellule, c'est l'ordre du roi. Le mien, c'est de la garder."
+      "texte": "La dernière cellule, c'est l'ordre du roi. Le mien, c'est de la garder.",
+      "plan": "insert",
+      "objet": "geolier"
     },
     {
       "cinematique": false
