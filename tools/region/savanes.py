@@ -336,7 +336,7 @@ def main():
                    "height": t, "collider": "cylinder", "collider_scale": .2, "tint": "c8b070"} for i, (x, z, t) in enumerate(trees)] + PROPS,
         "trouvailles": FINDS, "feux_recit": [{"id": "foyer", "si": "!ch5.etape | ch5.pas>=3", "position": [6.2, .35, 3.4], "color": "e8a04a", "energy": 2.2, "range": 8.0},
                                                  {"id": "grenier_brule", "si": "ch5.etape=grenier & !ch5.choix=justice", "position": [-33, 3.4, 14], "color": "ff7a2a", "energy": 5.0, "range": 16.0, "etincelles": True, "fumee": True}]
-                                                + [{"id": f"conseil_{k}", "si": "ch5.etape=serment | ch5.etape=nuit", "position": [x, 1.0, z], "color": "ffb066", "energy": 3.2, "range": 10.0} for k, (x, z) in enumerate(((-3.9, 5.6), (6.0, 6.9)))],
+                                                + [{"id": f"conseil_{k}", "si": "ch5.etape=serment | ch5.etape=nuit", "position": [x, 1.25, z], "color": "ffb066", "energy": 3.2, "range": 10.0, "support": {"model": "res://assets/decor/prologue/brasero_pied.glb", "height": 1.2}} for k, (x, z) in enumerate(((-5.2, 6.6), (8.0, 8.6)))],
         "batisses": huts, "blocs": blocs + volumes, "hangings": [], "zones": [], "torches": [],
         "passages": [
             {"id": "ravin_sud", "geste": "descendre", "a": [66.5, 24], "b": [71, 25]},

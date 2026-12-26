@@ -15,3 +15,15 @@ static func rest(body: Dictionary) -> void:
 static func owns_pose(body: Dictionary) -> bool:
 	var frame: Node3D = body.get("frame")
 	return is_instance_valid(frame) and frame.has_meta("garde_pose")
+
+
+## Joue le geste de parole [param gesture] de [param who]. Un seul clip sert tout le monde : chacun le
+## prend à sa propre phase et à son propre tempo, pour que deux voisins ne fassent pas le même geste
+## au même instant.
+static func speak(model: CharacterModel, gesture: String, who: String) -> void:
+	var clip := model.play(gesture)
+	if clip.is_empty() or model.player == null:
+		return
+	var seed_ := float(absi(hash(who)) % 1000) / 1000.0
+	model.player.play(clip, CharacterModel.BLEND, lerpf(0.82, 1.12, seed_))
+	model.player.seek(fmod(seed_ * 7.0, 1.0) * model.player.get_animation(clip).length, false)

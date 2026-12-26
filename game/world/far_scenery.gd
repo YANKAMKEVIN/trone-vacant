@@ -74,9 +74,16 @@ func shade(base: Color, distance: float) -> Color:
 
 
 func _ready() -> void:
-	var camera := get_viewport().get_camera_3d()
-	if camera != null:
-		camera.far = maxf(camera.far, CAMERA_FAR)
+	# Toute caméra du lieu voit le lointain dès sa première image : une caméra de dialogue créée à la
+	# portée de marche (80 m) montrait, le temps d'une image, un monde coupé net.
+	for camera: Camera3D in get_tree().root.find_children("*", "Camera3D", true, false):
+		_reach(camera)
+	get_tree().node_added.connect(_reach)
+
+
+func _reach(node: Node) -> void:
+	if node is Camera3D and get_viewport() == node.get_viewport():
+		(node as Camera3D).far = maxf((node as Camera3D).far, CAMERA_FAR)
 
 
 func _process(_delta: float) -> void:

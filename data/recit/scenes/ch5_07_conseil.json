@@ -110,7 +110,8 @@
     {
       "dit": "nafi",
       "texte": "Sept hommes qui avaient faim. Tu les donnes à celui qui nous affame.",
-      "humeur": "colere"
+      "humeur": "colere",
+      "interlocuteur": "kame"
     },
     {
       "aller": "suite"

@@ -5,7 +5,8 @@ extends Node3D
 ## le récit pose le drapeau (la Forge du sommet, rallumée par Ngando au chapitre 2).
 ##
 ## Entrée : `{"id", "si", "position": [x, y, z]` (y au-dessus du sol du tracé), `"color"`,
-## `"energy"`, `"range"`, `"etincelles"` (gerbe d'étincelles), `"fumee"` (colonne de fumée)`}`.
+## `"energy"`, `"range"`, `"etincelles"` (gerbe d'étincelles), `"fumee"` (colonne de fumée),
+## `"support"` (brasero qui porte la flamme, [method _add_stand])`}`.
 ## La lumière monte en [constant RISE] secondes ; flammes, étincelles et fumée en particules CPU,
 ## réduites aux niveaux de graphismes bas ([method _amount]).
 
@@ -83,6 +84,7 @@ func _build(entry: Dictionary, instant: bool) -> Node3D:
 		create_tween().tween_property(light, "light_energy", energy, RISE) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	light.add_child(FireFlicker.new())
+	_add_stand(root, entry, float(at[1]))
 	var flame := RoomLighting._flame(Vector3(0, 0.3, 0), color)
 	flame.amount = _amount(flame.amount)
 	root.add_child(flame)
@@ -94,6 +96,21 @@ func _build(entry: Dictionary, instant: bool) -> Node3D:
 		if shift.size() == 3: smoke.position = Vector3(shift[0], shift[1], shift[2])
 		root.add_child(smoke)
 	return root
+
+
+## Support du feu (`"support": {"model", "height"}`) : la flamme brûle dans un brasero au lieu de
+## flotter dans l'herbe. Il n'existe que le temps du feu et ne se dessine pas de loin [D].
+func _add_stand(root: Node3D, entry: Dictionary, lift: float) -> void:
+	var stand: Dictionary = entry.get("support", {})
+	if stand.is_empty():
+		return
+	var body := PropPlacer.place({"id": "Support", "model": stand.get("model", ""), "collider": "none",
+		"height": float(stand.get("height", 1.2)), "position": [0.0, -lift, 0.0]})
+	if body == null:
+		return
+	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		mesh.visibility_range_end = 70.0
+	root.add_child(body)
 
 
 ## Gerbe d'étincelles qui montent en tournoyant et s'éteignent haut au-dessus du feu.

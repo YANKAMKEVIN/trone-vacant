@@ -101,14 +101,28 @@ func _next() -> void:
 	if _shot >= (spec.plans as Array).size():
 		_shot = -1
 		_wake()  # touché avant le plan du réveil : la lumière revient quand même
-		place.camera_rig.camera.make_current()
+		# Le dernier plan tient jusqu'à ce que le dialogue coupe sur son premier cadre, une image plus
+		# tard : rendre aussitôt la main à la caméra de marche montrait une image d'un autre endroit.
+		var staging := place.story.staging
+		if staging != null:
+			staging.suspend_camera()
 		finished.emit()
+		_hand_over()
 		return
 	var shot: Dictionary = spec.plans[_shot]
 	if str(shot.get("evenement", "")) == "reveil":
 		_wake()
 	_frame(shot, 0.0)
 	camera.make_current()
+
+
+## Rend la caméra de marche si aucun cadre de dialogue n'a pris le relais (scène sans réplique filmée).
+func _hand_over() -> void:
+	for i in 3:
+		await get_tree().process_frame
+		if not is_inside_tree() or not camera.current:
+			return
+	place.camera_rig.camera.make_current()
 
 
 func _wake() -> void:
