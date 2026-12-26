@@ -173,3 +173,22 @@ les lieux), multipliée par l'exposition 1,75 ; `diffusion` à 0,02 leur rend le
 
 Appris : dans un lot [EkondoMesh], un volume sans couleur de sommet fondu avec un bloc arrondi sort noir
 (`painted` lui donne du blanc) ; une peinture sombre et contrastée (falaise) ne fait pas une bonne pierre taillée.
+
+## Gorge, stèles et talus (chapitres 1 et 2, troisième lot)
+
+Toutes ces options sont inactives par défaut ; valeurs [D].
+
+- **Parois d'une gorge** (`dehors.falaises`, [CliffWall]) : falaise modelée le long de `points`, hors du praticable et
+  sans collision. `envers` retourne la face, `hauteur`, `saillie`, `corniche`, `recul` et `graine` font la forme,
+  `ombre` et `mousse` la peinture des fentes. Elle partage la matière de l'arête et la brume du moment.
+- **Signes creusés** (`gravure`, m, dans la description d'une stèle) : entaille en V à la place du signe posé à plat.
+- **Dalles** : `clarte` éclaircit une image trop sombre ; elle multiplie en sRVB, donc 2,6 fait déjà environ huit fois
+  plus de lumière. `plages` {albedo, tile_m} : seconde image multipliée, plus large, qui casse la répétition.
+- **Talus sans herbe étirée** (`trace.arete.incline`) : l'herbe est aussi lue sur deux plans à 45°. Vers 35 à 50°, les
+  trois axes seuls l'allongent et la seconde lecture, vue de dessus, étire les cailloux. Deux lectures de plus.
+- **Crête plantée** (`dehors.touffes[].crete`, [CrestTufts]) : touffes là où le sol est bombé, jamais sur une voie.
+- **Pins lointains** (`dehors.pins[].voile`, 0 à 1) : part de la brume du moment, à la place du brouillard du moteur qui
+  en faisait des aplats roses. **Groupe lointain** : `teintes` {matière: couleur}, pour accorder un chaume seul.
+
+Appris : une couleur de brouillard presque neutre (`#1f2736`) vire au mauve sous l'exposition de nuit ; `#14293c` reste
+bleu-gris. Au niveau bas, `dense` masque les touffes de crête et les pins du rebord (budget de 250 000 triangles).

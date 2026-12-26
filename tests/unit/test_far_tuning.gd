@@ -2,7 +2,9 @@ extends GutTest
 ## Réglages du lointain et du ciel propres à un lieu (Crêtes, Sentier, Forêt des brumes) : ils ne touchent ni la
 ## région partagée ni les autres lieux.
 
-const TUNED: Array[String] = ["cretes", "foret_brumes", "sentier_brumes"]
+const TUNED: Array[String] = ["cretes", "foret_brumes", "passe_basse", "sentier_brumes"]
+## Lieux de plain-pied (sans arête) qui dominent aussi la mer de nuages en bancs.
+const FLAT_ABOVE_CLOUDS: Array[String] = ["cercle_rois", "ecole_monts"]
 const PINE := "res://data/decor/pin_monts.json"
 
 
@@ -19,7 +21,7 @@ func test_own_settings_leave_the_shared_region_alone() -> void:
 	assert_eq(region, before, "région partagée inchangée")
 
 
-func test_new_options_are_asked_for_by_three_places_only() -> void:
+func test_new_options_are_asked_for_by_a_few_places_only() -> void:
 	var found: Array[String] = []
 	for file in DirAccess.get_files_at("res://data/lieux"):
 		if file.ends_with(".json"):
@@ -27,7 +29,7 @@ func test_new_options_are_asked_for_by_three_places_only() -> void:
 			var own: Dictionary = (data.get("lointain", {}) as Dictionary).get("reglages", {})
 			var ridge := (data.get("trace", {}) as Dictionary).has("arete")
 			var banks := (own.get("mer_nuages", {}) as Dictionary).has("bancs")
-			assert_eq(ridge, banks, file)
+			assert_eq(ridge or file.get_basename() in FLAT_ABOVE_CLOUDS, banks, file)
 			if ridge:
 				found.append(file.get_basename())
 	found.sort()

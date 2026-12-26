@@ -9,6 +9,10 @@ extends RefCounted
 ## vides [[cap (°), demi-angle], …] : percées laissées ouvertes sur le lointain}, soit `semis` (lieu tracé) :
 ## {ecart [min, max] au-delà du bord praticable, pas, hauteur [min, max], graine} : posés sur le terrain, jamais
 ## sur une voie ni une clairière.
+## `voile` (0 à 1) : au loin, à la place du brouillard du moteur qui en ferait des aplats, cette part de la brume
+## du moment ([method tune]).
+
+static var _clear: Shader
 
 
 static func build(specs: Array, layout: RoomLayout, root: Node3D) -> void:
@@ -18,6 +22,8 @@ static func build(specs: Array, layout: RoomLayout, root: Node3D) -> void:
 		var light := bool(spec.get("leger", false))
 		var mesh := ModeledProp.mesh(str(spec.modele), model, form, int(spec.get("variante", 0)), light)
 		var paint := ModeledProp.material(str(spec.modele), model, Color(str(spec.get("teinte", "ffffff"))))
+		if spec.has("voile"):
+			paint = veiled(paint, float(spec.voile))
 		var quarters := {}
 		var trees := spots(spec, Vector2(layout.size.x, layout.size.z) / 2.0)
 		if spec.has("semis") and layout.trail != null:
@@ -33,6 +39,28 @@ static func build(specs: Array, layout: RoomLayout, root: Node3D) -> void:
 			if bool(spec.get("dense", false)):
 				batch.add_to_group(TrailDressing.DENSE_GROUP)
 			root.add_child(batch)
+
+
+## Copie de [param paint] hors du brouillard du moteur, voilée de la part [param share] de la brume.
+static func veiled(paint: ShaderMaterial, share: float) -> ShaderMaterial:
+	if _clear == null:
+		_clear = Shader.new()
+		_clear.code = PineMesh.SHADER.code.replace("render_mode cull_disabled,", "render_mode cull_disabled, fog_disabled,") \
+			.replace("void vertex() {", "uniform vec3 brume : source_color = vec3(0.0);\nuniform float part = 0.0;\n\nvoid vertex() {") \
+			.replace("\tALPHA = cut;", "\tALBEDO *= 1.0 - part;\n\tEMISSION = brume * part;\n\tALPHA = cut;")
+	var own := paint.duplicate() as ShaderMaterial
+	own.shader = _clear
+	own.set_shader_parameter("part", share)
+	return own
+
+
+## Donne la brume du moment ([param haze]) aux lignes voilées bâties sous [param place].
+static func tune(specs: Array, place: Node, haze: Color) -> void:
+	for spec: Dictionary in specs:
+		for key in 4 if spec.has("voile") else 0:
+			var batch := place.get_node_or_null("Salle/Dehors/%s_%d" % [spec.id, key]) as MultiMeshInstance3D
+			if batch != null:
+				(batch.material_override as ShaderMaterial).set_shader_parameter("brume", haze)
 
 
 ## Pieds (x, y, z) et hauteur (w) des arbres d'une ligne, sans le moteur : les mêmes à chaque visite.
