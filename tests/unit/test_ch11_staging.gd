@@ -134,3 +134,18 @@ func test_the_key_object_joins_its_halves_and_turns_white() -> void:
 	var script: GDScript = load(str(owners.cle_aube))
 	assert_not_null(script)
 	assert_true(script.can_instantiate(), "le script compile")
+
+
+func test_the_twins_hands_meet_and_the_ford_is_not_burnt_white() -> void:
+	var takes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/recit/interpretation_3d.json")).scenes
+	var alma: Array = takes.gue_mains.heros.sika
+	var kame: Array = takes.gue_mains.acteurs.kame
+	assert_lt(absf(float(kame[-1].position[0]) - float(alma[-1].position[0])), 1.1, "à genoux, assez près pour que les mains se prennent")
+	assert_true(takes.gue_main_tendue.inserts.has("kame"), "le visage de Kamé a son cadre quand il tend la main")
+	assert_true(takes.kouassi_retraite.inserts.has("alma"), "Alma a son propre cadre après le combat")
+	var spots: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/gue_region.json")).lueurs.taches
+	var ford: Array = spots.filter(func(s: Array) -> bool: return is_equal_approx(float(s[0]), 0.0) and is_equal_approx(float(s[1]), 4.6))
+	assert_eq(ford.size(), 1)
+	assert_lt(Color(str(ford[0][3])).get_luminance(), 0.4, "la tache de lumière du gué brûlait le sol à blanc le soir")
+	var shader := FileAccess.get_file_as_string("res://game/world/running_water.gdshader")
+	assert_string_contains(shader, "glare_roughness", "le reflet du soleil est plafonné sous un angle rasant")

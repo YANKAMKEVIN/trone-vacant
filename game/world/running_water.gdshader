@@ -15,6 +15,8 @@ uniform float opacity = 0.9;
 uniform vec4 sky_tint : source_color = vec4(0.74, 0.84, 0.88, 1.0); // ciel reflété à l'horizon [D]
 uniform float sheen = 0.35;       // part du ciel reflété sous un angle rasant (0 : eau mate)
 uniform float caustics = 0.18;    // lueurs mouvantes sur le fond clair (0 : aucune)
+uniform float glare_roughness = 0.7; // rugosité sous un angle rasant (plus haut : reflet du soleil plus doux)
+uniform float glare_specular = 0.05;  // force du reflet sous un angle rasant
 uniform float banks = 1.0;        // 1 : ruisseau (rives sur les côtés) ; 0 : nappe (bords tout autour)
 
 float hash(vec2 p) {
@@ -93,8 +95,9 @@ void fragment() {
 	water += caustics * glow(p, t) * shallow.rgb * facing * (0.35 + 0.65 * shallowness);
 	water = mix(water, sky_tint.rgb, clamp(fresnel * sheen * 2.0, 0.0, 0.6));
 	ALBEDO = mix(water, foam_color.rgb, white);
-	ROUGHNESS = mix(0.04, 0.5, white);
-	SPECULAR = 0.7;
+	// Sous un angle rasant, un miroir parfait brûle tout le cadre en blanc : le reflet du soleil y est plafonné.
+	ROUGHNESS = mix(mix(0.14, glare_roughness, fresnel), 0.5, white);
+	SPECULAR = mix(0.6, glare_specular, fresnel);
 	METALLIC = 0.0;
 	ALPHA = clamp(opacity * fade + white * 0.3 + fresnel * 0.25, 0.0, 1.0);
 }

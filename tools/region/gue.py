@@ -80,7 +80,7 @@ def relief():
 FINDS = [("sel", 118, 79.4, "baume"), ("tertre_est", 131, -48, 120), ("berge", 63, 73, 40), ("marais", 76, 60, 45), ("bivouac", 47, 33, 35), ("pirogue", 37, 19, "tonique"), ("banc", 4, 12, "remede"), ("rocher", -30, 14, 110),
          ("cairn", -103, -113, 45), ("belvedere", -124.6, 2, 40), ("abri", -116, -66, "baume"), ("descente", -61, -50, 50), ("bac", -30, -96, 60), ("tertre", -66, 116, 90), ("sud", -93.4, 84, "remede"), ("camp", 112.6, -94.6, 40), ("crete", 121, 9, "tonique")]
 LUEURS = {"moments": {"matin": .35, "jour": .1, "soir": .9, "nuit": 1.0}, "couleur": "ffb868", "maisons": ["relais", "conseil"] + [f"toile_{i}" for i in range(6)] + ["bivouac_0", "bivouac_1"],
-          "taches": [[0, 4.6, 12, "ffd890"], [31, 0, 7, "30d0c4"], [-31, 0, 7, "30d0c4"], [40, 25, 7, "ffa04c"], [83, -88, 7, "ffa04c"], [92, -100, 5, "ffb868"], [74, -69, 6, "ffb868"], [-72, 112, 7, "30d0c4"]]}
+          "taches": [[0, 4.6, 12, "5c4c30"], [31, 0, 7, "30d0c4"], [-31, 0, 7, "30d0c4"], [40, 25, 7, "ffa04c"], [83, -88, 7, "ffa04c"], [92, -100, 5, "ffb868"], [74, -69, 6, "ffb868"], [-72, 112, 7, "30d0c4"]]}
 # Lumière [D] : le soir de l'orage sec, ardoise et cuivre ; le matin du camp, crème et or.
 LUMIERE = {
     "matin": {"ciel_energie": .8, "energie": 1.8, "elevation": 14, "azimut": 104, "soleil": "#FFD49C", "ambiance": "#8490A4", "brouillard": {"densite": .0052, "couleur": "#DCD0C0"}, "contraste": 1.08, "saturation": 1.08, "brume_altitude": 1.0, "brume_basse": .1,

@@ -1579,3 +1579,16 @@ Piège trouvé : une prise sans `plans` arrête le script (`scene_performance.gd
 Preuves : banc, `ch14-conseil.mp4`, `ch14-plaine-signal.mp4` (variante Alma), `ch14-plaine-bakary-modou.mp4`, `ch14-porte.mp4`, `ch14-jonction-prix-fort.mp4` (Nafi tombe), `ch14-jonction-blesse.mp4` (Tidiane se relève), 0 erreur de script ; planche `docs/qa/captures/campagne-2026-12-24/relecture-ch14.jpg`. `tests/unit/test_ch14_staging.gd` 5/5 ; tailles, données, traductions vérifiées.
 
 Limites : aucune flèche visible ; la chute est une pose à genoux repliée, pas un corps étendu ; la lueur d'Alma sur la ligne se voit peu de jour ; le geste d'Étondè lit comme une main au visage ; Sékou garde le cadrage par défaut ; la brèche, Kouassi, la cour et les trois fins du palais ne sont pas repris ; modèles d'Étondè inchangés (un autre fil s'en charge). Priorité suivante : les bloquants de la relecture artistique du chapitre 11 (eau du gué brûlée, mains qui ne se touchent pas), puis le palais.
+
+## Chapitre 11, bloquants de la relecture artistique (26/12)
+
+Relecture de l'équipe artistique : refusé, 11/20, cinq bloquants. Repris au banc (`t-sika`, `t-kou`, `t-nuit`).
+
+1. **Gué brûlé à blanc.** Cause trouvée par élimination (dalles enfoncées, reflets coupés : la bande restait) : la tache de lumière du soir posée sur le gué (`lueurs.taches`, `[0, 4.6, 12]`, `ffd890`) saturait le sable sous 12 cm d'eau. Teinte ramenée à `5c4c30` (donnée et `tools/region/gue.py`). En plus, le reflet du soleil sur l'eau est plafonné sous un angle rasant (`running_water.gdshader`, `glare_roughness`, `glare_specular`) : la bande blanche sous le soleil couchant disparaît.
+2. **« La main tendue, prise ».** Dans `gue_mains`, les jumeaux se rapprochent (de 1,36 m à 1 m) pendant le geste : les mains se rejoignent ; cadre resserré.
+3. **Braise de vie.** `nuit_braise` filmait à travers le feu ; caméra passée au sud-ouest, Alma penchée sur le bras de Kamé, et le cadre des répliques monte au-dessus du contact.
+4. **« Je t'ai lâché la main ».** `gue_main_tendue` a son propre cadre sur le visage de Kamé penché (il passait sous le panneau).
+5. **« Qu'il revienne ».** Cadre `alma` serré dans `kouassi_retraite` (une alliée occupait le premier plan).
+
+Preuves : `ch11-cle-v2.mp4`, `ch11-kouassi-v2.mp4`, `ch11-nuit-v2.mp4`, planche `relecture-ch11-v2.jpg`. Test ajouté dans `test_ch11_staging.gd`. Limites : doigts non refermés (pas d'animation de doigts), peaux, ciel, feu de jour, bornes lisses et les autres points « sans bloquer » ne sont pas repris ; l'eau est un peu moins miroitante partout où ce matériau sert.
+
