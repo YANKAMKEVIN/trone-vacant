@@ -76,10 +76,12 @@ CROWD = {
     "conseil_kassoum": ("kassoum", "kassoum", [6.4, 8.6], -90, "ch8.etape=conseil", ""),
     "serment_ekobo": ("ma_ekobo", "ma_ekobo", [2.4, 4.6], 170, "ch8.etape=serment", ""),
     "serment_yande": ("yande", "yande", [4.8, 6.8], -110, "ch8.etape=serment", ""),
+    # Au camp, Yandé répond à Kassoum de près : un corps posé le temps de la scène (seuls deux compagnons suivent).
+    "camp_yande": ("yande", "yande", [115.13, -28.57], 51, "ch8.etape=camp", "ch8_05_camp"),
     "serment_ancien": ("ancien", "ancien_ekok", [-2.4, 5.4], 130, "ch8.etape=serment", ""),
     # Le sommet : Zoa attend sur son terrain de combat ; Bakary n'entre qu'une fois Zoa vaincu.
     "bois_zoa": ("zoa", "capitaine_essomba", [-55.6, -110.6], -101, "ch8.etape=montee & ch8.choix=bois", ""),
-    "bois_bakary": ("bakary", "bakary", [-54.2, -106.6], -52, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
+    "bois_bakary": ("bakary", "bakary", [-56.4, -100.6], -20, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
     # Ses hommes entrent derrière lui et saisissent le capitaine : l'arrestation se voit.
     "clairiere_homme_a": ("soldat_lance", "garde_essomba", [53.4, -101.4], 170, "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu", ""),
     "clairiere_homme_b": ("soldat_lance", "garde_essomba", [55.8, -101.0], 170, "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu", ""),
@@ -87,7 +89,7 @@ CROWD = {
     "bois_homme_b": ("soldat_lance", "garde_essomba", [-55.4, -99.2], 170, "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu", ""),
     "clairiere_zoa": ("zoa", "capitaine_essomba", [57.4, -112.2], 101, "ch8.etape=montee & ch8.choix=paix", ""),
     "clairiere_kassoum": ("kassoum", "kassoum", [50.4, -107.2], -54, "ch8.etape=montee & ch8.choix=paix", ""),
-    "clairiere_bakary": ("bakary", "bakary", [56.0, -108.4], 61, "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu", ""),
+    "clairiere_bakary": ("bakary", "bakary", [54.6, -102.4], -13, "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu", ""),
     "camp_blesse": ("jeune_rebelle", "jeune_ekok", [113.8, -21.6], -120, "ch8.pas>=5 & !ch8.pas>=8", ""),
 }
 FIGHTS = {  # lieu d'origine, centre, orientation, regard

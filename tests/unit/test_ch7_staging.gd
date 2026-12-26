@@ -63,3 +63,18 @@ func test_the_later_line_is_said_in_sombe() -> void:
 	assert_lt(travel, _index(steps, "dit", "kalla"), "et celle de Kalla")
 	assert_eq(steps[travel - 1].get("pose", {}), {"ch7.etape": "serment"}, "leurs corps sont posés avant d'arriver")
 	assert_eq(steps[steps.size() - 1], {"cinematique": false})
+
+
+## Relecture artistique : le coup se lit (armé tenu), et Abena est à l'image quand elle parle.
+func test_the_blow_has_a_held_windup_and_abena_is_framed() -> void:
+	var takes: Dictionary = DataFile.load_dict(TAKES).scenes
+	var bile: Array = takes.sombe_coup.acteurs.bile
+	var armed := bile.filter(func(k: Dictionary) -> bool: return str(k.pose) == "arme")
+	assert_eq(armed.size(), 2, "l'armé a un début et une fin")
+	assert_gt(float(armed[1].temps) - float(armed[0].temps), 0.4, "il se tient assez pour être vu")
+	assert_true(takes.colosse_cle.inserts.has("abena"))
+	assert_true(takes.colosse_cle.acteurs.has("abena"))
+	var cast: Array = DataFile.load_dict("res://data/recit/declencheurs/chambre_foudre.json").acteurs
+	assert_true(cast.any(func(a: Dictionary) -> bool: return str(a.personnage) == "abena"), "Abena a un corps posé dans la chambre")
+	for step: Dictionary in _steps("ch7_11_colosse"):
+		if str(step.get("texte", "")).begins_with("Il… il s'incline"): assert_eq(str(step.objet), "abena")

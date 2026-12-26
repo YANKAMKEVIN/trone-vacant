@@ -50,7 +50,9 @@
     },
     {
       "dit": "sika",
-      "texte": "C'est bien. Qu'ils sachent qu'on est là."
+      "texte": "C'est bien. Qu'ils sachent qu'on est là.",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "cinematique": false

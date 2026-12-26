@@ -57,7 +57,7 @@
       "interlocuteur": "colosse",
       "texte": "Il… il s'incline devant toi.",
       "plan": "insert",
-      "objet": "colosse"
+      "objet": "abena"
     },
     {
       "evenement": "jeu_scene",

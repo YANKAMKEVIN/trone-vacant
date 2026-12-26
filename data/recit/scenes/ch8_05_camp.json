@@ -25,7 +25,9 @@
     },
     {
       "dit": "yande",
-      "texte": "Elle soigne, Kassoum. Et tes blessés ne guériront pas avec tes soupçons."
+      "texte": "Elle soigne, Kassoum. Et tes blessés ne guériront pas avec tes soupçons.",
+      "plan": "insert",
+      "objet": "yande"
     },
     {
       "objectif": "Soigner les blessés du camp"

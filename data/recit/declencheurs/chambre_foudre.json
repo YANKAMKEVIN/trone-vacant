@@ -26,6 +26,15 @@
   ],
   "acteurs": [
     {
+      "_doc": "Deux compagnons seulement suivent le héros : Abena, qui parle devant le Colosse agenouillé, a son corps posé.",
+      "id": "abena_chambre",
+      "personnage": "abena",
+      "corps": "abena",
+      "position": [1.3, 7.4],
+      "orientation_deg": 180,
+      "si": "ch7.etape=coeur"
+    },
+    {
       "_doc": "L'intendant et le gardien attendent au fond de la salle, avec les corps du combat ; ils sont là tant que le chapitre n'est pas clos.",
       "id": "bile",
       "personnage": "bile",

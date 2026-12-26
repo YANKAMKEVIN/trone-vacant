@@ -1495,3 +1495,26 @@ Trois défauts principaux.
 Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch11-tour1.jpg` ; clips `build/qa-campagne/ch11-tour1/` (`ch11-gue`, `ch11-duel-kame`, `ch11-cle-retrouvailles`, `ch11-kouassi`, `ch11-nuit`), cinq scènes finies au banc sans erreur de script. Tests `test_ch11_staging.gd` 8/8 ; 237 tests verts sur les filtres de récit, distribution, prises, équipe et Soin, sans erreur d'analyse. Robots 3D `chapitre11_region` (842 s) et `chapitre11` (802 s) réussis ; robot 2D `chapitre11` réussi (283 s, 25 sauvegardes relues) ; données, traductions, tailles et budget valides. Le robot a attrapé un vrai blocage en cours de route : assis entre Alma et le foyer, Kamé restait coincé à la fin de la nuit ; les sièges des jumeaux ont été échangés et un test garde le chemin libre.
 
 Limites : Kamé n'a pas sa lance dans les prises (l'arme équipée par une prise reste collée au corps et barrait les gros plans des retrouvailles) ; la chanson n'a pas de musique propre ; les lanciers de Kouassi reculent sans se retourner franchement ; Alma est un corps posé immobile pendant les quelques pas qui mènent à Kouassi ; l'hippopotame de la faune peut encore passer devant la caméra de combat ; banc au crépuscule, la scène du feu se joue de nuit en vraie partie.
+
+## Relecture artistique : reprises des chapitres 7, 8 et 10 (26/12)
+
+Points refusés par l'équipe artistique sur les clips des seconds tours, repris un par un. Scènes rejouées au banc (rendu natif, fenêtre réduite, pilote audio Dummy), zéro erreur de script.
+
+**Chapitre 7.**
+- « Il s'incline devant toi » était dit hors champ : seuls deux compagnons suivent le héros, Abena n'avait pas de corps à cet instant. Elle a un corps posé dans la chambre de foudre (`abena_chambre`), sa place dans la prise `colosse_cle` et un cadre à elle, Kamé la clé levée derrière.
+- Le coup de Bilé partait sans armé : `sombe_coup` passe de 2,6 à 3,4 s, l'armé se tient une demi-seconde, le contact arrive à 1,15 s.
+- Non repris : combat du Colosse trop sombre (éclairage du lieu), modèle du Doyen Tchakounté.
+
+**Chapitre 8.**
+- « Bakary entre dans le cercle » était dit alors qu'il était déjà au centre. Son corps attend maintenant à la lisière ; la prise `bois_seuil` / `clairiere_seuil` le fait sortir du couvert avec ses deux hommes, il donne son ordre de là, puis `*_entree` le fait entrer.
+- Un passant traversait le gros plan de Yandé au camp : elle a un corps posé près de Kassoum le temps de la scène (`camp_yande`) et un cadre dessiné, en légère contre-plongée.
+- Visage de Kassoum dans l'ombre : gros plan pris du côté de sa lanterne, avec une lueur d'appoint. Nouvel objet de prise `lueur` (`game/story/performance_glow.gd`) : une lumière ponctuelle sans ombre portée, donc peu coûteuse sur mobile.
+
+**Chapitre 10.**
+- Ndèye traversait Sika agenouillée : `tamo_soin`, `tribut_corde` et `tribut_coup` donnent leur place aux compagnons.
+- Collecteur à contre-jour : cadre pris du côté éclairé ; « Une armée ? » a son cadre sur Ndèye.
+- Feu-signal : le fort et la Pierre du serment répondent en deux plans de longue focale ; Yandé et Sika ont leur cadre ; scène rejouée de nuit.
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10.jpg` ; clips `build/qa-campagne/relecture-ch7-10/`. Tests : `test_ch7_staging`, `test_ch8_arrest_staging`, `test_ch10_staging` complétés (26 tests verts sur les trois chapitres, aucun « Parse Error ») ; robots 3D `chapitre7_region_fourneau`, `chapitre8_region`, `chapitre8_region_paix`, `chapitre10_region` réussis ; données, tailles et traductions valides. Aucune donnée partagée avec la 2D n'a changé de texte.
+
+Limites : le visage de Ndèye reste pâle au tribut en plein jour ; au seuil du bois, un totem borde encore le cadre selon l'angle ; les plans de crêtes montrent des flammes agrandies, pas un vrai relais de feux ; ces clips sont des scènes de banc, pas un nouveau film continu.

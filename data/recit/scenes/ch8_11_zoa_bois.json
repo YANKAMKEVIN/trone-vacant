@@ -52,13 +52,17 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "bois_entree"
+      "id": "bois_seuil"
     },
     {
       "dit": "bakary",
       "texte": "(Bakary entre dans le cercle, à pied, avec ses hommes.) Assez. Enchaînez le capitaine Zoa.",
       "plan": "insert",
-      "objet": "bakary"
+      "objet": "seuil"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "bois_entree"
     },
     {
       "evenement": "jeu_scene",

@@ -74,3 +74,16 @@ func test_flame_object_is_registered() -> void:
 	var owners: Dictionary = (load("res://game/story/performance_objects.gd") as GDScript).get_script_constant_map().OWNERS
 	assert_true(owners.has("flamme"))
 	assert_true(ResourceLoader.exists(str(owners.flamme)))
+
+
+## Relecture artistique : personne ne traverse Sika agenouillée, Ndèye et Sika ont leur cadre,
+## et les crêtes répondent en deux plans serrés.
+func test_review_fixes_hold() -> void:
+	var takes: Dictionary = DataFile.load_dict(TAKES).scenes
+	for who: String in ["ndeye", "coumba", "yande"]:
+		assert_true(takes.tamo_soin.acteurs.has(who), who + " a sa place pendant le soin")
+	assert_true(takes.tribut_corde.inserts.has("ndeye"))
+	assert_true(takes.feu_flamme.inserts.has("sika"))
+	var answers: Array = takes.feu_flamme.plans.filter(func(p: Dictionary) -> bool: return float(p.champ) <= 20.0)
+	assert_eq(answers.size(), 2, "le fort puis la Pierre, en longue focale")
+

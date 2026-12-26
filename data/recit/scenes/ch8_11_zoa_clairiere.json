@@ -60,13 +60,17 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "clairiere_entree"
+      "id": "clairiere_seuil"
     },
     {
       "dit": "bakary",
       "texte": "(Bakary entre dans le cercle, à pied, avec ses hommes.) Assez. Enchaînez le capitaine Zoa.",
       "plan": "insert",
-      "objet": "bakary"
+      "objet": "seuil"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "clairiere_entree"
     },
     {
       "evenement": "jeu_scene",

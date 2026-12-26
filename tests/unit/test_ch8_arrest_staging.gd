@@ -13,8 +13,40 @@ func _before(scene: String, line: String) -> String:
 	return "?"
 
 
+func _after(scene: String, line: String) -> String:
+	var steps: Array = DataFile.load_dict(SCENES + scene + ".json").etapes
+	for i in steps.size() - 1:
+		if str(steps[i].get("texte", "")).begins_with(line): return str(steps[i + 1].get("id", ""))
+	return "?"
+
+
+## Il paraît à la lisière, donne son ordre, puis entre : la réplique ne décrit plus une entrée déjà faite.
+func test_bakary_speaks_from_the_edge_then_walks_in() -> void:
+	for branch: String in ["bois", "clairiere"]:
+		var scene := "ch8_11_zoa_" + branch
+		assert_eq(_before(scene, "(Bakary entre"), branch + "_seuil")
+		assert_eq(_after(scene, "(Bakary entre"), branch + "_entree")
+		var takes: Dictionary = DataFile.load_dict(TAKES).scenes
+		assert_true(takes[branch + "_seuil"].inserts.has("seuil"))
+		var edge: Array = takes[branch + "_entree"].acteurs.bakary[0].position
+		var cast: Array = DataFile.load_dict("res://data/recit/declencheurs/foret_region.json").acteurs
+		var body: Dictionary = cast.filter(func(a: Dictionary) -> bool: return str(a.id) == branch + "_bakary")[0]
+		assert_almost_eq(float(body.position[0]), float(edge[0]), 0.1, "son corps attend à la lisière, pas au centre")
+
+
+func test_yande_answers_kassoum_in_her_own_frame() -> void:
+	var takes: Dictionary = DataFile.load_dict(TAKES).scenes
+	assert_true(takes.camp_soupcon.inserts.has("yande"))
+	assert_eq(str(takes.camp_cri.objets.lanterne[0].type), "lueur", "le visage de Kassoum est éclairé")
+	var cast: Array = DataFile.load_dict("res://data/recit/declencheurs/foret_region.json").acteurs
+	var body: Dictionary = cast.filter(func(a: Dictionary) -> bool: return str(a.id) == "camp_yande")[0]
+	assert_eq(str(body.pendant), "ch8_05_camp")
+	for step: Dictionary in DataFile.load_dict(SCENES + "ch8_05_camp.json").etapes:
+		if str(step.get("texte", "")).begins_with("Elle soigne"): assert_eq(str(step.objet), "yande")
+	assert_true(preload("res://game/story/performance_objects.gd").OWNERS.has("lueur"))
+
+
 func test_bakary_walks_in_with_two_men() -> void:
-	assert_eq(_before("ch8_11_zoa_bois", "(Bakary entre"), "bois_entree")
 	var take: Dictionary = DataFile.load_dict(TAKES).scenes.bois_entree
 	var walk: Array = take.acteurs.bakary
 	assert_gt(Vector2(walk[0].position[0], walk[0].position[1]).distance_to(Vector2(walk[1].position[0], walk[1].position[1])), 4.0, "il entre à pied, il n'est pas déjà là")
@@ -57,7 +89,6 @@ func test_kassoum_is_the_one_on_screen_when_he_shouts() -> void:
 
 
 func test_the_peace_branch_gets_the_same_arrest() -> void:
-	assert_eq(_before("ch8_11_zoa_clairiere", "(Bakary entre"), "clairiere_entree")
 	assert_eq(_before("ch8_11_zoa_clairiere", "Le général Essomba saura que tu as laissé"), "clairiere_chaines")
 	assert_eq(_before("ch8_11_zoa_clairiere", "(Il regarde Sika"), "clairiere_regard")
 	var take: Dictionary = DataFile.load_dict(TAKES).scenes.clairiere_chaines

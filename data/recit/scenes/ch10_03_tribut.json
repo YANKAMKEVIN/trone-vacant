@@ -24,7 +24,9 @@
     },
     {
       "dit": "ndeye",
-      "texte": "Une armée ? Quelle armée ? Personne n'en a parlé au festin."
+      "texte": "Une armée ? Quelle armée ? Personne n'en a parlé au festin.",
+      "plan": "insert",
+      "objet": "ndeye"
     },
     {
       "evenement": "jeu_scene",
