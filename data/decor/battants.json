@@ -1,0 +1,10 @@
+{
+  "_doc": "Portes peintes d'un seul bloc dont les battants peuvent s'ouvrir ([HingedLeaves]) : la même porte, découpée dans le moteur. Mètres, pied de l'objet au centre, pour un modèle posé à `hauteur`. boite : [x0, y0, z0, x1, y1, z1] qui contient les battants et eux seuls ; gonds : x (de chaque côté) et z de l'axe ; angle_deg : ouverture vers l'intérieur ; lueur : feu de la pièce, allumé avec l'ouverture. Valeurs [D].",
+  "res://assets/decor/chapitre1/porte_monastere.glb": {
+    "hauteur": 4.4,
+    "boite": [-0.9, 0.1, 1.32, 0.9, 2.67, 1.9],
+    "gonds": [0.86, 1.6],
+    "angle_deg": 78,
+    "lueur": {"position": [0.0, 1.0, -0.3], "couleur": "ff9a4a", "energie": 0.5, "portee": 3.6}
+  }
+}

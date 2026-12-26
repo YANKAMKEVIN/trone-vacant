@@ -246,7 +246,11 @@
       "yaw_deg": 0,
       "height": 4.4,
       "collider": "box",
-      "collider_scale": 0.9
+      "collider_scale": 0.9,
+      "battants": {
+        "si": "porte_ecole.ouverte & ch1.etape=montee | porte_ecole.ouverte & ch1.etape=foyer",
+        "duree": 1.8
+      }
     },
     {
       "id": "torche_o",

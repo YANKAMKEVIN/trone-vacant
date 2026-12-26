@@ -167,6 +167,7 @@ func _ready() -> void:
 	gestures = GestureLayer.attach(self)
 	banners = BannerPoles.attach(self)
 	StoryFires.attach(self)
+	HingedLeaves.attach(self)
 	EncounterField.attach(self)
 	# Après les rencontres : une bête déjà postée en ennemi n'est pas reprise en faune.
 	fauna = FaunaLayer.attach(self)
