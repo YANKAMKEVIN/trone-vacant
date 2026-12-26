@@ -43,10 +43,12 @@
     },
     {
       "dit": "kame",
+      "interlocuteur": "colosse",
       "texte": "(Le Colosse s'arrête, la tête penchée vers la clé, puis met un genou à terre.)"
     },
     {
       "dit": "abena",
+      "interlocuteur": "colosse",
       "texte": "Il… il s'incline devant toi."
     },
     {

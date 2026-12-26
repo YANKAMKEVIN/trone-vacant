@@ -27,13 +27,13 @@
     {"id": "cage_bord", "position": [61.4, 17.2], "rayon": 1.2, "verbe": "DESCENDRE", "recit": "ch7_cage_bord", "si": "combat.lezards_1 | !ch7.etape"}
   ],
   "acteurs": [
-    {"id": "bile", "personnage": "bile", "position": [-2.6, 28.6], "orientation_deg": 10, "si": "ch7.etape=descente"},
     {"id": "tchakounte", "personnage": "tchakounte", "position": [-3.4, -11.4], "orientation_deg": 20, "si": "ch7.etape=forge | ch7.etape=serment"},
     {"id": "abena_forge", "personnage": "abena", "position": [14.6, 12.4], "orientation_deg": -110, "si": "ch7.etape=soir"},
     {"id": "abena_place", "personnage": "abena", "position": [3.4, -11.4], "orientation_deg": -20, "si": "ch7.etape=forge"},
     {"id": "kalla", "personnage": "kalla", "position": [6.0, -9.6], "orientation_deg": -50, "si": "ch7.etape=forge"},
     {"id": "kalla_mines", "personnage": "kalla", "position": [66.4, 4.6], "orientation_deg": -120, "si": "ch7.etape=mines | ch7.etape=galeries"},
-    {"id": "abena_crete", "personnage": "abena", "position": [-43.6, 6.6], "orientation_deg": 100, "si": "ch7.etape=crete"},
+    {"id": "abena_crete", "personnage": "abena", "position": [-43.6, 6.6], "orientation_deg": -48, "si": "ch7.etape=crete"},
+    {"id": "bile", "personnage": "bile", "corps": "garde_essomba", "position": [-2.6, 28.6], "orientation_deg": 10, "si": "ch7.etape=descente"},
     {"id": "apprenti", "personnage": "apprenti", "corps": "mineur", "position": [-4.6, 27.6], "orientation_deg": 60, "si": "ch7.etape=descente"},
     {"id": "garde_bile", "personnage": "garde_lance", "corps": "lancier_casque", "position": [-0.2, 27.4], "orientation_deg": -10, "si": "ch7.etape=descente"},
     {"id": "doyen_place", "personnage": "tchakounte", "corps": "tchakounte", "position": [4.4, 27.0], "orientation_deg": -40, "si": "ch7.etape=descente"},

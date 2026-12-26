@@ -69,7 +69,11 @@ Encore ouverts au chapitre 6 : le sommet du Grand Puits est un replat d'herbe, O
 - Vérifications : suite complète 3 170/3 172 (286 742 assertions, 509 scripts, 2 196 s) ; les deux rouges passent seuls (17/17) et dépendent de l'ordre : marge de 2 mm entre le visage de Sika et la lueur du Soin, nœud de coiffure HD de Tidiane (non touché par cette passe) — à stabiliser ; robots 3D des chapitres 3, 4, 5 et 6 réussis ; robots 2D `chapitre5_justice` (455 s, 54 sauvegardes), `chapitre5_pardon` (497 s, 64) et `chapitre6` (454 s, 55) réussis ; taille 1 733 fichiers ≤ 400 lignes, 2 113 données valides, 5 034 textes traduits, budget d'assets respecté.
 - Limites ouvertes : mâchoire des bêtes (équipe), gueule au poignet plutôt qu'à mi-avant-bras, chute d'un seul mouvement sans animation dédiée, un seul geste de parole, regards et plan de situation du conseil, branches du chapitre 5 non filmées, Grenier sombre, films continus 3 à 5 non refaits. Aucun 18/20 validé.
 
-Suite : chapitre 7 depuis `build/qa-campagne/film-ch6-6d905b97/chapitre6_region-save.json`. Aucun âge de Mariam inventé.
+**Chapitre 7 en continuité (26/12)** : film continu depuis la fin du chapitre 6, 37 876 images, 4 734 s, terminé (`build/qa-campagne/film-ch7-b10675ed/`) ; sauvegarde de sortie relue (serment juré, Abena dans l'équipe). Trois défauts corrigés par les données : l'intendant Bilé, qui apparaissait en gélule bleue, porte le corps de son combat ; Bilé et le Colosse sont à l'image dans la chambre de foudre ; Abena fait face à Kamé sur la crête. Vérifications : nouveau `tests/unit/test_ch7_cast.gd` 3/3 ; 265 tests de récit, de distribution, de région et de scène de combat verts ; robot 3D `chapitre7_region` réussi ; robot 2D `chapitre7` réussi (446 s, 49 sauvegardes relues) ; 1 735 fichiers ≤ 400 lignes, 2 113 données valides, traductions complètes (« The Iron Colossus » repris de la fiche de combat).
+
+Encore ouverts au chapitre 7 : Colosse qui ne s'agenouille pas, gestes racontés (coup à l'apprenti, registre au feu, marteau, corde du gibet), Bilé sans modèle propre, intérieurs en volumes neutres très sombres, film continu non refait après retouches.
+
+Suite : chapitre 8 depuis `build/qa-campagne/film-ch7-b10675ed/chapitre7_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 

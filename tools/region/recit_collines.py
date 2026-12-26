@@ -41,15 +41,16 @@ OWN = [  # la cage du chevalement : le fond de la fosse et le bord, sans remonte
     {"id": "cage_bord", "position": [61.4, 17.2], "rayon": 1.2, "verbe": "DESCENDRE", "recit": "ch7_cage_bord", "si": "combat.lezards_1 | !ch7.etape"},
 ]
 ACTORS = {
-    "bile": ("sombe", "bile", [-2.6, 28.6], 10, {}),
     "tchakounte": ("sombe", "tchakounte", [-3.4, -11.4], 20, {}),
     "abena_forge": ("sombe", "abena_forge", [14.6, 12.4], -110, {}),
     "abena_place": ("sombe", "abena_place", [3.4, -11.4], -20, {}),
     "kalla": ("sombe", "kalla", [6.0, -9.6], -50, {}),
     "kalla_mines": ("mines_pente", "kalla", [66.4, 4.6], -120, {}),
-    "abena_crete": ("crete_paratonnerres", "abena", [-43.6, 6.6], 100, {}),
+    "abena_crete": ("crete_paratonnerres", "abena", [-43.6, 6.6], -48, {}),  # tournée vers qui monte la rejoindre
 }
 CROWD = {
+    # L'intendant garde en récit le corps qu'il a au combat du Colosse (`combattants.json`).
+    "bile": ("bile", "garde_essomba", [-2.6, 28.6], 10, "ch7.etape=descente"),
     "apprenti": ("apprenti", "mineur", [-4.6, 27.6], 60, "ch7.etape=descente"),
     "garde_bile": ("garde_lance", "lancier_casque", [-0.2, 27.4], -10, "ch7.etape=descente"),
     "doyen_place": ("tchakounte", "tchakounte", [4.4, 27.0], -40, "ch7.etape=descente"),
