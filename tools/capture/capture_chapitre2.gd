@@ -1,13 +1,19 @@
 extends SceneTree
 ## Vues des trois lieux du chapitre 2 (Monts Voilés : Crêtes, Forge du sommet, Passe basse), au
 ## moment où l'histoire les montre, à comparer aux images cibles (docs/design/reference/CH2_*.webp).
-## Deux vues par lieu : depuis l'arrivée (hauteur de la caméra de jeu) et vers le lieu fort.
+## « vue » : caméra libre ; « kame » (sa place, `cap_deg`, `regard_deg`) : caméra du jeu, comme au chapitre 1.
+## Affiche le coût estimé au niveau moyen ([SceneStats]).
 ## Interface masquée. Résultat : build/captures/ch2_<vue>.png.
 ## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_chapitre2.gd [-- vue…]
 
+const Views := preload("res://tools/capture/capture_chapitre1.gd")
 const SHOTS: Array[Dictionary] = [
 	{"id": "cretes_arrivee", "lieu": "cretes", "moment": "jour", "vue": [0.0, 4.0, 33.0, 0.0, 2.0, 12.0]},
 	{"id": "cretes_sommet", "lieu": "cretes", "moment": "jour", "vue": [0.0, 9.5, -14.0, 0.0, 7.0, -33.0]},
+	{"id": "cretes_arrivee_joueur", "lieu": "cretes", "moment": "jour", "kame": [0.0, 28.0], "regard_deg": -6.0},
+	{"id": "cretes_milieu_joueur", "lieu": "cretes", "moment": "jour", "kame": [-1.0, 6.0], "regard_deg": -6.0},
+	{"id": "cretes_sommet_joueur", "lieu": "cretes", "moment": "jour", "kame": [0.0, -24.0], "regard_deg": -6.0},
+	{"id": "cretes_cairn_joueur", "lieu": "cretes", "moment": "jour", "kame": [11.5, -6.2], "cap_deg": -60.0, "regard_deg": -6.0},
 	{"id": "forge_arrivee", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 4.0, 33.0, 0.0, 1.0, 10.0]},
 	{"id": "forge_fourneau", "lieu": "forge_sommet", "moment": "jour", "vue": [0.0, 5.2, -15.0, 0.0, 2.6, -26.0],
 		"drapeaux": {"forge.allumee": false, "deblocage.feu": false}},
@@ -39,19 +45,24 @@ func _run() -> void:
 		state.flags = {"prologue.fini": true, "chapitre1.fini": true, "ch1.etape": "fin", "ch2.etape": "fin",
 			"deblocage.feu": true}
 		state.flags.merge(shot.get("drapeaux", {}), true)
+		if shot.has("kame"):
+			state.position = Vector3(shot.kame[0], 0.0, shot.kame[1])
 		var place: Node = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
+		var graphics := root.get_node("Graphics")
+		graphics.apply("moyen")
+		graphics.apply_to_scene(place)
+		print(shot.id, " moyen : ", load("res://game/debug/scene_stats.gd").collect(place))
+		graphics.apply("haut")
+		graphics.apply_to_scene(place)
 		for i in 40:
 			await physics_frame
 		for layer in place.find_children("*", "CanvasLayer", true, false):
 			layer.visible = false
-		var view: Array = shot.vue
-		var camera := Camera3D.new()
-		camera.fov = 60.0
-		place.add_child(camera)
-		camera.global_position = Vector3(view[0], view[1], view[2])
-		camera.look_at(Vector3(view[3], view[4], view[5]))
-		camera.make_current()
+		if shot.has("vue"):
+			Views._free_camera(place, shot.vue)
+		else:
+			await Views._play_camera(place, shot)
 		for i in 20:
 			await physics_frame
 		# La carte de titre du chapitre arrive après coup : elle ne doit pas rester devant la vue.

@@ -26,7 +26,7 @@ static func render_data() -> Dictionary:
 ## Une lumière de moment peut aussi régler, pour coller aux images cibles [D] : `exposition`,
 ## `ciel_energie` (éclat de la peinture du ciel), `brume_basse` (densité du brouillard au ras du
 ## sol), `brume_altitude`, `contre_jour` (couleur et énergie d'un soleil opposé, sans ombre, qui modèle
-## le côté sombre), `saturation`, `contraste` et `meteo_visuelle` (météo montrée sans effet sur le jeu).
+## le côté sombre), `diffusion`, `astre`, `saturation`, `contraste` et `meteo_visuelle` (météo montrée sans effet sur le jeu).
 
 
 ## Profil de [param conditions] au niveau [param tier], avec les données [param render]
@@ -83,6 +83,8 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 			float(light.get("azimut", (sun.get("azimut", {}) as Dictionary).get(moment, 150.0))), 0.0),
 		"soleil_ombre": bool(level.get("ombre_soleil", true))
 			and sun_energy >= float(sun.get("ombre_energie_min", 0.2)),
+		# Part de l'ombre portée (1 : pleine) : de nuit, un creux garde un peu de bleu.
+		"ombre_opacite": float(light.get("ombre_opacite", 1.0)),
 		"ambiance": readable(Color(String(light.get("ambiance", "#808080"))),
 			float(sky.get("ambiance_lisible_min", 0.0))),
 		"ciel_haut": top,
@@ -101,6 +103,10 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 		"contre_jour": light.get("contre_jour", {}),
 		"saturation": float(light.get("saturation", 1.0)),
 		"contraste": float(light.get("contraste", 1.0)),
+		# Part de la lumière du soleil ou de la lune diffusée par le brouillard (0 : brume de sa seule couleur).
+		"diffusion": float(light.get("diffusion", 0.15)),
+		# Lune du ciel peint posée pour l'œil : `deg` [hauteur, cap (0 au nord, positif à l'est)], `rayon`, `eclat`, `halo`.
+		"astre": light.get("astre", {}),
 		"nappes_distance_min": float(sky.get("nappes_distance_min", 8.0)),
 		"effets": effects,
 	}

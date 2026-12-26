@@ -198,6 +198,8 @@ static func _border(layout: RoomLayout, spec: Dictionary, n: int, parent: Node3D
 			"cast_shadow": bool(spec.get("ombre", false))}
 		if spec.has("teinte"):
 			prop["tint"] = str(spec.teinte)
+			# `reflet` (0 mat) : sous la lune, un feuillage vernis virait au blanc.
+			prop["reflet"] = float(spec.get("reflet", -1.0))
 		var node := PropPlacer.place(prop)
 		if node != null:
 			_finish(node, spec, parent)

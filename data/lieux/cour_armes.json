@@ -11,6 +11,7 @@
     "chapitre": 1,
     "etalonnage": {
       "matin": {
+        "diffusion": 0.04,
         "brouillard": {
           "densite": 0.004,
           "couleur": "#eac3a8"
@@ -39,37 +40,10 @@
     "altitude": 0,
     "cap_deg": 0,
     "reglages": {
-      "voile": {
-        "min": 0.12,
-        "max": 0.45,
-        "portee": 520.0
-      },
-      "anneaux": {
-        "pins": {
-          "couleur": "#1b2a20"
-        },
-        "contreforts": {
-          "couleur": "#26382f",
-          "boise": {
-            "rangs": 6,
-            "pas": 4.0,
-            "hauteur": [
-              5,
-              10
-            ],
-            "descente": 0.95
-          }
-        },
-        "cretes": {
-          "couleur": "#36405a",
-          "fondu": 0.8
-        }
-      },
-      "panorama": {
-        "teintes": {
-          "matin": "#ffd2b0"
-        }
-      }
+      "voile": {"min": 0.12, "max": 0.45, "portee": 520.0},
+      "repere": {"forme": "fumee"},
+      "anneaux": {"pins": {"couleur": "#1b2a20"}, "contreforts": {"absent": true}, "cretes": {"absent": true}},
+      "panorama": {"entier": true, "elevation_bas": -9.0, "elevation_haut": 27.0, "brume": 0.2, "teintes": {"matin": "#ffd2b0"}}
     }
   },
   "plans": {

@@ -8,6 +8,8 @@ extends SceneTree
 
 const SHOTS: Array[Dictionary] = [
 	{"lieu": "sentier_brumes", "moment": "nuit", "vue": [0.0, 4.0, 30.0, 0.0, 1.0, 10.0]},
+	{"nom": "sentier_brumes_joueur", "lieu": "sentier_brumes", "moment": "nuit", "kame": [0.0, 27.0], "cap_deg": 0.0, "regard_deg": -4.0},
+	{"nom": "sentier_brumes_haut", "lieu": "sentier_brumes", "moment": "nuit", "kame": [4.5, -12.0], "cap_deg": 0.0, "regard_deg": -2.0},
 	{"lieu": "refuge_maitres", "moment": "nuit", "vue": [0.0, 2.6, 4.4, 0.0, 0.4, -2.0]},
 	{"lieu": "cour_armes", "moment": "matin", "vue": [0.0, 6.0, 11.0, 0.0, 0.5, -2.0]},
 	{"nom": "cour_armes_joueur", "lieu": "cour_armes", "moment": "matin", "kame": [0.0, 7.0]},
@@ -19,6 +21,7 @@ const SHOTS: Array[Dictionary] = [
 	{"lieu": "cercle_rois", "moment": "jour", "vue": [0.0, 5.0, 8.0, 0.0, 0.3, -2.0]},
 	{"lieu": "foret_brumes", "moment": "nuit", "vue": [0.0, 3.5, 24.0, 0.0, 1.0, 6.0]},
 	{"nom": "foret_brumes_joueur", "lieu": "foret_brumes", "moment": "nuit", "kame": [0.0, 20.0], "regard_deg": -4.0},
+	{"nom": "foret_brumes_fond", "lieu": "foret_brumes", "moment": "nuit", "kame": [1.5, -8.0], "regard_deg": -4.0},
 	{"nom": "pin_gros_plan", "lieu": "cercle_rois", "moment": "jour", "vue": [-1.2, 2.6, -1.4, -6.8, 2.9, -6.6]},
 ]
 
@@ -75,7 +78,7 @@ func _run() -> void:
 	quit()
 
 
-func _free_camera(place: Node, view: Array) -> void:
+static func _free_camera(place: Node, view: Array) -> void:
 	var camera := Camera3D.new()
 	camera.fov = 60.0
 	place.add_child(camera)
@@ -84,10 +87,10 @@ func _free_camera(place: Node, view: Array) -> void:
 	camera.make_current()
 
 
-func _play_camera(place: Node, shot: Dictionary) -> void:
+static func _play_camera(place: Node, shot: Dictionary) -> void:
 	var rig: Node3D = place.camera_rig
 	rig.rotate_by(deg_to_rad(float(shot.get("cap_deg", 0.0))))
 	if shot.has("regard_deg"):
 		rig.tilt_by(deg_to_rad(float(shot.regard_deg)) - rig.pitch)
 	for i in 20:
-		await physics_frame
+		await place.get_tree().physics_frame

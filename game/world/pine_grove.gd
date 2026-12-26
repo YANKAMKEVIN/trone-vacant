@@ -6,7 +6,9 @@ extends RefCounted
 ## Une ligne : {id, modele (description d'un pin), forme, variante, leger (version simple), teinte, dense (masqué au niveau bas)} et soit
 ## `points` [[x, y, z, tour (°), hauteur], …], soit `couronne` : {ecart [min, max] au-delà du bord du
 ## lieu, nombre, hauteur [min, max], graine, pente [[écart, y], …] (le terrain qui plonge),
-## vides [[cap (°), demi-angle], …] : percées laissées ouvertes sur le lointain}.
+## vides [[cap (°), demi-angle], …] : percées laissées ouvertes sur le lointain}, soit `semis` (lieu tracé) :
+## {ecart [min, max] au-delà du bord praticable, pas, hauteur [min, max], graine} : posés sur le terrain, jamais
+## sur une voie ni une clairière.
 
 
 static func build(specs: Array, layout: RoomLayout, root: Node3D) -> void:
@@ -17,7 +19,10 @@ static func build(specs: Array, layout: RoomLayout, root: Node3D) -> void:
 		var mesh := ModeledProp.mesh(str(spec.modele), model, form, int(spec.get("variante", 0)), light)
 		var paint := ModeledProp.material(str(spec.modele), model, Color(str(spec.get("teinte", "ffffff"))))
 		var quarters := {}
-		for tree in spots(spec, Vector2(layout.size.x, layout.size.z) / 2.0):
+		var trees := spots(spec, Vector2(layout.size.x, layout.size.z) / 2.0)
+		if spec.has("semis") and layout.trail != null:
+			trees.append_array(sown(spec.semis, layout))
+		for tree in trees:
 			var key := posmod(roundi(atan2(tree.x, -tree.z) / (PI / 2.0)), 4)
 			if not quarters.has(key):
 				quarters[key] = []
@@ -52,6 +57,18 @@ static func spots(spec: Dictionary, half: Vector2) -> Array[Vector4]:
 		var edge := minf(half.x / maxf(absf(out_dir.x), 0.001), half.y / maxf(absf(out_dir.y), 0.001))
 		var at := out_dir * (edge + away)
 		out.append(Vector4(at.x, slope(crown.pente, away), at.y, tall))
+	return out
+
+
+## Pins semés sur le terrain d'un lieu tracé, hors du praticable.
+static func sown(spec: Dictionary, layout: RoomLayout) -> Array[Vector4]:
+	var out: Array[Vector4] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(spec.graine) + 1
+	var field := layout.field()
+	for spot in field.scatter(Vector2(spec.ecart[0], spec.ecart[1]), float(spec.pas), int(spec.graine)):
+		var at := Vector2(spot.x, spot.z)
+		out.append(Vector4(at.x, field.sample(field.ground, at) - 0.1, at.y, rng.randf_range(spec.hauteur[0], spec.hauteur[1])))
 	return out
 
 

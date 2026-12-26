@@ -1,0 +1,20 @@
+{
+  "_doc": "Grande stèle gravée du sommet des Crêtes (CH2_CRETES_JOUR), modelée dans le moteur ([RuneStele]) : dalle de roche fracturée au faîte cassé, glyphes creusés où luit le turquoise des Monts. taille : largeur, hauteur, épaisseur (m) ; retrait : part perdue au sommet ; signes : de bas en haut, [forme, hauteur du centre, demi-largeur, demi-hauteur] sur les deux grandes faces (formes : losange, chevron, carre, trait, spirale) ; trait : [largeur de la gravure, largeur de la lueur] (m). Valeurs [D].",
+  "genre": "stele",
+  "hauteur": 4.2,
+  "variantes": 1,
+  "taille": [1.5, 4.2, 0.72],
+  "retrait": 0.26,
+  "trait": [0.085, 0.036],
+  "signes": [
+    ["chevron", 0.62, 0.36, 0.14], ["chevron", 0.86, 0.36, 0.14], ["carre", 1.36, 0.3, 0.26], ["losange", 1.36, 0.15, 0.15],
+    ["trait", 1.78, 0.38, 0.0], ["losange", 2.24, 0.34, 0.34], ["losange", 2.24, 0.16, 0.16], ["trait", 2.7, 0.34, 0.0],
+    ["spirale", 3.12, 0.27, 0.27], ["chevron", 3.58, 0.24, 0.1]
+  ],
+  "matieres": {
+    "roche": {"albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg", "tile_m": 1.7, "relief": 1.0, "tint": "d9d2c6"},
+    "creux": "23282b",
+    "lueur": "1fae9f",
+    "energie": 0.55
+  }
+}

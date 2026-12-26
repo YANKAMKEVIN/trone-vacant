@@ -16,13 +16,19 @@ uniform float offset = 0.0;
 // Parts de la hauteur fondues en bas (brume) et en haut (ciel).
 uniform float haze_band = 0.28;
 uniform float sky_band = 0.3;
+// Hauteur où la bande a fini de céder au ciel peint et à la lune (1 : tout en haut).
+uniform float sky_end = 1.0;
+// Le flanc d'un cylindre de Godot ne couvre que la moitié haute de ses UV : à 1, on ne voit que le haut de la
+// peinture ; à 2, la peinture entière, contreforts et mer de nuages compris.
+uniform float etendue = 1.0;
 
 void fragment() {
+	float down = UV.y * etendue;
 	float around = fract(UV.x + offset) * float(parts);
-	vec2 uv = vec2(fract(around), UV.y);
+	vec2 uv = vec2(fract(around), down);
 	// Dérivées prises sur la bande entière : pas de couture de mipmap entre deux morceaux.
-	vec2 dx = dFdx(vec2(UV.x * float(parts), UV.y));
-	vec2 dy = dFdy(vec2(UV.x * float(parts), UV.y));
+	vec2 dx = dFdx(vec2(UV.x * float(parts), down));
+	vec2 dy = dFdy(vec2(UV.x * float(parts), down));
 	vec3 color;
 	if (around < 1.0) {
 		color = textureGrad(panorama, uv, dx, dy).rgb;
@@ -32,8 +38,8 @@ void fragment() {
 		color = textureGrad(panorama_3, uv, dx, dy).rgb;
 	}
 	color *= tint.rgb;
-	float from_bottom = 1.0 - UV.y;
+	float from_bottom = 1.0 - down;
 	color = mix(haze.rgb, color, smoothstep(0.0, haze_band, from_bottom));
 	ALBEDO = color;
-	ALPHA = 1.0 - smoothstep(1.0 - sky_band, 1.0, from_bottom);
+	ALPHA = 1.0 - smoothstep(sky_end - sky_band, sky_end, from_bottom);
 }

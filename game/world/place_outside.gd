@@ -17,7 +17,8 @@ extends RefCounted
 ##   `rayon_tronc` : collision) ;
 ## - `pins` : pins modelés du dehors ([PineGrove]) ;
 ## - `pieux` : [[x, z, hauteur, rayon, penche (°)], …], pieux de bois nus, sans collision ;
-## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ;
+## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ; `accord` (0 à 1) : la couleur suit
+##   le brouillard du moment, éclairci d'autant ([method tune]) ; `pres` [début, plein] (m) : rien devant le héros ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
@@ -54,6 +55,14 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 	if spec.has("foret_peinte"):
 		ForestLayers.build(spec.foret_peinte, node)
 	return node
+
+
+## Accorde les bancs de brume bâtis sous [param place] au brouillard du moment ([param haze]).
+static func tune(layout: RoomLayout, place: Node, haze: Color) -> void:
+	var spec: Dictionary = (layout.data.get("dehors", {}) as Dictionary).get("brumes", {})
+	var mist := place.get_node_or_null("Salle/Dehors/Brumes") as MultiMeshInstance3D
+	if spec.has("accord") and mist != null:
+		(mist.material_override as ShaderMaterial).set_shader_parameter("couleur", haze.lightened(float(spec.accord)))
 
 
 ## Emplacements (x, z, tour en radians, taille) d'une ligne : ses points, sinon son semis.
@@ -226,6 +235,8 @@ static func _mist(spec: Dictionary) -> MultiMeshInstance3D:
 	material.set_shader_parameter("image", MIST_IMAGE)
 	material.set_shader_parameter("couleur", Color(str(spec.couleur)))
 	material.set_shader_parameter("opacite", float(spec.opacite))
+	if spec.has("pres"):
+		material.set_shader_parameter("pres", Vector2(spec.pres[0], spec.pres[1]))
 	material.set_shader_parameter("derive",
 		0.0 if Settings.values.switch("mouvements_reduits") else 1.0)
 	var mist := MultiMeshInstance3D.new()

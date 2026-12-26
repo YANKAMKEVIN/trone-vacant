@@ -53,6 +53,10 @@ static func create(place_data: Dictionary, profile: Dictionary) -> FarScenery:
 func apply_profile(profile: Dictionary) -> void:
 	var spec: Dictionary = far.region.get("lumiere", {})
 	haze = profile.get("brouillard_couleur", haze)
+	# `brumes` : le voile du lointain peut suivre la teinte du ciel peint plutôt que celle du brouillard.
+	var veils: Dictionary = far.region.get("brumes", {})
+	if veils.has(String(profile.get("moment", "jour"))):
+		haze = Color(String(veils[String(profile.get("moment", "jour"))]))
 	haze_density = float(profile.get("brouillard_densite", haze_density))
 	moment = String(profile.get("moment", "jour"))
 	var ambient: Color = profile.get("ambiance", Color.GRAY)
@@ -83,7 +87,7 @@ func _process(_delta: float) -> void:
 	if camera.far < CAMERA_FAR:
 		camera.far = CAMERA_FAR
 	var at := camera.global_position
-	if sea != null:
+	if sea != null and not (far.region.mer_nuages as Dictionary).has("bancs"):
 		sea.global_position = Vector3(at.x, sea.global_position.y, at.z)
 	if panorama != null:
 		panorama.global_position = at
@@ -91,7 +95,10 @@ func _process(_delta: float) -> void:
 
 func _build() -> void:
 	for ring: Dictionary in far.region.get("anneaux", []):
-		rings.append(_ring_mesh(ring))
+		# `absent` : le lieu met autre chose à la place de cet anneau (des pins modelés, des pics).
+		rings.append(_add_mesh("Anneau_" + String(ring.id), null) if bool(ring.get("absent", false)) else _ring_mesh(ring))
+	if far.region.has("pics"):
+		add_child(_peaks(far.region.pics))
 	# Une région de plaine montre son sol jusqu'à l'horizon à la place de la mer de nuages.
 	plain = FarPlain.build(self)
 	if plain == null:
@@ -180,11 +187,40 @@ static func _quad(verts: PackedVector3Array, colors: PackedColorArray, at: Array
 		colors.append(tone[k])
 
 
+## Cimes qui percent la mer de nuages autour d'un lieu (`pics` : [{at [x, z] du lieu, hauteur (au-dessus de la mer),
+## rayon, graine, neige}]) : un seul maillage ([MountainMesh]).
+func _peaks(specs: Array) -> MeshInstance3D:
+	var peaks: Array[Dictionary] = []
+	var sea_y := FarLayout.cloud_sea_y(far)
+	for spec: Dictionary in specs:
+		var at := Vector2(spec.at[0], spec.at[1])
+		peaks.append({"pied": Vector3(at.x, sea_y - 8.0, at.y), "hauteur": float(spec.hauteur) + 8.0,
+			"rayon": float(spec.rayon), "graine": int(spec.graine), "neige": float(spec.get("neige", 0.55)),
+			"brume": float(spec.get("brume", 0.45)), "voile": FarLayout.veil(far.region, at.length()),
+			"roche": Color(str(spec.get("roche", "#4d545e"))), "dessus": Color(str(spec.get("dessus", "#e4e9f0")))})
+	return mountains("Pics", peaks, 90.0)
+
+
+## Montagnes modelées aux couleurs du moment, prêtes à poser dans le lointain.
+func mountains(id: String, peaks: Array[Dictionary], grain_m: float) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	node.name = id
+	node.mesh = MountainMesh.build(peaks, light)
+	node.material_override = MountainMesh.material(haze, grain_m)
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
 ## Mer de nuages : disque en grille polaire qui suit la caméra, plus clair par bancs, qui rejoint
 ## la couleur de la brume au bord.
 func _sea_mesh() -> MeshInstance3D:
 	var spec: Dictionary = far.region.get("mer_nuages", {})
 	var radius := float(spec.get("rayon", 1200.0))
+	if spec.has("bancs"):
+		var banks := CloudSea.build(spec, radius, haze, light, moment)
+		banks.position.y = FarLayout.cloud_sea_y(far)
+		add_child(banks)
+		return banks
 	var verts := PackedVector3Array()
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
@@ -243,6 +279,15 @@ func _panorama_mesh() -> Node3D:
 	for i in paths.size():
 		material.set_shader_parameter(PANORAMA_PARTS[i], load(String(paths[i])))
 	material.set_shader_parameter("parts", paths.size())
+	# « ciel » : [début, fin] (parts de la hauteur) du fondu vers le ciel peint, que la bande cachait la nuit.
+	if spec.has("ciel"):
+		material.set_shader_parameter("sky_band", float(spec.ciel[1]) - float(spec.ciel[0]))
+		material.set_shader_parameter("sky_end", float(spec.ciel[1]))
+	# « entier » : toute la hauteur de la peinture (sans lui, sa moitié haute seulement).
+	material.set_shader_parameter("etendue", 2.0 if bool(spec.get("entier", false)) else 1.0)
+	# « brume » : part de la hauteur noyée au pied des montagnes peintes.
+	if spec.has("brume"):
+		material.set_shader_parameter("haze_band", float(spec.brume))
 	material.set_shader_parameter("tint", _panorama_tint(spec))
 	material.set_shader_parameter("haze", haze)
 	material.set_shader_parameter("offset", float(spec.get("decalage_deg", 0.0)) / 360.0)

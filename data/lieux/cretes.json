@@ -8,12 +8,20 @@
     "region": "monts_voiles",
     "lieu": "cretes",
     "moment": "jour",
-    "chapitre": 2
+    "chapitre": 2,
+    "etalonnage": {"matin": {"diffusion": 0.03}, "soir": {"diffusion": 0.03}, "nuit": {"diffusion": 0.02}}
   },
   "lointain": {
     "origine": [-140, -470],
     "altitude": 118,
-    "cap_deg": 0
+    "cap_deg": 0,
+    "reglages": {
+      "pied_brume": 12.0,
+      "mer_nuages": {"altitude": 97.0, "rayon": 2200.0, "bancs": {"relief": 26.0, "tuile": 240.0, "calme": 55.0, "derive": 0.8, "horizon": [0.02, 0.3], "moments": {"jour": {"clair": "ccd2da", "sombre": "6d7c92"}}}},
+      "repere": {"forme": "fumee"},
+      "anneaux": {"pins": {"absent": true}, "contreforts": {"absent": true}, "cretes": {"absent": true}},
+      "panorama": {"entier": true, "elevation_bas": -6.0, "elevation_haut": 30.0, "brume": 0.6}
+    }
   },
   "size": {
     "width": 52.0,
@@ -32,8 +40,14 @@
     "stone": "6e7278",
     "floor": "55604f",
     "gold": "b39a5a",
-    "herbe_pied": "3a4230",
-    "herbe_pointe": "a39a6a"
+    "herbe_pied": "5a4a24",
+    "herbe_pointe": "d2ad5c"
+  },
+  "dehors": {
+    "brumes": {"couleur": "d5dbe4", "accord": 0.25, "opacite": 0.5, "pres": [14, 34], "nappes": [
+      [30, -13, -75, 130, 16], [-45, -13, -85, 140, 18], [75, -12, -20, 120, 16], [-70, -12, 5, 120, 16],
+      [50, -12, 60, 120, 16]
+    ]}
   },
   "surfaces": {
     "terre": {
@@ -57,23 +71,27 @@
       "roughness": 0.9
     },
     "roche": {
-      "albedo": "res://assets/decor/chapitre2/textures/cretes_roche.jpg",
-      "tile_m": 3.0,
-      "roughness": 0.95
+      "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
+      "tile_m": 5.0,
+      "roughness": 0.95,
+      "relief": 0.45,
+      "tint": "bdb4a8"
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre2/textures/cretes_herbe.jpg",
-      "tile_m": 3.0,
-      "roughness": 0.95
+      "tile_m": 2.4,
+      "roughness": 0.95,
+      "tint": "a8a07c"
     },
     "stone": {
-      "albedo": "res://assets/decor/chapitre2/textures/cretes_roche.jpg",
+      "albedo": "res://assets/decor/monts/textures/roche_fracturee.jpg",
       "tile_m": 5.0
     },
     "sentier": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_dalles.jpg",
       "tile_m": 2.2,
-      "roughness": 0.85
+      "roughness": 0.85,
+      "tint": "b8aa94"
     },
     "chemin": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
@@ -143,7 +161,7 @@
     },
     {
       "id": "grande_stele",
-      "model": "res://assets/decor/chapitre1/grande_stele.glb",
+      "model": "res://data/decor/stele_sommet.json",
       "position": [
         0,
         0,
@@ -182,9 +200,9 @@
       "id": "pin_1",
       "model": "res://data/decor/pin_monts.json",
       "position": [
-        -4.6,
+        -3.5,
         0,
-        15.5
+        12.1
       ],
       "yaw_deg": 40,
       "height": 3.8,
@@ -195,9 +213,9 @@
       "id": "pin_2",
       "model": "res://data/decor/pin_monts.json",
       "position": [
-        9.0,
+        6.3,
         0,
-        9.5
+        12.0
       ],
       "yaw_deg": 160,
       "height": 3.4,
@@ -208,9 +226,9 @@
       "id": "pin_3",
       "model": "res://data/decor/pin_monts.json",
       "position": [
-        -8.0,
+        -6.2,
         0,
-        -9.0
+        -8.3
       ],
       "yaw_deg": 250,
       "height": 3.6,
@@ -221,9 +239,9 @@
       "id": "pin_4",
       "model": "res://data/decor/pin_monts.json",
       "position": [
-        11.5,
+        10.1,
         0,
-        -15.5
+        -14.4
       ],
       "yaw_deg": 300,
       "height": 3.2,
@@ -731,10 +749,22 @@
         "rayon": 1.8
       }
     ],
+    "arete": {
+      "pente": [0.2, 0.42],
+      "relief": 0.4,
+      "brume": [-19.0, -8.0],
+      "finesse": 2
+    },
+    "bords_fondus": 0.6,
+    "reliefs": [
+      {"centre": [11.8, -11.0], "rayon": 5.0, "hauteur": 5.0},
+      {"centre": [17.6, -12.2], "rayon": 4.5, "hauteur": 5.0},
+      {"centre": [18.2, -5.6], "rayon": 4.5, "hauteur": 7.5}
+    ],
     "talus": {
-      "hauteur": -5.0,
-      "largeur": 7.0,
-      "bruit": 0.8
+      "hauteur": -26.0,
+      "largeur": 10.0,
+      "bruit": 2.4
     },
     "marge": 14.0,
     "bornes": true,
