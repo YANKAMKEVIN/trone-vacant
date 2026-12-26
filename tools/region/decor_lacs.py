@@ -21,7 +21,7 @@ def placed(paddies):
     out += [piece("porte_sud", "porte_lacs", 0, 42.5, 7.6), piece("porte_est", "porte_lacs", 34, 8.6, 7.6, 90), piece("porte_nord", "porte_lacs", 0, -27, 7.6), piece("porte_ouest", "porte_lacs", -34, 8, 7.6, 90)]
     # Le ponton du conseil : une salle à ciel ouvert sur l'eau.
     out += [on("lampe_conseil_0", "lampe_lacs", -34, -21.6, .6, 0, 1.35), on("lampe_conseil_1", "lampe_lacs", -30, -26, .6, 0, 1.35), on("filet_conseil", "filet_brume", -38, -26, 5.2, 50, .2)]
-    for i, (x, z, yaw) in enumerate([(-9, 48, 70), (32, 34, 20), (37, 25, 60), (-28, -30, 100), (12, -33, 30), (-40, 14, 90), (60, -109, 10), (46, -98, 40), (87, -108, 80), (-30, -110, 120), (-58, 8, 60), (-62, 40, 20), (44, 70, 130), (16, 104, 100), (-20, 96, 50)]):
+    for i, (x, z, yaw) in enumerate([(-9, 48, 70), (32, 34, 20), (37, 25, 60), (-28, -30, 100), (12, -33, 30), (-40, 14, 90), (60, -109, 10), (46, -98, 40), (87, -108, 80), (-30, -110, 120), (-58, 8, 60), (-62, 40, 20), (44, 70, 130), (16, 104, 100), (-20, 96, 50), (-8, 111.6, 90)]):  # la dernière : celle de l'arrivée, le nez sur la rive du chenal
         out.append(on(f"pirogue_{i}", "pirogue_roseaux", x, z, 5.0, yaw, .02))
     # Le chenal, les îles basses.
     out += [piece("case_chenal", "case_obus", 27, 104, 5.0, -120), piece("filet_chenal", "filet_brume", 9, 114, 5.2, 60), piece("case_ouest", "case_obus", -86, 38, 5.2, 90), piece("filet_ouest", "filet_brume", -92, 45, 5.2, 20), piece("case_sud", "case_obus", 62, 58, 5.2, -90), piece("puits_ouest", "puits_eteint", -55, 73, 5.4, 40)]

@@ -65,7 +65,7 @@
     },
     {
       "dit": "sika",
-      "texte": "(Il bascule en arrière, dans le lac.)"
+      "texte": "(Il bascule en arrière, dans le lac.)", "plan": "insert", "objet": "lac"
     },
     {
       "cinematique": false
@@ -88,6 +88,10 @@
       "etiquette": "repeche"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "owona_repeche"
+    },
+    {
       "dit": "sika",
       "texte": "(Elle le tire sur la pierre. Il crache de l'eau, la regarde, et s'en va sans un mot.)"
     },
@@ -104,7 +108,7 @@
     },
     {
       "dit": "sika",
-      "texte": "(L'eau se referme. Sur la rive, un chercheur a tout vu, et s'enfuit.)"
+      "texte": "(L'eau se referme. Sur la rive, un chercheur a tout vu, et s'enfuit.)", "plan": "insert", "objet": "lac"
     },
     {
       "pose": {

@@ -7,6 +7,10 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "chenal_pose"
+    },
+    {
       "evenement": "reve",
       "lignes": [
         "Une voix d'homme, loin, de l'autre côté du rêve. Il marche dans la poussière.",
@@ -20,16 +24,30 @@
       "duree": 3.0
     },
     {
+      "evenement": "jeu_scene",
+      "id": "chenal_pirogue"
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle s'éveille au fond d'une pirogue. Le collier, d'instinct, glisse sous son pagne.)"
+      "texte": "(Elle s'éveille au fond d'une pirogue. Le collier, d'instinct, glisse sous son pagne.)",
+      "plan": "insert",
+      "objet": "sika"
     },
     {
       "dit": "ndeye",
-      "texte": "Tu dors, je pagaie. Tu rêves, je pagaie. Un jour, c'est toi qui pagaieras."
+      "texte": "Tu dors, je pagaie. Tu rêves, je pagaie. Un jour, c'est toi qui pagaieras.",
+      "plan": "insert",
+      "objet": "ndeye"
     },
     {
       "dit": "ndeye",
-      "texte": "(La pirogue tangue. Quelque chose de long passe sous la coque.) … Et ce jour-là, il n'y aura pas d'anguilles."
+      "texte": "(La pirogue tangue. Quelque chose de long passe sous la coque.) … Et ce jour-là, il n'y aura pas d'anguilles.",
+      "plan": "insert",
+      "objet": "eau"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "chenal_rive"
     },
     {
       "cinematique": false

@@ -45,7 +45,7 @@ def pose(place, tool, chapter, triggers, actors, fights, lines, people, own=(), 
 
     out = [{**outil.merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in triggers.items()] + list(own)
     who = [{**outil.merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in actors.items()]
-    who += [{"id": k, "personnage": name, "corps": body, "position": at, "orientation_deg": turn, "si": si} for k, (name, body, at, turn, si) in (crowd or {}).items()]
+    who += [{"id": k, "personnage": name, "corps": body, "position": at, "orientation_deg": turn, "si": si, **({"pendant": rest[0]} if rest else {})} for k, (name, body, at, turn, si, *rest) in (crowd or {}).items()]
     # extras : corps du récit sans tenue d'emprunt, id → (personnage, [x, z], orientation, condition).
     who += [{"id": k, "personnage": name, "position": at, "orientation_deg": turn, "si": si} for k, (name, at, turn, si) in (extras or {}).items()]
     for t in out:

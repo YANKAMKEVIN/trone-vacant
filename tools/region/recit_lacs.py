@@ -28,6 +28,8 @@ CARE, NIGHT, COUNCIL, OATH = "ch6.etape=soins", "ch6.etape=nuit", "ch6.etape=con
 SEEN = "ch6.etape=mbanda & !recit.ch6_02_patrouille"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide. Bintou, Nanga et Owona suivent leurs figures peintes.
 CROWD = {
+    # Ndèye à la poupe de la pirogue d'arrivée, le temps de la scène ; ensuite elle suit Sika.
+    "ndeye_pirogue": ("ndeye", "ndeye", [-8, 110.15], 180, "ch6.etape=chenal", "ch6_01_reve"),
     "owona": ("owona", "owona", [1.6, 15.4], 0, SEEN), "lance_a": ("soldat_lance", "garde_essomba", [-1.6, 14.6], 10, SEEN), "lance_b": ("soldat_lance", "garde_essomba", [4.8, 14.8], -20, SEEN),
     "nanga_jour": ("nanga", "nanga", [-4.6, 19.6], 30, "ch6.etape=mbanda"), "bintou": ("bintou", "bintou", [10.4, 7.0], -60, CARE), "sadio": ("sadio", "sadio", [7.4, 11.4], 120, CARE),
     "nanga_nuit": ("nanga", "nanga", [-11.6, .2], 40, NIGHT + " | " + CARE), "nanga_conseil": ("nanga", "nanga", [-35.4, -25], 60, COUNCIL + " | " + OATH), "lance_conseil": ("soldat_lance", "garde_essomba", [-31.4, -27], 10, COUNCIL),
@@ -36,7 +38,7 @@ CROWD = {
     "riziculteuse": ("riziculteuse", "riziculteuse", [18.4, -9.2], -60, CARE + " | " + NIGHT), "enfant": ("enfant_mbanda", "enfant_bleu", [6, -9], -40, NIGHT + " & !quete.lacs_cache=finie"),
     "coumba": ("coumba", "coumba", [106.6, -43.6], -100, "ch6.etape=sadio & !coumba.compagne"), "sadio_ilot": ("sadio", "sadio", [99, -98.4], 20, "ch6.etape=ilot"), "bintou_ilot": ("bintou", "bintou", [100.4, -97.4], 0, "ch6.etape=ilot"),
     "batelier_camp": ("batelier", "batelier", [-73.4, -36.4], 20, "ch6.etape=camp & lacs.choix=jour"), "ebene": ("ebene", "lancier_bandeau", [-91.4, -52.4], 20, "ch6.etape=camp"),
-    "otage_a": ("villageois", "pecheuse", [-87, -55], 40, "ch6.etape=camp"), "otage_b": ("villageois", "jeune_kelenga", [-88.6, -56.4], 60, "ch6.etape=camp"), "owona_sommet": ("owona", "owona", [-86, -92.6], 120, "ch6.etape=colonne"),
+    "otage_a": ("villageois", "pecheuse", [-87, -55], 40, "ch6.etape=camp"), "otage_b": ("villageois", "jeune_kelenga", [-88.6, -56.4], 60, "ch6.etape=camp"), "owona_sommet": ("owona", "owona", [-78.8, -95], 84, "ch6.etape=colonne"),
 }
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)
 FIGHTS = {

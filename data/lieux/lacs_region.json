@@ -1145,6 +1145,22 @@
    "absolu": true
   },
   {
+   "id": "pirogue_15",
+   "type": "pirogue_roseaux",
+   "position": [
+    -8,
+    0.02,
+    111.6
+   ],
+   "yaw_deg": 90,
+   "taille": [
+    5.0,
+    5.0,
+    1
+   ],
+   "absolu": true
+  },
+  {
    "id": "case_chenal",
    "type": "case_obus",
    "position": [

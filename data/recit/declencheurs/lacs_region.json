@@ -45,6 +45,7 @@
     {"id": "ndeye", "si": "!chapitre6.fini"}
   ],
   "acteurs": [
+    {"id": "ndeye_pirogue", "personnage": "ndeye", "corps": "ndeye", "position": [-8, 110.15], "orientation_deg": 180, "si": "ch6.etape=chenal", "pendant": "ch6_01_reve"},
     {"id": "owona", "personnage": "owona", "corps": "owona", "position": [1.6, 15.4], "orientation_deg": 0, "si": "ch6.etape=mbanda & !recit.ch6_02_patrouille"},
     {"id": "lance_a", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [-1.6, 14.6], "orientation_deg": 10, "si": "ch6.etape=mbanda & !recit.ch6_02_patrouille"},
     {"id": "lance_b", "personnage": "soldat_lance", "corps": "garde_essomba", "position": [4.8, 14.8], "orientation_deg": -20, "si": "ch6.etape=mbanda & !recit.ch6_02_patrouille"},
@@ -70,7 +71,7 @@
     {"id": "ebene", "personnage": "ebene", "corps": "lancier_bandeau", "position": [-91.4, -52.4], "orientation_deg": 20, "si": "ch6.etape=camp"},
     {"id": "otage_a", "personnage": "villageois", "corps": "pecheuse", "position": [-87, -55], "orientation_deg": 40, "si": "ch6.etape=camp"},
     {"id": "otage_b", "personnage": "villageois", "corps": "jeune_kelenga", "position": [-88.6, -56.4], "orientation_deg": 60, "si": "ch6.etape=camp"},
-    {"id": "owona_sommet", "personnage": "owona", "corps": "owona", "position": [-86, -92.6], "orientation_deg": 120, "si": "ch6.etape=colonne"}
+    {"id": "owona_sommet", "personnage": "owona", "corps": "owona", "position": [-78.8, -95], "orientation_deg": 84, "si": "ch6.etape=colonne"}
   ],
   "en_marchant": [
     {"id": "lac_vue", "position": [14, 124], "rayon": 6, "dit": "ndeye", "texte": "On dirait que le ciel est tombé dans l'eau et que personne n'est venu le ramasser."},

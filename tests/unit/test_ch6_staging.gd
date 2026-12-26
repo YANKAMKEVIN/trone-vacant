@@ -25,23 +25,59 @@ func test_a_guest_never_exceeds_the_visible_bodies() -> void:
 	for i in FollowTrail.load_default().max_followers: full.append("x%d" % i)
 	assert_eq(PartyFollowers.with_guests(_state({}), full.duplicate()), full)
 
-func test_owona_kneels_then_falls_back_before_the_choice() -> void:
+func _ground(x: float, z: float) -> float:
+	var region := _json("res://data/regions/lacs_region.json")
+	var heights := Marshalls.base64_to_raw(str(region.hauteurs))
+	return heights.decode_s16((int(round(z + 150.0)) * int(region.cote) + int(round(x + 150.0))) * 2) / 100.0
+
+func test_owona_kneels_then_falls_back_into_the_lake() -> void:
 	var steps: Array = _json("res://data/recit/scenes/ch6_11_owona.json").etapes
 	var order: Array[String] = []
 	for step: Dictionary in steps:
 		if step.get("evenement", "") == "jeu_scene": order.append(str(step.id))
 		elif step.has("choix"): order.append("choix")
-	assert_eq(order, ["owona_genoux", "owona_bascule", "choix"] as Array[String])
+	assert_eq(order, ["owona_genoux", "owona_bascule", "choix", "owona_repeche"] as Array[String])
 	var takes: Dictionary = _json("res://data/recit/interpretation_3d.json").scenes
 	var kneel: Array = takes.owona_genoux.acteurs.owona
 	assert_eq(str(kneel[kneel.size() - 1].pose), "genou_leve")
+	assert_true(bool(takes.owona_genoux.pieds_au_sol.owona), "le genou touche le sol, il ne flotte pas")
 	var fall: Array = takes.owona_bascule.acteurs.owona
-	assert_eq(str(fall[fall.size() - 1].pose), "bascule")
-	var from := Vector2(fall[0].position[0], fall[0].position[1])
-	var to := Vector2(fall[fall.size() - 1].position[0], fall[fall.size() - 1].position[1])
-	var sika: Array = takes.owona_bascule.heros.sika
-	var hero := Vector2(sika[0].position[0], sika[0].position[1])
-	assert_gt(to.distance_to(hero), from.distance_to(hero) + 1.0, "il bascule loin de Sika")
+	var from: Array = fall[0].position
+	var to: Array = fall[fall.size() - 1].position
+	assert_gt(_ground(from[0], from[1]), 12.5, "il part du plateau")
+	assert_lt(_ground(to[0], to[1]), -0.3, "il finit dans l'eau du lac, qui est à zéro")
+	assert_true(takes.owona_bascule.inserts.has("lac"), "la réplique de la chute regarde l'eau")
+	# Il tient le bord, dos au lac : derrière lui, le sol tombe.
+	var sika: Array = takes.owona_genoux.heros.sika[1].position
+	var away := Vector2(from[0] - sika[0], from[1] - sika[1]).normalized()
+	assert_lt(_ground(from[0] + away.x * 10.0, from[1] + away.y * 10.0), 11.0)
+	var rescued: Array = takes.owona_repeche.acteurs.owona
+	assert_between(_ground(rescued[0].position[0], rescued[0].position[1]), 0.1, 1.5, "repêché sur la berge")
+
+func test_the_chapter_opens_in_a_pirogue_on_the_water() -> void:
+	var steps: Array = _json("res://data/recit/scenes/ch6_01_reve.json").etapes
+	var order: Array[String] = []
+	for step: Dictionary in steps:
+		if step.has("evenement"): order.append(str(step.get("id", step.evenement)))
+	assert_eq(order, ["chenal_pose", "reve", "carton", "chenal_pirogue", "chenal_rive"] as Array[String])
+	var takes: Dictionary = _json("res://data/recit/interpretation_3d.json").scenes
+	var boat := {}
+	for piece: Dictionary in _json("res://data/lieux/lacs_region.json").batisses:
+		if str(piece.id) == "pirogue_15": boat = piece
+	assert_eq(str(boat.get("type", "")), "pirogue_roseaux")
+	var hull := Vector2(boat.position[0], boat.position[2])
+	for take: String in ["chenal_pose", "chenal_pirogue"]:
+		var sika: Array = takes[take].heros.sika[0].position
+		var ndeye: Array = takes[take].acteurs.ndeye_pirogue[0].position
+		for seat: Array in [sika, ndeye]:
+			assert_lt(Vector2(seat[0], seat[1]).distance_to(hull), 2.0, "à bord")
+			assert_lt(_ground(seat[0], seat[1]), 0.0, "sur l'eau")
+	var landed: Array = takes.chenal_rive.heros.sika
+	assert_gt(_ground(landed[landed.size() - 1].position[0], landed[landed.size() - 1].position[1]), 0.0, "Sika reprend la main sur la rive")
+	var stern := {}
+	for member: Dictionary in _json("res://data/recit/declencheurs/lacs_region.json").acteurs:
+		if str(member.id) == "ndeye_pirogue": stern = member
+	assert_eq(str(stern.get("pendant", "")), "ch6_01_reve", "ensuite Ndèye suit Sika")
 
 func test_nanga_holds_his_son_only_when_ebene_came_back() -> void:
 	var steps: Array = _json("res://data/recit/scenes/ch6_12_serment.json").etapes
