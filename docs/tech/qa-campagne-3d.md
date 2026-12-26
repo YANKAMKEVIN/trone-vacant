@@ -1273,3 +1273,18 @@ Planches : `docs/qa/captures/campagne-2026-12-24/ch4-aya-rempart.jpg` et `ch4-ew
 - Une villageoise d'ambiance (porteuse d'eau) se tient près du rempart : les cadres l'évitent, elle n'est pas dirigée.
 - Non vérifié : téléphone, son, niveau moyen, anglais à l'image. Aucun 18/20 validé.
 
+
+## Chapitre 3, troisième passe — `21bc96b2` (autel) et `27832f03` (Soin)
+
+Réponse au second tour de critique. Scènes réelles filmées par le banc muet (fenêtre minimisée, pilote audio Dummy, profil isolé), deux branches par scène.
+
+| Scène | Branche | Images | Fin | Drapeaux |
+|---|---|---|---|---|
+| Autel | montrée | 4 163 | finie | `montree`, `owona_montree`, `vision`, allégeance 4 |
+| Autel | cachée | 3 695 | finie | `cachee`, `owona`, `vision`, allégeance 0 |
+| Soin | revenir | 5 640 | finie | `revenue`, `soin`, deux meutes, allégeance Ndèye 3 |
+| Soin | rester cachée | 5 625 | finie | `attendue`, `soin`, deux meutes |
+
+- Planches : `autel3-cachee.jpg`, `autel3-montree.jpg`, `soin3-morsure.jpg`, `soin3-cadres.jpg` dans `docs/qa/captures/campagne-2026-12-24/`.
+- Tests : `altar` 13/13, `gorge` 20/20 (nouveau `tests/unit/test_gorge_line_frames.gd`), `check_size`, `check_data`, `i18n` verts.
+- Limites : gueule du chien fermée (pas d'os de mâchoire) ; après la coupe le chien finit son attaque puis repart ; le grenier occupe encore environ 15 % du cadre du recul en branche montrée ; cadre « Tes mains… » où Sika est en partie devant Ndèye. Reports listés dans `docs/etat-projet.md`. Aucun 18/20 validé.

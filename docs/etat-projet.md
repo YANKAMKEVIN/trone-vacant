@@ -36,7 +36,21 @@ Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fu
 
 **Chapitre 4 continu** (26/12) : filmé en rendu natif muet depuis la sortie réelle du chapitre 3 : 20 098 images, 2 512 s, parcours fini, sauvegarde de sortie identique avant et après corrections. Trois défauts corrigés et vus au film de contrôle `11325f01` : le capitaine Ewané, ses deux soldats et deux hommes de Kossa jouent enfin sa scène (arrivée, à genoux, départ ou remise selon le choix) ; au rempart de Kossa, Sika se place bras ouverts devant l'enfant, tient après le fragment de mémoire, et les soldats fuient à l'image ; Mère Aya fait face à Sika au Bassin. 7 tests neufs, robot 3D `chapitre4_region` réussi, robot 2D `chapitre4` réussi (270 s, 40 sauvegardes relues). Ouverts : compagnons absents du rempart dans le film du robot, main sur la clé non montrée, Néné sans corps, combats longs, `test_linked_contact` sensible à la charge de la machine. Détail dans `docs/tech/qa-campagne-3d.md`.
 
-Suite : retour du second tour de l'équipe artistique sur le chapitre 3 (Soin et autel), puis chapitre 5 depuis `build/qa-campagne/film-ch4-11325f01/chapitre4_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
+**Chapitre 3, troisième passe (26/12, `21bc96b2` autel, `27832f03` Soin)** — réponse au second tour de l'équipe artistique (Soin 11–12/20, autel 11–14/20, aucun troisième tour complet prévu).
+- Autel : main au flanc visible dans les deux branches (poing sur les côtes, plus à la ceinture) ; branche cachée refilmée de trois quarts face du côté touché, hommes derrière Owona ; grenier réduit dans le recul de la branche montrée. Sika reste visible en branche cachée : Owona vient de la trouver et de la combattre, l'équipe a retiré ce bloquant.
+- Soin : le chien arrive en courant et attaque à hauteur de l'avant-bras levé, arrêt de quatre images, coupe juste après le contact, marque au contact ; quatre répliques passent de la caméra automatique à un cadre de groupe (appel de Tano, « Tes mains… », « Te voilà », « Ils reviennent »).
+- Preuves : `docs/qa/captures/campagne-2026-12-24/autel3-*.jpg`, `soin3-*.jpg` ; films de scène réelle, deux branches chacun. Tests `altar` 13/13, `gorge` 20/20.
+
+**Reportés (acceptés par l'équipe, à condition d'être écrits ici)**
+- Gueule du chien : le modèle n'a pas d'os de mâchoire, elle reste fermée. À reprendre avec le modèle.
+- Peau de Sika, décor large de la Gorge, panier, boule jaune, alerte de Tano, cueillette.
+- Visages de Ndèye et Tano (orbites sombres) : lot visage ; d'ici là aucun cadre plus serré que la taille sur eux.
+- Rocher de la Gorge à refaire par le générateur avant fusion.
+- Autel : coup sans cause visible, aveu sans Sika, personnages qui disparaissent en fin de scène.
+- Chapitre 4 : Néné sans corps, combats longs.
+- Pour Kevin : place de la phrase « Un dernier chien bondit… », pose de victoire avant les répliques graves, âge apparent de Ndèye et Tano, glyphes restant allumés.
+
+Suite : bloquants du premier tour de critique du chapitre 4 (lance du soldat, genou d'Ewané, Ndèye à l'image, hommes de Kossa, entrée de Sika), puis chapitre 5 depuis `build/qa-campagne/film-ch4-11325f01/chapitre4_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12
 
