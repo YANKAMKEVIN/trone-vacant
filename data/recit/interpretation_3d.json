@@ -7854,7 +7854,27 @@
             "contact": 1
           },
           {
-            "temps": 3.8,
+            "temps": 3.3,
+            "position": [
+              -97.625,
+              96.975
+            ],
+            "yaw": -48.0,
+            "pose": "flechit",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.62,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "a_terre",
+            "souffle": 0.2
+          },
+          {
+            "temps": 3.95,
             "position": [
               -97.75,
               96.95
@@ -8112,10 +8132,139 @@
             0
           ]
         },
-        "tombee": {
+        "flechit": {
+          "Hips": [
+            0,
+            0,
+            -14
+          ],
+          "Spine": [
+            20,
+            -6,
+            0
+          ],
+          "Spine2": [
+            12,
+            -6,
+            0
+          ],
+          "Head": [
+            16,
+            -20,
+            0
+          ],
+          "LeftUpLeg": [
+            -62,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            104,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -38,
+            0,
+            10
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -20
+          ],
+          "LeftForeArm": [
+            -50,
+            0,
+            0
+          ],
+          "RightArm": [
+            -20,
+            0,
+            24
+          ],
+          "RightForeArm": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "a_terre": {
           "_sol": [
             1,
             0.11,
+            0
+          ],
+          "Hips": [
+            0,
+            0,
+            -62
+          ],
+          "Spine": [
+            16,
+            -10,
+            0
+          ],
+          "Spine2": [
+            10,
+            -10,
+            0
+          ],
+          "Head": [
+            10,
+            -45,
+            0
+          ],
+          "LeftUpLeg": [
+            -52,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -30,
+            0,
+            18
+          ],
+          "RightLeg": [
+            70,
+            0,
+            0
+          ],
+          "RightArm": [
+            -40,
+            0,
+            42
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -70,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -60,
+            0,
+            0
+          ]
+        },
+        "tombee": {
+          "_sol": [
+            1,
+            0.08,
             0
           ],
           "Hips": [
@@ -8126,17 +8275,22 @@
           "Spine": [
             10,
             -12,
-            0
+            -5
           ],
           "Spine2": [
             8,
             -12,
-            0
+            -9
+          ],
+          "Neck": [
+            0,
+            0,
+            -18
           ],
           "Head": [
             0,
             -65,
-            10
+            -22
           ],
           "LeftUpLeg": [
             -28,
@@ -8854,6 +9008,17 @@
               97.1
             ],
             "yaw": 41.2,
+            "pose": "coude",
+            "souffle": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 9.9,
+            "position": [
+              -97.9,
+              97.1
+            ],
+            "yaw": 41.2,
             "pose": "appuyee",
             "souffle": 0.2,
             "regard": "sika"
@@ -8996,7 +9161,7 @@
         "tombee": {
           "_sol": [
             1,
-            0.11,
+            0.08,
             0
           ],
           "Hips": [
@@ -9007,17 +9172,22 @@
           "Spine": [
             10,
             -12,
-            0
+            -5
           ],
           "Spine2": [
             8,
             -12,
-            0
+            -9
+          ],
+          "Neck": [
+            0,
+            0,
+            -18
           ],
           "Head": [
             0,
             -65,
-            10
+            -22
           ],
           "LeftUpLeg": [
             -28,
@@ -9056,6 +9226,68 @@
           ],
           "LeftForeArm": [
             -70,
+            0,
+            0
+          ]
+        },
+        "coude": {
+          "Hips": [
+            -70,
+            0,
+            0
+          ],
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            14,
+            0,
+            0
+          ],
+          "Neck": [
+            22,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -20,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -16,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            6,
+            0,
+            0
+          ],
+          "RightLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            40,
+            0,
+            0
+          ],
+          "RightArm": [
+            40,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -45,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -45,
             0,
             0
           ]
@@ -9546,7 +9778,7 @@
             "fin": 7.3,
             "reste": 0.45,
             "lumiere": 1.0,
-            "portee": 0.95,
+            "portee": 0.9,
             "energie": 2.4,
             "filaments": 7,
             "epaisseur": 0.011,

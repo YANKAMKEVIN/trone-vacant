@@ -1374,3 +1374,17 @@ Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch3-autel-main.jpg` (bra
 
 Limite : dans la branche cachée, Owona reste dans l'ombre portée du dortoir sur les plans larges ; la main se lit surtout au plan de l'aveu.
 
+## Chapitre 3, Soin : la chute et le redressement de Ndèye (critique artistique, 26/12)
+
+Critique : 14/20. Trois points repris.
+
+1. **Chute d'un bloc, jambes raides.** Entre la morsure et le sol, deux poses nouvelles : `flechit` (les genoux cèdent, le buste part) puis `a_terre` (hanche au sol, genoux encore pliés), avant `tombee`.
+2. **Tête et épaule décollées.** `tombee` penche le buste, le cou et la tête vers le sol et l'épaisseur d'appui passe de 0,11 à 0,08 m : la base du crâne descend de 0,27 à 0,21 m, l'épaule porte.
+3. **Saut couché-assis à la coupe.** Elle passait de couchée sur le flanc à assise en une image. Au plan large, elle est maintenant sur le dos, en appui sur les coudes (`coude`), et se redresse à vue en 1,3 s avant de s'asseoir.
+
+La portée de la lueur du Soin passe de 0,95 à 0,90 m : le visage de Sika restait à un millimètre du seuil du test, qui échouait selon l'ordre de passage.
+
+Preuves : planche `docs/qa/captures/campagne-2026-12-24/ch3-soin-chute.jpg`, clip des deux prises `build/qa-campagne/derniere-passe/ch3-soin-chute.mp4` (banc d'essai des prises, le rond turquoise est le repère du banc) ; scène réelle complète rejouée avec la chute (5 640 images, finie). `tests/integration/test_gorge_fall.gd` 2/2, 53 tests gorge, soin et poses verts, dont celui de la lueur.
+
+Limites : la coupe reste un raccord, pas un mouvement continu du flanc au dos (essayé : le corps décolle pendant le mélange des deux poses) ; la scène complète n'a pas été refilmée après le dernier réglage du redressement.
+

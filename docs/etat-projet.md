@@ -81,6 +81,8 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Chapitre 3, autel (26/12)** : la main droite d'Owona croise le buste et tient la blessure sous les côtes, du côté de la caméra, dans les deux branches ; test ajouté. Reste l'ombre du dortoir sur la branche cachée.
 
+**Chapitre 3, Soin (26/12)** : les genoux de Ndèye cèdent avant le sol, sa tête et son épaule reposent, et elle se redresse à vue depuis le dos au lieu de sauter de couchée à assise. Le raccord flanc-dos reste une coupe.
+
 Suite : chapitre 9 depuis `build/qa-campagne/film-ch8-9457c768/chapitre8_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
 
 ## Dernière passe vérifiée — 25/12

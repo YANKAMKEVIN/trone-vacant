@@ -45,5 +45,28 @@ func test_ndeye_lies_on_the_ground_after_the_bite() -> void:
 	for name_: String in heights:
 		lowest = minf(lowest, float(heights[name_]))
 		if name_ in LOW: assert_lt(float(heights[name_]), .5, name_ + " repose près du sol")
-	assert_almost_eq(lowest, .11, .02, "l'appui le plus bas touche le sol sans s'y enfoncer")
+	assert_almost_eq(lowest, .08, .02, "l'appui le plus bas touche le sol sans s'y enfoncer")
 	place.free()
+
+
+func test_her_knees_give_way_before_the_ground_and_she_rises_from_her_back() -> void:
+	var takes: Dictionary = DataFile.load_dict(ScenePerformance.STORY_PATH).scenes
+	var fall: Array = takes.gorge_dernier_chien.acteurs.ndeye
+	var order: Array[String] = []
+	for key: Dictionary in fall:
+		var pose := str(key.get("pose", ""))
+		if pose != "" and (order.is_empty() or order[order.size() - 1] != pose): order.append(pose)
+	assert_eq(order.slice(order.size() - 4), ["mordue", "flechit", "a_terre", "tombee"] as Array[String])
+	var poses: Dictionary = takes.gorge_dernier_chien.poses
+	assert_gt(float(poses.flechit.LeftLeg[0]), 80.0, "les genoux plient, elle ne tombe pas d'un bloc")
+	assert_lt(float(poses.tombee.Head[2]), 0.0, "la tête penche vers le sol")
+	var heal: Dictionary = takes.gorge_premier_soin
+	var cut := float(heal.plans[0].duree) + float(heal.plans[1].duree)
+	var rise: Array = heal.acteurs.ndeye
+	for i in rise.size():
+		if str(rise[i].get("pose", "")) != "coude": continue
+		assert_almost_eq(float(rise[i].temps), cut, 0.05, "elle quitte le sol à la coupe")
+		assert_eq(str(rise[i + 1].pose), "appuyee")
+		assert_gt(float(rise[i + 1].temps) - float(rise[i].temps), 1.0, "puis se redresse à vue, sans saut")
+		return
+	fail_test("pas de pose sur le dos avant de s'asseoir")
