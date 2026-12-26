@@ -4,16 +4,19 @@ extends RefCounted
 
 static func update(take: ScenePerformance, key: String, phases: Array, at: float) -> void:
 	var entry: Dictionary = take.objects.get(key, {})
-	var item: Node3D = entry.get("node")
-	if not is_instance_valid(item):
-		item = _build(phases[0])
-		if item == null: return
-		# Un seul exemplaire : la prise suivante reprend l'objet de la précédente.
+	var held: Variant = entry.get("node")
+	var item: Node3D = held if is_instance_valid(held) else null
+	if item == null:
+		# Un seul exemplaire : la prise suivante reprend l'objet de la précédente, sans le reconstruire.
 		for other: Node in take.place.get_children():
 			if other is ScenePerformance and other != take and other.objects.has(key):
-				var old: Node3D = other.objects[key].get("node")
-				if is_instance_valid(old) and old.has_meta("echelle"): old.queue_free()
+				var old: Variant = other.objects[key].get("node")
 				other.objects.erase(key)
+				if not is_instance_valid(old) or not (old as Node).has_meta("echelle"): continue
+				if item == null: item = old
+				else: (old as Node).queue_free()
+		if item == null: item = _build(phases[0])
+		if item == null: return
 		entry = {"node": item, "phase": -1}
 		take.objects[key] = entry
 		var item_id := item.get_instance_id()
@@ -24,7 +27,6 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	if int(entry.phase) == index: return
 	entry.phase = index
 	var phase: Dictionary = phases[index]
-	if item.get_parent() != null: item.get_parent().remove_child(item)
 	var turn: Array = phase.get("rotation_deg", [0, 0, 0])
 	item.rotation = Vector3(deg_to_rad(turn[0]), deg_to_rad(turn[1]), deg_to_rad(turn[2]))
 	if phase.has("acteur"):
@@ -33,6 +35,8 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		var bone := DialoguePose.bone_of(skeleton, str(phase.get("os", "RightHand"))) if skeleton != null else -1
 		if bone < 0: return
 		var holder := skeleton.get_node_or_null("Porte_" + key) as BoneAttachment3D
+		# Même main, nouveau geste : l'objet reste sur son attache (la quitter la libérerait).
+		if item.get_parent() != null and item.get_parent() != holder: item.get_parent().remove_child(item)
 		if holder == null:
 			holder = BoneAttachment3D.new()
 			holder.name = "Porte_" + key
@@ -40,12 +44,20 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 			var holder_id := holder.get_instance_id()
 			item.tree_exiting.connect(func() -> void: _free(holder_id), CONNECT_ONE_SHOT)
 		holder.bone_idx = bone
-		holder.add_child(item)
+		if item.get_parent() != holder: holder.add_child(item)
+		# Une arme sans rotation imposée garde la prise du combat : elle suit la main, quel que soit le geste.
+		if phases[0].has("arme") and not phase.has("rotation_deg"):
+			var grip: Dictionary = ArmamentMesh.data().armes[str(phases[0].arme)]
+			item.rotation_degrees = Vector3(grip.rotation_deg[0], grip.rotation_deg[1], grip.rotation_deg[2])
+			item.position = Vector3(grip.position[0], grip.position[1], grip.position[2])
+			item.scale = Vector3.ONE * float(item.get_meta("echelle")) / skeleton.global_basis.get_scale().abs()
+			return
 		# Décalage en mètres dans le repère du corps, quel que soit l'échelle du squelette.
 		var offset: Array = phase.get("decalage", [0, 0, 0])
 		item.global_position = holder.global_position + (body.frame as Node3D).global_basis.orthonormalized() * Vector3(offset[0], offset[1], offset[2])
 		item.global_basis = (body.frame as Node3D).global_basis.orthonormalized() * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle")))
 		return
+	if item.get_parent() != null: item.get_parent().remove_child(item)
 	take.add_child(item)
 	var p: Array = phase.point
 	item.position = Vector3(p[0], take.place.layout.ground_y(p[0], p[2]) + float(p[1]), p[2])
@@ -59,6 +71,18 @@ static func _free(id: int) -> void:
 
 
 static func _build(spec: Dictionary) -> Node3D:
+	# Une arme du registre d'Ekondo (`armes_combat.json`), à sa taille réelle, hampe selon Y.
+	if spec.has("arme"):
+		var blade := ArmamentMesh.mesh_for(str(spec.arme))
+		if blade == null: return null
+		var weapon := MeshInstance3D.new()
+		weapon.mesh = blade
+		weapon.layers = 3
+		var held := Node3D.new()
+		held.name = "Arme"
+		held.add_child(weapon)
+		held.set_meta("echelle", float(spec.get("echelle", 1.0)))
+		return held
 	var path := str(spec.get("modele", ""))
 	if not ResourceLoader.exists(path): return null
 	var model := (load(path) as PackedScene).instantiate() as Node3D

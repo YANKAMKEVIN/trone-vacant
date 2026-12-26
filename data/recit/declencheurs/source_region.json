@@ -81,6 +81,8 @@
     {"id": "soldat_1", "personnage": "soldat_lance", "position": [99, 55], "orientation_deg": 180, "si": "ch4.etape=rempart", "corps": "garde_essomba", "combat": "soldats_kossa"},
     {"id": "soldat_2", "personnage": "soldat_lance_b", "position": [101, 57], "orientation_deg": 190, "si": "ch4.etape=rempart", "corps": "lancier_casque", "combat": "soldats_kossa"},
     {"id": "enfant_soir", "personnage": "villageois", "position": [92.6, 52], "orientation_deg": 40, "si": "ch4.etape=rempart", "corps": "enfant_place"},
+    {"id": "ndeye_rempart", "personnage": "ndeye", "position": [92.9, 50.5], "orientation_deg": 235, "si": "ch4.etape=rempart"},
+    {"id": "tano_rempart", "personnage": "tano", "position": [91.6, 50.9], "orientation_deg": 240, "si": "ch4.etape=rempart"},
     {"id": "porteur", "personnage": "porteur_eau", "corps": "batelier", "position": [-33.6, -42], "orientation_deg": -30, "si": "!ch4.etape"},
     {"id": "cheffe", "personnage": "cheffe_kossa", "corps": "cheffe_kossa", "position": [87.2, 56.4], "orientation_deg": 40, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "mere_malade", "personnage": "mere_kossa", "corps": "mere_kossa", "position": [82.8, 71.2], "orientation_deg": 80, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},

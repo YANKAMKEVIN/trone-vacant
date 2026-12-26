@@ -189,6 +189,31 @@ func test_the_rampart_scene_keeps_its_lines_fragment_fight_and_unlock() -> void:
 			var tag := str(int(step.fragment)) if step.has("fragment") else str(step.get("id", step.get("groupe", "")))
 			seen.append(str(step.evenement) + " " + tag)
 		runner.advance()
-	assert_eq(seen, ["jeu_scene kossa_rempart_devant", "reve 3", "jeu_scene kossa_rempart_tient", "combat soldats_kossa", "jeu_scene kossa_rempart_fuite"])
+	assert_eq(seen, ["jeu_scene kossa_rempart_tribut", "jeu_scene kossa_rempart_menace", "jeu_scene kossa_rempart_devant", "reve 3", "jeu_scene kossa_rempart_tient", "combat soldats_kossa", "jeu_scene kossa_rempart_fuite"])
 	assert_true(bool(flags.get("deblocage.voie.rempart", false)))
 	assert_eq(str(flags.get("ch4.etape", "")), "tombeau")
+
+func test_the_soldier_holds_a_real_spear_and_lowers_it_before_sika_steps_in() -> void:
+	var place := await _place(REMPART, Vector2(97, 47.6), "ch4_05_rempart")
+	var rest := _take(place, "kossa_rempart_tribut")
+	rest.settle()
+	await wait_process_frames(2)
+	var soldier: Dictionary = StagingCast.find(place, place.story.cast, "soldat_lance")
+	var holders := (soldier.skeleton as Skeleton3D).find_children("Porte_lance_soldat", "", false, false)
+	assert_eq(holders.size(), 1, "une seule lance, dans sa main")
+	var spear := (holders[0] as Node3D).get_child(0) as Node3D
+	assert_gt(absf(spear.global_basis.y.normalized().y), .8, "au repos, la hampe est dressée")
+	var threat := _take(place, "kossa_rempart_menace")
+	threat.settle()
+	await wait_process_frames(2)
+	holders = (soldier.skeleton as Skeleton3D).find_children("Porte_lance_soldat", "", false, false)
+	assert_eq(holders.size(), 1, "la même lance passe d'une prise à l'autre")
+	spear = (holders[0] as Node3D).get_child(0) as Node3D
+	var shaft := spear.global_basis.y.normalized()
+	assert_lt(absf(shaft.y), .45, "abaissée, la hampe est presque à l'horizontale")
+	var child := Vector3(92.6, spear.global_position.y, 52.0) - spear.global_position
+	assert_gt(absf(shaft.dot(child.normalized())), .8, "elle vise l'enfant")
+	for who: String in ["ndeye", "tano"]:
+		assert_false(StagingCast.find(place, place.story.cast, who).is_empty(), who + " a un corps au rempart")
+	place.free()
+

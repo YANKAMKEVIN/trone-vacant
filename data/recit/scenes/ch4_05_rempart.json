@@ -4,6 +4,10 @@
   "lieu": "kossa",
   "etapes": [
     {
+      "evenement": "jeu_scene",
+      "id": "kossa_rempart_tribut"
+    },
+    {
       "dit": "soldat_lance",
       "texte": "Le tribut de la dernière lune, cheffe. Et vos soigneuses viennent avec nous : l'armée a des blessés."
     },
@@ -12,8 +16,14 @@
       "texte": "Vous avez noyé nos rizières. Il n'y a pas de tribut."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "kossa_rempart_menace"
+    },
+    {
       "dit": "soldat_lance",
-      "texte": "Alors on prendra autre chose. (Il lève sa lance vers l'enfant couché sur la natte.)"
+      "texte": "Alors on prendra autre chose. (Il lève sa lance vers l'enfant couché sur la natte.)",
+      "plan": "insert",
+      "objet": "menace"
     },
     {
       "cinematique": true

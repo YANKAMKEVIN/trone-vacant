@@ -13359,7 +13359,7 @@
             "depuis_joueur": true
           },
           {
-            "temps": 7.2,
+            "temps": 6.2,
             "position": [
               33.4,
               39.4
@@ -13368,6 +13368,16 @@
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
+          },
+          {
+            "temps": 7.2,
+            "position": [
+              33.4,
+              39.4
+            ],
+            "yaw": 180,
+            "pose": "regard_bas",
+            "souffle": 0.2
           }
         ]
       },
@@ -13467,7 +13477,7 @@
               33.2,
               52.4
             ],
-            "yaw": 21.0,
+            "yaw": 2.0,
             "pose": "",
             "souffle": 0.2
           },
@@ -13477,27 +13487,27 @@
               33.2,
               52.4
             ],
-            "yaw": 21.0,
+            "yaw": 2.0,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 6.0,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": 21.0,
+            "yaw": 2.0,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 6.5,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": -27.6,
+            "yaw": -6.0,
             "pose": "bras_croises",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13505,10 +13515,10 @@
           {
             "temps": 7.2,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": -27.6,
+            "yaw": -6.0,
             "pose": "bras_croises",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13521,7 +13531,7 @@
               35.6,
               53.2
             ],
-            "yaw": -0.0,
+            "yaw": 10.7,
             "pose": "",
             "souffle": 0.2
           },
@@ -13531,27 +13541,27 @@
               35.6,
               53.2
             ],
-            "yaw": -0.0,
+            "yaw": 10.7,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 6.6,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": -0.0,
+            "yaw": 10.7,
             "pose": "",
             "souffle": 0.2
           },
           {
             "temps": 7.0,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": 26.1,
+            "yaw": 14.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13559,10 +13569,10 @@
           {
             "temps": 7.2,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": 26.1,
+            "yaw": 14.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13736,6 +13746,18 @@
             0,
             0
           ]
+        },
+        "regard_bas": {
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "Neck": [
+            9,
+            0,
+            0
+          ]
         }
       },
       "contacts_heros": {
@@ -13754,42 +13776,42 @@
       "inserts": {
         "genou": {
           "point": [
-            33.4,
-            0.8,
-            43.0
+            33.2,
+            0.5,
+            44.2
           ],
           "de": [
-            32.5,
-            1.1,
-            40.4
+            29.9,
+            1.4,
+            40.6
           ],
-          "champ": 36
+          "champ": 42
         },
         "cle": {
           "point": [
             33.4,
-            1.32,
+            1.5,
             39.4
           ],
           "de": [
-            32.7,
-            1.42,
-            41.1
+            32.85,
+            1.5,
+            40.75
           ],
-          "champ": 27
+          "champ": 21
         },
         "hommes": {
           "point": [
-            33.4,
+            32.9,
             1.2,
-            47.3
+            47.2
           ],
           "de": [
-            32.7,
-            1.6,
-            40.0
+            34.3,
+            1.1,
+            41.3
           ],
-          "champ": 42
+          "champ": 40
         }
       },
       "plans": [
@@ -13976,10 +13998,10 @@
           {
             "temps": 0,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": -27.6,
+            "yaw": -6.0,
             "pose": "bras_croises",
             "souffle": 0.2,
             "regard": "ewane"
@@ -13987,10 +14009,10 @@
           {
             "temps": 0.6,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": 26.6,
+            "yaw": 71.6,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14001,7 +14023,7 @@
               30.6,
               46.0
             ],
-            "yaw": 26.6,
+            "yaw": 71.6,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14033,10 +14055,10 @@
           {
             "temps": 0,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": 26.1,
+            "yaw": 14.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14044,10 +14066,10 @@
           {
             "temps": 0.8,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": -63.4,
+            "yaw": -73.1,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14058,7 +14080,7 @@
               37.8,
               46.4
             ],
-            "yaw": -63.4,
+            "yaw": -73.1,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14454,10 +14476,10 @@
           {
             "temps": 0,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": -27.6,
+            "yaw": -6.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14465,10 +14487,10 @@
           {
             "temps": 0.8,
             "position": [
-              31.2,
-              47.2
+              33.0,
+              46.8
             ],
-            "yaw": -20.2,
+            "yaw": 6.7,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14479,7 +14501,7 @@
               32.6,
               43.4
             ],
-            "yaw": -20.2,
+            "yaw": 6.7,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14509,10 +14531,10 @@
           {
             "temps": 0,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": 26.1,
+            "yaw": 14.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14520,10 +14542,10 @@
           {
             "temps": 1.0,
             "position": [
-              35.6,
-              47.5
+              34.5,
+              47.4
             ],
-            "yaw": 19.3,
+            "yaw": 4.4,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14534,7 +14556,7 @@
               34.2,
               43.5
             ],
-            "yaw": 19.3,
+            "yaw": 4.4,
             "pose": "",
             "souffle": 0.2,
             "regard": "ewane"
@@ -14757,7 +14779,29 @@
             "depuis_joueur": true
           },
           {
-            "temps": 1.5,
+            "temps": 1.1,
+            "position": [
+              95.7,
+              52.0
+            ],
+            "yaw": 110.9,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 1.75,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": 110.9,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 2.0,
             "position": [
               94.0,
               52.65
@@ -14768,7 +14812,7 @@
             "regard": "soldat_lance"
           },
           {
-            "temps": 2.0,
+            "temps": 2.4,
             "position": [
               94.0,
               52.65
@@ -14840,10 +14884,21 @@
       "vitesses_marche": {
         "soldat_lance": 1.8
       },
+      "objets": {
+        "lance_soldat": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "soldat_lance",
+            "os": "RightHand"
+          }
+        ]
+      },
       "poses": {
         "rempart": {
           "Spine": [
-            -4,
+            7,
             0,
             0
           ],
@@ -14875,12 +14930,24 @@
             0
           ],
           "RightArm": [
-            -70,
+            -52,
             0,
             0
           ],
           "RightForeArm": [
-            -25,
+            -28,
+            0,
+            0
+          ],
+          "RightHand": [
+            90,
+            0,
+            0
+          ]
+        },
+        "lance_repos": {
+          "RightForeArm": [
+            -85,
             0,
             0
           ]
@@ -14889,14 +14956,14 @@
       "inserts": {
         "devant": {
           "point": [
-            95.3,
-            1.1,
-            53.3
+            95.1,
+            1.05,
+            53.2
           ],
           "de": [
-            93.5,
-            1.3,
-            57.1
+            95.6,
+            1.35,
+            56.9
           ],
           "champ": 45
         },
@@ -14945,14 +15012,14 @@
         {
           "duree": 2.3,
           "de": [
-            93.5,
-            1.3,
-            57.1
+            95.6,
+            1.35,
+            56.9
           ],
           "regard": [
-            95.3,
-            1.1,
-            53.3
+            95.1,
+            1.05,
+            53.2
           ],
           "champ": 45
         }
@@ -15025,7 +15092,7 @@
       "poses": {
         "rempart": {
           "Spine": [
-            -4,
+            7,
             0,
             0
           ],
@@ -15057,16 +15124,39 @@
             0
           ],
           "RightArm": [
-            -70,
+            -52,
             0,
             0
           ],
           "RightForeArm": [
-            -25,
+            -28,
+            0,
+            0
+          ],
+          "RightHand": [
+            90,
+            0,
+            0
+          ]
+        },
+        "lance_repos": {
+          "RightForeArm": [
+            -85,
             0,
             0
           ]
         }
+      },
+      "objets": {
+        "lance_soldat": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "soldat_lance",
+            "os": "RightHand"
+          }
+        ]
       },
       "inserts": {
         "protegee": {
@@ -15084,14 +15174,14 @@
         },
         "devant": {
           "point": [
-            95.3,
-            1.1,
-            53.3
+            95.1,
+            1.05,
+            53.2
           ],
           "de": [
-            93.5,
-            1.3,
-            57.1
+            95.6,
+            1.35,
+            56.9
           ],
           "champ": 45
         }
@@ -15156,7 +15246,7 @@
             "souffle": 0.2
           },
           {
-            "temps": 3.6,
+            "temps": 2.9,
             "position": [
               94.0,
               52.65
@@ -15164,6 +15254,17 @@
             "yaw": -128.9,
             "pose": "",
             "souffle": 0.2
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": 27.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ndeye"
           }
         ]
       },
@@ -15256,10 +15357,21 @@
           {
             "temps": 0,
             "position": [
-              95.5,
-              51.6
+              92.9,
+              50.5
             ],
-            "yaw": -137.4,
+            "yaw": -132.8,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "soldat_lance"
+          },
+          {
+            "temps": 2.9,
+            "position": [
+              92.9,
+              50.5
+            ],
+            "yaw": -132.8,
             "pose": "",
             "souffle": 0.2,
             "regard": "soldat_lance"
@@ -15267,23 +15379,23 @@
           {
             "temps": 3.6,
             "position": [
-              95.5,
-              51.6
+              92.9,
+              50.5
             ],
-            "yaw": -137.4,
+            "yaw": -152.9,
             "pose": "",
             "souffle": 0.2,
-            "regard": "soldat_lance"
+            "regard": "sika"
           }
         ],
         "tano": [
           {
             "temps": 0,
             "position": [
-              96.6,
-              50.7
+              91.6,
+              50.9
             ],
-            "yaw": -144.2,
+            "yaw": -128.4,
             "pose": "",
             "souffle": 0.2,
             "regard": "soldat_lance"
@@ -15291,10 +15403,10 @@
           {
             "temps": 3.6,
             "position": [
-              96.6,
-              50.7
+              91.6,
+              50.9
             ],
-            "yaw": -144.2,
+            "yaw": -128.4,
             "pose": "",
             "souffle": 0.2,
             "regard": "soldat_lance"
@@ -15308,7 +15420,7 @@
       "poses": {
         "rempart": {
           "Spine": [
-            -4,
+            7,
             0,
             0
           ],
@@ -15340,43 +15452,66 @@
             0
           ],
           "RightArm": [
-            -70,
+            -52,
             0,
             0
           ],
           "RightForeArm": [
-            -25,
+            -28,
+            0,
+            0
+          ],
+          "RightHand": [
+            90,
+            0,
+            0
+          ]
+        },
+        "lance_repos": {
+          "RightForeArm": [
+            -85,
             0,
             0
           ]
         }
       },
+      "objets": {
+        "lance_soldat": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "soldat_lance",
+            "os": "RightHand"
+          }
+        ]
+      },
       "inserts": {
         "ndeye": {
           "point": [
-            94.3,
+            92.9,
             1.25,
-            52.3
+            50.5
           ],
           "de": [
-            96.5,
+            95.9,
             1.5,
-            54.9
+            52.6
           ],
           "champ": 38
         },
         "apres": {
           "point": [
-            94.3,
-            1.25,
-            52.3
+            94.0,
+            1.35,
+            52.65
           ],
           "de": [
-            96.5,
-            1.5,
-            54.9
+            93.3,
+            1.45,
+            50.9
           ],
-          "champ": 38
+          "champ": 36
         }
       },
       "plans": [
@@ -15393,6 +15528,321 @@
             56.5
           ],
           "champ": 50
+        }
+      ]
+    },
+    "kossa_rempart_tribut": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 0.8,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          }
+        ]
+      },
+      "acteurs": {
+        "soldat_lance": [
+          {
+            "temps": 0,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_repos",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_repos",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "objets": {
+        "lance_soldat": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "soldat_lance",
+            "os": "RightHand"
+          }
+        ]
+      },
+      "poses": {
+        "rempart": {
+          "Spine": [
+            7,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            42
+          ],
+          "RightArm": [
+            0,
+            0,
+            -42
+          ],
+          "LeftForeArm": [
+            -6,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "lance_levee": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -52,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -28,
+            0,
+            0
+          ],
+          "RightHand": [
+            90,
+            0,
+            0
+          ]
+        },
+        "lance_repos": {
+          "RightForeArm": [
+            -85,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 0.8,
+          "de": [
+            98.2,
+            1.45,
+            58.6
+          ],
+          "regard": [
+            97.0,
+            1.1,
+            53.9
+          ],
+          "champ": 44
+        }
+      ]
+    },
+    "kossa_rempart_menace": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 1.2,
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              94.0,
+              52.65
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.2,
+            "depuis_joueur": true
+          }
+        ]
+      },
+      "acteurs": {
+        "soldat_lance": [
+          {
+            "temps": 0,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_repos",
+            "souffle": 0.2
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              99.0,
+              55.0
+            ],
+            "yaw": 64.9,
+            "pose": "lance_levee",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "objets": {
+        "lance_soldat": [
+          {
+            "type": "accessoire",
+            "arme": "lance",
+            "temps": 0,
+            "acteur": "soldat_lance",
+            "os": "RightHand"
+          }
+        ]
+      },
+      "poses": {
+        "rempart": {
+          "Spine": [
+            7,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            42
+          ],
+          "RightArm": [
+            0,
+            0,
+            -42
+          ],
+          "LeftForeArm": [
+            -6,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "lance_levee": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -52,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -28,
+            0,
+            0
+          ],
+          "RightHand": [
+            90,
+            0,
+            0
+          ]
+        },
+        "lance_repos": {
+          "RightForeArm": [
+            -85,
+            0,
+            0
+          ]
+        }
+      },
+      "inserts": {
+        "menace": {
+          "point": [
+            97.0,
+            1.1,
+            53.9
+          ],
+          "de": [
+            98.2,
+            1.45,
+            58.6
+          ],
+          "champ": 44
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.2,
+          "de": [
+            98.2,
+            1.45,
+            58.6
+          ],
+          "regard": [
+            97.0,
+            1.1,
+            53.9
+          ],
+          "champ": 44
         }
       ]
     }
@@ -15519,6 +15969,30 @@
         "pendant": "ch3_06_autel"
       },
       {
+        "id": "chercheur_autel_a",
+        "personnage": "chercheur_a",
+        "corps": "garde_essomba",
+        "position": [
+          -43.2,
+          -43.3
+        ],
+        "orientation_deg": 100,
+        "si": "ch3.etape=fouille",
+        "pendant": "ch3_06_autel"
+      },
+      {
+        "id": "chercheur_autel_b",
+        "personnage": "chercheur_b",
+        "corps": "garde_essomba",
+        "position": [
+          -47.4,
+          -45.9
+        ],
+        "orientation_deg": -60,
+        "si": "ch3.etape=fouille",
+        "pendant": "ch3_06_autel"
+      },
+      {
         "id": "ewane_chemin",
         "personnage": "ewane",
         "corps": "capitaine_essomba",
@@ -15577,30 +16051,6 @@
         "orientation_deg": 0,
         "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
         "pendant": "ch4_07_ewane"
-      },
-      {
-        "id": "chercheur_autel_a",
-        "personnage": "chercheur_a",
-        "corps": "garde_essomba",
-        "position": [
-          -43.2,
-          -43.3
-        ],
-        "orientation_deg": 100,
-        "si": "ch3.etape=fouille",
-        "pendant": "ch3_06_autel"
-      },
-      {
-        "id": "chercheur_autel_b",
-        "personnage": "chercheur_b",
-        "corps": "garde_essomba",
-        "position": [
-          -47.4,
-          -45.9
-        ],
-        "orientation_deg": -60,
-        "si": "ch3.etape=fouille",
-        "pendant": "ch3_06_autel"
       }
     ]
   },
