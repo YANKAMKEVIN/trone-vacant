@@ -27,6 +27,8 @@ const SHOTS: Array[Dictionary] = [
 	{"id": "passe_haut", "lieu": "passe_basse", "moment": "matin", "vue": [1.0, 12.0, -31.0, -1.0, 6.5, -12.0]},
 	{"id": "passe_stele", "lieu": "passe_basse", "moment": "matin", "vue": [1.0, 9.7, -25.4, 3.1, 9.0, -28.6]},
 	{"id": "passe_arrivee_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [0.0, -28.0], "cap_deg": 180.0, "regard_deg": -6.0},
+	{"id": "passe_belvedere", "lieu": "passe_basse", "moment": "matin", "kame": [-13.2, 15.0], "cap_deg": 0.0, "regard_deg": -4.0},
+	{"id": "passe_nuit", "lieu": "passe_basse", "moment": "nuit", "kame": [0.0, -28.0], "cap_deg": 180.0, "regard_deg": -4.0},
 	{"id": "passe_camp_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [1.5, -8.0], "cap_deg": 75.0, "regard_deg": -6.0},
 	{"id": "passe_descente_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [3.0, 10.0], "cap_deg": 180.0, "regard_deg": -6.0},
 	{"id": "passe_arene_joueur", "lieu": "passe_basse", "moment": "matin", "kame": [1.5, 21.0], "cap_deg": 180.0, "regard_deg": -6.0},

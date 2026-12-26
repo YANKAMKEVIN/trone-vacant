@@ -8,7 +8,16 @@
     "region": "monts_voiles",
     "lieu": "",
     "moment": "jour",
-    "chapitre": 1
+    "chapitre": 1,
+    "etalonnage": {
+      "nuit": {
+        "diffusion": 0.02,
+        "brouillard": {
+          "couleur": "#14293c",
+          "densite": 0.018
+        }
+      }
+    }
   },
   "lointain": {
     "origine": [
