@@ -61,6 +61,13 @@ static func arrive(tree: SceneTree, story: Node, on_title: Callable = Callable()
 	RenderingServer.render_loop_enabled = true
 
 
+## Vrai si la scène du témoin est celle que le lieu joue à l'arrivée : le jeu garde alors le nom
+## du lieu pendant la scène. Sinon le héros a marché jusque-là et le nom est parti.
+static func is_arrival(witness: Dictionary) -> bool:
+	return StoryCatalog.triggers(str(witness.lieu)).any(func(t: Dictionary) -> bool:
+		return t.get("arrivee", false) and str(t.recit) == str(witness.scene))
+
+
 ## Vrai quand la scène attend la fin d'un combat : sans joueur, il ne finira jamais.
 static func in_combat(director: Node) -> bool:
 	var battle: Variant = director.get("combat")

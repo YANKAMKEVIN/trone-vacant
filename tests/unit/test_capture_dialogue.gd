@@ -48,6 +48,22 @@ func test_no_witness_has_a_chapter_card_to_play_over_it() -> void:
 			"%s : carton de chapitre tenu pour vu" % Witnesses.label_of(witness))
 
 
+## La scène d'arrivée du lieu, pas encore vue, passerait avant celle du témoin.
+func test_no_other_arrival_scene_comes_first() -> void:
+	for witness: Dictionary in Witnesses.load_all():
+		for trigger: Dictionary in StoryCatalog.triggers(str(witness.lieu)):
+			if not trigger.get("arrivee", false) or str(trigger.recit) == str(witness.scene):
+				continue
+			var due: bool = not witness.drapeaux.get("recit.%s" % trigger.recit, false) \
+				and StoryScene.holds(str(trigger.get("si", "")), witness.drapeaux)
+			assert_false(due, "%s : %s jouerait à l'arrivée" % [Witnesses.label_of(witness), trigger.recit])
+
+
+func test_the_place_name_is_only_kept_for_arrival_scenes() -> void:
+	assert_true(Witnesses.is_arrival({"scene": "ch1_02_foyer", "lieu": "refuge_maitres"}))
+	assert_false(Witnesses.is_arrival({"scene": "ch2_07_alerte", "lieu": "ecole_monts"}), "on parle à Sékou")
+
+
 func test_chapters_one_and_two_key_scenes_have_a_witness() -> void:
 	var scenes := Witnesses.load_all().map(func(w: Dictionary) -> String: return str(w.scene))
 	for id: String in ["ch1_01_porte", "ch1_02_foyer", "ch1_03_lance", "ch1_04_aveu", "ch1_05_cercle",

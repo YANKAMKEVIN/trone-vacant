@@ -64,6 +64,8 @@ func _witness(witness: Dictionary, graphics: Node, max_lines: int) -> void:
 				push_error("%s : arrêt après %d répliques (%s)" % [label, shown, outcome])
 			break
 		shown += 1
+		if not Witnesses.is_arrival(witness) and not load("res://core/story/dialogue_cut.gd").clears_title(str(witness.scene)):
+			place.story.title.hide_now()
 		if shown > skipped:
 			await _shoot(place.story, label, shown)
 		if place.story.choices.visible:
