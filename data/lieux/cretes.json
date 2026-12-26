@@ -17,18 +17,10 @@
     "cap_deg": 0,
     "reglages": {
       "pied_brume": 12.0,
-      "mer_nuages": {"altitude": 97.0, "rayon": 2200.0, "bancs": {"relief": 26.0, "tuile": 240.0, "calme": 55.0, "derive": 0.8, "moments": {"jour": {"clair": "ccd2da", "sombre": "6d7c92"}}}},
-      "repere": {"forme": "massif"},
+      "mer_nuages": {"altitude": 97.0, "rayon": 2200.0, "bancs": {"relief": 26.0, "tuile": 240.0, "calme": 55.0, "derive": 0.8, "horizon": [0.02, 0.3], "moments": {"jour": {"clair": "ccd2da", "sombre": "6d7c92"}}}},
+      "repere": {"forme": "fumee"},
       "anneaux": {"pins": {"absent": true}, "contreforts": {"absent": true}, "cretes": {"absent": true}},
-      "pics": [
-        {"at": [-150, -330], "hauteur": 46, "rayon": 95, "graine": 2, "neige": 1.0, "roche": "#3c434b"},
-        {"at": [135, -260], "hauteur": 30, "rayon": 70, "graine": 3, "neige": 1.0, "roche": "#3c434b"},
-        {"at": [330, -420], "hauteur": 70, "rayon": 150, "graine": 4, "neige": 0.8},
-        {"at": [260, 60], "hauteur": 38, "rayon": 90, "graine": 6, "neige": 1.0, "roche": "#3c434b"},
-        {"at": [-300, 40], "hauteur": 52, "rayon": 120, "graine": 7, "neige": 1.0, "roche": "#3c434b"},
-        {"at": [-190, 260], "hauteur": 30, "rayon": 80, "graine": 8, "neige": 1.0, "roche": "#3c434b"},
-        {"at": [160, 330], "hauteur": 44, "rayon": 110, "graine": 9, "neige": 1.0, "roche": "#3c434b"}
-      ]
+      "panorama": {"entier": true, "elevation_bas": -6.0, "elevation_haut": 30.0, "brume": 0.6}
     }
   },
   "size": {
@@ -50,6 +42,12 @@
     "gold": "b39a5a",
     "herbe_pied": "5a4a24",
     "herbe_pointe": "d2ad5c"
+  },
+  "dehors": {
+    "brumes": {"couleur": "d5dbe4", "accord": 0.25, "opacite": 0.5, "pres": [14, 34], "nappes": [
+      [30, -13, -75, 130, 16], [-45, -13, -85, 140, 18], [75, -12, -20, 120, 16], [-70, -12, 5, 120, 16],
+      [50, -12, 60, 120, 16]
+    ]}
   },
   "surfaces": {
     "terre": {
@@ -754,8 +752,15 @@
     "arete": {
       "pente": [0.2, 0.42],
       "relief": 0.4,
-      "brume": [-19.0, -8.0]
+      "brume": [-19.0, -8.0],
+      "finesse": 2
     },
+    "bords_fondus": 0.6,
+    "reliefs": [
+      {"centre": [11.8, -11.0], "rayon": 5.0, "hauteur": 5.0},
+      {"centre": [17.6, -12.2], "rayon": 4.5, "hauteur": 5.0},
+      {"centre": [18.2, -5.6], "rayon": 4.5, "hauteur": 7.5}
+    ],
     "talus": {
       "hauteur": -26.0,
       "largeur": 10.0,

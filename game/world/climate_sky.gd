@@ -96,6 +96,7 @@ func _build() -> void:
 	sun.directional_shadow_max_distance = 40.0
 	sun.directional_shadow_split_1 = SHADOW_NEAR
 	sun.shadow_blur = SHADOW_BLUR
+	sun.shadow_opacity = profile.ombre_opacite
 	add_child(sun)
 	if not (profile.contre_jour as Dictionary).is_empty():
 		# Le ciel d'en face éclaire doucement l'ombre : sans lui, un volume à contre-jour est plat.

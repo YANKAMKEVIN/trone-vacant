@@ -53,6 +53,10 @@ static func create(place_data: Dictionary, profile: Dictionary) -> FarScenery:
 func apply_profile(profile: Dictionary) -> void:
 	var spec: Dictionary = far.region.get("lumiere", {})
 	haze = profile.get("brouillard_couleur", haze)
+	# `brumes` : le voile du lointain peut suivre la teinte du ciel peint plutôt que celle du brouillard.
+	var veils: Dictionary = far.region.get("brumes", {})
+	if veils.has(String(profile.get("moment", "jour"))):
+		haze = Color(String(veils[String(profile.get("moment", "jour"))]))
 	haze_density = float(profile.get("brouillard_densite", haze_density))
 	moment = String(profile.get("moment", "jour"))
 	var ambient: Color = profile.get("ambiance", Color.GRAY)
@@ -279,6 +283,11 @@ func _panorama_mesh() -> Node3D:
 	if spec.has("ciel"):
 		material.set_shader_parameter("sky_band", float(spec.ciel[1]) - float(spec.ciel[0]))
 		material.set_shader_parameter("sky_end", float(spec.ciel[1]))
+	# « entier » : toute la hauteur de la peinture (sans lui, sa moitié haute seulement).
+	material.set_shader_parameter("etendue", 2.0 if bool(spec.get("entier", false)) else 1.0)
+	# « brume » : part de la hauteur noyée au pied des montagnes peintes.
+	if spec.has("brume"):
+		material.set_shader_parameter("haze_band", float(spec.brume))
 	material.set_shader_parameter("tint", _panorama_tint(spec))
 	material.set_shader_parameter("haze", haze)
 	material.set_shader_parameter("offset", float(spec.get("decalage_deg", 0.0)) / 360.0)

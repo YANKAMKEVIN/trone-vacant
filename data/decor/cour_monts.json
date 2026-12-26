@@ -16,9 +16,9 @@
   "aire": {
     "rayon": 7.0,
     "pas": 0.21,
-    "relief": 0.13,
+    "relief": 0.06,
     "couleur": "a0856a",
-    "creux": "8a7055",
+    "creux": "957a60",
     "bordure": [74, 0.6, 0.2, 0.34],
     "teintes": ["b5a795", "a3968a", "c2b19a", "978a7e"]
   },

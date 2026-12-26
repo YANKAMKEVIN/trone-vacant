@@ -63,7 +63,9 @@ static func _add(buf: ShapeBuffer, peak: Dictionary, light: Color) -> void:
 			var reach := t * radius * (1.0 + (0.5 * spur + 0.1) * smoothstep(0.0, 0.7, t))
 			var y := flank(t, plateau)
 			var bite := crag.get_noise_3d(out.x * t * 3.4, 31.0, out.z * t * 3.4)
-			y += (bite - 0.15) * (0.02 if t <= plateau else 0.3) * smoothstep(0.0, 0.3, t) * (1.0 - t * 0.7)
+			var bump := (bite - 0.15) * (0.02 if t <= plateau else 0.3) * smoothstep(0.0, 0.3, t) * (1.0 - t * 0.7)
+			# Autour d'un plateau habité, rien ne dépasse : une corne de roche cacherait les bâtiments.
+			y += bump if plateau <= 0.0 else minf(bump, 0.0)
 			points.append(foot + out * reach + Vector3.UP * y * height)
 	var first := buf.verts.size()
 	for ring in RINGS + 1:

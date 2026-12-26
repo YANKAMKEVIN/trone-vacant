@@ -42,11 +42,15 @@ func _build_peak(mark: Dictionary) -> void:
 	var radius := float(mark.get("rayon", 100.0))
 	var rock := scenery.shade(Color(String(mark.get("couleur", "#4a525c"))), distance)
 	var summit := Vector3(at.x, top, at.y)
+	# « forme » : « fumee » : la montagne est déjà dans la peinture ; seule sa fumée (et sa lueur) vit devant.
+	if String(mark.get("forme", "")) == "fumee":
+		_mark_life(mark, summit, distance)
+		return
 	# « forme » : « massif » : une montagne modelée au lieu du cône ([MountainMesh]).
 	if String(mark.get("forme", "")) == "massif":
 		add_child(scenery.mountains("Pic", [{"pied": Vector3(at.x, foot, at.y), "hauteur": top - foot,
 			"rayon": radius * float(mark.get("evasement", 1.9)), "graine": 5, "neige": float(mark.get("ligne_neige", 0.62)),
-			"brume": 0.5, "voile": FarLayout.veil(scenery.far.region, distance),
+			"brume": float(mark.get("brume", 0.5)), "voile": float(mark.get("voile", FarLayout.veil(scenery.far.region, distance))),
 			"roche": Color(String(mark.get("couleur", "#4a525c"))), "dessus": Color(String(mark.get("neige", "#e4e9f0")))}], 150.0))
 		_mark_life(mark, summit, distance)
 		return
@@ -77,6 +81,7 @@ func _mark_life(mark: Dictionary, summit: Vector3, distance: float) -> void:
 ## la mer de nuages ; éclairés par le soleil et voilés par le brouillard du moteur, comme le
 ## lieu. Fenêtres allumées aux moments dits.
 func _build_buildings(group: Dictionary) -> void:
+	var first := get_child_count()
 	var at: Vector2 = group.local
 	var ground := float(group.sol_y)
 	var cap := float(scenery.far.cap)
@@ -141,8 +146,25 @@ func _build_buildings(group: Dictionary) -> void:
 		add_child(body)
 		if lit and String(spec.get("type", "")) == "maison":
 			var size: Array = spec.get("taille", [3, 3, 3])
-			add_child(_glow("Fenetre_" + body.name, body.position + Vector3(0, float(size[2]) * 0.5, 0),
-				Color(String(windows.couleur)), 2.4))
+			# « halo » : taille de la lueur ; « facade » : posée devant le mur sud, pas au milieu du toit.
+			var front := Vector2(0, float(size[1]) * 0.5 + 0.4).rotated(-cap) if bool(windows.get("facade", false)) else Vector2.ZERO
+			add_child(_glow("Fenetre_" + body.name, body.position + Vector3(front.x,
+				float(size[2]) * (0.4 if bool(windows.get("facade", false)) else 0.5), front.y),
+				Color(String(windows.couleur)), float(windows.get("halo", 2.4))))
+	_fade_near(first, float(group.get("visible_des", 0.0)))
+
+
+## Un groupe vu de loin s'efface à moins de [param near] mètres de la caméra : de près, le lieu montre le sien.
+func _fade_near(first: int, near: float) -> void:
+	if near <= 0.0:
+		return
+	for i in range(first, get_child_count()):
+		var nodes: Array[Node] = get_child(i).find_children("*", "GeometryInstance3D", true, false)
+		nodes.append(get_child(i))
+		for node in nodes:
+			if node is GeometryInstance3D and not String(node.name).begins_with("Eperon"):
+				(node as GeometryInstance3D).visibility_range_begin = near
+				(node as GeometryInstance3D).visibility_range_begin_margin = 4.0
 
 
 ## Éperon modelé ([MountainMesh], « forme » : « massif ») : plateau d'herbe, parois à arêtes, pied dans la brume.

@@ -28,7 +28,7 @@ static func build(layout: RoomLayout, root: Node3D, floor_material: Material,
 		else terrain_material(surfaces, floor_material)
 	if layout.trail.data.has("arete"):
 		ground = RidgeGround.material(layout.trail.data.arete, surfaces)
-	root.add_child(terrain(field, ground, worn))
+	root.add_child(terrain(field, ground, worn, int((layout.trail.data.get("arete", {}) as Dictionary).get("finesse", 1))))
 	var paths := Node3D.new()
 	paths.name = "Voies"
 	root.add_child(paths)
@@ -38,7 +38,11 @@ static func build(layout: RoomLayout, root: Node3D, floor_material: Material,
 	for v in layout.trail.voies if worn.is_empty() else ([] as Array[Dictionary]):
 		var material := SurfaceMaterial.build(surfaces.get(v.surface, {}),
 			str(palette.get("floor", "5a5048")))
-		paths.add_child(ribbon(v, material, lift, field))
+		var band := ribbon(v, material, lift, field)
+		if layout.trail.data.has("bords_fondus") and not bool(v.suspendu):
+			SoftPath.soften(band, v, SoftPath.material(surfaces.get(v.surface, {})),
+				float(layout.trail.data.bords_fondus), field, lift)
+		paths.add_child(band)
 		lift += BRANCH_LIFT
 	if layout.trail.bornes:
 		root.add_child(borders(field))
@@ -98,8 +102,9 @@ static func beyond(at: Vector2, worn: Dictionary) -> float:
 
 
 ## Terrain : un maillage de la grille, et sa collision en carte de hauteurs. [param worn] : la
-## part de terre battue va dans le rouge des sommets.
-static func terrain(field: TrailField, material: Material, worn: Dictionary = {}) -> StaticBody3D:
+## part de terre battue va dans le rouge des sommets. [param fine] : points visibles par mètre (`arete.finesse`), pour
+## une lèvre de falaise courbe ; la collision garde la grille.
+static func terrain(field: TrailField, material: Material, worn: Dictionary = {}, fine: int = 1) -> StaticBody3D:
 	var body := StaticBody3D.new()
 	body.name = "Sol"
 	var tool := SurfaceTool.new()
@@ -128,7 +133,7 @@ static func terrain(field: TrailField, material: Material, worn: Dictionary = {}
 	tool.generate_normals()
 	var mesh := MeshInstance3D.new()
 	mesh.name = "Terrain"
-	mesh.mesh = tool.commit()
+	mesh.mesh = tool.commit() if fine < 2 else RidgeGround.fine_mesh(field, fine)
 	var corner := field.point(field.columns - 1, field.rows - 1) - field.point(0, 0)
 	(mesh.mesh as ArrayMesh).lightmap_size_hint = lightmap_size(corner)
 	mesh.material_override = material

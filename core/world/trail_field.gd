@@ -212,10 +212,21 @@ func _shape() -> void:
 				var border := minf(minf(at.x - origin.x, far_corner.x - at.x),
 					minf(at.y - origin.y, far_corner.y - at.y))
 				y -= fall * (1.0 - smoothstep(0.0, fall_span, border)) * smoothstep(0.0, span, d)
+			y += _shaped(at) * smoothstep(0.0, span * 0.5, d)
 		var dip := _ravine_depth(at)
 		var walk := d <= 0.0
 		height[k] = y - dip if not walk else y
 		ground[k] = y - dip if (not walk or _hung[k] == 1) else y
+
+
+## Retouches du relief hors du praticable (`trace.reliefs` : [{centre [x, z], rayon, hauteur}], hauteur négative pour
+## creuser) : une vue dégagée, une selle comblée ; ni la voie ni ses bords ne bougent.
+func _shaped(at: Vector2) -> float:
+	var sum := 0.0
+	for r: Dictionary in trail.data.get("reliefs", []):
+		var away := at.distance_to(Vector2(r.centre[0], r.centre[1])) / float(r.rayon)
+		sum += float(r.hauteur) * (1.0 - smoothstep(0.35, 1.0, away))
+	return sum
 
 
 func _ravine_depth(at: Vector2) -> float:

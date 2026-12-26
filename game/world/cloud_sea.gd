@@ -4,7 +4,7 @@ extends RefCounted
 ## brume de l'horizon, à la place de la nappe plate. Demandée par `mer_nuages.bancs` (région, ou un
 ## seul lieu par `lointain.reglages.mer_nuages`) : {relief (m), clair, sombre (couleurs, facultatives),
 ## tuile (m), derive (m/s), calme (m autour du lieu où les bancs restent bas), moments ({matin, jour, soir,
-## nuit} : réglages propres au moment)}. Sans couleurs, celles de la lumière et de la brume du moment.
+## nuit} : réglages propres au moment), horizon [début, fin] (parts du rayon où ils se perdent dans la brume)}. Sans couleurs, celles de la lumière et de la brume du moment.
 ##
 ## Une grille posée autour du lieu, un appel de dessin, opaque : le relief est lu dans la texture par
 ## les sommets, la lumière rasante y est déjà peinte (tools/assets/roche_et_nuages.py).
@@ -31,6 +31,8 @@ static func build(spec: Dictionary, radius: float, haze: Color, light: Color, mo
 	paint.set_shader_parameter("relief", float(banks.get("relief", 14.0)))
 	paint.set_shader_parameter("tuile", float(banks.get("tuile", 260.0)))
 	paint.set_shader_parameter("calme", float(banks.get("calme", 60.0)))
+	if banks.has("horizon"):
+		paint.set_shader_parameter("horizon", Vector2(banks.horizon[0], banks.horizon[1]))
 	paint.set_shader_parameter("fin", radius)
 	paint.set_shader_parameter("derive", 0.0 if Settings.values.switch("mouvements_reduits")
 		else float(banks.get("derive", 0.8)))

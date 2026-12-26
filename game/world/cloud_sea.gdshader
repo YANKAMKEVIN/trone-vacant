@@ -13,6 +13,8 @@ uniform float tuile = 260.0;
 uniform float calme = 60.0;
 uniform float fin = 1700.0;
 uniform float derive = 0.8;
+// Part du rayon où les bancs commencent à se perdre dans la brume, puis y sont perdus.
+uniform vec2 horizon = vec2(0.12, 0.92);
 
 varying vec3 lieu;
 varying float haut;
@@ -39,5 +41,5 @@ void fragment() {
 	float jour = grande.y * 0.55 + mix(fine.y, 0.6, smoothstep(80.0, 420.0, loin)) * 0.25 + large.y * 0.2;
 	float ton = smoothstep(0.42, 0.8, jour * 0.72 + haut * 0.46);
 	vec3 couleur = mix(sombre.rgb, clair.rgb, ton);
-	ALBEDO = mix(couleur, brume.rgb, smoothstep(fin * 0.12, fin * 0.92, loin));
+	ALBEDO = mix(couleur, brume.rgb, smoothstep(fin * horizon.x, fin * horizon.y, loin));
 }

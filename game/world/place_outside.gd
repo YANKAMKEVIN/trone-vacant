@@ -18,7 +18,7 @@ extends RefCounted
 ## - `pins` : pins modelés du dehors ([PineGrove]) ;
 ## - `pieux` : [[x, z, hauteur, rayon, penche (°)], …], pieux de bois nus, sans collision ;
 ## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ; `accord` (0 à 1) : la couleur suit
-##   le brouillard du moment, éclairci d'autant ([method tune]) ;
+##   le brouillard du moment, éclairci d'autant ([method tune]) ; `pres` [début, plein] (m) : rien devant le héros ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
 ## - `foret_peinte` : réglages de [ForestLayers].
 
@@ -235,6 +235,8 @@ static func _mist(spec: Dictionary) -> MultiMeshInstance3D:
 	material.set_shader_parameter("image", MIST_IMAGE)
 	material.set_shader_parameter("couleur", Color(str(spec.couleur)))
 	material.set_shader_parameter("opacite", float(spec.opacite))
+	if spec.has("pres"):
+		material.set_shader_parameter("pres", Vector2(spec.pres[0], spec.pres[1]))
 	material.set_shader_parameter("derive",
 		0.0 if Settings.values.switch("mouvements_reduits") else 1.0)
 	var mist := MultiMeshInstance3D.new()

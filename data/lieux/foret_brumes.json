@@ -4,7 +4,7 @@
   "nom": "La Forêt des brumes",
   "contexte": "Les Monts Voilés",
   "plein_air": true,
-  "climat": {"region": "monts_voiles", "lieu": "foret_des_brumes", "moment": "jour", "chapitre": 1, "etalonnage": {"nuit": { "diffusion": 0.02, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [19, -14], "rayon": 0.055, "eclat": 0.6, "halo": 0.25},"exposition": 1.75, "brouillard": {"couleur": "#28385c", "densite": 0.022}}}},
+  "climat": {"region": "monts_voiles", "lieu": "foret_des_brumes", "moment": "jour", "chapitre": 1, "etalonnage": {"nuit": { "diffusion": 0.02, "ombre_opacite": 0.72, "ambiance": "#5d6f96", "brume_altitude": -8.0, "contre_jour": {"couleur": "#4a608c", "energie": 0.8}, "ciel_energie": 0.5, "ciel_haut": "#16233f", "ciel_bas": "#40557f", "astre": {"deg": [19, -14], "rayon": 0.055, "eclat": 0.6, "halo": 0.25},"exposition": 1.75, "brouillard": {"couleur": "#1f2736", "densite": 0.022}}}},
   "lointain": {
     "origine": [
       -14,
@@ -14,12 +14,12 @@
     "cap_deg": 0,
     "reglages": {
       "pied_brume": 14.0,
-      "mer_nuages": {"altitude": -38.0, "rayon": 2000.0, "bancs": {"relief": 18.0, "tuile": 210.0, "calme": 70.0, "derive": 0.6, "moments": {"nuit": {"clair": "53699a", "sombre": "26365a"}}}},
-      "repere": {"forme": "massif"},
-      "voile": {"min": 0.3, "max": 0.75, "portee": 420.0},
-      "anneaux": {"pins": {"absent": true}, "contreforts": {"couleur": "#24323c", "boise": {"rangs": 3, "pas": 5.0, "hauteur": [6, 11], "descente": 0.95}}, "cretes": {"couleur": "#36405a", "fondu": 0.8}},
-      "panorama": {"ciel": [0.28, 0.5], "teintes": {"nuit": "#33446b"}},
-      "reperes_lieux": {"ecole": {"voile": {"nuit": 0.3}, "teinte": "ffdcb4", "torches": [[-2.2, 3.0, 14.6, 3.4], [2.6, 3.0, 14.6, 3.4]], "foyer": {"at": [0, 5, 17], "couleur": "#ff9a4a", "energie": 9.0, "portee": 38}, "eperon": {"forme": "massif", "rayon_haut": 26, "rayon_bas": 74, "couleur": "#55606e", "couleur_haut": "#33433d", "brume": 0.9, "voile": 0.7}}}
+      "mer_nuages": {"altitude": -38.0, "rayon": 2000.0, "bancs": {"relief": 18.0, "tuile": 210.0, "calme": 70.0, "derive": 0.6, "moments": {"nuit": {"clair": "3c4a64", "sombre": "1f293c"}}}},
+      "repere": {"forme": "massif", "couleur": "#2a2f37", "neige": "#59626f", "voile": 0.72, "brume": 0.8, "lueur": {"couleur": "#ff7a32", "taille": 16, "moments": ["soir", "nuit"]}},
+      "brumes": {"nuit": "#2b313c"}, "voile": {"min": 0.3, "max": 0.75, "portee": 420.0},
+      "anneaux": {"pins": {"absent": true}, "contreforts": {"absent": true}, "cretes": {"absent": true}},
+      "panorama": {"entier": true, "elevation_bas": -6.0, "elevation_haut": 19.0, "brume": 0.3, "ciel": [0.6, 0.76], "teintes": {"nuit": "#333c4e"}},
+      "reperes_lieux": {"ecole": {"voile": {"nuit": 0.3}, "teinte": "ffdcb4", "torches": [[-2.2, 2.4, 14.6, 1.5], [2.6, 2.4, 14.6, 1.5]], "fenetres": {"couleur": "#ffb35c", "moments": ["soir", "nuit"], "halo": 1.0, "facade": true}, "foyer": {"at": [0, 5, 17], "couleur": "#ff9a4a", "energie": 9.0, "portee": 38}, "eperon": {"forme": "massif", "rayon_haut": 26, "rayon_bas": 74, "couleur": "#55606e", "couleur_haut": "#33433d", "brume": 0.7, "voile": 0.7}}}
     }
   },
   "plans": {"arrivee": {"depuis": [5, 14, 32], "vise": [0, 1, -8], "duree": 3.5}, "seuils": {"ecole_monts": {"depuis": [2, 7, -18], "vise": [14, 25, -150]}}},
@@ -61,9 +61,10 @@
       {"id": "pins_proches", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 0, "leger": true, "semis": {"ecart": [1.6, 5], "pas": 7.5, "hauteur": [8, 11], "graine": 31}},
       {"id": "pins_milieu", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 1, "leger": true, "dense": true, "semis": {"ecart": [4, 14], "pas": 7.5, "hauteur": [8.5, 13], "graine": 32}},
       {"id": "pins_pente", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 2, "leger": true, "dense": true, "couronne": {"ecart": [14, 30], "nombre": 56, "hauteur": [9, 14], "graine": 33, "pente": [[0, -1], [14, -4], [22, -7], [30, -11], [50, -20]]}},
+      {"id": "pins_ecole", "teinte": "4c5a5e", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 1, "leger": true, "points": [[-9, 19.5, -137, 0, 9], [-4, 19.5, -133, 0, 8], [0.5, 19.5, -136, 0, 7], [5, 19.5, -131.5, 0, 8.5], [9.5, 19.5, -134.5, 0, 6.5], [14, 19.5, -131, 0, 7.5], [18.5, 19.5, -134, 0, 6.5], [23, 19.5, -131.5, 0, 8.5], [27.5, 19.5, -136, 0, 7.5], [32, 19.5, -133, 0, 9], [36, 19.5, -139, 0, 9.5], [-13, 19.5, -144, 0, 10], [40, 19.5, -147, 0, 10]]},
       {"id": "pins_loin", "modele": "res://data/decor/pin_monts.json", "forme": "droit", "variante": 3, "leger": true, "dense": true, "couronne": {"ecart": [30, 55], "nombre": 60, "hauteur": [11, 16], "graine": 34, "pente": [[0, -1], [14, -4], [22, -7], [30, -11], [56, -20]]}}
     ],
-    "brumes": {"couleur": "5a73a6", "accord": 0.3, "opacite": 0.42, "nappes": [[-15, 1, 8, 30, 7], [15, 1, 2, 32, 7], [-14, 0, -16, 34, 8], [8, 0, -34, 46, 9], [-14, 3, -44, 60, 12], [24, 0, -40, 60, 12], [28, -6, -6, 50, 12], [0, 5, -60, 90, 16]]}
+    "brumes": {"couleur": "5a73a6", "accord": 0.22, "pres": [9, 20], "opacite": 0.42, "nappes": [[-15, 1, 8, 30, 7], [15, 1, 2, 32, 7], [-14, 0, -16, 34, 8], [8, 0, -34, 46, 9], [-14, 3, -44, 60, 12], [24, 0, -40, 60, 12], [28, -6, -6, 50, 12], [0, 5, -60, 90, 16]]}
   },
   "surfaces": {
     "terre": {
@@ -109,7 +110,7 @@
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
       "tile_m": 2.2,
       "roughness": 0.95,
-      "tint": "41423a"
+      "tint": "4a4236"
     }
   },
   "zones": [],
@@ -148,6 +149,15 @@
         0,
         -9.0
       ],
+      "yaw_deg": 0,
+      "height": 2.0,
+      "collider": "cylinder",
+      "collider_scale": 0.3
+    },
+    {
+      "id": "torche_4",
+      "model": "res://assets/decor/prologue/torche.glb",
+      "position": [-1.4, 0, -27.4],
       "yaw_deg": 0,
       "height": 2.0,
       "collider": "cylinder",
@@ -391,6 +401,7 @@
   "batisses": [],
   "hangings": [],
   "torches": [
+    {"position": [-1.4, 2.0, -27.4], "color": "e8873a", "energy": 2.4, "range": 8.0},
     {
       "position": [
         5.8,
@@ -577,6 +588,7 @@
         "largeur": 1.5,
         "accotement": 0.8,
         "points": [
+          [3.6, -13.6, -3.0],
           [
             7.5,
             -14.5,
@@ -724,6 +736,7 @@
         "profondeur": 30.0
       }
     ],
+    "bords_fondus": 0.7,
     "arete": {"pente": [0.26, 0.46], "relief": 0.5, "brume": [-24.0, -13.0]},
     "talus": {
       "hauteur": 3.6,
@@ -761,6 +774,7 @@
         ],
         "graine": 8,
         "dense": true,
+        "reflet": 0.05,
         "teinte": "7f9080"
       }
     ]

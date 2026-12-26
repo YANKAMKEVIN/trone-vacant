@@ -83,6 +83,8 @@ static func build(conditions: Dictionary, tier: String, render: Dictionary = {})
 			float(light.get("azimut", (sun.get("azimut", {}) as Dictionary).get(moment, 150.0))), 0.0),
 		"soleil_ombre": bool(level.get("ombre_soleil", true))
 			and sun_energy >= float(sun.get("ombre_energie_min", 0.2)),
+		# Part de l'ombre portée (1 : pleine) : de nuit, un creux garde un peu de bleu.
+		"ombre_opacite": float(light.get("ombre_opacite", 1.0)),
 		"ambiance": readable(Color(String(light.get("ambiance", "#808080"))),
 			float(sky.get("ambiance_lisible_min", 0.0))),
 		"ciel_haut": top,

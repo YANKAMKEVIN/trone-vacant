@@ -122,3 +122,68 @@ func test_pine_underside_is_lighter_only_when_its_data_asks() -> void:
 			total += color.g
 		tones.append(total / (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).size())
 	assert_gt(tones[1], tones[0] + 0.01)
+
+
+func test_land_shaping_never_moves_the_way() -> void:
+	for id: String in ["cretes", "sentier_brumes"]:
+		var layout := RoomLayout.load_place(id)
+		var field := layout.field()
+		var asked: Array = layout.trail.data.reliefs
+		layout.trail.data.reliefs = []
+		var plain := TrailField.build(layout.trail, Vector2(layout.size.x, layout.size.z))
+		layout.trail.data.reliefs = asked
+		var changed := 0
+		var moved := 0
+		for k in field.f.size():
+			if field.f[k] <= 0.0:
+				moved += int(field.height[k] != plain.height[k] or field.ground[k] != plain.ground[k])
+			elif absf(field.ground[k] - plain.ground[k]) > 0.5:
+				changed += 1
+		assert_eq(moved, 0, "%s : le praticable ne bouge pas" % id)
+		assert_eq(field.f, plain.f, "%s : mêmes bords" % id)
+		assert_gt(changed, 20, "%s : le relief change dehors" % id)
+
+
+func test_fine_terrain_keeps_the_grid_under_the_feet() -> void:
+	var layout := RoomLayout.load_place("cretes")
+	var field := layout.field()
+	var points: PackedVector3Array = RidgeGround.fine_mesh(field, 2).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	assert_eq(points.size(), (field.columns * 2 - 1) * (field.rows * 2 - 1))
+	var worst := 0.0
+	for at in points:
+		var flat := Vector2(at.x, at.z)
+		if field.sample(field.f, flat) <= 0.0:
+			worst = maxf(worst, absf(at.y - field.sample(field.ground, flat)))
+	assert_lt(worst, 0.001)
+
+
+func test_shadow_and_mist_options_default_to_before() -> void:
+	assert_eq(float(SkyProfile.build({"moment": "nuit", "lumiere": {}}, "moyen").ombre_opacite), 1.0)
+	assert_eq(float(SkyProfile.build({"moment": "nuit", "lumiere": {"ombre_opacite": 0.7}}, "moyen").ombre_opacite), 0.7)
+	var spec := {"couleur": "5a73a6", "opacite": 0.4, "nappes": [[0, 0, 0, 10, 4]]}
+	for near: Variant in [null, [9, 20]]:
+		if near != null:
+			spec["pres"] = near
+		var mist := PlaceOutside._mist(spec)
+		assert_eq((mist.material_override as ShaderMaterial).get_shader_parameter("pres"),
+			null if near == null else Vector2(9, 20))
+		mist.free()
+
+
+func test_a_plateau_has_no_horn_above_it() -> void:
+	var mesa: Array[Dictionary] = [{"pied": Vector3.ZERO, "hauteur": 40.0, "rayon": 60.0, "plateau": 0.35, "graine": 9}]
+	assert_lt(MountainMesh.build(mesa, Color.WHITE).get_aabb().end.y, 40.01)
+
+
+## Un lieu qui retire l'anneau des crêtes découvre le repère de la région : le cône nu y ferait un
+## polygone pâle devant la peinture (cour d'armes, lot 2). Il prend une autre forme.
+func test_no_bare_cone_where_the_ridges_are_gone() -> void:
+	var seen := 0
+	for id: String in ["cour_armes", "cretes", "foret_brumes", "sentier_brumes"]:
+		var place: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lieux/%s.json" % id))
+		var tuning: Dictionary = place.lointain.reglages
+		if not bool((tuning.anneaux.get("cretes", {}) as Dictionary).get("absent", false)):
+			continue
+		seen += 1
+		assert_has(["fumee", "massif"], String((tuning.get("repere", {}) as Dictionary).get("forme", "")), id)
+	assert_eq(seen, 4, "les quatre lieux du lot 2 montrent la peinture")
