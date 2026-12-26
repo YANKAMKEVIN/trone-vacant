@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-26._
 
+## Modèles de personnages repris par la revue croisée (26/12)
+
+Lot 1, sans génération payante. Sékou de 9 à **15/20** (crâne refermé, couronne de cheveux collée ; six corps l'empruntent, Ebongué compris). Mère Étondè de 6 à **14** : corps à elle tiré de celui d'Ahou, tenue bleue à vagues, corail et cauris [D], plus d'or sur la peau. Doyen Tchakounté de 4 à **11, refusé** : tête de Sékou greffée (`tools/assets/greffe_tete.py`), il se confond avec lui en gros plan ; un visage à lui demande une génération (question pour Kevin). Feu du refuge adouci [D] (`ffb27e`, énergie 2,6) : la peau de Sékou y reste trop orange. **Reportés** : lisière bleue sur l'épaule d'Étondè, cou et toque de Tchakounté, calotte flottante de `tiemoko`, `ancien_kelenga`, `ancien_ekok`. Suite : Kamé enfant, Boué, Ramata, Ngando, Ngono. Rien vu sur téléphone.
+
 ## Dialogues des chapitres 1 et 2 en 3D : revue croisée (26/12)
 
 Mise en scène des deux chapitres reprise sur trois tours (branche `claude/ch1-2-dialogues`) : regards et destinataires, cadrages écrits, bandes de cinéma continues, Tchami montré à terre, léopard dans la brume, compagnon écarté de Kamé (`au_sol`, `figurants`, `ecarter`, plan `plongee`, [D]). Notes sur la mise en scène : DA **9 et 11**, puis **13 et 12** ; animateur **9 et 6**, puis **13 et 14** ; troisième tour non jugé. **Reportés** : gestes sans clip cachés par le cadre (chute de Kamé, Tchami qui se relève, resté couché à l'image, objets en main), porte du monastère d'un seul bloc (personne ne peut s'y encadrer), visages (crânes, cheveux de Kamé enfant), fenêtre violette du refuge. Non vérifié : téléphone, mouvement réel.

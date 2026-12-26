@@ -1,0 +1,232 @@
+{
+ "_doc": "Têtes HD greffées sur un corps illisible (tools/assets/greffe_tete.py, docs/tech/visage.md). donneur : GLB dont vient le nœud Visage ; echelle, decalage_m : mise aux proportions ; coupe_y : hauteur (m) au-dessus de laquelle l'ancienne tête est retirée ; poils : zones en pixels de la texture 2 048 × 1 024 (epaisseur_m, menton_m : relief ; tombe : part vers le bas) ; toque et cou en mètres ; corps : manche, bracelet, saturation_max (sous le seuil de l'or du matériau). Valeurs [D] du 26 décembre.",
+ "tetes": {
+  "tchakounte": {
+   "donneur": "assets/personnages/sekou/sekou.glb",
+   "graine": 7,
+   "axe": 1028,
+   "echelle": [1.1, 1.04, 1.06],
+   "decalage_m": [0, -0.166, -0.018],
+   "coupe_y": 1.47,
+   "col_pointes": [0.064, 1.425],
+   "coupe_menton_y": 1.43,
+   "joues": [
+    [
+     [600, 480],
+     [760, 470],
+     [860, 540],
+     [850, 690],
+     [700, 690],
+     [590, 640]
+    ],
+    [
+     [1460, 480],
+     [1300, 470],
+     [1200, 540],
+     [1210, 690],
+     [1360, 690],
+     [1470, 640]
+    ]
+   ],
+   "coupe_cou_y": 1.42,
+   "coupe_cou_m": 0.075,
+   "centre_barbe": [0, 1.56, -0.02],
+   "peau": "594237",
+   "ancienne_barbe": [
+    [
+     [440, 470],
+     [545, 470],
+     [600, 650],
+     [750, 700],
+     [850, 705],
+     [950, 655],
+     [1030, 665],
+     [1110, 655],
+     [1200, 705],
+     [1310, 700],
+     [1460, 650],
+     [1515, 470],
+     [1610, 470],
+     [1610, 800],
+     [1350, 900],
+     [1020, 915],
+     [700, 900],
+     [430, 800]
+    ]
+   ],
+   "yeux": [
+    [894, 460, 46, 18],
+    [1164, 458, 46, 18]
+   ],
+   "poils": [
+    {
+     "zones": [
+      [
+       [470, 480],
+       [545, 480],
+       [590, 640],
+       [700, 700],
+       [830, 712],
+       [900, 700],
+       [960, 664],
+       [1030, 682],
+       [1100, 664],
+       [1160, 700],
+       [1230, 712],
+       [1360, 700],
+       [1470, 640],
+       [1515, 480],
+       [1590, 480],
+       [1600, 780],
+       [1400, 880],
+       [1030, 900],
+       [660, 880],
+       [460, 780]
+      ]
+     ],
+     "sauf": [
+      [
+       [905, 722],
+       [960, 706],
+       [1030, 712],
+       [1100, 706],
+       [1150, 722],
+       [1090, 752],
+       [970, 752]
+      ]
+     ],
+     "bord_px": 12,
+     "epaisseur_m": 0.007,
+     "menton_m": 0.013,
+     "menton_px": 230,
+     "tombe": 0.35,
+     "couvre": 0.95,
+     "fond": "b9b2a8",
+     "couleurs": [
+      "f4f0e8",
+      "e2dcd2",
+      "cbc4b9",
+      "a39b90"
+     ],
+     "nombre": 42000,
+     "longueur": [10, 24]
+    },
+    {
+     "zones": [
+      [
+       [0, 300],
+       [420, 300],
+       [470, 330],
+       [470, 470],
+       [420, 470],
+       [330, 560],
+       [0, 640]
+      ],
+      [
+       [2047, 300],
+       [1640, 300],
+       [1590, 330],
+       [1590, 470],
+       [1640, 470],
+       [1730, 560],
+       [2047, 640]
+      ]
+     ],
+     "sauf": [
+      [
+       [340, 420],
+       [460, 420],
+       [470, 680],
+       [360, 680]
+      ],
+      [
+       [1595, 420],
+       [1720, 420],
+       [1700, 680],
+       [1590, 680]
+      ]
+     ],
+     "bord_px": 20,
+     "epaisseur_m": 0.002,
+     "menton_m": 0,
+     "menton_px": 200,
+     "tombe": 0,
+     "couvre": 0.85,
+     "fond": "776e65",
+     "couleurs": [
+      "cfc8be",
+      "a8a095",
+      "7d756b"
+     ],
+     "nombre": 30000,
+     "longueur": [5, 10]
+    },
+    {
+     "zones": [
+      [
+       [820, 415],
+       [880, 385],
+       [965, 405],
+       [960, 420],
+       [880, 405],
+       [830, 428]
+      ],
+      [
+       [1236, 415],
+       [1176, 385],
+       [1091, 405],
+       [1096, 420],
+       [1176, 405],
+       [1226, 428]
+      ]
+     ],
+     "sauf": [],
+     "bord_px": 4,
+     "epaisseur_m": 0.001,
+     "menton_m": 0,
+     "menton_px": 200,
+     "tombe": 0,
+     "couvre": 0.2,
+     "fond": "8d857b",
+     "couleurs": [
+      "cfc8bd",
+      "a39b90"
+     ],
+     "nombre": 1100,
+     "longueur": [7, 14]
+    }
+   ],
+   "toque": {
+    "etoffe": "5a4636",
+    "broderie": "b9a27a",
+    "axe_z": -0.018,
+    "bas_y": 1.646,
+    "penche": 0.02,
+    "haut_y": 1.724,
+    "jeu_m": 0.0035,
+    "bombe": 3.2,
+    "colonnes": 72,
+    "rangees": 12,
+    "uv_v": 0.1
+   },
+   "cou": {
+    "garde_y": 1.515,
+    "anneaux": [
+     [1.4, 0.066, 0.066, -0.06],
+     [1.45, 0.058, 0.06, -0.045],
+     [1.5, 0.055, 0.058, -0.03],
+     [1.56, 0.055, 0.055, -0.022]
+    ]
+   },
+   "corps": {
+    "peau": "594237",
+    "manche_x": 0.375,
+    "bracelet_x": [0.565, 0.62],
+    "saturation_max": 0.37,
+    "cuir_clarte": 0.72,
+    "col_x": 0.062,
+    "col_y": [1.37, 1.385]
+   }
+  }
+ }
+}

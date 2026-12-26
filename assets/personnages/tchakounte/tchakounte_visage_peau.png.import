@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0r8w27j7u8ei"
-path.s3tc="res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.s3tc.ctex"
-path.etc2="res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.etc2.ctex"
+uid="uid://d2tnfii4cmdag"
+path.s3tc="res://.godot/imported/tchakounte_visage_peau.png-9d1e890cbdd596544452297e27d1296a.s3tc.ctex"
+path.etc2="res://.godot/imported/tchakounte_visage_peau.png-9d1e890cbdd596544452297e27d1296a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personnages/variantes/etonde.jpg"
-dest_files=["res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.s3tc.ctex", "res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.etc2.ctex"]
+source_file="res://assets/personnages/tchakounte/tchakounte_visage_peau.png"
+dest_files=["res://.godot/imported/tchakounte_visage_peau.png-9d1e890cbdd596544452297e27d1296a.s3tc.ctex", "res://.godot/imported/tchakounte_visage_peau.png-9d1e890cbdd596544452297e27d1296a.etc2.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
