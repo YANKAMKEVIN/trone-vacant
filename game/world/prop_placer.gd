@@ -5,6 +5,7 @@ extends RefCounted
 ## la boîte du modèle), collision simple (boîte, cylindre, aucune, ou `piliers` : un cylindre
 ## de `rayon` à chaque [x, z] de `piliers`, pour une charpente qu'on traverse entre ses poteaux)
 ## et teinte éventuelle (`tint`, avec `reflet` : éclat des feuilles sous la lune, 0 mat).
+## Un `model` en `data/decor/<objet>.json` est modelé dans le moteur ([ModeledProp]).
 ##
 ## Les modèles sont rangés dans `assets/decor/` (préparés par tools/assets/objets_salle.sh).
 
@@ -31,13 +32,15 @@ static func build(props: Array, parent: Node3D) -> Node3D:
 
 ## Un objet posé ; null si son modèle manque.
 static func place(prop: Dictionary) -> Node3D:
-	var scene: PackedScene = load(str(prop.get("model", ""))) if ResourceLoader.exists(
-		str(prop.get("model", ""))) else null
-	if scene == null:
-		push_error("Objet sans modèle : %s" % prop.get("id", "?"))
+	var modeled := ModeledProp.describes(str(prop.get("model", "")))
+	var model := ModeledProp.create(prop) if modeled else _load_model(prop)
+	if model == null:
 		return null
-	var model: Node3D = scene.instantiate()
 	var box := bounds(model)
+	# Objet modelé : son pied est à l'origine, ses racines descendent sous le sol.
+	if modeled:
+		var reach := maxf(minf(box.size.x, box.size.z), 0.0)
+		box = AABB(Vector3(-reach / 2.0, 0.0, -reach / 2.0), Vector3(reach, box.end.y, reach))
 	var height := float(prop.get("height", box.size.y))
 	var factor := height / box.size.y if box.size.y > 0.0 else 1.0
 	# Le pied de l'objet, centré, à l'origine du corps.
@@ -59,13 +62,22 @@ static func place(prop: Dictionary) -> Node3D:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if tint != Color.WHITE:
+		if tint != Color.WHITE and not modeled:
 			_tint(mesh, tint, float(prop.get("reflet", -1.0)))
 	# « dense » : décor seul, masqué au niveau bas (à réserver aux objets sans collision).
 	if bool(prop.get("dense", false)):
 		body.add_to_group(TrailDressing.DENSE_GROUP)
 	body.set_meta("size", box.size * factor)
 	return body
+
+
+static func _load_model(prop: Dictionary) -> Node3D:
+	var path := str(prop.get("model", ""))
+	var scene: PackedScene = load(path) if ResourceLoader.exists(path) else null
+	if scene == null:
+		push_error("Objet sans modèle : %s" % prop.get("id", "?"))
+		return null
+	return scene.instantiate()
 
 
 ## Teinte multipliée à la couleur peinte (`tint`) : accorde un modèle à la lumière du lieu

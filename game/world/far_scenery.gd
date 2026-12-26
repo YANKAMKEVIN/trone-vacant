@@ -119,6 +119,8 @@ func _ring_mesh(ring: Dictionary) -> MeshInstance3D:
 	var sea_y := FarLayout.cloud_sea_y(far)
 	var band := sea_y + float(far.region.get("pied_brume", 30.0))
 	var foot := sea_y - FOOT_BELOW_SEA
+	# `fondu` (ou un versant boisé) : l'anneau se perd dans la brume dès la crête, au lieu d'un aplat.
+	var low := body.lerp(haze, float(ring.get("fondu", FarWoods.HAZE_SHARE if ring.has("boise") else 0.0)))
 	var verts := PackedVector3Array()
 	var colors := PackedColorArray()
 	var n := points.size()
@@ -129,9 +131,11 @@ func _ring_mesh(ring: Dictionary) -> MeshInstance3D:
 		var cq := snow if snowy and q.y > snow_line else body
 		var bp := minf(band, p.y - 0.5)
 		var bq := minf(band, q.y - 0.5)
-		_quad(verts, colors, [p, q, Vector3(q.x, bq, q.z), Vector3(p.x, bp, p.z)], [cp, cq, body, body])
+		_quad(verts, colors, [p, q, Vector3(q.x, bq, q.z), Vector3(p.x, bp, p.z)], [cp, cq, low, low])
 		_quad(verts, colors, [Vector3(p.x, bp, p.z), Vector3(q.x, bq, q.z), Vector3(q.x, foot, q.z),
-			Vector3(p.x, foot, p.z)], [body, body, haze, haze])
+			Vector3(p.x, foot, p.z)], [low, low, haze, haze])
+	if ring.has("boise"):
+		_woods(verts, colors, points, band, ring.boise, base)
 	for i in trees.size():
 		var tree := trees[i]
 		var at := Vector3(tree.x, tree.y, tree.z)
@@ -150,6 +154,23 @@ func _ring_mesh(ring: Dictionary) -> MeshInstance3D:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return _add_mesh("Anneau_" + String(ring.get("id", "?")), mesh)
+
+
+## Versant boisé ([FarWoods]) : chaque pin a un pan clair et un pan sombre, et son pied prend la teinte
+## du versant à sa hauteur. Mêmes sommets sans lumière que l'anneau, même appel de dessin.
+func _woods(verts: PackedVector3Array, colors: PackedColorArray, points: PackedVector3Array, band: float,
+		spec: Dictionary, base: Color) -> void:
+	var ranks := PackedFloat32Array()
+	var trees := FarWoods.trees(points, band, spec, 57, ranks)
+	for i in trees.size():
+		var tree := trees[i]
+		var at := Vector3(tree.x, tree.y, tree.z)
+		var side := Vector3(-at.z, 0.0, at.x).normalized() * tree.w * 0.19
+		var apex := at + Vector3.UP * tree.w
+		var ground := base.lerp(haze, ranks[i] * FarWoods.HAZE_SHARE)
+		var tip := ground.darkened(0.1 + 0.12 * FarLayout._hash(i, 41))
+		verts.append_array([at - side, apex, at, at, apex, at + side])
+		colors.append_array([ground, tip.lightened(0.07), ground, ground, tip, ground])
 
 
 ## Deux triangles a-b-c, a-c-d.

@@ -1,0 +1,36 @@
+{
+  "_doc": "Pin des Monts modelé dans le moteur ([PineMesh], docs/tech/decors-en-profondeur.md) : tronc courbe à écorce déroulée, branches, nappes de feuillage en étages. Posé par une ligne de `props` dont `model` est ce fichier ([ModeledProp]) : seuls les lieux qui le demandent changent (chapitres 1 et 2). Mesures en mètres pour un pin de `hauteur` ; la ligne du lieu l'agrandit ou le réduit. formes : tronc (points x, y, z), nappes (nombre), depart (part du tronc où commencent les branches), portee [bas, haut] (longueur des branches), rayon [bas, haut] (nappe), nappe (facultatif : réglages de `nappe` propres à la forme). variantes : silhouettes tirées du nom de l'objet. Valeurs [D].",
+  "genre": "pin",
+  "hauteur": 6.0,
+  "variantes": 4,
+  "formes": {
+    "tordu": {
+      "tronc": [[0, -0.3, 0], [0.1, 0.5, 0.03], [0.5, 1.35, 0.12], [0.3, 2.3, -0.12], [-0.3, 3.2, -0.06], [-0.12, 4.1, 0.18], [0.28, 5.0, 0.05], [0.2, 5.55, 0]],
+      "rayon_tronc": [0.27, 0.05],
+      "depart": 0.36,
+      "nappes": 10,
+      "portee": [1.8, 0.45],
+      "rayon": [0.86, 0.55]
+    },
+    "droit": {
+      "tronc": [[0, -0.3, 0], [0.05, 0.9, 0.02], [0.14, 2.2, -0.05], [-0.06, 3.6, 0.04], [0.06, 4.8, 0.03], [0, 5.7, 0]],
+      "rayon_tronc": [0.19, 0.035],
+      "depart": 0.38,
+      "nappes": 12,
+      "portee": [1.75, 0.15],
+      "rayon": [0.62, 0.3],
+      "nappe": {"rameaux": 44, "taille": 0.4, "epaisseur": 0.24}
+    }
+  },
+  "nappe": {"rameaux": 46, "taille": 0.62, "epaisseur": 0.34, "dessous": 0.28},
+  "racines": 5,
+  "matieres": {
+    "ecorce": "res://assets/decor/ekondo/ecorce.jpg",
+    "relief": "res://assets/decor/ekondo/ecorce_normal.jpg",
+    "aiguilles": "res://assets/decor/monts/textures/aiguilles_pin.png",
+    "tuile": 0.9,
+    "teinte_bois": "f2dcc8",
+    "teinte_aiguilles": "93aaa4",
+    "eclat": 1.0
+  }
+}

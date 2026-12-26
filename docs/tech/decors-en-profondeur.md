@@ -118,3 +118,22 @@ mates sous la lune) ; une terre, `rive` (bord d'eau irrégulier) ; un bosquet, `
 (`bark_kit.gdshader`) ; `dehors.pieux`. Un arbre d'[EkondoVegetation] a ses propres `reglages`.
 Appris : le reflet spéculaire de la lune blanchit l'eau, les terres et les fougères vues à contre-jour ;
 le baisser avant de toucher aux couleurs.
+
+## Objets modelés et pins des Monts (chapitres 1 et 2)
+
+- **Objet modelé** ([ModeledProp]) : une ligne de `props` dont `model` est `data/decor/pin_monts.json` ou
+  `mannequin_corde.json` est bâtie dans le moteur, à la même pose et avec la même collision qu'un `.glb`.
+  `forme` (`tordu`, `droit`) est facultatif ; la silhouette (quatre par forme) vient du nom de l'objet.
+- **Pin** ([PineMesh], `pine.gdshader`) : une surface, un appel de dessin ; écorce déroulée sans étirement, nappes de
+  rameaux détourés, normales de la nappe entière. **Option par lieu** : seuls les lieux qui nomment
+  `pin_monts.json` changent (liste tenue par `test_modeled_props.gd`) ; les autres gardent `pin_tordu.glb`.
+- **`dehors.pins`** ([PineGrove]) : pins hors du lieu, par `points` ou en `couronne` (terrain qui plonge, percées),
+  un appel de dessin par quartier ; `leger` et `dense` pour les rangs éloignés (masqués au niveau bas).
+- **Cour d'armes** ([MountainYard], `data/decor/cour_monts.json`) : sable ratissé (`raked_sand.gdshader`), pierre
+  sèche ([DryStone]), dojo, resserre, portail. L'ancienne cour (`cour_ekondo.json`) reste constructible : le champ
+  `architecture` du lieu choisit.
+- **Lointain réglé pour un seul lieu** : `lointain.reglages` (`voile`, `panorama`, `anneaux.<id>`) ; un anneau
+  accepte `boise` ([FarWoods], versant de pins) et `fondu` (part de brume au bas du versant).
+
+Appris : dans un lot [EkondoMesh], un volume sans couleur de sommet fondu avec un bloc arrondi sort noir
+(`painted` lui donne du blanc) ; une peinture sombre et contrastée (falaise) ne fait pas une bonne pierre taillée.

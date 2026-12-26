@@ -15,6 +15,7 @@ extends RefCounted
 ## - `touffes` : mêmes champs de semis, `hauteur` en mètres, `pied` et `pointe` (couleurs) ;
 ## - `arbres` : arbres d'[EkondoVegetation] (`modele` : fichier de réglages, `teinte`, `arbres` ;
 ##   `rayon_tronc` : collision) ;
+## - `pins` : pins modelés du dehors ([PineGrove]) ;
 ## - `pieux` : [[x, z, hauteur, rayon, penche (°)], …], pieux de bois nus, sans collision ;
 ## - `brumes` : {couleur, opacite, nappes: [[x, y, z, largeur, hauteur], …]} ;
 ## - `lucioles` : {centre [x, y, z], taille [x, y, z], nombre, couleur} ;
@@ -43,6 +44,7 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 		node.add_child(_tufts(layout, tufts))
 	if spec.has("arbres"):
 		_trees(spec.arbres, node)
+	PineGrove.build(spec.get("pins", []), layout, node)
 	if spec.has("pieux"):
 		node.add_child(_stakes(spec.pieux))
 	if spec.has("brumes"):

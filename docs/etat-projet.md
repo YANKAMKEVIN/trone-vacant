@@ -6,6 +6,14 @@ _Mis à jour le 2026-12-26._
 
 Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (DA et animateur sous Fable jusqu'au lundi 28/12, exception de Kevin, **à repasser ensuite à Opus et Sonnet** ; metteur en scène sous Sonnet). Éprouvé sur le prologue (ci-dessous). Postes suivants possibles : combat, QA, scénariste, lumière, son.
 
+## Chapitres 1 et 2 en 3D : revue croisée des décors (26/12)
+
+État des lieux du directeur artistique : **chapitre 1 à 8/20, chapitre 2 à 7,5/20**, sept bloquants (`equipe-agents/chapitres1-2/` des fichiers du projet).
+**Fait** : Cour d'armes rebâtie dans le moteur (`mountain_yard.gd`, `data/decor/cour_monts.json` : sable ratissé, cinq mannequins, muret, râteliers, cases, portique, lointain), de 5 à **14/20** pour les deux critiques ; pin modelé (`pine_mesh.gd`, `data/decor/pin_monts.json`), **15/20**, activé par donnée dans sept lieux des chapitres 1 et 2 seulement, les autres gardent `pin_tordu.glb`. L'ancienne cour de la PR 340 reste dans le dépôt (remettre l'ancien `cour_armes.json` pour y revenir). Tout est [D].
+**Bloquants encore ouverts** : volumes provisoires (cône des crêtes, piliers de l'école, falaise de la passe, fond de la forêt), stèles sans matière, ciel et lointain du sentier et de la forêt, sol et brume des crêtes.
+**Reportés** : sable trop contrasté (moirage à vérifier sur téléphone), mannequins fins et trop nombreux dans l'axe du combat, sapins en dents de scie et aplat blanc derrière le muret, soubassement des cases, pins kaki côté est, dessous noir des nappes du pin, boutons de combat beige sur sable clair (bible UI). Scènes de dialogue des deux chapitres pas encore tournées (`capture_dialogue.gd` ne les connaît pas).
+**Ordre suivant** : crêtes, sentier et forêt, passe. **Non vérifié** : téléphone.
+
 ## Prologue en 3D repris par la revue croisée (26/12)
 
 État des lieux du directeur artistique : **7,5/20**, six bloquants. Deux tours de reprise sur les jardins et la forêt du fleuve et sur les scènes `prologue_01`, `02`, `07`, `08` ; second tour : **décor 15/20** (deux critiques), **mise en scène 13 et 14/20**. Pièces et verdicts : `equipe-agents/prologue/` des fichiers du projet.

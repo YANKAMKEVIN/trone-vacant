@@ -24,9 +24,8 @@ func test_each_piece_keeps_its_size_and_stays_cheap() -> void:
 func test_weapons_yard_uses_native_ring_and_keeps_the_duel_clear() -> void:
 	var layout := RoomLayout.load_place("cour_armes")
 	var architecture := DataFile.load_dict(str(layout.data.architecture))
-	assert_gt(float(architecture.sol.rayon), 4.5, "le dallage couvre les places du duel")
-	assert_gt(int(architecture.sol.anneaux), 1)
+	assert_gt(float(architecture.aire.rayon), 4.5, "le sable couvre les places du duel")
 	var models: Array = layout.data.props.map(
 		func(p: Dictionary) -> String: return str(p.model).get_file().get_basename())
-	assert_eq(models.count("cercle_entrainement"), 0, "pas de second plateau sous le dallage")
+	assert_eq(models.count("cercle_entrainement"), 0, "pas de second plateau sous le sable")
 	assert_eq(models.count("poteau_frappe"), 0, "les anciens poteaux ne masquent plus le duel")
