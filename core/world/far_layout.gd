@@ -39,6 +39,7 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 		region = region_data(String((place.get("climat", {}) as Dictionary).get("region", "")))
 	if region.is_empty():
 		return {}
+	region = tuned(region, spec.get("reglages", {}))
 	var size: Dictionary = place.get("size", {})
 	return {
 		"lieu": String(place.get("id", "")),
@@ -50,6 +51,21 @@ static func for_place(place: Dictionary, region_override: Dictionary = {}) -> Di
 		"reperes": bool(spec.get("reperes", true)),
 		"rayon_lieu": inner_radius(float(size.get("width", 20.0)), float(size.get("depth", 20.0))),
 	}
+
+
+## La région vue d'un seul lieu : `lointain.reglages` du lieu ajuste `voile`, `panorama` et chaque anneau (par `id`)
+## sans toucher à la région partagée ni aux autres lieux.
+static func tuned(region: Dictionary, own: Dictionary) -> Dictionary:
+	if own.is_empty():
+		return region
+	var out := region.duplicate()
+	for key: String in ["voile", "panorama"]:
+		out[key] = (region.get(key, {}) as Dictionary).merged(own.get(key, {}), true)
+	var rings: Array = []
+	for ring: Dictionary in region.get("anneaux", []):
+		rings.append(ring.merged((own.get("anneaux", {}) as Dictionary).get(str(ring.get("id", "")), {}), true))
+	out["anneaux"] = rings
+	return out
 
 
 ## Demi-diagonale du lieu : les anneaux commencent au-delà, pour ne jamais couper le praticable.

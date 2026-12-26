@@ -30,6 +30,8 @@ func _run() -> void:
 	for shot in SHOTS:
 		if not only.is_empty() and not only.has(shot.id):
 			continue
+		# Rien n'est dessiné pendant l'attente (rendu logiciel lent) : seules les dernières images comptent.
+		RenderingServer.render_loop_enabled = false
 		var state := GameState.new()
 		state.place = shot.lieu
 		state.moment = shot.moment
@@ -39,8 +41,8 @@ func _run() -> void:
 		state.flags.merge(shot.get("drapeaux", {}), true)
 		var place: Node = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
-		for i in 20:
-			await process_frame
+		for i in 40:
+			await physics_frame
 		for layer in place.find_children("*", "CanvasLayer", true, false):
 			layer.visible = false
 		var view: Array = shot.vue
@@ -50,12 +52,13 @@ func _run() -> void:
 		camera.global_position = Vector3(view[0], view[1], view[2])
 		camera.look_at(Vector3(view[3], view[4], view[5]))
 		camera.make_current()
-		for i in 12:
-			await process_frame
+		for i in 20:
+			await physics_frame
 		# La carte de titre du chapitre arrive après coup : elle ne doit pas rester devant la vue.
 		for layer in place.find_children("*", "CanvasLayer", true, false):
 			layer.visible = false
-		for i in 2:
+		RenderingServer.render_loop_enabled = true
+		for i in 6:
 			await process_frame
 		var path := "res://build/captures/ch2_%s.png" % shot.id
 		root.get_viewport().get_texture().get_image().save_png(path)

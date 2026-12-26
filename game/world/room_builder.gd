@@ -59,7 +59,11 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	FootingDetail.build(layout, houses, root, surfaces)
 	var architecture := str(layout.data.get("architecture", ""))
 	if not architecture.is_empty():
-		EkondoCourtyard.build(DataFile.load_dict(architecture), surfaces, root)
+		var plan := DataFile.load_dict(architecture)
+		if str(plan.get("genre", "")) == "cour_monts":
+			MountainYard.build(plan, surfaces, root)
+		else:
+			EkondoCourtyard.build(plan, surfaces.merged(plan.get("surfaces", {}), true), root)
 	WallHangings.build(layout.data.get("hangings", []), root)
 	if layout.has_relief():
 		TrailBuilder.settle(layout, root)

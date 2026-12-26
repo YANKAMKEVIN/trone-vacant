@@ -1,11 +1,22 @@
 extends GutTest
 ## Architecture réelle, budget statique et accès du chapitre : pas un fond peint.
+## La Cour d'armes ne pose plus cette cour ([MountainYard] l'a remplacée) : ces tests gardent
+## `cour_ekondo.json` constructible sur le même terrain, prêt à resservir.
+
+## Lumière que la cour avait avec cette architecture.
+const OLD_LIGHT := {"elevation": 38, "azimut": 235}
 
 
 func _court() -> Node3D:
 	var parent := Node3D.new()
 	add_child_autofree(parent)
-	return RoomBuilder.build(RoomLayout.load_place("cour_armes"), parent)
+	var layout := RoomLayout.load_place("cour_armes")
+	layout.data = layout.data.duplicate(true)
+	layout.data.architecture = "res://data/decor/cour_ekondo.json"
+	for key: String in ["props", "hangings"]:
+		layout.data[key] = []
+	layout.data.erase("dehors")
+	return RoomBuilder.build(layout, parent)
 
 
 func test_court_builds_real_architecture_and_reuses_registered_materials() -> void:
@@ -116,8 +127,8 @@ func test_folded_door_leaves_preserve_the_clear_opening() -> void:
 
 
 func test_courtyard_foliage_uses_pbr_without_nearly_black_vertex_tints() -> void:
-	for spec: Dictionary in RoomLayout.load_place("cour_armes").data.semis:
-		var source := (load(str(spec.modele)) as PackedScene).instantiate()
+	for path: String in ["res://assets/decor/prologue/fougere.glb"]:
+		var source := (load(path) as PackedScene).instantiate()
 		for mesh: MeshInstance3D in source.find_children("*", "MeshInstance3D", true, false):
 			for surface in mesh.mesh.get_surface_count():
 				var material := mesh.get_active_material(surface) as StandardMaterial3D
@@ -186,16 +197,6 @@ func test_understory_stays_outside_walkways_and_uses_one_batch() -> void:
 		assert_true(absf(p[0]) > 2.4, "axe de la porte dégagé")
 
 
-func test_court_morning_keeps_readable_cool_shadows_and_warm_key() -> void:
-	var place := RoomLayout.load_place("cour_armes")
-	var light: Dictionary = place.data.climat.etalonnage.matin
-	var profile := SkyProfile.build({"moment": "matin", "lumiere": light}, "haut")
-	assert_gt(profile.soleil_energie, 1.4)
-	assert_gt(profile.soleil_couleur.r, profile.soleil_couleur.b)
-	assert_gt(profile.ambiance.get_luminance(), 0.3)
-	assert_lt(profile.brume_basse, 0.03, "la brume ne blanchit pas la cour")
-
-
 func test_tree_crowns_spread_sideways_and_background_stays_beyond_the_gate() -> void:
 	var spec: Dictionary = DataFile.load_dict("res://data/decor/cour_ekondo.json").vegetation
 	for form: Array in spec.formes.values():
@@ -262,7 +263,7 @@ func test_west_canopy_shadow_is_offset_from_the_centre_of_the_duel() -> void:
 	for visual: GeometryInstance3D in tree.get_children():
 		assert_eq(visual.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
 			"l'arbre hors champ ne doit pas recouvrir le duel d'une ombre uniforme")
-	var light: Dictionary = RoomLayout.load_place("cour_armes").data.climat.etalonnage.matin
+	var light := OLD_LIGHT
 	var rotation := Vector3(-float(light.elevation), float(light.azimut), 0) * PI / 180
 	var ray := -Basis.from_euler(rotation).z
 	var top := tree.to_global(Vector3(0, 6, 0))

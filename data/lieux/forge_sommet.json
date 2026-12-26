@@ -238,7 +238,7 @@
     },
     {
       "id": "pin_1",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "model": "res://data/decor/pin_monts.json",
       "position": [
         4.6,
         0,
@@ -251,7 +251,7 @@
     },
     {
       "id": "pin_2",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "model": "res://data/decor/pin_monts.json",
       "position": [
         -6.4,
         0,
@@ -264,7 +264,7 @@
     },
     {
       "id": "pin_3",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "model": "res://data/decor/pin_monts.json",
       "position": [
         6.2,
         0,
@@ -277,7 +277,7 @@
     },
     {
       "id": "pin_4",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "model": "res://data/decor/pin_monts.json",
       "position": [
         -5.6,
         0,
@@ -290,7 +290,7 @@
     },
     {
       "id": "pin_5",
-      "model": "res://assets/decor/chapitre1/pin_tordu.glb",
+      "model": "res://data/decor/pin_monts.json",
       "position": [
         7.2,
         0,

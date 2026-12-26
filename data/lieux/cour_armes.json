@@ -1,5 +1,5 @@
 {
-  "_doc": "Cour d’armes d’Ekondo : galerie de chaume et bronze, terre rouge, dallage concentrique, conduits de céramique. Accès est et terrain des leçons conservés. Architecture native data/decor/cour_ekondo.json ; ancienne cuisson retirée car sa géométrie ne correspond plus.",
+  "_doc": "Cour d'armes de l'École des Monts, d'après CH1_COUR_ARMES_MATIN : sable ratissé bordé de pierres, muret de pierre sèche, dojo, resserre et portail (data/decor/cour_monts.json, [MountainYard]), cinq mannequins de corde au bord de l'aire, pins et brumes au-delà du muret (`dehors`), lointain des Monts Voilés. La cour à la manière de la capitale (data/decor/cour_ekondo.json) n'est plus posée ici. Terrain des leçons, sortie est et déclencheurs inchangés.",
   "id": "cour_armes",
   "nom": "La Cour d'armes",
   "contexte": "L'École des Monts",
@@ -12,18 +12,22 @@
     "etalonnage": {
       "matin": {
         "brouillard": {
-          "densite": 0.0008,
-          "couleur": "#b4bdb0"
+          "densite": 0.004,
+          "couleur": "#eac3a8"
         },
-        "soleil": "#ffe8c7",
-        "ambiance": "#69717f",
-        "energie": 1.55,
-        "ciel_haut": "#8fa2c4",
-        "ciel_bas": "#f0c4a8",
-        "elevation": 38,
-        "azimut": 235,
+        "soleil": "#ffc98c",
+        "ambiance": "#8a8794",
+        "energie": 1.15,
+        "ciel_haut": "#a9a3bd",
+        "ciel_bas": "#f6c9a2",
+        "elevation": 24,
+        "azimut": 72,
         "brume_basse": 0.012,
-        "brume_intensite": 0.22
+        "brume_intensite": 0.22,
+        "contre_jour": {
+          "couleur": "#c9b7c4",
+          "energie": 0.35
+        }
       }
     }
   },
@@ -33,7 +37,40 @@
       4
     ],
     "altitude": 0,
-    "cap_deg": 0
+    "cap_deg": 0,
+    "reglages": {
+      "voile": {
+        "min": 0.12,
+        "max": 0.45,
+        "portee": 520.0
+      },
+      "anneaux": {
+        "pins": {
+          "couleur": "#1b2a20"
+        },
+        "contreforts": {
+          "couleur": "#26382f",
+          "boise": {
+            "rangs": 6,
+            "pas": 4.0,
+            "hauteur": [
+              5,
+              10
+            ],
+            "descente": 0.95
+          }
+        },
+        "cretes": {
+          "couleur": "#36405a",
+          "fondu": 0.8
+        }
+      },
+      "panorama": {
+        "teintes": {
+          "matin": "#ffd2b0"
+        }
+      }
+    }
   },
   "plans": {
     "arrivee": {
@@ -66,15 +103,16 @@
     "stone": "6e7278",
     "floor": "4a4e52",
     "gold": "b39a5a",
-    "turquoise": "2fc6b8"
+    "turquoise": "2fc6b8",
+    "herbe_pied": "3c4a26",
+    "herbe_pointe": "8f9a4c"
   },
   "zones_climat": [],
   "surfaces": {
     "terre": {
-      "albedo": "res://assets/decor/ekondo/textures/enduit.jpg",
-      "tile_m": 1.7,
-      "roughness": 0.9,
-      "relief": 0.8
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 2.5,
+      "roughness": 0.95
     },
     "pierre_seche": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
@@ -98,25 +136,24 @@
     },
     "floor": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
-      "tile_m": 3.5,
-      "roughness": 0.97,
-      "tint": "b58b6d"
+      "tile_m": 3.4,
+      "roughness": 1.0,
+      "tint": "b9aa9c"
     },
     "stone": {
       "albedo": "res://assets/decor/chapitre1/textures/monts_pierre_seche.jpg",
       "tile_m": 2.0
     },
-    "dalle": {
-      "albedo": "res://assets/decor/ekondo/textures/gres.jpg",
-      "tile_m": 1.2,
-      "roughness": 0.9,
-      "relief": 0.8
+    "bord_sol": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_herbe.jpg",
+      "tile_m": 3.0,
+      "roughness": 1.0,
+      "tint": "9aa070"
     },
-    "bronze_patine": {
-      "albedo": "res://assets/decor/ekondo/textures/bronze.jpg",
-      "tile_m": 0.85,
-      "roughness": 0.65,
-      "relief": 0.7
+    "galet": {
+      "albedo": "res://assets/decor/chapitre1/textures/monts_terre.jpg",
+      "tile_m": 1.1,
+      "roughness": 0.95
     }
   },
   "props": [
@@ -124,11 +161,11 @@
       "id": "ratelier_1",
       "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
       "position": [
-        5,
+        -8.6,
         0,
-        -8.4
+        6.4
       ],
-      "yaw_deg": 0,
+      "yaw_deg": 90,
       "height": 2.0,
       "collider": "box",
       "collider_scale": 0.9
@@ -137,119 +174,503 @@
       "id": "ratelier_2",
       "model": "res://assets/decor/chapitre1/ratelier_lances.glb",
       "position": [
-        8.5,
+        8.7,
         0,
-        -4.5
+        5.2
       ],
       "yaw_deg": -90,
       "height": 2.0,
       "collider": "box",
       "collider_scale": 0.9
+    },
+    {
+      "id": "mannequin_1",
+      "model": "res://data/decor/mannequin_corde.json",
+      "position": [
+        -6.1,
+        0,
+        -1.9
+      ],
+      "yaw_deg": 70,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "mannequin_2",
+      "model": "res://data/decor/mannequin_corde.json",
+      "position": [
+        -3.7,
+        0,
+        -5.1
+      ],
+      "yaw_deg": 30,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "mannequin_3",
+      "model": "res://data/decor/mannequin_corde.json",
+      "position": [
+        0.3,
+        0,
+        -6.3
+      ],
+      "yaw_deg": 0,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "mannequin_4",
+      "model": "res://data/decor/mannequin_corde.json",
+      "position": [
+        4.2,
+        0,
+        -4.7
+      ],
+      "yaw_deg": -35,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5
+    },
+    {
+      "id": "mannequin_5",
+      "model": "res://data/decor/mannequin_corde.json",
+      "position": [
+        6.3,
+        0,
+        -1.5
+      ],
+      "yaw_deg": -80,
+      "height": 1.9,
+      "collider": "cylinder",
+      "collider_scale": 0.5
     }
   ],
   "batisses": [],
-  "hangings": [],
-  "architecture": "res://data/decor/cour_ekondo.json",
-  "semis": [
+  "hangings": [
     {
-      "id": "jardin_cour_0",
-      "modele": "res://assets/decor/prologue/fougere.glb",
-      "centre": [
-        7.7,
-        -8
+      "id": "banniere_resserre",
+      "texture": "res://assets/decor/chapitre1/textures/banniere_ecole.webp",
+      "position": [
+        9.12,
+        1.55,
+        -5.35
       ],
-      "taille": [
-        1.6,
-        1.8
+      "yaw_deg": -90,
+      "size": [
+        0.62,
+        1.7
       ],
-      "nombre": 3,
-      "hauteur": [
-        0.35,
-        0.8
-      ],
-      "graine": 127,
-      "eviter": [
-        [
-          0,
-          0,
-          7.8
-        ]
-      ]
-    },
-    {
-      "id": "jardin_cour_1",
-      "modele": "res://assets/decor/prologue/fougere.glb",
-      "centre": [
-        -7.8,
-        -8
-      ],
-      "taille": [
-        1.6,
-        1.8
-      ],
-      "nombre": 3,
-      "hauteur": [
-        0.35,
-        0.8
-      ],
-      "graine": 128,
-      "eviter": [
-        [
-          0,
-          0,
-          7.8
-        ]
-      ]
-    },
-    {
-      "id": "jardin_cour_2",
-      "modele": "res://assets/decor/prologue/fougere.glb",
-      "centre": [
-        8.6,
-        6
-      ],
-      "taille": [
-        1.6,
-        1.8
-      ],
-      "nombre": 3,
-      "hauteur": [
-        0.35,
-        0.8
-      ],
-      "graine": 129,
-      "eviter": [
-        [
-          0,
-          0,
-          7.8
-        ]
-      ]
-    },
-    {
-      "id": "jardin_cour_3",
-      "modele": "res://assets/decor/prologue/fougere.glb",
-      "centre": [
-        -8.5,
-        6
-      ],
-      "taille": [
-        1.6,
-        1.8
-      ],
-      "nombre": 3,
-      "hauteur": [
-        0.35,
-        0.8
-      ],
-      "graine": 130,
-      "eviter": [
-        [
-          0,
-          0,
-          7.8
-        ]
-      ]
+      "sway": 0.03,
+      "alpha_cut": true
     }
-  ]
+  ],
+  "architecture": "res://data/decor/cour_monts.json",
+  "semis": [],
+  "dehors": {
+    "pins": [
+      {
+        "id": "pins_proches_a",
+        "modele": "res://data/decor/pin_monts.json",
+        "forme": "droit",
+        "variante": 0,
+        "points": [
+          [
+            -4.9,
+            -0.7,
+            -13.2,
+            0,
+            8.4
+          ],
+          [
+            6.9,
+            -0.9,
+            -13.6,
+            0,
+            8.8
+          ],
+          [
+            -14.6,
+            -1.0,
+            3.4,
+            0,
+            7.6
+          ],
+          [
+            4.5,
+            -1.0,
+            14.2,
+            0,
+            8.0
+          ]
+        ]
+      },
+      {
+        "id": "pins_proches_b",
+        "modele": "res://data/decor/pin_monts.json",
+        "forme": "droit",
+        "variante": 1,
+        "points": [
+          [
+            -1.9,
+            -1.8,
+            -16.8,
+            0,
+            7.0
+          ],
+          [
+            14.9,
+            -1.0,
+            4.6,
+            0,
+            8.2
+          ],
+          [
+            -6.5,
+            -1.0,
+            14.4,
+            0,
+            7.4
+          ],
+          [
+            10.6,
+            -1.6,
+            -15.6,
+            0,
+            7.4
+          ]
+        ]
+      },
+      {
+        "id": "pins_tordus",
+        "modele": "res://data/decor/pin_monts.json",
+        "forme": "tordu",
+        "variante": 2,
+        "points": [
+          [
+            3.0,
+            -0.6,
+            -12.6,
+            0,
+            4.6
+          ],
+          [
+            -13.4,
+            -0.7,
+            8.6,
+            0,
+            5.0
+          ],
+          [
+            13.3,
+            -0.6,
+            10.4,
+            0,
+            5.2
+          ]
+        ]
+      },
+      {
+        "id": "pins_pente",
+        "modele": "res://data/decor/pin_monts.json",
+        "forme": "droit",
+        "variante": 2,
+        "leger": true,
+        "couronne": {
+          "ecart": [
+            9,
+            24
+          ],
+          "nombre": 44,
+          "hauteur": [
+            5.5,
+            9.0
+          ],
+          "graine": 12,
+          "pente": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              -0.5
+            ],
+            [
+              11,
+              -2.0
+            ],
+            [
+              16,
+              -4.5
+            ],
+            [
+              20,
+              -10
+            ],
+            [
+              34,
+              -24
+            ],
+            [
+              60,
+              -34
+            ]
+          ]
+        },
+        "dense": true
+      },
+      {
+        "id": "pins_loin",
+        "modele": "res://data/decor/pin_monts.json",
+        "forme": "droit",
+        "variante": 3,
+        "leger": true,
+        "couronne": {
+          "ecart": [
+            24,
+            46
+          ],
+          "nombre": 60,
+          "hauteur": [
+            8,
+            13
+          ],
+          "graine": 31,
+          "pente": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              -0.5
+            ],
+            [
+              11,
+              -2.0
+            ],
+            [
+              16,
+              -4.5
+            ],
+            [
+              20,
+              -10
+            ],
+            [
+              34,
+              -24
+            ],
+            [
+              60,
+              -34
+            ]
+          ]
+        },
+        "dense": true
+      }
+    ],
+    "touffes": [
+      {
+        "id": "herbe_nord",
+        "centre": [
+          0,
+          -9.25
+        ],
+        "taille": [
+          18,
+          0.5
+        ],
+        "nombre": 46,
+        "hauteur": [
+          0.22,
+          0.5
+        ],
+        "graine": 5,
+        "pied": "2a3a1c",
+        "pointe": "7d9048",
+        "y": 0.0,
+        "dense": true
+      },
+      {
+        "id": "herbe_sud",
+        "centre": [
+          0,
+          9.25
+        ],
+        "taille": [
+          18,
+          0.5
+        ],
+        "nombre": 46,
+        "hauteur": [
+          0.22,
+          0.5
+        ],
+        "graine": 6,
+        "pied": "2a3a1c",
+        "pointe": "7d9048",
+        "y": 0.0,
+        "dense": true
+      },
+      {
+        "id": "herbe_ouest",
+        "centre": [
+          -9.2,
+          4.4
+        ],
+        "taille": [
+          0.6,
+          9.5
+        ],
+        "nombre": 26,
+        "hauteur": [
+          0.22,
+          0.5
+        ],
+        "graine": 7,
+        "pied": "2a3a1c",
+        "pointe": "7d9048",
+        "y": 0.0,
+        "dense": true
+      },
+      {
+        "id": "herbe_est",
+        "centre": [
+          9.2,
+          5.6
+        ],
+        "taille": [
+          0.6,
+          7.6
+        ],
+        "nombre": 22,
+        "hauteur": [
+          0.22,
+          0.5
+        ],
+        "graine": 8,
+        "pied": "2a3a1c",
+        "pointe": "7d9048",
+        "y": 0.0,
+        "dense": true
+      },
+      {
+        "id": "herbe_dehors",
+        "centre": [
+          13.6,
+          0
+        ],
+        "taille": [
+          7,
+          8
+        ],
+        "nombre": 60,
+        "hauteur": [
+          0.22,
+          0.5
+        ],
+        "graine": 9,
+        "pied": "2a3a1c",
+        "pointe": "7d9048",
+        "y": 0.0,
+        "dense": true,
+        "eviter": [
+          [
+            11,
+            0,
+            2.0
+          ],
+          [
+            13,
+            0,
+            2.0
+          ],
+          [
+            15,
+            0,
+            2.0
+          ],
+          [
+            17,
+            0,
+            2.0
+          ]
+        ]
+      }
+    ],
+    "brumes": {
+      "couleur": "f2ddd4",
+      "opacite": 0.55,
+      "nappes": [
+        [
+          -14,
+          -5,
+          -38,
+          60,
+          13
+        ],
+        [
+          20,
+          -7,
+          -46,
+          70,
+          15
+        ],
+        [
+          0,
+          -9,
+          -60,
+          110,
+          18
+        ],
+        [
+          -46,
+          -6,
+          -8,
+          60,
+          14
+        ],
+        [
+          46,
+          -6,
+          -4,
+          60,
+          14
+        ],
+        [
+          -30,
+          -8,
+          30,
+          70,
+          15
+        ],
+        [
+          28,
+          -8,
+          36,
+          70,
+          15
+        ]
+      ]
+    },
+    "terres": [
+      {
+        "centre": [
+          14.2,
+          0
+        ],
+        "taille": [
+          9.0,
+          3.4
+        ],
+        "y": 0.0,
+        "surface": "floor"
+      }
+    ]
+  }
 }

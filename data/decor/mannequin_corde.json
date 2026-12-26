@@ -1,0 +1,14 @@
+{
+  "_doc": "Mannequin d'entraînement de la Cour d'armes (CH1_COUR_ARMES_MATIN) modelé dans le moteur ([RopeDummyMesh]) : poteau gainé de corde et de bandes de cuir, deux barres de bois, jupe de paille. `bandes` : de bas en haut, [matière, hauteur, rayon, spires] en mètres ; `couleurs` : une teinte par matière ; `barres` : [hauteur, tour en degrés, demi-longueur, décalage]. Valeurs [D].",
+  "genre": "mannequin",
+  "hauteur": 1.9,
+  "variantes": 3,
+  "bandes": [
+    ["corde", 0.42, 0.185, 9], ["lien", 0.13, 0.165, 3], ["toile", 0.26, 0.155, 4], ["lien", 0.12, 0.17, 3],
+    ["corde", 0.2, 0.18, 5], ["lien", 0.13, 0.165, 3], ["toile", 0.12, 0.155, 2], ["corde", 0.36, 0.195, 8]
+  ],
+  "jupe": {"hauteur": 0.24, "rayon": 0.25, "brins": 34},
+  "couleurs": {"corde": "c9a468", "lien": "a0503a", "toile": "77736c", "bois": "9a7450", "paille": "b8924e"},
+  "barres": [[1.36, 20, 0.44, 0.1], [0.94, 105, 0.42, 0.12]],
+  "matiere": {"albedo": "res://assets/decor/chapitre1/textures/monts_chaume.jpg", "tile_m": 0.7, "roughness": 1.0, "relief": 0.6}
+}

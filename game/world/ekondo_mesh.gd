@@ -7,6 +7,9 @@ var materials: Dictionary
 var batches: Dictionary = {}
 var serial := 0
 var bevel := 0.045
+## Donne une couleur blanche aux volumes qui n'en ont pas : un cylindre fondu dans le même lot qu'un
+## bloc arrondi (occlusion dans les sommets) sortait sinon tout noir. Éteint pour les anciens décors.
+var painted := false
 
 
 func _init(parent: Node3D, palette: Dictionary) -> void:
@@ -19,8 +22,24 @@ func put(mesh: Mesh, key: String, at: Vector3, angles := Vector3.ZERO) -> void:
 		var tool := SurfaceTool.new()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		batches[key] = tool
-	(batches[key] as SurfaceTool).append_from(mesh, 0,
+	(batches[key] as SurfaceTool).append_from(_painted(mesh), 0,
 		Transform3D(Basis.from_euler(angles), at))
+
+
+## Le maillage, avec des sommets blancs s'il n'a pas de couleur et que le lot en porte ([member painted]).
+func _painted(mesh: Mesh) -> Mesh:
+	if not painted:
+		return mesh
+	var arrays := mesh.surface_get_arrays(0)
+	if arrays[Mesh.ARRAY_COLOR] != null:
+		return mesh
+	var white := PackedColorArray()
+	white.resize((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+	white.fill(Color.WHITE)
+	arrays[Mesh.ARRAY_COLOR] = white
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return out
 
 
 func block(size: Vector3, at: Vector3, key: String, angles := Vector3.ZERO,
@@ -48,7 +67,7 @@ func beam(a: Vector3, b: Vector3, width: float, key: String) -> void:
 		var tool := SurfaceTool.new()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		batches[key] = tool
-	(batches[key] as SurfaceTool).append_from(box, 0, xf)
+	(batches[key] as SurfaceTool).append_from(_painted(box), 0, xf)
 
 
 func cylinder(radius: float, height: float, at: Vector3, key: String,
