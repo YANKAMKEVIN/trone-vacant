@@ -1,41 +1,84 @@
 {
- "_doc": "Corps de Mère Aya (tools/assets/corps_etonde.py mere_aya, docs/tech/visage.md), d'après sa figure 2D : robe et foulard ivoire, galons indigo, perles bleues et rousses. Seules les valeurs qui diffèrent de corps_etonde.json sont écrites. Valeurs [D] du 27 décembre.",
+ "_doc": "Corps de Mère Aya (tools/assets/corps_aya.py, docs/tech/visage.md), d'après sa figure 2D. visage et colliers : valeurs qui diffèrent de corps_etonde.json. habit (mètres, pose de repos) : profils de la jupe (hauteur, demi-largeur, devant, dos) et de la manche (x, centre y, centre z, rayon), encolure, galons, châle, peau (creux : force du modelé ; marbre : marbrure ; detail : part des traits peints d'origine) ; ton_zones : pixels du visage où se lit le ton de la peau ; cases : rectangles (x, y, large, haut) et points de couleur unie de l'atlas de 1 024 px. Valeurs [D] du 27 décembre.",
  "base": "etonde",
- "tenue": {
-  "etoffe": "d9d0c0",
-  "motif": "3a4590",
-  "ceinture": "34407f",
-  "ourlet_teinte": "34407f",
-  "corail": "3a4590",
-  "cauri": "d9d0c0",
-  "plis_bornes": [0.9, 1.05],
-  "encolure": {"ourlet_m": 0.011},
-  "lignes": [
-   [0.285, 0.0, 1, 0.006],
-   [0.33, 0.035, 22, 0.007],
-   [0.38, 0.0, 1, 0.006]
-  ]
- },
  "visage": {
   "etoffe": "d9d0c0",
   "motif": "d9d0c0",
-  "plis_bornes": [0.86, 1.08],
+  "plis_bornes": [0.93, 1.05],
   "bandes": [],
-  "lisses": [
-   [1018, 732, 24, 22], [918, 462, 9, 12], [973, 556, 16, 22], [995, 812, 16, 12], [1072, 812, 16, 12],
-   [1206, 535, 22, 8], [1245, 395, 14, 22], [908, 406, 32, 20], [1186, 726, 16, 20], [1150, 814, 12, 18]
-  ]
+  "lisses": [[1018, 732, 24, 22], [918, 462, 9, 12], [973, 556, 16, 22], [995, 812, 16, 12], [1072, 812, 16, 12], [1206, 535, 22, 8], [1245, 395, 14, 22], [908, 406, 32, 20], [1186, 726, 16, 20], [1150, 814, 12, 18]]
  },
- "colliers": {
-  "rangs": [
-   {
-    "y": 1.425,
-    "tombe_m": 0.11,
-    "large_m": 0.078,
-    "nuque_z": -0.1,
-    "perle_m": 0.0065,
-    "cauri_tous": 6
+ "colliers": {"rangs": [{"y": 1.425, "tombe_m": 0.11, "large_m": 0.078, "nuque_z": -0.1, "perle_m": 0.0065, "cauri_tous": 6}]},
+ "habit": {
+  "etoffe": "e6ddcf",
+  "ombre": "a89c90",
+  "motif": "3a4590",
+  "points": {"doublure": "5e554d", "ceinture": "d3c8b8", "perle": "3a4590", "cauri": "d9d0c0", "semelle": "3f2a1e", "tranche": "4e3425", "laniere": "54382a"},
+  "ton_zones": [[[560, 640], [860, 960]], [[560, 640], [1100, 1200]], [[400, 440], [980, 1100]]],
+  "buste_x": 0.235,
+  "buste_y": 1.075, "noeud_y": 1.15,
+  "main_x": 0.5,
+  "cadre_buste": [-0.24, 0.24, 1.05, 1.5],
+  "cadre_main": [0.48, 0.87, -0.125, 0.065],
+  "encolure": {"devant": 1.338, "dos": 1.392, "epaule": 1.42, "large": 0.092, "creux": 2.4, "fente_x": 0.02, "fente_m": 0.045},
+  "jupe": {
+   "colonnes": 56,
+   "rangs": 17,
+   "centre_z": 0.0,
+   "rayon_m": 0.225,
+   "plis_m": [0.002, 0.013],
+   "profil": [[1.105, 0.147, 0.131, 0.117], [1.04, 0.166, 0.142, 0.132], [0.95, 0.188, 0.152, 0.15], [0.8, 0.204, 0.163, 0.165], [0.55, 0.223, 0.176, 0.183], [0.25, 0.25, 0.195, 0.205]]
+  },
+  "ceinture": {"haut_m": 0.03, "pose_m": -0.012},
+  "manche": {
+   "colonnes": 18,
+   "rangs": 13,
+   "plis_m": 0.006,
+   "profil": [[0.145, 1.335, -0.058, 0.052], [0.2, 1.334, -0.061, 0.061], [0.3, 1.323, -0.065, 0.062], [0.42, 1.326, -0.068, 0.068], [0.52, 1.328, -0.062, 0.074], [0.615, 1.326, -0.053, 0.083]]
+  },
+  "galon": {"large_m": 0.085, "dents_jupe": 26, "milieu_m": 0.022, "montant_m": 0.05, "manche_m": 0.06, "dents_manche": 11, "col_m": 0.032, "pas_col_m": 0.02},
+  "chale": {
+   "teinte": "b4c6d8",
+   "ombre": "8199b4",
+   "motif": "4d6a94",
+   "colonnes": 9,
+   "rangs": 48,
+   "rangs_devant": 20,
+   "rangs_epaule": 9,
+   "axe": [1.33, -0.04],
+   "bas_devant": 0.7,
+   "bas_dos": 0.76,
+   "devant_x": [0.055, 0.2],
+   "epaule_x": [0.075, 0.165],
+   "dos_x": [0.045, 0.185],
+   "lisiere_m": 0.004, "epais_m": 0.011,
+   "plis_m": 0.009,
+   "plis": 3,
+   "long_m": 1.45
+  },
+  "peau": {"clarte": 0.9, "cou": 0.15, "creux": 0.3, "marbre": 0.045, "detail": 0.8},
+  "cases": {
+   "jupe": [0, 0, 1024, 400],
+   "devant": [0, 400, 336, 320],
+   "dos": [340, 400, 336, 320],
+   "manche": [680, 400, 344, 250],
+   "chale": [0, 724, 676, 110],
+   "dessus_gauche": [0, 838, 250, 122],
+   "paume_gauche": [254, 838, 250, 122],
+   "dessus_droite": [508, 838, 250, 122],
+   "paume_droite": [762, 838, 250, 122],
+   "pied": [680, 654, 130, 130],
+   "jambe": [814, 654, 100, 130],
+   "orteil": [918, 654, 64, 64],
+   "points": {
+    "doublure": [20, 990],
+    "ceinture": [50, 990],
+    "perle": [80, 990],
+    "cauri": [110, 990],
+    "semelle": [140, 990],
+    "tranche": [170, 990],
+    "laniere": [200, 990]
    }
-  ]
+  }
  }
 }

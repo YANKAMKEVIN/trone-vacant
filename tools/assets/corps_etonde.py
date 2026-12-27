@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corps de Mère Étondè (chapitres 9 et 14) et de Mère Aya, tirés de celui de Sœur Ahou sans génération.
+"""Corps de Mère Étondè (chapitres 9 et 14), tiré de celui de Sœur Ahou sans génération.
 
 Étondè partageait le corps armé de Ramata avec Yandé : épaulière, faucille, bras dorés. Elle a
 maintenant son fichier : la robe et le visage mûr d'Ahou, repeints d'après sa figure 2D (pagne et
@@ -9,7 +9,7 @@ coiffe bleus à vagues blanches, colliers et bracelets de corail et de cauris), 
 2. visage : fissures dorées de la repeinture recouvertes, cou et tempes ramenés à la peau, foulard bleu ;
 3. colliers : perles modelées, ajoutées au maillage du corps (même matériau, même squelette).
 
-Usage : python3 tools/assets/corps_etonde.py [etonde|mere_aya]
+Usage : python3 tools/assets/corps_etonde.py
 Réglages : data/personnages/corps_<id>.json ; `base` y reprend ceux d'un autre, puis chaque clé écrite remplace."""
 from __future__ import annotations
 
@@ -122,8 +122,6 @@ def tenue(image: np.ndarray, pos: np.ndarray, plein: np.ndarray, r: dict, bords)
     plis = ombre(lum, 14, 0.8)[..., None]
     if "encolure" in r:  # les ombres peintes des coutures d'Ahou dessinaient des bandes sombres
         plis = np.where(haut_[..., None], np.clip(plis, 0.96, 1.06), plis)
-    if "plis_bornes" in r:  # étoffe claire : la crasse des coutures d'Ahou y ferait des traits noirs
-        plis = np.clip(plis, *r["plis_bornes"])
     blanc = vagues(y, np.arctan2(pos[..., 0], z), r)
     blanc = np.where(ceinture, 0, blanc)[..., None]
     out = (hex_rgb(r["etoffe"]) * (1 - blanc) + hex_rgb(r["motif"]) * blanc) * plis
@@ -310,9 +308,8 @@ def remplacer(gltf: dict, out: bytearray, index: int, image: np.ndarray, nom: st
 
 
 def main() -> int:
-    nom_corps = sys.argv[1] if len(sys.argv) > 1 else "etonde"
-    r = reglages(nom_corps)
-    dossier = ROOT / "assets/personnages" / nom_corps
+    r = reglages("etonde")
+    dossier = ROOT / "assets/personnages/etonde"
     gltf, blob = read_glb(str(ROOT / r["source"]))
     noeud = gltf["nodes"][hd.body_index(gltf)]
     prim = gltf["meshes"][noeud["mesh"]]["primitives"][0]
@@ -348,8 +345,8 @@ def main() -> int:
     remplacer(gltf, out, i_tete, face, "visage")
     gltf, propre = hd.compact(gltf, bytes(out))
     dossier.mkdir(parents=True, exist_ok=True)
-    write_glb(str(dossier / f"{nom_corps}.glb"), gltf, propre)
-    for nom, m, taille in ((f"{nom_corps}_peau", masque, (512, 512)), (f"{nom_corps}_visage_peau", masque_v, (1024, 512))):
+    write_glb(str(dossier / "etonde.glb"), gltf, propre)
+    for nom, m, taille in (("etonde_peau", masque, (512, 512)), ("etonde_visage_peau", masque_v, (1024, 512))):
         petit = np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).resize(taille, Image.BOX))
         Image.fromarray(np.stack([petit, petit * 0, petit * 0], -1)).save(dossier / f"{nom}.png", optimize=True)
     print(json.dumps({"corps": len(tout["tri"]), "perles": len(perles["tri"]), "miettes": petits}))
