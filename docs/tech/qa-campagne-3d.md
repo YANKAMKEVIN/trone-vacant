@@ -1734,3 +1734,13 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-quatrieme-tour.jpg`. L
 | Ch. 10 : mains sur l'épaule | contact sur les côtes | banc `tamo` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10-v3.jpg`. Non traités : retour en jeu au camp (ch. 8), feux de crête, ciel brûlé, peau de Tamo (ch. 10).
+
+## Cinquième tour, palais (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Ngono : visage jamais vu, cône blanc dans le tapis | corps couché plus recalé sur ses pieds (la tête sortait sous le sol), caméra basse côté visage, fils penché | banc `anti`, images 640 à 880 |
+| Essomba : visage renversé, torse en plongée | caméra au sol de profil, Akissi derrière | banc `duel`, images 1560 à 1840 |
+| Sabre apparu après une coupe | sabre à la ceinture dès l'entrée | banc `anti` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-cinquieme-tour.jpg`. Limites : visages couchés de profil, pas menton en bas ; visage du fils hors du plan serré ; pas d'arme à « il lève son arme ».

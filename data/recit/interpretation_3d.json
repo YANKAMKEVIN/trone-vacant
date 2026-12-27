@@ -413,48 +413,18 @@
       },
       "plans": [
         {
-          "duree": 0.8,
+          "duree": 3.4,
           "de": [
-            -0.9,
-            1.6,
-            8.1
-          ],
-          "a": [
-            -0.88,
-            1.6,
-            8.12
+            -2.6,
+            0.9,
+            1.3
           ],
           "regard": [
-            0,
-            1.4,
-            10
+            -2.4,
+            0.6,
+            -0.6
           ],
-          "champ": 36
-        },
-        {
-          "duree": 2.6,
-          "de": [
-            -1.2,
-            1.2,
-            1.2
-          ],
-          "a": [
-            -1.25,
-            1.15,
-            1.15
-          ],
-          "regard": [
-            -3.7,
-            0.45,
-            -0.5
-          ],
-          "acteur_vise": "essomba",
-          "decalage_oeil": [
-            1.8,
-            0.65,
-            1.4
-          ],
-          "champ": 43
+          "champ": 46
         },
         {
           "duree": 1.8,
@@ -606,16 +576,16 @@
       "inserts": {
         "essomba_sol": {
           "point": [
-            -2.15,
-            -0.3,
-            -0.7
+            -2.22,
+            -0.1,
+            -0.85
           ],
           "de": [
-            -3.2,
-            1.5,
-            0.15
+            -1.6,
+            0.45,
+            0.3
           ],
-          "champ": 28
+          "champ": 34
         },
         "kame_genou": {
           "point": [
@@ -632,16 +602,16 @@
         },
         "veille": {
           "point": [
-            -2.1,
-            0.0,
-            -0.8
+            -2.22,
+            -0.1,
+            -0.85
           ],
           "de": [
-            -3.25,
-            1.6,
-            0.2
+            -1.6,
+            0.45,
+            0.3
           ],
-          "champ": 38
+          "champ": 34
         }
       }
     },
@@ -966,31 +936,31 @@
         {
           "duree": 1.8,
           "de": [
-            -3.25,
-            1.6,
-            0.2
+            -1.75,
+            0.35,
+            0.35
           ],
           "regard": [
-            -2.1,
-            0.2,
-            -0.8
+            -2.2,
+            0.3,
+            -0.9
           ],
-          "champ": 40
+          "champ": 44
         }
       ],
       "inserts": {
         "essomba_sol": {
           "point": [
-            -2.15,
-            -0.3,
-            -0.7
+            -2.22,
+            -0.1,
+            -0.85
           ],
           "de": [
-            -3.2,
-            1.5,
-            0.15
+            -1.6,
+            0.45,
+            0.3
           ],
-          "champ": 28
+          "champ": 34
         },
         "kame_genou": {
           "point": [
@@ -1007,16 +977,16 @@
         },
         "veille": {
           "point": [
-            -2.1,
-            0.0,
-            -0.8
+            -2.22,
+            -0.1,
+            -0.85
           ],
           "de": [
-            -3.25,
-            1.6,
-            0.2
+            -1.6,
+            0.45,
+            0.3
           ],
-          "champ": 38
+          "champ": 34
         }
       },
       "heros": {
@@ -52040,16 +52010,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -52160,7 +52130,28 @@
         }
       ],
       "debut_heros_courant": true,
-      "poses": {}
+      "poses": {},
+      "objets": {
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
+          }
+        ]
+      }
     },
     "antichambre_poignard": {
       "actif": false,
@@ -52337,16 +52328,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -52464,6 +52455,25 @@
             "temps": 0,
             "acteur": "ebongue",
             "os": "RightHand"
+          }
+        ],
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
           }
         ]
       },
@@ -52817,16 +52827,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -52945,11 +52955,28 @@
             "acteur": "ebongue",
             "os": "RightHand"
           }
+        ],
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
+          }
         ]
       },
-      "pieds_au_sol": {
-        "ngono": true
-      },
+      "pieds_au_sol": {},
       "vitesses_marche": {
         "ngono": 4.5
       },
@@ -53342,16 +53369,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -53382,8 +53409,8 @@
         "essomba_genou": {
           "point": [
             0.25,
-            1.0,
-            -3.5
+            0.7,
+            -3.2
           ],
           "de": [
             0.7,
@@ -53470,10 +53497,28 @@
             "acteur": "ebongue",
             "os": "RightHand"
           }
+        ],
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
+          }
         ]
       },
       "pieds_au_sol": {
-        "ngono": true,
         "essomba": true
       },
       "restaure_avant": [
@@ -53509,17 +53554,17 @@
         },
         "aupres": {
           "Spine": [
-            20,
+            40,
             0,
             0
           ],
           "Spine2": [
-            10,
+            18,
             0,
             0
           ],
           "Head": [
-            16,
+            22,
             0,
             0
           ],
@@ -53822,16 +53867,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -53942,7 +53987,6 @@
         }
       ],
       "pieds_au_sol": {
-        "ngono": true,
         "ebongue": true,
         "essomba": true
       },
@@ -53979,17 +54023,17 @@
         },
         "aupres": {
           "Spine": [
-            20,
+            40,
             0,
             0
           ],
           "Spine2": [
-            10,
+            18,
             0,
             0
           ],
           "Head": [
-            16,
+            22,
             0,
             0
           ],
@@ -54368,16 +54412,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -54488,13 +54532,33 @@
         }
       ],
       "pieds_au_sol": {
-        "ngono": true,
         "ebongue": true
       },
       "restaure_avant": [
         "antichambre_coup"
       ],
-      "poses": {}
+      "poses": {},
+      "objets": {
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
+          }
+        ]
+      }
     },
     "antichambre_range": {
       "actif": false,
@@ -54727,16 +54791,16 @@
         },
         "ngono": {
           "point": [
+            0.12,
             0.05,
-            -0.08,
             -2.7
           ],
           "de": [
-            1.1,
-            0.45,
-            -1.2
+            0.75,
+            0.55,
+            -1.75
           ],
-          "champ": 44
+          "champ": 50
         },
         "kame": {
           "point": [
@@ -54847,13 +54911,33 @@
         }
       ],
       "pieds_au_sol": {
-        "ngono": true,
         "ebongue": true
       },
       "restaure_avant": [
         "antichambre_akissi"
       ],
-      "poses": {}
+      "poses": {},
+      "objets": {
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
+          }
+        ]
+      }
     },
     "exil_trone": {
       "actif": false,

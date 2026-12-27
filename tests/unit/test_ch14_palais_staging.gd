@@ -112,3 +112,17 @@ func test_third_round_keeps_weapons_in_fists_and_the_crown_on_the_head() -> void
 	assert_true((takes.couronnement_mains.contacts.sika as Dictionary).has("Right"), "la main d'Alma rejoint celle de Kamé")
 	var eye: Array = takes.essomba_dernier_souffle.inserts.essomba_sol.de
 	assert_gt(float(eye[2]), -0.5, "caméra du côté des pieds : le visage se lit à l'endroit")
+
+
+## Cinquième tour : la chute couche Ngono ; la poser sur ses pieds lui enfonçait la tête dans le tapis.
+func test_the_fallen_queen_is_not_grounded_by_her_feet_and_wears_her_face() -> void:
+	var takes := _takes()
+	for id: String in ["antichambre_ngono", "antichambre_fils", "antichambre_coup", "antichambre_akissi", "antichambre_range"]:
+		assert_false((takes[id].get("pieds_au_sol", {}) as Dictionary).has("ngono"), id + " : le corps couché n'est pas recalé sur ses pieds")
+	var view: Dictionary = takes.antichambre_fils.inserts.ngono
+	assert_lt(float(view.de[1]), 0.8, "caméra basse, côté visage")
+	assert_gt(float(view.de[2]), -2.64, "caméra devant la tête, pas derrière la calotte")
+	assert_lt(float(takes.essomba_dernier_souffle.inserts.essomba_sol.de[1]), 0.8, "Essomba mourant est filmé au sol")
+	for id: String in ["antichambre_entree", "antichambre_ngono", "antichambre_fils"]:
+		assert_eq(str(takes[id].objets.sabre_ceinture[0].os), "Hips", id + " : le sabre est à la ceinture avant d'être tiré")
+
