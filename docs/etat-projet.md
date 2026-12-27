@@ -4,7 +4,7 @@ _Mis à jour le 2026-12-26._
 
 ## Reprise Codex — scène de référence Tamo
 
-Contacts de Sika auparavant rangés parmi les figurants : aucune contrainte sur l’héroïne. Correction puis contrôle des vraies paumes sur les côtes animées ; orientation vers le corps, retrait avant le relevé, bras de Tamo sobres, cadre de réponse dégagé et lumière locale réduite. La lueur s’éteint en fin de geste et ne reste plus sur les jambes. **98 tests / 5 426 assertions (14 scripts)** réussis ; prise native muette de **620 images / 25,833 s** relue, profils isolés. Textes, recrutement et récompenses inchangés. Chapitre 10 2D réussi en 35,23 s (97 sauvegardes relues). Parcours continu en cours depuis la fin QA du chapitre 9. Peau de Tamo et éclairage extérieur encore à améliorer ; **18/20 non validé**. Prochaine scène : mort d’Essomba.
+Contacts de Sika auparavant rangés parmi les figurants : aucune contrainte sur l’héroïne. Correction puis contrôle des vraies paumes sur les côtes animées ; orientation vers le corps, retrait avant le relevé, bras de Tamo sobres, cadre de réponse dégagé et lumière locale réduite. La lueur s’éteint en fin de geste et ne reste plus sur les jambes. **98 tests / 5 426 assertions (14 scripts)** réussis ; prise native muette de **620 images / 25,833 s** relue, profils isolés. Textes, recrutement et récompenses inchangés. Chapitre 10 2D réussi en 35,23 s (97 sauvegardes relues). Parcours continu **06c3e3b6** réussi depuis la fin QA du chapitre 9 : **5 278,55 s jouées**, Tamo recruté, enveloppe valide et équipe inactive de Kamé identique ; extrait natif de **1 030 images / 42,917 s** relu. Peau de Tamo et éclairage extérieur encore à améliorer ; **18/20 non validé**. Prochaine scène : mort d’Essomba.
 
 ## Reprise après la pause — chapitres 2 et 3
 

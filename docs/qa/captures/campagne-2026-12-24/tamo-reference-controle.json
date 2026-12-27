@@ -23,6 +23,22 @@
   "limites": [
     "Peau et texture de Tamo non refaites ; blancs et soleil encore durs.",
     "Les tests ne prouvent pas à eux seuls le naturel du mouvement.",
-    "Continuité depuis la sauvegarde QA de fin du chapitre 9 en cours de vérification."
-  ]
+    "Les deux vidéos sont des relectures ciblées ; le conducteur continu atteint la fin, sans revue filmée du reste du chapitre."
+  ],
+  "continuite": {
+    "commit": "06c3e3b6",
+    "sources_comparees": true,
+    "sauvegarde_source": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch9-0e356e78/chapitre9_region-save.json",
+    "sha256_source": "694178d5d69a9578071e1f58e0101665f37023115bd20da8b15d2f435bc025f2",
+    "code": 0,
+    "secondes_jeu": 5278.55000000733,
+    "secondes_reelles": 270.3,
+    "bot_ok": true,
+    "equipe_kame_identique": true,
+    "video": "/private/tmp/codex-tamo-continuity-v2.mp4",
+    "images": 1030,
+    "fps": 24,
+    "enveloppe": "SaveEnvelope.unwrap valide, GameState relu, chapitre fini et Tamo recruté",
+    "sha256_video": "fe680536f91aae461f2927dce702677c2d3e2af3740a7ee15f3bc6f9f99d6c1f"
+  }
 }
