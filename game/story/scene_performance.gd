@@ -165,7 +165,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func settle() -> void:
 	_apply(float(spec.duree))
-	if place.story.runner != null and not bool(spec.get("ephemere", false)):
+	if place.story.runner != null and not bool(spec.get("ephemere", false)) and not bool(spec.get("persistant", false)):
 		place.state.flags[TABLEAU_FLAG] = {"scene": place.story.runner.scene.id, "prise": id}
 	if not hero.is_empty():
 		place.state.position = place.player.position
@@ -372,7 +372,7 @@ func _world(p: Array) -> Vector3:
 
 
 func _scene_done(_key: String) -> void:
-	queue_free()
+	if not bool(spec.get("persistant",false)): queue_free()
 
 
 func _release_hero() -> void:

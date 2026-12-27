@@ -54,7 +54,8 @@
         -1.5
       ],
       "orientation_deg": -48.6,
-      "si": "ch14.palais=antichambre"
+      "si": "ch14.palais=antichambre",
+      "si_3d": "ch14.palais=antichambre|ch14.ebongue=mort"
     },
     {
       "id": "ngono_antichambre",
@@ -64,7 +65,8 @@
         -3.2
       ],
       "orientation_deg": 97.6,
-      "si": "ch14.palais=antichambre"
+      "si": "ch14.palais=antichambre",
+      "si_3d": "ch14.palais=antichambre|ch14.ngono=morte"
     },
     {
       "id": "akissi_antichambre",

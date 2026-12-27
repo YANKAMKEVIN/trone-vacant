@@ -2442,3 +2442,8 @@ Premier Soin, continuité finale cc5fa708 : deux décisions traversées depuis l
 ### Antichambre — premier lot de référence
 
 Corps de Ngono et Ebongué hors du tapis, main offerte puis tenue et retirée, paupières pendant la narration, partenaires de regard explicites. Drapeau final de chute corrigé ; repli de paume pour le rig simplifié d’Essomba, brief artistique précis. Canon, conséquences et anciens points connus préservés. Banc muet V7 jusqu’au retour au contrôle ; 35 tests / 838 assertions ciblés après affichage partiel, 139 / 6 184 étendus avant ce dernier affichage. Corps encore disparus après la scène : prochain correctif, continuité finale non validée.
+
+
+### Antichambre — corps et retour au contrôle
+
+Les mêmes corps de Ngono et Ebongué restent couchés après la scène et se restaurent depuis les drapeaux existants. Collisions basses calculées sur les os ; aucune capsule debout invisible. Restauration différée après libération des anciennes prises, paupières fermées ; le tableau de lieu ne remplace pas un point de reprise narratif. Conditions 2D inchangées. Banc natif muet V9 : 1 673 images / 69,708 s, ensemble et passages critiques relus ; retour illustré dans `ngono-reference-retour.jpg`. Sélection étendue : **160 tests / 6 352 assertions, 26 scripts**, avant le dernier garde de checkpoint ; **19 tests / 180 assertions ciblés après garde réussis**. Prix fort 3D régional / 2D, couronnement 3D et exil 3D réussis. Parcours continu final sur archive figée encore à produire. Poignard tenu trop haut sous sa réplique, vêtements rigides et peaux restent à corriger ; aucun 18/20.

@@ -59833,6 +59833,177 @@
       "repos_fixe": {
         "essomba": 0.0
       }
+    },
+    "antichambre_corps": {
+      "actif": false,
+      "lieux": {
+        "antichambre_trone": {
+          "actif": true
+        }
+      },
+      "duree": 0.1,
+      "persistant": true,
+      "acteurs": {
+        "ngono": [
+          {
+            "temps": 0,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.0
+          },
+          {
+            "temps": 0.1,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.0
+          }
+        ],
+        "ebongue": [
+          {
+            "temps": 0,
+            "position": [
+              -2.35,
+              -0.75
+            ],
+            "yaw": -54.2,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.0
+          },
+          {
+            "temps": 0.1,
+            "position": [
+              -2.35,
+              -0.75
+            ],
+            "yaw": -54.2,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.0
+          }
+        ]
+      },
+      "poses": {
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        },
+        "couche_ebongue": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        }
+      },
+      "temoins": {
+        "ngono": {
+          "yeux_fermes": 1.0,
+          "duree_yeux": 0.001
+        },
+        "ebongue": {
+          "yeux_fermes": 1.0,
+          "duree_yeux": 0.001
+        }
+      },
+      "plans": [
+        {
+          "duree": 0.1,
+          "de": [
+            3,
+            2,
+            2
+          ],
+          "regard": [
+            -1,
+            0.2,
+            -1
+          ],
+          "champ": 50
+        }
+      ],
+      "collisions_corps": true
     }
   },
   "distribution": {
@@ -60053,6 +60224,21 @@
         105.0,
         -8.4
       ]
+    },
+    "ch14_palais_02_antichambre": {
+      "vers": [
+        0.0,
+        -7.0
+      ]
     }
+  },
+  "tableaux_lieux": {
+    "antichambre_trone": [
+      {
+        "si": "ch14.ngono=morte&ch14.ebongue=mort",
+        "prise": "antichambre_corps",
+        "sauf_scene": "ch14_palais_02_antichambre"
+      }
+    ]
   }
 }

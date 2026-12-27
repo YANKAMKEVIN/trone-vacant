@@ -14,6 +14,7 @@ var director: StoryDirector
 ## Personnages posés : {"si": condition, "body": StaticBody3D, "who": personnage}.
 var members: Array[Dictionary] = []
 var _fighting: Array[StaticBody3D] = []
+var tableaux: Array[Dictionary] = []
 
 
 static func attach(target: StoryDirector) -> StoryCast:
@@ -38,7 +39,9 @@ func _attach_later(parent_ref: WeakRef) -> void:
 func _ready() -> void:
 	var place := director.place
 	var actors := StoryCatalog.actors(place.layout.id).duplicate()
-	actors.append_array(DataFile.load_dict(ACTING_PATH).get("distribution", {}).get(place.layout.id, []))
+	var acting := DataFile.load_dict(ACTING_PATH)
+	actors.append_array(acting.get("distribution", {}).get(place.layout.id, []))
+	tableaux.assign(acting.get("tableaux_lieux", {}).get(place.layout.id, []))
 	for actor: Dictionary in actors:
 		_add(str(actor.get("id", "")), str(actor.get("personnage", "")), actor)
 	for trigger in director.triggers:
@@ -62,6 +65,7 @@ func refresh() -> void:
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
 		if member.get("pose") != null:
 			(member.pose as WorkPose).gesture = str(member.gesture)
+	preload("res://game/story/performance_aftermath.gd").refresh(self)
 
 
 ## Vrai si le personnage [param who] (modèle) est posé et visible dans le lieu : ses
@@ -108,7 +112,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
-	members.append({"si": str(data.get("si", "")), "pendant": str(data.get("pendant", "")),
+	members.append({"si": str(data.get("si_3d", data.get("si", ""))), "pendant": str(data.get("pendant", "")),
 		"body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 

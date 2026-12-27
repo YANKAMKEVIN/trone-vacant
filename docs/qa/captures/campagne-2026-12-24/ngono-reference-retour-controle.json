@@ -1,0 +1,47 @@
+{
+  "base": "d5dac0f5 + lot de conservation des corps, capture avant commit",
+  "capture": "Banc construit ; vraie scène et vrai panneau, pas encore parcours continu depuis le siège",
+  "video": "/private/tmp/codex-ngono-v9.mp4",
+  "images": 1673,
+  "fps": 24,
+  "audio": false,
+  "sha256": "fe904c9269760db12a936474ce77343bacc44b2ce8b35b9489331e3736cc0040",
+  "revue": {
+    "ensemble": "0 à 60 s tous les 10 s, dernier natif 69,667 s",
+    "critique": "11 à 18 s, 35,5 à 42 s à 1 image/s ; main et paupières ; retour natif"
+  },
+  "tests": {
+    "selection_avant_dernier_garde_checkpoint": {
+      "scripts": 26,
+      "tests": 160,
+      "assertions": 6352
+    },
+    "cibles_apres_garde_checkpoint": {
+      "scripts": 3,
+      "tests": 19,
+      "assertions": 180
+    }
+  },
+  "parcours_headless": {
+    "3d_prix_fort_region": 20.31,
+    "2d_prix_fort": 7.33,
+    "3d_couronnement": 15.02,
+    "3d_exil": 14.6,
+    "limite": "HEAD d5dac0f5 + modifications locales, pas archive figée"
+  },
+  "defauts_corriges": [
+    "Corps disparus après la scène",
+    "Capsules debout invisibles remplacées par boîtes calculées sur les vrais os couchés",
+    "Paupières rouvertes partiellement dans le tableau de retour",
+    "Restauration différée sans fausse scène ni remplacement du checkpoint narratif"
+  ],
+  "limites": [
+    "Continuité finale figée encore à produire.",
+    "Poignard tenu trop haut sous toute sa réplique ; geste d’agression encore théâtral.",
+    "Pouce absent du rig Essomba, demande artistique séparée.",
+    "Vêtements rigides, matières et regards de témoins encore sommaires.",
+    "Avertissements de cadrage en headless et rétentions GPU à la fermeture du banc.",
+    "Cadence fixe : aucune mesure de fluidité réelle.",
+    "Aucun 18/20."
+  ]
+}
