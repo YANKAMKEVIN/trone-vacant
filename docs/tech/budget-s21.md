@@ -205,3 +205,12 @@ Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/ha
 
 `tools/assets/quantifier_glb.py` range normales, UV et poids d'os sur 16 bits (écart ≤ 0,00013), indices sur 16 et numéros d'os sur 8 : 38,8 Mo libérés
 sur 386 modèles, sans changement visible. À passer sur tout modèle neuf qui ne vient pas de `tools/blender/jeu_*.py`.
+
+## Poids de `assets/` : une image ne compte qu'une fois
+
+À l'import, Godot extrait les images d'un `.glb` à côté du modèle et n'affiche que ces copies. Les modèles du décor
+et des animations désignent donc leur image par son adresse au lieu de l'embarquer
+(`tools/assets/textures_externes.py --ecrire`, vérifié par `check_budget.py`) : 33,6 Mo de moins, scènes importées
+identiques. Après l'ajout d'un modèle de décor : importer, lancer l'outil, réimporter, commiter. Le gain porte sur le
+dépôt, pas sur l'APK (il ne contenait déjà que les copies). Réserve : 38 Mo de même nature chez les personnages, à
+prendre seulement quand les outils de visage et de coiffure sauront lire une image à côté du modèle.

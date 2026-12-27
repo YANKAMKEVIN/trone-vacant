@@ -119,3 +119,16 @@ comme Fatou. Détail : `docs/tech/personnages.md`.
 
 Poteau d'exercice modelé (encore un volume), technique apprise tous les trois secrets
 du roi, Kamé à 19 ans et le chapitre 2, arbre de maîtrise.
+
+## La porte de l'École s'ouvre ([HingedLeaves])
+
+La porte peinte de `sentier_brumes` (`porte_ecole`) est un seul modèle : `HingedLeaves` en sépare les deux battants
+dans le moteur et les monte sur gonds (découpe par modèle : `data/decor/battants.json`). Fermée, elle est inchangée.
+Le récit l'ouvre par le drapeau **`porte_ecole.ouverte`** (étape `{"pose": {"porte_ecole.ouverte": true}}`), en 1,8 s [D],
+tant que `ch1.etape` vaut `montee` ou `foyer` ; elle se referme ensuite d'elle-même. L'objet porte la clé
+`"battants": {"si": "<condition>", "duree": <s>, "ouverture": <0 à 1>}` ; sans elle, le modèle n'est pas touché
+(`porte_refuge` et `porte_cour` d'`ecole_monts`, même modèle, peuvent la recevoir). Une silhouette se place derrière,
+vers (0 ; −30,2). La collision de la porte reste pleine.
+La pièce derrière (planches sombres, sol dallé), les éclats de crépi des battants et le couvre-joint viennent de
+`tools/assets/porte_monastere.py` (dans l'atlas du modèle, à lancer une fois sur le GLB d'avant). Les deux appliques
+murales portent chacune une flamme (énergie 0,6, portée 6 m [D]) ; plus aucune au milieu de la baie.

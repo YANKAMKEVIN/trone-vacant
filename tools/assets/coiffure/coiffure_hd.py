@@ -221,9 +221,15 @@ def _primitive(gltf: dict, out: bytearray, m: dict, material: int) -> dict:
     attrs = {"POSITION": _acc(gltf, out, m["pos"].astype(np.float32), "VEC3", 5126, 34962),
              "NORMAL": _acc(gltf, out, meches.unit(m["nrm"]).astype(np.float32), "VEC3", 5126, 34962),
              "TEXCOORD_0": _acc(gltf, out, m["uv"].astype(np.float32), "VEC2", 5126, 34962),
-             "JOINTS_0": _acc(gltf, out, j, "VEC4", 5123, 34962),
-             "WEIGHTS_0": _acc(gltf, out, w, "VEC4", 5126, 34962)}
-    idx = _acc(gltf, out, m["tri"].reshape(-1).astype(np.uint32), "SCALAR", 5125, 34963)
+             "JOINTS_0": _acc(gltf, out, j.astype(np.uint8), "VEC4", 5121, 34962)}
+    # Poids sur 16 bits, somme exacte ; indices courts tant qu'ils suffisent : fichier un tiers plus léger.
+    q = np.round(w * 65535).astype(np.int64)
+    q[np.arange(len(q)), q.argmax(1)] += 65535 - q.sum(1)
+    attrs["WEIGHTS_0"] = _acc(gltf, out, q.astype(np.uint16), "VEC4", 5123, 34962)
+    gltf["accessors"][-1]["normalized"] = True
+    court = len(m["pos"]) < 65535
+    idx = _acc(gltf, out, m["tri"].reshape(-1).astype(np.uint16 if court else np.uint32), "SCALAR",
+               5123 if court else 5125, 34963)
     return {"attributes": attrs, "indices": idx, "material": material}
 
 

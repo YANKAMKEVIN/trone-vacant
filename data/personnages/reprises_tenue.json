@@ -1,0 +1,129 @@
+{
+ "_doc": "Visage repris dans la seule texture de tenue d'un personnage au corps partagé (tools/assets/reprise_tenue.py, docs/tech/visage.md). Mètres dans la pose de repos : cadre (x0, x1, y0, y1) de la vue de face ; traits : ellipses (x, y, rx, ry) gardées nettes ; yeux : centre, ellipse effacée, demi-largeur, ouverture en haut et en bas, rayon de l'iris, couleurs ; cheveux : lisiere (|x|, hauteur) ; gorge : boîte, part de bleu sous laquelle c'est de la peau, teinte. Valeurs [D] du 26 décembre.",
+ "personnages": {
+  "ngando": {
+   "corps": "koffi",
+   "cadre": [
+    -0.075,
+    0.075,
+    1.535,
+    1.72
+   ],
+   "mediane_px": 17,
+   "traits": [
+    [
+     -0.034,
+     1.645,
+     0.028,
+     0.008
+    ],
+    [
+     0.036,
+     1.645,
+     0.028,
+     0.008
+    ],
+    [
+     -0.034,
+     1.62,
+     0.02,
+     0.012
+    ],
+    [
+     0.036,
+     1.62,
+     0.02,
+     0.012
+    ],
+    [
+     0,
+     1.588,
+     0.018,
+     0.006
+    ],
+    [
+     0,
+     1.566,
+     0.036,
+     0.009
+    ]
+   ],
+   "yeux": [
+    {
+     "centre": [
+      -0.034,
+      1.619
+     ],
+     "efface": [
+      0.024,
+      0.0135
+     ],
+     "demi_m": 0.0138,
+     "haut_m": 0.0044,
+     "bas_m": 0.0034,
+     "iris_m": 0.005,
+     "blanc": "b9a898",
+     "iris": "3a2114",
+     "cils": "1c0f0a"
+    },
+    {
+     "centre": [
+      0.035,
+      1.619
+     ],
+     "efface": [
+      0.024,
+      0.0135
+     ],
+     "demi_m": 0.0138,
+     "haut_m": 0.0044,
+     "bas_m": 0.0034,
+     "iris_m": 0.005,
+     "blanc": "b9a898",
+     "iris": "3a2114",
+     "cils": "1c0f0a"
+    }
+   ],
+   "cheveux": {
+    "couleur": "181818",
+    "lisiere": [
+     [
+      0,
+      1.7
+     ],
+     [
+      0.045,
+      1.7
+     ],
+     [
+      0.058,
+      1.69
+     ],
+     [
+      0.066,
+      1.66
+     ],
+     [
+      0.08,
+      1.64
+     ],
+     [
+      0.2,
+      1.64
+     ]
+    ],
+    "derriere_z": -0.03,
+    "nuque_y": 1.585
+   },
+   "gorge": {
+    "x": 0.075,
+    "y": [
+     1.33,
+     1.56
+    ],
+    "bleu": 0.62,
+    "peau": "9c5638"
+   }
+  }
+ }
+}

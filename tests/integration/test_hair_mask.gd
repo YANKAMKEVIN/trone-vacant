@@ -16,7 +16,7 @@ func _mask_of(id: String) -> Image:
 func _texture_of(id: String) -> Image:
 	var folder := str(SkinLook.entry_of(id).masque).get_base_dir()
 	for file in DirAccess.get_files_at(folder):
-		if file.ends_with(".jpg"):
+		if file.ends_with(".jpg") and not file.contains("_coiffure"):
 			return Image.load_from_file(ProjectSettings.globalize_path(folder + "/" + file))
 	return null
 
@@ -57,8 +57,9 @@ func test_black_hair_is_not_skin() -> void:
 
 
 func test_curly_hair_is_found() -> void:
-	# Afro de Seydou, couettes de Mariam, locks de Tidiane, boucles de Kamé.
-	for id: String in ["seydou", "mariam", "tidiane", "kame"]:
+	# Afro de Seydou, couettes de Mariam, locks de Tidiane. Les cheveux de Kamé enfant sont une
+	# pièce à part depuis le 26 décembre (tools/assets/coiffure/test_boucles.py).
+	for id: String in ["seydou", "mariam", "tidiane"]:
 		var mask := _mask_of(id)
 		var hair := 0
 		var total := 0

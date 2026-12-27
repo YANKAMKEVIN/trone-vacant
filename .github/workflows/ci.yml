@@ -126,6 +126,7 @@ jobs:
       - run: python3 tools/check_size.py
       - run: python3 tools/check_data.py
       - run: python3 -m unittest discover tools/assets -p test_fiche_cadre.py
+      - run: python3 -m unittest discover tools/assets -p test_textures_externes.py
       - run: python3 tools/check_budget.py
       # Appli 2D : aucune image jamais nommée, aucun .import orphelin ; logique pure (core/) : chaque
       # classe nommée par un test (seuil bloquant, tools/core_sans_test.txt ne fait que raccourcir).

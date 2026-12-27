@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdg5inb4pr5kx"
-path.s3tc="res://.godot/imported/kame_lance_kame.jpg-5cc8bf2b861eb89c5daba411d472bea8.s3tc.ctex"
-path.etc2="res://.godot/imported/kame_lance_kame.jpg-5cc8bf2b861eb89c5daba411d472bea8.etc2.ctex"
+uid="uid://2hp5y57a4kra"
+path.s3tc="res://.godot/imported/kame_coiffure.jpg-37d857486dc8f0af331d4f637470818d.s3tc.ctex"
+path.etc2="res://.godot/imported/kame_coiffure.jpg-37d857486dc8f0af331d4f637470818d.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "98700a7779f48741146f4dc1a31dd7f1"
+"md5": "4da3dbd7c0b4f7f04e7f16e334fb33bf"
 }
 
 [deps]
 
-source_file="res://assets/personnages/kame/kame_lance_kame.jpg"
-dest_files=["res://.godot/imported/kame_lance_kame.jpg-5cc8bf2b861eb89c5daba411d472bea8.s3tc.ctex", "res://.godot/imported/kame_lance_kame.jpg-5cc8bf2b861eb89c5daba411d472bea8.etc2.ctex"]
+source_file="res://assets/personnages/kame/kame_coiffure.jpg"
+dest_files=["res://.godot/imported/kame_coiffure.jpg-37d857486dc8f0af331d4f637470818d.s3tc.ctex", "res://.godot/imported/kame_coiffure.jpg-37d857486dc8f0af331d4f637470818d.etc2.ctex"]
 
 [params]
 

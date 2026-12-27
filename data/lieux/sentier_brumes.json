@@ -47,13 +47,23 @@
   "torches": [
     {
       "position": [
-        0,
-        2.4,
-        -28.8
+        -1.88,
+        2.6,
+        -28.35
       ],
       "color": "e8873a",
-      "energy": 3.0,
-      "range": 10.0
+      "energy": 0.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        1.88,
+        2.6,
+        -28.35
+      ],
+      "color": "e8873a",
+      "energy": 0.6,
+      "range": 6.0
     },
     {
       "position": [
@@ -246,7 +256,11 @@
       "yaw_deg": 0,
       "height": 4.4,
       "collider": "box",
-      "collider_scale": 0.9
+      "collider_scale": 0.9,
+      "battants": {
+        "si": "porte_ecole.ouverte & ch1.etape=montee | porte_ecole.ouverte & ch1.etape=foyer",
+        "duree": 1.8
+      }
     },
     {
       "id": "torche_o",

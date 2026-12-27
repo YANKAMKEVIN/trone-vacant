@@ -157,8 +157,11 @@ static func _simulator(skeleton: Skeleton3D, chains: Array) -> SpringBoneSimulat
 	return sim
 
 
+## Le corps, qui porte la jupe : jamais un visage ou une coiffure en pièce à part.
 static func _skinned_mesh(model: Node) -> MeshInstance3D:
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if String(mesh.name) in CharacterOutfit.APART:
+			continue
 		if mesh.skin != null and mesh.mesh is ArrayMesh and mesh.mesh.get_surface_count() > 0:
 			return mesh
 	return null

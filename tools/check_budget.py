@@ -14,6 +14,9 @@ import os
 import struct
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"))
+import textures_externes  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 IMAGES = (".png", ".webp", ".jpg", ".jpeg")
@@ -103,6 +106,9 @@ def main(argv: list[str]) -> int:
         errors.append(f"versions _haut : {total_high // 1048576} Mo > {package['assets_haut_max_mb']} Mo")
     if total_2d > package["assets_2d_max_mb"] * 1024 * 1024:
         errors.append(f"assets/deux_d : {total_2d // 1048576} Mo > {package['assets_2d_max_mb']} Mo")
+    for path in textures_externes.restes():
+        errors.append(f"{path.relative_to(ROOT)} : image comptée deux fois, dans le modèle et à côté "
+                      "(tools/assets/textures_externes.py --ecrire)")
     presets = os.path.join(ROOT, "export_presets.cfg")
     if os.path.isfile(presets):
         with open(presets, encoding="utf-8") as f:
