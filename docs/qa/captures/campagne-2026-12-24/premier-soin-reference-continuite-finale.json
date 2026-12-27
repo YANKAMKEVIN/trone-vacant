@@ -1,0 +1,85 @@
+{
+  "source": "cc5fa708",
+  "sources_git_identiques": {
+    "6": {
+      "fichiers_verifies": 4277,
+      "differences": []
+    },
+    "7": {
+      "fichiers_verifies": 4277,
+      "differences": []
+    }
+  },
+  "parcours": [
+    {
+      "version": 6,
+      "decision": "revenir",
+      "source_sauvegarde": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch2-bbb807ee/chapitre2_region-save.json",
+      "sha256_sauvegarde": "d0262ba690d887a0becb794d49504bb3b29b29c2ad694dcec2126a3ba317f4d6",
+      "ok": true,
+      "secondes_jouees": 1816.05,
+      "secondes_reelles": 280.75,
+      "images": 6612,
+      "fps": 24,
+      "video": "/private/tmp/codex-gorge-continuity-v6.mp4",
+      "sha256_video": "0b45fcab255c680ce28814435e219b9e0a07700c4813ebc2ecb1659c073cc335",
+      "audio": false,
+      "enveloppe_et_GameState": "valides",
+      "equipe_inactive_kame": "identique",
+      "allegeance_ndeye": 13,
+      "revenue": true,
+      "attendue": false,
+      "contact": {
+        "animation": "repos",
+        "bassin_sol": 0.188222885131836,
+        "repos_combat": "",
+        "tete_sol": 0.160372257232666
+      },
+      "conducteur": "parcours standard",
+      "stockage": "JPEG natifs critiques conservés ; encodage au fil de l’écriture"
+    },
+    {
+      "version": 7,
+      "decision": "attendre",
+      "source_sauvegarde": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch2-bbb807ee/chapitre2_region-save.json",
+      "sha256_sauvegarde": "d0262ba690d887a0becb794d49504bb3b29b29c2ad694dcec2126a3ba317f4d6",
+      "ok": true,
+      "secondes_jouees": 1814.217,
+      "secondes_reelles": 254.24,
+      "images": 6568,
+      "fps": 24,
+      "video": "/private/tmp/codex-gorge-continuity-v7.mp4",
+      "sha256_video": "44c288fbeea77f0ee7864d26581e972a23bf83d40f840c314c8cdf1e42921a80",
+      "audio": false,
+      "enveloppe_et_GameState": "valides",
+      "equipe_inactive_kame": "identique",
+      "allegeance_ndeye": 10.0,
+      "revenue": false,
+      "attendue": true,
+      "contact": {
+        "animation": "repos",
+        "bassin_sol": 0.188222885131836,
+        "repos_combat": "",
+        "tete_sol": 0.160372257232666
+      },
+      "conducteur": "Surcharge QA du seul choix Soin et des attentes +0, code/règles inchangés",
+      "stockage": "JPEG natifs critiques conservés ; encodage au fil de l’écriture"
+    }
+  ],
+  "regression": {
+    "scripts": 19,
+    "tests": 125,
+    "assertions": 5648,
+    "secondes": 64.855,
+    "avertissements": 4
+  },
+  "revue": "Vue échantillonnée V6 de l’ensemble ; fenêtre Soin/récupération 123–139 s ; choix natif ; branche Attendre 158–168 s ; raccord Maison des Soins. Ne constitue pas une lecture de chaque image des combats.",
+  "limites": [
+    "Pivot assis, doigts et matières stylisés ; brief artistique dédié.",
+    "Certains inserts cadrent les mains au prix du visage du témoin.",
+    "Les bots ne valident pas les menus joués humainement ni l’équilibrage.",
+    "Cadence fixe, aucune mesure de fluidité réelle.",
+    "Rétentions de ressources à la fermeture de certains bancs.",
+    "Aucun 18/20."
+  ]
+}

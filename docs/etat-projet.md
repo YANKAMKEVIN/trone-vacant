@@ -2434,3 +2434,6 @@ Validation ciblée actualisée : 124 tests / 5 642 assertions / 19 scripts réus
 
 
 Soin, contrôle après correction : 125 tests / 5 648 assertions, parcours headless 3D / 2D réussis. Contact natif désormais au sol (tête 16 cm, bassin 19 cm), mais les deux films ont été interrompus par une saturation du disque. Échec de capture documenté, reprise avec encodage au fil de l’écriture ; continuité finale non encore validée. Les preuves avant refusé / après partiel sont conservées.
+
+
+Premier Soin, continuité finale cc5fa708 : deux décisions traversées depuis la vraie fin QA du chapitre 2, chapitre 3 terminé, sauvegardes valides, équipe de Kamé préservée, allégeance Ndèye 13 / 10. Films 6 612 / 6 568 images sans audio, sources comparées à Git ; contact au sol et suite relus. Pivot, doigts et matières encore stylisés, aucun 18/20. Antichambre diagnostiquée avant modification : tête sous le tapis et main du fils sans contact.
