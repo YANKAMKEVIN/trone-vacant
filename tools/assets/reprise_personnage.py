@@ -293,13 +293,13 @@ def corps_repeint(image: np.ndarray, corps: dict, atlas: tuple, r: dict) -> tupl
         if "accroc" in z:  # fentes et éclats d'une autre couleur dans l'étoffe : comblés avant les plis
             clair = combler(lum, ici, teinte[..., 1] >= z["accroc"])
         neuf = plis(flou(clair, 1), ici, lab, 22, float(z["plis"]), float(z.get("plancher", 0.45)))[..., None]
-        neuf = hex_rgb(z["couleur"]) * neuf
-        neuf = neuf * tisser(pos, float(z.get("tissu", 0)))[..., None]
+        neuf = hex_rgb(z["couleur"]) * neuf * tisser(pos, float(z.get("tissu", 0)))[..., None]
         if "motif" in z:  # chevrons autour du cou
             m = z["motif"]
             loin = np.hypot(pos[..., 0], pos[..., 2] - m["z"])
             tour = np.arctan2(pos[..., 0], pos[..., 2] - m["z"]) * m["nombre"] / np.pi
             trait = np.abs((tour + np.abs((loin / m["large_m"]) % 1 - 0.5) * m["creux"]) % 1 - 0.5) < m["demi"]
+            trait &= encolure(pos, r["encolures"][z["sur"]]) > m["marge"]  # trois couleurs par bloc : du gris
             neuf = np.where(trait[..., None], hex_rgb(m["couleur"]), neuf)
         image = np.where(ici[..., None], neuf, image)
     if "sellerie" in r:
@@ -376,7 +376,7 @@ def main() -> int:
     out = bytearray(blob)
     for noeud, prim, m in zip(noeuds, prims, (corps, piece)):
         gltf["meshes"][noeud["mesh"]]["primitives"] = [hd._primitive(gltf, out, souder(m), prim["material"])]
-    remplacer(gltf, out, i_corps, tenue, "0", 84, 2)
+    remplacer(gltf, out, i_corps, tenue, "0", 84, r["corps"].get("chroma", 2))
     remplacer(gltf, out, i_tete, face, "visage", 84, 2)
     gltf, propre = hd.compact(gltf, bytes(out))
     dossier = ROOT / "assets/personnages" / args.id

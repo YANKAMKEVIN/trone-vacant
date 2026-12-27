@@ -44,6 +44,20 @@ class Lot3(unittest.TestCase):
         plein = rp.combler(lum, np.ones((80, 80), bool), np.zeros((80, 80), bool))
         self.assertGreater(plein[30:50, 40:43].min(), 0.35)
 
+    def test_the_collar_never_mixes_three_colours(self) -> None:
+        # Compression en blocs de 4 texels : crème, galon et tunique ensemble y devenaient des carrés gris.
+        for r in REGLAGES.values():
+            for z in r["corps"]["zones"]:
+                if "motif" in z:
+                    self.assertGreaterEqual(z["motif"]["marge"], 0.01)
+
+    def test_the_armhole_border_has_no_gap(self) -> None:
+        # Creux derrière l'épaule, plus près du corps que la bande : il restait couleur de tunique.
+        zones = REGLAGES["boue"]["corps"]["zones"]
+        galon = [z for z in zones if z["couleur"] == zones[2]["couleur"] and "motif" not in z]
+        creux = np.array([[[x, y, -0.117] for x in (0.177, 0.184, 0.195)] for y in (1.27, 1.3)])
+        self.assertTrue(np.any([rp.boite(creux, z) for z in galon], 0).all())
+
     def test_hair_mask_has_no_speckles(self) -> None:
         for nom in ("boue", "tidiane_adulte"):
             m = np.asarray(Image.open(ASSETS / nom / f"{nom}_visage_peau.png").convert("RGB"), float)[..., 0]
