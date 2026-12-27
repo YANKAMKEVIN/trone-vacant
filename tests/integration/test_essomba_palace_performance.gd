@@ -1,6 +1,33 @@
 extends GutTest
 ## La chute du Prix fort reste jouée à la reprise et ne passe pas dans les deux autres fins.
 
+func test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose() -> void:
+ var previous := HeroNames.flags
+ var state := Boot.debug_state("chapitre14_palais_region")
+ state.place = "salle_du_trone"
+ state.flags["ch14.palais"] = "duel"
+ state.position = Vector3(0,0,10)
+ ChapterCards.mark_seen(state.flags)
+ HeroNames.flags = state.flags
+ var place := Place.create(state)
+ add_child_autofree(place)
+ place.story.set_process(false)
+ place.story.set_physics_process(false)
+ place.player.set_physics_process(false)
+ await wait_process_frames(6)
+ place.story.runner = StoryRunner.new(StoryCatalog.shared().scene("ch14_palais_04_duel"),state.flags)
+ ScenePerformance.play(place.story,"essomba_dernier_souffle",true)
+ await wait_process_frames(8)
+ var take := place.get_node("Interpretation") as ScenePerformance
+ var pose: PerformancePose = take.actors.essomba.pose
+ var floor_y := place.layout.ground_y(-2.8,-.5)
+ assert_gt((pose.last_points.Head as Vector3).y-floor_y,.1,"le centre du crâne ne peut pas être à 2 cm du sol")
+ assert_lt((pose.last_points.Head as Vector3).y-floor_y,.3,"pas de tête en lévitation")
+ for bone: String in ["LeftForeArm","RightForeArm","LeftHand","RightHand"]:
+  assert_gt((pose.last_points[bone] as Vector3).y-floor_y,.035,bone+": épaisseur de peau hors du sol")
+ place.free()
+ HeroNames.flags = previous
+
 func test_death_take_is_only_on_the_price_branch_before_the_last_words() -> void:
  var scene:=StoryCatalog.shared().scene("ch14_palais_04_duel")
  var index:=-1
@@ -43,8 +70,8 @@ func test_saved_fall_restores_the_final_pose_without_a_second_film() -> void:
   assert_false(take.hero.is_empty(),"Kamé joue le geste dans son propre corps")
   if not take.hero.is_empty():
    assert_eq(take.hero.model,place.player.model,"aucun double ajouté")
-   assert_almost_eq(place.player.position.x,-1.35,.01,"s'approche du mourant")
-   assert_almost_eq(place.player.position.z,1.0,.01)
+   assert_almost_eq(place.player.position.x,-1.55,.01,"s'approche du mourant")
+   assert_almost_eq(place.player.position.z,.1,.01)
    assert_false(place.player.is_physics_processing(),"la prise garde les appuis pendant les dernières paroles")
 
   if take.actors.has("essomba"):
@@ -126,7 +153,7 @@ func test_skip_reduced_motion_and_full_take_agree_then_restore_control() -> void
       assert_true(safe.has_point(take.camera.unproject_position(point)),bone+": appuis et visage visibles pendant le geste")
   await wait_process_frames(8)
   assert_false(take.playing,mode+": le tableau est achevé")
-  assert_eq(place.player.position,Vector3(-1.35,0,1),mode+": même position finale")
+  assert_eq(place.player.position,Vector3(-1.55,0,.1),mode+": même position finale")
   assert_eq(state.position,place.player.position,mode+": position sauvegardée")
   var kneel:PerformancePose=take.hero.pose
   assert_gt(kneel.last_hip_drop,.2,mode+": reste agenouillé")
@@ -139,3 +166,85 @@ func test_skip_reduced_motion_and_full_take_agree_then_restore_control() -> void
   place.free()
  HeroNames.flags=names
  Settings.values.set_switch("mouvements_reduits",reduced)
+
+
+func test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed() -> void:
+ var names := HeroNames.flags
+ var reduced := Settings.values.switch("mouvements_reduits")
+ Settings.values.switches["mouvements_reduits"] = false
+ var state := Boot.debug_state("chapitre14_palais_region")
+ state.place = "salle_du_trone"
+ state.flags["ch14.palais"] = "duel"
+ ChapterCards.mark_seen(state.flags)
+ HeroNames.flags = state.flags
+ var place := Place.create(state)
+ add_child_autofree(place)
+ place.shots_enabled = true
+ place.story.set_process(false)
+ place.story.set_physics_process(false)
+ await wait_process_frames(6)
+ var scene := StoryCatalog.shared().scene("ch14_palais_04_duel")
+ place.story.runner = StoryRunner.new(scene,state.flags)
+ ScenePerformance.play(place.story,"essomba_dernier_souffle",true)
+ ScenePerformance.play(place.story,"essomba_yeux_fermes")
+ var touch: ScenePerformance
+ for node: Node in place.get_children():
+  if node is ScenePerformance and node.id == "essomba_yeux_fermes": touch = node
+ touch.set_process(false)
+ for at: float in [1.7,2.8]:
+  touch._apply(at)
+  await wait_process_frames(7)
+  var pose: PerformancePose = touch.actors.akissi.pose
+  var palm := PerformanceReach.palm(touch.actors.akissi.model.skeleton,"LeftHand")
+  var target := pose._target(pose.contacts.Left)
+  assert_lt((palm.center as Vector3).distance_to(target),.025,"la peau, pas le poignet")
+  assert_gt((palm.basis as Basis).y.dot(Vector3.UP),.97,"la paume descend sur le visage")
+  assert_gt(target.y,.18,"le contact ne doit pas viser sous la tête")
+  if at >= 2.8: assert_almost_eq((touch.witnesses.essomba as FaceLife).closed_lids,1.0,.01)
+  else: assert_gt((touch.witnesses.essomba as FaceLife).closed_lids,.85,"fermeture en cours sous la main")
+ touch.settle()
+ var worst := 0.0
+ for frame in 180:
+  await wait_physics_frames(1)
+  var held: PerformancePose = touch.actors.akissi.pose
+  var palm := PerformanceReach.palm(touch.actors.akissi.model.skeleton,"LeftHand")
+  worst = maxf(worst,(palm.center as Vector3).distance_to(held._target(held.contacts.Left)))
+ assert_lt(worst,.025,"le contact tient aussi pendant la lecture, sur tout le cycle de repos")
+ var saved := GameState.from_dict(SaveEnvelope.unwrap(SaveEnvelope.wrap(state.to_dict(),8)).payload)
+ place.free()
+ state = saved
+ HeroNames.flags = state.flags
+ place = Place.create(state)
+ add_child_autofree(place)
+ place.shots_enabled = true
+ place.story.set_process(false)
+ place.story.set_physics_process(false)
+ await wait_process_frames(6)
+ place.story.runner = StoryRunner.new(scene,state.flags)
+ ScenePerformance.restore(place.story,scene.id)
+ await wait_process_frames(8)
+ var restored: ScenePerformance
+ for node: Node in place.get_children():
+  if node is ScenePerformance and node.id == "essomba_yeux_fermes": restored = node
+ assert_not_null(restored)
+ assert_lt(float(restored.actors.akissi.pose.last_contact_error.Left),.025,"reprise du contact sans rejouer le film")
+ ScenePerformance.play(place.story,"essomba_recueillement")
+ var withdrawal: ScenePerformance
+ for node: Node in place.get_children():
+  if node is ScenePerformance and node.id == "essomba_recueillement": withdrawal = node
+ withdrawal.set_process(false)
+ withdrawal._apply(1.3)
+ await wait_process_frames(6)
+ assert_eq(float(withdrawal.actors.akissi.pose.contact_weight),0.0,"retrait avant la transition")
+ var king := StagingCast.find(place,place.story.cast,"essomba")
+ assert_not_null(king.get("body"),"le corps reste présent pendant le retrait")
+ var recovery_index := -1
+ var death_index := -1
+ for i in scene.steps.size():
+  if scene.steps[i].get("id","") == "essomba_recueillement": recovery_index = i
+  if scene.steps[i].get("pose",{}).get("ch14.essomba","") == "mort": death_index = i
+ assert_gt(death_index,recovery_index,"le drapeau ne retire le corps qu'après le geste")
+ withdrawal.settle()
+ place.free()
+ HeroNames.flags = names
+ Settings.values.switches["mouvements_reduits"] = reduced

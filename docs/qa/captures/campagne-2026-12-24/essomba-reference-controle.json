@@ -1,0 +1,51 @@
+{
+  "base": "1de84721",
+  "capture": "reprise construite du vrai récit ch14_palais_04_duel avant essomba_dernier_souffle, hors combat",
+  "video": "/private/tmp/codex-essomba-v9.mp4",
+  "sha256": "c6006f6ccabd6e2d6969ee33810a3b8307f98aff79c82a9ddadf2f3257cdc2aa",
+  "images": 520,
+  "fps": 24,
+  "secondes": 21.666666666666668,
+  "audio": false,
+  "reproduction": {
+    "centre_crane_avant_m": 0.0235,
+    "centre_crane_apres_m": 0.12,
+    "paume_ecart_max_attente_avant_m": 0.06898086,
+    "paume_ecart_max_attente_apres_m": 1e-06,
+    "mesures_natives_attente": 93,
+    "autres_defauts_corriges": [
+      "plan du contact masqué par le genou de Kamé",
+      "corps retiré avant le retrait de la main"
+    ]
+  },
+  "limites": [
+    "Capture à cadence fixe : ne mesure pas la fluidité réelle.",
+    "Lumière du palais encore trop orange et forte sur les avant-bras.",
+    "Mains stylisées et vêtements sans contact de tissu simulé.",
+    "Réactions de tous les témoins non encore traitées.",
+    "Pas de note de 18/20.",
+    "Le premier parcours continu gelé précède la correction du plan de contact : à remplacer par une preuve finale."
+  ],
+  "regression": {
+    "scripts": 14,
+    "tests": 100,
+    "assertions": 5446,
+    "warnings_gut": 4,
+    "journal": "build/qa-campagne/reference-essomba-final/regression.log"
+  },
+  "preservation": "Comparaison JSON exacte au parent après retrait du seul nouvel événement muet : identique.",
+  "parcours": [
+    {
+      "dimension": "3d",
+      "route": "chapitre14_palais_region",
+      "ok": true,
+      "secondes_reelles": 16.9
+    },
+    {
+      "dimension": "2d",
+      "route": "chapitre14_palais",
+      "ok": true,
+      "secondes_reelles": 6.17
+    }
+  ]
+}

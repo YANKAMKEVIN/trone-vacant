@@ -169,6 +169,10 @@
       "objet": "veille"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "essomba_recueillement"
+    },
+    {
       "pose": {
         "ch14.essomba": "mort"
       }

@@ -122,7 +122,8 @@ func test_the_fallen_queen_is_not_grounded_by_her_feet_and_wears_her_face() -> v
 	var view: Dictionary = takes.antichambre_fils.inserts.ngono
 	assert_lt(float(view.de[1]), 0.8, "caméra basse, côté visage")
 	assert_gt(float(view.de[2]), -2.64, "caméra devant la tête, pas derrière la calotte")
-	assert_lt(float(takes.essomba_dernier_souffle.inserts.essomba_sol.de[1]), 0.8, "Essomba mourant est filmé au sol")
+	var king_view: Dictionary = takes.essomba_dernier_souffle.inserts.essomba_sol
+	assert_gt(float(king_view.de[1]) - float(king_view.point[1]), .9, "vue plongeante : l’armure ne cache pas le visage couché")
 	for id: String in ["antichambre_entree", "antichambre_ngono", "antichambre_fils"]:
 		assert_eq(str(takes[id].objets.sabre_ceinture[0].os), "Hips", id + " : le sabre est à la ceinture avant d'être tiré")
 
