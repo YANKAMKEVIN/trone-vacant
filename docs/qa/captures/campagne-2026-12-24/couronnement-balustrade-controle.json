@@ -1,0 +1,30 @@
+{
+  "source": "f2d3f158 + balustrade avant commit",
+  "video": "/private/tmp/codex-coronation-v13.mp4",
+  "sha256": "7e65a4eb1c685b2ba395ec16d7f6eee700c330e87bb1f0491d4249192d9004ae",
+  "images": 1531,
+  "duree": 63.791666666666664,
+  "audio": false,
+  "revue": "Ensemble 0–60 s toutes les 10 s relu ; natifs 80 et 1190 examinés. La balustrade ne masque ni les visages ni la prise de main.",
+  "tests_cibles": {
+    "scripts": 4,
+    "tests": 33,
+    "assertions": 589,
+    "secondes": 16.877
+  },
+  "materiel": "Scène originale Godot pierre / bronze / incrustations, aucun asset externe.",
+  "limites": [
+    "Simple balustrade : la terrasse et le panorama restent insuffisants pour un balcon abouti.",
+    "Mariam toujours absente sur les épaules ; prototype rejeté et demande artistique livrée séparément.",
+    "Cadence fixe, aucune fluidité humaine déduite.",
+    "Aucun 18/20."
+  ],
+  "conducteur": "V13 identifie les quatre ObjectDB et une ressource comme un playback Ogg. V14, mêmes données visuelles mais arrêt explicite des lecteurs APRÈS capture et avant fermeture : ces fuites ne se reproduisent pas. Aucun changement audio du jeu ni du volume système. Les alertes textures du parcours continu restent distinctes.",
+  "tests_etendus": {
+    "scripts": 31,
+    "tests": 194,
+    "assertions": 6930,
+    "secondes": 93.102,
+    "avertissements_gut": 4
+  }
+}

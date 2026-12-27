@@ -56686,6 +56686,19 @@
             ],
             "repos": true
           }
+        ],
+        "balcon": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/balustrade_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.1
+            ],
+            "hauteur": 1.04
+          }
         ]
       }
     },
@@ -56977,6 +56990,19 @@
               0
             ],
             "repos": true
+          }
+        ],
+        "balcon": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/balustrade_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.1
+            ],
+            "hauteur": 1.04
           }
         ]
       }
@@ -60931,6 +60957,19 @@
             ],
             "repos": true
           }
+        ],
+        "balcon": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/balustrade_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.1
+            ],
+            "hauteur": 1.04
+          }
         ]
       }
     },
@@ -61156,6 +61195,19 @@
               0
             ],
             "repos": true
+          }
+        ],
+        "balcon": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/balustrade_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.1
+            ],
+            "hauteur": 1.04
           }
         ]
       }
@@ -61437,6 +61489,19 @@
             ],
             "repos": true
           }
+        ],
+        "balcon": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/balustrade_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.1
+            ],
+            "hauteur": 1.04
+          }
         ]
       }
     },
@@ -61689,6 +61754,19 @@
               0
             ],
             "repos": true
+          }
+        ],
+        "balcon": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/balustrade_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.1
+            ],
+            "hauteur": 1.04
           }
         ]
       }

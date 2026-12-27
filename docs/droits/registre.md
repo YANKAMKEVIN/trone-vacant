@@ -234,3 +234,6 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 **Lettre de l’exil (27/12).** `assets/decor/recit/lettre.tscn` : feuille et sceau faits de maillages primitifs de Godot, écrits à la main pour ce jeu. Création originale, aucune source externe. La couronne `couronne.tscn` a été refaite en bandeau, même origine.
 
 **Gravure du tombeau (27/12).** `assets/decor/recit/gravure.tscn` : signe gravé (cercle, trait et chevrons) fait de maillages primitifs de Godot, écrit à la main pour ce jeu. Création originale, aucune source externe, aucune licence tierce.
+
+
+**Balustrade du couronnement (28/12).** `assets/decor/recit/balustrade_couronnement.tscn` : maillages primitifs Godot et matériaux pierre / bronze / incrustations turquoise écrits pour Trône Vacant, sans source ou texture externe. Géométrie originale, aucune nouvelle licence tierce.

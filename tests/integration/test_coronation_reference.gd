@@ -161,3 +161,21 @@ func test_sekous_approach_starts_with_his_head_and_supports_inside_the_frame() -
 		await wait_process_frames(2)
 		assert_lt(float(take.actors.sekou.pose.last_foot_error),.015,"appui pendant le pas, pas seulement au départ")
 	take.settle()
+
+func test_the_balcony_is_present_from_the_fete_and_transfers_without_duplication() -> void:
+	var place := await _place()
+	var party := place.state.party.to_dict()
+	var opening := await _take(place,"couronnement_fete")
+	assert_true(opening.objects.has("balcon"))
+	if not opening.objects.has("balcon"):return
+	var rail: Node3D = opening.objects.balcon.node
+	var box := PropPlacer.bounds(rail)
+	assert_gt(box.size.x,7.9,"balustrade ouverte sur la ville")
+	assert_almost_eq(rail.global_position.y,place.layout.ground_y(0,-65.1),.01,"socle au sol")
+	assert_gt(rail.global_position.z,place.player.global_position.z+1.,"garde-corps derrière le couple")
+	var joined := await _take(place,"couronnement_premier_lien")
+	assert_eq(joined.objects.balcon.node,rail,"un seul garde-corps transféré")
+	assert_false(opening.objects.has("balcon"))
+	var finale := await _take(place,"couronnement_mains")
+	assert_eq(finale.objects.balcon.node,rail)
+	assert_true(place.state.party.to_dict()==party)
