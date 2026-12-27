@@ -170,11 +170,13 @@ Ngambi portent son corps : la peau de leurs textures (`variantes/`) est réécri
 Boué : tunique brique et galon sombre à chevrons, d'après son portrait.
 Tidiane adulte : ses cheveux étaient sculptés d'un bloc, sans crâne dessous. Seul son visage est gardé ; le
 crâne et les oreilles viennent de Boué, tournés, mis à l'échelle et raccordés (`coiffure/torsades.py`, options
-`crane` et `torsades`). Torsades noires et courtes, tempes en dégradé, yeux bruns repeints, plastron de cuir à sangles et rivets.
+`crane` et `torsades`). Raccord : visage et crâne sont coupés net le long d'une même courbe lisse, puis cousus par une bande de
+peau qui reprend les sommets des deux bords (`coiffure/couture.py`, option `crane.couture`) ; la jointure avec le corps a la
+même lumière des deux côtés et un ourlet dessous (option `cou`). Torsades noires et courtes, tempes en dégradé, yeux bruns repeints, plastron de cuir à sangles et rivets.
 `modele_visage.py` (options `modele`, `oeil`, `lisses`, `sellerie`) peint les creux et arêtes du visage d'après le
 relief du maillage. Cheveux ras de Boué en dégradé (`ras`, `couvre`, `fondu_haut_deg`) : la peau s'y devine.
 Tests :
-`tools/assets/test_reprise_personnage.py`.
+`tools/assets/test_reprise_personnage.py`, `test_reprise_lot3.py`, `coiffure/test_couture.py`.
 
 **Ngando** porte le corps de Koffi avec sa propre texture : `reprise_tenue.py`
 (`data/personnages/reprises_tenue.json`) ne change que `variantes/ngando.jpg` et lui donne son masque,

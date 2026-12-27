@@ -1,5 +1,5 @@
 {
- "_doc": "Reprises de personnages nommés (tools/assets/reprise_personnage.py, docs/tech/visage.md). tete : pixels de la texture 2 048 × 1 024 (axe du visage, bon : moitié gardée puis reportée en miroir, visage : demi-contour de la peau gardée, traits : ellipses laissées hors de la mesure du ton, contraste : ellipses refoncées et force, creux : oreilles) ; cheveux : lisiere (longitude depuis la face, élévation, degrés), coque de cheveux ras (finesse, touffe_m, relief_m, epaisseur_m) ; corps : boîtes en mètres dans la pose de repos (|x|, y, z), zones d'étoffe reteintes (rouge : seuil vert / maximum qui reconnaît l'étoffe), encolures (creux devant et derrière). Valeurs [D] du 26 décembre. Lot 3 : cheveux.masque_deg (le masque de peau s'éteint sans grain entre ces degrés), neutre (peau désaturée sous les cheveux ras), sommet_deg (sommet peint à plat), enfonce_m et cache_deg (crâne rentré ou retiré sous la coque), crane.machoire (angle de la mâchoire ramené au cou) ; tete.normales (ellipses aux normales adoucies) ; zones.accroc et plancher (fentes de l'étoffe comblées).",
+ "_doc": "Reprises de personnages nommés (tools/assets/reprise_personnage.py, docs/tech/visage.md). tete : pixels de la texture 2 048 × 1 024 (axe du visage, bon : moitié gardée puis reportée en miroir, visage : demi-contour de la peau gardée, traits : ellipses laissées hors de la mesure du ton, contraste : ellipses refoncées et force, creux : oreilles) ; cheveux : lisiere (longitude depuis la face, élévation, degrés), coque de cheveux ras (finesse, touffe_m, relief_m, epaisseur_m) ; corps : boîtes en mètres dans la pose de repos (|x|, y, z), zones d'étoffe reteintes (rouge : seuil vert / maximum qui reconnaît l'étoffe), encolures (creux devant et derrière). Valeurs [D] du 26 décembre. Lot 3 : cheveux.masque_deg (le masque de peau s'éteint sans grain entre ces degrés), neutre (peau désaturée sous les cheveux ras), sommet_deg (sommet peint à plat), enfonce_m et cache_deg (crâne rentré ou retiré sous la coque), crane.couture (visage et crâne coupés net le long d'une courbe autour de pole, lissée sur lisse_deg, puis joints par une bande de peau : largeur en degrés selon l'écart à la nuque, points par rang, rangs) ; tete.normales (ellipses aux normales adoucies) ; zones.accroc et plancher (fentes de l'étoffe comblées). cou : jointure de la tête et du corps (même lumière, ourlet de peau dessous).",
  "personnages": {
   "boue": {
    "tete": {
@@ -902,15 +902,15 @@
        ],
        [
         -36,
-        62
+        54
        ],
        [
         -5,
-        58
+        50
        ],
        [
         4,
-        44
+        42
        ],
        [
         10,
@@ -935,8 +935,6 @@
       ],
       "bord_deg": 8,
       "fondu_deg": 22,
-      "recouvre_deg": 8,
-      "bas_deg": -46,
       "oreilles": {
        "entre_deg": [
         66,
@@ -944,25 +942,58 @@
        ],
        "garde": 0.42
       },
-      "machoire": {
-       "lon": [
-        45,
-        75
+      "couture": {
+       "pole": [
+        0,
+        0.5,
+        -0.866
+       ],
+       "lisse_deg": 8,
+       "large": [
+        [
+         0,
+         14
+        ],
+        [
+         60,
+         14
+        ],
+        [
+         90,
+         13
+        ],
+        [
+         130,
+         9
+        ],
+        [
+         180,
+         5
+        ]
+       ],
+       "points": 120,
+       "rangs": 4,
+       "rentre": [
+        [
+         90,
+         0
+        ],
+        [
+         110,
+         0.002
+        ],
+        [
+         145,
+         0.009
+        ],
+        [
+         180,
+         0.009
+        ]
        ],
        "sous": [
-        2,
-        34
-       ],
-       "rentre_m": 0.016,
-       "bas": [
-        18,
-        42
-       ],
-       "descend_m": 0.028,
-       "ourlet_m": 0.012,
-       "ourlet": [
-        33,
-        46
+        0,
+        28
        ]
       }
      },
@@ -1249,7 +1280,8 @@
       "vert": 0.94,
       "couleur": "5c5f42",
       "plis": 0.9,
-      "tissu": 0.05
+      "tissu": 0.05,
+      "sous": "cuir"
      },
      {
       "x": [
@@ -1378,6 +1410,15 @@
       ]
      ]
     }
+   },
+   "cou": {
+    "y": [
+     1.45,
+     1.53
+    ],
+    "large": 0.12,
+    "rentre_m": 0.002,
+    "ourlet_m": 0.003
    }
   }
  }

@@ -9,6 +9,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "visage")]
+from couture import couper, coudre, courbe, lire_courbe, polaire  # noqa: E402
 from couronne import carte_rayons, doux, geodesique, lire, marge, normales  # noqa: E402
 from maillage import PART_HAUT  # noqa: E402
 from meches import poisson, tube, unit  # noqa: E402
@@ -67,25 +68,30 @@ def crane(piece: dict, modele: dict, centre_modele: np.ndarray, r: dict, centre:
         fond = bords[0] * (1 - t) + bords[1] * t
         sort = np.where((t > 0) & (t < 1) & (bords[0] > 0) & (bords[1] > 0), np.maximum(rayon - fond, 0), 0)
         rayon = rayon - sort * (1 - o["garde"])
-    pos = centre + d * rayon[:, None]
-    if "machoire" in r:  # l'angle de la mâchoire du modèle débordait du cou en bourrelet sous l'oreille
-        m = r["machoire"]
-        lon = np.abs(np.degrees(np.arctan2(d[:, 0], d[:, 2])) - r["axe_deg"])
-        elev = np.degrees(np.arcsin(np.clip(d[:, 1], -1, 1)))
-        rentre = m["rentre_m"] * doux(-elev, *m["sous"]) + m["ourlet_m"] * doux(-elev, *m["ourlet"])
-        pos = pos - unit(d * [1, 0, 1]) * (rentre * doux(lon, *m["lon"]))[:, None]
-        # Le bord du bas descend et plonge dans le cou : rentré seul, il laissait une fente.
-        pos[:, 1] -= m["descend_m"] * doux(lon, *m["lon"]) * doux(-elev, *m["bas"])
+    c = r["couture"]
+    # Bas du crâne ramené vers le cou : la nuque du modèle débordait en marche au-dessus d'un cou plus fin.
+    lon = np.abs((np.degrees(np.arctan2(d[:, 0], d[:, 2])) - r["axe_deg"] + 180) % 360 - 180)
+    rentre = np.interp(lon, *np.array(c["rentre"], float).T) * doux(-np.degrees(np.arcsin(np.clip(d[:, 1], -1, 1))), *c["sous"])
+    pos = centre + d * rayon[:, None] - unit(d * [1, 0, 1]) * rentre[:, None]
+    d = unit(pos - centre)
     nrm = normales(pos, tri)
     proche = nearest(pos, piece["pos"])
     k = doux(dans, -6, 0)[:, None]
     nrm = unit(nrm * (1 - k) + piece["nrm"][proche] * k)
-    garde = (dans[tri] < r["recouvre_deg"]).all(1) & (d[tri][..., 1].min(1) > np.sin(np.radians(r["bas_deg"])))
-    utile, local = np.unique(tri[garde], return_inverse=True)
-    neuf = poser(pos[utile], nrm[utile], local.reshape(-1, 3), piece["w"][proche][utile], centre, creux)
-    reste = visage(unit(piece["pos"] - centre), r)[piece["tri"]].min(1) > 0
-    tris = np.vstack([piece["tri"][reste], neuf["tri"] + len(piece["pos"])])
-    return {c: np.vstack([piece[c], neuf[c]]) for c in ("pos", "nrm", "uv", "w")} | {"tri": tris}
+    pole = unit(np.array(c["pole"], float))
+    bord = courbe(lambda e: visage(e, r), pole, float(c["lisse_deg"]))
+    tour, ecart = polaire(unit(piece["pos"] - centre), pole)
+    devant, coupe_v = couper(piece, ecart - lire_courbe(bord, tour))
+    tour, ecart = polaire(d, pole)
+    large = np.interp(np.abs(tour - 180), *np.array(c["large"], float).T)
+    derriere, coupe_c = couper({"pos": pos, "nrm": nrm, "w": piece["w"][proche], "tri": tri},
+                               lire_courbe(bord, tour) - large - ecart)
+    tout = coudre(devant, coupe_v, derriere, coupe_c, centre, pole, c)
+    utile, local = np.unique(tout["neufs"], return_inverse=True)
+    neuf = poser(tout["pos"][utile], tout["nrm"][utile], local.reshape(-1, 3), tout["w"][utile], centre, creux)
+    n = len(devant["pos"])
+    return {k: np.vstack([devant[k], neuf[k]]) for k in ("pos", "nrm", "uv", "w")} | {
+        "tri": np.vstack([tout["tri"], neuf["tri"] + n])}
 
 
 def torsades(calotte: dict, r: dict, centre: np.ndarray) -> dict:

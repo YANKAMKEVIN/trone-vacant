@@ -28,6 +28,7 @@ import coiffure_hd as hd  # noqa: E402
 from boucles import CLES, souder  # noqa: E402
 from coiffure_a_part import write_glb  # noqa: E402
 from corps_etonde import image_de, lire, lisser_bord, ombre, remplacer  # noqa: E402
+from couture import raccorder_cou  # noqa: E402
 from couronne import doux, marge  # noqa: E402
 from crane import inpaint  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
@@ -368,6 +369,8 @@ def main() -> int:
         piece["tri"] = piece["tri"][~couvert[piece["tri"]].all(1)]
     # La carte se répète : au bas du cou, le noir du sommet du crâne bavait en pointillé.
     piece["uv"][:, 1] = np.minimum(piece["uv"][:, 1], 0.985)
+    if "cou" in r:
+        piece = raccorder_cou(corps, piece, r["cou"])
     for p in poils:
         piece = ajouter(piece, p)
     out = bytearray(blob)
