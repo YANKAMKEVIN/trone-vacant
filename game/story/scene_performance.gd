@@ -212,6 +212,8 @@ func _apply(at: float) -> void:
 			(actor.model as CharacterModel).play(gait if walking else "idle")
 			if not walking and spec.get("repos_fixe", {}).has(who):
 				var player: AnimationPlayer = actor.model.player
+				var idle: String = str(actor.model.entry.get("clips", {}).get("idle", ""))
+				if player.has_animation(idle): player.play(idle, 0.0)
 				player.seek(float(spec.repos_fixe[who]), true)
 				player.advance(0.0)
 				player.pause()

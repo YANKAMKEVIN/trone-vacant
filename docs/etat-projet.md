@@ -2423,3 +2423,8 @@ Contact maintenu sous le texte, récupération avec appui, ancienne clé de repr
 ### Premier Soin — raccord de fuite
 
 Didascalie non répétée après une fuite entièrement vue ; replis texte conservés. Choix réel cadré sur le visage, sans ancien panneau. Neuf tests / 35 assertions réussis ; sélection étendue en diagnostic, pas de nouveau succès global revendiqué. Parcours continu intermédiaire 4ff161a7 depuis le chapitre 2 réussi et sauvegarde valide ; les deux branches et le raccord final restent à refilmer. Voir le journal QA et les captures premier-soin-reference-fuite/choix.
+
+
+### Premier Soin — preuve continue refusée
+
+Le chapitre se termine dans les deux choix, mais le rendu continu 6454aa3c montre Ndèye flottant et traversant Sika pendant le soin. Correctif de base de repos neutre sans fondu, régression rouge avant / verte après. Nouveau film continu requis ; ne pas considérer le premier Soin terminé. Diagnostic du test comparatif de récompenses encore en cours.
