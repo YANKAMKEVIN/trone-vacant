@@ -12,7 +12,7 @@ Crâne relevé hors du tapis, bras couchés sobres, Kamé rapproché et toujours
 
 ## Lumière du palais — variante de siège
 
-Feux moins saturés et moins spéculaires, remplissage plus neutre après comparaison native V9/V10/V11. Nuit du prologue et deuil préservés, aucune géométrie déplacée. **107 tests / 5 492 assertions (15 scripts)** réussis ; prologue 3D et Prix fort 3D/2D passent. Peaux et jeu des témoins encore perfectibles. La continuité de la scène est validée sur `c9ddbad5` ; la reprise `7c5924b6` a révélé que les portes effaçaient cette variante. Raccord corrigé sur les deux vraies entrées ; nouvelle preuve continue requise. Prochain chantier : premier Soin, maintien du contact sous le texte et appuis de Ndèye.
+Feux moins saturés et moins spéculaires, remplissage plus neutre après comparaison native V9/V10/V11. Nuit du prologue et deuil préservés, aucune géométrie déplacée. **107 tests / 5 492 assertions (15 scripts)** réussis ; prologue 3D et Prix fort 3D/2D passent. Peaux et jeu des témoins encore perfectibles. La continuité de la scène est validée sur `c9ddbad5` ; la reprise `7c5924b6` a révélé que les portes effaçaient cette variante. Raccord corrigé sur les deux vraies entrées ; continuité **a04564ab** réussie, `siege` confirmé pendant le dernier souffle, enveloppe valide et raccord natif relu (**794 images / 33,083 s**). Prochain chantier : premier Soin, maintien du contact sous le texte et appuis de Ndèye.
 
 ## Reprise après la pause — chapitres 2 et 3
 

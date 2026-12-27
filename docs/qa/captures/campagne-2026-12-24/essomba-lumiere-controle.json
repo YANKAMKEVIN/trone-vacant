@@ -36,13 +36,30 @@
   ],
   "limites": [
     "Textures de peau toujours inégales.",
-    "Aucune conclusion sur la fluidité réelle.",
-    "La continuité c9ddbad5 précède cette variante lumineuse ; nouvelle continuité à confirmer."
+    "Aucune conclusion sur la fluidité réelle."
   ],
   "raccord_reel": {
     "defaut": "les deux entrées du palais remettaient eclairage à vide",
     "correction": "ch14_palais_03_porte et ch14_palais_vers_salle demandent siege",
     "continuite_7c5924b6": "progression réussie mais variante absente ; preuve lumière rejetée",
-    "nouvelle_continuite": "à exécuter"
+    "nouvelle_continuite": "a04564ab : réussie, siege confirmé pendant le dernier souffle"
+  },
+  "continuite": {
+    "commit": "a04564abd346f75ed4b7d62810b110069744dc34",
+    "methode": "sources extraites directement de git archive HEAD, hors modifications en cours",
+    "entree": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch14-33242cbe/chapitre14_region-save.json",
+    "sha256_entree": "d90be4485e6f5f495d5f9f5f562b999267e49987fb020b28be7765ac1da1e053",
+    "terminee": true,
+    "secondes_jouees": 1340.06666666578,
+    "secondes_reelles": 70.75,
+    "images": 794,
+    "fps": 24,
+    "video": "/private/tmp/codex-essomba-continuity-v4.mp4",
+    "sha256_video": "c52811994cd4d3f58f2ee79eff60022e397936c189eedbbcc40323da6af4c390",
+    "audio": false,
+    "eclairage_reel_dernier_souffle": "siege",
+    "enveloppe_sortie_valide": true,
+    "fin": "prix_fort",
+    "essomba": "mort"
   }
 }
