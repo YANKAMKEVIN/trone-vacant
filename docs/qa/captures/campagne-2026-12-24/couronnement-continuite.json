@@ -1,0 +1,22 @@
+{
+  "source": "61c2aed1dad1aaddddd2683d504107737c67dcd3",
+  "depart": "Profil debug couronnement existant ; adaptation spatiale seule à capitale_region (position, region.capitale et jambes 0/3/4 du conducteur). Pas une vraie sortie du siège.",
+  "fichiers_source_identiques_a_git": 4285,
+  "parcours_termine": true,
+  "secondes_jouees": 1303.56666666581,
+  "secondes_reelles": 89.44,
+  "enveloppe_et_gamestate_relus": true,
+  "fin": "couronnement",
+  "video": "/private/tmp/codex-coronation-continuity-v2.mp4",
+  "sha256": "9cdf7804ff680c268cb4fe4ec03cead45ff42c8c3b10a3466fd79a5ca972b111",
+  "images": 2218,
+  "duree": 92.41666666666667,
+  "audio": false,
+  "revue": "Ensemble 0–90 s toutes les 10 s relu. Capture du début de la scène à deux secondes après le début du générique ; conducteur poursuit le générique sans le passer.",
+  "limites": [
+    "Départ debug auteur, pas une partie complète ni une sauvegarde réelle de sortie du siège.",
+    "Champ scene_finie du conducteur de capture signifie ici générique commencé ; fin réelle vérifiée séparément dans session.json et GameState.",
+    "Sept textures GPU, quatre ObjectDB et une ressource signalées à la fermeture : origine encore à isoler, pas déclarées corrigées.",
+    "Pas de mesure de fluidité humaine ; couronnement encore sans Mariam et balcon sur ce commit."
+  ]
+}
