@@ -2470,3 +2470,8 @@ Le texte annonçait une main tenue alors que les corps restaient séparés. Rapp
 
 
 Parcours de non-régression après le serment : Prix fort 3D régional **19,97 s**, Prix fort 2D **6,82 s**, couronnement 3D **15,54 s**, exil 3D **15,14 s**, tous réussis. Avertissements de ressources à la sortie immédiate de certains bots à comparer au parcours continu ; aucune erreur de script détectée. Ces parcours utilisent le HEAD 816f5f86 avec modifications du lot ; ils ne remplacent pas la capture continue sur commit figé.
+
+
+### Serment — raccord vérifié en campagne
+
+Archive **c4262af2** identique aux fichiers Git, même sauvegarde réelle de sortie du siège : chapitre 14 terminé, Prix fort atteint en **1 321,317 s jouées / 73,78 s réelles**. Enveloppe et GameState relus. Équipe, sac, gains et tous les drapeaux finaux **identiques** à la traversée 02ed6895 avant le nouveau serment. Film muet **707 images / 29,458 s** relu depuis le rapprochement jusqu’à la réponse de Kamé face à Essomba dans la salle du trône ; `serment-jumeaux-continuite.json`. La continuité ne reproduit pas les erreurs ObjectDB du bot à sortie immédiate ; sept textures GPU restent signalées à la fermeture. Mains et matières encore stylisées ; aucun 18/20. Prochain chantier : diagnostic natif du couronnement.

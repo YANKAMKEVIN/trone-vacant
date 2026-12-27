@@ -1,0 +1,49 @@
+{
+  "source": "c4262af2811f0cb1d3c9cb3896d8a8549c4ebc7c",
+  "sources_code_data_tools_identiques_archive_git": true,
+  "sauvegarde_entree": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch14-33242cbe/chapitre14_region-save.json",
+  "sha256_entree": "d90be4485e6f5f495d5f9f5f562b999267e49987fb020b28be7765ac1da1e053",
+  "terminee": true,
+  "secondes_jouees": 1321.31666666579,
+  "secondes_reelles": 73.78,
+  "enveloppe_et_gamestate_relus": true,
+  "fin": "prix_fort",
+  "equipe_identique_avant_nouveau_serment": true,
+  "drapeaux_finaux_identiques_avant_nouveau_serment": true,
+  "comparaison": "Sortie QA de la continuité Ngono 02ed6895, mêmes entrée et conducteur.",
+  "capture": {
+    "video": "/private/tmp/codex-oath-continuity-v1.mp4",
+    "images_encodees": 707,
+    "jpeg_qualite": 0.85,
+    "audio": false,
+    "images_natives_conservees": 6,
+    "strategie": "Encodage au fil de l’écriture ; natifs critiques conservés, intermédiaires retirés après lecture."
+  },
+  "duree": 29.458333333333332,
+  "revue": "Ensemble 0–28 s toutes les 4 s relu : rapprochement, prise de main, deux paroles, lueur, changement de salle et répliques Essomba / Kamé.",
+  "reperes": [
+    {
+      "image": 97,
+      "texte": "(Elle prend la main de son frère.) La dernière fois qu'on s'est tenu la main devant cette salle, on avait douze ans."
+    },
+    {
+      "image": 255,
+      "texte": "Cette fois, personne ne la lâche."
+    },
+    {
+      "image": 401,
+      "texte": "(Debout au pied de l'estrade, sous le rai de la verrière.) Vous êtes entrés par la porte du fleuve. Comme des voleurs. Comme la nuit où vous êtes sortis."
+    },
+    {
+      "image": 660,
+      "texte": "On est sortis par là parce que tu avais tué notre père dans cette salle."
+    }
+  ],
+  "limites": [
+    "Finesse des doigts, tissus et matières encore stylisée.",
+    "Petite lueur encore simple.",
+    "Cadence fixe, pas essai humain ni mesure de fluidité réelle.",
+    "7 textures GPU signalées à la sortie du parcours ; les erreurs ObjectDB du bot à fermeture immédiate ne sont pas présentes sur cette traversée à nettoyage différé.",
+    "Aucun 18/20."
+  ]
+}
