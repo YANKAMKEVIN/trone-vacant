@@ -144,3 +144,37 @@ func test_a_played_fall_reaches_the_last_clip_frame_before_the_next_line() -> vo
 	assert_false(player.is_playing())
 	assert_almost_eq(player.current_animation_position,player.get_animation(player.assigned_animation).length,.001)
 	assert_almost_eq((take.actors.ngono.pose.last_points.Head as Vector3).y,.12,.02)
+
+func test_akissi_and_essomba_stay_in_the_shot_during_the_complete_crossing() -> void:
+	var place := await _place()
+	place.shots_enabled = true
+	ScenePerformance.play(place.story,"antichambre_range")
+	var take: ScenePerformance
+	for node in place.get_children():
+		if node is ScenePerformance and node.id == "antichambre_range": take = node
+	assert_not_null(take)
+	if take == null: return
+	take.playing = false
+	for at: float in [0.,.6,1.3,2.,2.6,3.2]:
+		take._apply(at)
+		await wait_process_frames(2)
+		for who: String in ["akissi","essomba"]:
+			var head: Vector3 = take.actors[who].pose.last_points.Head
+			assert_false(take.camera.is_position_behind(head),who+" derrière la caméra à "+str(at))
+			var uv := take.camera.unproject_position(head) / take.get_viewport().get_visible_rect().size
+			assert_between(uv.x,.04,.96,who+" horizontal à "+str(at))
+			assert_between(uv.y,.04,.96,who+" vertical à "+str(at))
+
+func test_the_threat_keeps_the_blade_up_and_away_from_ebongues_face() -> void:
+	var place := await _place()
+	ScenePerformance.play(place.story,"antichambre_poignard",true)
+	await wait_physics_frames(6)
+	var take: ScenePerformance
+	for node in place.get_children():
+		if node is ScenePerformance and node.id == "antichambre_poignard": take = node
+	assert_not_null(take)
+	if take == null: return
+	var points: Dictionary = take.actors.ebongue.pose.last_points
+	assert_lt((points.RightHand as Vector3).y,(points.Head as Vector3).y-.1,"la menace peut tenir sous la lecture")
+	var knife: Node3D = take.objects.poignard.node
+	assert_gt(knife.global_basis.y.normalized().dot(Vector3.UP),.6,"la lame se présente vers le haut, pas dans son visage")

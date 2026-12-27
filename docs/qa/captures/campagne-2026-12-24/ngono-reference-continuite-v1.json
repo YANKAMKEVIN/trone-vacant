@@ -1,0 +1,80 @@
+{
+  "source": "dfe6b15c244daa5517cb211a965ba1dde0d2b69f",
+  "sources_code_data_tools_identiques_archive_git": true,
+  "sauvegarde_entree": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch14-33242cbe/chapitre14_region-save.json",
+  "sha256_entree": "d90be4485e6f5f495d5f9f5f562b999267e49987fb020b28be7765ac1da1e053",
+  "terminee": true,
+  "secondes_jouees": 1324.98333333246,
+  "secondes_reelles": 85.73,
+  "fin": "prix_fort",
+  "enveloppe_et_gamestate_relus": true,
+  "ngono": "morte",
+  "ebongue": "mort",
+  "deux_moities_debloquee": true,
+  "capture": {
+    "video": "/private/tmp/codex-ngono-continuity-v1.mp4",
+    "images_encodees": 2334,
+    "jpeg_qualite": 0.85,
+    "audio": false,
+    "images_natives_conservees": 21,
+    "strategie": "Encodage au fil de l’écriture ; natifs critiques conservés, intermédiaires retirés après lecture."
+  },
+  "duree_video": 97.25,
+  "reperes": [
+    {
+      "image": 39,
+      "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous."
+    },
+    {
+      "image": 271,
+      "texte": "Tu parles comme un homme qui a déjà choisi."
+    },
+    {
+      "image": 422,
+      "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+    },
+    {
+      "image": 648,
+      "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+    },
+    {
+      "image": 721,
+      "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+    },
+    {
+      "image": 895,
+      "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+    },
+    {
+      "image": 1077,
+      "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+    },
+    {
+      "image": 1192,
+      "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+    },
+    {
+      "image": 1508,
+      "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit."
+    },
+    {
+      "image": 1726,
+      "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait."
+    },
+    {
+      "image": 1993,
+      "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle."
+    },
+    {
+      "image": 2126,
+      "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici."
+    }
+  ],
+  "revue": "Vue d’ensemble 0–90 s tous les 10 s ; main et paupières 37–54 s toutes les 2 s ; dernier retour natif 96,708 s. Deux défauts de réalisation constatés et lot correctif en cours.",
+  "limites": [
+    "Plan de déplacement d’Akissi cadre presque le mur vide vers 80 s : correction en cours, cette archive constitue la preuve du défaut.",
+    "Poignard levé trop longtemps avant le coup : correction en cours.",
+    "Matières, vêtements, rig simplifié : aucun 18/20.",
+    "Cadence fixe et conducteur automatique, pas essai humain ni profilage."
+  ]
+}

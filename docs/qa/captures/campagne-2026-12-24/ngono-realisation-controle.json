@@ -1,0 +1,24 @@
+{
+  "base": "dfe6b15c + deux ajustements de réalisation avant commit",
+  "video": "/private/tmp/codex-ngono-v11.mp4",
+  "images": 1673,
+  "fps": 24,
+  "audio": false,
+  "sha256": "0855782327e951efafa56c542048d5fc9340d2123da5932b951ad396a45774d6",
+  "tests": {
+    "scripts": 7,
+    "tests": 37,
+    "assertions": 879
+  },
+  "revue": "Natifs menace, départ et raccord ; fenêtres 9–18 s à 0,5 image/s et 56,5–60,5 s à 1 image/s relues. V11 : deux corrections visibles, pas un film de continuité figée.",
+  "changements": [
+    "Menace au couteau verticale tenue devant le corps, anticipation haute réservée au passage à l’acte.",
+    "Plan latéral élargi : le départ d’Akissi reste visible au lieu de cadrer sa destination vide."
+  ],
+  "limites": [
+    "Banc construit, continuité figée corrigée encore à produire.",
+    "Le premier plan large est conservateur : priorité à la compréhension du trajet.",
+    "Peaux, vêtements et finesse des doigts encore stylisés ; aucun 18/20.",
+    "Rétentions GPU et nettoyage incomplet du banc à la sortie, pas rencontrées comme erreurs de script dans la traversée."
+  ]
+}
