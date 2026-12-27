@@ -1,0 +1,80 @@
+{
+  "source": "02ed6895ced6f43d9e19898f54598bb08334b01f",
+  "sources_code_data_tools_identiques_archive_git": true,
+  "sauvegarde_entree": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch14-33242cbe/chapitre14_region-save.json",
+  "sha256_entree": "d90be4485e6f5f495d5f9f5f562b999267e49987fb020b28be7765ac1da1e053",
+  "terminee": true,
+  "secondes_jouees": 1324.98333333246,
+  "secondes_reelles": 95.19,
+  "enveloppe_et_gamestate_relus": true,
+  "fin": "prix_fort",
+  "capture": {
+    "video": "/private/tmp/codex-ngono-continuity-v2.mp4",
+    "images_encodees": 2334,
+    "jpeg_qualite": 0.85,
+    "audio": false,
+    "images_natives_conservees": 21,
+    "strategie": "Encodage au fil de l’écriture ; natifs critiques conservés, intermédiaires retirés après lecture."
+  },
+  "reperes": [
+    {
+      "image": 39,
+      "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous."
+    },
+    {
+      "image": 271,
+      "texte": "Tu parles comme un homme qui a déjà choisi."
+    },
+    {
+      "image": 422,
+      "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+    },
+    {
+      "image": 648,
+      "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+    },
+    {
+      "image": 721,
+      "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+    },
+    {
+      "image": 895,
+      "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+    },
+    {
+      "image": 1077,
+      "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+    },
+    {
+      "image": 1192,
+      "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+    },
+    {
+      "image": 1508,
+      "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit."
+    },
+    {
+      "image": 1726,
+      "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait."
+    },
+    {
+      "image": 1993,
+      "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle."
+    },
+    {
+      "image": 2126,
+      "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici."
+    }
+  ],
+  "revue": {
+    "base": "V1 relue en ensemble et fenêtres contact / paupières ; défauts de réalisation repris.",
+    "corrigee": "V2 menace / interposition 19–29 s et départ / raccord 78–84 s relus à 0,5 image/s ; natifs menace, départ et retour conservés."
+  },
+  "limites": [
+    "Matières, doigts et rigidité des vêtements encore perfectibles.",
+    "Caméra de départ volontairement large, mise en scène plus lisible mais sobre.",
+    "Cadence fixe, pas de mesure de fluidité humaine ni de profilage.",
+    "7 textures GPU signalées à la sortie du parcours.",
+    "Aucun 18/20."
+  ]
+}

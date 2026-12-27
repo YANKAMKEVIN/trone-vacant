@@ -2452,3 +2452,8 @@ Les mêmes corps de Ngono et Ebongué restent couchés après la scène et se re
 ### Antichambre — revue continue et deuxième passe de réalisation
 
 Archive **dfe6b15c** identique aux fichiers Git : traversée depuis la sauvegarde exacte du siège terminée en **1 324,983 s jouées / 85,73 s réelles**, Prix fort atteint ; enveloppe et GameState relus, Ngono/Ebongué morts et Les Deux Moitiés débloquée. Film muet **2 334 images / 97,25 s**, ensemble, main, paupières et retour relus. Cette revue révèle un plan presque vide pendant le départ d’Akissi : élargissement de la caméra en cours, contrôlé sur les vrais visages à six moments du trajet. Menace d’Ebongué abaissée et avant-bras orienté pour garder la lame verticale devant lui ; six poses comparées. **37 tests / 879 assertions ciblés réussis**. Capture finale V11 et ses deux fenêtres critiques relues : corrections visibles ; nouvelle continuité sur commit corrigé encore requise. Aucune note de 18/20.
+
+
+### Antichambre — continuité corrigée vérifiée
+
+Archive **02ed6895**, fichiers exécutés comparés à Git sans différence : même départ réel de fin du siège, chapitre 14 terminé, Prix fort atteint en **1 324,983 s jouées / 95,19 s réelles**. Enveloppe et GameState relus, morts et déblocage conservés. Film muet de **2 334 images / 97,25 s** : menace / interposition et départ / raccord corrigés relus ; preuves `ngono-final-*` et manifeste `ngono-reference-continuite-finale.json`. Les corps restent au retour et le conducteur passe la porte. Matières, vêtements, doigts et expressivité fine demeurent sous l’objectif ; aucun 18/20. Le serment des jumeaux est maintenant en cours de travail, non validé.
