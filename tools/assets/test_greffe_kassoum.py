@@ -69,6 +69,47 @@ class KassoumTest(unittest.TestCase):
         self.assertLess(lu[milieu[:, 1] > 1.23].mean(), 0.01)
         self.assertGreater(lu[(np.abs(milieu[:, 0]) > 0.45)].mean(), 0.9)
 
+    def test_not_a_twin_of_boue(self) -> None:
+        """Bug : de près, il passait pour Boué, dont il a reçu la tête."""
+        r, tete = self.r, self.pieces["visage"][0]
+        gltf, blob = read_glb(str(gk.ROOT / r["donneur"]))
+        boue = lire(gltf, blob, gltf["nodes"][hd.find(gltf, "Visage")])
+        boue["pos"] = boue["pos"] * r["echelle"] + r["decalage_m"]
+        joue, menton = (0.03, 0.075), (1.55, 1.58)
+
+        def largeur(p: np.ndarray) -> float:
+            zone = (p[:, 2] > joue[0]) & (p[:, 2] < joue[1]) & (p[:, 1] > menton[0]) & (p[:, 1] < menton[1])
+            return float(np.percentile(np.abs(p[zone, 0]), 90))
+
+        self.assertLess(largeur(tete["pos"]), 0.94 * largeur(boue["pos"]))
+        lum = self.pieces["visage"][1] @ gk.LUMA
+        tempes, sommet = lum[230:340, 480:640].mean(), lum[40:120, 900:1160].mean()
+        self.assertGreater(tempes, 1.25 * sommet)
+
+    def test_strap_lies_over_the_cape(self) -> None:
+        """Le cuir fait le tour du corps, et aucun pli de la cape ne passe devant lui."""
+        corps, image = self.pieces["corps"]
+        u0, v0, u1, v1 = self.r["traits"]["baudrier"]["case"]
+        uv = corps["uv"]
+        cuir = (uv[:, 0] > u0 - 1e-4) & (uv[:, 0] < u1 + 1e-4) & (uv[:, 1] > v0 - 1e-4) & (uv[:, 1] < v1 + 1e-4)
+        self.assertGreater(cuir.sum(), 300)
+        p, reste = corps["pos"], np.unique(corps["tri"][~cuir[corps["tri"]].any(1)])
+        self.assertGreater(np.ptp(p[cuir, 1]), 0.4)
+        milieu = cuir & (np.abs(uv[:, 1] - (v0 + v1) / 2) < 0.45 * (v1 - v0)) & (p[:, 1] > 1.15) & (p[:, 1] < 1.4)
+        for q in p[milieu]:
+            pres = p[reste][np.hypot(p[reste, 0] - q[0], p[reste, 1] - q[1]) < 0.012]
+            pres = pres[pres[:, 2] * q[2] > 0]
+            if len(pres):
+                self.assertGreater(abs(q[2]), np.abs(pres[:, 2]).max() - 0.002)
+
+    def test_shoulders_are_narrow_and_hands_untouched(self) -> None:
+        gltf, blob = read_glb(str(gk.ROOT / "assets/personnages/frere_tamo/frere_tamo.glb"))
+        tamo = lire(gltf, blob, gltf["nodes"][hd.body_index(gltf)])["pos"]
+        lui = self.pieces["corps"][0]["pos"]
+        carrure = [np.abs(p[(p[:, 1] > 1.25) & (p[:, 1] < 1.35), 0]).max() for p in (lui, tamo)]
+        self.assertAlmostEqual(carrure[0] / carrure[1], 0.85, delta=0.02)
+        self.assertAlmostEqual(np.abs(lui[:, 0]).max(), np.abs(tamo[:, 0]).max(), places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

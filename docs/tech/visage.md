@@ -160,8 +160,9 @@ Contrôle : `tools/assets/test_greffe_tete.py`.
 **Kassoum** (`tools/assets/greffe_kassoum.py`, réglages [D] `data/personnages/greffe_kassoum.json`) : habillé
 sur le corps de frère Tamo, il en gardait la tête, quelques dizaines de pixels sans blanc ni iris, brûlée en gros
 plan de nuit. Il a maintenant son fichier : même corps en tunique verte (la cape n'est plus prise pour de la peau),
-« Visage » de Boué vieilli d'après sa figure 2D, cheveux ras et barbe grisonnants, cou neuf. **Provisoire** : les
-traits restent ceux de Boué. Contrôle : `tools/assets/test_greffe_kassoum.py`.
+« Visage » de Boué vieilli d'après sa figure 2D, cou neuf. `traits_kassoum.py` l'en sépare [D] : joues creusées et
+mâchoire serrée dans le maillage, paupières descendues, bouc, tempes grises, carrure à -15 % (mains intactes pour la
+prise de l'arme), galons éteints, baudrier de cuir modelé et tendu par-dessus la cape. Contrôle : `tools/assets/test_greffe_kassoum.py`.
 
 ### Personnages nommés repris (`reprise_personnage.py`, `data/personnages/reprises.json`)
 

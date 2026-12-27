@@ -29,6 +29,7 @@ from meches import unit  # noqa: E402
 from raster import interpolate, rasterize  # noqa: E402
 from retouche_visage import LUMA, champ, ellipse, flou, poils  # noqa: E402
 from texture import hex_rgb  # noqa: E402
+from traits_kassoum import baudrier, creuser, paupieres, peindre_cuir, resserrer  # noqa: E402
 
 DOSSIER = ROOT / "assets/personnages/kassoum"
 
@@ -75,6 +76,14 @@ def peindre_corps(corps: dict, r: dict) -> tuple[np.ndarray, np.ndarray]:
     image = image * (1 - galon) + hex_rgb(r["cape"]) * np.clip(lum / milieu, 0.5, 1.5)[..., None] ** 0.6 * galon
     vert = np.clip((image[..., 1] - image[..., [0, 2]].max(-1)) * 12, 0, 1)[..., None] * r["passe"]
     image = image * (1 - vert) + (image @ LUMA)[..., None] * hex_rgb(r["cape"]) / (hex_rgb(r["cape"]) @ LUMA) * vert
+    # Galons pâles et taches grises de l'ancienne cape : passés au ton de l'étoffe, à peine plus clairs ; le vert vif s'éteint.
+    etoffe = cape | (plein & ~cuisse & (y > r["bas_cape"]["y"]) & (z < r["bas_cape"]["z"]))
+    pale = flou((etoffe & (image[..., 1] - image[..., [0, 2]].max(-1) < 0.02)).astype(float), 1)[..., None]
+    lum_c = (image @ LUMA)[..., None]
+    ton = hex_rgb(r["galon"]) * np.clip(lum_c / np.median(lum_c[pale > 0.9]), 0.6, 1.25) ** 0.6
+    image = image * (1 - pale) + ton * pale
+    sombre = np.where(plein & ~bras & ~cuisse, doux(y, 0.35, b["y"][0]), 0.0)[..., None]
+    image = image * (1 - (1 - r["eteint"]) * sombre)
     peau = np.where(cape, 0.0, np.maximum(flou(masque, 1) * (y > b["y"][0]), cuisse | (bras & (x > b["nu"]))))
     peau = np.clip(np.where(plein, peau, flou(peau, 2)), 0, 1)
     creux = np.clip(lum / np.median(lum[peau > 0.8]), 0.5, 1.45)[..., None] ** 0.7
@@ -88,7 +97,7 @@ def peindre_tete(image: np.ndarray, masque: np.ndarray, r: dict) -> tuple[np.nda
     forme, rng = image.shape[:2], np.random.default_rng(int(r["graine"]))
     ref = np.median(image[(masque > 0.8)], 0)
     peau = masque[..., None]
-    out = image * (1 - peau) + image * (hex_rgb(r["peau"]) / ref) * peau
+    out = paupieres(image * (1 - peau) + image * (hex_rgb(r["peau"]) / ref) * peau, r["traits"])
     for x, y, rx, ry, force in r["rides"]:
         out = out * (1 - force * flou(ellipse(forme, x, y, rx, ry).astype(float), max(4, int(min(rx, ry) * 0.7))))[..., None]
     poil = np.zeros(forme)
@@ -137,6 +146,7 @@ def main() -> int:
     tete["pos"] = tete["pos"] * r["echelle"] + r["decalage_m"]
     tete["nrm"] = unit(tete["nrm"] / np.array(r["echelle"]))
     tete["w"] = np.repeat(poids[None], len(tete["pos"]), 0)
+    creuser(tete, r["traits"])
     y, bas = tete["pos"][:, 1], r["garde_y"]
     rentrer(tete["pos"], np.where(tete["pos"][:, 2] < -0.01, 1 - doux(y, bas, bas + 0.03), 1 - doux(y, bas - 0.03, bas - 0.01)), r["cou"])
     neuf_cou = cou(r["cou"], corps, poids)
@@ -144,6 +154,9 @@ def main() -> int:
     neuf_cou["uv"][:, 1] = np.linspace(*r["cou"]["v_peau"], len(neuf_cou["uv"]))
     tete = joindre({k: tete[k] for k in CLES}, neuf_cou)
     image, masque = peindre_corps(corps, r)
+    resserrer(corps, r["traits"])
+    corps = baudrier(corps, noms, r["traits"]["baudrier"])
+    peindre_cuir(image, masque, r["traits"]["baudrier"])
     masque_v = lire_masque(ROOT / "assets/personnages/boue/boue_visage_peau.png", peinture.shape[:2])[..., 0]
     neuf, masque_v = peindre_tete(peinture, masque_v, r)
     out = bytearray(blob)
