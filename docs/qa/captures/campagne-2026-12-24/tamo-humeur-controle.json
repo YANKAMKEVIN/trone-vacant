@@ -1,0 +1,11 @@
+{
+  "source": "7a7837fa + correction humeur triste → tristesse",
+  "capture": "Banc natif Tamo avec vraie scène et vrai panneau, profil isolé, fenêtre minimisée, audio Dummy",
+  "images": 620,
+  "revue": "Deux réponses natives relues aux images 340 et 410 ; pas une nouvelle validation du parcours complet.",
+  "tests": "Validation du catalogue réussie dans la sélection de 26 tests / 489 assertions ; nouvelle sélection étendue encore à lancer.",
+  "limites": [
+    "Peau et bandes blanches encore visibles, demande artistique existante.",
+    "Aucun 18/20."
+  ]
+}

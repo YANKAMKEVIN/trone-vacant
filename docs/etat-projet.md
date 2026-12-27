@@ -2457,3 +2457,8 @@ Archive **dfe6b15c** identique aux fichiers Git : traversée depuis la sauvegard
 ### Antichambre — continuité corrigée vérifiée
 
 Archive **02ed6895**, fichiers exécutés comparés à Git sans différence : même départ réel de fin du siège, chapitre 14 terminé, Prix fort atteint en **1 324,983 s jouées / 95,19 s réelles**. Enveloppe et GameState relus, morts et déblocage conservés. Film muet de **2 334 images / 97,25 s** : menace / interposition et départ / raccord corrigés relus ; preuves `ngono-final-*` et manifeste `ngono-reference-continuite-finale.json`. Les corps restent au retour et le conducteur passe la porte. Matières, vêtements, doigts et expressivité fine demeurent sous l’objectif ; aucun 18/20. Le serment des jumeaux est maintenant en cours de travail, non validé.
+
+
+### Tamo — humeur reconnue par le récit
+
+La validation complète du catalogue a détecté `triste`, introduit dans ma passe de référence mais absent des humeurs autorisées. Les deux réponses utilisent désormais `tristesse` ; textes et conséquences inchangés. Validation du catalogue verte dans **26 tests / 489 assertions** ; réponses natives 340 / 410 relues avec le vrai panneau (`tamo-humeur-*`). Matières encore imparfaites, aucun 18/20.

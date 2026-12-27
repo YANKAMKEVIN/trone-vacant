@@ -21,14 +21,14 @@
       "dit": "tamo",
       "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir.",
       "plan": "insert",
-      "humeur": "triste",
+      "humeur": "tristesse",
       "objet": "tamo_parole"
     },
     {
       "dit": "tamo",
       "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens.",
       "plan": "insert",
-      "humeur": "triste",
+      "humeur": "tristesse",
       "objet": "tamo_parole"
     },
     {
