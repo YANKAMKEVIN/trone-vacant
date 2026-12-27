@@ -23,8 +23,7 @@
     "Lumière du palais encore trop orange et forte sur les avant-bras.",
     "Mains stylisées et vêtements sans contact de tissu simulé.",
     "Réactions de tous les témoins non encore traitées.",
-    "Pas de note de 18/20.",
-    "Le premier parcours continu gelé précède la correction du plan de contact : à remplacer par une preuve finale."
+    "Pas de note de 18/20."
   ],
   "regression": {
     "scripts": 14,
@@ -47,5 +46,24 @@
       "ok": true,
       "secondes_reelles": 6.17
     }
-  ]
+  ],
+  "continuite": {
+    "commit": "c9ddbad56e118a3a9715f181d04d418e4f9823de",
+    "ecarts_archive": [],
+    "entree": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch14-33242cbe/chapitre14_region-save.json",
+    "sha256_entree": "d90be4485e6f5f495d5f9f5f562b999267e49987fb020b28be7765ac1da1e053",
+    "terminee": true,
+    "secondes_jouees": 1340.06666666578,
+    "secondes_reelles": 65.33,
+    "images": 794,
+    "fps": 24,
+    "video": "/private/tmp/codex-essomba-continuity-v2.mp4",
+    "sha256_video": "e7471a6fadab07fac1f0411798a218f2531ea10eb678519b0f29e8c8adf62cf2",
+    "audio": false,
+    "enveloppe_sortie_valide": true,
+    "reconstruction_GameState": true,
+    "fin": "prix_fort",
+    "essomba": "mort",
+    "limite": "Seul le raccord final est filmé ; le reste du palais est parcouru sans nouvelle revue visuelle intégrale."
+  }
 }
