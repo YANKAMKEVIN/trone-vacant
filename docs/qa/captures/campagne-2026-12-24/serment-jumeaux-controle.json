@@ -1,0 +1,54 @@
+{
+  "base": "816f5f86 + lot serment avant commit",
+  "capture": "Banc construit, vraie scène et vrai panneau ; pas encore une continuité depuis le siège",
+  "video": "/private/tmp/codex-oath-v9-scene.mp4",
+  "images": 371,
+  "fps": 24,
+  "duree": 15.458333333333334,
+  "audio": false,
+  "sha256": "6b7c491f48e1b932045ac1682ab09aa5b6851d007de8b512d44e10b9cf0924aa",
+  "nettoyage_capture": "Deux images de nettoyage du banc après la scène exclues ; enregistrement désormais arrêté avant destruction du lieu.",
+  "contacts": [
+    {
+      "image": 97,
+      "erreur": {
+        "Right": 3.62560911071341e-07
+      }
+    },
+    {
+      "image": 189,
+      "erreur": {
+        "Right": 6.75007811423711e-07
+      }
+    }
+  ],
+  "tests": {
+    "scripts": 28,
+    "tests": 181,
+    "assertions": 6782,
+    "secondes": 89.104,
+    "avertissements_gut": 4
+  },
+  "revue": "Ensemble 0–14 s toutes les 2 s et natifs 160 / 310 relus ; rapprochement, contact, paroles et lueur. Banc construit, raccord réel à valider en continuité.",
+  "variantes_refusees": [
+    "V2 : insert derrière le mur, doigts retournés.",
+    "V3 : contact distant d’environ 8,5 cm.",
+    "V4–V7 : coudes relevés ; une variante avec erreur de compilation rejetée."
+  ],
+  "limites": [
+    "Finesse des doigts et tissus encore stylisée.",
+    "Effet volontairement petit, sans masque du contact ; filaments encore simples.",
+    "Cadence fixe, pas de mesure de fluidité humaine.",
+    "7 textures GPU signalées à la sortie du banc.",
+    "Parcours continu final encore à produire.",
+    "Aucun 18/20.",
+    "Avertissements ObjectDB / ressources à la sortie immédiate des bots natifs headless ; contrôle continu avec nettoyage différé à comparer."
+  ],
+  "parcours_headless": {
+    "3d_prix_fort_region": 19.97,
+    "2d_prix_fort": 6.82,
+    "3d_couronnement": 15.54,
+    "3d_exil": 15.14,
+    "source": "816f5f86 + modifications locales, pas archive figée"
+  }
+}

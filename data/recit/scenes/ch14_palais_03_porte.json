@@ -7,16 +7,39 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "porte_mains",
+      "didascalie_montree": true
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle prend la main de son frère.) La dernière fois qu'on s'est tenu la main devant cette salle, on avait douze ans."
+      "texte": "(Elle prend la main de son frère.) La dernière fois qu'on s'est tenu la main devant cette salle, on avait douze ans.",
+      "plan": "insert",
+      "objet": "serment",
+      "interlocuteur": "kame",
+      "humeur": "solennel",
+      "geste": ""
     },
     {
       "dit": "kame",
-      "texte": "Cette fois, personne ne la lâche."
+      "texte": "Cette fois, personne ne la lâche.",
+      "plan": "insert",
+      "objet": "serment",
+      "interlocuteur": "sika",
+      "humeur": "solennel",
+      "geste": ""
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "porte_lumiere",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",
-      "texte": "(La lumière monte entre leurs doigts : l'orage de Kamé et la Source d'Alma, une seule lumière.)"
+      "texte": "(La lumière monte entre leurs doigts : l'orage de Kamé et la Source d'Alma, une seule lumière.)",
+      "plan": "insert",
+      "objet": "mains",
+      "geste": ""
     },
     {
       "pose": {

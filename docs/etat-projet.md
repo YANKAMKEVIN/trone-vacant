@@ -2462,3 +2462,11 @@ Archive **02ed6895**, fichiers exécutés comparés à Git sans différence : m�
 ### Tamo — humeur reconnue par le récit
 
 La validation complète du catalogue a détecté `triste`, introduit dans ma passe de référence mais absent des humeurs autorisées. Les deux réponses utilisent désormais `tristesse` ; textes et conséquences inchangés. Validation du catalogue verte dans **26 tests / 489 assertions** ; réponses natives 340 / 410 relues avec le vrai panneau (`tamo-humeur-*`). Matières encore imparfaites, aucun 18/20.
+
+
+### Serment des jumeaux — prise de main réelle
+
+Le texte annonçait une main tenue alors que les corps restaient séparés. Rapprochement depuis les positions réelles, contact maintenu sous les deux paroles, doigts parallèles et coudes relâchés, regards réciproques, témoins sobres ; lumière or / turquoise à la jonction des paumes ensuite. Un contact absent masque l’effet, aucune récompense donnée par l’animation. Caméra remise dans la pièce et mains remontées au-dessus du panneau après rejet des premiers bancs. Mots canoniques, déblocage, ordre des conséquences et voyage identiques. Anciennes reprises atteignables, mouvements réduits et passage rapide testés. **181 tests / 6 782 assertions, 28 scripts**, réussis en 89,104 s ; quatre avertissements GUT, pas de régression de script détectée. Banc natif V9 : **371 images / 15,458 s**, muet et minimisé, relu ; deux images de nettoyage QA exclues du film. Finesse des doigts, tissu et filaments restent stylisés. Parcours continu final sur commit figé encore à produire ; aucun 18/20.
+
+
+Parcours de non-régression après le serment : Prix fort 3D régional **19,97 s**, Prix fort 2D **6,82 s**, couronnement 3D **15,54 s**, exil 3D **15,14 s**, tous réussis. Avertissements de ressources à la sortie immédiate de certains bots à comparer au parcours continu ; aucune erreur de script détectée. Ces parcours utilisent le HEAD 816f5f86 avec modifications du lot ; ils ne remplacent pas la capture continue sur commit figé.

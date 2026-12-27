@@ -128,7 +128,7 @@ func _process_modification_with_delta(delta: float) -> void:
 				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight,
 					bool(contacts[side].get("doigts_etendus", false)), contacts[side].get("normale", Vector3.UP))
 			elif bool(contacts[side].get("paume", false)):
-				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
+				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)))
 			else:
 				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight, bool(contacts[side].get("coude_serre", false)))
 	var wanted := _target(focus)
