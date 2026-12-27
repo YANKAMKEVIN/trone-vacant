@@ -88,6 +88,7 @@ func _ready() -> void:
 	RoomBuilder.build(layout, self)
 	RoomLighting.build(layout, self, outdoor, str(climate.get("moment", "")))
 	VillageGlow.build(layout, self, str(climate.get("moment", "")))
+	TorchFlames.build(layout, self, str(climate.get("moment", "")))
 	BakedLight.attach(layout, self, str(climate.get("moment", "")))
 	RoomReflections.attach(layout, self, outdoor)
 	# Aplats des zones : banc d'essai et lieux en volumes ; un lieu tracé montre son vrai sol.

@@ -206,6 +206,9 @@ Chapitres : `--depart=chapitre11_region`, `chapitre12_region`, drapeau `region.g
 voient d'une rive à l'autre avant le duel. Les bannières ([BannerPoles]) sont celles de `camp_aube.json`, reportées sur la nouvelle allée par `decor_gue.banners`. Les
 passages au camp des chapitres 13 et 14 y sont posés aussi, mais aucun bot ne les a joués dans la région.
 
+**Torchères** (`torchere`, Monts et Gué) : pièce calculée par `tools/assets/torchere.py` ; le feu est la flamme peinte des torches, posée par
+[TorchFlames] en un seul appel de dessin pour tout le lieu, avec un cercle éclairé au sol du soir au matin [D]. Il ne s'éteint pas avec la province.
+
 ## Dixième région : Ekondo, la capitale (chapitres 12 à 14)
 
 `capitale_region` (`tools/region/capitale.py`, `--depart=capitale_region`, bot du même nom). **Science des rois** : un anneau de pierre royale de soixante mètres tourne

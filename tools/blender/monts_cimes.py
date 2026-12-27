@@ -105,13 +105,6 @@ def flag(m, rng):
         mesh(f"mat_ruban_{k}", verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)], m[mat], False)
 
 
-def lamp(m, rng):
-    """Torchère de chemin : un pied de pierre, un panier de fer, une flamme."""
-    loft("torche_pied", [(Vector((0, 0, z)), r, r) for z, r in ((-.3, .24), (.5, .17), (1.0, .15))], m["pierre"], 4, 12)
-    lathe("torche_panier", [(.08, 1.0), (.2, 1.2), (.25, 1.42)], m["fer"], 12)
-    vent.crystal("torche_flamme", Vector((0, 0, 1.6)), .13, .5, m["ambre"])
-
-
 def _pads(prefix, m, spots, rng):
     """Plateaux d'aiguilles : des galettes plates, déchiquetées au bord."""
     for i, (p, r) in enumerate(spots):
