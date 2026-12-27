@@ -9,8 +9,6 @@ extends Node3D
 const PATH: String = "res://data/player/camera.json"
 ## À l'arrivée : recul voulu derrière le héros (m), sinon la caméra cherche un angle plus dégagé [D].
 const ROOM_BEHIND: float = 3.0
-## Demi-largeur balayée derrière le héros pour juger un angle dégagé (m).
-const SIDE_PROBE: float = 0.5
 const TURNS: Array[float] = [0.0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8, PI]
 
 var settings: Dictionary = DataFile.load_dict(PATH)
@@ -145,18 +143,16 @@ func open_turn(reach: float = -1.0) -> float:
 	var space := get_world_3d().direct_space_state
 	var best := 0.0
 	var most := -1.0
+	var probe := PhysicsShapeQueryParameters3D.new()
+	probe.shape = arm.shape
+	if target is CollisionObject3D:
+		probe.exclude = [(target as CollisionObject3D).get_rid()]
 	for turn in TURNS:
 		var back := Basis(Vector3.UP, yaw + turn) * Basis(Vector3.RIGHT, arm_pitch()) * Vector3.BACK
-		# Trois rayons, large comme la sonde du bras : un poteau mince ne passe pas entre.
-		var side := back.cross(Vector3.UP).normalized() * SIDE_PROBE
-		var free := length
-		for shift: Vector3 in [Vector3.ZERO, side, -side]:
-			var query := PhysicsRayQueryParameters3D.create(_goal(), _goal() + back * length + shift)
-			if target is CollisionObject3D:
-				query.exclude = [(target as CollisionObject3D).get_rid()]
-			var hit := space.intersect_ray(query)
-			if not hit.is_empty():
-				free = minf(free, _goal().distance_to(hit.position))
+		# Même sonde que le bras (une sphère balayée) : ce que le bras heurtera, poteau mince compris.
+		probe.transform = Transform3D(Basis(), _goal())
+		probe.motion = back * length
+		var free := length * float(space.cast_motion(probe)[0])
 		if free >= ROOM_BEHIND:
 			return turn
 		if free > most:

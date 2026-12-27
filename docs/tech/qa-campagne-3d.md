@@ -1682,3 +1682,14 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch12-v2.jpg`. Contrôl
 | Pa Eboa pousse à 1 m de la coque | positions rapprochées de 0,5 m | banc `emb` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch9-v2.jpg`. Contrôles : `-f ch9` 5, `-f chapter9` 17, `-f performance` 20 ; robots 3D `chapitre9_region` et 2D `chapitre9` réussis (avant le dernier réglage du point de chute). Limites : torches peu lisibles, eau de nuit bleu électrique, estoc qui pivote ; vu au banc seulement.
+
+## Chapitres 7, 8 et 10, relecture (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Ch. 7 : coup de Bilé en retard sur sa réplique | bras armé en fin de `sombe_menace`, frappe à 0,6 s de `sombe_coup`, mains de l'apprenti basses | banc `sombe` |
+| Ch. 7 et 8 : caméra dans le sol ou dans un objet au retour au jeu | `open_turn` par sphère balayée, angle dégagé à la fin de chaque scène | bancs `sombe`, `camp` (héros posé contre une lampe) |
+| Ch. 10 : mains de Sika à 30 cm de Tamo | Sika rapprochée à 0,7 m | banc `tamo` |
+| `test_figures_painted_2d` rouge | trois acteurs 3D masqués en 2D | `-f figure` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10-v2.jpg`. Contrôles : `-f ch7`, `-f ch8` 11, `-f ch10` 7, `-f chapter7` 26, `-f chapter8` 10, `-f chapter10` 21, `-f camera` 27, `-f arrivee` 4 ; robots 3D `chapitre7_region`, `chapitre8_region`, `chapitre10_region` réussis sans avertissement ; robots 2D `chapitre7` et `chapitre10` réussis. Limites : peau de Ndèye, feux des crêtes, saut d'axe et regards non traités ; vu au banc seulement.

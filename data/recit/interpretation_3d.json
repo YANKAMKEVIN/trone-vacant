@@ -26961,8 +26961,7 @@
             ],
             "yaw": 63.4,
             "pose": "",
-            "souffle": 0.2,
-            "regard": "apprenti"
+            "souffle": 0.2
           },
           {
             "temps": 1.7,
@@ -26971,9 +26970,8 @@
               28.02
             ],
             "yaw": 63.4,
-            "pose": "",
-            "souffle": 0.2,
-            "regard": "apprenti"
+            "pose": "arme",
+            "souffle": 0.2
           }
         ],
         "apprenti": [
@@ -27024,22 +27022,22 @@
             0
           ],
           "LeftArm": [
-            -30,
+            -14,
             0,
-            -8
+            -10
           ],
           "RightArm": [
-            -30,
+            -14,
             0,
-            8
+            10
           ],
           "LeftForeArm": [
-            -80,
+            -45,
             0,
             0
           ],
           "RightForeArm": [
-            -80,
+            -45,
             0,
             0
           ]
@@ -27205,9 +27203,8 @@
               28.02
             ],
             "yaw": 63.4,
-            "pose": "",
-            "souffle": 0.2,
-            "regard": "apprenti"
+            "pose": "arme",
+            "souffle": 0.2
           },
           {
             "temps": 0.45,
@@ -27217,22 +27214,10 @@
             ],
             "yaw": 63.4,
             "pose": "arme",
-            "souffle": 0.2,
-            "regard": "apprenti"
+            "souffle": 0.2
           },
           {
-            "temps": 0.95,
-            "position": [
-              -3.75,
-              28.02
-            ],
-            "yaw": 63.4,
-            "pose": "arme",
-            "souffle": 0.2,
-            "regard": "apprenti"
-          },
-          {
-            "temps": 1.15,
+            "temps": 0.6,
             "position": [
               -3.75,
               28.02
@@ -27240,11 +27225,10 @@
             "yaw": 63.4,
             "pose": "frappe",
             "souffle": 0.2,
-            "regard": "apprenti",
             "contact": 1
           },
           {
-            "temps": 1.45,
+            "temps": 0.95,
             "position": [
               -3.75,
               28.02
@@ -27255,15 +27239,14 @@
             "contact": 0
           },
           {
-            "temps": 2.1,
+            "temps": 1.6,
             "position": [
               -3.75,
               28.02
             ],
             "yaw": 63.4,
             "pose": "apres",
-            "souffle": 0.2,
-            "regard": "apprenti"
+            "souffle": 0.2
           },
           {
             "temps": 3.4,
@@ -27273,8 +27256,7 @@
             ],
             "yaw": 63.4,
             "pose": "",
-            "souffle": 0.2,
-            "regard": "apprenti"
+            "souffle": 0.2
           }
         ],
         "apprenti": [
@@ -27286,11 +27268,10 @@
             ],
             "yaw": -116.6,
             "pose": "recule",
-            "souffle": 0.2,
-            "regard": "bile"
+            "souffle": 0.2
           },
           {
-            "temps": 1.1,
+            "temps": 0.56,
             "position": [
               -4.6,
               27.6
@@ -27300,7 +27281,7 @@
             "souffle": 0.2
           },
           {
-            "temps": 1.32,
+            "temps": 0.76,
             "position": [
               -5.0,
               27.4
@@ -27310,7 +27291,7 @@
             "souffle": 0.2
           },
           {
-            "temps": 2.2,
+            "temps": 1.7,
             "position": [
               -5.0,
               27.4
@@ -27366,22 +27347,22 @@
             0
           ],
           "LeftArm": [
-            -30,
+            -14,
             0,
-            -8
+            -10
           ],
           "RightArm": [
-            -30,
+            -14,
             0,
-            8
+            10
           ],
           "LeftForeArm": [
-            -80,
+            -45,
             0,
             0
           ],
           "RightForeArm": [
-            -80,
+            -45,
             0,
             0
           ]
@@ -32365,10 +32346,10 @@
           {
             "temps": 1.2,
             "position": [
-              112.5,
-              50.5
+              112.85,
+              50.78
             ],
-            "yaw": -127.9,
+            "yaw": -127.6,
             "pose": "soigne",
             "souffle": 0.2,
             "contact": 0
@@ -32376,10 +32357,10 @@
           {
             "temps": 2.0,
             "position": [
-              112.5,
-              50.5
+              112.85,
+              50.78
             ],
-            "yaw": -127.9,
+            "yaw": -127.6,
             "pose": "soigne",
             "souffle": 0.2,
             "contact": 1
@@ -32387,10 +32368,10 @@
           {
             "temps": 5.2,
             "position": [
-              112.5,
-              50.5
+              112.85,
+              50.78
             ],
-            "yaw": -127.9,
+            "yaw": -127.6,
             "pose": "soigne",
             "souffle": 0.2,
             "contact": 1
