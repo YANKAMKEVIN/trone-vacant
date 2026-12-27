@@ -71,7 +71,10 @@ func test_the_blow_has_a_held_windup_and_abena_is_framed() -> void:
 	var bile: Array = takes.sombe_coup.acteurs.bile
 	var armed := bile.filter(func(k: Dictionary) -> bool: return str(k.pose) == "arme")
 	assert_eq(armed.size(), 2, "l'armé a un début et une fin")
-	assert_gt(float(armed[1].temps) - float(armed[0].temps), 0.4, "il se tient assez pour être vu")
+	# Seconde relecture : l'épaule recule sur plusieurs images au lieu d'un armé d'une image, puis la main traverse.
+	assert_eq(str(bile[0].pose), "", "le geste part du repos, à la fermeture de la réplique")
+	assert_gt(float(armed[1].temps) - float(bile[0].temps), 0.4, "recul de l'épaule puis armé : assez long pour être vu")
+	assert_true(bile.any(func(k: Dictionary) -> bool: return str(k.pose) == "traverse"), "la main traverse au lieu de s'arrêter devant le visage")
 	assert_true(takes.colosse_cle.inserts.has("abena"))
 	assert_true(takes.colosse_cle.acteurs.has("abena"))
 	var cast: Array = DataFile.load_dict("res://data/recit/declencheurs/chambre_foudre.json").acteurs

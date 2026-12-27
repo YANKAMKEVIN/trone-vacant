@@ -1722,3 +1722,15 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-troisieme-tour.jpg`. L
 | Kamé collé derrière Tidiane | décalé de 0,6 m | banc `jblesse` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-quatrieme-tour.jpg`. Limites : visage de Ngono caché par la coiffe, visage d'Essomba petit, peau claire d'Essomba (modèle), pas d'arme avant le duel, mains des jumeaux, Kamé encore proche de Tidiane. Restent à traiter : bloquants des chapitres 7, 8 et 10 de la relecture du 27/12.
+
+## Chapitres 7, 8 et 10, seconde relecture (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Ch. 7 : armé d'une image, main arrêtée à 40 cm | recul d'épaule sur huit images, Bilé rapproché, main qui traverse | banc `sombe`, images 286 à 318 |
+| Ch. 8 : orbites bouchées de Kassoum | lueur devant le visage, caméra à hauteur d'yeux | banc `camp` |
+| Ch. 8 : Yandé regarde hors champ | caméra dans l'axe de Kassoum | banc `camp` |
+| Ch. 10 : saut d'axe | insert du même côté que la prise | banc `tamo` |
+| Ch. 10 : mains sur l'épaule | contact sur les côtes | banc `tamo` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10-v3.jpg`. Non traités : retour en jeu au camp (ch. 8), feux de crête, ciel brûlé, peau de Tamo (ch. 10).
