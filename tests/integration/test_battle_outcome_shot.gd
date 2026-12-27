@@ -77,3 +77,43 @@ func test_written_conclusion_finishes_without_interactive_results_and_keeps_rewa
 		var model:=scene.stage.figure(ally.uid) as CharacterModel
 		if model!=null:
 			assert_false(model.player.assigned_animation.ends_with("/"+CombatClips.clip_of("victoire")),"aucune pose triomphante")
+
+
+func test_the_last_dog_follows_the_first_pack_without_celebration_or_lost_rewards() -> void:
+	var entry: Dictionary = BattleCatalog.shared().encounters.ch3_meute_1
+	var original: Dictionary = entry.duplicate(true)
+	var outputs: Array[Dictionary] = []
+	for quiet: bool in [false,true]:
+		entry.sortie_recit = quiet
+		for player: AudioStreamPlayer in Audio._pool:
+			player.stop()
+			player.stream = null
+		var party := Boot.debug_state("chapitre3_region").party
+		var scene := BattleScene.create("ch3_meute_1",17,"normal",not quiet,60.,party,3)
+		scene.teach = false
+		scene.battle.outcome = "victoire"
+		add_child(scene)
+		watch_signals(scene)
+		for frame in 900:
+			if get_signal_emit_count(scene,"finished")>0: break
+			await wait_physics_frames(1)
+		assert_signal_emitted(scene,"finished","la scène de récit reprend automatiquement")
+		if get_signal_emit_count(scene,"finished")>0:
+			var result: Dictionary = get_signal_parameters(scene,"finished")[0]
+			outputs.append({"result":result,"party":party.to_dict()})
+			if quiet:
+				assert_eq(scene.hud.find_children("*","ResultsPanel",true,false).size(),0)
+				var fanfare := str(Audio.catalog.music(Audio.catalog.battle_ending("victoire")).get("fichier",""))
+				for player: AudioStreamPlayer in Audio._pool:
+					assert_false(player.playing and player.stream != null and player.stream.resource_path == fanfare,"pas de jingle triomphant avant la morsure")
+				for ally: Combatant in scene.battle.side_of(Combatant.ALLY):
+					var model := scene.stage.figure(ally.uid) as CharacterModel
+					if model != null: assert_false(model.player.assigned_animation.ends_with("/"+CombatClips.clip_of("victoire")))
+		scene.free()
+	entry.clear()
+	entry.merge(original,true)
+	assert_eq(outputs.size(),2)
+	if outputs.size()==2:
+		for field: String in ["experience","progression","sac_utilise"]:
+			assert_eq(outputs[0].result[field],outputs[1].result[field],field+": gains identiques avec ou sans célébration")
+		assert_eq(outputs[0].party,outputs[1].party,"aucun coût caché à la reprise directe du récit")

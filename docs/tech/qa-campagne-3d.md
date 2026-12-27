@@ -1808,3 +1808,8 @@ Raccord lumineux : **21 tests / 417 assertions dans trois scripts** réussis en 
 
 
 Continuité lumineuse finale **a04564ab** : sources extraites directement de l’archive Git, hors chantier du Soin en cours. Même sauvegarde exacte du siège, **1 340,067 s jouées / 70,75 s réelles**, fin Prix fort et enveloppe valide ; le drapeau d’éclairage est bien **`siege` pendant le dernier souffle**, confirmé par le conducteur. **794 images / 33,083 s à 24 fps**, sans audio ; sortie du combat, paroles, contact, retrait et aube relus. [Paroles dans le parcours](../qa/captures/campagne-2026-12-24/essomba-lumiere-paroles-parcours.jpg), [contact dans le parcours](../qa/captures/campagne-2026-12-24/essomba-lumiere-contact-parcours.jpg). Le défaut de porte a donc été reproduit puis corrigé dans la vraie continuité. Le reste du palais est parcouru, sans nouvelle revue visuelle intégrale. Reste : matière de peau et intensité dramatique des témoins, pas de 18/20 validé.
+
+
+### Première meute — pas de triomphe avant la morsure
+
+`ch3_meute_1` rejoint les sorties écrites : pas de plan/pose de victoire ni de bilan interactif avant le dernier chien. La fin de combat coupe son mix sans lancer de fanfare quand le récit doit reprendre immédiatement ; les autres issues gardent leur annonce. Aucun nouveau son créé et aucune qualité sonore jugée à l’oreille. Test comparatif avec la présentation ordinaire : expérience, progression, sac et état d’équipe identiques. Les vraies défaites restent présentées. **Cinq tests de conclusion** passent dans la sélection de **114 tests / 5 599 assertions (16 scripts)**, headless/Dummy. Preuve visuelle du raccord dans le parcours continu du chapitre 3 encore à confirmer.

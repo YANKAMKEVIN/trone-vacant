@@ -251,10 +251,11 @@ func _mix_effect(bus: int) -> int:
 	return -1
 
 
-## Fin du combat : la musique s'efface et le jingle de [param outcome] la remplace.
-func on_battle_end(outcome: String) -> void:
+## Fin du combat : la musique s'efface ; sans annonce, le récit reprend sans fanfare.
+func on_battle_end(outcome: String, announce: bool = true) -> void:
 	stop_music()
 	set_battle_mix(false)
+	if not announce: return
 	var id := catalog.battle_ending(outcome)
 	var entry := catalog.music(id)
 	var stream := _stream(String(entry.get("fichier", "")), false)

@@ -14,6 +14,10 @@ Crâne relevé hors du tapis, bras couchés sobres, Kamé rapproché et toujours
 
 Feux moins saturés et moins spéculaires, remplissage plus neutre après comparaison native V9/V10/V11. Nuit du prologue et deuil préservés, aucune géométrie déplacée. **107 tests / 5 492 assertions (15 scripts)** réussis ; prologue 3D et Prix fort 3D/2D passent. Peaux et jeu des témoins encore perfectibles. La continuité de la scène est validée sur `c9ddbad5` ; la reprise `7c5924b6` a révélé que les portes effaçaient cette variante. Raccord corrigé sur les deux vraies entrées ; continuité **a04564ab** réussie, `siege` confirmé pendant le dernier souffle, enveloppe valide et raccord natif relu (**794 images / 33,083 s**). Prochain chantier : premier Soin, maintien du contact sous le texte et appuis de Ndèye.
 
+## Première meute — continuité dramatique
+
+Célébration et bilan interactif retirés avant le dernier chien ; pas de fanfare sur les conclusions écrites. Récompenses, expérience, sac et équipe comparés à la présentation ordinaire : identiques. Cinq tests de conclusion verts dans la sélection de **114 tests / 5 599 assertions**. Son testé uniquement en Dummy, sans écoute. Le premier Soin est en cours de finition ; preuve continue depuis le chapitre 2 encore à produire.
+
 ## Reprise après la pause — chapitres 2 et 3
 
 Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Dernière CI générale verte : **9fa96598**, **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`), antérieure aux derniers lots ; CI sur `d03b3479` vérifiée verte (contrôles, tests, bots et APK) ; les derniers lots sont poussés, leur CI reste à confirmer. Orphelins et avertissements de fermeture restent suivis.

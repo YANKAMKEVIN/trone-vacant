@@ -163,9 +163,9 @@ func _run() -> void:
 		await _wait(0.15)
 	hud.hide_actions()
 	hud.refresh()
-	Audio.on_battle_end(battle.outcome)
-	BattleOutcomeShot.play(self, battle.outcome)
 	var quiet := BattleOutcomeShot.quiet(battle, battle.outcome)
+	Audio.on_battle_end(battle.outcome, not quiet)
+	BattleOutcomeShot.play(self, battle.outcome)
 	if not quiet:
 		match battle.outcome:
 			"victoire":
