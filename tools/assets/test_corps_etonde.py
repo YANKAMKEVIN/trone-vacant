@@ -1,4 +1,4 @@
-"""Corps de Mère Étondè (corps_etonde.py) : étoffe à elle, aucun or, colliers posés sur le corps."""
+"""Corps de Mère Étondè et de Mère Aya (corps_etonde.py) : étoffe à elle, aucun or, colliers posés sur le corps."""
 from __future__ import annotations
 
 import json
@@ -75,6 +75,47 @@ class EtondeTest(unittest.TestCase):
         out = ce.pan(tete, -0.5, 0.25)
         self.assertTrue(np.allclose(out["uv"][out["tri"][1], 1], 0.45))
         self.assertTrue(np.allclose(out["uv"][out["tri"][0], 1], 0.7))
+
+    def test_no_scarf_line_across_the_face(self) -> None:
+        """Bug : un filet d'étoffe d'un texel traversait le nez, entre le tracé du visage et le cou."""
+        for nom in ("etonde", "mere_aya"):
+            v = ce.reglages(nom)["visage"]
+            face, _ = ce.tete(np.full((1024, 2048, 3), 0.3), v)
+            bande = face[650:720, 1000:1060] @ ce.LUMA
+            self.assertLess(np.ptp(np.median(bande, 1)), 0.02, nom)
+
+
+class AyaTest(unittest.TestCase):
+    """Défaut : avant-bras doré ou noir sous un visage brun, foulard taché de brun, nuque blanche."""
+
+    def setUp(self) -> None:
+        self.dossier = ROOT / "assets/personnages/mere_aya"
+        self.gltf, self.blob = read_glb(str(self.dossier / "mere_aya.glb"))
+
+    def lu(self, corps: dict, choix: np.ndarray, image: np.ndarray) -> np.ndarray:
+        h, w = image.shape[:2]
+        uv = corps["uv"][choix] % 1
+        return image[np.minimum((uv[:, 1] * h).astype(int), h - 1), np.minimum((uv[:, 0] * w).astype(int), w - 1)]
+
+    def test_arms_match_the_face(self) -> None:
+        corps = ce.lire(self.gltf, self.blob, self.gltf["nodes"][hd.body_index(self.gltf)])
+        image = np.asarray(Image.open(self.dossier / "mere_aya_0.jpg").convert("RGB"), float) / 255
+        masque = np.asarray(Image.open(self.dossier / "mere_aya_peau.png").convert("RGB"), float)[..., 0] / 255
+        x, haut = np.abs(corps["pos"][:, 0]), corps["pos"][:, 1] > 1
+        face = np.asarray(Image.open(self.dossier / "mere_aya_visage.jpg").convert("RGB"), float) / 255
+        ton = np.median(face[560:640, 860:960].reshape(-1, 3), 0)
+        peau = json.loads((ROOT / "data/personnages/peau.json").read_text(encoding="utf-8"))["personnages"]
+        mesure = ce.hex_rgb(peau["mere_aya"]["mesuree"])
+        self.assertLess(np.abs(ton - mesure).max(), 0.05)
+        for zone in (haut & (x > 0.25) & (x < 0.45), haut & (x > 0.68)):
+            self.assertGreater((self.lu(corps, zone, masque) > 0.5).mean(), 0.95)
+            # L'outil garde un modelé de ±16 % sur la peau (`tenue`) : 0,07 au plus sur le rouge.
+            self.assertLess(np.abs(np.median(self.lu(corps, zone, image), 0) - mesure).max(), 0.07)
+
+    def test_scarf_is_cloth_and_nape_is_skin(self) -> None:
+        masque = np.asarray(Image.open(self.dossier / "mere_aya_visage_peau.png").convert("RGB"), float)[..., 0] / 255
+        self.assertLess(masque[:150].max(), 0.05)
+        self.assertGreater(masque[360:].min(), 0.9)
 
 
 if __name__ == "__main__":

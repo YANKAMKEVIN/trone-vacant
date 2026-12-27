@@ -1,0 +1,41 @@
+{
+ "_doc": "Corps de Mère Aya (tools/assets/corps_etonde.py mere_aya, docs/tech/visage.md), d'après sa figure 2D : robe et foulard ivoire, galons indigo, perles bleues et rousses. Seules les valeurs qui diffèrent de corps_etonde.json sont écrites. Valeurs [D] du 27 décembre.",
+ "base": "etonde",
+ "tenue": {
+  "etoffe": "d9d0c0",
+  "motif": "3a4590",
+  "ceinture": "34407f",
+  "ourlet_teinte": "34407f",
+  "corail": "3a4590",
+  "cauri": "d9d0c0",
+  "plis_bornes": [0.9, 1.05],
+  "encolure": {"ourlet_m": 0.011},
+  "lignes": [
+   [0.285, 0.0, 1, 0.006],
+   [0.33, 0.035, 22, 0.007],
+   [0.38, 0.0, 1, 0.006]
+  ]
+ },
+ "visage": {
+  "etoffe": "d9d0c0",
+  "motif": "d9d0c0",
+  "plis_bornes": [0.86, 1.08],
+  "bandes": [],
+  "lisses": [
+   [1018, 732, 24, 22], [918, 462, 9, 12], [973, 556, 16, 22], [995, 812, 16, 12], [1072, 812, 16, 12],
+   [1206, 535, 22, 8], [1245, 395, 14, 22], [908, 406, 32, 20], [1186, 726, 16, 20], [1150, 814, 12, 18]
+  ]
+ },
+ "colliers": {
+  "rangs": [
+   {
+    "y": 1.425,
+    "tombe_m": 0.11,
+    "large_m": 0.078,
+    "nuque_z": -0.1,
+    "perle_m": 0.0065,
+    "cauri_tous": 6
+   }
+  ]
+ }
+}

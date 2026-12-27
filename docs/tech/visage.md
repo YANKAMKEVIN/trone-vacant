@@ -140,6 +140,9 @@ Elle a son fichier, `assets/personnages/etonde/etonde.glb`, tiré de celui d'Aho
 place en 3D, donc l'étoffe bleue, les vagues blanches, la ceinture et les bracelets se posent en mètres ;
 le masque de peau couvre bras, cou et pieds ; le visage est retouché (`retouche_visage.py`), le foulard
 repeint, deux colliers de corail et de cauris sont modelés sur le corps. Le visage reste celui d'Ahou.
+**Mère Aya** sort du même outil (`corps_etonde.py mere_aya`, réglages [D] `corps_mere_aya.json`, posés sur
+ceux d'Étondè par `base`) : robe et foulard ivoire, galons indigo, un rang de perles, comme sa figure 2D.
+Sur la tenue d'avant, bras et cou passaient pour de l'étoffe dorée et le masque du visage débordait sur le foulard.
 Contrôle : `tools/assets/test_corps_etonde.py`.
 
 **Doyen Tchakounté** (`tools/assets/greffe_tete.py`, réglages [D] `data/personnages/greffes_tete.json`) : sa
