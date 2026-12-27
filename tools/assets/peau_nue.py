@@ -79,7 +79,7 @@ def main(noms: list[str]) -> int:
         plus = Image.fromarray((nue(corps, rgb, masque=True) * 255).astype(np.uint8)).resize(ancien.size, Image.BOX)
         m = np.asarray(ancien).copy()
         avant = (m[..., 0] > 128).mean()
-        m[..., 0] = np.maximum(m[..., 0], np.where(m[..., 1] > 128, 0, np.asarray(plus)))
+        m[..., 0] = np.maximum(m[..., 0], np.where(m[..., 1] > 127, 0, np.asarray(plus)))
         Image.fromarray(m).save(dossier / f"{corps}_peau.png", optimize=True)
         print(corps, f"peau {avant:.1%} -> {(m[..., 0] > 128).mean():.1%}")
     return 0

@@ -206,13 +206,20 @@ def traiter(nom: str, r: dict) -> tuple[np.ndarray, np.ndarray]:
     return tuple(dilate((c * plein)[..., None].astype(float), plein, 10)[..., 0] for c in (chair_, poils))
 
 
+def separer(peau: np.ndarray, cheveux: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Peau ou cheveu, jamais les deux : à la lisière, réduire l'image mêlait les canaux. Le plus fort l'emporte."""
+    fort = peau >= cheveux
+    return np.where(fort, peau, np.minimum(peau, 255 - cheveux)), np.where(fort, np.minimum(cheveux, 255 - peau), cheveux)
+
+
 def main() -> int:
     r = reglages()
     masques = {nom: traiter(nom, r) for nom in FICHIERS}
     taille = (1024, 1024)
-    canaux = [Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8)).resize(taille, Image.BOX)
+    canaux = [np.asarray(Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8)).resize(taille, Image.BOX))
               for c in masques["ndeye_haut"]]
-    Image.merge("RGB", [*canaux, Image.new("L", taille)]).save(DOSSIER / "ndeye_peau.png", optimize=True)
+    peau, cheveux = separer(*canaux)
+    Image.fromarray(np.stack([peau, cheveux, peau * 0], -1)).save(DOSSIER / "ndeye_peau.png", optimize=True)
     print(json.dumps({"peau": round(float(masques["ndeye_haut"][0].mean()), 3)}))
     return 0
 
