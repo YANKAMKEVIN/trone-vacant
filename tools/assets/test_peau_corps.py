@@ -33,7 +33,7 @@ def essomba() -> dict:
     noeud = gltf["nodes"][hd.body_index(gltf)]
     corps = ce.lire(gltf, blob, noeud)
     image = ce.image_de(gltf, blob, gltf["meshes"][noeud["mesh"]]["primitives"][0])[1][::2, ::2]
-    pos, plein = pc.places(corps, image.shape[0])
+    pos, plein = pc.places(corps, *image.shape[:2])
     return {"gltf": gltf, "blob": blob, "corps": corps, "image": image, "pos": pos, "plein": plein,
             "peau": pc.lire_masque(dossier / "essomba_peau.png", image.shape[:2])[..., 0], "dossier": dossier}
 
@@ -51,6 +51,23 @@ def test_bras_au_ton_du_visage(essomba: dict) -> None:
             assert ici.sum() > 300
             clarte = np.median(lineaire(essomba["image"][ici]) @ LUMA)
             assert 0.85 < clarte / visage < 1.15, (cote, bas)
+
+
+def test_visage_sans_masque_pale(essomba: dict) -> None:
+    """Front et joues, peints éclairés, restaient deux fois plus clairs que les bras : ivoire au sol."""
+    gltf, blob = essomba["gltf"], essomba["blob"]
+    noeud = gltf["nodes"][hd.find(gltf, "Visage")]
+    image = ce.image_de(gltf, blob, gltf["meshes"][noeud["mesh"]]["primitives"][0])[1]
+    pos, plein = pc.places(ce.lire(gltf, blob, noeud), *image.shape[:2])
+    peau = pc.lire_masque(essomba["dossier"] / "essomba_visage_peau.png", image.shape[:2])[..., 0]
+    ton = lineaire(pc.ton_vise(REGLAGES["essomba"], gltf, blob, essomba["dossier"], "essomba")) @ LUMA
+    for bas, haut, devant in ((1.75, 1.8, True), (1.66, 1.71, True), (1.72, 1.8, False)):
+        ici = plein & (pos[..., 1] > bas) & (pos[..., 1] < haut) & ((pos[..., 2] > 0.06) == devant) & (peau > 0.8)
+        assert ici.sum() > 2000
+        assert 0.75 < np.median(lineaire(image[ici]) @ LUMA) / ton < 1.25, (bas, devant)
+    assert (image.max(-1) < 0.02).mean() < 0.118, "vides noirs ajoutés (11,4 % d'origine) : éclats à l'arrière du crâne"
+    crane = plein & (pos[..., 1] > 1.76)
+    assert (peau[crane] < 0.5).mean() < 0.01, "fentes du masque sur le crâne"
 
 
 def test_bracelets_hors_du_masque(essomba: dict) -> None:

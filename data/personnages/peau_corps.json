@@ -1,15 +1,26 @@
 {
- "_doc": "Peau du corps ramenée au ton du visage (tools/assets/peau_corps.py, docs/tech/peaux.md). ton : couleur visée, ou « visage » (milieu de la peau du visage HD). bracelet_m : [début, fin] le long de l'avant-bras, 0 au poignet, négatif vers le coude : jamais de la peau. bras_x : en deçà de cette distance à l'axe (m), tout est tenue. rayon_px : taille de la clarté d'ensemble effacée ; force : part effacée (1 = toute) ; detail : [min, max] du grain gardé. Valeurs [D] du 27 décembre.",
+ "_doc": "Peau du corps ramenée au ton du visage (tools/assets/peau_corps.py, docs/tech/peaux.md). ton : couleur visée, ou « visage » (milieu de la peau du visage HD). bracelet_m : [début, fin] le long de l'avant-bras, 0 au poignet, négatif vers le coude : jamais de la peau. bras_x : en deçà de cette distance à l'axe (m), tout est tenue. rayon_px : taille de la clarté d'ensemble effacée ; force : part effacée (1 = toute) ; detail : [min, max] du grain gardé ; pieces : corps et pièces HD, chacune avec son masque ; col : couleurs du col à sortir du masque sous sous_y (m). Valeurs [D] du 27 décembre.",
  "corps": {
   "essomba": {
    "ton": "visage",
-   "bras_x": 0.2,
-   "bracelet_m": [-0.297, -0.113],
-   "bord_px": 7,
-   "rayon_px": 56,
-   "force": 0.85,
    "detail": [0.55, 1.5],
-   "pieces": {"corps": "essomba_peau"}
+   "pieces": {
+    "corps": {
+     "masque": "essomba_peau",
+     "bras_x": 0.2,
+     "bracelet_m": [-0.297, -0.113],
+     "bord_px": 10,
+     "rayon_px": 56,
+     "force": 0.85
+    },
+    "Visage": {
+     "masque": "essomba_visage_peau",
+     "bord_px": 16,
+     "rayon_px": 60,
+     "force": 0.8,
+     "col": {"sous_y": 1.625, "vert": [0.42, 0.69], "bleu": 0.36, "noir": 0.13}
+    }
+   }
   }
  }
 }

@@ -5,6 +5,7 @@ Le visage HD et le corps viennent de deux peintures : les bras d'Essomba étaien
 que son visage, et ses bracelets de laiton comptaient comme de la peau. Pour chaque personnage :
 1. masque : les fentes au bord des îles de la carte UV sont bouchées, les bracelets et la tenue en sortent ;
 2. teinte : la clarté d'ensemble de la peau est ramenée au ton du visage, le grain et les ombres fines restent.
+Le visage y passe aussi : front et joues, peints éclairés de face, étaient bien plus clairs que son propre ton.
 
 Usage : python3 tools/assets/peau_corps.py <id>   (réglages : data/personnages/peau_corps.json)"""
 from __future__ import annotations
@@ -44,9 +45,9 @@ def le_long(pos: np.ndarray, os_: dict[str, np.ndarray], cote: str) -> np.ndarra
     return (pos - os_[cote + "Hand"]) @ (axe / np.linalg.norm(axe))
 
 
-def places(corps: dict, cote: int) -> tuple[np.ndarray, np.ndarray]:
-    """(place 3D de chaque texel, texels occupés) de la carte UV de [corps], en [cote] pixels."""
-    ids, bary, _ = rasterize((corps["uv"] * cote)[corps["tri"]], None, cote, cote)
+def places(corps: dict, haut: int, large: int) -> tuple[np.ndarray, np.ndarray]:
+    """(place 3D de chaque texel, texels occupés) de la carte UV de [corps], en pixels."""
+    ids, bary, _ = rasterize((corps["uv"] * [large, haut])[corps["tri"]], None, large, haut)
     return interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary), ids >= 0
 
 
@@ -63,6 +64,24 @@ def boucher(masque: np.ndarray, plein: np.ndarray, bord: int) -> np.ndarray:
     dedans = plein & (flou(plein.astype(float), bord) > 0.98)
     sur = dilate(np.where(dedans, masque, 0)[..., None], dedans, bord * 3)[..., 0]
     return np.where(dedans, masque, np.maximum(sur, masque))
+
+
+def recoudre(image: np.ndarray, peau: np.ndarray) -> np.ndarray:
+    """Fentes entre deux îles qui se touchent : un texel couleur de peau, entouré de peau, en est."""
+    rouge = np.maximum(image[..., 0], 1e-3)
+    clair = image @ LUMA
+    autour = flou(peau, 6)
+    ton = flou(clair * peau, 6) / np.maximum(autour, 1e-3)
+    pareil = (np.abs(image[..., 1] / rouge - 0.58) < 0.09) & (clair > 0.75 * ton) & (clair < 1.35 * ton)
+    return np.where(pareil & (autour > 0.5), 1.0, peau)
+
+
+def etoffe_du_col(image: np.ndarray, pos: np.ndarray, r: dict) -> np.ndarray:
+    """Galon doré, drap rouge et cuir noir du col, sous [sous_y] : jamais de la peau."""
+    rouge = np.maximum(image[..., 0], 1e-3)
+    vert, bleu = image[..., 1] / rouge, image[..., 2] / rouge
+    tissu = (vert < r["vert"][0]) | (vert > r["vert"][1]) | (bleu < r["bleu"]) | (image @ LUMA < r["noir"])
+    return (flou(tissu.astype(float), 2) > 0.5) & (pos[..., 1] < r["sous_y"])
 
 
 def unir(image: np.ndarray, masque: np.ndarray, ton: np.ndarray, r: dict) -> np.ndarray:
@@ -99,21 +118,27 @@ def traiter(nom: str) -> dict:
     os_ = articulations(gltf, blob)
     ton = ton_vise(r, gltf, blob, dossier, nom)
     sortie = bytearray(blob)
-    for piece, fichier in r["pieces"].items():
+    for piece, propres in r["pieces"].items():
+        q = r | propres
         noeud = gltf["nodes"][hd.body_index(gltf) if piece == "corps" else hd.find(gltf, piece)]
         prim = gltf["meshes"][noeud["mesh"]]["primitives"][0]
         index, image = ce.image_de(gltf, blob, prim)
-        masque = lire_masque(dossier / f"{fichier}.png", image.shape[:2])
-        pos, plein = places(ce.lire(gltf, blob, noeud), image.shape[0]) if image.shape[0] == image.shape[1] \
-            else (None, np.ones(image.shape[:2], bool))
-        peau = masque[..., 0]
-        if piece == "corps":
-            peau = boucher(peau, plein, r["bord_px"])
-            peau = np.where(au_bracelet(pos, os_, r["bracelet_m"]) | (np.abs(pos[..., 0]) < r["bras_x"]), 0, peau)
-        neuve = unir(image, peau, ton, r)
-        ce.remplacer(gltf, sortie, index, dilate(np.where(plein[..., None], neuve, 0), plein, 10),
+        masque = lire_masque(dossier / f"{q['masque']}.png", image.shape[:2])
+        pos, plein = places(ce.lire(gltf, blob, noeud), *image.shape[:2])
+        peau = boucher(masque[..., 0], plein, q["bord_px"])
+        peau = recoudre(image, peau)
+        if "col" in q:
+            peau = np.where(etoffe_du_col(image, pos, q["col"]), 0, peau)
+        else:
+            tenue = au_bracelet(pos, os_, q["bracelet_m"]) | (np.abs(pos[..., 0]) < q["bras_x"])
+            peau = np.where(tenue, 0, peau)
+        neuve = unir(image, peau, ton, q)
+        # Hors des îles, l'image d'origine reste : un sommet au ras de la carte y lit encore une couleur.
+        peinte = dilate(np.where(plein[..., None], neuve, 0), plein, 10)
+        peinte = np.where(peinte.max(-1, keepdims=True) > 0, peinte, image)
+        ce.remplacer(gltf, sortie, index, peinte,
                      gltf["images"][index].get("name", "0"), 92)
-        ecrire_masque(dossier / f"{fichier}.png", dilate(peau[..., None], plein, 10)[..., 0], masque[..., 1])
+        ecrire_masque(dossier / f"{q['masque']}.png", dilate(peau[..., None], plein, 10)[..., 0], masque[..., 1])
     gltf, propre = hd.compact(gltf, bytes(sortie))
     write_glb(str(chemin), gltf, propre)
     return {"ton": "".join(f"{int(round(v * 255)):02x}" for v in ton)}

@@ -69,10 +69,10 @@ visage de Kamé l'est en partie ; le lot B3 (héros refaits de près) refera leu
 `tools/assets/peau_corps.py <id>` (réglages : `data/personnages/peau_corps.json`) reprend un corps dont la
 peau ne va pas avec le visage : fentes du masque bouchées le long des coutures UV, bracelets et tenue sortis
 du masque, clarté d'ensemble ramenée au ton du visage (le grain reste). À lancer une fois sur un GLB neuf.
-Essomba : bras jusqu'à 1,5 fois plus clairs que le visage et bracelets de laiton pris pour de la peau. Garde :
-`tools/assets/test_peau_corps.py`. **Au sol dans la salle du trône**, une peau paraît pâle parce que tout
-le reste est rouge : au pixel, le visage d'Essomba mort est brun (154, 61, 33) sur un sol (138, 29, 12). Toutes
-lampes éteintes, il reste pareil : c'est l'ambiante grise du lieu (`ambient` de `salle_du_trone.json`), pas le matériau.
+Essomba : bras jusqu'à 1,5 fois plus clairs que le visage, bracelets de laiton pris pour de la peau, front et
+joues du visage HD peints éclairés de face (1,5 fois son propre ton), col et coutures mal masqués. Mort dans la salle
+du trône, son visage paraissait ivoire : de (202, 91, 50) à l'écran, il passe à (158, 60, 31), comme ses bras. Le sol
+très rouge (139, 31, 10) pâlit encore un peu toute peau par contraste. Garde : `tools/assets/test_peau_corps.py`.
 
 ## La planche de contrôle
 
