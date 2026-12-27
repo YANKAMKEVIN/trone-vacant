@@ -2,6 +2,9 @@ class_name ArmamentGeometry
 extends RefCounted
 ## Maillages finis par matière : tubes effilés, lames à arête et courbes sans texture externe.
 
+const EDGE := Color(1, 1, 1)
+const RIDGE := Color(0.42, 0.44, 0.48)
+
 var _surfaces: Dictionary = {}
 
 
@@ -42,8 +45,11 @@ func blade(length: float, width: float, bend: float, at: float = 0.16,
 	for i in rings.size() - 1:
 		for j in 4:
 			var n := (j + 1) % 4
-			_face(material, rings[i][j], rings[i][n], rings[i + 1][n])
-			_face(material, rings[i][j], rings[i + 1][n], rings[i + 1][j])
+			# Fil clair, dos sombre : la lame garde un modelé même sous une lumière égale [D].
+			var a := EDGE if j % 2 == 0 else RIDGE
+			var b := RIDGE if j % 2 == 0 else EDGE
+			_face(material, rings[i][j], rings[i][n], rings[i + 1][n], [a, b, b])
+			_face(material, rings[i][j], rings[i + 1][n], rings[i + 1][j], [a, b, a])
 
 
 func band(y: float, radius: float, height: float = 0.022) -> void:
@@ -73,16 +79,19 @@ func finish(materials: Dictionary) -> ArrayMesh:
 	return mesh
 
 
-func _face(material: String, a: Vector3, b: Vector3, c: Vector3) -> void:
+func _face(material: String, a: Vector3, b: Vector3, c: Vector3,
+		tones: Array[Color] = [EDGE, EDGE, EDGE]) -> void:
 	if not _surfaces.has(material):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_surfaces[material] = st
 	var tool: SurfaceTool = _surfaces[material]
 	var normal := (b - a).cross(c - a).normalized()
-	for vertex in [a, b, c]:
+	var corners: Array[Vector3] = [a, b, c]
+	for i in 3:
 		tool.set_normal(normal)
-		tool.add_vertex(vertex)
+		tool.set_color(tones[i])
+		tool.add_vertex(corners[i])
 
 
 func shield(length: float) -> void:

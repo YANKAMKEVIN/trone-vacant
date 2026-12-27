@@ -283,7 +283,7 @@
       "masque": "res://assets/personnages/essomba/essomba_peau.png",
       "mesuree": "6a3c2c",
       "correction": 0.6,
-      "cible": "cannelle",
+      "cible": "ebene",
       "masque_visage": "res://assets/personnages/essomba/essomba_visage_peau.png",
       "masque_buste": "res://assets/personnages/essomba/essomba_buste_peau.png"
     },

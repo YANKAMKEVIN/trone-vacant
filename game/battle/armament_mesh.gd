@@ -92,6 +92,7 @@ static func mesh_for(id: String) -> ArrayMesh:
 		mat.metallic = float(raw[1])
 		mat.roughness = float(raw[2])
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.vertex_color_use_as_albedo = true
 		if key in ["joyau", "braise"]:
 			mat.emission_enabled = true
 			mat.emission = mat.albedo_color

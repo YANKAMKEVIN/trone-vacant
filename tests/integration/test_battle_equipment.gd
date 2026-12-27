@@ -34,3 +34,23 @@ func test_every_weapon_is_a_bounded_mesh_and_follows_the_real_hand() -> void:
 	assert_null(BattleEquipment.skeleton_of(animal))
 	await wait_process_frames(2)
 
+
+
+func test_blades_keep_a_ridge_under_even_light() -> void:
+	# Bug : l'acier presque miroir renvoyait la salle du trône, la lame d'Essomba sortait en aplat rose.
+	assert_lt(float(ArmamentMesh.data().palette.acier[1]), 0.5, "acier : la réflexion ne couvre pas la lame")
+	var mesh := ArmamentMesh.mesh_for("sabre")
+	for i in mesh.get_surface_count():
+		var material := mesh.surface_get_material(i) as StandardMaterial3D
+		if not is_equal_approx(material.metallic, float(ArmamentMesh.data().palette.acier[1])):
+			continue
+		assert_true(material.vertex_color_use_as_albedo)
+		var tones: PackedColorArray = mesh.surface_get_arrays(i)[Mesh.ARRAY_COLOR]
+		var dark := 1.0
+		var light := 0.0
+		for tone in tones:
+			dark = minf(dark, tone.g)
+			light = maxf(light, tone.g)
+		assert_gt(light - dark, 0.4, "fil clair, dos sombre")
+		return
+	fail_test("sabre sans acier")
