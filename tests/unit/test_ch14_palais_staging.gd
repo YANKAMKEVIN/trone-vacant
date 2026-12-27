@@ -127,3 +127,14 @@ func test_the_fallen_queen_is_not_grounded_by_her_feet_and_wears_her_face() -> v
 	for id: String in ["antichambre_entree", "antichambre_ngono", "antichambre_fils"]:
 		assert_eq(str(takes[id].objets.sabre_ceinture[0].os), "Hips", id + " : le sabre est à la ceinture avant d'être tiré")
 
+
+
+func test_the_real_palace_entries_request_the_siege_light() -> void:
+	for id: String in ["ch14_palais_03_porte","ch14_palais_vers_salle"]:
+		var scene := StoryCatalog.shared().scene(id)
+		var entries := 0
+		for step: Dictionary in scene.steps:
+			if step.get("lieu","") != "salle_du_trone": continue
+			entries += 1
+			assert_eq(str(step.get("eclairage","")),"siege","le parcours réel doit prendre la variante, pas seulement le banc")
+		assert_eq(entries,1,id+": une entrée dans la salle")

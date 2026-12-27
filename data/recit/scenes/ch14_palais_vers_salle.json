@@ -6,7 +6,7 @@
   "etapes": [
     {
       "lieu": "salle_du_trone",
-      "eclairage": "",
+      "eclairage": "siege",
       "position": [
         0.0,
         10.0

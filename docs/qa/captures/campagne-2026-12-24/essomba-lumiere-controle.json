@@ -38,5 +38,11 @@
     "Textures de peau toujours inégales.",
     "Aucune conclusion sur la fluidité réelle.",
     "La continuité c9ddbad5 précède cette variante lumineuse ; nouvelle continuité à confirmer."
-  ]
+  ],
+  "raccord_reel": {
+    "defaut": "les deux entrées du palais remettaient eclairage à vide",
+    "correction": "ch14_palais_03_porte et ch14_palais_vers_salle demandent siege",
+    "continuite_7c5924b6": "progression réussie mais variante absente ; preuve lumière rejetée",
+    "nouvelle_continuite": "à exécuter"
+  }
 }

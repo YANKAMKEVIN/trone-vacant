@@ -1800,3 +1800,8 @@ Comparaison native aux mêmes moments V9 → V10 → V11 : réduction des quatre
 Ce réglage conserve l’identité chaude du palais ; il ne corrige pas les textures de peau hétérogènes ni l’absence d’une animation faciale détaillée. Le bras d’Akissi reste plus clair que celui de Kamé ; le corps et le visage d’Essomba ne partagent pas encore une matière parfaitement cohérente. Aucune note de 18/20. Les tests de variante vérifient surtout l’isolation de l’éclairage et la géométrie, pas sa beauté ; celle-ci est jugée sur les captures natives avec le panneau réel.
 
 Validation lumière : **107 tests / 5 492 assertions, 15 scripts**, quatre avertissements GUT suivis. Prologue 3D **8,36 s**, Prix fort 3D **16,53 s**, 2D **6,36 s** réussis. Une première tentative de test de variante avait une indentation mixte et a été écartée, puis corrigée et la sélection complète relancée. Le garde-fou de profil a également refusé une commande chevauchant les tests : aucun fichier de configuration concurrent écrasé. [Contrôle lumière](../qa/captures/campagne-2026-12-24/essomba-lumiere-controle.json).
+
+
+Contrôle de continuité `7c5924b6` : le palais finit bien le Prix fort, mais **la variante de lumière ne s’appliquait pas dans le vrai parcours**. Les deux entrées vers la salle imposaient `eclairage: ""`. Le banc direct conservait `siege`, d’où un faux sentiment de validation. Ces entrées demandent maintenant `siege` ; test ajouté sur les scènes réellement traversées. La continuité `7c5924b6` confirme la progression, mais n’est pas retenue comme preuve de la nouvelle lumière. Nouveau parcours gelé requis après ce raccord.
+
+Raccord lumineux : **21 tests / 417 assertions dans trois scripts** réussis en headless/Dummy. Rétentions de ressources à la fermeture encore présentes.
