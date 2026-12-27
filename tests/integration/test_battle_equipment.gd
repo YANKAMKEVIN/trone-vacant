@@ -35,22 +35,29 @@ func test_every_weapon_is_a_bounded_mesh_and_follows_the_real_hand() -> void:
 	await wait_process_frames(2)
 
 
-
-func test_blades_keep_a_ridge_under_even_light() -> void:
-	# Bug : l'acier presque miroir renvoyait la salle du trône, la lame d'Essomba sortait en aplat rose.
-	assert_lt(float(ArmamentMesh.data().palette.acier[1]), 0.5, "acier : la réflexion ne couvre pas la lame")
+func test_the_sabre_blade_has_an_edge_and_no_facets() -> void:
+	# Bug : lame large en facettes blanc plâtre, garde en baguette ; l'acier presque miroir renvoyait la salle.
+	var steel: Array = ArmamentMesh.data().palette.acier_sabre
+	assert_lt(float(steel[1]), 0.5, "acier : la réflexion ne couvre pas la lame")
 	var mesh := ArmamentMesh.mesh_for("sabre")
+	var seen := false
 	for i in mesh.get_surface_count():
 		var material := mesh.surface_get_material(i) as StandardMaterial3D
-		if not is_equal_approx(material.metallic, float(ArmamentMesh.data().palette.acier[1])):
+		if material.albedo_color != Color(String(steel[0])):
 			continue
+		seen = true
 		assert_true(material.vertex_color_use_as_albedo)
-		var tones: PackedColorArray = mesh.surface_get_arrays(i)[Mesh.ARRAY_COLOR]
-		var dark := 1.0
-		var light := 0.0
-		for tone in tones:
-			dark = minf(dark, tone.g)
-			light = maxf(light, tone.g)
-		assert_gt(light - dark, 0.4, "fil clair, dos sombre")
-		return
-	fail_test("sabre sans acier")
+		var arrays := mesh.surface_get_arrays(i)
+		var tones: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		var greens := Array(tones).map(func(tone: Color) -> float: return tone.g)
+		assert_gt(float(greens.max()) - float(greens.min()), 0.4, "fil clair, plat sombre")
+		# Deux morceaux qui se suivent partagent leur normale au point commun : aucune arête en travers.
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var joints := 0
+		for k in range(0, normals.size() - 7, 6):
+			if points[k + 2].is_equal_approx(points[k + 7]):
+				joints += 1
+				assert_almost_eq(normals[k + 2].dot(normals[k + 7]), 1.0, 0.001, "lame lisse")
+		assert_gt(joints, 100, "les cinq bandes de la lame")
+	assert_true(seen, "le sabre a sa lame d'acier")

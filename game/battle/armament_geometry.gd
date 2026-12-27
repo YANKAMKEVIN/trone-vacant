@@ -2,8 +2,11 @@ class_name ArmamentGeometry
 extends RefCounted
 ## Maillages finis par matière : tubes effilés, lames à arête et courbes sans texture externe.
 
+## Tons du sabre, posés sur la couleur de l'acier : plat, naissance du biseau, fil, dos.
+const FLAT := Color(0.42, 0.44, 0.48)
+const BEVEL := Color(0.62, 0.64, 0.68)
 const EDGE := Color(1, 1, 1)
-const RIDGE := Color(0.42, 0.44, 0.48)
+const BACK := Color(0.3, 0.31, 0.34)
 
 var _surfaces: Dictionary = {}
 
@@ -45,11 +48,8 @@ func blade(length: float, width: float, bend: float, at: float = 0.16,
 	for i in rings.size() - 1:
 		for j in 4:
 			var n := (j + 1) % 4
-			# Fil clair, dos sombre : la lame garde un modelé même sous une lumière égale [D].
-			var a := EDGE if j % 2 == 0 else RIDGE
-			var b := RIDGE if j % 2 == 0 else EDGE
-			_face(material, rings[i][j], rings[i][n], rings[i + 1][n], [a, b, b])
-			_face(material, rings[i][j], rings[i + 1][n], rings[i + 1][j], [a, b, a])
+			_face(material, rings[i][j], rings[i][n], rings[i + 1][n])
+			_face(material, rings[i][j], rings[i + 1][n], rings[i + 1][j])
 
 
 func band(y: float, radius: float, height: float = 0.022) -> void:
@@ -57,7 +57,7 @@ func band(y: float, radius: float, height: float = 0.022) -> void:
 		[radius, radius] as Array[float], "laiton", 12)
 
 
-func grip(y: float, length: float, radius: float) -> void:
+func grip(y: float, length: float, radius: float, wire: String = "laiton") -> void:
 	tube([Vector3(0, y, 0), Vector3(0, y + length, 0)] as Array[Vector3],
 		[radius, radius * 0.95] as Array[float], "cuir")
 	var points: Array[Vector3] = []
@@ -67,7 +67,44 @@ func grip(y: float, length: float, radius: float) -> void:
 		points.append(Vector3(cos(t * TAU * 7) * radius, y + t * length,
 			sin(t * TAU * 7) * radius))
 		radii.append(radius * 0.15)
-	tube(points, radii, "laiton", 4)
+	tube(points, radii, wire, 4)
+
+
+## Lame de sabre à un tranchant : dos, plat sombre et biseau clair, lisse d'un bout à l'autre [D].
+func sabre_blade(length: float, width: float, bend: float, at: float) -> void:
+	var rows: Array[PackedVector3Array] = []
+	for i in 29:
+		var t := float(i) / 28.0
+		var w := width * (lerpf(0.72, 1.0, t / 0.72) if t < 0.72
+			else sqrt(maxf(1.0 - pow((t - 0.72) / 0.28, 2.0), 0.0004)))
+		var c := Vector3(bend * t * t, at + length * t, 0)
+		var thick := width * 0.13 * (1.0 - 0.6 * t)
+		# Le tranchant suit le côté bombé de la courbe.
+		rows.append(PackedVector3Array([c + Vector3(width * 0.62, 0, thick * 0.7),
+			c + Vector3(width * 0.62 - w * 1.05, 0, thick), c + Vector3(width * 0.62 - w * 1.6, 0, 0),
+			c + Vector3(width * 0.62 - w * 1.05, 0, -thick), c + Vector3(width * 0.62, 0, -thick * 0.7)]))
+	var tones: Array[PackedColorArray] = [PackedColorArray([FLAT, BEVEL]), PackedColorArray([BEVEL, EDGE]),
+		PackedColorArray([EDGE, BEVEL]), PackedColorArray([BEVEL, FLAT]), PackedColorArray([BACK, BACK])]
+	for j in 5:
+		_strip("acier_sabre", rows, j, (j + 1) % 5, tones[j])
+
+
+## Une bande de la lame, normales lissées dans la longueur : aucune facette.
+func _strip(material: String, rows: Array[PackedVector3Array], a: int, b: int,
+		tint: PackedColorArray) -> void:
+	var normals: Array[Vector3] = []
+	for i in rows.size():
+		var along := rows[mini(i + 1, rows.size() - 1)][b] - rows[maxi(i - 1, 0)][b]
+		var across := rows[i][b] - rows[i][a]
+		var n := along.cross(across).normalized()
+		var out := (rows[i][a] + rows[i][b]) / 2.0 - (rows[i][0] + rows[i][2] + rows[i][4]) / 3.0
+		normals.append(-n if n.dot(out) < 0.0 else n)
+	var tool := _tool(material)
+	for i in rows.size() - 1:
+		for corner: Array in [[i, a, 0], [i, b, 1], [i + 1, b, 1], [i, a, 0], [i + 1, b, 1], [i + 1, a, 0]]:
+			tool.set_normal(normals[corner[0]])
+			tool.set_color(tint[corner[2]])
+			tool.add_vertex(rows[corner[0]][corner[1]])
 
 
 func finish(materials: Dictionary) -> ArrayMesh:
@@ -79,19 +116,20 @@ func finish(materials: Dictionary) -> ArrayMesh:
 	return mesh
 
 
-func _face(material: String, a: Vector3, b: Vector3, c: Vector3,
-		tones: Array[Color] = [EDGE, EDGE, EDGE]) -> void:
+func _tool(material: String) -> SurfaceTool:
 	if not _surfaces.has(material):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_surfaces[material] = st
-	var tool: SurfaceTool = _surfaces[material]
+	return _surfaces[material]
+
+
+func _face(material: String, a: Vector3, b: Vector3, c: Vector3) -> void:
+	var tool := _tool(material)
 	var normal := (b - a).cross(c - a).normalized()
-	var corners: Array[Vector3] = [a, b, c]
-	for i in 3:
+	for vertex in [a, b, c]:
 		tool.set_normal(normal)
-		tool.set_color(tones[i])
-		tool.add_vertex(corners[i])
+		tool.add_vertex(vertex)
 
 
 func shield(length: float) -> void:

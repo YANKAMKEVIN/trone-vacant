@@ -31,6 +31,17 @@ static func mesh_for(id: String) -> ArrayMesh:
 				Vector3(0.1, 0.12, 0)] as Array[Vector3],
 				[0.012, 0.018, 0.012] as Array[float], "laiton")
 			g.band(-0.07, radius * 1.4)
+		"sabre":
+			g.sabre_blade(float(spec.lame), float(spec.largeur), float(spec.courbe), 0.135)
+			g.grip(-0.06, 0.18, radius, "bronze")
+			# Garde en S, bouts renflés, et pommeau rond.
+			g.tube([Vector3(-0.075, 0.098, 0), Vector3(-0.07, 0.106, 0), Vector3(-0.045, 0.122, 0),
+				Vector3(0, 0.13, 0), Vector3(0.045, 0.138, 0), Vector3(0.07, 0.154, 0),
+				Vector3(0.075, 0.162, 0)] as Array[Vector3],
+				[0.004, 0.011, 0.007, 0.015, 0.007, 0.011, 0.004] as Array[float], "bronze", 14)
+			g.tube([Vector3(0, -0.092, 0), Vector3(0, -0.084, 0), Vector3(0, -0.072, 0),
+				Vector3(0, -0.058, 0)] as Array[Vector3],
+				[0.006, radius * 1.25, radius * 1.4, radius] as Array[float], "bronze", 14)
 		"arc", "arbalete":
 			_bow(g, length, radius, kind == "arbalete")
 		"fronde":
@@ -92,7 +103,7 @@ static func mesh_for(id: String) -> ArrayMesh:
 		mat.metallic = float(raw[1])
 		mat.roughness = float(raw[2])
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mat.vertex_color_use_as_albedo = true
+		mat.vertex_color_use_as_albedo = key == "acier_sabre"
 		if key in ["joyau", "braise"]:
 			mat.emission_enabled = true
 			mat.emission = mat.albedo_color
