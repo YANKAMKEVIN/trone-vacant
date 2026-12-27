@@ -149,3 +149,18 @@ func test_reduced_motion_reaches_the_same_palm_and_keeps_the_story_responsible()
 	assert_lt(float(take.hero.pose.last_contact_error.get("Right", INF)), .04)
 	assert_false(place.state.flags.get("deblocage.feu", false))
 	place.free()
+
+
+## Une prise qui finit sous une réplique ne rend pas la caméra à l'exploration (serment du ch. 13).
+func test_a_take_ending_under_a_line_leaves_the_dialogue_camera() -> void:
+	var place := await _place()
+	ScenePerformance.play(place.story, "forge_main_au_feu")
+	var take := _take(place, "forge_main_au_feu")
+	assert_true(take.camera.current)
+	var line := Camera3D.new()
+	place.add_child(line)
+	line.make_current()
+	take.settle()
+	assert_true(line.current, "la caméra de la réplique reste à l'image")
+	assert_false(place.camera_rig.camera.current)
+

@@ -1710,3 +1710,15 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10-v2.jpg`. Cont
 | Awa parle, on voit Kamé | constat de banc : filmée quand elle est dans l'équipe (`--rejoint=awa`) | banc `mariam` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-troisieme-tour.jpg`. Limites : bras clairs d'Essomba (modèle), le modèle d'Essomba ne ferme pas la main (doigts presque sans poids), foyer du serment hors cadre, Ngono vue de dessus, Modou intact, herse, preuve en aplat blanc, ciseau, taille de Mariam ; vu au banc seulement.
+
+## Quatrième tour (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Serment : cadre sur le paysage pendant la réplique | cause moteur : fin de prise sous une réplique ; la caméra de la réplique est gardée | banc `serment`, images 172 à 186 |
+| Essomba mort, tête à l'envers | caméra haute côté pieds, tête à l'endroit | banc `duel` |
+| Ngono vue de dessus | caméra basse de trois quarts, le fils derrière | banc `anti` |
+| Signe flottant au-dessus de la pierre | abaissé et incliné sur la pierre | banc `tombeau` |
+| Kamé collé derrière Tidiane | décalé de 0,6 m | banc `jblesse` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-quatrieme-tour.jpg`. Limites : visage de Ngono caché par la coiffe, visage d'Essomba petit, peau claire d'Essomba (modèle), pas d'arme avant le duel, mains des jumeaux, Kamé encore proche de Tidiane. Restent à traiter : bloquants des chapitres 7, 8 et 10 de la relecture du 27/12.
