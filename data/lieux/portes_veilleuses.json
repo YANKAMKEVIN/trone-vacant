@@ -440,6 +440,19 @@
       "collider_scale": 0.8
     },
     {
+      "id": "pierre_sans_nom",
+      "model": "res://assets/decor/prologue/rocher_blender_1.glb",
+      "position": [
+        4.4,
+        0,
+        3.0
+      ],
+      "yaw_deg": 15,
+      "height": 0.5,
+      "collider": "box",
+      "collider_scale": 0.8
+    },
+    {
       "id": "rocher_blender_d2",
       "model": "res://assets/decor/prologue/rocher_blender_1.glb",
       "position": [
@@ -485,23 +498,7 @@
       "sway": 0.05
     }
   ],
-  "batisses": [
-    {
-      "id": "pierre_sans_nom",
-      "type": "rocher",
-      "position": [
-        4.4,
-        0,
-        3.0
-      ],
-      "yaw_deg": 15,
-      "taille": [
-        1.0,
-        0.45,
-        0.7
-      ]
-    }
-  ],
+  "batisses": [],
   "cascades": [
     {
       "id": "cascade_portail",

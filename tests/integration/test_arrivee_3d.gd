@@ -19,6 +19,9 @@ func test_camera_turns_away_from_a_wall_at_arrival() -> void:
 	await wait_physics_frames(2)
 	var turn := camera.open_turn()
 	assert_ne(turn, 0.0, "le mur dans le dos fait tourner la caméra")
+	camera.set_dialogue(true)
+	camera.set_dialogue(false)
+	assert_ne(camera.yaw, 0.0, "au retour d'une scène, la caméra quitte le mur")
 
 
 func test_dust_grains_are_round() -> void:

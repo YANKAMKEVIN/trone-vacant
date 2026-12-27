@@ -9,6 +9,8 @@ extends Node3D
 const PATH: String = "res://data/player/camera.json"
 ## À l'arrivée : recul voulu derrière le héros (m), sinon la caméra cherche un angle plus dégagé [D].
 const ROOM_BEHIND: float = 3.0
+## Demi-largeur balayée derrière le héros pour juger un angle dégagé (m).
+const SIDE_PROBE: float = 0.5
 const TURNS: Array[float] = [0.0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8, PI]
 
 var settings: Dictionary = DataFile.load_dict(PATH)
@@ -138,17 +140,23 @@ func _follow_sprint(delta: float) -> void:
 
 ## Écart d'angle qui laisse [constant ROOM_BEHIND] de recul derrière le héros : 0 si l'angle
 ## voulu convient ; sinon le premier angle dégagé, sinon le plus dégagé.
-func open_turn() -> float:
+func open_turn(reach: float = -1.0) -> float:
+	var length := arm.spring_length if reach < 0.0 else reach
 	var space := get_world_3d().direct_space_state
 	var best := 0.0
 	var most := -1.0
 	for turn in TURNS:
 		var back := Basis(Vector3.UP, yaw + turn) * Basis(Vector3.RIGHT, arm_pitch()) * Vector3.BACK
-		var query := PhysicsRayQueryParameters3D.create(_goal(), _goal() + back * arm.spring_length)
-		if target is CollisionObject3D:
-			query.exclude = [(target as CollisionObject3D).get_rid()]
-		var hit := space.intersect_ray(query)
-		var free := arm.spring_length if hit.is_empty() else _goal().distance_to(hit.position)
+		# Trois rayons, large comme la sonde du bras : un poteau mince ne passe pas entre.
+		var side := back.cross(Vector3.UP).normalized() * SIDE_PROBE
+		var free := length
+		for shift: Vector3 in [Vector3.ZERO, side, -side]:
+			var query := PhysicsRayQueryParameters3D.create(_goal(), _goal() + back * length + shift)
+			if target is CollisionObject3D:
+				query.exclude = [(target as CollisionObject3D).get_rid()]
+			var hit := space.intersect_ray(query)
+			if not hit.is_empty():
+				free = minf(free, _goal().distance_to(hit.position))
 		if free >= ROOM_BEHIND:
 			return turn
 		if free > most:
@@ -174,6 +182,9 @@ func set_dialogue(on: bool) -> void:
 	if on and target != null and "facing" in target:
 		var goal_yaw: float = target.get("facing")
 		yaw = wrapf(goal_yaw, -PI, PI)
+	# Retour au jeu : une scène a pu laisser le héros dos à une colonne, la caméra s'en dégage.
+	if not on and target != null and is_inside_tree():
+		yaw = wrapf(yaw + open_turn(float(settings.get("distance", 6.0))), -PI, PI)
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)

@@ -1659,3 +1659,16 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch14-palais-v2.jpg`. R
 | Visage de Kamé coupé pendant le serment | plan plus large sur `camp_fil` | banc `serment` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch13-ch14-v3.jpg`. Ressources nouvelles, originales, faites de maillages primitifs de Godot : `couronne.tscn` (refaite) et `lettre.tscn`. Limites : dans le plan au sol, le visage d'Essomba reste tourné tête vers la caméra ; bras clairs d'Essomba non traités ; mains des jumeaux doigts ouverts ; Ngono vue de dessus ; vu au banc seulement.
+
+## Chapitre 12, bloquants de la relecture (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Tombeau en bloc bleu nuit | pierre modelée à la place de la bâtisse `rocher` | banc `tombeau` |
+| Caméra dans un pilier au retour au jeu | angle dégagé cherché à la fin d'une scène, sonde élargie à trois rayons ; `test_arrivee_3d` | banc `tombeau`, dernières images |
+| Kamé traverse Alma | trajet par le nord en trois temps, prise de 5 s | banc `tombeau` |
+| Eau versée bras le long du corps | calebasse en main, poses `porte` puis `verse` | banc `tombeau` |
+| Ciseau : bras tendus à 1 m, mains vides | Alma s'avance, contact de main, ciseau tenu par Aya | banc `chambre` |
+| Mariam trop petite | figure `mariam_grande` (1,40 m provisoire) après le prologue, aucun âge écrit ; `test_character_age` | banc `mariam` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch12-v2.jpg`. Contrôles : `-f character` 25, `-f model` 61, `-f portrait` 32, `-f ch12` 4, `-f chapter12` 36, `-f camera` 27, `-f dialogue` 76 ; robots 3D `chapitre12_region` et `chapitre4_region` (même lieu) réussis sans avertissement de visage ; robot 2D `chapitre12` réussi. Limites : le burin reste dans la main d'Alma pendant l'eau ; torchère du camp et toiles de l'étendoir sont des modèles à reprendre par l'équipe artistique ; Awa à confirmer en film ; `test_figures_painted_2d` échouait déjà avant ce lot.

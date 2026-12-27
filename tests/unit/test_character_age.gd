@@ -47,7 +47,7 @@ func test_default_flags_are_the_current_game() -> void:
 func test_age_data_is_consistent() -> void:
 	var models := DataFile.load_dict(CharacterModel.PATH)
 	var figures: Dictionary = CharacterAge.data().get("figures", {})
-	assert_eq(figures.size(), 3, "les deux jumeaux et leur compagnon Tidiane")
+	assert_eq(figures.size(), 4, "les deux jumeaux, Tidiane et Mariam")
 	for figure: String in figures:
 		var e: Dictionary = figures[figure]
 		assert_true(models.has(figure), "%s : modèle d'enfant déclaré" % figure)
@@ -115,3 +115,10 @@ func test_tidiane_grows_at_kames_ellipse_without_becoming_a_playable_hero() -> v
 	assert_eq(CharacterAge.figure_of_hero("tidiane"), "")
 	assert_eq(CharacterAge.figure_of_hero(""), "")
 	assert_eq(PortraitData2D.figure_of("tidiane", KAME_JUMP), CharacterAge.figure_of("tidiane", KAME_JUMP))
+
+
+func test_mariam_grows_after_the_ellipse_without_a_written_age() -> void:
+	assert_eq(CharacterAge.figure_of("mariam", {}), "mariam", "au prologue, la petite Mariam")
+	assert_eq(CharacterAge.figure_of("mariam", KAME_JUMP), "mariam_grande")
+	assert_almost_eq(float(CharacterModel.entry_of("mariam_grande").get("taille", 0.0)), 1.4, .001)
+	assert_false(CharacterAge.entry("mariam").has("age"), "aucun âge n'est écrit pour Mariam")
