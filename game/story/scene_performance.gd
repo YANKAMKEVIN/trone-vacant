@@ -25,17 +25,17 @@ var lids_before: Dictionary = {}
 var objects: Dictionary = {}
 
 
-static func play(d: StoryDirector, key: String, restore_only: bool = false) -> void:
+static func play(d: StoryDirector, key: String, restore_only: bool = false) -> bool:
 	if not d.host.casts_3d():
-		return
+		return false
 	var data: Dictionary = DataFile.load_dict(PATH).get("scenes", {}).get(key, {})
 	if data.is_empty():
 		data = DataFile.load_dict(STORY_PATH).get("scenes", {}).get(key, {})
 	elif not RegionStory.active(d.host.state.flags):
-		return
+		return false
 	if data.is_empty():
-		return
-	if not bool(data.get("lieux", {}).get(d.place.layout.id, {}).get("actif", data.get("actif", true))): return
+		return false
+	if not bool(data.get("lieux", {}).get(d.place.layout.id, {}).get("actif", data.get("actif", true))): return false
 	if data.get("heros", {}).has(d.place.player.hero):
 		for old: Node in d.place.get_children():
 			if old is ScenePerformance and not old.hero.is_empty():
@@ -52,7 +52,9 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> v
 	take.instant = restore_only
 	d.place.add_child(take)
 	await take.run()
+	var shown := not take.instant and take.time >= float(take.spec.duree)
 	if bool(data.get("ephemere", false)): take.queue_free()
+	return shown
 
 
 ## Une sauvegarde après le geste reprend son tableau, sans rejouer la prise ni ses effets.

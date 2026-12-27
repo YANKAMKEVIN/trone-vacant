@@ -1,0 +1,26 @@
+{
+  "base": "4ff161a7",
+  "capture": "Banc construit du Soin au choix ; V15, pas parcours continu final",
+  "video": "/private/tmp/codex-gorge-v15.mp4",
+  "sha256": "7edb06c306ba4730a120bfeb217e9ccc318cad0c88361fb29884ff3a4dd5e35f",
+  "images": 744,
+  "fps": 24,
+  "audio": false,
+  "tests_cibles": {
+    "scripts": 2,
+    "tests": 9,
+    "assertions": 35
+  },
+  "corrections": [
+    "Didascalie conservée dans historique sans répétition après fuite entièrement jouée",
+    "Texte gardé en 2D, mouvements réduits et passage rapide",
+    "Plan du choix dédié, visage visible, ancien panneau caché"
+  ],
+  "limites": [
+    "Pivot assis stylisé",
+    "Feuilles et textures encore simples",
+    "Cadence fixe, aucune mesure de fluidité réelle",
+    "Sélection étendue relancée après dépassement 180 s ; résultat encore à confirmer",
+    "Continuité finale après raccord encore requise"
+  ]
+}

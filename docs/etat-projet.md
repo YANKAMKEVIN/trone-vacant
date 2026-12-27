@@ -2418,3 +2418,8 @@ Prologue : choix de main joué en 3D (`0887aff9`), paumes orientées et appuis c
 ### Premier Soin — référence en cours
 
 Contact maintenu sous le texte, récupération avec appui, ancienne clé de reprise conservée, humeurs de Sika et regards de Tano corrigés. 114 tests / 5 599 assertions ; parcours headless chapitre 3 3D et 2D réussis. Revue native V11 jusqu’au choix, pas encore continuité intégrale. Texte de fuite après course et matières restent à corriger ; aucun 18/20 revendiqué. Voir `docs/tech/qa-campagne-3d.md` et le brief artistique des scènes de référence.
+
+
+### Premier Soin — raccord de fuite
+
+Didascalie non répétée après une fuite entièrement vue ; replis texte conservés. Choix réel cadré sur le visage, sans ancien panneau. Neuf tests / 35 assertions réussis ; sélection étendue en diagnostic, pas de nouveau succès global revendiqué. Parcours continu intermédiaire 4ff161a7 depuis le chapitre 2 réussi et sauvegarde valide ; les deux branches et le raccord final restent à refilmer. Voir le journal QA et les captures premier-soin-reference-fuite/choix.

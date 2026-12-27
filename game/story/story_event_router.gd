@@ -18,8 +18,9 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		d.combat.start(step)
 		return
 	if event == "jeu_scene":
-		await ScenePerformance.play(d, str(step.get("id", "")))
-		d.resume()
+		var shown := await ScenePerformance.play(d, str(step.get("id", "")))
+		if shown and bool(step.get("didascalie_montree", false)): d.resume_visualized()
+		else: d.resume()
 		return
 	if event == "vision3d":
 		if await LakeVision.play(d, str(step.get("id", ""))):

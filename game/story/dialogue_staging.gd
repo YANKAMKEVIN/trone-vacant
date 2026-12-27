@@ -98,7 +98,7 @@ func _on_line(step: Dictionary) -> void:
 		return
 	var plan := str(step.get("plan", ""))
 	if introduced and plan.is_empty(): plan = "rapproche"
-	var move := cut.choice(who, not partner.is_empty()) if choosing else \
+	var move := cut.choice(who, not partner.is_empty()) if choosing and plan.is_empty() else \
 		cut.next_line(who, mood, not partner.is_empty(), plan)
 	for talking: String in _talk_until.keys():
 		if talking != who or silent:

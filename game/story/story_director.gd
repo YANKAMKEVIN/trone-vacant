@@ -238,7 +238,7 @@ func _present(step: Dictionary) -> void:
 				StoryText.fill(str(step.get("texte", "")), host.state.flags,
 					func(id: String) -> String: return StoryText.person(id, catalog)))
 		"choix":
-			panel.visible = true
+			panel.visible = not bool(step.get("sans_panneau", false))
 			choices.set_bottom(panel.box.position.y)
 			choices.show_choices(step["choix"], bool(step.get("serment", false)))
 		"objectif":

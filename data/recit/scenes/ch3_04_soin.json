@@ -97,7 +97,8 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "gorge_sika_fuit"
+      "id": "gorge_sika_fuit",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",
@@ -120,7 +121,10 @@
           },
           "aller": "attendre"
         }
-      ]
+      ],
+      "plan": "insert",
+      "objet": "cachette",
+      "sans_panneau": true
     },
     {
       "etiquette": "revenir"
