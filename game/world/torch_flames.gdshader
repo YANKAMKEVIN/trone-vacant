@@ -7,7 +7,7 @@ render_mode unshaded, cull_disabled, blend_premul_alpha, depth_draw_never, shado
 uniform sampler2D flamme : source_color, filter_linear_mipmap, repeat_disable;
 uniform float halo = 0.1;
 uniform vec3 couleur : source_color = vec3(1.0, 0.62, 0.3);
-// Fondu de loin (m).
+// Fondu de loin (m) ; une grande flamme se voit de plus loin.
 uniform vec2 loin = vec2(55.0, 75.0);
 
 varying float life;
@@ -24,7 +24,7 @@ void vertex() {
 	float breath = 0.92 + 0.08 * sin(TIME * 9.0 + seed * 40.0) * sin(TIME * 5.3);
 	vec2 corner = VERTEX.xy * mix(grow * (0.8 + 0.4 * fract(COLOR.r * 7.0)), breath, glow);
 	float drift = sin(COLOR.r * 40.0 + seed * 6.0) * 0.07 * (1.0 - glow);
-	fade = 1.0 - smoothstep(loin.x, loin.y, distance(CAMERA_POSITION_WORLD, at));
+	fade = 1.0 - smoothstep(loin.x, loin.y, clamp(0.7 / size, 0.4, 1.0) * distance(CAMERA_POSITION_WORLD, at));
 	at.y += size * (1.0 - glow) * (0.14 * life + 0.12 * life * life);
 	vec4 seen = VIEW_MATRIX * vec4(at, 1.0);
 	seen.xy += (corner + vec2(drift, 0.0)) * size * step(0.001, fade);

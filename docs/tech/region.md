@@ -208,6 +208,10 @@ passages au camp des chapitres 13 et 14 y sont posés aussi, mais aucun bot ne l
 
 **Torchères** (`torchere`, Monts et Gué) : pièce calculée par `tools/assets/torchere.py` ; le feu est la flamme peinte des torches, posée par
 [TorchFlames] en un seul appel de dessin pour tout le lieu, avec un cercle éclairé au sol du soir au matin [D]. Il ne s'éteint pas avec la province.
+Toutes les lampes, vasques et braseros des régions suivent la même règle : `data/decor/feux.json` donne les feux de chaque
+pièce, `tools/assets/feux_peints.py` retire de ses trois fichiers la flamme jaune modelée (un losange à l'écran) et pose
+braises, coupelle ou chaînes [D]. À relancer après une refabrication Blender. Les cristaux de braise tenus par des anneaux
+de laiton (cases et portes du vent) restent : ce ne sont pas des feux. Gardes : `test_feux_peints.py`, `test_torch_flames.gd`.
 
 ## Dixième région : Ekondo, la capitale (chapitres 12 à 14)
 
