@@ -1744,3 +1744,7 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10-v3.jpg`. Non 
 | Sabre apparu après une coupe | sabre à la ceinture dès l'entrée | banc `anti` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-cinquieme-tour.jpg`. Limites : visages couchés de profil, pas menton en bas ; visage du fils hors du plan serré ; pas d'arme à « il lève son arme ».
+
+## Retouches du 27/12 (ch. 12, 8, 10, 7)
+
+Burin posé au sol après la gravure (banc `tombeau`), Kassoum moins brûlé et regards croisés (banc `camp`), cadre serré de Tamo remonté (banc `tamo`), tête de l'apprenti plus tôt (banc `sombe`). Planche : `docs/qa/captures/campagne-2026-12-24/relecture-retouches-27-12.jpg`. Non traités : retour en jeu au camp, bras orange du Doyen (modèle identique à main).
