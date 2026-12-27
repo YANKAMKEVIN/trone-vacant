@@ -80,6 +80,14 @@ repeints d'après la place 3D de chaque texel, dans ses deux fichiers ; ses paup
 Garde : `tools/assets/test_corps_ndeye.py`. Le dos (`etoffe_ndeye.py`) :
 tunique et pantalon relissés autour du corps, fourreau repeint en cuir, bras modelés. Reste : afro du buste 2D absente.
 
+### La peau sous les tenues recolorées (27 décembre) [D]
+
+`tenue.py` reteint tout ce que le masque ne donne pas pour de la peau. Le masque d'Ahou oubliait les bras, celui
+de Modou des bandes au bord des morceaux d'atlas : bras bleus de Néné, tempes et épaule blanches de Tamo.
+`tools/assets/peau_nue.py` cherche la peau par sa **place** sur le modèle (bras, cou, aisselles, jambes, pieds) et sa
+**couleur** (`data/personnages/peau_nue.json`) : la tenue y garde l'image d'origine, et le masque est complété. Un
+nouveau corps habillé par `tenue.py` reçoit son entrée. Contrôle : `tools/assets/test_peau_nue.py`.
+
 ## La planche de contrôle
 
 `tools/planche_peaux.sh` (job CI « Planche des peaux ») pose chaque héros de
