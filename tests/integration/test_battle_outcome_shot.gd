@@ -88,7 +88,12 @@ func test_the_last_dog_follows_the_first_pack_without_celebration_or_lost_reward
 		for player: AudioStreamPlayer in Audio._pool:
 			player.stop()
 			player.stream = null
-		var party := Boot.debug_state("chapitre3_region").party
+		var state := Boot.debug_state("chapitre3_region")
+		HeroSwitch.sync(state)
+		var party := state.party
+		party.add_member("ndeye")
+		party.add_member("tano")
+		assert_eq(party.chief,"sika")
 		var scene := BattleScene.create("ch3_meute_1",17,"normal",not quiet,60.,party,3)
 		scene.teach = false
 		scene.battle.outcome = "victoire"
@@ -100,7 +105,7 @@ func test_the_last_dog_follows_the_first_pack_without_celebration_or_lost_reward
 		assert_signal_emitted(scene,"finished","la scène de récit reprend automatiquement")
 		if get_signal_emit_count(scene,"finished")>0:
 			var result: Dictionary = get_signal_parameters(scene,"finished")[0]
-			outputs.append({"result":result,"party":party.to_dict()})
+			outputs.append({"result":result.duplicate(true),"party":party.to_dict()})
 			if quiet:
 				assert_eq(scene.hud.find_children("*","ResultsPanel",true,false).size(),0)
 				var fanfare := str(Audio.catalog.music(Audio.catalog.battle_ending("victoire")).get("fichier",""))
@@ -115,5 +120,5 @@ func test_the_last_dog_follows_the_first_pack_without_celebration_or_lost_reward
 	assert_eq(outputs.size(),2)
 	if outputs.size()==2:
 		for field: String in ["experience","progression","sac_utilise"]:
-			assert_eq(outputs[0].result[field],outputs[1].result[field],field+": gains identiques avec ou sans célébration")
-		assert_eq(outputs[0].party,outputs[1].party,"aucun coût caché à la reprise directe du récit")
+			assert_true(JSON.stringify(outputs[0].result[field]) == JSON.stringify(outputs[1].result[field]),field+": gains identiques avec ou sans célébration")
+		assert_true(JSON.stringify(outputs[0].party) == JSON.stringify(outputs[1].party),"aucun coût caché à la reprise directe du récit")

@@ -2428,3 +2428,6 @@ Didascalie non répétée après une fuite entièrement vue ; replis texte conse
 ### Premier Soin — preuve continue refusée
 
 Le chapitre se termine dans les deux choix, mais le rendu continu 6454aa3c montre Ndèye flottant et traversant Sika pendant le soin. Correctif de base de repos neutre sans fondu, régression rouge avant / verte après. Nouveau film continu requis ; ne pas considérer le premier Soin terminé. Diagnostic du test comparatif de récompenses encore en cours.
+
+
+Validation ciblée actualisée : 124 tests / 5 642 assertions / 19 scripts réussis sans instrumentation. Test comparatif remis sur la véritable équipe de Sika et instantanés indépendants des nœuds libérés. Quatre avertissements suivis ; rendu continu du correctif encore en cours, scène non déclarée aboutie.
