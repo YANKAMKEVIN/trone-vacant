@@ -22,7 +22,7 @@ const SHAPES := {
 	"forge_sommet": {"largeur": 7.0, "cylindres": [[0, 0, 2.7, 5.0], [0, 4.3, 0.55, 1.0]]},
 	"tas_charbon": {"largeur": 2.2, "rayon": 0.7, "hauteur": 0.6},
 	"mat_rubans": {"largeur": 1.0, "rayon": 0.35, "hauteur": 5.0},
-	"torchere": {"largeur": 0.6, "rayon": 0.24, "hauteur": 1.5},
+	"torchere": {"largeur": 0.6, "rayon": 0.24, "hauteur": 2.4},
 	"pin_tordu": {"largeur": 4.4, "rayon": 0.45, "hauteur": 3.0},
 	"pin_tordu_b": {"largeur": 4.4, "rayon": 0.45, "hauteur": 3.0},
 	"pin_droit": {"largeur": 4.2, "rayon": 0.4, "hauteur": 6.0},

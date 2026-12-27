@@ -25,7 +25,7 @@ NONE = ("rien",)
 PIECES = {
     "maison_monts": (monts.house, 1, NONE), "maison_etage": (monts.tall_house, 2, NONE), "grande_maison": (monts.great_house, 3, NONE), "abri_monts": (monts.shelter, 4, NONE), "porte_monts": (monts.gate, 5, NONE),
     "muret_monts": (monts.low_wall, 6, NONE), "stele_monts": (monts.stele, 7, NONE), "grande_stele": (monts.great_stele, 8, NONE), "cercle_rois": (cimes.kings_circle, 9, NONE, False), "anneau_souffle": (cimes.breath_ring, 10, NONE),
-    "arene_sable": (cimes.arena, 11, NONE, False), "dallage_monts": (cimes.paving, 24, NONE, False), "poteau_exercice": (cimes.post, 12, NONE), "forge_sommet": (cimes.summit_forge, 13, ("forge_flamme",)), "tas_charbon": (cimes.coal, 14, NONE), "mat_rubans": (cimes.flag, 15, NONE), "torchere": (cimes.lamp, 16, NONE),
+    "arene_sable": (cimes.arena, 11, NONE, False), "dallage_monts": (cimes.paving, 24, NONE, False), "poteau_exercice": (cimes.post, 12, NONE), "forge_sommet": (cimes.summit_forge, 13, ("forge_flamme",)), "tas_charbon": (cimes.coal, 14, NONE), "mat_rubans": (cimes.flag, 15, NONE), # torchere : tools/assets/torchere.py
     "pin_tordu": (cimes.twisted_pine, 17, NONE), "pin_tordu_b": (lambda m, rng: cimes.twisted_pine(m, rng, -.8), 18, NONE), "pin_droit": (cimes.pine, 19, NONE), "rocher_monts": (cimes.boulder, 20, NONE), "nid_aigle": (cimes.nest, 21, NONE), "mat_chasseurs": (cimes.hunter_pole, 22, NONE),
     "jarres_monts": (maisons_vent.jars, 23, NONE),
 }

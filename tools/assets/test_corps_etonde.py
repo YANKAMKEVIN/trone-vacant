@@ -76,6 +76,14 @@ class EtondeTest(unittest.TestCase):
         self.assertTrue(np.allclose(out["uv"][out["tri"][1], 1], 0.45))
         self.assertTrue(np.allclose(out["uv"][out["tri"][0], 1], 0.7))
 
+    def test_no_scarf_line_across_the_face(self) -> None:
+        """Bug : un filet d'étoffe d'un texel traversait le nez, entre le tracé du visage et le cou."""
+        for nom in ("etonde", "mere_aya"):
+            v = ce.reglages(nom)["visage"]
+            face, _ = ce.tete(np.full((1024, 2048, 3), 0.3), v)
+            bande = face[650:720, 1000:1060] @ ce.LUMA
+            self.assertLess(np.ptp(np.median(bande, 1)), 0.02, nom)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2a184bixamyh"
-path.s3tc="res://.godot/imported/mere_aya.jpg-afbd558f50f1cf192ab757855e189b06.s3tc.ctex"
-path.etc2="res://.godot/imported/mere_aya.jpg-afbd558f50f1cf192ab757855e189b06.etc2.ctex"
+uid="uid://c4iijfkjx2k10"
+path.s3tc="res://.godot/imported/mere_aya_peau.png-a086846bdfb862c14641be11d1f2785f.s3tc.ctex"
+path.etc2="res://.godot/imported/mere_aya_peau.png-a086846bdfb862c14641be11d1f2785f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personnages/variantes/mere_aya.jpg"
-dest_files=["res://.godot/imported/mere_aya.jpg-afbd558f50f1cf192ab757855e189b06.s3tc.ctex", "res://.godot/imported/mere_aya.jpg-afbd558f50f1cf192ab757855e189b06.etc2.ctex"]
+source_file="res://assets/personnages/mere_aya/mere_aya_peau.png"
+dest_files=["res://.godot/imported/mere_aya_peau.png-a086846bdfb862c14641be11d1f2785f.s3tc.ctex", "res://.godot/imported/mere_aya_peau.png-a086846bdfb862c14641be11d1f2785f.etc2.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
