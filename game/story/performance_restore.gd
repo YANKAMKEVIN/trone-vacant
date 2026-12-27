@@ -8,6 +8,7 @@ static func run(d: StoryDirector, scene_id: String) -> void:
  var saved: Dictionary = raw if raw is Dictionary else {}
  var key := str(saved.get("prise","")) if str(saved.get("scene","")) == scene_id else ""
  var story := DataFile.load_dict(ScenePerformance.STORY_PATH)
+ key = preload("res://game/story/performance_resume_phase.gd").choose(key,story.get("reprises_phases",{}),d.runner)
  var context := str(story.get("reprises_contextuelles",{}).get(scene_id,""))
  if key.is_empty() and not context.is_empty() and d.runner != null:
   # Une nouvelle lecture ou une reprise avant l’entrée jouera encore ce geste.

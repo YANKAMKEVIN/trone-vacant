@@ -21,18 +21,31 @@
       "objet": "fete"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couronnement_premier_lien",
+      "didascalie_montree": true
+    },
+    {
       "dit": "kame",
       "texte": "(La couronne sur la tête, il cherche la main de sa sœur.) Je la porterai. Mais c'est toi qui me diras quand je la porte mal.",
       "humeur": "solennel",
       "geste": "",
       "plan": "insert",
-      "objet": "couronne"
+      "objet": "jumeaux",
+      "interlocuteur": "sika"
     },
     {
       "dit": "sika",
       "texte": "Tous les jours, s'il le faut.",
       "humeur": "tendresse",
-      "geste": ""
+      "geste": "",
+      "plan": "insert",
+      "objet": "jumeaux",
+      "interlocuteur": "kame"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "couronnement_retrait_mains"
     },
     {
       "aller": "sans_bakary",
@@ -93,12 +106,22 @@
       "si": "!ch13.sekou=revenu"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "couronnement_sekou_approche",
+      "didascalie_montree": true
+    },
+    {
       "dit": "sekou",
       "texte": "(Il pose la main sur l'épaule de Kamé.) Je rentre aux Monts. Ton père t'a appris les armes par ma bouche. Le reste, tu l'as appris seul.",
-      "plan": "rapproche",
+      "plan": "insert",
       "interlocuteur": "kame",
       "humeur": "tendresse",
-      "geste": ""
+      "geste": "",
+      "objet": "sekou_epaule"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "couronnement_sekou_retrait"
     },
     {
       "etiquette": "sans_sekou"

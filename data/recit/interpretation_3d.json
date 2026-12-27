@@ -56675,10 +56675,10 @@
             "os": "Head",
             "decalage": [
               0,
-              0.13,
-              -0.06
+              0.18,
+              -0.045
             ],
-            "hauteur": 0.06,
+            "hauteur": 0.07,
             "rotation_deg": [
               0,
               180,
@@ -56697,144 +56697,12 @@
         }
       },
       "duree": 3.4,
-      "appoint": 0.6,
-      "heros": {
-        "kame": [
-          {
-            "temps": 0,
-            "position": [
-              0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "",
-            "souffle": 0.2
-          },
-          {
-            "temps": 0.8,
-            "position": [
-              0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "main_k",
-            "souffle": 0.2,
-            "contact": 0
-          },
-          {
-            "temps": 1.6,
-            "position": [
-              0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "main_k",
-            "souffle": 0.2,
-            "contact": 1
-          },
-          {
-            "temps": 3.4,
-            "position": [
-              0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "main_k",
-            "souffle": 0.2,
-            "contact": 1,
-            "regard": "sika"
-          }
-        ]
+      "appoint": 0.35,
+      "pieds_au_sol": {
+        "sika": true
       },
-      "acteurs": {
-        "sika": [
-          {
-            "temps": 0,
-            "position": [
-              -0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "",
-            "souffle": 0.2,
-            "contact": 0
-          },
-          {
-            "temps": 0.8,
-            "position": [
-              -0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "main_s",
-            "souffle": 0.2,
-            "contact": 1
-          },
-          {
-            "temps": 1.6,
-            "position": [
-              -0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "main_s",
-            "souffle": 0.2,
-            "contact": 1
-          },
-          {
-            "temps": 3.4,
-            "position": [
-              -0.27,
-              -66.4
-            ],
-            "yaw": 0.0,
-            "pose": "main_s",
-            "souffle": 0.2,
-            "contact": 1,
-            "regard": "kame"
-          }
-        ]
-      },
-      "inserts": {
-        "fete": {
-          "point": [
-            0,
-            1.3,
-            -68.4
-          ],
-          "de": [
-            0.6,
-            2.3,
-            -61.6
-          ],
-          "champ": 46
-        },
-        "mains": {
-          "point": [
-            0,
-            1.08,
-            -66.4
-          ],
-          "de": [
-            0.0,
-            1.2,
-            -69.2
-          ],
-          "champ": 30
-        },
-        "couronne": {
-          "point": [
-            0.27,
-            1.5,
-            -66.4
-          ],
-          "de": [
-            -0.2,
-            1.62,
-            -68.6
-          ],
-          "champ": 28
-        }
+      "repos_fixe": {
+        "sika": 0
       },
       "poses": {
         "main_k": {
@@ -56857,22 +56725,238 @@
           ]
         }
       },
+      "contacts_heros": {
+        "kame": {
+          "Left": {
+            "point": [
+              0.02,
+              1.08,
+              -66.47
+            ],
+            "coude_serre": true
+          }
+        }
+      },
+      "contacts": {
+        "sika": {
+          "Right": {
+            "acteur": "kame",
+            "os": "LeftHand",
+            "paume": true,
+            "doigts_paralleles": true,
+            "coude_serre": true
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0.0,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 0.765,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 1.19,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 1.87,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse"
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0.0,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 0.765,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 1.19,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 1.87,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse"
+          }
+        ]
+      },
       "plans": [
         {
-          "duree": 3.4,
+          "duree": 2.0,
           "de": [
-            0.0,
-            1.2,
-            -69.2
+            0,
+            1.12,
+            -68.5
           ],
           "regard": [
             0,
-            1.08,
+            1.0,
+            -66.45
+          ],
+          "champ": 28
+        },
+        {
+          "duree": 1.4,
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "regard": [
+            0,
+            1.12,
             -66.4
           ],
-          "champ": 30
+          "champ": 36
         }
       ],
+      "inserts": {
+        "jumeaux": {
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "point": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        },
+        "mains": {
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "point": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        },
+        "couronne": {
+          "de": [
+            -0.2,
+            1.65,
+            -68.8
+          ],
+          "point": [
+            0.3,
+            1.4,
+            -66.4
+          ],
+          "champ": 32
+        }
+      },
       "objets": {
         "couronne": [
           {
@@ -56883,10 +56967,10 @@
             "os": "Head",
             "decalage": [
               0,
-              0.13,
-              -0.06
+              0.18,
+              -0.045
             ],
-            "hauteur": 0.06,
+            "hauteur": 0.07,
             "rotation_deg": [
               0,
               180,
@@ -56895,30 +56979,6 @@
             "repos": true
           }
         ]
-      },
-      "contacts_heros": {
-        "kame": {
-          "Left": {
-            "point": [
-              0.03,
-              0.84,
-              -66.43
-            ]
-          }
-        }
-      },
-      "contacts": {
-        "sika": {
-          "Right": {
-            "acteur": "kame",
-            "os": "LeftHand",
-            "decalage": [
-              0,
-              0,
-              0.02
-            ]
-          }
-        }
       }
     },
     "jonction_interpose": {
@@ -60579,6 +60639,1059 @@
           "regard": "kame"
         }
       }
+    },
+    "couronnement_premier_lien": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.4,
+      "appoint": 0.35,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "pieds_au_sol": {
+        "sika": true
+      },
+      "repos_fixe": {
+        "sika": 0
+      },
+      "poses": {
+        "main_k": {
+          "LeftArm": [
+            0,
+            0,
+            -6
+          ]
+        },
+        "main_s": {
+          "RightArm": [
+            0,
+            0,
+            6
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts_heros": {
+        "kame": {
+          "Left": {
+            "point": [
+              0.02,
+              1.08,
+              -66.47
+            ],
+            "coude_serre": true
+          }
+        }
+      },
+      "contacts": {
+        "sika": {
+          "Right": {
+            "acteur": "kame",
+            "os": "LeftHand",
+            "paume": true,
+            "doigts_paralleles": true,
+            "coude_serre": true
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0.0,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 0.765,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 1.19,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 1.87,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0.0,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 0.765,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 1.19,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 1.87,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 1.2,
+          "de": [
+            1.8,
+            1.7,
+            -69
+          ],
+          "regard": [
+            0,
+            1.1,
+            -66.4
+          ],
+          "champ": 42
+        },
+        {
+          "duree": 2.2,
+          "de": [
+            0,
+            1.12,
+            -68.5
+          ],
+          "regard": [
+            0,
+            1,
+            -66.45
+          ],
+          "champ": 28
+        }
+      ],
+      "inserts": {
+        "jumeaux": {
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "point": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        },
+        "mains": {
+          "de": [
+            0,
+            1.12,
+            -68.5
+          ],
+          "point": [
+            0,
+            1.0,
+            -66.45
+          ],
+          "champ": 28
+        },
+        "couronne": {
+          "de": [
+            -0.2,
+            1.65,
+            -68.8
+          ],
+          "point": [
+            0.3,
+            1.4,
+            -66.4
+          ],
+          "champ": 32
+        }
+      },
+      "objets": {
+        "couronne": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/couronne.tscn",
+            "temps": 0,
+            "acteur": "kame",
+            "os": "Head",
+            "decalage": [
+              0,
+              0.18,
+              -0.045
+            ],
+            "hauteur": 0.07,
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "repos": true
+          }
+        ]
+      }
+    },
+    "couronnement_retrait_mains": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 1.2,
+      "appoint": 0.35,
+      "pieds_au_sol": {
+        "sika": true
+      },
+      "repos_fixe": {
+        "sika": 0
+      },
+      "poses": {
+        "main_k": {
+          "LeftArm": [
+            0,
+            0,
+            -6
+          ]
+        },
+        "main_s": {
+          "RightArm": [
+            0,
+            0,
+            6
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts_heros": {
+        "kame": {
+          "Left": {
+            "point": [
+              0.02,
+              1.08,
+              -66.47
+            ],
+            "coude_serre": true
+          }
+        }
+      },
+      "contacts": {
+        "sika": {
+          "Right": {
+            "acteur": "kame",
+            "os": "LeftHand",
+            "paume": true,
+            "doigts_paralleles": true,
+            "coude_serre": true
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 0.65,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_k",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "solennel"
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 0.65,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "main_s",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "solennel"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 1.2,
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "regard": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        }
+      ],
+      "inserts": {
+        "jumeaux": {
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "point": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        },
+        "mains": {
+          "de": [
+            0,
+            1.12,
+            -68.5
+          ],
+          "point": [
+            0,
+            1.0,
+            -66.45
+          ],
+          "champ": 28
+        },
+        "couronne": {
+          "de": [
+            -0.2,
+            1.65,
+            -68.8
+          ],
+          "point": [
+            0.3,
+            1.4,
+            -66.4
+          ],
+          "champ": 32
+        }
+      },
+      "objets": {
+        "couronne": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/couronne.tscn",
+            "temps": 0,
+            "acteur": "kame",
+            "os": "Head",
+            "decalage": [
+              0,
+              0.18,
+              -0.045
+            ],
+            "hauteur": 0.07,
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "repos": true
+          }
+        ]
+      }
+    },
+    "couronnement_sekou_approche": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 4.0,
+      "appoint": 0.35,
+      "pieds_au_sol": {
+        "sika": true,
+        "sekou": true
+      },
+      "repos_fixe": {
+        "sika": 0,
+        "sekou": 0
+      },
+      "poses": {
+        "main_k": {
+          "LeftArm": [
+            0,
+            0,
+            -6
+          ]
+        },
+        "main_s": {
+          "RightArm": [
+            0,
+            0,
+            6
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts": {
+        "sekou": {
+          "Left": {
+            "acteur": "kame",
+            "os": "RightArm",
+            "paume_surface": true,
+            "doigts_etendus": true,
+            "decalage": [
+              0.02,
+              0.04,
+              0
+            ],
+            "normale": [
+              0.4,
+              0.85,
+              -0.1
+            ]
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          }
+        ],
+        "sekou": [
+          {
+            "temps": 0,
+            "position": [
+              2,
+              -69
+            ],
+            "yaw": 146.3,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 0
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              0.95,
+              -66.4
+            ],
+            "yaw": 25,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 0
+          },
+          {
+            "temps": 3.3,
+            "position": [
+              0.95,
+              -66.4
+            ],
+            "yaw": 25,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 1
+          },
+          {
+            "temps": 4.0,
+            "position": [
+              0.95,
+              -66.4
+            ],
+            "yaw": 25,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.4,
+          "de": [
+            3,
+            2.3,
+            -72
+          ],
+          "regard": [
+            0.8,
+            0.85,
+            -67.5
+          ],
+          "champ": 52
+        },
+        {
+          "duree": 1.6,
+          "de": [
+            0.4,
+            1.8,
+            -69.4
+          ],
+          "regard": [
+            0.45,
+            1.15,
+            -66.4
+          ],
+          "champ": 38
+        }
+      ],
+      "inserts": {
+        "jumeaux": {
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "point": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        },
+        "mains": {
+          "de": [
+            0,
+            1.12,
+            -68.5
+          ],
+          "point": [
+            0,
+            1.0,
+            -66.45
+          ],
+          "champ": 28
+        },
+        "couronne": {
+          "de": [
+            -0.2,
+            1.65,
+            -68.8
+          ],
+          "point": [
+            0.3,
+            1.4,
+            -66.4
+          ],
+          "champ": 32
+        },
+        "sekou_epaule": {
+          "de": [
+            0.4,
+            1.8,
+            -69.4
+          ],
+          "point": [
+            0.45,
+            1.15,
+            -66.4
+          ],
+          "champ": 38
+        }
+      },
+      "objets": {
+        "couronne": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/couronne.tscn",
+            "temps": 0,
+            "acteur": "kame",
+            "os": "Head",
+            "decalage": [
+              0,
+              0.18,
+              -0.045
+            ],
+            "hauteur": 0.07,
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "repos": true
+          }
+        ]
+      }
+    },
+    "couronnement_sekou_retrait": {
+      "actif": false,
+      "lieux": {
+        "capitale_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.2,
+      "appoint": 0.35,
+      "pieds_au_sol": {
+        "sika": true,
+        "sekou": true
+      },
+      "repos_fixe": {
+        "sika": 0,
+        "sekou": 0
+      },
+      "poses": {
+        "main_k": {
+          "LeftArm": [
+            0,
+            0,
+            -6
+          ]
+        },
+        "main_s": {
+          "RightArm": [
+            0,
+            0,
+            6
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts": {
+        "sekou": {
+          "Left": {
+            "acteur": "kame",
+            "os": "RightArm",
+            "paume_surface": true,
+            "doigts_etendus": true,
+            "decalage": [
+              0.02,
+              0.04,
+              0
+            ],
+            "normale": [
+              0.4,
+              0.85,
+              -0.1
+            ]
+          }
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -0.3,
+              -66.4
+            ],
+            "yaw": 0.0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sekou",
+            "humeur": "tendresse"
+          }
+        ],
+        "sekou": [
+          {
+            "temps": 0,
+            "position": [
+              0.95,
+              -66.4
+            ],
+            "yaw": 25,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 1
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              0.95,
+              -66.4
+            ],
+            "yaw": 25,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 0
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              2,
+              -69
+            ],
+            "yaw": 146.3,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "kame",
+            "humeur": "tendresse",
+            "contact": 0
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.2,
+          "de": [
+            0.4,
+            1.8,
+            -69.4
+          ],
+          "regard": [
+            0.45,
+            1.15,
+            -66.4
+          ],
+          "champ": 38
+        }
+      ],
+      "inserts": {
+        "jumeaux": {
+          "de": [
+            0,
+            1.65,
+            -69
+          ],
+          "point": [
+            0,
+            1.12,
+            -66.4
+          ],
+          "champ": 36
+        },
+        "mains": {
+          "de": [
+            0,
+            1.12,
+            -68.5
+          ],
+          "point": [
+            0,
+            1.0,
+            -66.45
+          ],
+          "champ": 28
+        },
+        "couronne": {
+          "de": [
+            -0.2,
+            1.65,
+            -68.8
+          ],
+          "point": [
+            0.3,
+            1.4,
+            -66.4
+          ],
+          "champ": 32
+        },
+        "sekou_epaule": {
+          "de": [
+            0.4,
+            1.8,
+            -69.4
+          ],
+          "point": [
+            0.45,
+            1.15,
+            -66.4
+          ],
+          "champ": 38
+        }
+      },
+      "objets": {
+        "couronne": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/couronne.tscn",
+            "temps": 0,
+            "acteur": "kame",
+            "os": "Head",
+            "decalage": [
+              0,
+              0.18,
+              -0.045
+            ],
+            "hauteur": 0.07,
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "repos": true
+          }
+        ]
+      }
     }
   },
   "distribution": {
@@ -60791,7 +61904,8 @@
   "reprises_contextuelles": {
     "ch3_04_gorge": "gorge_groupe_depart",
     "ch3_04_soin": "gorge_groupe_soin",
-    "ch14_palais_03_porte": "porte_mains"
+    "ch14_palais_03_porte": "porte_mains",
+    "ch14_palais_06_couronnement": "couronnement_fete"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
@@ -60814,6 +61928,28 @@
         "si": "ch14.ngono=morte&ch14.ebongue=mort",
         "prise": "antichambre_corps",
         "sauf_scene": "ch14_palais_02_antichambre"
+      }
+    ]
+  },
+  "reprises_phases": {
+    "ch14_palais_06_couronnement": [
+      {
+        "anciens_tableaux": [
+          "couronnement_fete",
+          ""
+        ],
+        "apres": "couronnement_premier_lien",
+        "avant": "couronnement_retrait_mains",
+        "prise": "couronnement_premier_lien"
+      },
+      {
+        "anciens_tableaux": [
+          "couronnement_fete",
+          ""
+        ],
+        "apres": "couronnement_sekou_approche",
+        "avant": "couronnement_sekou_retrait",
+        "prise": "couronnement_sekou_approche"
       }
     ]
   }

@@ -159,9 +159,23 @@ func test_only_the_brothers_who_joined_speak_at_the_coronation() -> void:
 func test_sekou_speaks_only_if_he_came_back() -> void:
 	for ending: String in ["couronnement", "prix_fort"]:
 		var id := "ch14_palais_06_" + ending
-		var lines := _lines_of(id, "sekou")
-		assert_eq(lines.size(), 1, id)
-		assert_eq(str((_steps(id)[lines[0] - 1] as Dictionary).get("si", "")), "!ch13.sekou=revenu", id)
+		assert_eq(_lines_of(id,"sekou").size(),1,id)
+		for returned: bool in [false,true]:
+			var runner := StoryRunner.new(StoryCatalog.shared().scene(id),{"ch13.sekou":"revenu" if returned else "absent"})
+			var step := runner.start()
+			var spoken := false
+			var touched := false
+			for guard in 160:
+				if runner.finished:break
+				if step.get("dit","")=="sekou":spoken=true
+				if step.get("id","")=="couronnement_sekou_approche":touched=true
+				if runner.current_kind()=="choix":
+					fail_test("un choix nouveau demande un conducteur explicite")
+					break
+				step=runner.advance()
+			assert_true(runner.finished,id+" se termine")
+			assert_eq(spoken,returned,id+" : sa parole suit son retour")
+			if ending=="couronnement":assert_eq(touched,returned,"son geste suit la même branche")
 
 
 func test_chronicles_tell_the_palace_and_only_the_ending_played() -> void:

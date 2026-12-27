@@ -98,6 +98,9 @@ FEET = {"tour_rempart": .9, "maison_ekondo": .9, "maison_ekondo_claire": .9, "ma
         "charrette": .8, "palissade_lance": .7, "jarres_monts": .9, "jarres_fleuve": .9, "sechoir_filets": .7, "tour_chaine": .9, "lanterne_ekondo": .9, "jardin_suspendu": .6, "frangipanier": .2, "rocher_monts": .8}
 
 
+COURONNEMENT_SOIR = {'soleil': '#FFD2AD', 'energie': 1.4, 'ambiance': '#9696AE', 'exposition': 1.0, 'contraste': 1.04, 'contre_jour': {'couleur': '#A7B7D6', 'energie': 0.35}}
+COURONNEMENT_CLE = {'plans': ['rapproche', 'gros_plan', 'insert'], 'couleur': 'e4e9f2', 'energie': {'rapproche': 1.35, 'gros_plan': 1.6, 'insert': 1.0}}
+
 def main():
     h, kind, slope, deep, town = relief()
     atelier.write_map(PLACE, h, kind, "capitale")
@@ -145,6 +148,8 @@ def main():
         "props": [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [7, 0, 124], "yaw_deg": 0, "height": .5, "collider": "box"}],
         "trouvailles": atelier.finds(FINDS), "batisses": pieces, "semis_region": sows, "blocs": blocs, "hangings": [], "lueurs": LUEURS, "zones": [], "torches": [],
     }
+    # La fête finale garde le soir du récit, avec des peaux moins orangées ; les autres moments restent identiques.
+    place["eclairages"] = {"couronnement": {"climat": {**place["climat"], "etalonnage": {**LUMIERE, "soir": {**LUMIERE["soir"], **COURONNEMENT_SOIR}}}, "dialogue_lumiere": COURONNEMENT_CLE}}
     atelier.write(f"data/lieux/{PLACE}.json", place, 1)
     walk = lambda name, back=False: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(ROUTES[name][1])[::14]][::-1 if back else 1]
     ring = lambda *pts: [list(p) for p in pts]

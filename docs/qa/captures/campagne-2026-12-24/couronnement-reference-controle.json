@@ -1,0 +1,61 @@
+{
+  "base": "ea7d0cc9 + premier lot du couronnement avant commit",
+  "capture": "Banc régional construit, vraie scène et vrai panneau ; pas encore un parcours continu depuis le palais",
+  "video": "/private/tmp/codex-coronation-v7.mp4",
+  "images": 1531,
+  "fps": 24,
+  "duree": 63.791666666666664,
+  "audio": false,
+  "sha256": "c73d4449f0104dd0792d3e92f3faa4ca6e631e2c64863f54509e68ca67c08730",
+  "revue": {
+    "v5": "Ensemble 0–60 s toutes les 10 s et Sékou 32–41 s toutes les 2 s relus.",
+    "v6": "Natifs 270 / 820 / 920 / 1150 relus ; approche modifiée 33–38 s en cours.",
+    "v7": "Approche 33–38 s et contact sous la réplique 38–42 s, chaque seconde relue ; raccord / prise finale 44–54 s relus. Natifs 840 et 940 examinés. Pas ralenti et appuis testés ; pas de déduction sur la fluidité humaine."
+  },
+  "tests": {
+    "etendus_avant_dernier_plan_approche": {
+      "scripts": 31,
+      "tests": 192,
+      "assertions": 6908,
+      "secondes": 91.824,
+      "avertissements_gut": 4
+    },
+    "cibles_apres_plan_approche": {
+      "scripts": 4,
+      "tests": 32,
+      "assertions": 581,
+      "secondes": 16.342
+    },
+    "etendus_apres_dernier_plan_et_rythme": {
+      "scripts": 31,
+      "tests": 193,
+      "assertions": 6922,
+      "secondes": 96.68,
+      "avertissements_gut": 4
+    }
+  },
+  "verifications": [
+    "Canon et conséquences comparés hors événements 3D / cadrages : identiques.",
+    "Ancien tableau de fête à la première réponse restauré en contact, sans replay, sans couronne en double et équipe identique.",
+    "Reprise courante, mouvements réduits et passage rapide testés.",
+    "Sékou présent / absent réellement traversé avec StoryRunner ; pas une hypothèse sur l’étape précédente.",
+    "Climat hors lumière identique et variante siège inchangée ; variante du générateur identique au JSON.",
+    "Modèle de Sékou déjà identique à main : blob 75493b181302216645d4e9391227e4421c952db3, aucune ressource refaite."
+  ],
+  "defauts_corriges": [
+    "Première main tenue avant la promesse, au lieu du seul geste final.",
+    "Épaule de Kamé réellement touchée par la paume de Sékou, retrait avant le départ.",
+    "Plan initial de Sékou montre sa tête et ses appuis avant le resserrement.",
+    "Dernière prise montrée avant retour aux visages et au panneau.",
+    "Étalonnage de la fête moins orangé, couronne relevée."
+  ],
+  "conducteur": "Les alertes ObjectDB / ressources du banc arrêté au milieu du générique disparaissent en terminant proprement le motion après arrêt de la capture. Le générique est passé après le film pour ce seul banc, pas déclaré relu.",
+  "limites": [
+    "Mariam est encore absente des épaules de Bakary malgré la réplique : prochain lot.",
+    "Balcon final encore non matérialisé : prochain lot, aucun retrait du texte canonique.",
+    "Doigts, tissu, décors et expressivité fine encore sous l’objectif.",
+    "Parcours continu sur commit figé à produire.",
+    "Cadence fixe, aucune mesure de fluidité humaine.",
+    "Aucun 18/20."
+  ]
+}
