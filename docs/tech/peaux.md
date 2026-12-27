@@ -77,7 +77,8 @@ très rouge (139, 31, 10) pâlit encore un peu toute peau par contraste. Garde :
 **Ndèye** (`tools/assets/corps_ndeye.py`, réglages `data/personnages/corps_ndeye.json`) : son masque ne couvrait qu'un
 tiers de la peau, le reste gardait la photo d'origine rose pâle. Peau, cheveux, bandeau, yeux et sourcils sont
 repeints d'après la place 3D de chaque texel, dans ses deux fichiers ; ses paupières clignent (`mimiques.json`).
-Garde : `tools/assets/test_corps_ndeye.py`. Reste : fissures peintes au dos de la tunique, afro du buste 2D absente.
+Garde : `tools/assets/test_corps_ndeye.py`. Le dos (`etoffe_ndeye.py`) :
+tunique et pantalon relissés autour du corps, fourreau repeint en cuir, bras modelés. Reste : afro du buste 2D absente.
 
 ## La planche de contrôle
 

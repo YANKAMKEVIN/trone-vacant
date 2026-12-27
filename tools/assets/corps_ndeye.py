@@ -23,6 +23,7 @@ import coiffure_hd as hd  # noqa: E402
 import corps_etonde as ce  # noqa: E402
 from coiffure_a_part import write_glb  # noqa: E402
 from corps_aya import grain, modele, peau  # noqa: E402
+from etoffe_ndeye import cuir_fourreau, etoffes, fourreau, modeler_bras  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
 from peau_corps import articulations, au_bracelet  # noqa: E402
 from raster import dilate, interpolate, rasterize  # noqa: E402
@@ -166,15 +167,18 @@ def traiter(nom: str, r: dict) -> tuple[np.ndarray, np.ndarray]:
     plein = ids >= 0
     pos = interpolate(corps["pos"].astype(np.float32), corps["tri"], ids, bary)
     relief = interpolate(modele(corps).astype(np.float32), corps["tri"], ids, bary)[..., 0]
+    nrm = interpolate(corps["nrm"].astype(np.float32), corps["tri"], ids, bary)
     os_ = articulations(gltf, blob)
     z = zones(pos, os_, r)
     z |= bords(pos, os_, r)
+    z["fourreau"] = fourreau(pos, r) & ~z["peau"] & ~z["galon"]
     ton, forme, k = hex_rgb(r["teintes"]["peau"]), (cote, cote), cote / 2048
     lum = image @ LUMA
     fin = np.clip(np.maximum(lum, 0.03) / np.maximum(flou(lum, max(2, round(9 * k))), 0.04), 0.8, 1.2)
     chair = peau(ton, relief, fin ** r["peau"]["detail"], forme, r["peau"])
     # Le relief d'un maillage allégé se lit plus plat, donc plus clair : la même peau dans les deux fichiers.
     chair = chair * (ton @ LUMA) / np.median(chair[z["peau"] & plein] @ LUMA)
+    chair = modeler_bras(chair, pos, nrm, os_, z["bras"], r)
     # Ombre de la mâchoire sur le cou, et paumes un peu plus claires que le dos de la main.
     gorge = np.exp(-((pos[..., 1] - 1.425) / 0.022) ** 2) * (np.abs(pos[..., 0]) < 0.08) * (pos[..., 2] < 0.05)
     chair = chair * (1 - 0.22 * gorge)[..., None]
@@ -184,10 +188,12 @@ def traiter(nom: str, r: dict) -> tuple[np.ndarray, np.ndarray]:
     v = np.clip((pos[..., 1] - bas) / (haut - bas), 0, 1)
     plis = 0.55 + 0.45 * np.sin(np.pi * v) + 0.06 * np.sin(v * 19)
     tissu = couche(np.ones((*forme, 3)) * hex_rgb(r["teintes"]["bandeau_ombre"]), hex_rgb(r["teintes"]["bandeau"]), plis)
-    out = image
+    pris = z["peau"] | z["galon"] | z["cuir"] | z["fourreau"] | z["cheveux"] | z["bandeau"]
+    out = etoffes(image, pos, plein, r, pris)
     for nom_zone, matiere in (("peau", chair), ("cheveux", ras), ("bandeau", tissu),
                              ("galon", hex_rgb(r["teintes"]["galon"]) * fin[..., None]),
-                             ("cuir", hex_rgb(r["teintes"]["cuir"]) * fin[..., None])):
+                             ("cuir", hex_rgb(r["teintes"]["cuir"]) * fin[..., None]),
+                             ("fourreau", cuir_fourreau(pos, relief, r, k))):
         out = np.where((z[nom_zone] & plein)[..., None], matiere, out)
     peinte = dilate(np.where(plein[..., None], out, 0), plein, max(4, round(10 * k)))
     peinte = np.where(peinte.max(-1, keepdims=True) > 0, peinte, image)
