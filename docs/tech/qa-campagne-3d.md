@@ -1756,3 +1756,18 @@ Refus du ch. 8 : retour en jeu avec feuilles floues sous le joystick et héros s
 ## Palais, retouches après acceptation (27/12)
 
 Profils couchés à hauteur de tête pour Ngono et Essomba (bancs `anti` et `duel`). Planche : `docs/qa/captures/campagne-2026-12-24/relecture-palais-profils.jpg`.
+
+
+## Référence Tamo — contacts, chronologie et reprise
+
+Revue indépendante reprise sur la base `9401c3d1`. Le test sur les vrais corps reproduit cinq assertions en échec : contacts absents sur l’héroïne. Le simple raccord révèle ensuite un écart de 49–55 cm ; les anciennes cibles utilisaient un repère non exporté de la pose jouée. Les contacts pointent désormais `Spine2`, avec centre de paume et normale de surface, sans allonger les os. Le mode horizontal conserve sa normale par défaut.
+
+La prise tient le soin pendant sa réplique. `tamo_relever` retire ensuite les mains, passe par un appui puis redresse les personnages ; les bras du berger restent sobres pendant ses réponses. Le nouveau cadre permet de lire les deux visages. Effet réduit, extinction en fin de geste et suppression lors du remplacement de la pose : le halo ne reste plus aux anciennes coordonnées. Aucun texte, recrutement ou chiffre de récompense modifié.
+
+**98 tests / 5 426 assertions, 14 scripts**, import sans erreur de script. Paumes à moins de 4 cm des cibles, orientation contrôlée, pieds sans traversée et genou bas ; retrait, retour du contrôle, libération à la fin du dialogue, enveloppe et mouvements réduits. Les anciennes reprises ambiguës gardent les limites documentées par le système de repères.
+
+Capture construite native finale : **620 images / 25,833 s à 24 fps**, muette, caméra et panneau du jeu. V1–V4 ont révélé successivement un cadre encombré, une gestuelle de dialogue trop expansive et une lueur persistante ; V5 relue jusqu’au retour au contrôle. [Contact](../qa/captures/campagne-2026-12-24/tamo-reference-contact.jpg), [réponse](../qa/captures/campagne-2026-12-24/tamo-reference-reponse.jpg), [retrait](../qa/captures/campagne-2026-12-24/tamo-reference-retrait.jpg), [mesures](../qa/captures/campagne-2026-12-24/tamo-reference-controle.json). Rétentions de ressources des tests toujours suivies ; aucune validation mémoire globale.
+
+Suite de validation : parcours natif depuis la sauvegarde exacte `film-ch9-0e356e78/chapitre9_region-save.json`, avec une capture du soin dans cette partie, et chapitre 10 2D. Peau et texture de Tamo, blancs encore durs, gestes des doigts perfectibles : pas de note artistique de 18/20 attribuée.
+
+Le chapitre 10 2D passe en **35,23 s**, 97 sauvegardes relues (avertissements de matériaux Dummy et ressources à la fermeture conservés). Premier essai de continuité rejeté : la sortie de `film-ch9-final-999ec308` vient d'un départ QA sans les pouvoirs de Sika, donc le parcours s'arrête avant la Vision de la nuit. La sortie continue `film-ch9-0e356e78`, elle-même issue de la fin du chapitre 8, est reprise octet pour octet ; aucun déblocage injecté. Capture et contrôle de fin en cours.

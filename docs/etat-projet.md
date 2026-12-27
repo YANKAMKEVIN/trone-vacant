@@ -2,6 +2,10 @@
 
 _Mis à jour le 2026-12-26._
 
+## Reprise Codex — scène de référence Tamo
+
+Contacts de Sika auparavant rangés parmi les figurants : aucune contrainte sur l’héroïne. Correction puis contrôle des vraies paumes sur les côtes animées ; orientation vers le corps, retrait avant le relevé, bras de Tamo sobres, cadre de réponse dégagé et lumière locale réduite. La lueur s’éteint en fin de geste et ne reste plus sur les jambes. **98 tests / 5 426 assertions (14 scripts)** réussis ; prise native muette de **620 images / 25,833 s** relue, profils isolés. Textes, recrutement et récompenses inchangés. Chapitre 10 2D réussi en 35,23 s (97 sauvegardes relues). Parcours continu en cours depuis la fin QA du chapitre 9. Peau de Tamo et éclairage extérieur encore à améliorer ; **18/20 non validé**. Prochaine scène : mort d’Essomba.
+
 ## Reprise après la pause — chapitres 2 et 3
 
 Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Dernière CI générale verte : **9fa96598**, **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`), antérieure aux derniers lots ; CI sur `d03b3479` vérifiée verte (contrôles, tests, bots et APK) ; les derniers lots sont poussés, leur CI reste à confirmer. Orphelins et avertissements de fermeture restent suivis.

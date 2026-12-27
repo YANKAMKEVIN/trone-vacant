@@ -22,7 +22,7 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	var rise := float(spec.get("debut", 0.4))
 	var fall := float(spec.get("fin", 5.0))
 	var strength := smoothstep(rise, rise + 1.4, at) * (1.0 - smoothstep(fall, fall + 1.3, at))
-	if not take.playing and not bool(entry.get("eteint", false)):
+	if (not take.playing or at >= float(take.spec.duree)) and not bool(entry.get("eteint", false)):
 		# Passage rapide ou mouvements réduits : une lueur fixe et douce, qui s'éteint seule.
 		entry.eteint = true
 		strength = 0.0 if take.instant else float(spec.get("reste", .45))
@@ -32,6 +32,18 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	elif not take.playing:
 		return
 	_show(entry, spec, strength, at)
+
+
+## Une nouvelle pose de la soigneuse termine aussi la lueur de son geste précédent.
+static func release(take: ScenePerformance) -> void:
+	for key: String in take.objects.keys():
+		var phases: Array = take.spec.get("objets", {}).get(key, [])
+		if phases.is_empty() or str(phases[0].get("type", "")) != "soin": continue
+		var node: Node3D = take.objects[key].get("node")
+		if is_instance_valid(node):
+			node.visible = false
+			node.queue_free()
+		take.objects.erase(key)
 
 
 static func _show(entry: Dictionary, spec: Dictionary, strength: float, at: float) -> void:

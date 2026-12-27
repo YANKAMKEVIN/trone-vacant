@@ -1,0 +1,28 @@
+{
+  "base": "9401c3d1",
+  "capture": "fixture construite du vrai récit ch10_03_tamo",
+  "video": "/private/tmp/codex-tamo-v5.mp4",
+  "sha256": "19c073a918b30117b19380ac607a7fd91885900e8201fa27f6d89d2764064752",
+  "images": 620,
+  "fps": 24,
+  "audio": false,
+  "secondes": 25.833333333333332,
+  "regression": {
+    "scripts": 14,
+    "tests": 98,
+    "assertions": 5426
+  },
+  "reproduction": {
+    "contacts_heros_avant": 0,
+    "erreurs_poignets_apres_simple_raccord_m": [
+      0.49156,
+      0.5504
+    ],
+    "correction": "contacts_heros, repère Spine2 réellement animé, centre des paumes et normale de surface"
+  },
+  "limites": [
+    "Peau et texture de Tamo non refaites ; blancs et soleil encore durs.",
+    "Les tests ne prouvent pas à eux seuls le naturel du mouvement.",
+    "Continuité depuis la sauvegarde QA de fin du chapitre 9 en cours de vérification."
+  ]
+}

@@ -1,0 +1,124 @@
+extends GutTest
+## Régression sur les vrais corps : des données de contact ne prouvent pas leur application.
+var previous_flags: Dictionary
+var previous_reduced: bool
+
+func before_each() -> void:
+ previous_flags = HeroNames.flags
+ previous_reduced = Settings.values.switch("mouvements_reduits")
+ Settings.values.switches["mouvements_reduits"] = false
+
+func after_each() -> void:
+ HeroNames.flags = previous_flags
+ Settings.values.switches["mouvements_reduits"] = previous_reduced
+
+func _place() -> Place:
+ var state := Boot.debug_state("chapitre10_region")
+ state.flags["ch10.etape"] = "vallee"
+ state.position = Vector3(112.5,0,50.5)
+ state.position.y = RoomLayout.load_place(state.place).ground_y(112.5,50.5)
+ ChapterCards.mark_seen(state.flags)
+ HeroNames.flags = state.flags
+ var place := Place.create(state)
+ add_child_autofree(place)
+ place.shots_enabled = true
+ place.story.set_process(false)
+ place.story.set_physics_process(false)
+ place.player.set_physics_process(false)
+ await wait_process_frames(6)
+ place.story.runner = StoryRunner.new(StoryCatalog.shared().scene("ch10_03_tamo"),state.flags)
+ return place
+
+func test_the_playable_hero_receives_both_healing_contacts() -> void:
+ var place := await _place()
+ var party := place.state.party.to_dict()
+ ScenePerformance.play(place.story,"tamo_soin")
+ var take := place.get_node("Interpretation") as ScenePerformance
+ take.set_process(false)
+ var pose: PerformancePose = take.hero.pose
+ assert_eq(pose.contacts.size(),2,"les deux mains sont liées au vrai corps de Sika")
+ for at: float in [2.2,3.4,4.4]:
+  take._apply(at)
+  await wait_process_frames(8)
+  for side: String in ["Left","Right"]:
+   assert_true(pose.contacts.has(side),side)
+   assert_lt(float(pose.last_contact_error.get(side,INF)),.04,side+": contact rendu")
+   if not pose.contacts.has(side): continue
+   var palm := PerformanceReach.palm(place.player.model.skeleton,side+"Hand")
+   var target := pose._target(pose.contacts[side])
+   assert_lt((palm.center as Vector3).distance_to(target),.04,"la peau, pas le poignet")
+   assert_gt((palm.basis as Basis).y.dot(Vector3(-.79,0,-.61).normalized()),.97,"la paume regarde les côtes")
+  for point: Vector3 in pose.last_ground_points:
+   assert_gte(point.y,place.player.global_position.y-.01,"les pieds ne traversent pas le sol")
+  assert_lt((pose.last_points.LeftLeg as Vector3).y-place.player.global_position.y,.15,"un genou près du sol")
+ assert_eq(place.state.party.to_dict(),party,"le soin narratif ne distribue pas de récompense")
+ place.free()
+
+func test_recovery_releases_the_hands_before_standing_and_returns_control() -> void:
+ var place := await _place()
+ place.player.set_physics_process(true)
+ ScenePerformance.play(place.story,"tamo_soin")
+ var care := place.get_node("Interpretation") as ScenePerformance
+ care.settle()
+ await wait_process_frames(5)
+ var low: Vector3 = care.hero.pose.last_points.Head
+ ScenePerformance.play(place.story,"tamo_relever")
+ var recovery: ScenePerformance
+ for node: Node in place.get_children():
+  if node is ScenePerformance and node.id == "tamo_relever": recovery = node
+ assert_not_null(recovery)
+ assert_true(care.objects.is_empty(),"aucune lueur ne reste suspendue après le retrait")
+ recovery.set_process(false)
+ recovery._apply(1.3)
+ await wait_process_frames(5)
+ assert_eq(float(recovery.hero.pose.contact_weight),0.0,"retrait avant le relevé")
+ recovery._apply(3.1)
+ await wait_process_frames(5)
+ var high: Vector3 = recovery.hero.pose.last_points.Head
+ assert_gt(high.y-low.y,.3,"un vrai redressement")
+ recovery.settle()
+ await wait_process_frames(3)
+ assert_true(recovery.hero.is_empty())
+ assert_true(recovery.actors.has("tamo"),"il garde sa pose sobre pendant la réponse")
+ assert_true(place.player.is_physics_processing())
+ assert_false(place.player.model.has_meta("garde_pose"))
+ assert_false(place.state.flags.get("tamo.compagnon",false))
+ var model: CharacterModel = recovery.actors.tamo.model
+ place.story.scene_finished.emit("ch10_03_tamo")
+ await wait_process_frames(4)
+ assert_false(model.has_meta("garde_pose"),"le dialogue rend aussi le corps de Tamo")
+ place.free()
+
+func test_a_saved_care_restores_the_touch_without_recruiting_or_spending() -> void:
+ var place := await _place()
+ ScenePerformance.play(place.story,"tamo_soin")
+ (place.get_node("Interpretation") as ScenePerformance).settle()
+ var state := GameState.from_dict(SaveEnvelope.unwrap(SaveEnvelope.wrap(place.state.to_dict(),8)).payload)
+ var party := state.party.to_dict()
+ place.free()
+ var restored := await _place()
+ restored.state.flags[ScenePerformance.TABLEAU_FLAG] = state.flags[ScenePerformance.TABLEAU_FLAG]
+ ScenePerformance.restore(restored.story,"ch10_03_tamo")
+ await wait_process_frames(7)
+ var pose := restored.player.model.skeleton.get_node("JeuCorps") as PerformancePose
+ assert_not_null(pose)
+ assert_eq(pose.contacts.size(),2)
+ assert_lt(float(pose.last_contact_error.get("Right",INF)),.04)
+ assert_eq(restored.state.party.to_dict(),party)
+ assert_false(restored.state.flags.get("tamo.compagnon",false))
+ restored.free()
+
+func test_reduced_motion_and_skip_finish_in_the_same_released_state() -> void:
+ Settings.values.switches["mouvements_reduits"] = true
+ var place := await _place()
+ ScenePerformance.play(place.story,"tamo_soin")
+ await wait_process_frames(6)
+ var care := place.get_node("Interpretation") as ScenePerformance
+ assert_false(care.playing)
+ assert_null(care.camera)
+ assert_lt(float(care.hero.pose.last_contact_error.get("Left",INF)),.04)
+ ScenePerformance.play(place.story,"tamo_relever")
+ await wait_process_frames(4)
+ assert_false(place.player.model.has_meta("garde_pose"))
+ assert_eq(str(place.state.flags[ScenePerformance.TABLEAU_FLAG].prise),"tamo_relever")
+ place.free()

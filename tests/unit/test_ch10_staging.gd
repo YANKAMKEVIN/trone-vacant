@@ -35,7 +35,7 @@ func test_the_collector_strikes_the_shepherd_on_screen() -> void:
 func test_sika_heals_tamo_with_her_hands_on_him() -> void:
 	assert_eq(_before("ch10_03_tamo", "(Elle pose les mains"), "tamo_soin")
 	var take := _take("tamo_soin")
-	assert_eq(str(take.contacts.sika.Right.acteur), "tamo")
+	assert_eq(str(take.contacts_heros.sika.Right.acteur), "tamo")
 	assert_eq(str(take.objets.lueur_tamo[0].type), "soin")
 
 

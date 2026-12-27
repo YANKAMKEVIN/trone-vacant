@@ -14,12 +14,22 @@
       "objet": "tamo"
     },
     {
-      "dit": "tamo",
-      "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir."
+      "evenement": "jeu_scene",
+      "id": "tamo_relever"
     },
     {
       "dit": "tamo",
-      "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens."
+      "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir.",
+      "plan": "insert",
+      "humeur": "triste",
+      "objet": "tamo_parole"
+    },
+    {
+      "dit": "tamo",
+      "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens.",
+      "plan": "insert",
+      "humeur": "triste",
+      "objet": "tamo_parole"
     },
     {
       "dit": "yande",

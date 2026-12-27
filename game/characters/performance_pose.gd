@@ -124,8 +124,9 @@ func _process_modification_with_delta(delta: float) -> void:
 	for side: String in contacts:
 		var target := _target(contacts[side])
 		if target != Vector3.INF:
-			if bool(contacts[side].get("paume_sol", false)):
-				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight, bool(contacts[side].get("doigts_etendus", false)))
+			if bool(contacts[side].get("paume_sol", false)) or bool(contacts[side].get("paume_surface", false)):
+				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight,
+					bool(contacts[side].get("doigts_etendus", false)), contacts[side].get("normale", Vector3.UP))
 			elif bool(contacts[side].get("paume", false)):
 				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight)
 			else:

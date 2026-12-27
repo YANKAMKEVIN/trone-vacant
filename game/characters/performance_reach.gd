@@ -66,7 +66,7 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 
 ## Poser la paume sur une dalle, sans tirer le bras ni faire traverser la pierre aux doigts.
 static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
-		target: Vector3, weight: float, straight_fingers: bool = false) -> float:
+		target: Vector3, weight: float, straight_fingers: bool = false, surface_normal: Vector3 = Vector3.UP) -> float:
 	if weight <= 0.0: return INF
 	if straight_fingers:
 		for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
@@ -76,11 +76,15 @@ static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
 					skel.set_bone_pose_rotation(digit, skel.get_bone_pose_rotation(digit).slerp(skel.get_bone_rest(digit).basis.get_rotation_quaternion(), weight))
 	var own := palm(skel, side + "Hand", false)
 	if own.is_empty(): return INF
+	var normal := surface_normal.normalized()
+	if normal.length_squared() < .5: return INF
 	var forward := -frame.global_basis.z
-	forward.y = 0.0
+	forward -= normal * forward.dot(normal)
+	if forward.length_squared() < .01:
+		forward = Vector3.DOWN - normal * Vector3.DOWN.dot(normal)
 	if forward.length() < .001: return INF
 	forward = forward.normalized()
-	var desired := Basis(Vector3.UP.cross(forward), Vector3.UP, forward)
+	var desired := Basis(normal.cross(forward), normal, forward)
 	var turn := desired * (own.basis as Basis).inverse()
 	var wanted := target - turn * ((own.center as Vector3) - (own.wrist as Vector3))
 	var bone := DialoguePose.bone_of(skel, side + "Hand")
