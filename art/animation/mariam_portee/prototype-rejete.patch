@@ -1,0 +1,1417 @@
+diff --git a/data/recit/interpretation_3d.json b/data/recit/interpretation_3d.json
+index f5579feb..7b49e641 100644
+--- a/data/recit/interpretation_3d.json
++++ b/data/recit/interpretation_3d.json
+@@ -56606,6 +56606,56 @@
+             "pose": "",
+             "souffle": 0.2
+           }
++        ],
++        "bakary": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          },
++          {
++            "temps": 2.0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          }
++        ],
++        "mariam": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          },
++          {
++            "temps": 2.0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          }
+         ]
+       },
+       "inserts": {
+@@ -56647,6 +56697,19 @@
+             -68.6
+           ],
+           "champ": 28
++        },
++        "bakary_mariam": {
++          "point": [
++            -4,
++            1.6,
++            -70.6
++          ],
++          "de": [
++            -1.8,
++            2.05,
++            -67.2
++          ],
++          "champ": 42
+         }
+       },
+       "plans": [
+@@ -56687,6 +56750,122 @@
+             "repos": true
+           }
+         ]
++      },
++      "poses": {
++        "porte_mariam": {
++          "LeftArm": [
++            -30,
++            0,
++            -12
++          ],
++          "RightArm": [
++            -30,
++            0,
++            12
++          ],
++          "LeftForeArm": [
++            -85,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -85,
++            0,
++            0
++          ]
++        },
++        "mariam_assise": {
++          "LeftUpLeg": [
++            -85,
++            0,
++            30
++          ],
++          "RightUpLeg": [
++            -85,
++            0,
++            -30
++          ],
++          "LeftLeg": [
++            90,
++            0,
++            0
++          ],
++          "RightLeg": [
++            90,
++            0,
++            0
++          ],
++          "LeftArm": [
++            -25,
++            0,
++            -10
++          ],
++          "RightArm": [
++            -25,
++            0,
++            10
++          ],
++          "LeftForeArm": [
++            -50,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -50,
++            0,
++            0
++          ]
++        }
++      },
++      "repos_fixe": {
++        "bakary": 0,
++        "mariam": 0
++      },
++      "pieds_au_sol": {
++        "bakary": true
++      },
++      "assises": {
++        "mariam": {
++          "acteur": "bakary",
++          "os": "LeftArm",
++          "vers": "RightArm",
++          "part": 0.5,
++          "decalage": [
++            -0.06,
++            0.34,
++            -0.1
++          ]
++        }
++      },
++      "contacts": {
++        "bakary": {
++          "Left": {
++            "acteur": "mariam",
++            "os": "LeftLeg",
++            "vers": "LeftFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          },
++          "Right": {
++            "acteur": "mariam",
++            "os": "RightLeg",
++            "vers": "RightFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          }
++        }
+       }
+     },
+     "couronnement_mains": {
+@@ -56699,10 +56878,13 @@
+       "duree": 3.4,
+       "appoint": 0.35,
+       "pieds_au_sol": {
+-        "sika": true
++        "sika": true,
++        "bakary": true
+       },
+       "repos_fixe": {
+-        "sika": 0
++        "sika": 0,
++        "bakary": 0,
++        "mariam": 0
+       },
+       "poses": {
+         "main_k": {
+@@ -56723,6 +56905,70 @@
+             0,
+             0
+           ]
++        },
++        "porte_mariam": {
++          "LeftArm": [
++            -30,
++            0,
++            -12
++          ],
++          "RightArm": [
++            -30,
++            0,
++            12
++          ],
++          "LeftForeArm": [
++            -85,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -85,
++            0,
++            0
++          ]
++        },
++        "mariam_assise": {
++          "LeftUpLeg": [
++            -85,
++            0,
++            30
++          ],
++          "RightUpLeg": [
++            -85,
++            0,
++            -30
++          ],
++          "LeftLeg": [
++            90,
++            0,
++            0
++          ],
++          "RightLeg": [
++            90,
++            0,
++            0
++          ],
++          "LeftArm": [
++            -25,
++            0,
++            -10
++          ],
++          "RightArm": [
++            -25,
++            0,
++            10
++          ],
++          "LeftForeArm": [
++            -50,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -50,
++            0,
++            0
++          ]
+         }
+       },
+       "contacts_heros": {
+@@ -56746,6 +56992,34 @@
+             "doigts_paralleles": true,
+             "coude_serre": true
+           }
++        },
++        "bakary": {
++          "Left": {
++            "acteur": "mariam",
++            "os": "LeftLeg",
++            "vers": "LeftFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          },
++          "Right": {
++            "acteur": "mariam",
++            "os": "RightLeg",
++            "vers": "RightFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          }
+         }
+       },
+       "heros": {
+@@ -56884,6 +57158,56 @@
+             "regard": "kame",
+             "humeur": "tendresse"
+           }
++        ],
++        "bakary": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          },
++          {
++            "temps": 3.4,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          }
++        ],
++        "mariam": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          },
++          {
++            "temps": 3.4,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          }
+         ]
+       },
+       "plans": [
+@@ -56955,6 +57279,19 @@
+             -66.4
+           ],
+           "champ": 32
++        },
++        "bakary_mariam": {
++          "point": [
++            -4,
++            1.6,
++            -70.6
++          ],
++          "de": [
++            -1.8,
++            2.05,
++            -67.2
++          ],
++          "champ": 42
+         }
+       },
+       "objets": {
+@@ -56979,6 +57316,19 @@
+             "repos": true
+           }
+         ]
++      },
++      "assises": {
++        "mariam": {
++          "acteur": "bakary",
++          "os": "LeftArm",
++          "vers": "RightArm",
++          "part": 0.5,
++          "decalage": [
++            -0.06,
++            0.34,
++            -0.1
++          ]
++        }
+       }
+     },
+     "jonction_interpose": {
+@@ -60652,10 +61002,13 @@
+       "debut_heros_courant": true,
+       "debut_acteurs_courant": true,
+       "pieds_au_sol": {
+-        "sika": true
++        "sika": true,
++        "bakary": true
+       },
+       "repos_fixe": {
+-        "sika": 0
++        "sika": 0,
++        "bakary": 0,
++        "mariam": 0
+       },
+       "poses": {
+         "main_k": {
+@@ -60676,6 +61029,70 @@
+             0,
+             0
+           ]
++        },
++        "porte_mariam": {
++          "LeftArm": [
++            -30,
++            0,
++            -12
++          ],
++          "RightArm": [
++            -30,
++            0,
++            12
++          ],
++          "LeftForeArm": [
++            -85,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -85,
++            0,
++            0
++          ]
++        },
++        "mariam_assise": {
++          "LeftUpLeg": [
++            -85,
++            0,
++            30
++          ],
++          "RightUpLeg": [
++            -85,
++            0,
++            -30
++          ],
++          "LeftLeg": [
++            90,
++            0,
++            0
++          ],
++          "RightLeg": [
++            90,
++            0,
++            0
++          ],
++          "LeftArm": [
++            -25,
++            0,
++            -10
++          ],
++          "RightArm": [
++            -25,
++            0,
++            10
++          ],
++          "LeftForeArm": [
++            -50,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -50,
++            0,
++            0
++          ]
+         }
+       },
+       "contacts_heros": {
+@@ -60699,6 +61116,34 @@
+             "doigts_paralleles": true,
+             "coude_serre": true
+           }
++        },
++        "bakary": {
++          "Left": {
++            "acteur": "mariam",
++            "os": "LeftLeg",
++            "vers": "LeftFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          },
++          "Right": {
++            "acteur": "mariam",
++            "os": "RightLeg",
++            "vers": "RightFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          }
+         }
+       },
+       "heros": {
+@@ -60837,6 +61282,56 @@
+             "regard": "kame",
+             "humeur": "solennel"
+           }
++        ],
++        "bakary": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          },
++          {
++            "temps": 3.4,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          }
++        ],
++        "mariam": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          },
++          {
++            "temps": 3.4,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          }
+         ]
+       },
+       "plans": [
+@@ -60908,6 +61403,19 @@
+             -66.4
+           ],
+           "champ": 32
++        },
++        "bakary_mariam": {
++          "point": [
++            -4,
++            1.6,
++            -70.6
++          ],
++          "de": [
++            -1.8,
++            2.05,
++            -67.2
++          ],
++          "champ": 42
+         }
+       },
+       "objets": {
+@@ -60932,6 +61440,19 @@
+             "repos": true
+           }
+         ]
++      },
++      "assises": {
++        "mariam": {
++          "acteur": "bakary",
++          "os": "LeftArm",
++          "vers": "RightArm",
++          "part": 0.5,
++          "decalage": [
++            -0.06,
++            0.34,
++            -0.1
++          ]
++        }
+       }
+     },
+     "couronnement_retrait_mains": {
+@@ -60944,10 +61465,13 @@
+       "duree": 1.2,
+       "appoint": 0.35,
+       "pieds_au_sol": {
+-        "sika": true
++        "sika": true,
++        "bakary": true
+       },
+       "repos_fixe": {
+-        "sika": 0
++        "sika": 0,
++        "bakary": 0,
++        "mariam": 0
+       },
+       "poses": {
+         "main_k": {
+@@ -60968,6 +61492,70 @@
+             0,
+             0
+           ]
++        },
++        "porte_mariam": {
++          "LeftArm": [
++            -30,
++            0,
++            -12
++          ],
++          "RightArm": [
++            -30,
++            0,
++            12
++          ],
++          "LeftForeArm": [
++            -85,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -85,
++            0,
++            0
++          ]
++        },
++        "mariam_assise": {
++          "LeftUpLeg": [
++            -85,
++            0,
++            30
++          ],
++          "RightUpLeg": [
++            -85,
++            0,
++            -30
++          ],
++          "LeftLeg": [
++            90,
++            0,
++            0
++          ],
++          "RightLeg": [
++            90,
++            0,
++            0
++          ],
++          "LeftArm": [
++            -25,
++            0,
++            -10
++          ],
++          "RightArm": [
++            -25,
++            0,
++            10
++          ],
++          "LeftForeArm": [
++            -50,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -50,
++            0,
++            0
++          ]
+         }
+       },
+       "contacts_heros": {
+@@ -60991,6 +61579,34 @@
+             "doigts_paralleles": true,
+             "coude_serre": true
+           }
++        },
++        "bakary": {
++          "Left": {
++            "acteur": "mariam",
++            "os": "LeftLeg",
++            "vers": "LeftFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          },
++          "Right": {
++            "acteur": "mariam",
++            "os": "RightLeg",
++            "vers": "RightFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          }
+         }
+       },
+       "heros": {
+@@ -61077,6 +61693,56 @@
+             "regard": "kame",
+             "humeur": "solennel"
+           }
++        ],
++        "bakary": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          },
++          {
++            "temps": 1.2,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          }
++        ],
++        "mariam": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          },
++          {
++            "temps": 1.2,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          }
+         ]
+       },
+       "plans": [
+@@ -61134,6 +61800,19 @@
+             -66.4
+           ],
+           "champ": 32
++        },
++        "bakary_mariam": {
++          "point": [
++            -4,
++            1.6,
++            -70.6
++          ],
++          "de": [
++            -1.8,
++            2.05,
++            -67.2
++          ],
++          "champ": 42
+         }
+       },
+       "objets": {
+@@ -61158,6 +61837,19 @@
+             "repos": true
+           }
+         ]
++      },
++      "assises": {
++        "mariam": {
++          "acteur": "bakary",
++          "os": "LeftArm",
++          "vers": "RightArm",
++          "part": 0.5,
++          "decalage": [
++            -0.06,
++            0.34,
++            -0.1
++          ]
++        }
+       }
+     },
+     "couronnement_sekou_approche": {
+@@ -61171,11 +61863,14 @@
+       "appoint": 0.35,
+       "pieds_au_sol": {
+         "sika": true,
+-        "sekou": true
++        "sekou": true,
++        "bakary": true
+       },
+       "repos_fixe": {
+         "sika": 0,
+-        "sekou": 0
++        "sekou": 0,
++        "bakary": 0,
++        "mariam": 0
+       },
+       "poses": {
+         "main_k": {
+@@ -61196,6 +61891,70 @@
+             0,
+             0
+           ]
++        },
++        "porte_mariam": {
++          "LeftArm": [
++            -30,
++            0,
++            -12
++          ],
++          "RightArm": [
++            -30,
++            0,
++            12
++          ],
++          "LeftForeArm": [
++            -85,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -85,
++            0,
++            0
++          ]
++        },
++        "mariam_assise": {
++          "LeftUpLeg": [
++            -85,
++            0,
++            30
++          ],
++          "RightUpLeg": [
++            -85,
++            0,
++            -30
++          ],
++          "LeftLeg": [
++            90,
++            0,
++            0
++          ],
++          "RightLeg": [
++            90,
++            0,
++            0
++          ],
++          "LeftArm": [
++            -25,
++            0,
++            -10
++          ],
++          "RightArm": [
++            -25,
++            0,
++            10
++          ],
++          "LeftForeArm": [
++            -50,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -50,
++            0,
++            0
++          ]
+         }
+       },
+       "contacts": {
+@@ -61216,6 +61975,34 @@
+               -0.1
+             ]
+           }
++        },
++        "bakary": {
++          "Left": {
++            "acteur": "mariam",
++            "os": "LeftLeg",
++            "vers": "LeftFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          },
++          "Right": {
++            "acteur": "mariam",
++            "os": "RightLeg",
++            "vers": "RightFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          }
+         }
+       },
+       "heros": {
+@@ -61330,6 +62117,56 @@
+             "humeur": "tendresse",
+             "contact": 1
+           }
++        ],
++        "bakary": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          },
++          {
++            "temps": 4.0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          }
++        ],
++        "mariam": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          },
++          {
++            "temps": 4.0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          }
+         ]
+       },
+       "plans": [
+@@ -61414,6 +62251,19 @@
+             -66.4
+           ],
+           "champ": 38
++        },
++        "bakary_mariam": {
++          "point": [
++            -4,
++            1.6,
++            -70.6
++          ],
++          "de": [
++            -1.8,
++            2.05,
++            -67.2
++          ],
++          "champ": 42
+         }
+       },
+       "objets": {
+@@ -61438,6 +62288,19 @@
+             "repos": true
+           }
+         ]
++      },
++      "assises": {
++        "mariam": {
++          "acteur": "bakary",
++          "os": "LeftArm",
++          "vers": "RightArm",
++          "part": 0.5,
++          "decalage": [
++            -0.06,
++            0.34,
++            -0.1
++          ]
++        }
+       }
+     },
+     "couronnement_sekou_retrait": {
+@@ -61451,11 +62314,14 @@
+       "appoint": 0.35,
+       "pieds_au_sol": {
+         "sika": true,
+-        "sekou": true
++        "sekou": true,
++        "bakary": true
+       },
+       "repos_fixe": {
+         "sika": 0,
+-        "sekou": 0
++        "sekou": 0,
++        "bakary": 0,
++        "mariam": 0
+       },
+       "poses": {
+         "main_k": {
+@@ -61476,6 +62342,70 @@
+             0,
+             0
+           ]
++        },
++        "porte_mariam": {
++          "LeftArm": [
++            -30,
++            0,
++            -12
++          ],
++          "RightArm": [
++            -30,
++            0,
++            12
++          ],
++          "LeftForeArm": [
++            -85,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -85,
++            0,
++            0
++          ]
++        },
++        "mariam_assise": {
++          "LeftUpLeg": [
++            -85,
++            0,
++            30
++          ],
++          "RightUpLeg": [
++            -85,
++            0,
++            -30
++          ],
++          "LeftLeg": [
++            90,
++            0,
++            0
++          ],
++          "RightLeg": [
++            90,
++            0,
++            0
++          ],
++          "LeftArm": [
++            -25,
++            0,
++            -10
++          ],
++          "RightArm": [
++            -25,
++            0,
++            10
++          ],
++          "LeftForeArm": [
++            -50,
++            0,
++            0
++          ],
++          "RightForeArm": [
++            -50,
++            0,
++            0
++          ]
+         }
+       },
+       "contacts": {
+@@ -61496,6 +62426,34 @@
+               -0.1
+             ]
+           }
++        },
++        "bakary": {
++          "Left": {
++            "acteur": "mariam",
++            "os": "LeftLeg",
++            "vers": "LeftFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          },
++          "Right": {
++            "acteur": "mariam",
++            "os": "RightLeg",
++            "vers": "RightFoot",
++            "part": 0.55,
++            "paume_surface": true,
++            "normale": [
++              0.5,
++              0.1,
++              0.866
++            ],
++            "doigts_etendus": false
++          }
+         }
+       },
+       "heros": {
+@@ -61597,6 +62555,56 @@
+             "humeur": "tendresse",
+             "contact": 0
+           }
++        ],
++        "bakary": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          },
++          {
++            "temps": 3.2,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "porte_mariam",
++            "contact": 1,
++            "regard": "kame",
++            "humeur": "tendresse"
++          }
++        ],
++        "mariam": [
++          {
++            "temps": 0,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          },
++          {
++            "temps": 3.2,
++            "position": [
++              -4,
++              -70.6
++            ],
++            "yaw": -136,
++            "pose": "mariam_assise",
++            "regard": "kame",
++            "humeur": "joie"
++          }
+         ]
+       },
+       "plans": [
+@@ -61667,6 +62675,19 @@
+             -66.4
+           ],
+           "champ": 38
++        },
++        "bakary_mariam": {
++          "point": [
++            -4,
++            1.6,
++            -70.6
++          ],
++          "de": [
++            -1.8,
++            2.05,
++            -67.2
++          ],
++          "champ": 42
+         }
+       },
+       "objets": {
+@@ -61691,6 +62712,19 @@
+             "repos": true
+           }
+         ]
++      },
++      "assises": {
++        "mariam": {
++          "acteur": "bakary",
++          "os": "LeftArm",
++          "vers": "RightArm",
++          "part": 0.5,
++          "decalage": [
++            -0.06,
++            0.34,
++            -0.1
++          ]
++        }
+       }
+     }
+   },
+@@ -61899,6 +62933,20 @@
+         "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
+         "pendant": "ch4_07_ewane"
+       }
++    ],
++    "capitale_region": [
++      {
++        "id": "mariam_couronnement",
++        "personnage": "mariam",
++        "corps": "mariam_grande",
++        "position": [
++          -4,
++          -70.6
++        ],
++        "orientation_deg": 150,
++        "si": "ch14.palais=epilogue & fin.issue=couronnement & ch14.bakary=rallie",
++        "pendant": "ch14_palais_06_couronnement"
++      }
+     ]
+   },
+   "reprises_contextuelles": {
+diff --git a/data/recit/scenes/ch14_palais_06_couronnement.json b/data/recit/scenes/ch14_palais_06_couronnement.json
+index ce49b2ba..6338e126 100644
+--- a/data/recit/scenes/ch14_palais_06_couronnement.json
++++ b/data/recit/scenes/ch14_palais_06_couronnement.json
+@@ -53,7 +53,9 @@
+     },
+     {
+       "dit": "bakary",
+-      "texte": "(Mariam sur les épaules, comme à la fête d'il y a sept ans.) Il y a une place pour moi au conseil, Majesté ? Je parle peu, mais je tiens les portes."
++      "texte": "(Mariam sur les épaules, comme à la fête d'il y a sept ans.) Il y a une place pour moi au conseil, Majesté ? Je parle peu, mais je tiens les portes.",
++      "plan": "insert",
++      "objet": "bakary_mariam"
+     },
+     {
+       "etiquette": "sans_bakary"
+diff --git a/game/characters/performance_pose.gd b/game/characters/performance_pose.gd
+index 3b4a9104..b5ad43a2 100644
+--- a/game/characters/performance_pose.gd
++++ b/game/characters/performance_pose.gd
+@@ -19,6 +19,8 @@ var contacts: Dictionary = {}
+ var open_palms: Array[String] = []
+ var contact_weight: float = 0.0
+ var focus: Dictionary = {}
++## Assise portée : le bassin suit les épaules réelles du porteur, jamais les pieds au sol.
++var seat: Dictionary = {}
+ var focus_point: Vector3 = Vector3.INF
+ var last_contact_error: Dictionary = {}
+ var last_gaze_error: float = INF
+@@ -113,6 +115,10 @@ func _process_modification_with_delta(delta: float) -> void:
+ 	var parent := skel.get_bone_parent(hips)
+ 	var parent_basis := skel.global_basis * (skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis())
+ 	skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) - parent_basis.inverse() * Vector3.UP * lift)
++	var support := _target(seat)
++	if support != Vector3.INF:
++		var shift := support - PerformanceReach.point(skel, hips)
++		skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) + parent_basis.inverse() * shift)
+ 	last_foot_error = absf(_feet_y(skel, feet) - height)
+ 	last_lying.clear()
+ 	if lying.size() >= 2 and float(lying[0]) > 0.0:
+diff --git a/game/story/scene_performance.gd b/game/story/scene_performance.gd
+index 9613ed52..5e03ea2f 100644
+--- a/game/story/scene_performance.gd
++++ b/game/story/scene_performance.gd
+@@ -200,6 +200,7 @@ func _apply(at: float) -> void:
+ 		(actor.pose as PerformancePose).breath = float(sample.get("souffle", 0.0))
+ 		var pose := actor.pose as PerformancePose
+ 		pose.contact_weight = float(sample.get("contact", 0.0))
++		pose.seat = _binding(spec.get("assises", {}).get(who, {}))
+ 		pose.focus = _binding({"acteur": str(sample.get("regard", "")), "os": "Head"})
+ 		var face := FaceLife.of(actor.model)
+ 		if face != null:
+@@ -266,7 +267,6 @@ func _clip(model: CharacterModel, sample: Dictionary) -> bool:
+ 	model.player.pause()
+ 	return true
+ 
+-
+ func _focus(shot: Dictionary, k: float) -> Vector3:
+ 	var who := str(shot.get("acteur_vise", ""))
+ 	var face := Vector3.INF
+diff --git a/tests/integration/test_coronation_reference.gd b/tests/integration/test_coronation_reference.gd
+index 9b53172f..d96904c7 100644
+--- a/tests/integration/test_coronation_reference.gd
++++ b/tests/integration/test_coronation_reference.gd
+@@ -161,3 +161,31 @@ func test_sekous_approach_starts_with_his_head_and_supports_inside_the_frame() -
+ 		await wait_process_frames(2)
+ 		assert_lt(float(take.actors.sekou.pose.last_foot_error),.015,"appui pendant le pas, pas seulement au départ")
+ 	take.settle()
++
++func test_mariam_sits_on_bakarys_shoulders_and_both_hands_support_her() -> void:
++	var place := await _place()
++	var take := await _take(place,"couronnement_fete")
++	assert_true(take.actors.has("mariam"))
++	assert_true(take.actors.has("bakary"))
++	if not take.actors.has("mariam") or not take.actors.has("bakary"):return
++	for frame in 20:
++		await wait_physics_frames(1)
++		var child: PerformancePose = take.actors.mariam.pose
++		var father: PerformancePose = take.actors.bakary.pose
++		var lateral: Vector3 = (father.last_points.LeftArm as Vector3).direction_to(father.last_points.RightArm)
++		assert_gt(((child.last_points.RightLeg as Vector3)-(child.last_points.LeftLeg as Vector3)).dot(lateral),.26,"genoux de part et d’autre du cou, sans croisement")
++		var support: Vector3 = (father.last_points.LeftArm as Vector3).lerp(father.last_points.RightArm,.5)+Vector3(-.06,.34,-.1)
++		assert_lt((child.last_points.Hips as Vector3).distance_to(support),.015,"bassin assis sur les épaules")
++		for side in ["Left","Right"]:
++			assert_lt(float(father.last_contact_error.get(side,INF)),.025,"paume sous le mollet")
++
++func test_an_unrallied_bakary_does_not_create_a_carried_child() -> void:
++	var state := Boot.debug_state("chapitre14_palais_couronnement")
++	state.place="capitale_region"
++	state.position=Vector3(0,0,-66)
++	state.flags["ch14.palais"]="epilogue"
++	state.flags["ch14.bakary"]="tue"
++	var place := await _place(state)
++	var take := await _take(place,"couronnement_fete")
++	assert_false(take.actors.has("bakary"))
++	assert_false(take.actors.has("mariam"))

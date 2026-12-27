@@ -2490,3 +2490,8 @@ Première main tenue avant la promesse, retrait après la réponse ; Sékou appr
 ### Couronnement — raccord continu sur 61c2aed1
 
 Archive core/game/data/tools comparée à Git : aucun écart. Départ debug auteur couronnement, adaptation spatiale seule à la capitale régionale ; il ne s’agit pas d’une vraie sortie du siège. Palais, antichambre, trois combats, retour et couronnement atteints en **1 303,567 s jouées / 89,44 s réelles**. Enveloppe et GameState relus, fin couronnement, choix / gains conservés. Film muet **2 218 images / 92,417 s**, ensemble relu toutes les dix secondes ; capture jusqu’au début du générique, conducteur poursuivi sans passer le générique. Le champ `scene_finie` du banc signifie ici « générique commencé », pas scène terminée ; fin contrôlée séparément. Sept textures, quatre ObjectDB et une ressource signalées à la fermeture : origine encore à isoler. Premier lancement bloqué par service graphique macOS avant image, classé défaut de capture puis relancé. Mariam / balcon encore absents sur cette source, aucun 18/20. Preuves `couronnement-continuite-*`.
+
+
+### Couronnement — portage de Mariam rejeté, ressource documentée
+
+Prototype réel avec assise liée aux épaules, contacts des mollets et contrôle des genoux séparés : **34 tests / 675 assertions passaient**, mais la jupe traverse le visage / cou de Bakary dans le natif V12. Versions de dos et genoux croisés également rejetées. Prototype retiré des fichiers jouables ; patch de reproduction, trois rejets et demande Blender précise dans `art/animation/mariam_portee/`. Il faut une tenue dédiée correctement déformée en pose assise ; ne pas masquer ce défaut par le cadrage ni réécrire la réplique. Le balcon peut avancer indépendamment.
