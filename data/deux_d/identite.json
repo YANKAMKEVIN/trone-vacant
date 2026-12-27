@@ -1,5 +1,5 @@
 {
-  "_doc": "Identité des personnages peints en 2D : chaque planche de marche est comparée côte à côte à son modèle 3D officiel (tools/assets/fiche_3d.py) avant d'entrer dans le jeu. « conforme » : c'est bien lui ; « a_refaire » : la planche ne lui ressemble pas, elle doit être repeinte (audit du 14 décembre, après la remarque de Kevin sur Kamé). « sans_modele » : personnage sans modèle 3D (peint d'après sa fiche écrite), à comparer dès qu'un modèle existe.",
+  "_doc": "Identité des personnages peints en 2D : chaque planche de marche est comparée côte à côte à son modèle 3D officiel (tools/assets/fiche_3d.py) avant d'entrer dans le jeu. « conforme » : c'est bien lui ; « a_refaire » : la planche ne lui ressemble pas, elle doit être repeinte (audit du 14 décembre, après la remarque de Kevin sur Kamé). « sans_modele » : personnage sans modèle 3D (peint d'après sa fiche écrite), à comparer dès qu'un modèle existe. Kassoum (27 décembre) : visage, âge, barbe et vert de la tenue concordent ; la coupe diffère encore (cape et tunique en 3D, tunique croisée et baudrier en 2D).",
   "conforme": [
     "etonde",
     "mere_aya",
@@ -72,6 +72,7 @@
     "ndeye",
     "kalla",
     "tchakounte",
+    "kassoum",
     "nanga",
     "tano"
   ],
@@ -109,7 +110,6 @@
     "ngando",
     "akwa",
     "ekwalla",
-    "kassoum",
     "ma_ekobo",
     "pa_eboa",
     "sahko",

@@ -2,18 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl6k1b4h3p4gx"
-path.s3tc="res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.s3tc.ctex"
-path.etc2="res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.etc2.ctex"
+uid="uid://bni2ykr3wc3tb"
+path.s3tc="res://.godot/imported/kassoum_0.jpg-7fb719bc3668a695a92ed518a36ae9a7.s3tc.ctex"
+path.etc2="res://.godot/imported/kassoum_0.jpg-7fb719bc3668a695a92ed518a36ae9a7.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "913fe46624a344127380f12ad632e6ee"
+}
 
 [deps]
 
-source_file="res://assets/personnages/variantes/kassoum.jpg"
-dest_files=["res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.s3tc.ctex", "res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.etc2.ctex"]
+source_file="res://assets/personnages/kassoum/kassoum_0.jpg"
+dest_files=["res://.godot/imported/kassoum_0.jpg-7fb719bc3668a695a92ed518a36ae9a7.s3tc.ctex", "res://.godot/imported/kassoum_0.jpg-7fb719bc3668a695a92ed518a36ae9a7.etc2.ctex"]
 
 [params]
 
