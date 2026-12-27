@@ -64,6 +64,16 @@ Tout nouveau personnage humain passe par cet outil (test : chaque humain de `mod
 dans la charte). Limite connue : Ndoumbé n'a que 2 % de peau trouvée (robe, bijoux), et le
 visage de Kamé l'est en partie ; le lot B3 (héros refaits de près) refera leurs masques.
 
+### La peau du corps au ton du visage (27 décembre) [D]
+
+`tools/assets/peau_corps.py <id>` (réglages : `data/personnages/peau_corps.json`) reprend un corps dont la
+peau ne va pas avec le visage : fentes du masque bouchées le long des coutures UV, bracelets et tenue sortis
+du masque, clarté d'ensemble ramenée au ton du visage (le grain reste). À lancer une fois sur un GLB neuf.
+Essomba : bras jusqu'à 1,5 fois plus clairs que le visage et bracelets de laiton pris pour de la peau. Garde :
+`tools/assets/test_peau_corps.py`. **Au sol dans la salle du trône**, une peau paraît pâle parce que tout
+le reste est rouge : au pixel, le visage d'Essomba mort est brun (154, 61, 33) sur un sol (138, 29, 12). Toutes
+lampes éteintes, il reste pareil : c'est l'ambiante grise du lieu (`ambient` de `salle_du_trone.json`), pas le matériau.
+
 ## La planche de contrôle
 
 `tools/planche_peaux.sh` (job CI « Planche des peaux ») pose chaque héros de

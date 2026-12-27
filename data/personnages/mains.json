@@ -1,0 +1,9 @@
+{
+ "_doc": "Mains qui se ferment sur une arme (docs/tech/combat.md). modele : reprise des doigts dans le GLB par tools/assets/main_prise.py, distances en mètres dans le repère de l'os de la main (y vers les doigts, 0 aux jointures) : phalanges (base de chaque phalange), fondu (demi-largeur des transitions), paume (la peau passe de l'avant-bras à la main entre ces deux places). prise : pose jouée par WeaponGrip quand une arme est tenue : doigts_deg (flexion des trois phalanges, absolue), decalage_m (place du manche dans la main, remplace `position` d'armes_combat.json). Personnage absent : main et arme d'avant. Valeurs [D] du 27 décembre.",
+ "mains": {
+  "essomba": {
+   "modele": {"phalanges": [0.0, 0.032, 0.058], "fondu": 0.007, "paume": [-0.045, -0.012]},
+   "prise": {"doigts_deg": [58, 74, 60], "decalage_m": [0, 0.000, 0.026]}
+  }
+ }
+}
