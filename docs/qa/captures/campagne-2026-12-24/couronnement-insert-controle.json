@@ -1,0 +1,47 @@
+{
+  "source": "612acb9c + correction partagée de caméra avant commit",
+  "diagnostic": "Deux inserts successifs du même corps visible gardaient le premier objet. La voix hors champ du griot filme Kamé ; sa propre réponse au sujet de la couronne gardait le plan de fête.",
+  "correction": "Conserver un plan ne conserve plus un objet différent explicitement demandé. Le même objet garde son cadrage, avec respiration légère permise.",
+  "preuve": "Natifs 200 comparés avant / après ; seul correctif de caméra, aucune nouvelle animation.",
+  "avant": {
+    "video": "/private/tmp/codex-coronation-v1.mp4",
+    "images": 1249,
+    "fps": 24,
+    "audio": false,
+    "revue": "Ensemble 0–50 s toutes les 10 s et natifs 200 / 950 relus."
+  },
+  "apres": {
+    "capture": "/private/tmp/codex-coronation-v2",
+    "images": 1249,
+    "fps": 24,
+    "audio": false,
+    "revue": "Natif 200 relu ; pas une revue intégrale du deuxième film."
+  },
+  "tests": {
+    "avant": {
+      "tests": 2,
+      "reussis": 0,
+      "assertions_ok": 1,
+      "assertions": 5
+    },
+    "apres": {
+      "tests": 2,
+      "reussis": 2,
+      "assertions": 7
+    },
+    "selection_etendue": {
+      "scripts": 29,
+      "tests": 183,
+      "assertions": 6789,
+      "secondes": 88.929,
+      "avertissements_gut": 4
+    }
+  },
+  "limites": [
+    "Couronnement non finalisé : mains, épaule de Sékou, exposition et cadre final restent à travailler.",
+    "Capture construite, pas parcours continu depuis le siège.",
+    "Arrêt du banc avant la fin complète du générique ; nettoyage du conducteur encore signalé.",
+    "Cadence fixe, aucune mesure de fluidité humaine.",
+    "Aucun 18/20."
+  ]
+}

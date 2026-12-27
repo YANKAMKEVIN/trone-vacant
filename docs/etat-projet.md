@@ -2475,3 +2475,8 @@ Parcours de non-régression après le serment : Prix fort 3D régional **19,97 s
 ### Serment — raccord vérifié en campagne
 
 Archive **c4262af2** identique aux fichiers Git, même sauvegarde réelle de sortie du siège : chapitre 14 terminé, Prix fort atteint en **1 321,317 s jouées / 73,78 s réelles**. Enveloppe et GameState relus. Équipe, sac, gains et tous les drapeaux finaux **identiques** à la traversée 02ed6895 avant le nouveau serment. Film muet **707 images / 29,458 s** relu depuis le rapprochement jusqu’à la réponse de Kamé face à Essomba dans la salle du trône ; `serment-jumeaux-continuite.json`. La continuité ne reproduit pas les erreurs ObjectDB du bot à sortie immédiate ; sept textures GPU restent signalées à la fermeture. Mains et matières encore stylisées ; aucun 18/20. Prochain chantier : diagnostic natif du couronnement.
+
+
+### Couronnement — diagnostic et caméra partagée
+
+Banc régional avant modification : **1 249 images / 52,042 s**, ensemble relu. Deux inserts successifs du même corps gardaient le premier objet : la voix hors champ du griot cadre Kamé, puis sa réponse sur la couronne gardait la fête vue de dos. Correction reproduite par **2 tests rouges / 5 assertions**, puis **2 tests verts / 7 assertions** ; nouveau natif 200 comparé et cadrage de couronne rétabli. Un même objet conserve le plan et sa respiration légère. **183 tests / 6 789 assertions, 29 scripts**, réussis en 88,929 s ; quatre avertissements GUT, aucun script ignoré ou en erreur détecté. Les mains sont encore trop tardives / peu lisibles, Sékou ne touche pas l’épaule décrite, lumière orangée et cadre final à reprendre. Aucune nouvelle animation ni aucun 18/20 revendiqués pour ce correctif.

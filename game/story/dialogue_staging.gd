@@ -208,7 +208,7 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "", 
 		side = DialogueFrame.side_of(face, other, _current_eye())
 		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
 		pose = _unblocked(pose, face, kind, other, side)
-	if bool(move.get("garde", false)) and not shot.is_empty() and camera != null and camera.current:
+	if bool(move.get("garde", false)) and not shot.is_empty() and camera != null and camera.current and (kind != DialogueCut.INSERT or str(shot.get("objet", "")) == object):
 		return
 	if _external_cut: move = move.merged({"coupe":true}, true)
 	_external_cut = false
