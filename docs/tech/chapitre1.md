@@ -129,3 +129,6 @@ tant que `ch1.etape` vaut `montee` ou `foyer` ; elle se referme ensuite d'elle-m
 `"battants": {"si": "<condition>", "duree": <s>, "ouverture": <0 à 1>}` ; sans elle, le modèle n'est pas touché
 (`porte_refuge` et `porte_cour` d'`ecole_monts`, même modèle, peuvent la recevoir). Une silhouette se place derrière,
 vers (0 ; −30,2). La collision de la porte reste pleine.
+La pièce derrière (planches sombres, sol dallé), les éclats de crépi des battants et le couvre-joint viennent de
+`tools/assets/porte_monastere.py` (dans l'atlas du modèle, à lancer une fois sur le GLB d'avant). Les deux appliques
+murales portent chacune une flamme (énergie 0,6, portée 6 m [D]) ; plus aucune au milieu de la baie.

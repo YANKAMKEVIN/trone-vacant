@@ -47,13 +47,23 @@
   "torches": [
     {
       "position": [
-        0,
-        2.4,
-        -28.8
+        -1.88,
+        2.6,
+        -28.35
       ],
       "color": "e8873a",
-      "energy": 3.0,
-      "range": 10.0
+      "energy": 0.6,
+      "range": 6.0
+    },
+    {
+      "position": [
+        1.88,
+        2.6,
+        -28.35
+      ],
+      "color": "e8873a",
+      "energy": 0.6,
+      "range": 6.0
     },
     {
       "position": [
