@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0r8w27j7u8ei"
-path.s3tc="res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.s3tc.ctex"
-path.etc2="res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.etc2.ctex"
+uid="uid://bfydmsjhwp4ff"
+path.s3tc="res://.godot/imported/monts_dalles_douces.jpg-74644ca2c3d9be98e410e49e2c4323fc.s3tc.ctex"
+path.etc2="res://.godot/imported/monts_dalles_douces.jpg-74644ca2c3d9be98e410e49e2c4323fc.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personnages/variantes/etonde.jpg"
-dest_files=["res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.s3tc.ctex", "res://.godot/imported/etonde.jpg-3e702b2b1e66663f63edac7642a7df14.etc2.ctex"]
+source_file="res://assets/decor/chapitre1/textures/monts_dalles_douces.jpg"
+dest_files=["res://.godot/imported/monts_dalles_douces.jpg-74644ca2c3d9be98e410e49e2c4323fc.s3tc.ctex", "res://.godot/imported/monts_dalles_douces.jpg-74644ca2c3d9be98e410e49e2c4323fc.etc2.ctex"]
 
 [params]
 

@@ -89,7 +89,7 @@ func test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it() -> void:
 
 
 func test_bodies_without_an_hd_face_keep_their_look() -> void:
-	var body := CharacterModel.create("tchakounte")
+	var body := CharacterModel.create("chasseur_pieges")
 	add_child_autofree(body)
 	assert_null(FaceLife.of(body))
 

@@ -1,5 +1,5 @@
 {
-  "_doc": "Coiffures HD des héros (lot B3 suite, docs/tech/coiffure.md), lues par tools/assets/coiffure/coiffure_hd.py. Toutes les valeurs sont des [D] du 12 décembre. style : maillage (coiffure modélisée d'un bloc, bloc.py : maillage = GLB source dans art/, seuil de luminance coiffure / mannequin, part_crane, ecart_echelle, echelle, decalage_m, ecart_crane_m, texture_px, fondu_bas, fondu_haut, fondu_grain ; dessous_bord_m : hauteur du bord du dessous ; crane_peau : couleur de la peau du crâne ; opaque_au_dessus et seuil_opaque : triangles du haut, sombres, gardés opaques ; fermer_crane : crâne refermé en peau (crane.py) avec crane_peau_m, cuir_au_dessus (cuir chevelu sombre au-dessus), normale_m, uv_visage_m, bord_peint_m et sombre (cheveux peints repeints), sombre_nuque, face_cos, noir_m, nuque_cos, noir_marge_px (sombre repeint hors de la face), nuque_pres_m, nuque_loin_m, nuque_flou_m (peau lissée en 3D), face_garde_cos (la face garde sa peinture, en fondu)), vanilles (mèches torsadées dressées qui remplissent le volume de la coiffure Meshy), tresses (tresses fines qui tombent), ras (petites boucles ras), locks (locks du dessus, là où la coiffure Meshy dépasse epaisseur_min_m : longueur_m, pas_m, dressage puis chute vers l'avant (avant, cote, chute, raideur), ecart_crane_m ; couches : autres couches qui changent ces réglages) ; cartes : mèches plates peintes au lieu de tubes (largeur du ruban = 2 × rayon_m × largeur, variantes de l'atlas). ecart_m : écart entre deux racines ; rayon_m : rayon d'une mèche à la racine ; cotes : côtés du tube ; torons : torons enroulés (2 vanille, 3 tresse, 0 rond) et relief (part du rayon) ; v_par_metre : tuiles de texture par mètre de mèche (un tour de toron par tuile) ; longueur (part de l'épaisseur Meshy), longueur_min_m, longueur_max_m ; dressage (vers le haut), desordre, ondulation, retombe ; renflement (la mèche s'arrondit au milieu) et effilage (amincie au bout) ; tresses : longueur_m, pas_m, raideur, ecart_corps_m, visage_libre_cos (aucune racine devant le visage), racine_bas ; couleur et reflet : mèches (sRGB) ; dessous et dessous_reflet : cheveux ras sous les mèches ; dessous_m : hauteur du dessous au-dessus du crâne ; dessous_max_m : épaisseur Meshy au-delà de laquelle un triangle ne fait pas partie du dessous ; dessous_tuiles : répétitions de sa texture ; graine : tirage reproductible.",
+  "_doc": "Coiffures HD des héros (lot B3 suite, docs/tech/coiffure.md), lues par tools/assets/coiffure/coiffure_hd.py. Toutes les valeurs sont des [D] du 12 décembre. style : couronne (Sékou, couronne.py : crâne refermé, couronne de cheveux courts fermée et collée au crâne, retouche de la peinture du visage) ; maillage (coiffure modélisée d'un bloc, bloc.py : maillage = GLB source dans art/, seuil de luminance coiffure / mannequin, part_crane, ecart_echelle, echelle, decalage_m, ecart_crane_m, texture_px, fondu_bas, fondu_haut, fondu_grain ; dessous_bord_m : hauteur du bord du dessous ; crane_peau : couleur de la peau du crâne ; opaque_au_dessus et seuil_opaque : triangles du haut, sombres, gardés opaques ; fermer_crane : crâne refermé en peau (crane.py) avec crane_peau_m, cuir_au_dessus (cuir chevelu sombre au-dessus), normale_m, uv_visage_m, bord_peint_m et sombre (cheveux peints repeints), sombre_nuque, face_cos, noir_m, nuque_cos, noir_marge_px (sombre repeint hors de la face), nuque_pres_m, nuque_loin_m, nuque_flou_m (peau lissée en 3D), face_garde_cos (la face garde sa peinture, en fondu)), vanilles (mèches torsadées dressées qui remplissent le volume de la coiffure Meshy), tresses (tresses fines qui tombent), ras (petites boucles ras), locks (locks du dessus, là où la coiffure Meshy dépasse epaisseur_min_m : longueur_m, pas_m, dressage puis chute vers l'avant (avant, cote, chute, raideur), ecart_crane_m ; couches : autres couches qui changent ces réglages) ; cartes : mèches plates peintes au lieu de tubes (largeur du ruban = 2 × rayon_m × largeur, variantes de l'atlas). ecart_m : écart entre deux racines ; rayon_m : rayon d'une mèche à la racine ; cotes : côtés du tube ; torons : torons enroulés (2 vanille, 3 tresse, 0 rond) et relief (part du rayon) ; v_par_metre : tuiles de texture par mètre de mèche (un tour de toron par tuile) ; longueur (part de l'épaisseur Meshy), longueur_min_m, longueur_max_m ; dressage (vers le haut), desordre, ondulation, retombe ; renflement (la mèche s'arrondit au milieu) et effilage (amincie au bout) ; tresses : longueur_m, pas_m, raideur, ecart_corps_m, visage_libre_cos (aucune racine devant le visage), racine_bas ; couleur et reflet : mèches (sRGB) ; dessous et dessous_reflet : cheveux ras sous les mèches ; dessous_m : hauteur du dessous au-dessus du crâne ; dessous_max_m : épaisseur Meshy au-delà de laquelle un triangle ne fait pas partie du dessous ; dessous_tuiles : répétitions de sa texture ; graine : tirage reproductible.",
   "kame_adulte": {
     "style": "maillage",
     "graine": 1,
@@ -88,18 +88,135 @@
     "garder_bas": true
   },
   "sekou": {
-    "style": "ras",
+    "style": "couronne",
     "graine": 4,
-    "ecart_m": 0.0055,
-    "rayon_m": 0.0016,
-    "cotes": 4,
-    "segments": 1,
-    "longueur_m": 0.005,
-    "couleur": "e3ddd3",
+    "crane_finesse": 26,
+    "bord_crane": [[0, 38], [30, 36], [45, 25], [55, 10], [85, 8], [93, 8], [126, 0], [140, -14], [150, -22], [180, -26]],
+    "bord_coupe": [[0, 38], [30, 36], [45, 25], [55, 10], [84, 8], [92, 22], [116, 22], [126, 0], [140, -14], [150, -22], [180, -26]],
+    "oreille_deg": [84, 127, -6, 31],
+    "raccord_deg": 9,
+    "front_deg": 16,
+    "nuque_deg": 16,
+    "lissage": 40,
+    "couronne_finesse": 44,
+    "calvitie_normale": [0.35, 0.94],
+    "calvitie_cos": 0.42,
+    "bas_cheveux": [[60, 10], [80, 12], [92, 24], [116, 24], [126, 3], [150, -16], [180, -20]],
+    "touffe_m": 0.0075,
+    "epaisseur_m": 0.003,
+    "relief_m": 0.0022,
+    "fondu_deg": 7,
+    "couleur": "e9e4db",
     "reflet": "ffffff",
-    "dessous": "bdb5aa",
-    "dessous_reflet": "d9d2c7",
-    "dessous_m": 0.0008,
-    "dessous_tuiles": 14
+    "dessous": "d2cabf",
+    "dessous_reflet": "efeae1",
+    "dessous_tuiles": 14,
+    "retouche": {
+      "graine": 3,
+      "axe": 1028,
+      "net_px": 235,
+      "flou_px": 2,
+      "unir": 0.65,
+      "sommet_px": 90,
+      "peau_avant_deg": 2,
+      "copies": [
+        {
+          "zone": [875, 315, 50, 75],
+          "miroir": true
+        },
+        {
+          "zone": [662, 520, 82, 85],
+          "miroir": true
+        },
+        {
+          "zone": [900, 580, 52, 60],
+          "de": [-95, 20]
+        },
+        {
+          "zone": [1083, 512, 32, 75],
+          "miroir": true
+        },
+        {
+          "zone": [1172, 560, 66, 62],
+          "miroir": true
+        },
+        {
+          "zone": [1147, 430, 28, 14],
+          "miroir": true
+        },
+        {
+          "zone": [1250, 418, 22, 18],
+          "miroir": true
+        },
+        {
+          "zone": [1298, 408, 30, 16],
+          "de": [0, 45]
+        },
+        {
+          "zone": [915, 755, 42, 32],
+          "miroir": true
+        },
+        {
+          "zone": [1358, 712, 98, 82],
+          "miroir": true
+        },
+        {
+          "zone": [1558, 610, 55, 52],
+          "de": [-95, 10]
+        },
+        {
+          "zone": [1470, 800, 75, 38],
+          "de": [-110, -10]
+        },
+        {
+          "zone": [1660, 862, 30, 45],
+          "de": [-70, 0]
+        },
+        {
+          "zone": [908, 857, 40, 14],
+          "de": [0, -16]
+        },
+        {
+          "zone": [1188, 158, 20, 28],
+          "de": [-40, 0]
+        },
+        {
+          "zone": [768, 405, 52, 42],
+          "de": [-10, -75]
+        },
+        {
+          "zone": [1282, 408, 72, 44],
+          "de": [20, -80]
+        },
+        {
+          "zone": [765, 935, 175, 42],
+          "de": [330, 0]
+        },
+        {
+          "zone": [840, 148, 115, 22],
+          "de": [0, 45]
+        }
+      ],
+      "barbe": {
+        "zones": [[ [490, 650], [600, 665], [750, 725], [850, 730], [910, 805], [1020, 785], [1140, 805], [1200, 730], [1310, 710], [1450, 665], [1570, 650], [1590, 780], [1350, 870], [1020, 880], [700, 870], [520, 820]],
+          [[485, 480], [530, 480], [565, 690], [490, 690]],
+          [[1571, 480], [1526, 480], [1491, 690], [1566, 690]]
+        ],
+        "sauf": [[ [880, 718], [950, 683], [1030, 693], [1110, 683], [1165, 718], [1095, 760], [965, 760]]
+        ],
+        "bord_px": 14,
+        "fond": "8a7466",
+        "couleurs": [
+          "f2ede4",
+          "d9d1c6",
+          "b8aea2",
+          "8d8379"
+        ],
+        "nombre": 26000,
+        "longueur": [7, 15]
+      },
+      "barbe_haut_px": 640,
+      "yeux": [[894, 460, 46, 18], [1164, 458, 46, 18]]
+    }
   }
 }
