@@ -50,3 +50,22 @@ func test_prologue_places_are_valid() -> void:
 		var layout := RoomLayout.load_place(place_id)
 		assert_eq(layout.validate(), [] as Array[String], place_id)
 		assert_false(str(layout.data.get("nom", "")).is_empty(), "%s a un nom" % place_id)
+
+
+func test_the_siege_light_preserves_the_prologue_and_the_room_geometry() -> void:
+	var base := RoomLayout.load_place("salle_du_trone")
+	var original := base.data.duplicate(true)
+	var siege := RoomLayout.load_place("salle_du_trone","siege")
+	assert_eq(siege.validate(),[] as Array[String])
+	assert_eq(siege.size,base.size,"aucun volume déplacé pour la lumière")
+	assert_eq(siege.columns,base.columns,"les appuis du duel gardent les mêmes obstacles")
+	assert_eq(siege.data.torches.size(),base.data.torches.size(),"mêmes sources et budget")
+	for i in siege.data.torches.size():
+		var source: Dictionary = siege.data.torches[i]
+		var old: Dictionary = base.data.torches[i]
+		assert_eq(source.position,old.position)
+		if bool(old.get("flame",true)):
+			assert_lt(float(source.energy),float(old.energy),"les peaux ne reçoivent plus le feu surpuissant")
+	assert_eq(base.data,original,"la variante ne mute pas le cache du prologue")
+	assert_eq(RoomLayout.load_place("salle_du_trone").data,original,"rechargement de la salle d’origine intact")
+	assert_eq(RoomLayout.load_place("salle_du_trone","deuil").lighting,"deuil")

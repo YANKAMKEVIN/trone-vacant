@@ -1,0 +1,42 @@
+{
+  "capture": "V11 construite, même récit et mêmes corps que V9, seule la lumière change",
+  "images": 520,
+  "fps": 24,
+  "audio": false,
+  "comparaison": [
+    "V9 avant",
+    "V10 rejetée : mourant trop sombre",
+    "V11 retenue : remplissage neutre remonté"
+  ],
+  "regression": {
+    "scripts": 15,
+    "tests": 107,
+    "assertions": 5492,
+    "warnings": 4
+  },
+  "parcours": [
+    {
+      "dimension": "3d",
+      "route": "prologue",
+      "ok": true,
+      "secondes_reelles": 8.36
+    },
+    {
+      "dimension": "3d",
+      "route": "chapitre14_palais_region",
+      "ok": true,
+      "secondes_reelles": 16.53
+    },
+    {
+      "dimension": "2d",
+      "route": "chapitre14_palais",
+      "ok": true,
+      "secondes_reelles": 6.36
+    }
+  ],
+  "limites": [
+    "Textures de peau toujours inégales.",
+    "Aucune conclusion sur la fluidité réelle.",
+    "La continuité c9ddbad5 précède cette variante lumineuse ; nouvelle continuité à confirmer."
+  ]
+}

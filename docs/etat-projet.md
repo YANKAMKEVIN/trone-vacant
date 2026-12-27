@@ -10,6 +10,10 @@ Contacts de Sika auparavant rangés parmi les figurants : aucune contrainte sur 
 
 Crâne relevé hors du tapis, bras couchés sobres, Kamé rapproché et toujours agenouillé ; Akissi ferme les yeux avec la paume, tient le contact sous la narration puis retire sa main avant disparition du corps. Le test d’attente reproduit puis corrige un décrochage de 6,9 cm. Caméra du contact dégagée du genou de Kamé. Capture construite V9 : **520 images / 21,667 s**, muette et minimisée, preuves dans `docs/qa/captures/campagne-2026-12-24/essomba-reference-*`. Textes, choix et conséquences préservés. **100 tests / 5 446 assertions, 14 scripts** réussis ; Prix fort 3D / 2D réussis en **16,9 / 6,17 s** ; continuité **c9ddbad5** terminée depuis la sortie exacte du siège : **1 340,067 s jouées**, Prix fort atteint, enveloppe valide ; raccord natif de **794 images / 33,083 s** relu jusqu’à la réplique de l’aube. Dominante orange, peaux et témoins restent à travailler : aucune note de 18/20 validée.
 
+## Lumière du palais — variante de siège
+
+Feux moins saturés et moins spéculaires, remplissage plus neutre après comparaison native V9/V10/V11. Nuit du prologue et deuil préservés, aucune géométrie déplacée. **107 tests / 5 492 assertions (15 scripts)** réussis ; prologue 3D et Prix fort 3D/2D passent. Peaux et jeu des témoins encore perfectibles. La continuité de la scène est validée sur `c9ddbad5` ; sa reprise avec la variante lumineuse reste à confirmer. Prochain chantier : premier Soin, maintien du contact sous le texte et appuis de Ndèye.
+
 ## Reprise après la pause — chapitres 2 et 3
 
 Reprise autorisée par Kevin, même branche et PR **#431 en brouillon**, sans fusion. Main intégré : **143ef044**. Dernière CI générale verte : **9fa96598**, **3 052 tests / 249 237 assertions dans 488 scripts** (run `51779989261`), antérieure aux derniers lots ; CI sur `d03b3479` vérifiée verte (contrôles, tests, bots et APK) ; les derniers lots sont poussés, leur CI reste à confirmer. Orphelins et avertissements de fermeture restent suivis.
