@@ -1,0 +1,15 @@
+{
+ "_doc": "Chemise de forgeron du doyen Tchakounté (tools/assets/chemise_tchakounte.py) : orange dans sa figure 2D, elle passait en 3D pour des bras nus sous le feu de Sombé. Brique sombre à trame visible, peau du bras jusqu'au revers, tablier d'une seule teinte. Longueurs en mètres sur le modèle en T : manche_x [début sûr, revers], poignet_x : fin de l'avant-bras nu ; chemise_y, rouge : rapport rouge/vert au-delà duquel un texel du torse est de la chemise ; tablier_y : [bas du raccord, haut]. Valeurs [D] du 27 décembre.",
+ "chemise": "5e2a1b",
+ "rouge": 1.6,
+ "chemise_y": [1.1, 1.5],
+ "manche_x": [0.2, 0.346],
+ "poignet_x": 0.58,
+ "nuque_y": 1.33,
+ "peau": "594237",
+ "tablier": "755741",
+ "tablier_x": 0.32,
+ "tablier_y": [0.68, 0.9],
+ "trame": 0.07,
+ "relief": [0.5, 1.3]
+}

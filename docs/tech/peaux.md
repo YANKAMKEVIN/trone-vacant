@@ -88,6 +88,10 @@ de Modou des bandes au bord des morceaux d'atlas : bras bleus de Néné, tempes 
 **couleur** (`data/personnages/peau_nue.json`) : la tenue y garde l'image d'origine, et le masque est complété. Un
 nouveau corps habillé par `tenue.py` reçoit son entrée. Contrôle : `tools/assets/test_peau_nue.py`.
 
+Doyen Tchakounté : l'orange clair de ses épaules à Sombé était sa **chemise** retroussée (orange dans sa figure 2D),
+pas sa peau. `tools/assets/chemise_tchakounte.py` la passe en brique sombre à trame visible et prolonge la peau
+jusqu'au revers. Contrôle : `tools/assets/test_chemise_tchakounte.py`.
+
 ## La planche de contrôle
 
 `tools/planche_peaux.sh` (job CI « Planche des peaux ») pose chaque héros de
