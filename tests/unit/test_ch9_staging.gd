@@ -51,7 +51,8 @@ func test_pa_eboa_dies_on_the_bank_before_a_floating_pirogue() -> void:
 	assert_lt(float(takes.rive_pousse.poses.a_kame._sol[1]), 1.0)
 	assert_gt(float(takes.rive_pousse.poses.a_kame._sol[1]), 0.2, "assis au-dessus du lit du fleuve, pas dedans")
 	var fall: Array = takes.rive_perche.acteurs.pa_eboa
-	assert_eq(str(fall[-1].pose), "a_terre", "il finit étendu, pas à genoux")
+	assert_eq(str(fall[-1].get("clip", "")), "chute", "il finit étendu, pas à genoux")
+	assert_false(bool(fall[-2].get("clip_fin", false)), "la chute se joue, elle ne saute pas à sa dernière image")
 	assert_gt(float(fall[0].position[1]), float(seat[1]) + 3.0, "il reste sur la berge")
 	var pole: Array = takes.rive_perche.objets.perche
 	assert_eq(str(pole[0].acteur), "pa_eboa")

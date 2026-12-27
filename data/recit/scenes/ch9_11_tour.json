@@ -34,13 +34,17 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "tour_saut"
+      "id": "tour_bord"
     },
     {
       "dit": "kame",
       "texte": "(Modou recule jusqu'au bord, regarde Kamé, et saute. En bas, sa galère l'attend déjà.)",
       "plan": "insert",
       "objet": "bord"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "tour_saut"
     },
     {
       "evenement": "acte",
