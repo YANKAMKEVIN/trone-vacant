@@ -25,7 +25,7 @@ PIECES = {
     "rempart": (roi.wall, 1, NONE), "tour_rempart": (roi.tower, 2, NONE), "porte_ekondo": (roi.gatehouse, 3, NONE), "maison_ekondo": (roi.house, 4, NONE), "maison_ekondo_claire": (lambda m, rng: roi.house(m, rng, 2.5, 2.8, 2.7, "terre_claire"), 5, NONE),
     "maison_ekondo_haute": (lambda m, rng: roi.house(m, rng, 3.0, 3.0, 3.2, "terre", True), 6, NONE), "maison_arcades": (roi.long_house, 7, NONE), "palais_ekondo": (roi.palace, 8, NONE), "anneau_ekondo": (roi.crown, 9, ("anneau_",), False),
     "grande_roue": (ville.water_wheel, 10, NONE), "monolithe": (ville.monolith, 11, NONE), "arche_rois": (ville.stone_arch, 12, NONE), "etal_ekondo": (ville.market_stall, 13, NONE), "jardin_suspendu": (ville.planter, 14, NONE), "lanterne_ekondo": (ville.lantern, 15, NONE),
-    "banniere_palais": (ville.glyph_banner, 16, NONE), "volee_royale": (ville.grand_steps, 17, NONE), "cuves_teinture": (ville.dye_vats, 18, NONE), "etendoir": (ville.drying_cloth, 19, NONE), "parapet_ekondo": (ville.parapet, 20, NONE),
+    "banniere_palais": (ville.glyph_banner, 16, NONE), "volee_royale": (ville.grand_steps, 17, NONE), "cuves_teinture": (ville.dye_vats, 18, NONE), "parapet_ekondo": (ville.parapet, 20, NONE),  # etendoir : tools/assets/etendoir.py
     "palmier_royal": (ville.palm, 21, NONE), "vasque_feu": (ville.fire_bowl, 22, NONE), "grand_tambour": (ville.great_drum, 23, NONE),
 }
 

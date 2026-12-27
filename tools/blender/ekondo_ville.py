@@ -136,18 +136,6 @@ def dye_vats(m, rng):
         _limb(f"cuve_baton_{i}", [(x + .3, y, .4), (x + .9, y + .4, 1.9)], .05, .04, m["bois"], 6)
 
 
-def drying_cloth(m, rng):
-    """Étendoir des teinturiers, neuf mètres : trois étoffes hautes qui claquent."""
-    for x in (-4.5, -1.5, 1.5, 4.5):
-        _limb(f"etendoir_mat_{x}", [(x, 0, -.4), (x, 0, 4.4)], .1, .08, m["bois"], 8)
-    tube("etendoir_perche", [[Vector((-4.8, 0, 4.2)), Vector((0, 0, 4.26)), Vector((4.8, 0, 4.2))]], .07, m["bois"], res=1)
-    for i, mat in enumerate(("indigo", "pourpre", "or")):
-        cols, rows = 7 if F["tour"] > .15 else 4, 5
-        verts = [Vector((-4.3 + 3 * i + 2.6 * c / (cols - 1), .14 * math.sin(c * 1.4 + r * .8 + i) * r / 2, 4.15 - .78 * r)) for r in range(rows) for c in range(cols)]
-        faces = [(r * cols + c, r * cols + c + 1, (r + 1) * cols + c + 1, (r + 1) * cols + c) for r in range(rows - 1) for c in range(cols - 1)]
-        mesh(f"etendoir_etoffe_{i}", verts, faces + [f[::-1] for f in faces], m[mat])
-
-
 def parapet(m, rng, long=8.0):
     """Parapet des toits et des quais, huit mètres : latérite basse, lisse d'ivoire, losanges ajourés."""
     box("parapet_corps", (0, 0, .2), (long, .45, 1.7), m["terre"])
