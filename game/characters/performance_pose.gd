@@ -87,6 +87,16 @@ func _process_modification_with_delta(delta: float) -> void:
 	for turn: Array in turns:
 		skel.set_bone_pose_rotation(turn[0], DialoguePose.local_turn(
 			skel.get_bone_pose_rotation(turn[0]), turn[1], to_skel, turn[2]))
+	# `_poing_Right` / `_poing_Left` [degrés] : la main se ferme sur ce qu'elle tient, phalange par
+	# phalange autour de l'axe propre du doigt (indépendant de l'orientation du bras).
+	for side: String in ["Left", "Right"]:
+		var fist: Array = angles.get("_poing_" + side, [])
+		if fist.is_empty() or is_zero_approx(float(fist[0])): continue
+		for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
+			for joint in 3:
+				var bone := DialoguePose.bone_of(skel, side + "Hand" + finger + str(joint + 1))
+				if bone >= 0:
+					skel.set_bone_pose_rotation(bone, skel.get_bone_rest(bone).basis.get_rotation_quaternion() * Quaternion(Vector3.BACK, deg_to_rad(float(fist[0]))))
 	var lift := _feet_y(skel, feet) - height
 	# `_sol` [poids, épaisseur] : corps couché. Le point le plus bas du tronc, de la tête et des
 	# membres se pose au sol, au lieu des seuls pieds : le buste ne flotte plus au-dessus de son ombre.

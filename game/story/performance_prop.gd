@@ -3,6 +3,8 @@ extends RefCounted
 ## Sa dernière phase reste le tableau retrouvé après un passage rapide ou une reprise.
 
 static func update(take: ScenePerformance, key: String, phases: Array, at: float) -> void:
+	# Un objet qui n'apparaît qu'en cours de prise (une gravure achevée) attend son premier temps.
+	if at < float(phases[0].get("temps", 0)) and not take.objects.has(key): return
 	var entry: Dictionary = take.objects.get(key, {})
 	var held: Variant = entry.get("node")
 	var item: Node3D = held if is_instance_valid(held) else null
@@ -51,6 +53,13 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 			item.rotation_degrees = Vector3(grip.rotation_deg[0], grip.rotation_deg[1], grip.rotation_deg[2])
 			item.position = Vector3(grip.position[0], grip.position[1], grip.position[2])
 			item.scale = Vector3.ONE * float(item.get_meta("echelle")) / skeleton.global_basis.get_scale().abs()
+			return
+		# `repos` : posé sur l'os au repos (une couronne suit la tête, quel que soit le regard du moment).
+		if bool(phase.get("repos", false)):
+			var rest := skeleton.global_transform * skeleton.get_bone_global_rest(bone)
+			var around := (body.frame as Node3D).global_basis.orthonormalized()
+			var shift: Array = phase.get("decalage", [0, 0, 0])
+			item.transform = rest.affine_inverse() * Transform3D(around * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle"))), rest.origin + around * Vector3(shift[0], shift[1], shift[2]))
 			return
 		# Décalage en mètres dans le repère du corps, quel que soit l'échelle du squelette.
 		var offset: Array = phase.get("decalage", [0, 0, 0])

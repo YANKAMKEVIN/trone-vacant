@@ -86,6 +86,10 @@
       "objet": "releve"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "jonction_leve"
+    },
+    {
       "etiquette": "personne"
     },
     {

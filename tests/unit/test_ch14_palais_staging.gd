@@ -94,3 +94,21 @@ func test_exile_king_sits_with_the_letter() -> void:
 	assert_true(ResourceLoader.exists(str(take.objets.lettre_roi[0].modele)), "la lettre est une feuille tenue en main")
 	assert_eq(str(take.objets.lettre_roi[0].acteur), "essomba")
 	assert_almost_eq(float(take.hauteurs.essomba), 1.0, 0.01, "le sol du lieu ignore l'estrade et le siège")
+
+
+## Relecture du 27/12 : armes hors de la main, couronne en lingot à la tempe, visage d'Essomba à l'envers.
+func test_third_round_keeps_weapons_in_fists_and_the_crown_on_the_head() -> void:
+	var takes := _takes()
+	for pose: String in ["garde", "leve", "coup", "bas"]:
+		assert_true((takes.antichambre_coup.poses[pose] as Dictionary).has("_poing_Right"), pose + " : poing fermé sur le sabre")
+	assert_true((takes.antichambre_poignard.poses.frappe as Dictionary).has("_poing_Right"), "poing fermé sur le poignard")
+	for frame: Dictionary in takes.antichambre_coup.acteurs.essomba:
+		assert_ne(str(frame.pose), "", "Essomba ne lâche jamais sa garde, la lame reste lisible")
+	var fallen: Array = takes.antichambre_coup.acteurs.ebongue[-1].position
+	var king: Array = takes.antichambre_coup.acteurs.essomba[-1].position
+	assert_gt(Vector2(fallen[0], fallen[1]).distance_to(Vector2(king[0], king[1])), 2.0, "Essomba n'a pas les pieds dans le corps")
+	for id: String in ["couronnement_fete", "couronnement_mains"]:
+		assert_true(bool(takes[id].objets.couronne[0].get("repos", false)), id + " : la couronne suit la tête")
+	assert_true((takes.couronnement_mains.contacts.sika as Dictionary).has("Right"), "la main d'Alma rejoint celle de Kamé")
+	var eye: Array = takes.essomba_dernier_souffle.inserts.essomba_sol.de
+	assert_gt(float(eye[2]), -0.5, "caméra du côté des pieds : le visage se lit à l'endroit")

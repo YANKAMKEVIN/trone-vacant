@@ -26,7 +26,7 @@
       "dit": "sika",
       "texte": "Maintenant il est écrit.",
       "plan": "insert",
-      "objet": "sika"
+      "objet": "pierre"
     },
     {
       "evenement": "jeu_scene",

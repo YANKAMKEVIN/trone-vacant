@@ -1693,3 +1693,20 @@ Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch9-v2.jpg`. Contrôle
 | `test_figures_painted_2d` rouge | trois acteurs 3D masqués en 2D | `-f figure` |
 
 Planche : `docs/qa/captures/campagne-2026-12-24/relecture-ch7-8-10-v2.jpg`. Contrôles : `-f ch7`, `-f ch8` 11, `-f ch10` 7, `-f chapter7` 26, `-f chapter8` 10, `-f chapter10` 21, `-f camera` 27, `-f arrivee` 4 ; robots 3D `chapitre7_region`, `chapitre8_region`, `chapitre10_region` réussis sans avertissement ; robots 2D `chapitre7` et `chapitre10` réussis. Limites : peau de Ndèye, feux des crêtes, saut d'axe et regards non traités ; vu au banc seulement.
+
+## Troisième tour : palais, fins, siège, chapitres 13 et 12 (27/12)
+
+| Refus | Correction | Preuve |
+|---|---|---|
+| Sabre au-dessus du crâne, poignard flottant | poing fermé (`_poing_Right`), Essomba en garde lame dressée | banc `anti` |
+| Essomba les pieds dans le corps d'Ebongué | Ebongué recule de 0,55 m avant la chute, Essomba se dégage | banc `anti` |
+| Tête d'Essomba à l'envers | insert filmé du côté des pieds | banc `duel` |
+| Couronne en lingot à la tempe | anneau fermé, posé sur la tête au repos (`repos`) | banc `couronnement` |
+| Mains des jumeaux à 10 cm | insert retiré, plan moyen des jumeaux côte à côte ; mains pas encore jointes de façon lisible (limite) | banc `couronnement` |
+| Relevé du blessé en deux images, texte en retard | soin, réplique, puis relevé derrière une coupe | banc `jblesse` |
+| Plan de deuil coupé au torse | insert reculé et abaissé | bancs `jmort`, `jblesse` |
+| Serment coupé au sourcil | insert reculé à 3,1 m | banc `serment` |
+| Aucune gravure sur la pierre | signe gravé, montré sur la réplique | banc `tombeau` |
+| Awa parle, on voit Kamé | constat de banc : filmée quand elle est dans l'équipe (`--rejoint=awa`) | banc `mariam` |
+
+Planche : `docs/qa/captures/campagne-2026-12-24/relecture-troisieme-tour.jpg`. Limites : bras clairs d'Essomba (modèle), le modèle d'Essomba ne ferme pas la main (doigts presque sans poids), foyer du serment hors cadre, Ngono vue de dessus, Modou intact, herse, preuve en aplat blanc, ciseau, taille de Mariam ; vu au banc seulement.

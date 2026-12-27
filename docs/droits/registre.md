@@ -232,3 +232,5 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 **Couronne du couronnement (26/12).** `assets/decor/recit/couronne.tscn` : bandeau, sept pointes et perle assemblés à partir des maillages primitifs de Godot (tore, prisme, sphère), écrits à la main pour ce jeu. Création originale, aucune source externe, aucune licence tierce.
 
 **Lettre de l’exil (27/12).** `assets/decor/recit/lettre.tscn` : feuille et sceau faits de maillages primitifs de Godot, écrits à la main pour ce jeu. Création originale, aucune source externe. La couronne `couronne.tscn` a été refaite en bandeau, même origine.
+
+**Gravure du tombeau (27/12).** `assets/decor/recit/gravure.tscn` : signe gravé (cercle, trait et chevrons) fait de maillages primitifs de Godot, écrit à la main pour ce jeu. Création originale, aucune source externe, aucune licence tierce.

@@ -41,7 +41,7 @@ func test_the_dear_one_of_this_save_plays_the_sacrifice() -> void:
 	DynamicCast.resolve(run, {"fin.etre_cher": "nafi"})
 	assert_true(bool(run.pieds_au_sol.nafi), "ses réglages le suivent")
 	assert_false(spec.acteurs.has(DEAR))
-	var hurt: Dictionary = _takes().jonction_releve.duplicate(true)
+	var hurt: Dictionary = _takes().jonction_leve.duplicate(true)
 	DynamicCast.resolve(hurt, {"fin.etre_cher": "", "fin.etre_cher_blesse": "tidiane"})
 	assert_eq(str(hurt.acteurs.tidiane[-1].pose), "", "blessé, il se relève")
 	var nobody: Dictionary = _takes().jonction_fleches.duplicate(true)
@@ -81,3 +81,16 @@ func test_the_father_s_spear_is_planted_then_raised() -> void:
 	assert_eq(str(takes.plaine_lance.heros.kame[-1].pose), "leve")
 	assert_eq(str(takes.plaine_repos.heros.kame[-1].pose), "", "le bras retombe avant la bataille")
 	assert_eq(str(takes.porte_tombe.acteurs.etonde[-1].clip), "chute")
+
+
+## Relecture du 27/12 : le blessé passait de couché à accroupi en deux images, texte en retard.
+func test_the_wounded_is_healed_then_rises_behind_a_cut() -> void:
+	var takes := _takes()
+	assert_lt(float(takes.jonction_releve.duree), 3.0, "le soin seul, avant la réplique")
+	assert_eq((takes.jonction_leve.plans as Array).size(), 2, "une coupe sur Alma cache le passage à la pose assise")
+	var scene: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/recit/scenes/ch14_05_jonction.json"))
+	var ids: Array = []
+	for step: Dictionary in scene.etapes:
+		if str(step.get("evenement", "")) == "jeu_scene": ids.append(str(step.id))
+	assert_true(ids.find("jonction_leve") > ids.find("jonction_releve"), "il se relève après la réplique du soin")
+
