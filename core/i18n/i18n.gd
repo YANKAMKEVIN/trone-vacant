@@ -146,6 +146,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/world/fauna_calls.gd:_data",
 	"res://core/battle/battle_difficulty.gd:_data",
 	"res://game/battle/battle_scene.gd:forced_difficulty",
+	"res://game/characters/weapon_grip.gd:_data",
 ]
 
 static var _language: String = SOURCE
