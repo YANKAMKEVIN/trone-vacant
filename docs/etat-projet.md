@@ -2431,3 +2431,6 @@ Le chapitre se termine dans les deux choix, mais le rendu continu 6454aa3c montr
 
 
 Validation ciblée actualisée : 124 tests / 5 642 assertions / 19 scripts réussis sans instrumentation. Test comparatif remis sur la véritable équipe de Sika et instantanés indépendants des nœuds libérés. Quatre avertissements suivis ; rendu continu du correctif encore en cours, scène non déclarée aboutie.
+
+
+Soin, contrôle après correction : 125 tests / 5 648 assertions, parcours headless 3D / 2D réussis. Contact natif désormais au sol (tête 16 cm, bassin 19 cm), mais les deux films ont été interrompus par une saturation du disque. Échec de capture documenté, reprise avec encodage au fil de l’écriture ; continuité finale non encore validée. Les preuves avant refusé / après partiel sont conservées.

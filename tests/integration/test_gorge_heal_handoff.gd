@@ -20,7 +20,7 @@ func _take(place: Place, key: String) -> ScenePerformance:
 			return node
 	return null
 
-func test_animated_fall_then_contact_restarts_a_neutral_base_without_crossfade() -> void:
+func _exercise(custom_idle: bool) -> void:
 	var state := Boot.debug_state("chapitre3_region")
 	state.flags["ch3.etape"] = "gorge"
 	state.position = Vector3(-98,7,93)
@@ -39,7 +39,7 @@ func test_animated_fall_then_contact_restarts_a_neutral_base_without_crossfade()
 		fall._process(.2)
 		await wait_physics_frames(2)
 	var patient: CharacterModel = fall.actors.ndeye.model
-	patient.combat_idle = str(patient.entry.clips.walk)
+	if custom_idle: patient.combat_idle = str(patient.entry.clips.walk)
 	var care := _take(place,"gorge_soin_contact")
 	for i in 41:
 		care._process(.2)
@@ -54,3 +54,9 @@ func test_animated_fall_then_contact_restarts_a_neutral_base_without_crossfade()
 	for side: String in ["Left","Right"]:
 		assert_lt(float(care.hero.pose.last_contact_error[side]),.003)
 	place.free()
+
+func test_animated_fall_then_contact_restarts_a_neutral_base_without_crossfade() -> void:
+	await _exercise(false)
+
+func test_a_custom_combat_idle_cannot_replace_the_authored_neutral_base() -> void:
+	await _exercise(true)

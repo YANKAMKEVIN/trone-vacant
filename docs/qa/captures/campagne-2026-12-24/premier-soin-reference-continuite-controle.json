@@ -1,0 +1,67 @@
+{
+  "base_avant": "6454aa3c",
+  "base_corrigee": "de951cb5",
+  "preuve_avant": "premier-soin-reference-continuite-refusee.jpg",
+  "preuve_apres_partielle": "premier-soin-reference-contact-parcours-partiel.jpg",
+  "mesures_natives_m": {
+    "tete_sol": 0.160372257232666,
+    "bassin_sol": 0.188222885131836
+  },
+  "regressions": {
+    "scripts": 19,
+    "tests": 125,
+    "assertions": 5648,
+    "secondes": 64.855,
+    "avertissements": 4
+  },
+  "reproduction_avant": {
+    "tests": 2,
+    "echecs": 2,
+    "assertions_echouees": 5,
+    "chute_normale": {
+      "tete_sol": 0.48440551757812,
+      "bassin_sol": 0.38916730880737
+    },
+    "apres": "2 tests / 12 assertions réussis"
+  },
+  "parcours_headless": {
+    "source": "cc5fa708",
+    "chapitre3_region_3d": {
+      "ok": true,
+      "secondes_reelles": 86.77
+    },
+    "chapitre3_2d": {
+      "ok": true,
+      "secondes_reelles": 11.14
+    }
+  },
+  "captures_interrompues": [
+    {
+      "version": 4,
+      "code": -6,
+      "secondes_reelles": 154.2
+    },
+    {
+      "version": 5,
+      "code": -6,
+      "secondes_reelles": 148.25
+    }
+  ],
+  "cause_interruption": "Saturation du disque, échec écriture JPEG puis arrêt natif. Aucun résultat de fin de jeu inféré.",
+  "capture_partielle": {
+    "video": "/private/tmp/codex-gorge-corrected-contact-partial.mp4",
+    "premiere_image_source": 3000,
+    "images": 680,
+    "fps": 24,
+    "audio": false
+  },
+  "suite": "Nouveaux parcours V6/V7 sur archive cc5fa708, encodage au fil de l’écriture ; validation encore en cours.",
+  "limites": [
+    "Pas de preuve continue finale validée après le correctif à cette étape.",
+    "Matières, doigts et pivot assis encore perfectibles.",
+    "Cadence fixe : aucune mesure de fluidité réelle.",
+    "Aucun 18/20."
+  ],
+  "preuve_avant_sha256": "83aebd9bafd7ce90c628cd521a51c0cb3e65add24312dc35890ea277b8f17f9d",
+  "preuve_apres_partielle_sha256": "382af7107d2738c6ba2316b6484f4be1a58f9ec4f38391eff03a8c2a4fe987f9"
+}
