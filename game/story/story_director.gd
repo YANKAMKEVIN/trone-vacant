@@ -273,6 +273,7 @@ func _end(save: bool = true) -> void:
 	choices.visible = false
 	if bars.shown:
 		bars.set_shown(false)
+	SceneReturn.apply(self, finished_id)
 	_set_exploring(true)
 	if save:
 		host.flag_set(runner_flag(finished_id))

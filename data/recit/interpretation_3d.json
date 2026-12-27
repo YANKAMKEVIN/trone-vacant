@@ -56360,5 +56360,14 @@
   "reprises_contextuelles": {
     "ch3_04_gorge": "gorge_groupe_depart",
     "ch3_04_soin": "gorge_groupe_soin"
+  },
+  "retours": {
+    "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
+    "ch8_05_camp": {
+      "vers": [
+        105.0,
+        -8.4
+      ]
+    }
   }
 }
