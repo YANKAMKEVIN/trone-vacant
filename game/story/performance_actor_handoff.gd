@@ -19,6 +19,8 @@ static func _release(take: ScenePerformance, who: String, deferred: bool) -> voi
   if face != null:
    face.look(Vector3.INF)
    face.feel("")
+  if take.spec.get("repos_fixe",{}).has(who) and not actor.model.player.is_playing():
+   actor.model.play("idle")
   actor.model.remove_meta("garde_pose")
   if take.place.followers != null: take.place.followers.release(actor.body)
   if actor.model.life != null: actor.model.life.external = actor.life

@@ -208,6 +208,11 @@ func _apply(at: float) -> void:
 			var gait := str(spec.get("allures", {}).get(who, "walk"))
 			if not (actor.model as CharacterModel).entry.get("clips", {}).has(gait): gait = "walk"
 			(actor.model as CharacterModel).play(gait if walking else "idle")
+			if not walking and spec.get("repos_fixe", {}).has(who):
+				var player: AnimationPlayer = actor.model.player
+				player.seek(float(spec.repos_fixe[who]), true)
+				player.advance(0.0)
+				player.pause()
 		var normal_speed := 1.25 * (actor.model as CharacterModel).height() / 1.74
 		# Allure de la foulée mesurée sur le clip existant, quand elle est connue.
 		normal_speed = maxf(0.1, float(spec.get("vitesses_marche", {}).get(who, normal_speed)))
@@ -291,6 +296,7 @@ func _apply_hero(at: float) -> void:
 	pose.breath = float(sample.souffle)
 	pose.contact_weight = float(sample.contact)
 	pose.focus = _binding(spec.get("regards_heros", {}).get(place.player.hero, {"acteur":str(sample.regard), "os":"Head"}))
+	preload("res://game/story/performance_hero_face.gd").update(self, sample)
 
 
 func _sample(frames: Array, at: float) -> Dictionary:
@@ -367,6 +373,7 @@ func _scene_done(_key: String) -> void:
 
 func _release_hero() -> void:
 	if not hero.is_empty():
+		preload("res://game/story/performance_hero_face.gd").release(self)
 		preload("res://game/story/performance_heal.gd").release(self)
 		if is_instance_valid(hero.pose): hero.pose.free()
 		if is_instance_valid(place.player):

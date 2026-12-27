@@ -73,13 +73,17 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "gorge_premier_soin"
+      "id": "gorge_soin_contact"
     },
     {
       "dit": "sika",
       "texte": "(Les mains de Sika s'allument. Sous ses doigts, la plaie de Ndèye se referme.)",
       "plan": "insert",
       "objet": "soin"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "gorge_premier_soin"
     },
     {
       "notification": "Nouvelle voie : SOIN",

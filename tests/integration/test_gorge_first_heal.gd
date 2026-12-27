@@ -1,7 +1,7 @@
 extends GutTest
 ## Le premier Soin dans la Gorge : la cueillette, le dernier chien, la chute de Ndèye, la
 ## lueur aux mains de Sika, la fuite et les deux retours. Les gestes n'offrent ni bonus ni combat.
-const TAKES := ["gorge_cueillette", "gorge_tano_alerte", "gorge_dernier_chien", "gorge_premier_soin",
+const TAKES := ["gorge_cueillette", "gorge_tano_alerte", "gorge_dernier_chien", "gorge_soin_contact", "gorge_premier_soin",
 	"gorge_sika_fuit", "gorge_sika_revient", "gorge_ndeye_retrouve", "gorge_remontee"]
 var previous_flags: Dictionary
 var previous_reduced: bool
@@ -74,7 +74,7 @@ func test_the_takes_frame_the_existing_lines_without_touching_fights_or_rewards(
 		elif step.has("pose") and step.pose.has("deblocage.voie.soin"): order.append("deblocage")
 		elif step.has("ajoute"): order.append("bonus")
 	assert_eq(order, ["prise:gorge_groupe_soin", "prise:gorge_cueillette", "prise:gorge_tano_alerte", "combat:meute_1",
-		"prise:gorge_dernier_chien", "reve", "deblocage", "prise:gorge_premier_soin", "prise:gorge_sika_fuit", "choix",
+		"prise:gorge_dernier_chien", "reve", "deblocage", "prise:gorge_soin_contact", "prise:gorge_premier_soin", "prise:gorge_sika_fuit", "choix",
 		"bonus", "prise:gorge_sika_revient", "prise:gorge_ndeye_retrouve", "combat:meute_2", "prise:gorge_remontee"])
 	var scenes: Dictionary = DataFile.load_dict(ScenePerformance.STORY_PATH).scenes
 	for key: String in TAKES:
@@ -169,7 +169,7 @@ func test_the_last_dog_reaches_ndeye_who_stands_between_it_and_sika() -> void:
 func test_the_glow_waits_for_the_story_and_stays_small_under_real_hands() -> void:
 	var place := await _place()
 	assert_eq(place.player.hero, "sika")
-	var locked := _take(place, "gorge_premier_soin")
+	var locked := _take(place, "gorge_soin_contact")
 	locked._apply(6.6)
 	await wait_process_frames(3)
 	assert_false(locked.objects.has("lueur"), "aucune lueur avant le déblocage du récit")
@@ -177,7 +177,7 @@ func test_the_glow_waits_for_the_story_and_stays_small_under_real_hands() -> voi
 	place = await _place()
 	place.state.flags["deblocage.voie.soin"] = true
 	var party := place.state.party.to_dict()
-	var take := _take(place, "gorge_premier_soin")
+	var take := _take(place, "gorge_soin_contact")
 	take.playing = true
 	take._apply(6.6)
 	await wait_process_frames(4)
@@ -194,13 +194,12 @@ func test_the_glow_waits_for_the_story_and_stays_small_under_real_hands() -> voi
 	var sika_head: Vector3 = hands["Head"] if hands.has("Head") else take.hero.pose.last_face
 	assert_gt(sika_head.distance_to(wound), light.omni_range * .35, "le visage reste hors du cœur de la lueur")
 	assert_lt(sika_head.y - place.player.global_position.y, 1.1, "Sika s'est abaissée")
-	take._apply(11.5)
-	assert_almost_eq(light.light_energy, 0.0, .01, "la lueur s'éteint d'elle-même")
-	await wait_seconds(.8)
-	var ndeye_pose: PerformancePose = take.actors.ndeye.pose
-	assert_gt((ndeye_pose.last_points["Head"] as Vector3).y - (ndeye_pose.last_points["Hips"] as Vector3).y, .3, "Ndèye s'est redressée")
-	take.playing = false
 	take.settle()
+	var recovery := _take(place, "gorge_premier_soin")
+	recovery.settle()
+	await wait_seconds(.8)
+	var ndeye_pose: PerformancePose = recovery.actors.ndeye.pose
+	assert_gt((ndeye_pose.last_points["Head"] as Vector3).y - (ndeye_pose.last_points["Hips"] as Vector3).y, .3, "Ndèye s'est redressée")
 	assert_eq(place.state.party.to_dict(), party)
 	assert_false(place.state.flags.has("allegeance.ndeye"))
 	place.free()
@@ -224,7 +223,7 @@ func test_the_bite_marks_one_forearm_and_the_heal_closes_that_same_mark() -> voi
 	assert_true(bite.get_node("Reperes/chute").has_meta("camera_insert"), "la réplique de la chute garde le cadre de la prise")
 	bite.playing = false
 	bite.settle()
-	var heal := _take(place, "gorge_premier_soin")
+	var heal := _take(place, "gorge_soin_contact")
 	heal.playing = true
 	for at: float in [5.0, 6.6]:
 		heal._apply(at)
@@ -274,7 +273,7 @@ func test_sika_really_reaches_the_ferns_then_each_return_is_physical() -> void:
 		place.free()
 
 func test_saved_tableaux_resume_in_place_without_replaying_anything() -> void:
-	for key: String in ["gorge_dernier_chien", "gorge_premier_soin", "gorge_sika_fuit", "gorge_sika_revient", "gorge_ndeye_retrouve"]:
+	for key: String in ["gorge_dernier_chien", "gorge_soin_contact", "gorge_premier_soin", "gorge_sika_fuit", "gorge_sika_revient", "gorge_ndeye_retrouve"]:
 		var place := await _place()
 		place.state.flags.merge({"deblocage.voie.soin": true, "allegeance.ndeye": 3}, true)
 		_take(place, key).settle()
@@ -300,6 +299,9 @@ func test_saved_tableaux_resume_in_place_without_replaying_anything() -> void:
 			if node is ScenePerformance:
 				assert_null(node.camera, "aucune caméra de prise à la reprise")
 				assert_false(node.playing)
+				if key == "gorge_premier_soin" and node.id == key:
+					assert_eq(float(node.hero.pose.contact_weight),0.0,"l’ancienne clé reprend toujours après le retrait")
+					assert_gt((node.actors.ndeye.pose.last_points.Head as Vector3).y-restored.layout.ground_y(-97.75,96.95),.5,"ancienne sauvegarde : Ndèye reste assise")
 		assert_eq(int(restored.state.flags["allegeance.ndeye"]), 3)
 		assert_eq(restored.state.party.to_dict(), party)
 		restored.free()
@@ -308,7 +310,7 @@ func test_reduced_motion_settles_every_take_and_the_end_frees_poses_and_props() 
 	Settings.values.switches["mouvements_reduits"] = true
 	var place := await _place()
 	place.state.flags["deblocage.voie.soin"] = true
-	for key: String in ["gorge_cueillette", "gorge_tano_alerte", "gorge_dernier_chien", "gorge_premier_soin", "gorge_sika_fuit", "gorge_sika_revient", "gorge_remontee"]:
+	for key: String in ["gorge_cueillette", "gorge_tano_alerte", "gorge_dernier_chien", "gorge_soin_contact", "gorge_premier_soin", "gorge_sika_fuit", "gorge_sika_revient", "gorge_remontee"]:
 		var take := _take(place, key)
 		assert_not_null(take, key)
 		assert_false(take.playing, key + " ne s'anime pas")
@@ -326,4 +328,56 @@ func test_reduced_motion_settles_every_take_and_the_end_frees_poses_and_props() 
 		assert_false(StagingCast.find(place, place.story.cast, who).model.has_meta("garde_pose"), who + " libre")
 	assert_true(place.camera_rig.camera.current, "la caméra du jeu a repris")
 	_singles(place)
+	place.free()
+
+
+func test_the_palms_stay_on_the_wound_and_the_recovery_keeps_a_real_support() -> void:
+	var place := await _place()
+	place.state.flags["deblocage.voie.soin"] = true
+	var care := _take(place,"gorge_soin_contact")
+	care._apply(6.6)
+	await wait_process_frames(8)
+	for side: String in ["Left","Right"]:
+		var pose: PerformancePose = care.hero.pose
+		var palm := PerformanceReach.palm(place.player.model.skeleton,side+"Hand")
+		assert_lt((palm.center as Vector3).distance_to(pose._target(pose.contacts[side])),.025)
+		var points: Dictionary = care.actors.ndeye.pose.last_points
+		var along := ((points.RightHand as Vector3)-(points.RightForeArm as Vector3)).normalized()
+		var normal := (Vector3.UP-along*Vector3.UP.dot(along)).normalized()
+		assert_gt((palm.basis as Basis).y.dot(normal),.97,"la paume suit la surface de l’avant-bras")
+	care.settle()
+	await wait_process_frames(6)
+	assert_false((care.actors.ndeye.model as CharacterModel).player.is_playing(),"le repos debout ne déplace pas la patiente couchée")
+	assert_eq(float(care.hero.pose.contact_weight),1.0,"le soin reste tenu sous sa réplique")
+	var recovery := _take(place,"gorge_premier_soin")
+	for at: float in [.6,1.2,2.4,4.8]:
+		recovery._apply(at)
+		await wait_process_frames(8)
+		var pose: PerformancePose = recovery.actors.ndeye.pose
+		var ground := place.layout.ground_y(-97.75,96.95)
+		assert_lt((pose.last_points.Hips as Vector3).y-ground,.31,"pas de bassin suspendu pendant le roulement")
+		if at < 3.3:
+			assert_lt(float(pose.last_contact_error.Left),.025,"la paume gauche soutient le relevé")
+			assert_almost_eq(rad_to_deg((recovery.actors.ndeye.body as Node3D).rotation.y),-48.,.01,"le pivot attend que le bassin soit assis")
+		else:
+			assert_eq(pose.contact_weight,0.0,"la main se libère avant le pivot assis")
+			assert_lt(pose.last_gaze_error,20.0,"Ndèye se tourne vers sa soigneuse")
+	recovery.settle()
+	assert_eq(float(recovery.hero.pose.contact_weight),0.0,"les mains sont retirées avant la suite")
+	var before: Transform3D = recovery.actors.ndeye.body.transform
+	var flight := _take(place,"gorge_sika_fuit")
+	flight._apply(0.0)
+	assert_eq(flight.actors.ndeye.body.transform,before,"aucun pivot ni glissement au raccord suivant")
+	for at: float in [3.1,4.0]:
+		flight._apply(at)
+		await wait_process_frames(8)
+		assert_lt(float(flight.actors.tano.pose.last_gaze_error),20.0,"Tano suit Sika sans lui tourner le dos avant son départ")
+	var face := FaceLife.of(place.player.model)
+	assert_not_null(face)
+	assert_gt(float(face._mood.get("sourcils",0.0)),.5,"la peur écrite se joue sur le vrai visage de Sika")
+	var model: CharacterModel = flight.actors.ndeye.model
+	place.story.scene_finished.emit("ch3_04_soin")
+	await wait_process_frames(4)
+	assert_true(model.player.is_playing(),"le repos animé revient à la fin de la scène")
+	assert_true(face._mood.is_empty(),"aucune peur de prise ne reste forcée après la scène")
 	place.free()

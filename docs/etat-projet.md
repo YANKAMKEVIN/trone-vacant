@@ -2413,3 +2413,8 @@ Akissi ferme désormais les yeux d'Essomba (`5b601108`) avec un contact suivi da
 
 
 Prologue : choix de main joué en 3D (`0887aff9`), paumes orientées et appuis compatibles avec les collisions ; Passer et mouvements réduits rendent le contrôle. **79 tests / 3 152 assertions** passent ; prologue et chapitre 1 rejoués entièrement. Film complet du prologue en cours, transmission de la clé à traiter ensuite. [Preuves et limites](qa/captures/campagne-2026-12-24/prologue-mains-controle.json). CI générale antérieure `5d9dfccb` réussie : 3 010 tests / 248 128 assertions, avec 54 orphelins signalés. Aucun 18/20 ni validation sonore/téléphone.
+
+
+### Premier Soin — référence en cours
+
+Contact maintenu sous le texte, récupération avec appui, ancienne clé de reprise conservée, humeurs de Sika et regards de Tano corrigés. 114 tests / 5 599 assertions ; parcours headless chapitre 3 3D et 2D réussis. Revue native V11 jusqu’au choix, pas encore continuité intégrale. Texte de fuite après course et matières restent à corriger ; aucun 18/20 revendiqué. Voir `docs/tech/qa-campagne-3d.md` et le brief artistique des scènes de référence.

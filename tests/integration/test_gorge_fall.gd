@@ -45,7 +45,9 @@ func test_ndeye_lies_on_the_ground_after_the_bite() -> void:
 	for name_: String in heights:
 		lowest = minf(lowest, float(heights[name_]))
 		if name_ in LOW: assert_lt(float(heights[name_]), .5, name_ + " repose près du sol")
-	assert_almost_eq(lowest, .08, .02, "l'appui le plus bas touche le sol sans s'y enfoncer")
+	assert_almost_eq(lowest, .14, .02, "l’épaisseur du corps reste hors du sol")
+	assert_between(float(heights.Hips),.1,.25,"le bassin est soutenu, pas suspendu")
+	assert_between(float(heights.Head),.1,.25,"la tête repose sans entrer dans le sol")
 	place.free()
 
 
@@ -59,13 +61,12 @@ func test_her_knees_give_way_before_the_ground_and_she_rises_from_her_back() -> 
 	assert_eq(order.slice(order.size() - 4), ["mordue", "flechit", "a_terre", "tombee"] as Array[String])
 	var poses: Dictionary = takes.gorge_dernier_chien.poses
 	assert_gt(float(poses.flechit.LeftLeg[0]), 80.0, "les genoux plient, elle ne tombe pas d'un bloc")
-	assert_lt(float(poses.tombee.Head[2]), 0.0, "la tête penche vers le sol")
 	var heal: Dictionary = takes.gorge_premier_soin
-	var cut := float(heal.plans[0].duree) + float(heal.plans[1].duree)
+	var cut := 1.2
 	var rise: Array = heal.acteurs.ndeye
 	for i in rise.size():
 		if str(rise[i].get("pose", "")) != "coude": continue
-		assert_almost_eq(float(rise[i].temps), cut, 0.05, "elle quitte le sol à la coupe")
+		assert_almost_eq(float(rise[i].temps), cut, 0.05, "elle rejoint le coude après le roulement soutenu")
 		assert_eq(str(rise[i + 1].pose), "appuyee")
 		assert_gt(float(rise[i + 1].temps) - float(rise[i].temps), 1.0, "puis se redresse à vue, sans saut")
 		return

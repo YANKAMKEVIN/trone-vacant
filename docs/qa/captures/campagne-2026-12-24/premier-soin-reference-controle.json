@@ -1,0 +1,59 @@
+{
+  "base": "f18831d7",
+  "capture": "reprise construite après la vision, du premier Soin au choix dans les fougères ; ne couvre pas toute la scène",
+  "video": "/private/tmp/codex-gorge-v11.mp4",
+  "sha256": "7515990ec1d4278df66f1b03665088f35e4af5db8628e777bfdb69884c02d1cc",
+  "images": 789,
+  "fps": 24,
+  "secondes": 32.875,
+  "audio": false,
+  "scene_finie": false,
+  "arret_volontaire": "arrivée au choix, avant les deux retours et la seconde meute",
+  "regression": {
+    "scripts": 16,
+    "tests": 114,
+    "assertions": 5599,
+    "warnings": 4
+  },
+  "parcours": [
+    {
+      "dimension": "3d",
+      "route": "chapitre3_region",
+      "ok": true,
+      "secondes_reelles": 45.7
+    },
+    {
+      "dimension": "2d",
+      "route": "chapitre3",
+      "ok": true,
+      "secondes_reelles": 8.67
+    }
+  ],
+  "mesures": {
+    "tete_et_bassin_au_sol_m": [
+      0.15,
+      0.18
+    ],
+    "ecarts_paumes_banc_m": [
+      1.91e-06,
+      4.3e-06
+    ],
+    "distance_tete_aux_appuis_Tano_m": [
+      0.4098,
+      1.0053,
+      0.3971,
+      0.6863
+    ]
+  },
+  "preservation": "Textes, choix, combats, gains et ordre narratif identiques après retrait des seules étapes jeu_scene. Comparaison métamorphique des gains, XP et sac avec/sans célébration de la meute.",
+  "limites": [
+    "Pas de preuve continue finale depuis le chapitre 2 à ce stade.",
+    "Corps, visages, tissu et doigts restent stylisés.",
+    "Le texte de fuite arrive encore après la course : synchronisation à reprendre.",
+    "La cachette masque le visage par instants.",
+    "Cadence fixe : aucune mesure de fluidité réelle.",
+    "Rétentions de ressources à la fermeture de certains bancs.",
+    "Aucun 18/20 validé."
+  ],
+  "compatibilite_legacy": "La sélection actuelle couvre la reprise de gorge_premier_soin après retrait, Ndèye assise, sans répéter le gain."
+}
