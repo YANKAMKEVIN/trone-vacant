@@ -1752,3 +1752,7 @@ Burin posé au sol après la gravure (banc `tombeau`), Kassoum moins brûlé et 
 ## Marque de fin de scène (27/12)
 
 Refus du ch. 8 : retour en jeu avec feuilles floues sous le joystick et héros sombres. Correction : marque `retours.ch8_05_camp` (caméra vers [105, -8,4]), preuve au banc `camp`, images 300 à 370, planche `docs/qa/captures/campagne-2026-12-24/relecture-retour-camp.jpg`. Limite : l'abri de feuilles n'a pas été déplacé.
+
+## Palais, retouches après acceptation (27/12)
+
+Profils couchés à hauteur de tête pour Ngono et Essomba (bancs `anti` et `duel`). Planche : `docs/qa/captures/campagne-2026-12-24/relecture-palais-profils.jpg`.

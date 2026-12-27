@@ -139,6 +139,8 @@ Encore ouverts au chapitre 8 : branche clairière non filmée, Sika à genoux et
 
 **Marque de fin de scène (27/12).** `retours` de `interpretation_3d.json` donne, par scène, le point que la caméra d'exploration regarde au retour en jeu (`SceneReturn`, appelé par `StoryDirector._end` avant le retour au jeu ; test `test_scene_return`). Première marque : `ch8_05_camp`, la caméra repart du côté du camp, Sika sous les deux lanternes, chemin éclairé et gardes au fond, plus de feuille floue sous le joystick. Le feuillage en cause était la paroi de l'abri de feuilles voisin, laissé en place : le défaut peut revenir si le joueur tourne la caméra vers lui.
 
+**Palais accepté à 14/20, retouches (27/12).** Ngono mourante filmée à hauteur de sa tête (0,3 m), perpendiculairement au corps, du côté opposé à son fils : profil couché, fils en profondeur. Essomba mourant : caméra avancée de 0,5 m vers le crâne et tournée vers Akissi. Restent : « il lève son arme » à cadrer à la ceinture avec le sabre (après le raccord de la prise de main), burin d'Alma posé sous le panneau.
+
 **Chapitre 11, premier tour (26/12)** : au gué, on joue enfin Kamé sur sa rive (l'ancien corps était Sika, avec son double en face) ; Kamé reste à l'image pour la clé, le nom d'Alma et la main tendue (à genoux tous les deux, nouvel objet de prise `cle_aube`) ; Kouassi entre par l'est et recule blessé ; la nuit se passe assis autour du feu, les mains d'Alma sur le bras de Kamé (lueur du Soin, braise qui monte). Restent : lance de Kamé absente des prises, chant sans musique propre, lanciers de Kouassi raides.
 
 Suite : chapitre 12 depuis `build/qa-campagne/film-ch11-d2fddedd/chapitre11_region-save.json`. Aucun âge de Mariam inventé. Aucun 18/20 validé.
