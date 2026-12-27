@@ -74,6 +74,11 @@ joues du visage HD peints éclairés de face (1,5 fois son propre ton), col et c
 du trône, son visage paraissait ivoire : de (202, 91, 50) à l'écran, il passe à (158, 60, 31), comme ses bras. Le sol
 très rouge (139, 31, 10) pâlit encore un peu toute peau par contraste. Garde : `tools/assets/test_peau_corps.py`.
 
+**Ndèye** (`tools/assets/corps_ndeye.py`, réglages `data/personnages/corps_ndeye.json`) : son masque ne couvrait qu'un
+tiers de la peau, le reste gardait la photo d'origine rose pâle. Peau, cheveux, bandeau, yeux et sourcils sont
+repeints d'après la place 3D de chaque texel, dans ses deux fichiers ; ses paupières clignent (`mimiques.json`).
+Garde : `tools/assets/test_corps_ndeye.py`. Reste : fissures peintes au dos de la tunique, afro du buste 2D absente.
+
 ## La planche de contrôle
 
 `tools/planche_peaux.sh` (job CI « Planche des peaux ») pose chaque héros de
