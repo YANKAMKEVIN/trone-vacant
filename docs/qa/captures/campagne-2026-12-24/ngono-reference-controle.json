@@ -1,0 +1,83 @@
+{
+  "base": "d2a4df55 + modifications du lot Ngono non encore figées lors du banc",
+  "capture": "Banc construit de l’antichambre, pas parcours continu depuis le siège",
+  "video": "/private/tmp/codex-ngono-v7.mp4",
+  "images": 1673,
+  "fps": 24,
+  "audio": false,
+  "sha256": "0687d0234c293de4e78275b227756faa411317fb6021357943437564a7bba1ca",
+  "scene_finie": true,
+  "paupières": [
+    {
+      "fermeture": 0.00297183077782393,
+      "image": 888
+    },
+    {
+      "fermeture": 0.423938304185867,
+      "image": 900
+    },
+    {
+      "fermeture": 0.957655668258667,
+      "image": 912
+    },
+    {
+      "fermeture": 1.0,
+      "image": 924
+    },
+    {
+      "fermeture": 1.0,
+      "image": 936
+    },
+    {
+      "fermeture": 1.0,
+      "image": 948
+    },
+    {
+      "fermeture": 1.0,
+      "image": 960
+    },
+    {
+      "fermeture": 1.0,
+      "image": 972
+    }
+  ],
+  "contacts": [
+    {
+      "image": 704,
+      "contact": {
+        "Right": 1.33280039449346e-07
+      }
+    },
+    {
+      "image": 796,
+      "contact": {
+        "Right": 2.40274005136598e-07
+      }
+    },
+    {
+      "image": 888,
+      "contact": {
+        "Right": 5.96046447753906e-08
+      }
+    }
+  ],
+  "tests_cibles": {
+    "scripts": 7,
+    "tests": 35,
+    "assertions": 838
+  },
+  "selection_etendue_avant_dernier_affichage_partiel": {
+    "scripts": 22,
+    "tests": 139,
+    "assertions": 6184
+  },
+  "limites": [
+    "Les corps disparaissent encore au retour au contrôle : lot suivant.",
+    "Aucun parcours continu final sur ces changements à ce stade.",
+    "Rig d’Essomba sans pouce articulé : repère de paume approché et brief artistique.",
+    "Peaux, tissu et transitions restent stylisés.",
+    "Rétentions GPU à la fermeture de certains bancs.",
+    "Cadence fixe, aucune mesure de fluidité réelle.",
+    "Aucun 18/20."
+  ]
+}

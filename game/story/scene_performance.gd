@@ -333,7 +333,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"regard": str(from.get("regard", to.get("regard", ""))),
 		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
 		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
-		"clip_end": bool(from.get("clip_fin", false)),
+		"clip_end": bool(to.get("clip_fin", false)) if u >= 1.0 else bool(from.get("clip_fin", false)),
 		"marche": speed > 0.1, "vitesse": speed}
 
 

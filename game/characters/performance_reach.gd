@@ -118,18 +118,30 @@ static func offer(skel: Skeleton3D, frame: Node3D, side: String) -> void:
 static func palm(skel: Skeleton3D, hand: String, exported: bool = true) -> Dictionary:
 	var points: Array[Vector3] = []
 	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
-	for suffix: String in ["", "Index1", "Thumb1"]:
+	for suffix: String in ["", "Index1"]:
 		var name_ := hand + suffix
 		var bone := DialoguePose.bone_of(skel, name_)
 		if bone < 0: return {}
 		points.append(performed.last_points.get(name_, point(skel, bone)) if exported and performed != null else point(skel, bone))
 	var forward := points[1] - points[0]
-	var lateral := points[2] - points[0]
+	var thumb := DialoguePose.bone_of(skel, hand + "Thumb1")
+	var lateral: Vector3
+	if thumb >= 0:
+		var thumb_point: Vector3 = performed.last_points.get(hand+"Thumb1",point(skel,thumb)) if exported and performed != null else point(skel,thumb)
+		lateral = (thumb_point-points[0]) * (-1.0 if hand.begins_with("Left") else 1.0)
+	else:
+		# Certains rigs n'ont que le poignet et l'index. Le repos en T donne alors le plan de paume.
+		var wrist := DialoguePose.bone_of(skel,hand)
+		var index := DialoguePose.bone_of(skel,hand+"Index1")
+		var rest := skel.get_bone_global_rest(wrist)
+		var along := skel.get_bone_global_rest(index).origin-rest.origin
+		var across := Vector3.DOWN.cross(along).normalized()
+		lateral = skel.global_basis * skel.get_bone_global_pose(wrist).basis * rest.basis.inverse() * across
 	if forward.length() < .001: return {}
 	forward = forward.normalized()
 	lateral = lateral - forward * lateral.dot(forward)
 	if lateral.length() < .001: return {}
-	lateral = lateral.normalized() * (-1.0 if hand.begins_with("Left") else 1.0)
+	lateral = lateral.normalized()
 	return {"wrist":points[0], "center":points[0].lerp(points[1], .5),
 		"basis":Basis(lateral, forward.cross(lateral).normalized(), forward)}
 

@@ -19,7 +19,7 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		return
 	if event == "jeu_scene":
 		var shown := await ScenePerformance.play(d, str(step.get("id", "")))
-		if shown and bool(step.get("didascalie_montree", false)): d.resume_visualized()
+		if shown and bool(step.get("didascalie_montree", false)): d.resume_visualized(true)
 		else: d.resume()
 		return
 	if event == "vision3d":

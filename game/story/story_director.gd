@@ -106,6 +106,7 @@ func _ready() -> void:
 	if host != null and host.casts_3d():
 		cast = StoryCast.attach(self)
 		staging = DialogueStaging.attach(self)
+		preload("res://game/story/performance_face_cue.gd").attach(self)
 	combat = StoryBattle.attach(self)
 	_arrive.call_deferred()
 
@@ -194,13 +195,16 @@ func resume() -> void:
 
 ## Une vision montre la didascalie suivante. Le runner la consigne dans l'historique, sans
 ## l'afficher une deuxième fois sur le village. La 2D et les mouvements réduits la lisent normalement.
-func resume_visualized() -> void:
+func resume_visualized(spoken_only: bool = false) -> void:
 	if not _waiting_event or runner == null:
 		return
 	_waiting_event = false
 	var step := runner.advance()
 	if StoryScene.kind_of(step) == "dit" and StageDirection.covers(str(step.get("texte", ""))):
 		step = runner.advance()
+	elif spoken_only and StoryScene.kind_of(step) == "dit":
+		step = step.duplicate(true)
+		step["texte_visible"] = StageDirection.after_leading_action(str(step.get("texte", "")))
 	_present(step)
 
 
@@ -235,7 +239,7 @@ func _present(step: Dictionary) -> void:
 	match StoryScene.kind_of(step):
 		"dit":
 			panel.show_line(catalog.display_name(str(step["dit"])),
-				StoryText.fill(str(step.get("texte", "")), host.state.flags,
+				StoryText.fill(str(step.get("texte_visible", step.get("texte", ""))), host.state.flags,
 					func(id: String) -> String: return StoryText.person(id, catalog)))
 		"choix":
 			panel.visible = not bool(step.get("sans_panneau", false))

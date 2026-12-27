@@ -20,11 +20,13 @@
       "dit": "essomba",
       "texte": "Tu parles comme un homme qui a déjà choisi.",
       "plan": "insert",
-      "objet": "essomba"
+      "objet": "essomba",
+      "humeur": "doute"
     },
     {
       "evenement": "jeu_scene",
-      "id": "antichambre_poignard"
+      "id": "antichambre_poignard",
+      "didascalie_montree": true
     },
     {
       "dit": "ebongue",
@@ -34,13 +36,15 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "antichambre_ngono"
+      "id": "antichambre_ngono",
+      "didascalie_montree": true
     },
     {
       "dit": "ngono",
       "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non.",
       "plan": "insert",
-      "objet": "ngono"
+      "objet": "ngono",
+      "interlocuteur": "essomba"
     },
     {
       "dit": "kame",
@@ -50,29 +54,43 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "antichambre_fils"
+      "id": "antichambre_fils",
+      "didascalie_montree": true
     },
     {
       "dit": "ngono",
       "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné.",
       "plan": "insert",
-      "objet": "ngono"
+      "objet": "ngono_aveu",
+      "interlocuteur": "essomba",
+      "humeur": "fierte"
     },
     {
       "dit": "essomba",
       "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné.",
       "plan": "insert",
-      "objet": "essomba_genou"
+      "objet": "essomba_genou",
+      "interlocuteur": "ngono",
+      "humeur": "tristesse"
     },
     {
       "dit": "ngono",
       "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)",
       "plan": "insert",
-      "objet": "ngono"
+      "objet": "ngono_dernier_regard",
+      "ferme_yeux": [
+        "ngono"
+      ],
+      "interlocuteur": "essomba"
     },
     {
       "evenement": "jeu_scene",
-      "id": "antichambre_coup"
+      "id": "antichambre_retrait_main"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "antichambre_coup",
+      "didascalie_montree": true
     },
     {
       "dit": "essomba",
@@ -82,7 +100,8 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "antichambre_akissi"
+      "id": "antichambre_akissi",
+      "didascalie_montree": true
     },
     {
       "dit": "akissi",
@@ -105,7 +124,8 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "antichambre_range"
+      "id": "antichambre_range",
+      "didascalie_montree": true
     },
     {
       "dit": "akissi",

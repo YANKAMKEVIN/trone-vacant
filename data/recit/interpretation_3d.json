@@ -52383,16 +52383,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -52484,6 +52484,32 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
@@ -52701,16 +52727,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -52802,6 +52828,32 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
@@ -53092,7 +53144,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           }
         ],
         "ebongue": [
@@ -53200,16 +53254,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -53301,6 +53355,32 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
@@ -53539,6 +53619,43 @@
             0,
             0
           ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
         }
       }
     },
@@ -53602,55 +53719,65 @@
           {
             "temps": 0,
             "position": [
-              0.25,
-              -3.5
+              0.05,
+              -3.3
             ],
-            "yaw": 158.1,
+            "yaw": 160.0,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "ngono",
+            "humeur": "tristesse"
           },
           {
             "temps": 1.2,
             "position": [
-              0.25,
-              -3.5
+              0.05,
+              -3.3
             ],
-            "yaw": 158.1,
+            "yaw": 160.0,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "ngono",
+            "humeur": "tristesse"
           },
           {
             "temps": 2.0,
             "position": [
-              0.25,
-              -3.5
+              0.05,
+              -3.3
             ],
-            "yaw": 158.1,
+            "yaw": 160.0,
             "pose": "aupres",
             "souffle": 0.2,
-            "contact": 0
+            "contact": 0,
+            "regard": "ngono",
+            "humeur": "tristesse"
           },
           {
             "temps": 2.6,
             "position": [
-              0.25,
-              -3.5
+              0.05,
+              -3.3
             ],
-            "yaw": 158.1,
+            "yaw": 160.0,
             "pose": "aupres",
             "souffle": 0.2,
-            "contact": 1
+            "contact": 1,
+            "regard": "ngono",
+            "humeur": "tristesse"
           },
           {
             "temps": 3.0,
             "position": [
-              0.25,
-              -3.5
+              0.05,
+              -3.3
             ],
-            "yaw": 158.1,
+            "yaw": 160.0,
             "pose": "aupres",
             "souffle": 0.2,
-            "contact": 1
+            "contact": 1,
+            "regard": "ngono",
+            "humeur": "tristesse"
           }
         ],
         "ngono": [
@@ -53663,7 +53790,35 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_attente",
+            "souffle": 0.03
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_attente",
+            "souffle": 0.03
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           },
           {
             "temps": 3.0,
@@ -53674,7 +53829,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           }
         ],
         "ebongue": [
@@ -53742,16 +53899,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -53781,9 +53938,9 @@
         },
         "essomba_genou": {
           "point": [
-            0.25,
-            0.7,
-            -3.2
+            0.05,
+            0.65,
+            -3.1
           ],
           "de": [
             0.7,
@@ -53843,22 +54000,62 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
         {
-          "duree": 3.0,
+          "duree": 1.4,
           "de": [
-            1.5,
             1.2,
-            -0.9
+            1.5,
+            -1.6
           ],
           "regard": [
-            0.0,
-            0.4,
+            -0.05,
+            0.1,
+            -2.9
+          ],
+          "champ": 50
+        },
+        {
+          "duree": 1.6,
+          "de": [
+            -0.3,
+            1.05,
+            -1.8
+          ],
+          "regard": [
+            -0.25,
+            0.24,
             -3.0
           ],
-          "champ": 42
+          "champ": 35
         }
       ],
       "objets": {
@@ -53927,17 +54124,17 @@
         },
         "aupres": {
           "Spine": [
-            40,
+            55,
             0,
             0
           ],
           "Spine2": [
-            18,
+            24,
             0,
             0
           ],
           "Head": [
-            22,
+            18,
             0,
             0
           ],
@@ -53986,20 +54183,93 @@
             0,
             0
           ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            30,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        },
+        "couche_attente": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
         }
       },
       "contacts": {
         "essomba": {
           "Right": {
             "acteur": "ngono",
-            "os": "LeftHand",
-            "decalage": [
-              0,
-              0.03,
-              0
-            ]
+            "os": "RightHand",
+            "paume": true
           }
         }
+      },
+      "repos_fixe": {
+        "essomba": 0.0
       }
     },
     "antichambre_coup": {
@@ -54067,7 +54337,8 @@
             ],
             "yaw": 138.1,
             "pose": "garde",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "colere"
           },
           {
             "temps": 0.9,
@@ -54077,7 +54348,8 @@
             ],
             "yaw": 125.8,
             "pose": "leve",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "colere"
           },
           {
             "temps": 1.5,
@@ -54087,7 +54359,8 @@
             ],
             "yaw": 125.8,
             "pose": "leve",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "colere"
           },
           {
             "temps": 1.75,
@@ -54097,7 +54370,8 @@
             ],
             "yaw": 125.8,
             "pose": "coup",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "colere"
           },
           {
             "temps": 2.7,
@@ -54107,7 +54381,8 @@
             ],
             "yaw": 125.8,
             "pose": "coup",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "colere"
           },
           {
             "temps": 4.0,
@@ -54117,7 +54392,8 @@
             ],
             "yaw": 125.8,
             "pose": "bas",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "colere"
           }
         ],
         "ngono": [
@@ -54130,7 +54406,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           },
           {
             "temps": 4.0,
@@ -54141,7 +54419,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           }
         ],
         "ebongue": [
@@ -54194,7 +54474,9 @@
             "yaw": -54.2,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.02
           }
         ]
       },
@@ -54240,16 +54522,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -54341,6 +54623,32 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
@@ -54360,7 +54668,6 @@
         }
       ],
       "pieds_au_sol": {
-        "ebongue": true,
         "essomba": true
       },
       "restaure_avant": [
@@ -54570,6 +54877,80 @@
             0,
             0
           ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        },
+        "couche_ebongue": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
         }
       },
       "objets": {
@@ -54582,6 +54963,12 @@
             "os": "RightHand"
           }
         ]
+      },
+      "temoins": {
+        "ngono": {
+          "yeux_fermes": 1.0,
+          "humeur": "tristesse"
+        }
       }
     },
     "antichambre_akissi": {
@@ -54650,7 +55037,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           },
           {
             "temps": 2.4,
@@ -54661,7 +55050,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           }
         ],
         "ebongue": [
@@ -54674,7 +55065,9 @@
             "yaw": -54.2,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.02
           },
           {
             "temps": 2.4,
@@ -54685,7 +55078,9 @@
             "yaw": -54.2,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.02
           }
         ],
         "essomba": [
@@ -54785,16 +55180,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -54886,6 +55281,32 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
@@ -54904,13 +55325,86 @@
           "champ": 44
         }
       ],
-      "pieds_au_sol": {
-        "ebongue": true
-      },
+      "pieds_au_sol": {},
       "restaure_avant": [
         "antichambre_coup"
       ],
-      "poses": {},
+      "poses": {
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        },
+        "couche_ebongue": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        }
+      },
       "objets": {
         "sabre_ceinture": [
           {
@@ -54931,6 +55425,12 @@
             ]
           }
         ]
+      },
+      "temoins": {
+        "ngono": {
+          "yeux_fermes": 1.0,
+          "humeur": "tristesse"
+        }
       }
     },
     "antichambre_range": {
@@ -54999,7 +55499,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           },
           {
             "temps": 3.2,
@@ -55010,7 +55512,9 @@
             "yaw": 127.9,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
           }
         ],
         "ebongue": [
@@ -55023,7 +55527,9 @@
             "yaw": -54.2,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.02
           },
           {
             "temps": 3.2,
@@ -55034,7 +55540,9 @@
             "yaw": -54.2,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_ebongue",
+            "souffle": 0.02
           }
         ],
         "essomba": [
@@ -55164,16 +55672,16 @@
         },
         "ngono": {
           "point": [
-            0.2,
-            -0.02,
-            -2.64
+            0.12,
+            0.1,
+            -2.65
           ],
           "de": [
-            0.28,
-            0.3,
-            -1.45
+            -0.3,
+            0.9,
+            -1.8
           ],
-          "champ": 46
+          "champ": 32
         },
         "kame": {
           "point": [
@@ -55265,6 +55773,32 @@
             -2.9
           ],
           "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
         }
       },
       "plans": [
@@ -55283,13 +55817,86 @@
           "champ": 40
         }
       ],
-      "pieds_au_sol": {
-        "ebongue": true
-      },
+      "pieds_au_sol": {},
       "restaure_avant": [
         "antichambre_akissi"
       ],
-      "poses": {},
+      "poses": {
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        },
+        "couche_ebongue": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        }
+      },
       "objets": {
         "sabre_ceinture": [
           {
@@ -55310,6 +55917,12 @@
             ]
           }
         ]
+      },
+      "temoins": {
+        "ngono": {
+          "yeux_fermes": 1.0,
+          "humeur": "tristesse"
+        }
       }
     },
     "exil_trone": {
@@ -58577,6 +59190,648 @@
       },
       "repos_fixe": {
         "ndeye": 0.0
+      }
+    },
+    "antichambre_retrait_main": {
+      "actif": false,
+      "lieux": {
+        "antichambre_trone": {
+          "actif": true
+        }
+      },
+      "duree": 2.0,
+      "appoint": 0.8,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              0.5,
+              4.4
+            ],
+            "yaw": 2.3,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              0.5,
+              4.4
+            ],
+            "yaw": 2.3,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "acteurs": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -0.6,
+              4.8
+            ],
+            "yaw": -5.9,
+            "pose": "",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -0.6,
+              4.8
+            ],
+            "yaw": -5.9,
+            "pose": "",
+            "souffle": 0.2
+          }
+        ],
+        "essomba": [
+          {
+            "temps": 0,
+            "position": [
+              0.05,
+              -3.3
+            ],
+            "yaw": 160.0,
+            "pose": "aupres",
+            "contact": 1.0,
+            "regard": "ngono",
+            "humeur": "tristesse"
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              0.05,
+              -3.3
+            ],
+            "yaw": 160.0,
+            "pose": "aupres",
+            "contact": 0.0,
+            "regard": "ngono",
+            "humeur": "tristesse"
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              0.12,
+              -3.4
+            ],
+            "yaw": 145.0,
+            "pose": "se_releve",
+            "contact": 0.0,
+            "regard": "ebongue",
+            "humeur": "colere"
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              0.25,
+              -3.5
+            ],
+            "yaw": 138.1,
+            "pose": "",
+            "contact": 0.0,
+            "regard": "ebongue",
+            "humeur": "colere"
+          }
+        ],
+        "ngono": [
+          {
+            "temps": 0,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_sol",
+            "souffle": 0.03
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_attente",
+            "souffle": 0.03
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -0.3,
+              -2.55
+            ],
+            "yaw": 127.9,
+            "clip": "chute",
+            "clip_vitesse": 30.0,
+            "clip_fin": true,
+            "pose": "couche_attente",
+            "souffle": 0.03
+          }
+        ],
+        "ebongue": [
+          {
+            "temps": 0,
+            "position": [
+              -1.9,
+              -1.1
+            ],
+            "yaw": -47.8,
+            "pose": "recule",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -1.9,
+              -1.1
+            ],
+            "yaw": -47.8,
+            "pose": "recule",
+            "souffle": 0.2
+          }
+        ]
+      },
+      "inserts": {
+        "ebongue": {
+          "point": [
+            -1.5,
+            1.38,
+            -1.5
+          ],
+          "de": [
+            0.75,
+            1.45,
+            -2.55
+          ],
+          "champ": 30
+        },
+        "essomba": {
+          "point": [
+            0.2,
+            1.56,
+            -3.0
+          ],
+          "de": [
+            -0.55,
+            1.6,
+            -1.6
+          ],
+          "champ": 30
+        },
+        "poignard": {
+          "point": [
+            -0.5,
+            1.3,
+            -2.4
+          ],
+          "de": [
+            -0.3,
+            1.5,
+            1.2
+          ],
+          "champ": 38
+        },
+        "ngono": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "kame": {
+          "point": [
+            0.5,
+            1.62,
+            4.4
+          ],
+          "de": [
+            0.15,
+            1.6,
+            2.3
+          ],
+          "champ": 30
+        },
+        "alma": {
+          "point": [
+            -0.6,
+            1.5,
+            4.8
+          ],
+          "de": [
+            -0.3,
+            1.5,
+            2.8
+          ],
+          "champ": 30
+        },
+        "essomba_genou": {
+          "point": [
+            0.05,
+            0.65,
+            -3.1
+          ],
+          "de": [
+            0.7,
+            1.15,
+            -1.9
+          ],
+          "champ": 34
+        },
+        "coup": {
+          "point": [
+            -1.6,
+            0.6,
+            -1.3
+          ],
+          "de": [
+            1.0,
+            1.5,
+            1.0
+          ],
+          "champ": 40
+        },
+        "akissi": {
+          "point": [
+            1.5,
+            1.58,
+            1.8
+          ],
+          "de": [
+            0.75,
+            1.56,
+            3.7
+          ],
+          "champ": 30
+        },
+        "range": {
+          "point": [
+            0.5,
+            1.5,
+            -4.8
+          ],
+          "de": [
+            1.3,
+            1.6,
+            -0.6
+          ],
+          "champ": 36
+        },
+        "essomba_dos": {
+          "point": [
+            0.0,
+            1.5,
+            -5.7
+          ],
+          "de": [
+            -1.0,
+            1.6,
+            -2.9
+          ],
+          "champ": 32
+        },
+        "ngono_aveu": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 32
+        },
+        "ngono_dernier_regard": {
+          "point": [
+            0.12,
+            0.1,
+            -2.65
+          ],
+          "de": [
+            -0.3,
+            0.9,
+            -1.8
+          ],
+          "champ": 30
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.0,
+          "de": [
+            1.6,
+            1.5,
+            -1.2
+          ],
+          "regard": [
+            0.1,
+            0.6,
+            -2.9
+          ],
+          "champ": 42
+        }
+      ],
+      "objets": {
+        "poignard": [
+          {
+            "type": "accessoire",
+            "arme": "couteau",
+            "temps": 0,
+            "acteur": "ebongue",
+            "os": "RightHand"
+          }
+        ],
+        "sabre_ceinture": [
+          {
+            "type": "accessoire",
+            "arme": "sabre",
+            "temps": 0,
+            "acteur": "essomba",
+            "os": "Hips",
+            "decalage": [
+              -0.22,
+              0.02,
+              0.02
+            ],
+            "rotation_deg": [
+              160,
+              0,
+              10
+            ]
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "essomba": true
+      },
+      "restaure_avant": [
+        "antichambre_fils"
+      ],
+      "poses": {
+        "recule": {
+          "Spine": [
+            -8,
+            0,
+            0
+          ],
+          "RightArm": [
+            -20,
+            0,
+            14
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -14
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            70,
+            0,
+            0
+          ]
+        },
+        "aupres": {
+          "Spine": [
+            55,
+            0,
+            0
+          ],
+          "Spine2": [
+            24,
+            0,
+            0
+          ],
+          "Head": [
+            18,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -44,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -40,
+            0,
+            0
+          ],
+          "RightArm": [
+            -50,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            30,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        },
+        "se_releve": {
+          "Spine": [
+            20,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -55,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            65,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightLeg": [
+            65,
+            0,
+            0
+          ],
+          "RightFoot": [
+            25,
+            0,
+            0
+          ],
+          "RightArm": [
+            -20,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "couche_attente": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts": {
+        "essomba": {
+          "Right": {
+            "acteur": "ngono",
+            "os": "RightHand",
+            "paume": true
+          }
+        }
+      },
+      "temoins": {
+        "ngono": {
+          "yeux_fermes": 1.0,
+          "humeur": "tristesse"
+        }
+      },
+      "repos_fixe": {
+        "essomba": 0.0
       }
     }
   },

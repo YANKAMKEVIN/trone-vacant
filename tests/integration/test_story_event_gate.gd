@@ -64,3 +64,24 @@ func test_visualized_resume_keeps_an_actual_spoken_line() -> void:
 	director.resume_visualized()
 	assert_eq(director.runner.current_kind(), "dit")
 	assert_true(director.panel.visible, "seule une didascalie déjà montrée peut être passée")
+
+
+func test_a_played_action_keeps_spoken_words_and_the_complete_canonical_history() -> void:
+	var d := await _director()
+	var canonical := "(Elle se jette entre son fils et la lame.) Non."
+	d.catalog._scenes["essai_mixed"] = StoryScene.from_data({"id":"essai_mixed","etapes":[
+		{"evenement":"essai_un"},{"dit":"kame","texte":canonical}]})
+	d.play("essai_mixed")
+	d.resume_visualized(true)
+	assert_eq(d.runner.current().texte,canonical,"la reprise garde son ancre canonique")
+	assert_eq(d.log.entries.back().texte,canonical)
+	assert_eq(d.panel._pages[0],"Non.","l'action n'est pas racontée une deuxième fois")
+
+func test_the_existing_vision_api_does_not_strip_a_spoken_address() -> void:
+	var d := await _director()
+	var canonical := "(À Sika.) Je me souviens."
+	d.catalog._scenes["essai_address"] = StoryScene.from_data({"id":"essai_address","etapes":[
+		{"evenement":"essai_un"},{"dit":"kame","texte":canonical}]})
+	d.play("essai_address")
+	d.resume_visualized()
+	assert_true(d.panel._pages[0].contains("À Sika"),"le mode partiel est explicitement demandé")

@@ -19,3 +19,17 @@ static func covers(text: String) -> bool:
 				if open == 0 and i < line.length() - 1:
 					return false  # la parenthèse d'ouverture est fermée avant la fin
 	return true
+
+
+## Après un geste entièrement vu, garder les paroles qui suivent sa parenthèse initiale.
+## Le texte canonique et l'historique ne sont pas modifiés ; fonctionne aussi en traduction.
+static func after_leading_action(text: String) -> String:
+	var line := text.strip_edges()
+	if not line.begins_with("("): return text
+	var depth := 0
+	for i in line.length():
+		if line[i] == "(": depth += 1
+		elif line[i] == ")":
+			depth -= 1
+			if depth == 0: return line.substr(i+1).strip_edges()
+	return text

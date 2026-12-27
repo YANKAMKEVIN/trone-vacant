@@ -31,3 +31,10 @@ Livrer deux mouvements retargetés sur le squelette existant :
 Racine sans déplacement ni changement d’échelle ; conserver la hiérarchie et le nom des os Mixamo. Ne pas cuire une seconde fois le `yaw_offset_deg` du modèle. Exporter le clip et le `.blend` séparément, sans remplacer toutes les animations du personnage. Fournir les temps du premier appui, du transfert de poids et du dernier retrait.
 
 Preuves demandées : film muet à cadence documentée, aperçu dans Godot avec Sika, Tano, la caméra et le panneau réels ; vues rapprochées des paumes et des appuis aux temps critiques. Une présentation Blender seule ne valide pas l’intégration. Vérifier aussi la pose finale en mouvements réduits et à la reprise de sauvegarde. Aucun changement de récit ou de règle pour adapter le jeu au clip.
+
+
+## Complément rig — main d’Essomba dans l’antichambre
+
+Inspection du squelette réellement importé : Essomba n’a que `mixamorig_LeftHand`, `LeftHandIndex1/2/3` et leur équivalent droit. Aucun os de pouce n’est présent ; ne pas supposer que le rig comprend tous les doigts Mixamo. Le moteur peut construire un repère de paume approché à partir du poignet, de l’index et du repos en T, mais cela ne permet pas une préhension indépendante du pouce.
+
+Pour une prise fine de la main de Ngono, livrer une extension compatible du rig existant avec chaîne de pouce et pondérations propres, sans changer l’échelle, les UV, les noms ou l’ordre relatif des os déjà utilisés. Garder les clips et vérifier après réimport la tenue du couteau/sabre, la main tendue et le poing ; aucune ressource existante remplacée en bloc. Montrer les deux paumes en contact dans la vraie antichambre, pendant plusieurs secondes de lecture, avec le visage de Ngono et le panneau. Le mouvement doit rester crédible sans texte ; ne pas masquer une prise impossible par un effet lumineux.

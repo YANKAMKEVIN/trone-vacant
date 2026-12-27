@@ -5,7 +5,7 @@ extends GutTest
 const TAKES_PATH := "res://data/recit/interpretation_3d.json"
 const SCENES := "res://data/recit/scenes/%s.json"
 const ANTECHAMBER: Array[String] = ["antichambre_entree", "antichambre_poignard", "antichambre_ngono",
-	"antichambre_fils", "antichambre_coup", "antichambre_akissi", "antichambre_range"]
+	"antichambre_fils", "antichambre_retrait_main", "antichambre_coup", "antichambre_akissi", "antichambre_range"]
 const ENDINGS: Array[String] = ["exil_trone", "exil_colonne", "couronnement_fete", "couronnement_mains"]
 
 
@@ -117,10 +117,10 @@ func test_third_round_keeps_weapons_in_fists_and_the_crown_on_the_head() -> void
 ## Cinquième tour : la chute couche Ngono ; la poser sur ses pieds lui enfonçait la tête dans le tapis.
 func test_the_fallen_queen_is_not_grounded_by_her_feet_and_wears_her_face() -> void:
 	var takes := _takes()
-	for id: String in ["antichambre_ngono", "antichambre_fils", "antichambre_coup", "antichambre_akissi", "antichambre_range"]:
+	for id: String in ["antichambre_ngono", "antichambre_fils", "antichambre_retrait_main", "antichambre_coup", "antichambre_akissi", "antichambre_range"]:
 		assert_false((takes[id].get("pieds_au_sol", {}) as Dictionary).has("ngono"), id + " : le corps couché n'est pas recalé sur ses pieds")
 	var view: Dictionary = takes.antichambre_fils.inserts.ngono
-	assert_lt(float(view.de[1]), 0.8, "caméra basse, côté visage")
+	assert_gt(float(view.de[1])-float(view.point[1]), .6, "la caméra dégage le visage au-dessus du corps couché")
 	assert_gt(float(view.de[2]), -2.64, "caméra devant la tête, pas derrière la calotte")
 	var king_view: Dictionary = takes.essomba_dernier_souffle.inserts.essomba_sol
 	assert_gt(float(king_view.de[1]) - float(king_view.point[1]), .9, "vue plongeante : l’armure ne cache pas le visage couché")

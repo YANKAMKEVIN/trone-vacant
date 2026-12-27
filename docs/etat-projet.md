@@ -2437,3 +2437,8 @@ Soin, contrôle après correction : 125 tests / 5 648 assertions, parcours headl
 
 
 Premier Soin, continuité finale cc5fa708 : deux décisions traversées depuis la vraie fin QA du chapitre 2, chapitre 3 terminé, sauvegardes valides, équipe de Kamé préservée, allégeance Ndèye 13 / 10. Films 6 612 / 6 568 images sans audio, sources comparées à Git ; contact au sol et suite relus. Pivot, doigts et matières encore stylisés, aucun 18/20. Antichambre diagnostiquée avant modification : tête sous le tapis et main du fils sans contact.
+
+
+### Antichambre — premier lot de référence
+
+Corps de Ngono et Ebongué hors du tapis, main offerte puis tenue et retirée, paupières pendant la narration, partenaires de regard explicites. Drapeau final de chute corrigé ; repli de paume pour le rig simplifié d’Essomba, brief artistique précis. Canon, conséquences et anciens points connus préservés. Banc muet V7 jusqu’au retour au contrôle ; 35 tests / 838 assertions ciblés après affichage partiel, 139 / 6 184 étendus avant ce dernier affichage. Corps encore disparus après la scène : prochain correctif, continuité finale non validée.
