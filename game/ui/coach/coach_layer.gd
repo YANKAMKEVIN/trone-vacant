@@ -84,10 +84,20 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(_menu):
 		_find_menu()
 	_watch(delta)
+	view.avoid(_banner_rects())
 	_apply(coach.step(delta, context()))
 	seal.held = str(coach.shown().get("ancre", "")) == "sceau"
 	if view.is_showing():
 		view.move_anchor(anchor_rect(str(coach.shown().get("ancre", view.hint.get("ancre", "")))))
+
+
+## Inclure aussi une bannière en train de sortir, encore visible pendant son fondu.
+func _banner_rects() -> Array[Rect2]:
+	var rectangles: Array[Rect2] = []
+	for child: Node in story().banner.get_children():
+		if child is PanelContainer and child.is_visible_in_tree():
+			rectangles.append(child.get_global_rect())
+	return rectangles
 
 
 ## Ce que le joueur vient de faire, donné au coach.

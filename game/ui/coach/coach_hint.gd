@@ -24,6 +24,7 @@ var label: Label
 var _time: float = 0.0
 var _learned: bool = false
 var _tween: Tween
+var _exclusions: Array[Rect2] = []
 
 
 func _ready() -> void:
@@ -109,6 +110,13 @@ func move_anchor(at: Rect2) -> void:
 		_place_bubble()
 
 
+## Les notifications gardent leur place ; l’aide reste lisible et son temps de lecture continue.
+func avoid(rectangles: Array[Rect2]) -> void:
+	if rectangles == _exclusions: return
+	_exclusions.assign(rectangles)
+	_place_bubble()
+
+
 func _fade_to(alpha: float, delay: float) -> void:
 	if _tween != null:
 		_tween.kill()
@@ -140,6 +148,10 @@ func _place_bubble() -> void:
 			at = Vector2(anchor.position.x - gap - b.x, anchor.get_center().y - b.y / 2.0)
 	var margin := UiTokens.size("marge_ecran") * 0.5
 	at.x = clampf(at.x, margin + 64.0, maxf(margin + 64.0, size.x - b.x - margin))
+	at.y = clampf(at.y, margin, maxf(margin, size.y - b.y - margin))
+	for blocked: Rect2 in _exclusions:
+		if Rect2(at, b).intersects(blocked):
+			at.y = blocked.end.y + gap
 	at.y = clampf(at.y, margin, maxf(margin, size.y - b.y - margin))
 	bubble.position = at
 

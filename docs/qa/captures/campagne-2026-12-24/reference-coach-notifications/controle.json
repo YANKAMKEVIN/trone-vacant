@@ -1,0 +1,93 @@
+{
+  "sources": {
+    "avant": "c5a3dfa25a7e56d9d1904dd72fd8359ef495b786",
+    "apres_base": "d3753a04425ccb8fc89c23d5faee5cf4e8565078",
+    "runtime_ui_non_committe": {
+      "game/ui/coach/coach_layer.gd": "6cf1bab1f0e0c7420bdecc2d0ec0408bdfbe2f67eada76e16e2b989dea5f1884",
+      "game/ui/coach/coach_hint.gd": "fe833b07daf50f3ed5eeee8bd7ebe6bd3caaa7c7082a6e724e5007e712917814"
+    },
+    "banc_construit_depuis_sauvegarde_qa_c9": true,
+    "menu_reel": true
+  },
+  "regression_rouge_avant": {
+    "tests": 1,
+    "assertions_reussies": 93,
+    "assertions_total": 104
+  },
+  "regressions_apres": {
+    "scripts": 8,
+    "tests": 69,
+    "assertions": 673,
+    "secondes": 19.341,
+    "code": 0
+  },
+  "dimensions_logiques_testees": [
+    [
+      1170,
+      540
+    ],
+    [
+      960,
+      540
+    ],
+    [
+      1920,
+      540
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2340,
+      1080
+    ]
+  ],
+  "langues": [
+    "fr",
+    "en"
+  ],
+  "modes": [
+    "2D",
+    "3D"
+  ],
+  "menu_reel": true,
+  "bancs_construits_depuis_sauvegarde_qa_c9": true,
+  "pas_des_traversees_completes": true,
+  "images_par_banc": 649,
+  "duree_par_banc": 27.041666666666668,
+  "fenetres_minimisees_des_creation": true,
+  "audio": false,
+  "cadence_imposee": 24,
+  "revue_video_apres_secondes": [
+    22,
+    24,
+    26
+  ],
+  "natifs_600_avant_apres_revus": true,
+  "mesures": {
+    "before": {
+      "images_aide_et_banniere_visibles": 107,
+      "intersections": 102,
+      "aides": [
+        "allegeance"
+      ],
+      "code_sortie": 0,
+      "erreur_avertissement_detecte": false
+    },
+    "after": {
+      "images_aide_et_banniere_visibles": 107,
+      "intersections": 0,
+      "aides": [
+        "allegeance"
+      ],
+      "code_sortie": 0,
+      "erreur_avertissement_detecte": false
+    }
+  },
+  "limites": [
+    "Pas de validation téléphone.",
+    "Les parcours complets c5a3dfa2 précèdent ce changement de placement UI ; ne pas leur attribuer sa revue visuelle.",
+    "Aucune conclusion sur la fluidité humaine tirée des 24 images/s imposées."
+  ]
+}
