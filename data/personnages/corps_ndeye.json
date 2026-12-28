@@ -1,0 +1,21 @@
+{
+ "_doc": "Peau, cheveux et visage de Ndèye (tools/assets/corps_ndeye.py, docs/tech/peaux.md) : zones en mètres dans le repère du modèle (y vers le haut, z vers l'avant). bras : début à l'emmanchure, haut sous le sac, bracelets le long de l'avant-bras (0 au poignet). rayon : autour de l'os, pour laisser le sac ; col : bord de la tunique, devant et dos ; creux : exposant devant et dos ; bords : largeur des liserés repeints au ras de la peau (galon du col et des emmanchures, rebord de cuir des bracelets) ; courroie : trait du dos à laisser en cuir. bandeau : [angle depuis la face (degrés), bas, haut] ; au-dessus, cheveux ras. visage : axe, yeux [écart, hauteur, demi-largeur, paupière haute, paupière basse], iris, sourcils [début, fin, hauteur, arche, épaisseur], bouche [hauteur, demi-largeur, lèvre haute, lèvre basse], narines [écart, hauteur]. Couleurs d'après son buste 2D. Valeurs [D] du 27 décembre.",
+ "teintes": {"peau": "7a4329", "cheveux": "2b1b16", "bandeau": "7b9bcb", "galon": "5a78b8", "cuir": "4a3029", "bandeau_ombre": "3f5688", "blanc": "a8978a", "fourreau": "553425", "laiton": "a37a3c", "iris": "2c170e", "trait": "1a0f0b", "levre": "72382d"},
+ "peau": {"creux": 0.16, "marbre": 0.02, "detail": 0.25, "modele": 0.5},
+ "bras": {"debut_x": 0.166, "haut_y": 1.44, "bas_y": 1.18, "rayon": 0.066, "bracelet_m": [-0.202, -0.034]},
+ "col": {"devant": 1.37, "dos": 1.355, "large": 0.086, "haut": 1.437, "creux": [4.0, 2.5], "fond_z": -0.045},
+ "bords": {"col_m": 0.014, "emmanchure_m": 0.014, "cuir_m": 0.02},
+ "dos": {"surface": [[0.95, -0.115], [1.05, -0.095], [1.1, -0.095], [1.2, -0.105], [1.25, -0.115], [1.3, -0.125], [1.38, -0.125], [1.42, -0.115], [1.45, -0.1], [1.55, -0.1]], "ecart_m": 0.012, "axe": [[-0.15, 1.46], [0.14, 1.03]], "demi_m": 0.075, "poignee_m": 0.06, "epaule": [-0.088, -0.22, 1.43], "devant_z": 0.0, "axe_z": -0.01, "epaules": [1.2, 0.1], "sac_z": -0.125, "sac_y": 1.03, "jambe": [0.125, -0.01], "cuir_rouge": 1.35, "creme": 0.36, "tunique": [0.8, 1.44], "pantalon": [0.3, 0.728], "trame": 0.02},
+ "courroie": {"de": [-0.109, 1.474], "a": [-0.031, 1.362], "demi": 0.007},
+ "tete": {"axe_z": -0.03, "large_x": 0.092, "bas_y": 1.43, "nuque_z": -0.068},
+ "bandeau": [[0, 1.604, 1.623], [30, 1.597, 1.617], [60, 1.578, 1.6], [90, 1.548, 1.571], [120, 1.522, 1.541], [150, 1.504, 1.52], [180, 1.497, 1.512]],
+ "visage": {
+  "axe": 0.002,
+  "devant_z": 0.03,
+  "yeux": [0.0325, 1.5515, 0.0145, 0.0062, 0.0042],
+  "iris": 0.0053,
+  "sourcils": [0.013, 0.053, 1.5675, 0.006, 0.0032],
+  "bouche": [1.4867, 0.0245, 0.0052, 0.0085],
+  "narines": [0.0085, 1.5095]
+ }
+}

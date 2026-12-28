@@ -57,7 +57,7 @@
     "ngando": {"corps": "koffi", "etoffes": {"1": "3a3f48", "3": "2c3038", "2": "b8a080", "4": "6a4a30", "5": "4a3020"}},
     "nene": {"corps": "ahou", "etoffes": {"0": "4a8cc8", "1": "2c5a94", "4": "1c3560", "5": "27497c"}},
     "veilleuse": {"corps": "ahou", "etoffes": {"0": "848a94", "1": "5c626c", "4": "2f3440", "5": "c8ccd2"}},
-    "mere_aya": {"corps": "ahou", "etoffes": {"0": "efe6d0", "1": "b8935a", "4": "23407a", "5": "c9a25c"}},
+
     "messager": {"corps": "modou", "etoffes": {"1": "5a4a80", "2": "e4d8c0", "3": "6e5c94", "4": "c9a25c"}},
     "pelerin": {"corps": "yao", "etoffes": {"0": "6a5038", "2": "a88a60", "3": "4a3828"}},
     "mere_kossa": {"corps": "mariam", "etoffes": {"1": "2f7a6a"}},
@@ -66,7 +66,6 @@
     "pileuse": {"corps": "fatou", "etoffes": {"3": "2f6f5a", "5": "1d4a3c", "4": "e6b04a"}},
     "ma_ekobo": {"corps": "ahou", "etoffes": {"0": "4f6236", "1": "3a4a2a", "4": "c86a3c", "5": "8f4328"}},
     "yande": {"corps": "ramata", "etoffes": {"1": "4c6b2f", "5": "2f4520", "0": "3a2c20", "4": "c99a54"}},
-    "kassoum": {"corps": "frere_tamo", "tete": "garder", "etoffes": {"1": "3f5a2c", "5": "2c4220", "2": "33291c", "4": "b0703a"}},
     "guerisseuse": {"corps": "coumba", "etoffes": {"1": "d9c89a", "2": "7a3a24", "5": "54261a"}},
     "jeune_ekok": {"corps": "modou", "tete": "garder", "etoffes": {"1": "3d5a2a", "2": "a8502c", "3": "2f4522", "4": "d8c08a"}},
     "ancien_ekok": {"corps": "sekou", "tete": "garder", "etoffes": {"0": "5a4a30", "2": "3a4a28", "4": "8c3f26"}}

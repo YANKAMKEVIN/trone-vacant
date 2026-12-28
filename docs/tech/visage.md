@@ -131,3 +131,16 @@ capture par Kevin (23/12), puis étendu à 27 corps (leurs variantes de tenue en
 **Défauts trouvés au passage** : points du crâne accrochés à un bras (`tools/assets/tete_au_bras.py`, bonnet du berger) ; teinte de
 tenue qui débordait sur cheveux, barbe et lèvres (`tools/assets/tenue_tete.py`, à passer après `tenue.py`).
 Limite : la silhouette ne bouge pas (pas de mâchoire qui descend de profil).
+
+
+## Portage des personnages du lot 587ac984
+
+**Kassoum** (`tools/assets/greffe_kassoum.py`, réglages [D] `data/personnages/greffe_kassoum.json`) : habillé
+sur le corps de frère Tamo, il en gardait la tête, quelques dizaines de pixels sans blanc ni iris, brûlée en gros
+plan de nuit. Il a maintenant son fichier : même corps en tunique verte (la cape n'est plus prise pour de la peau),
+« Visage » de Boué vieilli d'après sa figure 2D, cou neuf. `traits_kassoum.py` l'en sépare [D] : joues creusées et
+mâchoire serrée dans le maillage, paupières descendues, bouc, tempes grises, carrure à -15 % (mains intactes pour la
+prise de l'arme), galons éteints, baudrier de cuir modelé et tendu par-dessus la cape. Contrôle : `tools/assets/test_greffe_kassoum.py`.
+
+
+Les peaux de Tamo / Modou et Ahou, les modèles d’Essomba et Ndèye, les vêtements et les prises de sabre de ce lot sont repris sur la branche Codex. Les bancs de contacts précédents doivent être relus sur ces ressources : aucun résultat artistique ancien ne certifie leurs nouveaux doigts. Les flammes du lot restent sur main et ne sont pas incluses dans ce portage ciblé.

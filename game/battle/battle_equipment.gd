@@ -32,11 +32,13 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "",
 	figure.set_meta("prises_combat", [])
 	figure.set_meta("arme_combat", weapon)
 	figure.set_meta("arme_secondaire", offhand)
-	var spec: Dictionary = ArmamentMesh.data().armes.get(weapon, {})
-	if spec.is_empty():
-		return
 	var skeleton := skeleton_of(figure)
 	if skeleton == null:
+		return
+	var body := body_of(figure)
+	WeaponGrip.close(skeleton, body, [])
+	var spec: Dictionary = ArmamentMesh.data().armes.get(weapon, {})
+	if spec.is_empty():
 		return
 	var holds: Array[Dictionary] = [{"arme": weapon, "main": spec.get("main", "RightHand")}]
 	if bool(spec.get("double", false)):
@@ -44,6 +46,7 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "",
 	if ArmamentMesh.data().armes.has(offhand):
 		holds.append({"arme": offhand, "main": "LeftHand"})
 	var sockets: Array[Node3D] = []
+	var hands: Array[String] = []
 	for hold in holds:
 		var side := String(hold.main)
 		var item := String(hold.arme)
@@ -63,12 +66,12 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "",
 		mesh.layers = 3
 		var axis: Array = shape.rotation_deg
 		mesh.rotation_degrees = Vector3(float(axis[0]), float(axis[1]), float(axis[2]))
-		var offset: Array = shape.position
-		mesh.position = Vector3(float(offset[0]), float(offset[1]), float(offset[2]))
+		mesh.position = WeaponGrip.offset_of(body, shape.position)
 		var size := float(figure.get_meta("taille", 1.7)) / 1.7
 		mesh.scale = Vector3.ONE * size / skeleton.global_basis.get_scale().abs()
 		socket.add_child(mesh)
 		sockets.append(socket)
+		hands.append(side)
 		if item == "arc":
 			var cord := BowCord.new()
 			cord.bow = mesh
@@ -78,6 +81,7 @@ static func equip(figure: Node3D, weapon: String, profile_id: String = "",
 			figure.add_child(cord)
 			figure.set_meta("corde_combat", cord)
 	figure.set_meta("prises_combat", sockets)
+	WeaponGrip.close(skeleton, body, hands)
 
 
 static func update(figure: Node3D, usage: String) -> void:
@@ -103,6 +107,14 @@ static func skeleton_of(figure: Node3D) -> Skeleton3D:
 			if String(body.entry.get("squelette", "mixamo")) == "mixamo":
 				return body.skeleton
 	return null
+
+
+## Corps porté par [param figure] (clé de `modeles.json`), ou "".
+static func body_of(figure: Node3D) -> String:
+	for child in figure.get_children():
+		if child is CharacterModel:
+			return (child as CharacterModel).id
+	return ""
 
 
 static func show_held(figure: Node3D, visible_: bool) -> void:

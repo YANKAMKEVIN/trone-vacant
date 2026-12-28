@@ -13,6 +13,7 @@ var last_hip_drop: float = 0.0
 var last_lying: Dictionary = {}
 var last_face: Vector3 = Vector3.INF
 var last_hands: Dictionary = {}
+var last_palm_frames: Dictionary = {}
 ## Les poses modifiées sont temporaires dans Godot : exporter leurs points réels pour les partenaires.
 var last_points: Dictionary = {}
 var contacts: Dictionary = {}
@@ -144,6 +145,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	for side: String in ["Left", "Right"]:
 		if last_points.has(side + "Hand"):
 			last_hands[side] = frame.to_local(last_points[side + "Hand"])
+			last_palm_frames[side] = skel.global_transform * skel.get_bone_global_pose(DialoguePose.bone_of(skel, side+"Hand"))
 
 
 func _feet_y(skel: Skeleton3D, feet: Array) -> float:

@@ -6,7 +6,7 @@ extends GutTest
 
 const HEROES: Array[String] = ["kame_adulte", "alma_adulte", "essomba", "ndoumbe", "sekou", "tidiane"]
 ## Humains nommés du lot A13, visages repeints au lot A14 (masque tiré du visage repeint).
-const REPEINTS: Array[String] = ["tidiane_adulte", "ela", "boue", "ramata", "tchami", "nafi", "abena", "ahou"]
+const REPEINTS: Array[String] = ["tidiane_adulte", "ela", "boue", "ramata", "tchami", "nafi", "abena", "ahou", "kassoum"]
 
 
 func _all() -> Array[String]:

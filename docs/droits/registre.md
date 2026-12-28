@@ -237,3 +237,7 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 
 
 **Balustrade du couronnement (28/12).** `assets/decor/recit/balustrade_couronnement.tscn` : maillages primitifs Godot et matériaux pierre / bronze / incrustations turquoise écrits pour Trône Vacant, sans source ou texture externe. Géométrie originale, aucune nouvelle licence tierce.
+
+| `assets/personnages/kassoum/*` (corps, nœud « Visage », textures, masques) | dérivé de `frere_tamo.glb` (corps, squelette, animations) et du visage de `boue.glb` par `tools/assets/greffe_kassoum.py`, sans génération | droits de frère Tamo et de Boué (Higgsfield Ultra, TRELLIS MIT, Mixamo) + notre code | 2026-12-27 | vert | 0 crédit |
+
+| `assets/personnages/mere_aya/*` (maillage, textures, masques, squelette et animations) | dérivé de `ahou.glb` par `tools/assets/corps_aya.py` : robe, châle, sandales, foulard, perles et retouches faits par notre code, sans génération | droits d'Ahou (Higgsfield Ultra, TRELLIS MIT, Mixamo) + notre code | 2026-12-27 | vert | 0 crédit ; `docs/tech/visage.md` |

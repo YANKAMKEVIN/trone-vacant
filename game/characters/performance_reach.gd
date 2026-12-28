@@ -116,6 +116,8 @@ static func offer(skel: Skeleton3D, frame: Node3D, side: String) -> void:
 
 ## Repère mesuré entre poignet, base de l'index et base du pouce.
 static func palm(skel: Skeleton3D, hand: String, exported: bool = true) -> Dictionary:
+	var measured := preload("res://game/characters/performance_palm.gd").measured(skel, hand, exported)
+	if not measured.is_empty(): return measured
 	var points: Array[Vector3] = []
 	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
 	for suffix: String in ["", "Index1"]:

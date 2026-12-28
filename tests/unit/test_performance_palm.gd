@@ -38,3 +38,28 @@ func test_the_fallback_rotates_with_the_hand_and_matches_the_thumb_reference() -
 
 func test_a_rig_without_an_index_does_not_fabricate_a_palm() -> void:
 	assert_true(PerformanceReach.palm(_rig(false,false),"RightHand",false).is_empty())
+
+func test_essombas_coincident_knuckle_uses_the_measured_skin_surface() -> void:
+	var model:=CharacterModel.create("essomba",{})
+	add_child_autofree(model)
+	await wait_physics_frames(6)
+	var skel:=model.skeleton
+	var wrist:=DialoguePose.bone_of(skel,"RightHand")
+	var index:=DialoguePose.bone_of(skel,"RightHandIndex1")
+	assert_lt(skel.get_bone_global_rest(wrist).origin.distance_to(skel.get_bone_global_rest(index).origin),.00001)
+	var palm:=PerformanceReach.palm(skel,"RightHand",false)
+	assert_false(palm.is_empty(),"paume mesurée malgré la phalange d’origine nulle")
+	if palm.is_empty():return
+	assert_gt((palm.center as Vector3).distance_to(palm.wrist),.01,"surface réelle, pas un poignet substitué")
+	assert_almost_eq((palm.basis as Basis).determinant(),1.,.0001)
+
+func test_the_measured_surface_stays_with_the_modified_hand_during_reading() -> void:
+	var model:=CharacterModel.create("essomba",{})
+	add_child_autofree(model)
+	var pose:=PerformancePose.attach(model)
+	pose.angles={"RightArm":[-45,0,20],"RightForeArm":[-55,0,0]}
+	await wait_physics_frames(8)
+	var palm:=PerformanceReach.palm(model.skeleton,"RightHand")
+	var data: Array=DataFile.load_dict("res://data/personnages/mains.json").mains.essomba.paumes.Right.centre_m
+	var expected: Vector3=pose.last_palm_frames.Right*Vector3(data[0],data[1],data[2])
+	assert_lt((palm.center as Vector3).distance_to(expected),.0001,"repère exporté du geste, pas du repos après reset du moteur")
