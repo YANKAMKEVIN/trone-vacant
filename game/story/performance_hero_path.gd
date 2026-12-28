@@ -3,6 +3,10 @@ extends RefCounted
 ## du mentor ou de la borne jusqu’à l’avoir dépassé.
 
 static func prepare(place: Place, spec: Dictionary) -> void:
+	place.player.velocity = Vector3.ZERO
+	place.player.running = false
+	place.player.moves.cancel_for_scene(place.player.model)
+	if not bool(spec.get("debut_heros_courant", false)): return
 	var frames: Array = spec.heros[place.player.hero]
 	var first: Dictionary = frames[0]
 	first.position = [place.player.position.x, place.player.position.z]

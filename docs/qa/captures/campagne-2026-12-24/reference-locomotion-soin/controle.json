@@ -1,0 +1,65 @@
+{
+  "source_avant": "0ebde3979a59c96ecd96a32af9d01c3c0639ef1e",
+  "base_apres": "fac40777ce252a6901bf2cbdf3df1a7c55862c24",
+  "runtime_non_committe_apres": {
+    "game/player/player_moves.gd": "4169b519b39c918d1664c2c11c136a4a0e4c7d61870900915a2aca3e22c38ea4",
+    "game/story/performance_hero_path.gd": "b3df25b18e114b1245dc78ee23edc6ea5aff6778b14fb654fc4493baa33da2cc",
+    "game/story/scene_performance.gd": "a8414322468e989e20c726c376848e20895727a39e32b3279d926cea45f26b18"
+  },
+  "diagnostics_sur_parcours_continu_arretes_volontairement": true,
+  "pas_des_traversees_completes": true,
+  "images_par_diagnostic": 270,
+  "cadence_imposee": 24,
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "fenetre_mesuree_images": [
+    165,
+    240
+  ],
+  "tangage_tete_max_deg": {
+    "avant": 29.3111982599771,
+    "apres": -0.0271444300921468
+  },
+  "regression_ciblee": {
+    "tests": 1,
+    "assertions": 27,
+    "secondes": 2.782,
+    "rouge_avant": {
+      "assertions_reussies": 12,
+      "assertions_total": 27
+    }
+  },
+  "captures_fermeture": {
+    "avant": {
+      "code": -6,
+      "cause": "arrêt direct du conducteur après frame_rendered, sans nettoyage différé",
+      "pas_un_succes_de_traversee": true
+    },
+    "apres": {
+      "code": 0,
+      "erreur_avertissement_detecte": false
+    }
+  },
+  "provenance": "Le libellé source 0ebde397 dans diagnostic.json du candidat est hérité du conducteur et ne décrit pas ses trois fichiers runtime corrigés ; les empreintes exactes ci-dessus et source-gaze-fixed.json font foi. Continuités finales sur commit identifié à produire.",
+  "limites": [
+    "Aucune note de 18 automatique.",
+    "Pas de conclusion de fluidité humaine à partir des 24 images/s imposées."
+  ],
+  "revue_video_corrigee_secondes": [
+    7.5,
+    8,
+    8.5,
+    9,
+    9.5
+  ],
+  "validation_elargie": {
+    "suite_62_scripts": "interrompue volontairement au script 16, test sortie de meute, code -15, pas un vert global",
+    "script_sortie_combat_isole": {
+      "tests": 5,
+      "assertions": 50,
+      "secondes": 4.009,
+      "code": 0
+    },
+    "prefixe_instrumente": "en cours sur copie QA, aucune instrumentation runtime livrée"
+  }
+}

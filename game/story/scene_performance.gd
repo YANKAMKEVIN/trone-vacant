@@ -96,8 +96,7 @@ func run() -> void:
 		if not weapon.is_empty():
 			BattleEquipment.equip(body.body, weapon, who)
 	if spec.get("heros", {}).has(place.player.hero):
-		if bool(spec.get("debut_heros_courant", false)):
-			preload("res://game/story/performance_hero_path.gd").prepare(place, spec)
+		preload("res://game/story/performance_hero_path.gd").prepare(place, spec)
 		var model := place.player.model
 		var pose := PerformancePose.attach_skeleton(model.skeleton, model)
 		if pose != null:

@@ -21,6 +21,14 @@ func active() -> bool:
 	return not current.is_empty()
 
 
+## Une mise en scène prend les appuis : aucun arrêt ni fondu ancien ne doit reprendre ensuite.
+func cancel_for_scene(model: KameModel) -> void:
+	current.clear()
+	_fading.clear()
+	arrived_yaw = NAN
+	model.pose_clip(model.clip_playing, 0.0, 0.0)
+
+
 ## Commence l'allure [param move] si le modèle a son clip. [param wanted] : lacet demandé.
 func start(move: String, model: KameModel, facing: float, wanted: float) -> bool:
 	var clip := rules.clip_of(move)
