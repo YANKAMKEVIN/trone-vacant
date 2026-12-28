@@ -1,5 +1,5 @@
 {
- "_doc": "Peau nue des corps habillés par tenue.py (tools/assets/peau_nue.py, docs/tech/peaux.md) : ce que le masque de la charte oubliait était pris pour une étoffe et reteint (bras bleus, tempes blanches). teinte : peau du corps ; ecart : écart de chromie admis ; clarte : bornes. zones : en mètres sur le modèle, x compté depuis l'axe et reculé de « pente » par mètre sous le haut de la zone ; « tout » garde la zone entière (tête), sinon la seule couleur de peau ; « masque » : la zone complète aussi le masque de peau. Valeurs [D] du 27 décembre.",
+ "_doc": "Peau nue des corps habillés par tenue.py (tools/assets/peau_nue.py, docs/tech/peaux.md) : ce que le masque de la charte oubliait était pris pour une étoffe et reteint (bras bleus, tempes blanches). teinte : peau du corps ; ecart : écart de chromie admis ; clarte : bornes ; ferme : trous bouchés dans la peau (texels, 5 sinon). zones : en mètres sur le modèle, x compté depuis l'axe et reculé de « pente » par mètre sous le haut de la zone ; « x_max » : largeur gardée depuis l'axe ; « devant » : z au moins (m, le visage regarde vers +z) ; « derriere » : z au plus ; « tout » garde la zone entière (tête, pieds, avant-bras nus), sinon la seule couleur de peau ; « masque » : la zone complète aussi le masque de peau (par sa couleur) ; « part » : part de peau nue attendue au moins par le contrôle (0,08 sinon ; Sékou, sans tête sur ce corps et tout en robe, ne montre que ses mains et ses pieds) ; « sortie » : un masque à part, pour ses tenues seulement (le héros garde le sien). Valeurs [D] du 27 décembre ; invités de la grande cour le 28.",
  "corps": {
   "modou": {"teinte": "894d2f", "ecart": 0.18, "clarte": [0.1, 0.5], "zones": [
    {"nom": "tete", "x": 0.0, "pente": 0.0, "y": [1.56, 2.5], "tout": true},
@@ -11,6 +11,46 @@
    {"nom": "bras", "x": 0.14, "pente": 0.0, "y": [1.2, 1.5], "masque": true},
    {"nom": "cou", "x": 0.0, "pente": 0.0, "y": [1.3, 1.6], "masque": true},
    {"nom": "jambes", "x": 0.0, "pente": 0.0, "y": [0.09, 0.25], "masque": true},
-   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.1]}]}
+   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.1]}]},
+  "tano": {"teinte": "5a3b30", "ecart": 0.5, "clarte": [0.02, 0.5], "sortie": "assets/personnages/variantes/tano_peau.png", "zones": [
+   {"nom": "tete", "x": 0.0, "pente": 0.0, "y": [1.5, 2.5], "tout": true},
+   {"nom": "cou", "x": 0.0, "pente": 0.0, "y": [1.3, 1.55], "x_max": 0.16, "masque": true},
+   {"nom": "epaules", "x": 0.12, "pente": 0.0, "y": [1.15, 1.55], "masque": true},
+   {"nom": "bras", "x": 0.26, "pente": 0.0, "y": [1.1, 1.6], "tout": true, "masque": true},
+   {"nom": "genoux", "x": 0.0, "pente": 0.0, "y": [0.26, 0.38], "masque": true},
+   {"nom": "jambes", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.28], "tout": true, "masque": true}]},
+  "awa": {"teinte": "a55e3a", "ecart": 0.25, "clarte": [0.05, 0.5], "zones": [
+   {"nom": "cou", "x": 0.0, "pente": 0.0, "y": [1.25, 1.45], "x_max": 0.12},
+   {"nom": "bras", "x": 0.15, "pente": 0.3, "y": [0.65, 1.35]},
+   {"nom": "jambes", "x": 0.0, "pente": 0.0, "y": [0.2, 0.32]},
+   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.225], "tout": true}]},
+  "yao": {"teinte": "834b2e", "ecart": 0.3, "clarte": [0.05, 0.6], "zones": [
+   {"nom": "tete", "x": 0.0, "pente": 0.0, "y": [1.38, 2.5], "tout": true},
+   {"nom": "cou", "x": 0.0, "pente": 0.0, "y": [1.31, 1.4], "x_max": 0.08, "devant": 0.0},
+   {"nom": "bras", "x": 0.24, "pente": 0.0, "y": [0.6, 1.2]},
+   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.13], "tout": true}]},
+  "coumba": {"ferme": 17, "teinte": "4a2e25", "ecart": 0.5, "clarte": [0.02, 0.5], "zones": [
+   {"nom": "visage", "x": 0.0, "pente": 0.0, "y": [1.38, 1.53], "x_max": 0.085, "devant": 0.02},
+   {"nom": "nuque", "x": 0.0, "pente": 0.0, "y": [1.32, 1.4], "x_max": 0.09, "derriere": 0.0, "tout": true},
+   {"nom": "nuque", "x": 0.0, "pente": 0.0, "y": [1.275, 1.4], "x_max": 0.076, "derriere": 0.0, "tout": true},
+   {"nom": "nuque", "x": 0.0, "pente": 0.0, "y": [1.25, 1.4], "x_max": 0.056, "derriere": 0.0, "tout": true},
+   {"nom": "nuque", "x": 0.0, "pente": 0.0, "y": [1.237, 1.4], "x_max": 0.03, "derriere": 0.0, "tout": true},
+   {"nom": "gorge", "x": 0.0, "pente": 0.0, "y": [1.325, 1.4], "x_max": 0.08, "tout": true},
+   {"nom": "cou", "x": 0.0, "pente": 0.0, "y": [1.2, 1.4], "x_max": 0.3},
+   {"nom": "bras", "x": 0.215, "pente": 0.0, "y": [1.1, 1.5], "tout": true},
+   {"nom": "jambes", "x": 0.0, "pente": 0.0, "y": [0.18, 0.27]},
+   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.2], "tout": true}]},
+  "fatou": {"teinte": "905532", "ecart": 0.25, "clarte": [0.05, 0.6], "zones": [
+   {"nom": "bras", "x": 0.24, "pente": 0.0, "y": [0.6, 1.2]},
+   {"nom": "jambes", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.28], "tout": true}]},
+  "mariam": {"teinte": "bb6945", "ecart": 0.25, "clarte": [0.05, 0.7], "zones": [
+   {"nom": "bras", "x": 0.2, "pente": 0.0, "y": [0.4, 0.8]},
+   {"nom": "jambes", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.21], "tout": true}]},
+  "berger": {"teinte": "7c4b33", "ecart": 0.3, "clarte": [0.03, 0.5], "zones": [
+   {"nom": "bras", "x": 0.33, "pente": 0.0, "y": [0.6, 1.1]},
+   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.12], "tout": true}]},
+  "sekou": {"part": 0.04, "teinte": "7d5242", "ecart": 0.35, "clarte": [0.03, 0.5], "zones": [
+   {"nom": "mains", "x": 0.38, "pente": 0.0, "y": [0.6, 1.0], "tout": true},
+   {"nom": "pieds", "x": 0.0, "pente": 0.0, "y": [-0.1, 0.17], "tout": true}]}
  }
 }

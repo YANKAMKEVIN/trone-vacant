@@ -3,6 +3,7 @@
 
     python3 tools/assets/tenue.py --couleurs akissi     # les étoffes du corps : numéro, couleur, part
     python3 tools/assets/tenue.py [id…]                 # écrit assets/personnages/variantes/<id>.jpg
+    python3 tools/assets/tenue.py --peau [id…]          # rend sa peau à une tenue déjà écrite, sans toucher aux étoffes
 
 Les étoffes d'un corps sont ses groupes de couleurs hors de la peau et des cheveux (masque de la charte).
 Chaque groupe reçoit une teinte (`data/personnages/tenues.json`) et garde ses plis, sa trame et ses ombres."""
@@ -108,9 +109,26 @@ def dress(spec):
     keep = np.clip((body - .15) / .4, 0, 1)[..., None]
     if spec.get("tete") == "garder":
         keep = np.maximum(keep, head(spec["corps"], rgb.shape)[..., None])
-    keep = np.maximum(keep, peau_nue.nue(spec["corps"], rgb)[..., None])  # bras, cou, pieds oubliés par le masque
+    keep = np.maximum(keep, peau_nue.nue(spec["corps"], rgb, bord=32)[..., None])  # bras, cou, pieds oubliés par le masque
     out = out * (1 - keep) + rgb * keep
     return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("u1"))
+
+
+def variant(name):
+    return os.path.join(ROOT, "assets/personnages/variantes", name + ".jpg")
+
+
+def bare(name, spec):
+    """Rend la peau, les cheveux et les pieds d'origine (peau_nue.json) à la texture écrite de [name] ; la part changée."""
+    done = np.asarray(Image.open(variant(name)).convert("RGB"), float) / 255
+    base = Image.open(os.path.join(ROOT, "assets/personnages", spec["corps"], spec["corps"] + "_0.jpg")).convert("RGB")
+    keep = Image.fromarray((peau_nue.nue(spec["corps"], np.asarray(base, float) / 255, bord=32) * 255).astype("u1"))
+    size = done.shape[1::-1]
+    rgb = np.asarray(base.resize(size, Image.LANCZOS), float) / 255
+    keep = np.asarray(keep.resize(size, Image.BOX), float)[..., None] / 255
+    share = ((np.abs(done - rgb).max(-1) > .1) & (keep[..., 0] > .5)).mean()
+    out = done * (1 - keep) + rgb * keep
+    return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("u1")), share
 
 
 def main():
@@ -127,8 +145,15 @@ def main():
             print(base, " | ".join(line))
         return
     specs = json.load(open(DATA))["tenues"]
+    if sys.argv[1:2] == ["--peau"]:
+        for name in sys.argv[2:] or [n for n in specs if specs[n]["corps"] in peau_nue.reglages()]:
+            image, share = bare(name, specs[name])
+            if share > .0002:
+                image.save(variant(name), quality=90, subsampling=0)  # chroma pleine : sinon l'étoffe bave sur la peau
+            print(name, f"{share:.2%} de peau rendue")
+        return
     for name in sys.argv[1:] or specs:
-        path = os.path.join(ROOT, "assets/personnages/variantes", name + ".jpg")
+        path = variant(name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         image = dress(specs[name])
         image.thumbnail((1024, 1024), Image.LANCZOS)

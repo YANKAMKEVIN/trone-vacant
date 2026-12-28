@@ -88,6 +88,11 @@ de Modou des bandes au bord des morceaux d'atlas : bras bleus de Néné, tempes 
 **couleur** (`data/personnages/peau_nue.json`) : la tenue y garde l'image d'origine, et le masque est complété. Un
 nouveau corps habillé par `tenue.py` reçoit son entrée. Contrôle : `tools/assets/test_peau_nue.py`.
 
+Invités de la fête (28 décembre) : huit corps de plus (Tano, Awa, Yao, Coumba, Fatou, Mariam, le berger, Sékou).
+`tenue.py --peau [id…]` rend la peau, les cheveux et les pieds à une tenue déjà écrite sans recalculer ses étoffes : à
+préférer à `tenue.py <id>`, qui changerait les couleurs d'une tenue reprise à la main. Les tenues sur le corps de Tano ont leur
+masque (`variantes/tano_peau.png`, bras, cou et jambes compris) ; Tano garde le sien. Relecture : `tools/capture/capture_invites.gd`.
+
 Doyen Tchakounté : l'orange clair de ses épaules à Sombé était sa **chemise** retroussée (orange dans sa figure 2D),
 pas sa peau. `tools/assets/chemise_tchakounte.py` la passe en brique sombre à trame visible et prolonge la peau
 jusqu'au revers. Contrôle : `tools/assets/test_chemise_tchakounte.py`.

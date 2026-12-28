@@ -5,7 +5,7 @@ Bug : les tenues reteignaient toute la texture hors du masque de peau, et ce mas
 (corps d'Ahou) ou des bandes (corps de Modou : tempes, oreilles, épaule). Bras bleus de Néné, tempes blanches de
 Tamo. Ici, une zone du corps (bras, cou, pieds) garde sa couleur d'origine dès qu'elle a la couleur de la peau.
 
-Usage : python3 tools/assets/peau_nue.py [corps…]   complète <corps>_peau.png (réglages : data/personnages/peau_nue.json)"""
+Usage : python3 tools/assets/peau_nue.py [corps…]   complète <corps>_peau.png, ou écrit « sortie » (réglages : data/personnages/peau_nue.json)"""
 from __future__ import annotations
 
 import json
@@ -21,7 +21,7 @@ sys.path[:0] = [str(HERE), str(HERE / "coiffure"), str(HERE / "visage")]
 import coiffure_hd as hd  # noqa: E402
 from corps_etonde import lire  # noqa: E402
 from glb_alleger import read_glb  # noqa: E402
-from raster import interpolate, rasterize  # noqa: E402
+from raster import dilate, interpolate, rasterize  # noqa: E402
 
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 
@@ -42,8 +42,9 @@ def filtre(masque: np.ndarray, *filtres) -> np.ndarray:
     return np.asarray(image, float) / 255
 
 
-def nue(corps: str, rgb: np.ndarray, masque: bool = False) -> np.ndarray:
-    """Part de peau nue de chaque texel, de 0 à 1 ; [masque] : seulement les zones qui complètent le masque."""
+def nue(corps: str, rgb: np.ndarray, masque: bool = False, bord: int = 0) -> np.ndarray:
+    """Part de peau nue de chaque texel, de 0 à 1 ; [masque] : seulement les zones qui complètent le masque ; [bord] :
+    texels vides autour des morceaux d'atlas qui suivent le morceau voisin (sans eux, l'étoffe perce en petite taille)."""
     r = reglages().get(corps)
     h, w = rgb.shape[:2]
     if r is None:
@@ -58,21 +59,26 @@ def nue(corps: str, rgb: np.ndarray, masque: bool = False) -> np.ndarray:
     ecart = np.linalg.norm(chromie(rgb) - chromie(teinte), axis=-1) / np.linalg.norm(chromie(teinte))
     peau = (ecart < r["ecart"]) & (lum > r["clarte"][0]) & (lum < r["clarte"][1])
     # Une ride ou un reflet isolé reste de la peau ; un fil isolé dans l'étoffe n'en est pas.
-    peau = filtre(peau, ImageFilter.MaxFilter(5), ImageFilter.MinFilter(5)) > 0.5
+    trou = r.get("ferme", 5)
+    peau = filtre(peau, ImageFilter.MaxFilter(trou), ImageFilter.MinFilter(trou)) > 0.5
     out = np.zeros((h, w))
     for z in r["zones"]:
         if masque and not z.get("masque"):
             continue
         bas, haut = z["y"]
         zone = (ids >= 0) & (y > bas) & (y < haut) & (x >= z["x"] + z["pente"] * (haut - y))
+        zone &= (x <= z.get("x_max", np.inf)) & (pos[..., 2] >= z.get("devant", -np.inf))
+        zone &= pos[..., 2] <= z.get("derriere", np.inf)
         # Le bord vide des morceaux d'atlas suit, sinon une couture claire ; jamais un morceau voisin.
         zone |= (ids < 0) & (filtre(zone, ImageFilter.MaxFilter(7)) > 0.5)
-        out = np.maximum(out, zone if z.get("tout") else zone & peau)
+        out = np.maximum(out, zone if z.get("tout") and not masque else zone & peau)
+    if bord:
+        out = np.where(ids >= 0, out, dilate(out[..., None].astype(np.float32), ids >= 0, bord)[..., 0])
     return filtre(out, ImageFilter.GaussianBlur(0.8))
 
 
 def main(noms: list[str]) -> int:
-    for corps in noms or list(reglages()):
+    for corps in noms or [c for c, r in reglages().items() if any(z.get("masque") for z in r["zones"])]:
         dossier = ROOT / "assets/personnages" / corps
         rgb = np.asarray(Image.open(dossier / f"{corps}_0.jpg").convert("RGB"), float) / 255
         ancien = Image.open(dossier / f"{corps}_peau.png").convert("RGB")
@@ -80,7 +86,7 @@ def main(noms: list[str]) -> int:
         m = np.asarray(ancien).copy()
         avant = (m[..., 0] > 128).mean()
         m[..., 0] = np.maximum(m[..., 0], np.where(m[..., 1] > 127, 0, np.asarray(plus)))
-        Image.fromarray(m).save(dossier / f"{corps}_peau.png", optimize=True)
+        Image.fromarray(m).save(ROOT / reglages()[corps].get("sortie", f"assets/personnages/{corps}/{corps}_peau.png"), optimize=True)
         print(corps, f"peau {avant:.1%} -> {(m[..., 0] > 128).mean():.1%}")
     return 0
 
