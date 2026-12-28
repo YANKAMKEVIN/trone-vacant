@@ -5,7 +5,8 @@
   "etapes": [
     {
       "evenement": "jeu_scene",
-      "id": "tamo_soin"
+      "id": "tamo_soin",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",

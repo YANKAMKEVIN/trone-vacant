@@ -1,0 +1,66 @@
+{
+  "source_base": "f28396da28257741e546628bd53f6ae35675289f",
+  "modifications_non_committees_au_tournage": {
+    "data/recit/scenes/ch10_03_tamo.json": "c0dd93338b8fef8487946a8f2098a6b862f70c71a55d3c6bcf625f357906c66e",
+    "data/recit/scenes/ch14_palais_04_duel.json": "9ce00a79a85ec09aa3a787323431d46a132aa114a416db9addf1ed46545c1c99",
+    "tests/integration/test_tamo_narration.gd": "e415c6f2ec96e11d042ef135aec31c9c44501b77b4a98a57e7a9c3f19f24b681",
+    "tests/integration/test_essomba_narration.gd": "4d3190eebd165346bf168f72d88edac91c1131ef9cced228b2693ac6fdd69b4f"
+  },
+  "bancs_construits_pas_parcours_continus": true,
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "fps_impose": 24,
+  "fluidite_reelle_non_deduite": true,
+  "tamo": {
+    "images": 529,
+    "duree": 22.041666666666668,
+    "revue_secondes": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      14,
+      18,
+      22
+    ],
+    "premiere_parole_image": 193,
+    "video": "/private/tmp/codex-tamo-narration-v1.mp4"
+  },
+  "essomba": {
+    "images": 429,
+    "duree": 17.875,
+    "revue_secondes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "contact_natif_400_revu": true,
+    "contact_mesure_une_image_seulement": {
+      "image": 375,
+      "erreur_m": 2.47556670274207e-07
+    },
+    "textures_gpu_fermeture": 7,
+    "video": "/private/tmp/codex-essomba-narration-v1.mp4"
+  },
+  "limites": [
+    "Main Akissi à améliorer artistiquement : brief art/animation/akissi_mains/.",
+    "Témoins Essomba trop passifs.",
+    "Blanc du tissu de Sika encore très lumineux.",
+    "Continuités sur commit identifié à relancer après livraison."
+  ],
+  "regression": {
+    "scripts": 60,
+    "tests": 408,
+    "assertions": 10947,
+    "secondes": 163.94,
+    "code": 0,
+    "avertissements_gut": 4,
+    "deprecations": 4,
+    "objectdb_fermeture": 14
+  }
+}

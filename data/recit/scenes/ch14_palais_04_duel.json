@@ -161,7 +161,8 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "essomba_yeux_fermes"
+      "id": "essomba_yeux_fermes",
+      "didascalie_montree": true
     },
     {
       "dit": "essomba",
