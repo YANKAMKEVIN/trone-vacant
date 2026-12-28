@@ -29,6 +29,8 @@
   ],
   "cles_exclues": [
     "paumes_ouvertes",
+    "main_premier",
+    "main_second",
     "vers",
     "os",
     "id",

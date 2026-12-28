@@ -2658,3 +2658,8 @@ Validation élargie **non acquise à ce stade** : la suite de 62 scripts est int
 Après le blocage initial conservé comme échec de suite, le préfixe instrumenté passe (**16 scripts / 117 tests / 5 680 assertions, 49,091 s**), puis la suite complète **sans instrumentation et sans capture concurrente** passe : **62 scripts / 412 tests / 11 028 assertions, 168,906 s**. Aucun script ignoré ou en erreur détecté ; quatre avertissements GUT, quatre dépréciations et quatorze ObjectDB de fermeture connus demeurent. Cause du premier blocage non établie, donc pas de défaut d’interférence déclaré résolu.
 
 Deux copies indépendantes de **13 103 fichiers Git**, assets / cache figés sur c5a3dfa2, lancent les parcours C10 depuis fin exacte C9 et palais depuis vraie sortie du siège. Validations en cours à ce stade. Le défaut visuel du freinage est corrigé sur le diagnostic continu avant/après ; cela ne vaut pas encore validation des deux parcours complets.
+
+
+### Traductions — identifiants de mains du serment
+
+Le contrôle complet signalait `LeftHand` / `RightHand` comme traductions manquantes : les champs de liaison `main_premier` / `main_second` du serment étaient pris pour des textes. Les deux clés techniques sont désormais exclues par la règle partagée Python / Godot, comme `os` et `vers` ; aucune exclusion générale de ces mots et aucune traduction artificielle de noms d’os. Deux régressions Python rouges avant, vertes après, dont un vrai texte `LeftHand` qui doit rester traduisible. **10 tests Python i18n** réussis en 0,509 s ; **12 tests Godot / 234 assertions**, 2,365 s, headless / Dummy avec profil isolé. Contrôle complet : **5 035 textes anglais complets**. Aucun texte narratif ni choix changé.
