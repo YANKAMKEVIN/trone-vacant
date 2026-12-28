@@ -32,6 +32,17 @@ static func build(specs: Array, surfaces: Dictionary, root: Node3D) -> void:
 		holder.add_child(wall)
 
 
+## Habille de la même roche des objets modelés du lieu (`dehors.roches` : {objets [ids], roche, mousse, pente, relief}) :
+## la falaise sculptée des Veilleuses perd son enduit lisse et se fond dans les parois voisines.
+static func dress(spec: Dictionary, surfaces: Dictionary, root: Node3D) -> void:
+	for id: String in spec.get("objets", []):
+		var paint := RidgeGround.material(spec, {"floor": surfaces.get(str(spec.get("mousse", "floor")), {}),
+			"roche": surfaces.get(str(spec.get("roche", "roche")), {})})
+		var body := root.get_node_or_null("Objets/" + id)
+		for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false) if body != null else ([] as Array[Node]):
+			mesh.material_override = paint
+
+
 ## La brume du moment au pied des parois bâties sous [param place].
 static func tune(place: Node, haze: Color) -> void:
 	var holder := place.get_node_or_null("Salle/Dehors/Falaises")

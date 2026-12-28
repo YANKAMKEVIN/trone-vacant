@@ -75,6 +75,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 		TrailDressing.build(layout, root, surfaces)
 	SceneryScatter.build(layout, root)
 	Waterfalls.build(layout.data.get("cascades", []), root)
+	BasinFall.build(layout.data.get("chutes", []), surfaces, root)
 	PlaceSmoke.build(layout.data.get("fumees", []), root)
 	RunningWater.build(layout, root)
 	PlaceOutside.build(layout, root, surfaces)

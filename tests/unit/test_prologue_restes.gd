@@ -48,3 +48,26 @@ func test_bedroom_lamps_stand_on_their_tables() -> void:
 		assert_lt(Vector2(lamps[i][0], lamps[i][2]).distance_to(
 			Vector2(tables[i].position[0], tables[i].position[2])), 0.25)
 	assert_not_null(_place("appartements_aube").get_node_or_null("Salle/Palais/Poutres"))
+
+
+func test_gate_waterfall_starts_on_rock_and_ends_in_its_bowl() -> void:
+	var data := RoomLayout.load_place("portes_veilleuses").data
+	var spec: Dictionary = data.chutes[0]
+	assert_almost_eq(float(spec.faite[1]), float(data.murs.nord), 0.3, "l'eau part du faîte de la falaise")
+	assert_gt(float(spec.vasque[1]) - 1.3, 6.5, "la vasque et sa console restent au-dessus de l'arc")
+	assert_lt(float(spec.largeur), float(spec.rayon) * 1.6, "l'eau tombe dans la vasque, pas à côté")
+	assert_false(data.has("cascades"), "plus de ruban qui s'arrête en l'air")
+	var fall := _place("portes_veilleuses").get_node("Salle/Chutes/cascade_portail")
+	var sheet := (fall.get_node("Eau") as MeshInstance3D).get_aabb()
+	var pool: Node3D = fall.get_node("Nappe")
+	assert_almost_eq(sheet.position.y, pool.position.y, 0.02, "le voile touche l'eau de la vasque")
+	assert_gt(sheet.end.y, float(spec.faite[1]) - 0.05)
+	assert_gt(sheet.size.z, 0.3, "un volume, pas un panneau")
+	assert_true(fall.find_children("*", "CollisionShape3D", true, false).is_empty())
+
+
+func test_gate_cliff_wears_the_same_rock_as_its_neighbours() -> void:
+	var place := _place("portes_veilleuses")
+	for mesh: MeshInstance3D in place.get_node("Salle/Objets/falaise_blender").find_children("*", "MeshInstance3D", true, false):
+		assert_true(mesh.material_override is ShaderMaterial)
+	assert_eq(place.get_node("Salle/Dehors/Falaises").get_child_count(), 3)
