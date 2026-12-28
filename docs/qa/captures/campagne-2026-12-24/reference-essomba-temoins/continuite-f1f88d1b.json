@@ -1,0 +1,37 @@
+{
+  "source": "f1f88d1b4674b290696ddba6b8504b991a78bdcf",
+  "fichiers_git_figes": 13089,
+  "assets_et_cache_import_independants": true,
+  "derive_source": [],
+  "entree": "sortie réelle siège 875ae2b7 / continuite-v4",
+  "seconds_jouees": 1293.89,
+  "secondes_reelles": 85.75,
+  "session_valide": true,
+  "enveloppe_valide": true,
+  "reconstruction_gamestate_differences": [],
+  "payload_final_integralement_identique_a": "0ebde397 / continuite-narration",
+  "textures_gpu_fermeture": 7,
+  "film": {
+    "images": 498,
+    "duree": 20.75,
+    "cadence_imposee": 24,
+    "audio": false,
+    "fenetre_minimisee_des_creation": true,
+    "revue_secondes": [
+      14,
+      16,
+      18,
+      20
+    ],
+    "natifs_complementaires": [
+      336,
+      348
+    ],
+    "path": "/private/tmp/codex-temoins-palace-essomba.mp4"
+  },
+  "limites": [
+    "Finesse de la main et du visage encore perfectible.",
+    "Pas de note de 18 automatique, pas de validation de toute la campagne.",
+    "Revue du film Ngono / serment de ce parcours encore partielle."
+  ]
+}
