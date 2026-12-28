@@ -6,7 +6,8 @@ extends RefCounted
 ## texture d'eau ni transparence large (deux shaders sans image).
 ##
 ## Une chute : {id, faite [x, y, z] (la lèvre d'où l'eau tombe), vasque [x, y, z] (centre du bord), rayon, largeur,
-## couleur, pierre (couleur), lisere (couleur), surface (clé de `surfaces`), bruine (gouttes)}. Valeurs [D].
+## couleur, pierre (couleur), surface (clé de `surfaces`), bruine (gouttes), filets [[x, z], …] (trop-plein : un mince
+## filet tombe de ce point du bord jusqu'au sol, où il mouille les dalles)}. Valeurs [D].
 
 const FALL: Shader = preload("res://game/world/basin_fall.gdshader")
 const POOL: Shader = preload("res://game/world/basin_pool.gdshader")
@@ -42,6 +43,12 @@ static func place(spec: Dictionary, surfaces: Dictionary) -> Node3D:
 	var first := 0
 	for veil: Array in VEILS:
 		first = _veil(tool, first, lip, water, width, veil)
+	for spout: Array in spec.get("filets", []):
+		var edge := Vector3(spout[0], bowl.y + 0.03, spout[1])
+		first = _veil(tool, first, edge, Vector3(edge.x, 0.05, edge.z + 0.14), 0.15, [0.0, 1.0, 0.6, edge.x])
+		var puddle := PlaneMesh.new()
+		puddle.size = Vector2(0.8, 0.6)
+		_show(node, "Flaque", puddle, POOL, {"couleur": color.darkened(0.45), "chute": 0.24}).position = Vector3(edge.x, 0.05, edge.z + 0.16)
 	_show(node, "Eau", tool.commit(), FALL, {"couleur": color})
 	var disc := PlaneMesh.new()
 	disc.size = Vector2.ONE * radius * 1.84
@@ -73,7 +80,7 @@ static func _veil(tool: SurfaceTool, first: int, lip: Vector3, water: Vector3, w
 		for column in COLUMNS + 1:
 			var s := float(column) / COLUMNS * 2.0 - 1.0
 			# Bombé vers l'avant : le voile garde du volume vu de côté.
-			var swell := (0.22 * (1.0 - s * s) + float(veil[0])) * smoothstep(0.0, 0.25, t)
+			var swell := (minf(0.22, width * 0.2) * (1.0 - s * s) + float(veil[0])) * smoothstep(0.0, 0.25, t)
 			tool.set_uv(Vector2((s * 0.5 + 0.5), t))
 			tool.set_uv2(Vector2(s * half + float(veil[3]), t * tall + float(veil[3])))
 			tool.set_color(Color(1, 1, 1, float(veil[2])))
@@ -87,12 +94,12 @@ static func _veil(tool: SurfaceTool, first: int, lip: Vector3, water: Vector3, w
 	return first + (ROWS + 1) * line
 
 
-## Vasque tournée, console qui la porte jusqu'à la roche, liseré, et les deux rochers de l'encoche.
+## Vasque tournée, becs du trop-plein, console qui la porte jusqu'à la roche, et les deux rochers de l'encoche.
 static func _stonework(node: Node3D, spec: Dictionary, surfaces: Dictionary, lip: Vector3, bowl: Vector3,
 		radius: float, width: float) -> void:
 	var stone := {"surface": str(spec.get("surface", "stone")), "couleur": str(spec.pierre)}
 	var kit := MountainYard._atelier(node, "Pierre", MountainYard._materials(
-		{"pierre": stone, "lisere": {"couleur": str(spec.lisere), "rugosite": 0.6}}, surfaces))
+		{"pierre": stone}, surfaces))
 	var buf := ShapeBuffer.new()
 	var profile := PackedVector2Array([Vector2(0.12, -1.25), Vector2(0.3, -1.2), Vector2(0.36, -1.02), Vector2(0.26, -0.92),
 		Vector2(0.5, -0.76), Vector2(0.86, -0.5), Vector2(1.0, -0.2), Vector2(1.0, -0.16), Vector2(1.08, -0.13),
@@ -107,7 +114,8 @@ static func _stonework(node: Node3D, spec: Dictionary, surfaces: Dictionary, lip
 	for i in 3:
 		kit.block(Vector3(0.95 - i * 0.2, 0.34, 1.5 - i * 0.3), bowl + Vector3(0, -0.72 - i * 0.32, -0.75), "pierre",
 			Vector3.ZERO, true)
-	kit.ring(radius * 1.05, 0.035, bowl + Vector3(0, -0.17, 0), "lisere")
+	for spout: Array in spec.get("filets", []):
+		kit.block(Vector3(0.36, 0.1, 0.34), Vector3(spout[0], bowl.y - 0.04, spout[1] - 0.12), "pierre", Vector3.ZERO, true)
 	for side: int in [-1, 1]:
 		var far := width * 0.5
 		kit.put(_boulder(Vector3(1.5, 1.7, 1.6), 11 + side), "pierre", lip + Vector3(side * (far + 0.55), 0.1, 0.25))

@@ -23,7 +23,7 @@ const SHOTS: Array[Dictionary] = [
 	{"nom": "appart_fete_joueur", "lieu": "appartements_aube", "eclairage": "fete", "kame": [0.0, 2.2]},
 	{"nom": "portes_cible", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 2.0], "vue": [0.0, 1.9, 7.8, 0.0, 4.4, -8.0]},
 	{"nom": "portes_joueur", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 1.0]},
-	{"nom": "portes_arrivee", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 6.0]},
+	{"nom": "portes_arrivee", "lieu": "portes_veilleuses", "eclairage": "aube", "kame": [0.0, 6.0], "images": 220, "drapeaux": {"prologue.en_cours": true, "heros": "sika"}},
 	{"nom": "portes_ouest", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 6.0], "vue": [3.0, 3.0, 5.0, -8.0, 6.5, -3.0]},
 	{"nom": "portes_regard", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 0.0], "regard_deg": 12.0},
 	{"nom": "portes_chute", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 5.0], "vue": [3.6, 3.0, -0.5, 0.0, 6.2, -8.0]},
@@ -58,13 +58,16 @@ func _run() -> void:
 		state.place = shot.lieu
 		state.position = Vector3(shot.kame[0], 0.0, shot.kame[1])
 		state.flags = {"eclairage": shot.get("eclairage", "nuit"), "prologue.fini": true}
+		if shot.has("drapeaux"):
+			state.flags.erase("prologue.fini")
+			state.flags.merge(shot.drapeaux)
 		var graphics := root.get_node("Graphics")
 		graphics.apply(tier)
 		var place: Node = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
 		graphics.apply_to_scene(place)
 		print(shot.nom, " ", tier, " : ", load("res://game/debug/scene_stats.gd").collect(place))
-		for i in 40:
+		for i in int(shot.get("images", 40)):  # 220 : l'ouverture du lieu est passée, le joueur a la main
 			await physics_frame
 		for layer in place.find_children("*", "CanvasLayer", true, false):
 			layer.visible = false

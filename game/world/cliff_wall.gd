@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Une falaise : {id, points [[x, z], …] (la face regarde à gauche de la marche, `envers` : à droite), pied (y),
 ## hauteur (m), saillie (m, avancée des piliers), corniche [pas, retrait] (m), recul (m, du pied au faîte), graine,
-## ombre, roche et mousse (clés de `surfaces`), pente, relief, brume (comme `trace.arete`)}.
+## maille (m, plus fine de près ; [constant STEP] sinon), crete (m, dents du faîte), ombre, roche et mousse (clés de `surfaces`), pente, relief, brume (comme `trace.arete`)}.
 
 ## Maille du relief, en mètres le long et en hauteur [D].
 const STEP: float = 1.5
@@ -51,12 +51,13 @@ static func tune(place: Node, haze: Color) -> void:
 
 
 static func mesh(spec: Dictionary) -> ArrayMesh:
-	var line := path(spec.points)
+	var step := float(spec.get("maille", STEP))
+	var line := path(spec.points, step)
 	var noise := FastNoiseLite.new()
 	noise.seed = int(spec.get("graine", 1))
 	noise.frequency = 1.0
 	var tall := float(spec.hauteur)
-	var rows := maxi(int(ceil(tall / RISE)), 4)
+	var rows := maxi(int(ceil(tall / (RISE * step / STEP))), 4)
 	var width := rows + 1 + CREST.size()
 	var side := -1.0 if bool(spec.get("envers", false)) else 1.0
 	var tool := SurfaceTool.new()
@@ -64,9 +65,10 @@ static func mesh(spec: Dictionary) -> ArrayMesh:
 	for i in line.size():
 		var ahead := (line[mini(i + 1, line.size() - 1)] - line[maxi(i - 1, 0)]).normalized()
 		var face := Vector2(ahead.y, -ahead.x) * side
-		var u := i * STEP
+		var u := i * step
 		# Le faîte monte et descend par piliers, jamais en ligne droite.
 		var top := tall * (0.88 + 0.3 * noise.get_noise_1d(u * 0.045) + 0.05 * _pillar(noise, u))
+		top += float(spec.get("crete", 0.0)) * (noise.get_noise_1d(u * 0.55 + 31.0) + 0.6 * noise.get_noise_1d(u * 1.7 + 12.0))
 		var last := 0.0
 		for row in rows + 1:
 			var y := top * row / rows
@@ -88,8 +90,8 @@ static func mesh(spec: Dictionary) -> ArrayMesh:
 	return tool.commit()
 
 
-## Tracé adouci entre les points donnés, un point tous les [constant STEP] mètres.
-static func path(points: Array) -> PackedVector2Array:
+## Tracé adouci entre les points donnés, un point tous les [param step] mètres.
+static func path(points: Array, step: float = STEP) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	var p: Array[Vector2] = []
 	for at: Array in points:
@@ -97,7 +99,7 @@ static func path(points: Array) -> PackedVector2Array:
 	for i in p.size() - 1:
 		var before := p[maxi(i - 1, 0)]
 		var after := p[mini(i + 2, p.size() - 1)]
-		var count := maxi(int(round(p[i].distance_to(p[i + 1]) / STEP)), 1)
+		var count := maxi(int(round(p[i].distance_to(p[i + 1]) / step)), 1)
 		for k in count:
 			out.append(p[i].cubic_interpolate(p[i + 1], before, after, float(k) / count))
 	out.append(p[p.size() - 1])

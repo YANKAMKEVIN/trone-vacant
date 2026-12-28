@@ -9,6 +9,9 @@ extends Node3D
 const PATH: String = "res://data/player/camera.json"
 ## À l'arrivée : recul voulu derrière le héros (m), sinon la caméra cherche un angle plus dégagé [D].
 const ROOM_BEHIND: float = 3.0
+## Regard d'arrivée : distance parcourue avant de baisser les yeux (m), et vitesse du retour (rad/s) [D].
+const LEAVE: float = 2.0
+const LOWER: float = 0.35
 const TURNS: Array[float] = [0.0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8, PI]
 
 var settings: Dictionary = DataFile.load_dict(PATH)
@@ -31,6 +34,8 @@ var height_scale: float = 1.0
 var _tween: Tween
 ## Vrai pendant un franchissement ou son plan d'arrivée ([method begin_passage]).
 var in_passage: bool = false
+## Regard d'arrivée ([method look_up]) : inclinaison à retrouver dès que le héros s'éloigne ; NAN sans lui.
+var _after_arrival: float = NAN
 var _settle: int = 0  ## images physiques avant de vérifier le recul d'une arrivée
 var _arrived: Vector3 = Vector3.ZERO
 
@@ -70,9 +75,24 @@ func rotate_by(radians: float) -> void:
 ## Incline la caméra : positif pour regarder plus haut. Bornée par `pitch_min_deg` (le plus
 ## plongeant) et `pitch_max_deg` (le plus à l'horizontale) pour ne jamais passer sous le sol.
 func tilt_by(radians: float) -> void:
+	if not is_zero_approx(radians):
+		_after_arrival = NAN
+	_tilt_to(pitch + radians)
+
+
+## Arrivée dans un lieu qui a quelque chose à montrer en hauteur (`regard_arrivee` du lieu) : les yeux
+## levés de [param degrees], puis le cadrage d'exploration revient quand le héros a fait [constant
+## LEAVE] mètres. Le pouce du joueur garde la main.
+func look_up(degrees: float) -> void:
+	var usual := pitch
+	_tilt_to(deg_to_rad(degrees))
+	_after_arrival = usual
+
+
+func _tilt_to(wanted: float) -> void:
 	var low := deg_to_rad(float(settings.get("pitch_min_deg", -60.0)))
 	var high := deg_to_rad(float(settings.get("pitch_max_deg", -10.0)))
-	pitch = clampf(pitch + radians, low, high)
+	pitch = clampf(wanted, low, high)
 	if arm != null:
 		arm.rotation.x = arm_pitch()
 		camera.rotation.x = gaze()
@@ -101,6 +121,11 @@ func _physics_process(delta: float) -> void:
 	var rate := float(settings.get("follow", 6.0))
 	global_position = global_position.lerp(_goal(), clampf(rate * delta, 0.0, 1.0))
 	_follow_sprint(delta)
+	if not is_nan(_after_arrival) and not in_dialogue and target.global_position.distance_to(_arrived) > LEAVE:
+		var usual := _after_arrival
+		_tilt_to(move_toward(pitch, usual, LOWER * delta))
+		if is_equal_approx(pitch, usual):
+			_after_arrival = NAN
 	if _settle > 0:
 		_settle -= 1
 		var moved := target.global_position.distance_to(_arrived) > 0.5

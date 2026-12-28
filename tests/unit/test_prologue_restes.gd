@@ -60,7 +60,7 @@ func test_gate_waterfall_starts_on_rock_and_ends_in_its_bowl() -> void:
 	var fall := _place("portes_veilleuses").get_node("Salle/Chutes/cascade_portail")
 	var sheet := (fall.get_node("Eau") as MeshInstance3D).get_aabb()
 	var pool: Node3D = fall.get_node("Nappe")
-	assert_almost_eq(sheet.position.y, pool.position.y, 0.02, "le voile touche l'eau de la vasque")
+	assert_lt(sheet.position.y, pool.position.y + 0.02, "le voile touche l'eau de la vasque")
 	assert_gt(sheet.end.y, float(spec.faite[1]) - 0.05)
 	assert_gt(sheet.size.z, 0.3, "un volume, pas un panneau")
 	assert_true(fall.find_children("*", "CollisionShape3D", true, false).is_empty())
@@ -150,3 +150,51 @@ func test_feast_guests_stand_for_the_feast_only_and_know_their_gestures() -> voi
 	for guest: Dictionary in guests:
 		assert_eq(str(guest.si), "eclairage=fete", guest.id)
 		assert_has(gestures, guest.geste)
+
+
+## La chute ne se voyait jamais au cadrage de départ : à l'arrivée, la caméra lève les yeux, puis revient seule.
+func test_arrival_at_the_gate_looks_up_to_the_fall_then_settles() -> void:
+	var state := GameState.new()
+	state.place = "portes_veilleuses"
+	state.position = Vector3(0, 0, 6)
+	var place := Place.create(state)
+	add_child_autofree(place)
+	var rig := place.camera_rig
+	rig.in_dialogue = false
+	var usual := deg_to_rad(float(rig.settings.pitch_deg))
+	var fall := _fall_top(rig)
+	assert_lt(fall - rig.pitch, deg_to_rad(float(rig.settings.fov_deg)) / 2.0, "le haut de la chute est dans le cadre")
+	rig.tilt_by(0.0)
+	place.player.global_position += Vector3(0, 0, -3)
+	for i in 240:
+		rig._physics_process(1.0 / 60.0)
+	assert_almost_eq(rig.pitch, usual, 0.01, "retour au cadrage d'exploration")
+
+
+func test_other_arrivals_keep_the_usual_framing() -> void:
+	for at: Vector3 in [Vector3(0, 0, -2), Vector3(3.6, 0, 3.6)]:
+		var state := GameState.new()
+		state.place = "portes_veilleuses"
+		state.position = at
+		var place := Place.create(state)
+		add_child_autofree(place)
+		assert_almost_eq(rad_to_deg(place.camera_rig.pitch), float(place.camera_rig.settings.pitch_deg), 0.1)
+
+
+## Angle (rad) sous lequel la caméra d'arrivée voit le bord haut de la chute.
+func _fall_top(rig: FollowCamera) -> float:
+	var lip: Array = RoomLayout.load_place("portes_veilleuses").data.chutes[0].faite
+	var back := float(rig.settings.distance)
+	var eye := Vector2(6.0 + back * cos(rig.arm_pitch()), 1.0 - back * sin(rig.arm_pitch()))
+	return atan2(float(lip[1]) - eye.y, eye.x - float(lip[2]))
+
+
+func test_bowl_overflow_reaches_the_ground_beside_the_path() -> void:
+	var spec: Dictionary = RoomLayout.load_place("portes_veilleuses").data.chutes[0]
+	assert_false(spec.has("lisere"))
+	var fall := _place("portes_veilleuses").get_node("Salle/Chutes/cascade_portail")
+	assert_lt((fall.get_node("Eau") as MeshInstance3D).get_aabb().position.y, 0.1, "le filet va jusqu'aux dalles")
+	for spout: Array in spec.filets:
+		var away := Vector2(spout[0], spout[1]).distance_to(Vector2(spec.vasque[0], spec.vasque[2]))
+		assert_between(away, float(spec.rayon) * 0.9, float(spec.rayon) * 1.15, "il part du bord")
+		assert_gt(absf(float(spout[0])), 1.0, "le milieu du chemin reste libre")
