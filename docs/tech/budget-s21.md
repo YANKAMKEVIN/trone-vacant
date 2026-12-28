@@ -201,6 +201,20 @@ Sources : [UL Benchmarks, Galaxy S21 (Exynos 2100)](https://benchmarks.ul.com/ha
 [UL Benchmarks, Galaxy A53](https://benchmarks.ul.com/hardware/phone/Samsung+Galaxy+A53+5G+review),
 [nanoreview, S24 contre S21](https://nanoreview.net/ru/phone-compare/samsung-galaxy-s24-vs-samsung-galaxy-s21).
 
+## Mesure de tous les lieux, personnages compris (28/12)
+
+`godot --headless --path . -s tools/perf/mesure_lieux.gd` (≈ 2 min, 103 lieux) puis `python3 tools/perf/tableau_lieux.py` : triangles
+de chaque lieu au niveau bas, à son moment le plus chargé, contre le budget. Une mesure, pas un test bloquant.
+
+- **Moment** ([StoryMoments]) : pour chaque arrivée de la campagne (lieu, chapitre, éclairage), départ de `data/debug_start/`, puis
+  réunion des conditions `si` compatibles entre elles qui pose le plus de triangles. C'est un majorant.
+- **Compté** : géométrie entière des maillages visibles, avec les fichiers que le niveau charge vraiment ; héros, compagnons, récit,
+  figurants (déjà limités par `habitants` et `foule`), faune, ennemis postés. Région : œil posé sur chaque personnage du moment,
+  décor selon ses distances d'affichage, corps à moins de 60 m [D].
+- **Pas compté** : combats (arène et jusqu'à 8 combattants), effets, bustes des dialogues, acteurs qu'une scène fait entrer, décor lié à
+  un drapeau secondaire. Les niveaux de détail que Godot prend au loin et ce qui est hors champ allègent le vrai rendu : seul le
+  téléphone (`tools/profile_device.sh`) dit le coût réel.
+
 ## Modèles quantifiés (24/12)
 
 `tools/assets/quantifier_glb.py` range normales, UV et poids d'os sur 16 bits (écart ≤ 0,00013), indices sur 16 et numéros d'os sur 8 : 38,8 Mo libérés

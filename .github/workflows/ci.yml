@@ -161,6 +161,8 @@ jobs:
       - run: python3 tools/version.py check
       - run: python3 -m unittest discover tools -p "test_build_android.py"
       - run: python3 -m unittest discover tools -p "test_test_runner.py"
+      # Tableau des triangles par lieu (docs/tech/budget-s21.md, « Mesure de tous les lieux »).
+      - run: python3 -m unittest discover tools/perf -p "test_*.py"
       # Outil image → 3D : calcul de projection (bibliothèque standard seulement).
       - run: python3 -m unittest discover tools/image3d -p "test_*.py"
       # Chaîne des personnages : export vers Mixamo (sommets soudés, lot A10).
