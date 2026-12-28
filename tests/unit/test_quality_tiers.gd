@@ -100,8 +100,9 @@ func test_high_end_phones_get_the_detailed_models() -> void:
 
 
 func test_s21_keeps_the_light_models() -> void:
-	for model in ["SM-G991B", "SM-G998B", "SM-S901B", "SM-A536B"]:
+	for model in ["SM-G991B", "SM-G998B", "SM-S901B"]:
 		assert_eq(tiers.model_detail(tiers.pick(model, true)), ModelVariants.LIGHT, model)
+	assert_eq(tiers.model_detail(tiers.pick("SM-A536B", true)), ModelVariants.LOW, "sous la cible : encore plus léger")
 	assert_eq(tiers.model_detail("inconnu"), ModelVariants.LIGHT)
 
 

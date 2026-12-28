@@ -66,6 +66,7 @@ const NO_TEXT: Array[String] = [
 	"res://core/world/region_story.gd:_all",
 	"res://game/characters/work_pose.gd:_data", "res://game/characters/face_life.gd:_data",
 	"res://game/world/kit_wind.gd:energy",
+	"res://game/characters/body_lighter.gd:_data", "res://game/characters/body_lighter.gd:_light",
 	"res://core/audio/duck_mix.gd:_data",
 	"res://core/audio/sound_captions.gd:duck_sink",
 	"res://game/battle/combat_ui.gd:_text_scrim",

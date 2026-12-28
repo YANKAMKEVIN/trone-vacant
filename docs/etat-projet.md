@@ -1,6 +1,12 @@
 # État du projet
 
-_Mis à jour le 2026-12-26._
+_Mis à jour le 2026-12-28._
+
+## Budget du niveau bas, personnages compris (28/12)
+
+**Fait** : `tools/perf/mesure_lieux.gd` mesure les 103 lieux à leur moment le plus chargé (41 dépassaient 250 000 triangles) ; corps allégés au chargement et objets `_bas` au niveau bas seul ; grande cour en fête 372 495 → 242 900. Méthode, réglages [D] et limites : `docs/tech/budget-s21.md`.
+**Cour** : un tambour devant chaque tambourinaire, corde des lanternes lisible, étoiles affinées, bois des galeries sans mouchetis [D].
+**Reportés** : les autres lieux au-dessus du budget (Yao, Koffi, Awa, Bakary non allégeables sans déchirer leur peinture). **Non vérifié** : téléphone.
 
 ## Modèles de personnages repris par la revue croisée (26/12)
 

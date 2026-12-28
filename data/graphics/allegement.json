@@ -1,0 +1,12 @@
+{
+  "_doc": "Ce que le niveau bas allège en plus des versions du S21 (`modeles: bas`, data/graphics/tiers.json ; docs/tech/budget-s21.md, « Niveau bas »). corps : chaque maillage d'un personnage garde un des niveaux de détail que Godot calcule à l'import (game/characters/body_lighter.gd), jamais un fichier de plus ; ecart_m : écart de forme toléré en mètres, plancher : triangles sous lesquels on ne descend pas ; clés = nom du maillage (Visage, Coiffure), « corps » pour les autres. intouchables : fichiers laissés tels quels (le corps du griot, en reprise). decor : objets d'un lieu pris dans leur version `<objet>_bas.glb` ; lieux : la liste de ceux qui y passent (les autres gardent leurs objets). Valeurs [D].",
+  "corps": {
+    "corps": {"ecart_m": 0.017, "plancher": 4500},
+    "Visage": {"ecart_m": 0.0035, "plancher": 4500},
+    "Coiffure": {"ecart_m": 0.014, "plancher": 1700}
+  },
+  "intouchables": ["res://assets/personnages/sekou/sekou.glb"],
+  "decor": {
+    "lieux": ["grande_cour"]
+  }
+}

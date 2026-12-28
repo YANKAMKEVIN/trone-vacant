@@ -215,6 +215,19 @@ de chaque lieu au niveau bas, à son moment le plus chargé, contre le budget. U
   un drapeau secondaire. Les niveaux de détail que Godot prend au loin et ce qui est hors champ allègent le vrai rendu : seul le
   téléphone (`tools/profile_device.sh`) dit le coût réel.
 
+## Niveau bas : corps et objets allégés (28/12)
+
+Le niveau bas chargeait les mêmes modèles que le S21. Il a maintenant `"modeles": "bas"` (`data/graphics/tiers.json`), réglé par
+`data/graphics/allegement.json` ; moyen et haut ne changent pas.
+
+- **Corps** ([BodyLighter]) : au chargement, chaque maillage prend pour géométrie un des niveaux de détail calculés par Godot à l'import
+  (écart ≤ 17 mm au corps, 3,5 mm au visage, 14 mm à la coiffure [D]). Mêmes sommets, UV, os et matières, aucun fichier de plus. Un corps
+  sans niveau assez fin (Yao, Koffi, Awa, Bakary…) reste entier : à moitié, sa peinture se fend. Le corps du griot est exclu.
+- **Objets** (`<objet>_bas.glb`, `tools/assets/objets_bas.py`) : forme réduite, dépliée à neuf, peinture reportée de l'original. Seulement
+  dans les lieux de `decor.lieux`. Objet neuf : ligne dans `tools/assets/objets_bas.json`, outil, import (`compress/mode=2`), planche.
+- **Planche avant/après** : `tools/capture/capture_allegement.gd`. Tests : `tests/integration/test_niveau_bas.gd`.
+- **Grande cour** : fête 372 495 → 242 900 triangles, couronnement 401 451 → 248 600, tous les personnages du récit présents.
+
 ## Modèles quantifiés (24/12)
 
 `tools/assets/quantifier_glb.py` range normales, UV et poids d'os sur 16 bits (écart ≤ 0,00013), indices sur 16 et numéros d'os sur 8 : 38,8 Mo libérés

@@ -52,7 +52,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 	_dais(root, layout, floor_material, gold)
 	_carpet(root, layout.data.get("carpet", {}), surfaces.get("carpet", {}))
 	GroundPatches.build(layout.data.get("zones", []), surfaces, root)
-	PropPlacer.build(layout.data.get("props", []), root)
+	PropPlacer.build(layout.data.get("props", []), root, layout.id)
 	var houses := KitBuildings.build(layout.data.get("batisses", []), surfaces, root, _has_bake(layout.data))
 	if layout.region != null:
 		KitWind.add_far(houses)

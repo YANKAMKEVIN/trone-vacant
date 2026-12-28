@@ -28,7 +28,7 @@ func test_tier_says_which_version_to_load() -> void:
 	Graphics.tier = "moyen"
 	assert_eq(Graphics.model_detail(), ModelVariants.LIGHT)
 	Graphics.tier = "bas"
-	assert_eq(Graphics.model_detail(), ModelVariants.LIGHT)
+	assert_eq(Graphics.model_detail(), ModelVariants.LOW)
 	Graphics.tier = ""
 	assert_eq(Graphics.model_detail(), ModelVariants.LIGHT, "sans niveau : la version du S21")
 

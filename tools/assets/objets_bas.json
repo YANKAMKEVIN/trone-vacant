@@ -1,0 +1,17 @@
+{
+  "_doc": "Objets du décor en version du niveau bas (`<objet>_bas.glb`, tools/assets/objets_bas.py) : [part des triangles gardée, côté de l'image en pixels] ; erreur : écart de forme admis (part de la taille de l'objet). Valeurs [D], jugées sur planche avant/après au niveau bas.",
+  "erreur": 0.02,
+  "objets": {
+    "assets/decor/prologue/plante_pot.glb": [0.24, 512],
+    "assets/decor/prologue/tabouret.glb": [0.1, 512],
+    "assets/decor/prologue/tambour.glb": [0.2, 512],
+    "assets/decor/prologue/vasque_feu.glb": [0.25, 512],
+    "assets/decor/prologue/banc.glb": [0.25, 512],
+    "assets/decor/prologue/fontaine.glb": [0.3, 1024],
+    "assets/decor/prologue/paniers.glb": [0.25, 512],
+    "assets/decor/prologue/porte_palais.glb": [0.25, 1024],
+    "assets/decor/prologue/pilier_glyphes.glb": [0.4, 1024],
+    "assets/decor/prologue/estrade_griot.glb": [0.3, 1024],
+    "assets/decor/prologue/jarre.glb": [0.2, 512]
+  }
+}

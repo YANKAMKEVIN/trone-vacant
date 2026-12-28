@@ -7,18 +7,21 @@ extends RefCounted
 ## et teinte éventuelle (`tint`, avec `reflet` : éclat des feuilles sous la lune, 0 mat).
 ## Un `model` en `data/decor/<objet>.json` est modelé dans le moteur ([ModeledProp]).
 ##
+## Au niveau bas, un lieu de `data/graphics/allegement.json` prend la version `<objet>_bas.glb` de ses objets.
+##
 ## Les modèles sont rangés dans `assets/decor/` (préparés par tools/assets/objets_salle.sh).
 
 
 ## Ajoute les objets sous [param parent] (nœud « Objets ») ; rend ce nœud.
-static func build(props: Array, parent: Node3D) -> Node3D:
+static func build(props: Array, parent: Node3D, place_id: String = "") -> Node3D:
 	var root := Node3D.new()
 	root.name = "Objets"
 	parent.add_child(root)
 	var wind := WindSway.new()
 	wind.name = "Vent"
+	var light := lightened(place_id)
 	for prop: Dictionary in props:
-		var node := place(prop)
+		var node := place(prop, light)
 		if node != null:
 			root.add_child(node)
 			wind.add(node, str(prop.get("model", "")))
@@ -30,10 +33,16 @@ static func build(props: Array, parent: Node3D) -> Node3D:
 	return root
 
 
+## Vrai si les objets du lieu [param place_id] prennent leur version légère au niveau en cours.
+static func lightened(place_id: String) -> bool:
+	return BodyLighter.wanted() and place_id in BodyLighter.data().get("decor", {}).get("lieux", [])
+
+
 ## Un objet posé ; null si son modèle manque.
-static func place(prop: Dictionary) -> Node3D:
+## [param light] : dans sa version du niveau bas, si elle existe.
+static func place(prop: Dictionary, light: bool = false) -> Node3D:
 	var modeled := ModeledProp.describes(str(prop.get("model", "")))
-	var model := ModeledProp.create(prop) if modeled else _load_model(prop)
+	var model := ModeledProp.create(prop) if modeled else _load_model(prop, light)
 	if model == null:
 		return null
 	var box := bounds(model)
@@ -73,8 +82,10 @@ static func place(prop: Dictionary) -> Node3D:
 	return body
 
 
-static func _load_model(prop: Dictionary) -> Node3D:
+static func _load_model(prop: Dictionary, light: bool = false) -> Node3D:
 	var path := str(prop.get("model", ""))
+	if light:
+		path = ModelVariants.pick(path, ModelVariants.LOW)
 	var scene: PackedScene = load(path) if ResourceLoader.exists(path) else null
 	if scene == null:
 		push_error("Objet sans modèle : %s" % prop.get("id", "?"))

@@ -45,3 +45,10 @@ func test_default_lookup_uses_the_resource_loader() -> void:
 		pass_test("version haute de Kamé présente")
 		return
 	assert_eq(ModelVariants.pick(KAME, ModelVariants.HIGH), KAME)
+
+
+func test_low_detail_asks_for_the_low_file_only() -> void:
+	assert_eq(ModelVariants.low_path("res://a/banc.glb"), "res://a/banc_bas.glb")
+	assert_eq(ModelVariants.pick("res://a/banc.glb", ModelVariants.LOW, _found), "res://a/banc_bas.glb")
+	assert_eq(ModelVariants.pick("res://a/banc.glb", ModelVariants.LOW, _missing), "res://a/banc.glb")
+	assert_eq(ModelVariants.pick("res://a/banc_haut.glb", ModelVariants.LOW, _found), "res://a/banc_haut.glb")
