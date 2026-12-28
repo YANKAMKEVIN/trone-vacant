@@ -12,7 +12,7 @@ Mise en scène des deux chapitres reprise sur trois tours (branche `claude/ch1-2
 
 ## Équipe d'agents et critique croisée (25/12)
 
-Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (DA et animateur sous Fable jusqu'au lundi 28/12, exception de Kevin, **à repasser ensuite à Opus et Sonnet** ; metteur en scène sous Sonnet). Éprouvé sur le prologue (ci-dessous). Postes suivants possibles : combat, QA, scénariste, lumière, son.
+Trois postes ajoutés dans `.claude/agents/` : `directeur-artistique` (juge, ne fabrique rien), `metteur-en-scene`, `animateur`. Circuit dans `docs/tech/equipe.md` : pièces à l'appui, deux critiques indépendantes, réponse du fabricant, deux tours au plus, désaccords portés à Kevin ; trace dans la PR. [D] : seuil de 14/20, modèles (DA sous Opus, animateur et metteur en scène sous Sonnet ; l'exception Fable de Kevin a pris fin le 28/12). Éprouvé sur le prologue (ci-dessous). Postes suivants possibles : combat, QA, scénariste, lumière, son.
 
 ## Chapitres 1 et 2 en 3D : revue croisée des décors (26/12)
 
