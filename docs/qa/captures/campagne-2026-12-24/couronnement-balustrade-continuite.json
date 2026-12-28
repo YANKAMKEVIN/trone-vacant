@@ -1,0 +1,25 @@
+{
+  "source": "b71f7e960af7cbdda89635d2c3b2540b6b9f9eb4",
+  "depart": "Profil debug couronnement existant ; adaptation spatiale seule à capitale_region (position, region.capitale et jambes 0/3/4 du conducteur). Pas une vraie sortie du siège.",
+  "fichiers_source_identiques_a_git": 4285,
+  "parcours_termine": true,
+  "secondes_jouees": 1303.56666666581,
+  "secondes_reelles": 94.47,
+  "enveloppe_et_gamestate_relus": true,
+  "fin": "couronnement",
+  "video": "/private/tmp/codex-coronation-continuity-v3.mp4",
+  "sha256": "6128a1931fcd96b925ba046dafc76de1ed05396c710d722b551d6f89b13511e7",
+  "images": 2218,
+  "duree": 92.41666666666667,
+  "audio": false,
+  "revue": "Ensemble 0–90 s toutes les 10 s relu. Capture du début de la scène à deux secondes après le début du générique ; conducteur poursuit le générique sans le passer.",
+  "limites": [
+    "Départ debug auteur, pas une partie complète ni une sauvegarde réelle de sortie du siège.",
+    "Capture jusqu’au début du générique ; conducteur poursuivi sans le passer.",
+    "Sept textures GPU signalées à la fermeture ; les alertes Ogg / ObjectDB disparaissent avec le nettoyage audio du conducteur. Aucun code audio livré modifié.",
+    "La balustrade reste une première étape, terrasse et panorama à reprendre ; Mariam absente malgré la réplique.",
+    "Aucune mesure de fluidité humaine, aucun 18/20."
+  ],
+  "equipe_et_drapeaux_identiques_a_61c2aed1": true,
+  "balustrade_sha256": "bedea3eb97f2bb47e166c021a6797441b3d1207cd5bef6948bcd3b808104ad8b"
+}
