@@ -11,6 +11,8 @@ extends RefCounted
 ## Entraxe des consoles sous le balcon et des côtes de tuiles, en mètres [D].
 const JOIST: float = 0.8
 const RIB: float = 0.42
+## Grosseur de la corde des lanternes : elle se lit depuis le milieu de la cour [D].
+const ROPE: float = 0.036
 
 
 static func build(spec: Dictionary, surfaces: Dictionary, parent: Node3D, glow: float) -> Node3D:
@@ -18,7 +20,7 @@ static func build(spec: Dictionary, surfaces: Dictionary, parent: Node3D, glow: 
 	root.name = "Palais"
 	parent.add_child(root)
 	var m := MountainYard._materials(spec.matieres, surfaces.merged(spec.get("surfaces", {})))
-	for key: String in ["lanterne", "fenetre"]:
+	for key: String in ["lanterne", "fenetre", "corde"]:
 		if m.has(key):
 			_light_up(m[key], float(spec.matieres[key].get("emission", 1.0)) * glow)
 	if m.has("lanterne") and bool(spec.matieres.lanterne.get("papier", false)):
@@ -61,7 +63,7 @@ static func _paper() -> GradientTexture2D:
 static func _finish(kit: EkondoMesh) -> void:
 	kit.finish()
 	for node in kit.root.get_children():
-		if node is MeshInstance3D and str(node.name) in ["lanterne", "fenetre"]:
+		if node is MeshInstance3D and str(node.name) in ["lanterne", "fenetre", "corde"]:
 			(node as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -160,7 +162,7 @@ static func _opening(kit: EkondoMesh, at: Vector3, size: Vector2) -> void:
 static func _garland(kit: EkondoMesh, at: Vector3, half: float, count: int) -> void:
 	var sag := func(x: float) -> Vector3: return at + Vector3(x * half, -0.2 * (1.0 - x * x), 0)
 	for i in 6:
-		kit.beam(sag.call(i / 3.0 - 1.0), sag.call((i + 1) / 3.0 - 1.0), 0.03, "bois_clair")
+		kit.beam(sag.call(i / 3.0 - 1.0), sag.call((i + 1) / 3.0 - 1.0), ROPE, "corde")
 	for i in count:
 		_lantern(kit, sag.call((i + 0.5) / count * 2.0 - 1.0), 0.21)
 

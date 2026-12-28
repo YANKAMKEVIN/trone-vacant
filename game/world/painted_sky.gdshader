@@ -32,6 +32,8 @@ uniform float derive = 0.0004;
 uniform float derive_proche = 0.0012;
 uniform float proche = 0.55;
 uniform float energie = 1.0;
+// Étoiles affinées : rayon, en pixels de la peinture, dont chaque point clair rétrécit (0 : telles que peintes).
+uniform float etoiles = 0.0;
 // Astre : direction vers lui, couleur et halo ; lune peinte la nuit.
 uniform vec3 astre_direction = vec3(0.0, 0.7, -0.7);
 uniform vec4 astre_couleur : source_color = vec4(1.0, 0.95, 0.85, 1.0);
@@ -47,6 +49,16 @@ vec3 painted(vec2 uv) {
 	return textureLod(peinture, uv, 0.0).rgb;
 }
 
+// La plus sombre des cinq lectures voisines : les étoiles maigrissent. Jamais sous [fond], le ciel moyen à cette
+// hauteur : le cerne sombre peint autour d'une étoile ne s'étale pas.
+vec3 fine(vec2 uv, vec3 fond) {
+	vec2 e = etoiles / vec2(textureSize(peinture, 0));
+	vec3 cross_ = min(min(painted(uv + vec2(e.x, 0.0)), painted(uv - vec2(e.x, 0.0))),
+		min(painted(uv + vec2(0.0, e.y)), painted(uv - vec2(0.0, e.y))));
+	vec3 here = painted(uv);
+	return max(min(here, cross_), min(here, fond));
+}
+
 void sky() {
 	vec3 dir = normalize(EYEDIR);
 	// Hauteur : 0 à l'horizon, 1 au zénith.
@@ -58,7 +70,8 @@ void sky() {
 	} else {
 		float around = atan(dir.x, -dir.z) / (2.0 * PI) + 0.5;
 		float v = clamp(1.0 - max(up, 0.0) / bande, 0.002, 0.998);
-		vec3 base = painted(vec2(around * tours + ciel_temps * derive, v));
+		vec2 far_uv = vec2(around * tours + ciel_temps * derive, v);
+		vec3 base = etoiles > 0.0 ? fine(far_uv, mix(peint_bas.rgb, peint_haut.rgb, 1.0 - v)) : painted(far_uv);
 		// Couche proche : la même peinture, plus grande et plus rapide, gardée là où elle est plus
 		// claire que son ciel (les nuages), basse sur l'horizon ; un nombre entier de tours, sans couture.
 		vec2 near_uv = vec2(around * max(1.0, floor(tours * 0.5)) + ciel_temps * derive_proche + 0.37,

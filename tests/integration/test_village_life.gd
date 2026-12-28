@@ -121,3 +121,27 @@ func test_the_pestle_goes_through_both_hands() -> void:
 	var off := middle - pestle.global_position
 	assert_lt((off - axis * off.dot(axis)).length(), 0.08)
 	assert_gt(middle.y, 0.8, "les mains sont levées")
+
+func test_each_drummer_has_a_drum_within_reach() -> void:
+	var start := DataFile.load_dict("res://data/debug_start/prologue.json")
+	start.place = "grande_cour"
+	start.flags["eclairage"] = "fete"
+	var place := Place.create(GameState.from_dict(start))
+	add_child_autofree(place)
+	await wait_physics_frames(2)
+	var drummers: Array = place.life.people.filter(func(p: Dictionary) -> bool: return p.spec.get("geste", "") == "tambouriner")
+	assert_eq(drummers.size(), 2)
+	for person: Dictionary in drummers:
+		var drum := (person.body as Node3D).get_node("Tambour") as Node3D
+		assert_almost_eq(drum.position.length(), StandingDrum.AHEAD, 0.01)
+		for prop: Node3D in place.get_node("Salle/Objets").get_children():
+			if str(prop.name).begins_with("tambour"):
+				assert_gt(prop.global_position.distance_to(drum.global_position), 0.7, "pas deux tambours l'un dans l'autre")
+
+
+## Les étoiles de la cour sont affinées par le lieu ; les autres ciels peints gardent leur peinture telle quelle.
+func test_court_thins_its_stars_and_strings_its_lanterns() -> void:
+	assert_gt(float(DataFile.load_dict("res://data/lieux/grande_cour.json").ciel.peint.etoiles), 0.0)
+	var work := DataFile.load_dict("res://data/decor/palais_cour.json")
+	assert_true(work.matieres.has("corde"))
+	assert_gt(Color(str(work.matieres.corde.couleur)).get_luminance(), Color(str(work.matieres.bois.couleur)).get_luminance() * 0.9)

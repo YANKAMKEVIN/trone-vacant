@@ -3,7 +3,7 @@
   "genre": "palais",
   "surfaces": {
     "bois": {
-      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "albedo": "res://assets/decor/prologue/textures/cour_bois.jpg",
       "tile_m": 1.2,
       "roughness": 0.9
     }
@@ -12,12 +12,12 @@
     "bois": {
       "surface": "bois",
       "couleur": "c89a6c",
-      "clarte": 2.2
+      "clarte": 0.85
     },
     "bois_clair": {
       "surface": "bois",
       "couleur": "dca878",
-      "clarte": 3.0
+      "clarte": 1.15
     },
     "pierre": {
       "couleur": "8a7a68"
@@ -30,6 +30,10 @@
       "couleur": "a8783a",
       "metal": 0.4,
       "rugosite": 0.5
+    },
+    "corde": {
+      "couleur": "d8a868",
+      "emission": 0.12
     },
     "lanterne": {
       "couleur": "ff8a2c",

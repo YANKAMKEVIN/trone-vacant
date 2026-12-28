@@ -118,6 +118,8 @@ func _add_person(entry: Dictionary) -> void:
 		"shift": float(hash(str(entry.id)) % 600) / 10.0, "yaw": deg_to_rad(float(entry.get("orientation_deg", 0.0)))}
 	if str(entry.get("geste", "")) == "piler":
 		HeldPestle.attach(body, model.skeleton)
+	elif str(entry.get("geste", "")) == "tambouriner":
+		body.add_child(StandingDrum.build())
 	people.append(person)
 	_stand(person, person.yaw)
 	body.visible = false

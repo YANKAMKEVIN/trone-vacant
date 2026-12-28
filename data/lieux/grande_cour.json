@@ -200,6 +200,7 @@
     "peint": {
       "region": "hautes_terres",
       "moment": "nuit",
+      "etoiles": 2.0,
       "astre_deg": [
         24,
         -22
