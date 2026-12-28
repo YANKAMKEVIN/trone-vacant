@@ -58,7 +58,9 @@ static func place(prop: Dictionary) -> Node3D:
 		_add_collider(body, str(prop.get("collider", "box")), box.size * factor,
 			float(prop.get("collider_scale", 1.0)))
 	var shadow := bool(prop.get("cast_shadow", true))
-	var tint := Color(str(prop.get("tint", "ffffff")))
+	# `clarte` : un bois trop sombre remonte au-dessus de sa propre valeur (comme les matières bâties).
+	var tint := Color(str(prop.get("tint", "ffffff"))) * float(prop.get("clarte", 1.0))
+	tint.a = 1.0
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

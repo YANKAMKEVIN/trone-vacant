@@ -23,6 +23,28 @@ func test_bedroom_night_is_moonlit() -> void:
 		assert_false(bool(torch.get("flame", true)), "aucune flamme ne vole le regard au groupe")
 
 
+func test_bedroom_furniture_reads_as_wood_and_no_flame_floats() -> void:
+	for lighting: String in ["fete", "nuit"]:
+		var data := RoomLayout.load_place("appartements_aube", lighting).data
+		for torch: Dictionary in data.torches:
+			assert_false(bool(torch.get("flame", true)), "%s : flamme sans support" % lighting)
+	var bed := _place("appartements_aube", "nuit").get_node("Salle/Objets/lit_nale")
+	var mesh := bed.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var paint := mesh.get_active_material(0) as BaseMaterial3D
+	assert_gt(paint.albedo_color.r, 2.0, "bois éclairci")
+	assert_eq(paint.albedo_color.a, 1.0)
+
+
+func test_moon_draws_the_bay_flat_on_the_floor() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var shafts := LightShafts.build(RoomLayout.load_place("appartements_aube", "nuit").data.light_shafts, root)
+	var patch := shafts.get_node("lune_nord/Dessin") as Node3D
+	assert_almost_eq(patch.global_position.y, 0.05, 0.001)
+	assert_almost_eq(patch.global_basis.y.dot(Vector3.UP), 1.0, 0.001, "à plat malgré l'inclinaison du rayon")
+	assert_between(patch.global_position.z, -5.5, -1.0, "entre la baie et le tapis")
+
+
 func test_moonbeam_comes_from_the_north_bay_and_reaches_nale() -> void:
 	var data := RoomLayout.load_place("appartements_aube", "nuit").data
 	var shaft: Dictionary = data.light_shafts[0]

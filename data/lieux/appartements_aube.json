@@ -31,7 +31,8 @@
       ],
       "color": "ffb066",
       "energy": 4.0,
-      "range": 9.0
+      "range": 9.0,
+      "flame": false
     },
     {
       "position": [
@@ -40,8 +41,9 @@
         -3.0
       ],
       "color": "ffb066",
-      "energy": 4.0,
-      "range": 9.0
+      "energy": 2.6,
+      "range": 9.0,
+      "flame": false
     },
     {
       "position": [
@@ -84,8 +86,8 @@
             -5.1
           ],
           "color": "ffb870",
-          "energy": 1.3,
-          "range": 3.4,
+          "energy": 1.9500000000000002,
+          "range": 4.4,
           "flame": false
         },
         {
@@ -95,8 +97,8 @@
             -5.1
           ],
           "color": "ffb870",
-          "energy": 1.3,
-          "range": 3.4,
+          "energy": 1.9500000000000002,
+          "range": 4.4,
           "flame": false
         },
         {
@@ -106,8 +108,8 @@
             -5.9
           ],
           "color": "ffb870",
-          "energy": 1.1,
-          "range": 3.0,
+          "energy": 1.6500000000000001,
+          "range": 4.0,
           "flame": false
         },
         {
@@ -116,7 +118,7 @@
             3.1,
             -1.8
           ],
-          "color": "8c9cff",
+          "color": "a9b2ee",
           "energy": 2.2,
           "range": 9.0,
           "flame": false
@@ -127,7 +129,7 @@
             3.1,
             3.0
           ],
-          "color": "7f8cf0",
+          "color": "a0a8e0",
           "energy": 1.4,
           "range": 10.0,
           "flame": false
@@ -175,7 +177,20 @@
           "color": "8fa8ff",
           "intensity": 0.07,
           "light": 6.0,
-          "dust": 24
+          "dust": 24,
+          "tache": {
+            "centre": [
+              0.0,
+              0.05,
+              -3.4
+            ],
+            "taille": [
+              2.0,
+              3.6
+            ],
+            "tour": 0.0,
+            "force": 0.34
+          }
         },
         {
           "id": "lune_est",
@@ -215,7 +230,8 @@
     "tapis": {
       "albedo": "res://assets/decor/prologue/textures/app_tapis.jpg",
       "tile_m": 2.0,
-      "roughness": 0.95
+      "roughness": 0.95,
+      "tint": "d6bc94"
     }
   },
   "zones": [
@@ -244,7 +260,9 @@
       "yaw_deg": 0,
       "height": 1.3,
       "collider": "box",
-      "collider_scale": 0.9
+      "collider_scale": 0.9,
+      "tint": "ffd8a4",
+      "clarte": 3.0
     },
     {
       "id": "lit_nale",
@@ -257,7 +275,9 @@
       "yaw_deg": 0,
       "height": 1.3,
       "collider": "box",
-      "collider_scale": 0.9
+      "collider_scale": 0.9,
+      "tint": "ffd8a4",
+      "clarte": 3.0
     },
     {
       "id": "chevet_gauche",
@@ -271,7 +291,9 @@
       "height": 0.95,
       "collider": "box",
       "collider_scale": 0.8,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "ffd8a4",
+      "clarte": 2.0
     },
     {
       "id": "chevet_milieu",
@@ -285,7 +307,9 @@
       "height": 0.95,
       "collider": "box",
       "collider_scale": 0.8,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "ffd8a4",
+      "clarte": 2.0
     },
     {
       "id": "chevet_droite",
@@ -299,7 +323,9 @@
       "height": 0.95,
       "collider": "box",
       "collider_scale": 0.8,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "ffd8a4",
+      "clarte": 2.0
     },
     {
       "id": "coffre",
@@ -312,7 +338,9 @@
       "yaw_deg": 90,
       "height": 0.85,
       "collider": "box",
-      "collider_scale": 0.9
+      "collider_scale": 0.9,
+      "tint": "ffd8a4",
+      "clarte": 2.0
     },
     {
       "id": "commode",
@@ -325,7 +353,9 @@
       "yaw_deg": -90,
       "height": 1.8,
       "collider": "box",
-      "collider_scale": 0.9
+      "collider_scale": 0.9,
+      "tint": "ffd8a4",
+      "clarte": 3.0
     },
     {
       "id": "pilier_no",
@@ -392,7 +422,9 @@
       "height": 0.45,
       "collider": "cylinder",
       "collider_scale": 0.8,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "ffd8a4",
+      "clarte": 3.0
     },
     {
       "id": "tabouret_table_1",
@@ -406,7 +438,9 @@
       "height": 0.4,
       "collider": "cylinder",
       "collider_scale": 0.7,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "ffd8a4",
+      "clarte": 3.0
     },
     {
       "id": "tabouret_table_2",
@@ -420,7 +454,9 @@
       "height": 0.4,
       "collider": "cylinder",
       "collider_scale": 0.7,
-      "cast_shadow": false
+      "cast_shadow": false,
+      "tint": "ffd8a4",
+      "clarte": 3.0
     },
     {
       "id": "paniers_chambre",
