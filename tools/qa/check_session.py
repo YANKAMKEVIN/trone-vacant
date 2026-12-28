@@ -17,7 +17,8 @@ def check(folder: Path) -> None:
     assert not report['pause_photo'] and not report['essai_humain']
     assert not report['controle_headless'], 'un contrôle sans rendu ne valide pas le film'
     assert len(report['reperes']) > 20, 'récit incomplet'
-    assert not any(tag in log for tag in ('SCRIPT ERROR', 'SHADER ERROR', 'SESSION_INCOMPLETE'))
+    assert not any(tag in log for tag in ('SCRIPT ERROR', 'SHADER ERROR', 'SESSION_INCOMPLETE',
+                                         'introuvable dans ce lieu : la scène reprend.'))
     if report['bot'].get('heros') == 'kame' and 'chapitre1.fini' in report['bot'].get('flags', []):
         assert 'kame_adulte' in report['bot'].get('modele', ''), 'raccord adulte manquant'
     print('SESSION valide : progression, vitesse, repères et journaux ; revue artistique encore à faire')

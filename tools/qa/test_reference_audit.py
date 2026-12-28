@@ -56,6 +56,14 @@ class ReferenceAuditTest(unittest.TestCase):
         self.assertFalse(report["ok"])
         self.assertEqual(len(report["erreurs"]), 1)
 
+    def test_a_missing_story_fight_rejects_an_otherwise_green_bot(self):
+        self.fake('print("BOT RÉUSSI : chapitre14")\n'
+                  'print("WARNING: Combat « kouassi » introuvable dans ce lieu : la scène reprend.")\n')
+        report = AUDIT.run(self.root, "3d", "chapitre14_palais", True, env=self.env)
+        self.assertTrue(report["progression_reussie"])
+        self.assertFalse(report["ok"])
+        self.assertEqual(len(report["erreurs"]), 1)
+
     def test_stale_images_cannot_validate_a_new_empty_render(self):
         out = self.root / "build/audit_reference/natif/2d/prologue"
         out.mkdir(parents=True)

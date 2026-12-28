@@ -2515,3 +2515,8 @@ Reprise exacte du chapitre 13 `film-ch13-12dc5698`, serment du Grand Fleuve rée
 ### Sauvegardes — coordonnée native presque nulle
 
 La traversée QA du siège après le correctif Kouassi a réellement joué le boss, puis échoué en relecture : le fichier principal a été quarantainé pour somme de contrôle fausse, la sauvegarde de secours plus ancienne a été relue. Reproduction minimale sur `Vector3(5.0526703135078635e-17, 15, -65.93421173095703)` : JSON modifie un dernier bit lors de sa propre relecture. L’écriture scelle maintenant le contenu effectivement sérialisé et remplace uniquement le champ de contrôle racine, sans réencoder le corps. Algorithme FNV-1a et validation stricte inchangés ; aucune tolérance ajoutée, aucune position arrondie manuellement. Prévalidation avant toute écriture / promotion ; une enveloppe invalide laisse l’ancienne partie intacte. **23 tests / 62 assertions ciblés réussis**, corruption et sauvegarde atomique comprises. Profils QA exclusivement ; aucun fichier personnel lu ou réparé. Le parcours natif reste non validé tant qu’il n’a pas été rejoué sur le commit final.
+
+
+### QA — un combat introuvable invalide le parcours
+
+Les outils `reference_audit.py` et `check_session.py` rejettent désormais l’avertissement du récit « introuvable dans ce lieu : la scène reprend. », même avec marqueur BOT RÉUSSI et session terminée. Ce garde-fou répond au faux vert du siège e6d8f0e2 ; il ne rend pas les anciennes traversées valides rétroactivement. **18 tests Python exécutés et réussis** (audits référence / campagne et contrôle de session), sans moteur ni fenêtre.

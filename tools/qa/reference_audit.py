@@ -18,7 +18,8 @@ REGION_ROUTES = ("chapitre5_puits", "chapitre5_cristal", "chapitre5_epilogue", "
 THREE_D_ROUTES = REGION_ROUTES + ("prologue_fuite", "chapitre1_entree", "chapitre1_foret", "chapitre1_refuge", "chapitre1_saut")
 ROUTES = THREE_D_ROUTES + ("prologue", "chapitre1", "chapitre7", "chapitre7_fourneau", "chapitre11",
           "chapitre14_palais", "chapitre14_palais_couronnement", "chapitre14_palais_exil")
-ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script", "CADRAGE_NOIR")
+ERRORS = ("SCRIPT ERROR", "Parse Error", "SHADER ERROR", "BOT ÉCHEC", "Failed to load script", "CADRAGE_NOIR",
+          "introuvable dans ce lieu : la scène reprend.")
 
 
 def command(root: Path, dimension: str, route: str, control: bool, out: Path,

@@ -8,7 +8,7 @@ import check_session
 
 
 class SessionCheckTest(unittest.TestCase):
-    def check(self, **changes):
+    def check(self, log="", **changes):
         report = {'bot': {'ok': True, 'cinematiques': []}, 'vitesse': 1, 'vitesse_combat': 1,
                   'pause_photo': False, 'essai_humain': False, 'controle_headless': False,
                   'reperes': [{}] * 21, 'terminee': True, 'suite_restante': []}
@@ -16,7 +16,7 @@ class SessionCheckTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
             (path / 'session.json').write_text(json.dumps(report))
-            (path / 'film.log').write_text('')
+            (path / 'film.log').write_text(log)
             check_session.check(path)
 
     def test_intermediate_success_does_not_validate_whole_campaign(self):
@@ -28,6 +28,10 @@ class SessionCheckTest(unittest.TestCase):
             self.check(suite_restante=['chapitre3_region'])
         with self.assertRaisesRegex(AssertionError, 'antérieure'):
             self.check(phases_precedentes=[{'bot': {'ok': False}}])
+
+    def test_a_missing_story_fight_rejects_a_completed_session(self):
+        with self.assertRaises(AssertionError):
+            self.check(log='WARNING: Combat « kouassi » introuvable dans ce lieu : la scène reprend.')
 
     def test_headless_control_cannot_validate_native_film(self):
         with self.assertRaisesRegex(AssertionError, 'sans rendu'):
