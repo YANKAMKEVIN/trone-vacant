@@ -65,7 +65,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 		elif str(plan.get("genre", "")) == "salle_monts":
 			GreatHall.build(plan, surfaces, root)
 		elif str(plan.get("genre", "")) == "palais":
-			PalaceWork.build(plan, surfaces, root, float(layout.data.get("lueurs", 1.0)))
+			PalaceWork.build(plan, surfaces, root, float(layout.data.get("lanternes", 1.0)))
 		else:
 			EkondoCourtyard.build(plan, surfaces.merged(plan.get("surfaces", {}), true), root)
 	WallHangings.build(layout.data.get("hangings", []), root)

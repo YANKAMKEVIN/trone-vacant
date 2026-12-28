@@ -71,3 +71,45 @@ func test_gate_cliff_wears_the_same_rock_as_its_neighbours() -> void:
 	for mesh: MeshInstance3D in place.get_node("Salle/Objets/falaise_blender").find_children("*", "MeshInstance3D", true, false):
 		assert_true(mesh.material_override is ShaderMaterial)
 	assert_eq(place.get_node("Salle/Dehors/Falaises").get_child_count(), 3)
+
+
+func test_courtyard_has_galleries_a_cornice_and_a_skyline() -> void:
+	var place := _place("grande_cour", "fete")
+	for path in ["Ouest", "Est", "NordOuest", "NordEst", "Sud", "Corniche"]:
+		assert_not_null(place.get_node_or_null("Salle/Palais/" + path), path)
+	for grove in ["palais_lointain", "maisons_hautes", "tours"]:
+		assert_not_null(place.get_node_or_null("Salle/Dehors/" + grove), grove)
+
+
+## Les poteaux arrêtent le joueur : aucun sur un point de passage, un acteur ou un invité.
+func test_gallery_posts_leave_the_passages_free() -> void:
+	var place := _place("grande_cour", "fete")
+	var posts := place.get_node("Salle/Palais").find_children("Poteau*", "StaticBody3D", true, false)
+	posts.append_array(place.get_node("Salle/Palais").find_children("@StaticBody3D*", "StaticBody3D", true, false))
+	assert_eq(posts.size(), 18, "6 à l'ouest, 6 à l'est, 3 de chaque côté de la porte")
+	var points: Array[Vector2] = [Vector2(0, 9)]
+	for file in ["grande_cour", "grande_cour.ch14", "grande_cour.ch14_palais"]:
+		var data := DataFile.load_dict("res://data/recit/declencheurs/%s.json" % file)
+		for entry: Dictionary in (data.get("declencheurs", []) as Array) + (data.get("acteurs", []) as Array):
+			points.append(Vector2(entry.position[0], entry.position[1]))
+	for guest: Dictionary in DataFile.load_dict(VillageLife.PATH % "grande_cour").habitants:
+		points.append(Vector2(guest.position[0], guest.position[1]))
+	for post: Node3D in posts:
+		for point in points:
+			assert_gt(Vector2(post.global_position.x, post.global_position.z).distance_to(point), 0.6, "poteau sur %s" % point)
+
+
+func test_lanterns_shine_at_the_feast_only() -> void:
+	for lighting: String in ["fete", "couronnement", "nuit", "siege", "aube"]:
+		var lamp := _place("grande_cour", lighting).get_node("Salle/Palais/Ouest/lanterne") as MeshInstance3D
+		var paint := lamp.material_override as StandardMaterial3D
+		assert_eq(paint.emission_enabled, lighting in ["fete", "couronnement"], lighting)
+
+
+func test_feast_guests_stand_for_the_feast_only_and_know_their_gestures() -> void:
+	var gestures: Dictionary = DataFile.load_dict(WorkPose.PATH).gestes
+	var guests: Array = DataFile.load_dict(VillageLife.PATH % "grande_cour").habitants
+	assert_between(guests.size(), 12, int(VillageLife.CROWD.haut))
+	for guest: Dictionary in guests:
+		assert_eq(str(guest.si), "eclairage=fete", guest.id)
+		assert_has(gestures, guest.geste)

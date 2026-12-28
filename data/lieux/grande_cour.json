@@ -30,8 +30,8 @@
         -8
       ],
       "color": "ffa24a",
-      "energy": 4,
-      "range": 10
+      "energy": 3.0,
+      "range": 7.0
     },
     {
       "position": [
@@ -40,8 +40,8 @@
         -8
       ],
       "color": "ffa24a",
-      "energy": 4,
-      "range": 10
+      "energy": 3.0,
+      "range": 7.0
     },
     {
       "position": [
@@ -50,8 +50,8 @@
         8
       ],
       "color": "ffa24a",
-      "energy": 4,
-      "range": 10
+      "energy": 3.0,
+      "range": 7.0
     },
     {
       "position": [
@@ -60,13 +60,57 @@
         8
       ],
       "color": "ffa24a",
-      "energy": 4,
-      "range": 10
+      "energy": 3.0,
+      "range": 7.0
+    },
+    {
+      "position": [
+        -9.0,
+        3.0,
+        -4.0
+      ],
+      "color": "ffb468",
+      "energy": 1.7,
+      "range": 5.5,
+      "flame": false
+    },
+    {
+      "position": [
+        -9.0,
+        3.0,
+        4.0
+      ],
+      "color": "ffb468",
+      "energy": 1.7,
+      "range": 5.5,
+      "flame": false
+    },
+    {
+      "position": [
+        9.0,
+        3.0,
+        -4.0
+      ],
+      "color": "ffb468",
+      "energy": 1.7,
+      "range": 5.5,
+      "flame": false
+    },
+    {
+      "position": [
+        9.0,
+        3.0,
+        4.0
+      ],
+      "color": "ffb468",
+      "energy": 1.7,
+      "range": 5.5,
+      "flame": false
     }
   ],
   "ambient": {
-    "color": "7a5c44",
-    "energy": 1.3,
+    "color": "585888",
+    "energy": 1.5,
     "exposure": 1.2
   },
   "eclairages": {
@@ -82,21 +126,30 @@
           0.0
         ],
         "color": "9db8ff",
-        "energy": 1.2
+        "energy": 0.5
       },
       "ambient": {
-        "color": "2e3d4c",
-        "energy": 1.4,
-        "exposure": 1.3
+        "color": "3e4a78",
+        "energy": 1.5,
+        "exposure": 1.2
       },
-      "contexte": "Palais d'Ekondo · la nuit"
+      "contexte": "Palais d'Ekondo · la nuit",
+      "lanternes": 0.0
     },
     "siege": {
       "torches": [],
       "ciel": {
         "haut": "2a1a2a",
         "horizon": "b4502a",
-        "sol": "1a1010"
+        "sol": "1a1010",
+        "peint": {
+          "region": "capitale",
+          "moment": "soir",
+          "astre_deg": [
+            -20,
+            0
+          ]
+        }
       },
       "moon": {
         "rotation_deg": [
@@ -112,14 +165,23 @@
         "energy": 1.2,
         "exposure": 1.15
       },
-      "contexte": "Palais d'Ekondo · le soir du siège"
+      "contexte": "Palais d'Ekondo · le soir du siège",
+      "lanternes": 0.0
     },
     "aube": {
       "torches": [],
       "ciel": {
         "haut": "3a5a8a",
         "horizon": "f2b48a",
-        "sol": "2a2420"
+        "sol": "2a2420",
+        "peint": {
+          "region": "capitale",
+          "moment": "matin",
+          "astre_deg": [
+            -20,
+            0
+          ]
+        }
       },
       "moon": {
         "rotation_deg": [
@@ -135,7 +197,8 @@
         "energy": 1.4,
         "exposure": 1.2
       },
-      "contexte": "Palais d'Ekondo · l'aube"
+      "contexte": "Palais d'Ekondo · l'aube",
+      "lanternes": 0.0
     },
     "couronnement": {
       "contexte": "Palais d'Ekondo · le couronnement"
@@ -144,7 +207,15 @@
   "ciel": {
     "haut": "0a1028",
     "horizon": "3a2a4a",
-    "sol": "0a0810"
+    "sol": "0a0810",
+    "peint": {
+      "region": "capitale",
+      "moment": "nuit",
+      "astre_deg": [
+        24,
+        -22
+      ]
+    }
   },
   "brume": {
     "couleur": "2a1e1a",
@@ -454,9 +525,9 @@
       ],
       "yaw_deg": 0,
       "height": 2.2,
-      "collider": "cylinder",
-      "collider_scale": 0.5,
-      "cast_shadow": false
+      "collider": "none",
+      "cast_shadow": false,
+      "dense": true
     },
     {
       "id": "plante_ne",
@@ -468,9 +539,9 @@
       ],
       "yaw_deg": 90,
       "height": 2.2,
-      "collider": "cylinder",
-      "collider_scale": 0.5,
-      "cast_shadow": false
+      "collider": "none",
+      "cast_shadow": false,
+      "dense": true
     },
     {
       "id": "plante_so",
@@ -482,9 +553,9 @@
       ],
       "yaw_deg": 180,
       "height": 2.2,
-      "collider": "cylinder",
-      "collider_scale": 0.5,
-      "cast_shadow": false
+      "collider": "none",
+      "cast_shadow": false,
+      "dense": true
     },
     {
       "id": "plante_se",
@@ -496,9 +567,9 @@
       ],
       "yaw_deg": -90,
       "height": 2.2,
-      "collider": "cylinder",
-      "collider_scale": 0.5,
-      "cast_shadow": false
+      "collider": "none",
+      "cast_shadow": false,
+      "dense": true
     },
     {
       "id": "tabouret_tambour_g",
@@ -510,9 +581,9 @@
       ],
       "yaw_deg": 40,
       "height": 0.42,
-      "collider": "cylinder",
-      "collider_scale": 0.7,
-      "cast_shadow": false
+      "collider": "none",
+      "cast_shadow": false,
+      "dense": true
     },
     {
       "id": "tabouret_tambour_d",
@@ -524,9 +595,9 @@
       ],
       "yaw_deg": -40,
       "height": 0.42,
-      "collider": "cylinder",
-      "collider_scale": 0.7,
-      "cast_shadow": false
+      "collider": "none",
+      "cast_shadow": false,
+      "dense": true
     },
     {
       "id": "paniers_so",
@@ -618,14 +689,14 @@
       "id": "banniere_o1",
       "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
       "position": [
-        -11.97,
-        4.0,
+        -9.72,
+        3.0,
         -4.0
       ],
       "yaw_deg": 90,
       "size": [
-        1.6,
-        4.6
+        1.05,
+        2.7
       ],
       "sway": 0.05
     },
@@ -633,14 +704,14 @@
       "id": "banniere_o2",
       "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
       "position": [
-        -11.97,
-        4.4,
-        3.5
+        -9.72,
+        3.1,
+        4.0
       ],
       "yaw_deg": 90,
       "size": [
-        1.8,
-        3.2
+        1.35,
+        2.4
       ],
       "sway": 0.05
     },
@@ -648,14 +719,14 @@
       "id": "banniere_e1",
       "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
       "position": [
-        11.97,
-        4.0,
+        9.72,
+        3.0,
         -4.0
       ],
       "yaw_deg": -90,
       "size": [
-        1.6,
-        4.6
+        1.05,
+        2.7
       ],
       "sway": 0.05
     },
@@ -663,44 +734,44 @@
       "id": "banniere_e2",
       "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
       "position": [
-        11.97,
-        4.4,
-        3.5
+        9.72,
+        3.1,
+        4.0
       ],
       "yaw_deg": -90,
       "size": [
-        1.8,
-        3.2
+        1.35,
+        2.4
       ],
       "sway": 0.05
     },
     {
       "id": "banniere_n1",
-      "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
       "position": [
-        -7.0,
-        4.4,
-        -11.97
+        -5.9,
+        3.0,
+        -10.2
       ],
       "yaw_deg": 0,
       "size": [
-        1.8,
-        3.2
+        1.0,
+        2.6
       ],
       "sway": 0.05
     },
     {
       "id": "banniere_n2",
-      "texture": "res://assets/decor/prologue/textures/cour_banniere_or.jpg",
+      "texture": "res://assets/decor/prologue/textures/cour_banniere_pourpre.webp",
       "position": [
-        7.0,
-        4.4,
-        -11.97
+        5.9,
+        3.0,
+        -10.2
       ],
       "yaw_deg": 0,
       "size": [
-        1.8,
-        3.2
+        1.0,
+        2.6
       ],
       "sway": 0.05
     }
@@ -755,5 +826,141 @@
         5.0
       ]
     }
-  ]
+  ],
+  "architecture": "res://data/decor/palais_cour.json",
+  "dehors": {
+    "bosquets": [
+      {
+        "id": "palais_lointain",
+        "piece": "palais_ekondo",
+        "y": 0.0,
+        "points": [
+          [
+            0,
+            -52,
+            0,
+            1.3
+          ]
+        ]
+      },
+      {
+        "id": "maisons_hautes",
+        "piece": "maison_ekondo_haute",
+        "y": 0.0,
+        "points": [
+          [
+            -19,
+            -38,
+            10,
+            1.8
+          ],
+          [
+            20,
+            -40,
+            -12,
+            1.9
+          ],
+          [
+            -38,
+            -20,
+            80,
+            2.0
+          ],
+          [
+            38,
+            -15,
+            -85,
+            1.9
+          ],
+          [
+            -37,
+            8,
+            95,
+            1.9
+          ],
+          [
+            38,
+            12,
+            -95,
+            2.0
+          ],
+          [
+            -11,
+            38,
+            180,
+            1.8
+          ],
+          [
+            13,
+            40,
+            170,
+            1.9
+          ]
+        ]
+      },
+      {
+        "id": "tours",
+        "piece": "tour_rempart",
+        "y": 0.0,
+        "points": [
+          [
+            -32,
+            -34,
+            20,
+            2.0
+          ],
+          [
+            33,
+            -32,
+            -30,
+            2.0
+          ]
+        ]
+      },
+      {
+        "id": "palmiers",
+        "piece": "palmier_royal",
+        "y": 0.0,
+        "dense": true,
+        "points": [
+          [
+            -15.5,
+            -9,
+            0,
+            1.2
+          ],
+          [
+            15.5,
+            -6,
+            120,
+            1.3
+          ],
+          [
+            -15.5,
+            5,
+            60,
+            1.3
+          ],
+          [
+            15.5,
+            8,
+            200,
+            1.2
+          ],
+          [
+            -9,
+            -15.5,
+            30,
+            1.2
+          ],
+          [
+            9.5,
+            -15.5,
+            300,
+            1.25
+          ]
+        ]
+      }
+    ]
+  }
 }

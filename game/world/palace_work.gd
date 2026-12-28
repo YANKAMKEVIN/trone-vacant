@@ -5,7 +5,7 @@ extends RefCounted
 ## faîte des murs, poutres de plafond, lampes de chevet. Bâti depuis `data/decor/<fichier>.json` (`genre` : `palais`,
 ## champ `architecture` du lieu), regroupé par matière ([EkondoMesh]) : un appel de dessin par matière et par ouvrage.
 ##
-## `lueurs` du lieu (0 à 1) : force des lanternes et des fenêtres ; un éclairage du lieu (`eclairages`) les éteint.
+## `lanternes` du lieu (0 à 1) : force des lanternes et des fenêtres ; un éclairage du lieu (`eclairages`) les éteint.
 ## Collisions : les poteaux seuls, au bord de la cour. Le reste est au-dessus des têtes.
 
 ## Entraxe des consoles sous le balcon et des côtes de tuiles, en mètres [D].

@@ -1,0 +1,20 @@
+{
+  "_doc": "Le soir de la fête (prologue, scène 2) : le griot sur son estrade, le cercle qui l'écoute, deux tambours sous les galeries, des invités. Décor sans collision ni dialogue ; seulement à l'éclairage de fête. Corps, places et gestes [D].",
+  "habitants": [
+    {"id": "griot", "corps": "ancien_kelenga", "position": [0.0, 0.0], "orientation_deg": 180, "geste": "conter", "si": "eclairage=fete", "hauteur": 0.5},
+    {"id": "cercle_1", "corps": "vendeuse", "position": [2.6, 3.4], "orientation_deg": 37, "geste": "porter", "si": "eclairage=fete"},
+    {"id": "cercle_2", "corps": "paysan", "position": [-2.4, 3.7], "orientation_deg": -33, "geste": "danser", "si": "eclairage=fete"},
+    {"id": "cercle_3", "corps": "tisserande", "position": [-4.0, 0.8], "orientation_deg": -79, "geste": "applaudir", "si": "eclairage=fete"},
+    {"id": "cercle_4", "corps": "jeune_kelenga", "position": [3.9, 1.0], "orientation_deg": 76, "geste": "danser", "si": "eclairage=fete"},
+    {"id": "cercle_5", "corps": "porteuse", "position": [3.1, -2.4], "orientation_deg": 128, "geste": "applaudir", "si": "eclairage=fete"},
+    {"id": "cercle_6", "corps": "berger_kelenga", "position": [-3.2, -2.2], "orientation_deg": -125, "geste": "veiller", "si": "eclairage=fete"},
+    {"id": "tambour_o", "corps": "paysan", "position": [-10.5, 4.7], "orientation_deg": -90, "geste": "tambouriner", "si": "eclairage=fete"},
+    {"id": "tambour_e", "corps": "berger_kelenga", "position": [10.5, 4.7], "orientation_deg": 90, "geste": "tambouriner", "si": "eclairage=fete"},
+    {"id": "couple_o1", "corps": "porteuse", "position": [-7.4, -5.2], "orientation_deg": -60, "geste": "parler", "si": "eclairage=fete"},
+    {"id": "couple_o2", "corps": "paysan", "position": [-6.5, -5.7], "orientation_deg": 120, "geste": "veiller", "si": "eclairage=fete"},
+    {"id": "couple_e1", "corps": "vendeuse", "position": [7.3, 1.6], "orientation_deg": 150, "geste": "parler", "si": "eclairage=fete"},
+    {"id": "couple_e2", "corps": "ancien_kelenga", "position": [7.9, 2.5], "orientation_deg": -30, "geste": "veiller", "si": "eclairage=fete"},
+    {"id": "invite_s1", "corps": "tisserande", "position": [-6.4, 8.6], "orientation_deg": -40, "geste": "danser", "si": "eclairage=fete"},
+    {"id": "invite_s2", "corps": "jeune_kelenga", "position": [6.2, 9.0], "orientation_deg": 40, "geste": "applaudir", "si": "eclairage=fete"}
+  ]
+}

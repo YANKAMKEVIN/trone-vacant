@@ -2,7 +2,7 @@ class_name VillageLife
 extends Node3D
 ## Vie d'un lieu (`data/monde/habitants/<lieu>.json`) : habitants qui travaillent, vont et viennent selon
 ## le moment du jour, regardent passer le héros et le saluent ; enfants qui courent derrière lui ; zébus au
-## pâturage, voiliers dans les tours, sons placés. Décor vivant : aucune collision, rien de sauvegardé.
+## pâturage, voiliers dans les tours, sons placés. `hauteur` d'un habitant : son socle (m, l'estrade). Décor vivant : aucune collision, rien de sauvegardé.
 
 const PATH: String = "res://data/monde/habitants/%s.json"
 ## Au-delà, un habitant n'est ni animé ni dessiné, selon le niveau (m) ; et combien au plus à la fois [D].
@@ -184,7 +184,8 @@ static func _heading(direction: Vector2, fallback: float) -> float:
 
 func _stand(person: Dictionary, yaw: float) -> void:
 	var at: Vector2 = person.at
-	(person.body as Node3D).position = Vector3(at.x, place.layout.ground_y(at.x, at.y), at.y)
+	(person.body as Node3D).position = Vector3(at.x,
+		place.layout.ground_y(at.x, at.y) + float((person.spec as Dictionary).get("hauteur", 0.0)), at.y)
 	(person.body as Node3D).rotation.y = yaw
 
 
