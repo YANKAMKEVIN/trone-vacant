@@ -174,7 +174,8 @@ func _worst_moment(place: Node, chapter: int) -> Dictionary:
 	var conditions: Array[String] = []
 	conditions.assign(weight.keys())
 	conditions.sort_custom(func(a: String, b: String) -> bool: return weight[a] > weight[b])
-	var scenery := _items(place).filter(func(item: Dictionary) -> bool: return item.group != "recit") if region else []
+	# Héros et compagnons suivent l'œil partout : ils ne départagent pas les points de vue.
+	var scenery := _items(place).filter(func(item: Dictionary) -> bool: return not item.group in ["recit", "heros", "compagnons"]) if region else []
 	var spots := {}
 	var best := {"flags": place.state.flags, "depuis": "", "eye": place.player.global_position, "region": region, "poids": -1}
 	for moment in StoryMoments.of(conditions, place.state.flags, chapter, StoryMoments.steps_of(_scenes, chapter)):
