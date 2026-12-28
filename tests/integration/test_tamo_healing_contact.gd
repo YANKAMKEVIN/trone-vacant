@@ -128,6 +128,8 @@ func test_recruitment_hands_the_visible_body_to_exploration_even_in_reserve() ->
   Settings.values.switches["mouvements_reduits"] = reduced
   var place := await _place()
   _settle_recovery(place)
+  place.story.host.set_exploring(false)
+  if place.camera_rig._tween != null and place.camera_rig._tween.is_valid(): place.camera_rig._tween.custom_step(1.0)
   var source := place.story.cast.member("tamo")
   var at := source.global_position
   place.followers.set_physics_process(false)
@@ -139,6 +141,7 @@ func test_recruitment_hands_the_visible_body_to_exploration_even_in_reserve() ->
   var party := place.state.party.to_dict()
   var flags := place.state.flags.duplicate(true)
   place.story._end(false)
+  assert_almost_eq(place.camera_rig.arm.spring_length,float(place.camera_rig.settings.distance),.001,"la coupe rend aussi le vrai bras d’exploration")
   await wait_process_frames(2)
   var bodies := place.followers.followers.filter(func(f: Dictionary) -> bool: return f.id == "tamo")
   assert_eq(bodies.size(),1,"Tamo ne disparaît pas derrière la notification")

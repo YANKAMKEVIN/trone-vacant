@@ -1,0 +1,39 @@
+{
+  "source_continuite": "960c12c4658ecd3457e6a14f4ebb537cc977df05",
+  "fichiers_git_figes": 13002,
+  "ecarts_source": [],
+  "entree": "fin exacte C9 film-ch9-0e356e78",
+  "seconds_jouees": 5278.55000000733,
+  "secondes_reelles": 265.14,
+  "session": "valide",
+  "payload_final_identique_875": true,
+  "enveloppe_et_gamestate": "valides ; aucune différence",
+  "avertissements_parcours": [],
+  "tests_sur_960": {
+    "tests": 398,
+    "assertions": 10883,
+    "scripts": 58,
+    "secondes": 164.302,
+    "warnings_gut": 4,
+    "deprecated": 4,
+    "objectdb_fermeture": 14
+  },
+  "film": {
+    "images": 1150,
+    "cadence_fixe": 24,
+    "audio": false,
+    "path": "/private/tmp/codex-tamo-final-960.mp4"
+  },
+  "revue": "Recrutement et marche vers Bilong revus de 40 à 47 s toutes les secondes ; natifs critiques. Contacts avant 40 s inchangés depuis 875, revue antérieure conservée.",
+  "auto_revue": "La coupe du dialogue rendait encore le bras d’exploration en 0,6 s. Correctif supplémentaire séparé : application synchrone des paramètres, aussi pour mouvements réduits.",
+  "nouveau_correctif_camera": {
+    "tests": 34,
+    "assertions": 197,
+    "scripts": 5,
+    "secondes": 22.609,
+    "rouge_avant": "bras 2,8 m au lieu de 6 m, deux échecs",
+    "banc": "V5, 740 images, premiers retours 561 / 564 relus",
+    "parcours_continu_final": "à produire sur le commit du correctif"
+  },
+  "note": null
+}

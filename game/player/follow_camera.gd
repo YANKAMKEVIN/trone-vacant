@@ -168,12 +168,13 @@ func _goal() -> Vector3:
 ## Plan sur l'épaule pendant un dialogue ([param on]), ou retour au cadrage d'exploration ;
 ## sans couper : bras, inclinaison et hauteur glissent ensemble (`dialogue` de camera.json) ;
 ## au retour, la caméra retrouve l'inclinaison choisie par le joueur ([member pitch]).
-func set_dialogue(on: bool) -> void:
+func set_dialogue(on: bool, instant: bool = false) -> void:
 	if on == in_dialogue or arm == null:
 		return
 	in_dialogue = on
 	var shot: Dictionary = settings.get("dialogue", {}) if on else settings
 	var side := float((settings.get("dialogue", {}) as Dictionary).get("side", 0.0)) if on else 0.0
+	instant = instant or Settings.values.switch("mouvements_reduits")
 	var duration := float((settings.get("dialogue", {}) as Dictionary).get("duration", 0.6))
 	if on and target != null and "facing" in target:
 		var goal_yaw: float = target.get("facing")
@@ -183,9 +184,18 @@ func set_dialogue(on: bool) -> void:
 		yaw = wrapf(yaw + open_turn(float(settings.get("distance", 6.0))), -PI, PI)
 	if _tween != null:
 		_tween.kill()
+	var tilt := deg_to_rad(float(shot.get("pitch_deg", -28.0))) if on else arm_pitch()
+	if instant:
+		arm.spring_length = float(shot.get("distance", 6.0))
+		arm.rotation.x = tilt
+		camera.rotation.x = 0.0 if on else gaze()
+		arm.position.x = side
+		_height = float(shot.get("target_height", 1.0)) * height_scale
+		rotation.y = _nearest(rotation.y, yaw)
+		global_position = _goal()
+		return
 	_tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(arm, "spring_length", float(shot.get("distance", 6.0)), duration)
-	var tilt := deg_to_rad(float(shot.get("pitch_deg", -28.0))) if on else arm_pitch()
 	_tween.tween_property(arm, "rotation:x", tilt, duration)
 	_tween.tween_property(camera, "rotation:x", 0.0 if on else gaze(), duration)
 	_tween.tween_property(arm, "position:x", side, duration)

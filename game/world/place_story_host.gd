@@ -46,7 +46,8 @@ func set_exploring(on: bool) -> void:
 	if place.player != null:
 		place.player.forced_input = Vector2.INF if on else Vector2.ZERO
 	if place.camera_rig != null:
-		place.camera_rig.set_dialogue(not on)
+		var instant := on and place.story != null and place.story.staging != null and place.story.staging.cut_return
+		place.camera_rig.set_dialogue(not on, instant)
 
 
 func travel(step: Dictionary) -> void:
