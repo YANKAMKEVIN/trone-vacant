@@ -2520,3 +2520,10 @@ La traversée QA du siège après le correctif Kouassi a réellement joué le bo
 ### QA — un combat introuvable invalide le parcours
 
 Les outils `reference_audit.py` et `check_session.py` rejettent désormais l’avertissement du récit « introuvable dans ce lieu : la scène reprend. », même avec marqueur BOT RÉUSSI et session terminée. Ce garde-fou répond au faux vert du siège e6d8f0e2 ; il ne rend pas les anciennes traversées valides rétroactivement. **18 tests Python exécutés et réussis** (audits référence / campagne et contrôle de session), sans moteur ni fenêtre.
+
+
+### Siège — corps soutenus, mains tenues et retrait du Prix fort
+
+Étondè et les trois victimes possibles gardent désormais le crâne hors du terrain, y compris pendant le clip de chute. Le plan d’Étondè inclut aussi sa tête debout. Au Prix fort seulement, Kamé et Sika se rapprochent des vraies paumes ; leurs mains restent liées pendant l’appel puis sont reposées avant le relevé et le départ vers le palais. Rejet du premier essai trop voûté : dos redressés, têtes relevées et contrechamp choisi au natif pour montrer les contacts au-dessus du vrai panneau. Aucun nouvel événement de récit ni changement des indices de reprise ; variante pure de présentation, blessures / autres fins conservent leur relevé existant. Banc construit V4 relu pour le cadre, pas une preuve de campagne. Validation continue et reprise après sauvegarde encore en cours ; teinte orange du véritable soir et témoins insuffisants restent à reprendre. Aucun 18/20.
+
+Validation ciblée de ce lot : **16 tests / 231 assertions, 3 scripts**, réussis en 8,472 s ; reprise d’une main tenue sans rejouer la chute, réduction des mouvements et passage rapide, gains / contrôle vérifiés. Deux assertions du premier test de sortie étaient prématurées : il vérifiait avant la libération différée du tableau ; conducteur corrigé pour attendre celle-ci. Première passe étendue : **311/312 tests**, erreur moteur de texture en 2D ; le même test passe isolément (**2 tests / 10 assertions**), origine intermittente encore à qualifier. Aucun vert global revendiqué.

@@ -7,6 +7,11 @@ const SECTIONS := ["acteurs", "pieds_au_sol", "vitesses_marche", "allures"]
 
 
 static func resolve(spec: Dictionary, flags: Dictionary) -> void:
+	# Variante de jeu seulement : les choix et drapeaux narratifs ne sont jamais modifiés.
+	for variant: Dictionary in spec.get("variantes", []):
+		if StoryScene.holds(str(variant.get("si", "")), flags):
+			spec.merge(variant.get("jeu", {}), true)
+			break
 	for section: String in SECTIONS:
 		if not spec.get(section) is Dictionary: continue
 		var table: Dictionary = spec[section]

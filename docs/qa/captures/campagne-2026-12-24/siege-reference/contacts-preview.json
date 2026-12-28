@@ -1,0 +1,18 @@
+{
+  "base": "189400ea",
+  "modifications": "data/recit/interpretation_3d.json et performance_dynamic_cast.gd, avant commit physique",
+  "nature": "banc construit : prise jonction_fleches puis vrai panneau via StoryDirector, pas un parcours continu",
+  "cadence": 24,
+  "audio": "Dummy",
+  "fenetre": "minimisée dès création",
+  "revue": [
+    "contrechamp plus lisible que V3 ; contacts et corps au-dessus du panneau",
+    "dos et têtes relevés après rejet V2 trop voûtée",
+    "lumière du banc : moment par défaut ; ne valide pas la teinte orange du véritable parcours au soir"
+  ],
+  "limites": [
+    "témoins peu réactifs",
+    "gestes fins et coiffures stylisés",
+    "parcours continu final restant à produire"
+  ]
+}

@@ -50434,7 +50434,8 @@
             ],
             "yaw": 45.0,
             "clip": "chute",
-            "clip_vitesse": 0.8
+            "clip_vitesse": 0.8,
+            "pose": "couche_sol"
           },
           {
             "temps": 3.6,
@@ -50445,7 +50446,8 @@
             "yaw": 45.0,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol"
           }
         ]
       },
@@ -50468,14 +50470,14 @@
         {
           "duree": 3.6,
           "de": [
-            93.5,
-            1.3,
-            -11.5
+            93,
+            1.6,
+            -12.8
           ],
           "regard": [
-            95.0,
-            0.5,
-            -10.0
+            95.2,
+            0.75,
+            -9.6
           ],
           "champ": 44
         }
@@ -50609,6 +50611,13 @@
           "RightForeArm": [
             -50,
             0,
+            0
+          ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
             0
           ]
         }
@@ -50785,7 +50794,8 @@
             ],
             "yaw": -0.0,
             "clip": "chute",
-            "clip_vitesse": 0.8
+            "clip_vitesse": 0.8,
+            "pose": "couche_sol"
           },
           {
             "temps": 4.2,
@@ -50796,7 +50806,8 @@
             "yaw": -0.0,
             "clip": "chute",
             "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_fin": true,
+            "pose": "couche_sol"
           }
         ]
       },
@@ -50842,14 +50853,14 @@
         },
         "kame": {
           "point": [
-            -0.6,
-            -0.3,
-            -66.5
+            -0.8,
+            0.65,
+            -66.35
           ],
           "de": [
-            -3.6,
-            1.6,
-            -70.2
+            -2.8,
+            1.4,
+            -69.2
           ],
           "champ": 40
         },
@@ -51041,8 +51052,458 @@
             0,
             0
           ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ]
         }
-      }
+      },
+      "variantes": [
+        {
+          "si": "fin.issue=prix_fort",
+          "jeu": {
+            "poses": {
+              "bras": {
+                "Spine": [
+                  -6,
+                  0,
+                  0
+                ],
+                "LeftArm": [
+                  -8,
+                  0,
+                  -62
+                ],
+                "RightArm": [
+                  -8,
+                  0,
+                  62
+                ],
+                "LeftForeArm": [
+                  -8,
+                  0,
+                  0
+                ],
+                "RightForeArm": [
+                  -8,
+                  0,
+                  0
+                ],
+                "Head": [
+                  -6,
+                  0,
+                  0
+                ]
+              },
+              "impact": {
+                "Spine": [
+                  -22,
+                  0,
+                  0
+                ],
+                "Spine2": [
+                  -10,
+                  0,
+                  0
+                ],
+                "Head": [
+                  -18,
+                  0,
+                  0
+                ],
+                "LeftArm": [
+                  -30,
+                  0,
+                  -40
+                ],
+                "RightArm": [
+                  -30,
+                  0,
+                  40
+                ],
+                "LeftForeArm": [
+                  -50,
+                  0,
+                  0
+                ],
+                "RightForeArm": [
+                  -50,
+                  0,
+                  0
+                ]
+              },
+              "aupres": {
+                "Spine": [
+                  60,
+                  0,
+                  0
+                ],
+                "Spine2": [
+                  0,
+                  0,
+                  0
+                ],
+                "Head": [
+                  -18,
+                  0,
+                  0
+                ],
+                "LeftUpLeg": [
+                  -88,
+                  0,
+                  0
+                ],
+                "LeftLeg": [
+                  92,
+                  0,
+                  0
+                ],
+                "RightUpLeg": [
+                  4,
+                  0,
+                  0
+                ],
+                "RightLeg": [
+                  75,
+                  0,
+                  0
+                ],
+                "RightFoot": [
+                  0,
+                  0,
+                  0
+                ],
+                "LeftArm": [
+                  -44,
+                  0,
+                  -8
+                ],
+                "LeftForeArm": [
+                  -40,
+                  0,
+                  0
+                ],
+                "RightArm": [
+                  -50,
+                  0,
+                  8
+                ],
+                "RightForeArm": [
+                  -30,
+                  0,
+                  0
+                ],
+                "Spine1": [
+                  15,
+                  0,
+                  0
+                ]
+              },
+              "couche_sol": {
+                "_sol": [
+                  1,
+                  0.12,
+                  0
+                ],
+                "LeftForeArm": [
+                  100,
+                  0,
+                  0
+                ],
+                "RightForeArm": [
+                  100,
+                  0,
+                  0
+                ]
+              }
+            },
+            "heros": {
+              "kame": [
+                {
+                  "temps": 0,
+                  "position": [
+                    0.0,
+                    -65.0
+                  ],
+                  "yaw": 20.2,
+                  "pose": "",
+                  "souffle": 0.2
+                },
+                {
+                  "temps": 1.0,
+                  "position": [
+                    0.0,
+                    -65.0
+                  ],
+                  "yaw": 20.2,
+                  "pose": "",
+                  "souffle": 0.2
+                },
+                {
+                  "temps": 2.4,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "",
+                  "souffle": 0.2
+                },
+                {
+                  "temps": 3.2,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "aupres",
+                  "souffle": 0.2,
+                  "contact": 0,
+                  "humeur": "tristesse",
+                  "expression": 0.9
+                },
+                {
+                  "temps": 3.8,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "aupres",
+                  "souffle": 0.2,
+                  "contact": 1,
+                  "humeur": "tristesse",
+                  "expression": 0.9
+                },
+                {
+                  "temps": 4.2,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "aupres",
+                  "souffle": 0.2,
+                  "contact": 1,
+                  "humeur": "tristesse",
+                  "expression": 0.9
+                }
+              ]
+            },
+            "acteurs": {
+              "sika": [
+                {
+                  "temps": 0,
+                  "position": [
+                    -1.6,
+                    -66.0
+                  ],
+                  "yaw": -45.0,
+                  "pose": "",
+                  "souffle": 0.2,
+                  "contact": 0
+                },
+                {
+                  "temps": 1.2,
+                  "position": [
+                    -1.6,
+                    -66.0
+                  ],
+                  "yaw": -45.0,
+                  "pose": "",
+                  "souffle": 0.2,
+                  "contact": 0
+                },
+                {
+                  "temps": 2.6,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "",
+                  "souffle": 0.2,
+                  "contact": 0
+                },
+                {
+                  "temps": 3.4,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "aupres",
+                  "souffle": 0.2,
+                  "contact": 0,
+                  "humeur": "tristesse",
+                  "expression": 0.9
+                },
+                {
+                  "temps": 4.2,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "aupres",
+                  "souffle": 0.2,
+                  "contact": 1,
+                  "humeur": "tristesse",
+                  "expression": 0.9
+                }
+              ],
+              "@fin.etre_cher|fin.etre_cher_blesse": [
+                {
+                  "temps": 0,
+                  "position": [
+                    -0.7,
+                    -66.9
+                  ],
+                  "yaw": -0.0,
+                  "pose": "bras",
+                  "souffle": 0.2
+                },
+                {
+                  "temps": 0.25,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": -0.0,
+                  "pose": "impact",
+                  "souffle": 0.2
+                },
+                {
+                  "temps": 0.7,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": -0.0,
+                  "pose": "impact",
+                  "souffle": 0.2
+                },
+                {
+                  "temps": 0.75,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": -0.0,
+                  "clip": "chute",
+                  "clip_vitesse": 0.8,
+                  "pose": "couche_sol"
+                },
+                {
+                  "temps": 4.2,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": -0.0,
+                  "clip": "chute",
+                  "clip_vitesse": 30.0,
+                  "clip_fin": true,
+                  "pose": "couche_sol"
+                }
+              ]
+            },
+            "contacts": {
+              "sika": {
+                "Right": {
+                  "acteur": "@fin.etre_cher|fin.etre_cher_blesse",
+                  "os": "LeftHand",
+                  "paume": true,
+                  "coude_serre": true
+                }
+              }
+            },
+            "contacts_heros": {
+              "kame": {
+                "Right": {
+                  "acteur": "@fin.etre_cher|fin.etre_cher_blesse",
+                  "os": "RightHand",
+                  "paume": true,
+                  "coude_serre": true
+                }
+              }
+            },
+            "repos_fixe": {
+              "sika": 0
+            },
+            "inserts": {
+              "interpose": {
+                "point": [
+                  -0.9,
+                  1.25,
+                  -66.6
+                ],
+                "de": [
+                  -2.9,
+                  1.45,
+                  -69.3
+                ],
+                "champ": 38
+              },
+              "chute": {
+                "point": [
+                  -0.7,
+                  0.45,
+                  -66.2
+                ],
+                "de": [
+                  -2.7,
+                  1.2,
+                  -68.6
+                ],
+                "champ": 40
+              },
+              "kame": {
+                "point": [
+                  -0.9,
+                  0.45,
+                  -66.35
+                ],
+                "de": [
+                  2.5,
+                  2,
+                  -68.5
+                ],
+                "champ": 46
+              },
+              "releve": {
+                "point": [
+                  -0.8,
+                  -0.2,
+                  -66.4
+                ],
+                "de": [
+                  -3.3,
+                  1.5,
+                  -69.8
+                ],
+                "champ": 40
+              },
+              "debout": {
+                "point": [
+                  0.0,
+                  1.35,
+                  -65.0
+                ],
+                "de": [
+                  0.5,
+                  1.4,
+                  -67.6
+                ],
+                "champ": 34
+              }
+            }
+          }
+        }
+      ]
     },
     "jonction_releve": {
       "actif": false,
@@ -52193,7 +52654,492 @@
           "champ": 36
         }
       ],
-      "poses": {}
+      "poses": {},
+      "variantes": [
+        {
+          "si": "fin.issue=prix_fort & fin.etre_cher",
+          "jeu": {
+            "duree": 4.8,
+            "debut_heros_courant": true,
+            "debut_acteurs_courant": true,
+            "poses": {
+              "bras": {
+                "Spine": [
+                  -6,
+                  0,
+                  0
+                ],
+                "LeftArm": [
+                  -8,
+                  0,
+                  -62
+                ],
+                "RightArm": [
+                  -8,
+                  0,
+                  62
+                ],
+                "LeftForeArm": [
+                  -8,
+                  0,
+                  0
+                ],
+                "RightForeArm": [
+                  -8,
+                  0,
+                  0
+                ],
+                "Head": [
+                  -6,
+                  0,
+                  0
+                ]
+              },
+              "impact": {
+                "Spine": [
+                  -22,
+                  0,
+                  0
+                ],
+                "Spine2": [
+                  -10,
+                  0,
+                  0
+                ],
+                "Head": [
+                  -18,
+                  0,
+                  0
+                ],
+                "LeftArm": [
+                  -30,
+                  0,
+                  -40
+                ],
+                "RightArm": [
+                  -30,
+                  0,
+                  40
+                ],
+                "LeftForeArm": [
+                  -50,
+                  0,
+                  0
+                ],
+                "RightForeArm": [
+                  -50,
+                  0,
+                  0
+                ]
+              },
+              "aupres": {
+                "Spine": [
+                  60,
+                  0,
+                  0
+                ],
+                "Spine2": [
+                  0,
+                  0,
+                  0
+                ],
+                "Head": [
+                  -18,
+                  0,
+                  0
+                ],
+                "LeftUpLeg": [
+                  -88,
+                  0,
+                  0
+                ],
+                "LeftLeg": [
+                  92,
+                  0,
+                  0
+                ],
+                "RightUpLeg": [
+                  4,
+                  0,
+                  0
+                ],
+                "RightLeg": [
+                  75,
+                  0,
+                  0
+                ],
+                "RightFoot": [
+                  0,
+                  0,
+                  0
+                ],
+                "LeftArm": [
+                  -44,
+                  0,
+                  -8
+                ],
+                "LeftForeArm": [
+                  -40,
+                  0,
+                  0
+                ],
+                "RightArm": [
+                  -50,
+                  0,
+                  8
+                ],
+                "RightForeArm": [
+                  -30,
+                  0,
+                  0
+                ],
+                "Spine1": [
+                  15,
+                  0,
+                  0
+                ]
+              },
+              "couche_sol": {
+                "_sol": [
+                  1,
+                  0.12,
+                  0
+                ],
+                "LeftForeArm": [
+                  100,
+                  0,
+                  0
+                ],
+                "RightForeArm": [
+                  100,
+                  0,
+                  0
+                ]
+              },
+              "depose": {
+                "_sol": [
+                  1,
+                  0.12,
+                  0
+                ]
+              }
+            },
+            "heros": {
+              "kame": [
+                {
+                  "temps": 0,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "aupres",
+                  "contact": 1,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 0.85,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "aupres",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 1.2,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "aupres",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 2.7,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": 63.4,
+                  "pose": "",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 3.1,
+                  "position": [
+                    -0.35,
+                    -65.95
+                  ],
+                  "yaw": -18.4,
+                  "pose": "",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 4.8,
+                  "position": [
+                    0,
+                    -67
+                  ],
+                  "yaw": -18.4,
+                  "pose": "",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                }
+              ]
+            },
+            "acteurs": {
+              "sika": [
+                {
+                  "temps": 0,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "aupres",
+                  "contact": 1,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 0.85,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "aupres",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 1.2,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "aupres",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 2.7,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": -71.6,
+                  "pose": "",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 3.1,
+                  "position": [
+                    -1.6,
+                    -66.45
+                  ],
+                  "yaw": 0,
+                  "pose": "",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                },
+                {
+                  "temps": 4.8,
+                  "position": [
+                    -1.6,
+                    -67
+                  ],
+                  "yaw": 0,
+                  "pose": "",
+                  "contact": 0,
+                  "souffle": 0.08,
+                  "humeur": "tristesse"
+                }
+              ],
+              "@fin.etre_cher": [
+                {
+                  "temps": 0,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": 0,
+                  "pose": "couche_sol",
+                  "clip": "chute",
+                  "clip_fin": true,
+                  "souffle": 0
+                },
+                {
+                  "temps": 0.85,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": 0,
+                  "pose": "depose",
+                  "clip": "chute",
+                  "clip_fin": true,
+                  "souffle": 0
+                },
+                {
+                  "temps": 4.8,
+                  "position": [
+                    -0.7,
+                    -66.65
+                  ],
+                  "yaw": 0,
+                  "pose": "depose",
+                  "clip": "chute",
+                  "clip_fin": true,
+                  "souffle": 0
+                }
+              ]
+            },
+            "contacts": {
+              "sika": {
+                "Right": {
+                  "acteur": "@fin.etre_cher",
+                  "os": "LeftHand",
+                  "paume": true,
+                  "coude_serre": true
+                }
+              }
+            },
+            "contacts_heros": {
+              "kame": {
+                "Right": {
+                  "acteur": "@fin.etre_cher",
+                  "os": "RightHand",
+                  "paume": true,
+                  "coude_serre": true
+                }
+              }
+            },
+            "repos_fixe": {
+              "sika": 0
+            },
+            "pieds_au_sol": {
+              "sika": true
+            },
+            "inserts": {
+              "chute": {
+                "point": [
+                  -0.7,
+                  0.5,
+                  -66.9
+                ],
+                "de": [
+                  -2.6,
+                  1.5,
+                  -69.6
+                ],
+                "champ": 38
+              },
+              "sika": {
+                "point": [
+                  -1.6,
+                  1.2,
+                  -66.0
+                ],
+                "de": [
+                  -1.0,
+                  1.2,
+                  -68.4
+                ],
+                "champ": 34
+              },
+              "kame": {
+                "point": [
+                  0,
+                  1.35,
+                  -67
+                ],
+                "de": [
+                  0.5,
+                  1.5,
+                  -69.6
+                ],
+                "champ": 34
+              },
+              "debout": {
+                "point": [
+                  0,
+                  1.35,
+                  -67
+                ],
+                "de": [
+                  0.5,
+                  1.5,
+                  -69.6
+                ],
+                "champ": 34
+              },
+              "releve": {
+                "point": [
+                  -0.7,
+                  1.2,
+                  -66.4
+                ],
+                "de": [
+                  -2.6,
+                  1.4,
+                  -69.6
+                ],
+                "champ": 44
+              }
+            },
+            "plans": [
+              {
+                "duree": 1.2,
+                "de": [
+                  2.5,
+                  2,
+                  -68.5
+                ],
+                "regard": [
+                  -0.9,
+                  0.45,
+                  -66.35
+                ],
+                "champ": 46
+              },
+              {
+                "duree": 3.6,
+                "de": [
+                  -3.4,
+                  2.1,
+                  -70.2
+                ],
+                "regard": [
+                  -0.6,
+                  0.9,
+                  -66.5
+                ],
+                "champ": 48
+              }
+            ]
+          }
+        }
+      ]
     },
     "antichambre_entree": {
       "actif": false,
