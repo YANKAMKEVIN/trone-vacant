@@ -56,6 +56,9 @@ func has_save() -> bool:
 ## Écrit [param payload] de façon atomique. En cas d'échec, la partie précédente est intacte.
 func write(payload: Dictionary) -> Error:
 	var text := SaveEnvelope.wrap(payload, migrations.current())
+	var verified := SaveEnvelope.unwrap(text)
+	if not verified.ok:
+		return _fail(ERR_INVALID_DATA, "enveloppe invalide avant écriture : " + str(verified.error))
 	var free := fs.space_left(path)
 	if free >= 0 and free < text.to_utf8_buffer().size() + STORAGE_MARGIN:
 		return _fail(STORAGE_FULL, "stockage plein")

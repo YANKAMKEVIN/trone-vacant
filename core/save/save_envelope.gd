@@ -43,10 +43,21 @@ static func wrap(payload: Dictionary, version: int) -> String:
 	var root := {
 		"format": FORMAT,
 		"version": version,
-		"checksum": fnv1a(canonical(normalized)),
+		"checksum": "00000000",
 		"payload": normalized,
 	}
-	return JSON.stringify(root, "\t", false, true)
+	# Godot peut modifier un ultime bit flottant en relisant son propre JSON.
+	# Sceller les valeurs effectivement relues, puis remplacer seulement le champ racine :
+	# ne plus réencoder le corps, ne pas arrondir les coordonnées ni affaiblir la validation.
+	var text := JSON.stringify(root, "\t", false, true)
+	var stored: Dictionary = JSON.parse_string(text)
+	var checksum := fnv1a(canonical(stored.payload))
+	var marker := '"checksum": "00000000"'
+	var at := text.find(marker)
+	if at < 0:
+		push_error("Champ de contrôle absent de l’enveloppe sérialisée")
+		return ""
+	return text.left(at) + marker.replace("00000000", checksum) + text.substr(at + marker.length())
 
 
 ## Ouvre une enveloppe. Rend { ok, error, version, payload } ; [code]error[/code] est un

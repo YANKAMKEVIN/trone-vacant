@@ -156,3 +156,11 @@ func test_real_disk_round_trip() -> void:
 	assert_eq(disk.write({"n": 4}), OK)
 	assert_eq(disk.read().n, 4.0)
 	disk.erase()
+
+class InvalidWriterVersion extends SaveMigrations:
+	func current() -> int:return 0
+
+func test_an_invalid_serialized_envelope_is_not_promoted_to_a_save() -> void:
+	var invalid := SaveSystem.new(PATH,fs,InvalidWriterVersion.new())
+	assert_ne(invalid.write({"position":[0,15,-67]}),OK)
+	assert_false(fs.exists(PATH),"aucun fichier illisible présenté comme une sauvegarde")

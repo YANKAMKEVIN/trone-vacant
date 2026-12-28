@@ -39,3 +39,17 @@ func test_bad_files_are_rejected_with_reason() -> void:
 	assert_eq(SaveEnvelope.unwrap('{"format":"trone-vacant","version":0}').error, "version invalide")
 	assert_eq(SaveEnvelope.unwrap('{"format":"trone-vacant","version":1.5}').error, "version invalide")
 	assert_eq(SaveEnvelope.unwrap('{"format":"trone-vacant","version":1}').error, "contenu absent")
+
+func test_a_real_near_zero_world_coordinate_survives_write_and_read() -> void:
+	var point := Vector3(5.0526703135078635e-17, 15, -65.93421173095703)
+	var opened := SaveEnvelope.unwrap(SaveEnvelope.wrap({"position":[point.x,point.y,point.z],"xp":97750},8))
+	assert_true(opened.ok, "coordonnée issue du parcours QA : " + str(opened.error))
+	if not opened.ok:return
+	assert_eq(GameState.from_dict(opened.payload).position,point,"aucun arrondi manuel de la position")
+	assert_eq(int(opened.payload.xp),97750)
+
+func test_sealing_the_root_does_not_change_a_nested_checksum_or_text() -> void:
+	var payload := {"checksum":"00000000","text":'"checksum": "00000000"',"nested":{"checksum":"00000000"}}
+	var opened := SaveEnvelope.unwrap(SaveEnvelope.wrap(payload,8))
+	assert_true(opened.ok)
+	assert_eq(opened.payload,payload)
