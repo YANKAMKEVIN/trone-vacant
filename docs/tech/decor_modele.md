@@ -105,3 +105,11 @@ grotte près de la cascade et des guirlandes de lianes.
 
 L'École des Monts (`ecole.py`) : grande salle sur sa terrasse, posée au-delà du bord nord du lieu
 (hors praticable), rosace pavée et groupes de pics au loin.
+
+## Palais d'Ekondo (`genre: palais`, `game/world/palace_work.gd`)
+
+Plan `data/decor/<fichier>.json`, appelé par le champ `architecture` du lieu : `poutres` (solives et sablières), `lampes`
+(posées sur les chevets), `galeries` (deux étages, ou `auvent` : toit seul sur consoles) et `corniche`. Un appel de dessin par
+matière et par ouvrage ; seuls les poteaux ont une collision. `lueurs` du lieu ou d'un éclairage (0 à 1) règle les lanternes et
+les fenêtres. Chambre des enfants : `chambre_aube.json`. Déplacer une lampe ou une torche des appartements demande
+de recuire `base` et `nuit` (`tools/cuire_lumiere.sh appartements_aube [nuit]`, environ 3 min chacune).

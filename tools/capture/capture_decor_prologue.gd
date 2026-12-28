@@ -1,9 +1,9 @@
 extends SceneTree
-## Décor de la fuite du prologue (jardins puis forêt du fleuve), pour relecture : le cadrage des
+## Décor du prologue (jardins, forêt du fleuve, appartements, portes, grande cour), pour relecture : le cadrage des
 ## images cibles, la caméra de jeu telle que le joueur la reçoit, et le même endroit les yeux levés.
 ## Affiche aussi le coût estimé ([SceneStats]). Interface masquée ; prologue terminé, donc sans
 ## personnages de scène. Résultat : build/captures/decor_<nom>.png.
-## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_decor_prologue.gd [-- nom…]
+## Usage : godot --path . --rendering-driver opengl3 -s tools/capture/capture_decor_prologue.gd [-- nom… niveau=bas]
 
 const SHOTS: Array[Dictionary] = [
 	{"nom": "jardins_cible", "lieu": "jardins_fleuve", "kame": [0.0, 10.0], "vue": [0.0, 6.0, 11.8, 0.0, 0.5, -6.0]},
@@ -15,6 +15,22 @@ const SHOTS: Array[Dictionary] = [
 	{"nom": "foret_regard", "lieu": "foret_fleuve", "kame": [-3.4, 4.6], "regard_deg": -8.0},
 	{"nom": "foret_fleuve", "lieu": "foret_fleuve", "kame": [-3.6, -13.5], "regard_deg": -8.0},
 	{"nom": "foret_retour", "lieu": "foret_fleuve", "kame": [-4.0, -10.0], "regard_deg": -10.0, "cap_deg": 160.0},
+	{"nom": "appart_nuit_cible", "lieu": "appartements_aube", "kame": [0.0, 1.5], "vue": [0.0, 2.6, 6.6, 0.0, 0.9, -4.0]},
+	{"nom": "appart_nuit_joueur", "lieu": "appartements_aube", "kame": [0.0, 2.2]},
+	{"nom": "appart_nuit_fenetre", "lieu": "appartements_aube", "kame": [0.0, 1.5], "vue": [-4.2, 1.9, 3.6, 3.2, 1.0, -0.6]},
+	{"nom": "appart_nuit_nale", "lieu": "appartements_aube", "kame": [0.4, -1.6], "vue": [1.6, 1.7, 0.6, 0.0, 0.9, -5.0]},
+	{"nom": "appart_fete_cible", "lieu": "appartements_aube", "eclairage": "fete", "kame": [0.0, 1.5], "vue": [0.0, 2.6, 6.6, 0.0, 0.9, -4.0]},
+	{"nom": "appart_fete_joueur", "lieu": "appartements_aube", "eclairage": "fete", "kame": [0.0, 2.2]},
+	{"nom": "portes_cible", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 2.0], "vue": [0.0, 1.9, 7.8, 0.0, 4.4, -8.0]},
+	{"nom": "portes_joueur", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 1.0]},
+	{"nom": "portes_regard", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 0.0], "regard_deg": 12.0},
+	{"nom": "portes_chute", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 5.0], "vue": [3.6, 3.0, -0.5, 0.0, 6.2, -8.0]},
+	{"nom": "cour_fete_cible", "lieu": "grande_cour", "eclairage": "fete", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
+	{"nom": "cour_fete_joueur", "lieu": "grande_cour", "eclairage": "fete", "kame": [0.0, 6.0]},
+	{"nom": "cour_fete_regard", "lieu": "grande_cour", "eclairage": "fete", "kame": [2.0, 4.0], "regard_deg": -4.0, "cap_deg": 45.0},
+	{"nom": "cour_nuit_cible", "lieu": "grande_cour", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
+	{"nom": "cour_siege_cible", "lieu": "grande_cour", "eclairage": "siege", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
+	{"nom": "cour_aube_cible", "lieu": "grande_cour", "eclairage": "aube", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
 ]
 
 
@@ -24,7 +40,12 @@ func _init() -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://build/captures")
-	var only := OS.get_cmdline_user_args()
+	var only: Array = Array(OS.get_cmdline_user_args())
+	var tier := "haut"
+	for word: String in only.duplicate():
+		if word.begins_with("niveau="):
+			tier = word.trim_prefix("niveau=")
+			only.erase(word)
 	for shot in SHOTS:
 		if not only.is_empty() and not only.has(shot.nom):
 			continue
@@ -32,13 +53,13 @@ func _run() -> void:
 		var state := GameState.new()
 		state.place = shot.lieu
 		state.position = Vector3(shot.kame[0], 0.0, shot.kame[1])
-		state.flags = {"eclairage": "nuit", "prologue.fini": true}
+		state.flags = {"eclairage": shot.get("eclairage", "nuit"), "prologue.fini": true}
 		var graphics := root.get_node("Graphics")
-		graphics.apply("haut")
+		graphics.apply(tier)
 		var place: Node = load("res://game/world/place.gd").create(state)
 		root.add_child(place)
 		graphics.apply_to_scene(place)
-		print(shot.nom, " haut : ", load("res://game/debug/scene_stats.gd").collect(place))
+		print(shot.nom, " ", tier, " : ", load("res://game/debug/scene_stats.gd").collect(place))
 		for i in 40:
 			await physics_frame
 		for layer in place.find_children("*", "CanvasLayer", true, false):
