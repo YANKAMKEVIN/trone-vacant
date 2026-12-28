@@ -1,0 +1,44 @@
+{
+  "base": "b81cfd2c",
+  "prise": "antichambre_range",
+  "insert": "essomba_dos",
+  "capture": {
+    "type": "banc construit, scène canonique complète",
+    "images": 1673,
+    "fps_fixe": 24,
+    "duree": 69.70833333333333,
+    "audio": false,
+    "fenetre_minimisee": true,
+    "revue_secondes": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "video": "/private/tmp/codex-ngono-door-v4.mp4",
+    "textures_gpu_fermeture": 7
+  },
+  "regressions": {
+    "scripts": 13,
+    "tests": 96,
+    "assertions": 1644,
+    "secondes": 32.025,
+    "gut_warnings": 4
+  },
+  "limites": [
+    "Porte statique existante ; aucune ouverture physique animée.",
+    "Continuité sur commit livré encore à exécuter.",
+    "Faible cadence fixe ne démontre pas la fluidité humaine.",
+    "Châle rigide Ngono et doigts Akissi restent ouverts."
+  ],
+  "fichiers_runtime": {
+    "data/lieux/antichambre_trone.json": "ab0132d56a328ba504ff6e23988aa9c17a1411ad42e2666a5e0d048620a58460",
+    "data/recit/interpretation_3d.json": "367ff6b3909e031504f2349c7df323af40ce1a4f211df8f3bd22a885bc7a267d"
+  }
+}

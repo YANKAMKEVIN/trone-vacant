@@ -2679,3 +2679,12 @@ La bulle garde son ancre près du vrai bouton du menu, mais descend sous les ban
 Régression sur vrais lieux, vrai bouton du menu et vrais widgets, français / anglais, cinq dimensions logiques : **11 assertions rouges avant**, puis **69 tests / 673 assertions dans huit scripts, 19,341 s**, tous réussis. L’aide demeure visible, sa phrase entière reste dans l’écran et seul le vrai écran des Serments l’acquiert. Bancs natifs construits depuis sauvegarde QA C9, retour du soin réel, menu réel : **649 images / 27,042 s chacun**. Sur **107 images** avec aide et bannière présentes : **102 intersections avant / 0 après**. Natifs 600 avant/après et film corrigé 22/24/26 s relus ; sorties sans erreur / avertissement détecté. Fenêtres minimisées dès création, Dummy, MP4 sans audio. Ce banc ne remplace pas une nouvelle traversée de campagne et aucune validation téléphone revendiquée. Preuves `reference-coach-notifications/`.
 
 Contrôles après ce lot : **2 127 données valides**, **1 821 fichiers de code ≤400 lignes**, **5 035 textes anglais complets**. Finesse des personnages / doigts toujours ouverte ; aucun 18/20 automatique.
+
+
+### Antichambre — une destination visible pour Essomba
+
+La dernière réplique montrait le roi devant un mur nu alors qu’il annonçait la salle du trône. Réemploi de la porte du palais déjà présente dans les assets, sans nouvelle collision, et cadrage dédié élargi : linteau complet, tête hors du vrai panneau et Akissi hors du bord du champ. Déclencheur OUVRIR, choix, texte, récompenses et équipe inchangés. Porte statique : aucune ouverture physique animée revendiquée.
+
+Deux nouveaux tests sur les viewports paysage 1920×1080 / 2340×1080 et l’accès au déclencheur. Le premier conducteur utilisait par erreur le viewport carré de GUT, puis un conflit de nom empêchait de charger le script : ces exécutions ne valent pas validation. Après correction du banc : **13 scripts / 96 tests / 1 644 assertions, 32,025 s**, tous réussis ; quatre avertissements GUT suivis. Données / taille / traductions : **2 127 / 1 822 / 5 035**, contrôles réussis.
+
+Banc natif canonique complet : **1 673 images / 69,708 s**, fenêtre minimisée, Dummy, MP4 sans audio. Dernières répliques et retour au contrôle revus entre 60 et 69 s ; sept textures GPU à la fermeture. Preuves `reference-antichambre-porte/`. Continuité sur commit livré à réaliser ; châle de Ngono, doigts d’Akissi et véritable franchissement de porte restent ouverts. Aucun 18/20.

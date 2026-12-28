@@ -81,6 +81,18 @@
   ],
   "props": [
     {
+      "id": "porte_trone",
+      "model": "res://assets/decor/prologue/porte_palais.glb",
+      "position": [
+        0.0,
+        0.0,
+        -7.75
+      ],
+      "yaw_deg": 0,
+      "height": 3.6,
+      "collider": "none"
+    },
+    {
       "id": "coffre",
       "model": "res://assets/decor/prologue/coffre.glb",
       "position": [
