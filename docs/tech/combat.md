@@ -152,6 +152,14 @@ D'après l'étude « Le Trône vacant face à Expedition 33 » (https://claude.a
   `test_battle_defense_window` (saut, bouton SAUTER, cercle caché pendant la feinte).
   Capture : `tools/capture/capture_partition.gd` → `build/captures/partition/`.
 
+## Main fermée sur l'arme (27 décembre) [D]
+
+`data/personnages/mains.json` : `modele` (os et poids des doigts refaits dans le GLB par
+`tools/assets/main_prise.py`, pour un squelette Mixamo à une seule chaîne de doigts) et `prise` (flexion des
+phalanges et place du manche). [BattleEquipment] pose [WeaponGrip] après l'animation dès qu'une arme est tenue, et
+le retire avec elle. Essomba seul pour l'instant ; un corps absent ne change pas. La poignée du sabre passe de
+4,6 à 3,2 cm de diamètre pour tous ses porteurs. Garde : `test_weapon_grip.gd`.
+
 ## Lancer et vérifier
 
 ```bash

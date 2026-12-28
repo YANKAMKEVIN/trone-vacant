@@ -14,6 +14,9 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import peau_nue  # noqa: E402
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 DATA = os.path.join(ROOT, "data/personnages/tenues.json")
 GROUPS = 6
@@ -105,6 +108,7 @@ def dress(spec):
     keep = np.clip((body - .15) / .4, 0, 1)[..., None]
     if spec.get("tete") == "garder":
         keep = np.maximum(keep, head(spec["corps"], rgb.shape)[..., None])
+    keep = np.maximum(keep, peau_nue.nue(spec["corps"], rgb)[..., None])  # bras, cou, pieds oubliés par le masque
     out = out * (1 - keep) + rgb * keep
     return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("u1"))
 

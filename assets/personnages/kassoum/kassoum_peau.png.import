@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl6k1b4h3p4gx"
-path.s3tc="res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.s3tc.ctex"
-path.etc2="res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.etc2.ctex"
+uid="uid://vng3m2i18xi4"
+path.s3tc="res://.godot/imported/kassoum_peau.png-85a26d8b9e195989f4ed5c6fd5f1a47a.s3tc.ctex"
+path.etc2="res://.godot/imported/kassoum_peau.png-85a26d8b9e195989f4ed5c6fd5f1a47a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personnages/variantes/kassoum.jpg"
-dest_files=["res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.s3tc.ctex", "res://.godot/imported/kassoum.jpg-d15000a4702bda832cd3accdcc6b5e40.etc2.ctex"]
+source_file="res://assets/personnages/kassoum/kassoum_peau.png"
+dest_files=["res://.godot/imported/kassoum_peau.png-85a26d8b9e195989f4ed5c6fd5f1a47a.s3tc.ctex", "res://.godot/imported/kassoum_peau.png-85a26d8b9e195989f4ed5c6fd5f1a47a.etc2.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

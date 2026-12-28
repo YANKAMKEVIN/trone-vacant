@@ -157,6 +157,13 @@ repeinture de trois vues de la tête, comme les visages du lot A14). Relancer :
 `python3 tools/assets/greffe_tete.py tchakounte --sources DOSSIER` avec les deux GLB de `250c4731`.
 Contrôle : `tools/assets/test_greffe_tete.py`.
 
+**Kassoum** (`tools/assets/greffe_kassoum.py`, réglages [D] `data/personnages/greffe_kassoum.json`) : habillé
+sur le corps de frère Tamo, il en gardait la tête, quelques dizaines de pixels sans blanc ni iris, brûlée en gros
+plan de nuit. Il a maintenant son fichier : même corps en tunique verte (la cape n'est plus prise pour de la peau),
+« Visage » de Boué vieilli d'après sa figure 2D, cou neuf. `traits_kassoum.py` l'en sépare [D] : joues creusées et
+mâchoire serrée dans le maillage, paupières descendues, bouc, tempes grises, carrure à -15 % (mains intactes pour la
+prise de l'arme), galons éteints, baudrier de cuir modelé et tendu par-dessus la cape. Contrôle : `tools/assets/test_greffe_kassoum.py`.
+
 ### Personnages nommés repris (`reprise_personnage.py`, `data/personnages/reprises.json`)
 
 La repeinture des humains TRELLIS n'avait pris que sur une moitié du visage : éclats noirs sur

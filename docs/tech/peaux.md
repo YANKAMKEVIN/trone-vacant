@@ -64,6 +64,34 @@ Tout nouveau personnage humain passe par cet outil (test : chaque humain de `mod
 dans la charte). Limite connue : Ndoumbé n'a que 2 % de peau trouvée (robe, bijoux), et le
 visage de Kamé l'est en partie ; le lot B3 (héros refaits de près) refera leurs masques.
 
+### La peau du corps au ton du visage (27 décembre) [D]
+
+`tools/assets/peau_corps.py <id>` (réglages : `data/personnages/peau_corps.json`) reprend un corps dont la
+peau ne va pas avec le visage : fentes du masque bouchées le long des coutures UV, bracelets et tenue sortis
+du masque, clarté d'ensemble ramenée au ton du visage (le grain reste). À lancer une fois sur un GLB neuf.
+Essomba : bras jusqu'à 1,5 fois plus clairs que le visage, bracelets de laiton pris pour de la peau, front et
+joues du visage HD peints éclairés de face (1,5 fois son propre ton), col et coutures mal masqués. Mort dans la salle
+du trône, son visage paraissait ivoire : de (202, 91, 50) à l'écran, il passe à (158, 60, 31), comme ses bras. Le sol
+très rouge (139, 31, 10) pâlit encore un peu toute peau par contraste. Garde : `tools/assets/test_peau_corps.py`.
+
+**Ndèye** (`tools/assets/corps_ndeye.py`, réglages `data/personnages/corps_ndeye.json`) : son masque ne couvrait qu'un
+tiers de la peau, le reste gardait la photo d'origine rose pâle. Peau, cheveux, bandeau, yeux et sourcils sont
+repeints d'après la place 3D de chaque texel, dans ses deux fichiers ; ses paupières clignent (`mimiques.json`).
+Garde : `tools/assets/test_corps_ndeye.py`. Le dos (`etoffe_ndeye.py`) :
+tunique et pantalon relissés autour du corps, fourreau repeint en cuir, bras modelés. Reste : afro du buste 2D absente.
+
+### La peau sous les tenues recolorées (27 décembre) [D]
+
+`tenue.py` reteint tout ce que le masque ne donne pas pour de la peau. Le masque d'Ahou oubliait les bras, celui
+de Modou des bandes au bord des morceaux d'atlas : bras bleus de Néné, tempes et épaule blanches de Tamo.
+`tools/assets/peau_nue.py` cherche la peau par sa **place** sur le modèle (bras, cou, aisselles, jambes, pieds) et sa
+**couleur** (`data/personnages/peau_nue.json`) : la tenue y garde l'image d'origine, et le masque est complété. Un
+nouveau corps habillé par `tenue.py` reçoit son entrée. Contrôle : `tools/assets/test_peau_nue.py`.
+
+Doyen Tchakounté : l'orange clair de ses épaules à Sombé était sa **chemise** retroussée (orange dans sa figure 2D),
+pas sa peau. `tools/assets/chemise_tchakounte.py` la passe en brique sombre à trame visible et prolonge la peau
+jusqu'au revers. Contrôle : `tools/assets/test_chemise_tchakounte.py`.
+
 ## La planche de contrôle
 
 `tools/planche_peaux.sh` (job CI « Planche des peaux ») pose chaque héros de
