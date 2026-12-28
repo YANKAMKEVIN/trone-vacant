@@ -2663,3 +2663,10 @@ Deux copies indépendantes de **13 103 fichiers Git**, assets / cache figés sur
 ### Traductions — identifiants de mains du serment
 
 Le contrôle complet signalait `LeftHand` / `RightHand` comme traductions manquantes : les champs de liaison `main_premier` / `main_second` du serment étaient pris pour des textes. Les deux clés techniques sont désormais exclues par la règle partagée Python / Godot, comme `os` et `vers` ; aucune exclusion générale de ces mots et aucune traduction artificielle de noms d’os. Deux régressions Python rouges avant, vertes après, dont un vrai texte `LeftHand` qui doit rester traduisible. **10 tests Python i18n** réussis en 0,509 s ; **12 tests Godot / 234 assertions**, 2,365 s, headless / Dummy avec profil isolé. Contrôle complet : **5 035 textes anglais complets**. Aucun texte narratif ni choix changé.
+
+
+### Locomotion scénique — continuités complètes c5a3dfa2
+
+Deux copies de **13 103 fichiers Git**, assets / caches indépendants, zéro dérive après parcours. C10 depuis fin exacte C9 : **5 227,62 s jouées / 237,61 s réelles** ; palais depuis vraie sortie du siège : **1 293,89 / 95,66 s**. Les deux sessions, enveloppes et reconstructions GameState sont valides. Palais : payload intégralement identique à 0ebde397. C10 : seul temps joué différent, **−0,06 s**, tous les autres champs identiques. Journal C10 sans erreur / avertissement détecté ; sept textures GPU à la fermeture du palais.
+
+Tamo : 971 images / 40,458 s, soin / première parole / recrutement / dialogue Bilong relus aux fenêtres documentées, natif 195 examiné ; le mouvement de tête et bras en arrière ne revient plus au raccord du soin. Essomba : 498 / 20,750 s, groupe / retrait / aube relus ; mêmes témoins, contact et dénouement. La superposition de l’aide Serments est encore visible sur cette source : correction UI distincte, non attribuée à ces films. Finesse des doigts / visages et ressources artistiques restent ouvertes. Preuve `reference-locomotion-soin/continuite-c5a3dfa2.json`. Aucun 18/20.

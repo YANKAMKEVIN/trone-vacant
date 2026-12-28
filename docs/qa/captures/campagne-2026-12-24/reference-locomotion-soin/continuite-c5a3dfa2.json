@@ -1,0 +1,49 @@
+{
+  "source": "c5a3dfa25a7e56d9d1904dd72fd8359ef495b786",
+  "fichiers_git_figes_par_copie": 13103,
+  "assets_et_cache_import_independants": true,
+  "derive_source_deux_copies": [],
+  "sessions_valides": true,
+  "enveloppes_valides": true,
+  "reconstruction_gamestate_differences": [],
+  "c10": {
+    "secondes_jouees": 5227.62,
+    "secondes_reelles": 237.61,
+    "payload_compare_a": "0ebde397 / continuite-narration",
+    "seul_champ_different": "play_time",
+    "difference_secondes": -0.06,
+    "images": 971,
+    "film_secondes": 40.458333333333336,
+    "revue_secondes": [
+      0,
+      4,
+      8,
+      35,
+      39
+    ],
+    "natif_195_revu": true,
+    "warning_error_detecte": false
+  },
+  "palais": {
+    "secondes_jouees": 1293.89,
+    "secondes_reelles": 95.66,
+    "payload_integralement_identique_a": "0ebde397 / continuite-narration",
+    "images": 498,
+    "film_secondes": 20.75,
+    "revue_secondes": [
+      14,
+      18,
+      20
+    ],
+    "textures_gpu_fermeture": 7
+  },
+  "fenetres_minimisees_des_creation": true,
+  "audio": false,
+  "cadence_imposee": 24,
+  "limites": [
+    "C5 montre encore l’aide Serments superposée aux notifications : lot UI distinct en cours.",
+    "Main Akissi et finesse des visages encore limitées ; brief artistique livré.",
+    "Ngono/serment de cet autre extrait pas intégralement revus.",
+    "Aucune note de 18 automatique, fluidité humaine non déduite des 24 images/s imposées."
+  ]
+}
