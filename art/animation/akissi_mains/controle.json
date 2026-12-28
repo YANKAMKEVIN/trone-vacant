@@ -1,0 +1,7 @@
+{
+  "tests": [
+    "res://art/animation/akissi_mains/controle_repos.gd"
+  ],
+  "exit": true,
+  "log_level": 1
+}

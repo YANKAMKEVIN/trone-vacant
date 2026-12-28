@@ -1,0 +1,28 @@
+{
+  "source_jeu": "3f9c22e52ed7aa5e1cc35dbb370b68a5c75ea6c9",
+  "main_examine": "c1c889a6",
+  "modele_akissi_identique_sur_les_deux": "3dbb19ff8a177aa27ad2caec03233d575af29edc",
+  "fichier": "assets/personnages/akissi/akissi.glb",
+  "sha256": "28dd45e45140a10122c538a68ddfa0d46d9813afe872136f10fe6bf3e90abb0d",
+  "taille_godot_m": 1.72,
+  "chaines_gauches_reelles_godot": {
+    "akissi": [
+      "Thumb",
+      "Index"
+    ],
+    "alma": [
+      "Thumb",
+      "Index"
+    ],
+    "essomba": [
+      "Index"
+    ]
+  },
+  "erreur_repos_m": {
+    "akissi": 1.1151008e-07,
+    "alma": 3.071953e-08,
+    "essomba": 1.2293458e-07
+  },
+  "controle": "1 test / 12 assertions, réussi en 0,756 s ; ne certifie pas la qualité du maillage",
+  "conclusion": "Aucune erreur de calcul du repos reproduite. Ne pas changer le solveur pour compenser une limite de maillage / articulation."
+}

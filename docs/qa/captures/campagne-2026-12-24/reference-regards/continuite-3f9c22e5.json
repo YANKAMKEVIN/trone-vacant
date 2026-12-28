@@ -1,0 +1,44 @@
+{
+  "source": "3f9c22e52ed7aa5e1cc35dbb370b68a5c75ea6c9",
+  "fichiers_git_figes_par_copie": 13035,
+  "assets_et_cache_import_independants": true,
+  "derive_source_deux_copies": [],
+  "entrees": [
+    "fin exacte chapitre 9 (film-ch9-0e356e78)",
+    "sortie réelle siège 875ae2b7, continuite-v4"
+  ],
+  "parcours": {
+    "chapitre10": {
+      "secondes_jouees": 5278.55000000733,
+      "secondes_reelles": 236.98,
+      "controle_session": "valide",
+      "payload_final_identique_de8186": true,
+      "journal_erreurs_et_avertissements": []
+    },
+    "palais": {
+      "secondes_jouees": 1304.53333333248,
+      "secondes_reelles": 89.94,
+      "controle_session": "valide",
+      "payload_final_identique_875": true,
+      "avertissements": [
+        "7 textures GPU à la fermeture"
+      ]
+    }
+  },
+  "sauvegardes": {
+    "enveloppes_valides": 2,
+    "differences_gamestate": [],
+    "verificateur": "/private/tmp/verify-regards-saves.log"
+  },
+  "films_locaux_muets": [
+    "/private/tmp/codex-tamo-regards-continuity.mp4",
+    "/private/tmp/codex-regards-palace-essomba.mp4"
+  ],
+  "limites": [
+    "Revue artistique des nouveaux extraits encore partielle.",
+    "La description du soin arrive encore après son geste ; prochain raccord à traiter.",
+    "Main gauche d’Akissi : demande artistique et contrôle de repos préparés, aucun solveur modifié sur une hypothèse non reproduite.",
+    "Aucune conclusion de fluidité humaine tirée des 24 images/s fixes."
+  ],
+  "note": null
+}
