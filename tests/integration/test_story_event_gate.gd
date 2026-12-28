@@ -85,3 +85,40 @@ func test_the_existing_vision_api_does_not_strip_a_spoken_address() -> void:
 	d.play("essai_address")
 	d.resume_visualized()
 	assert_true(d.panel._pages[0].contains("À Sika"),"le mode partiel est explicitement demandé")
+
+func _narrated_take(texts: Array) -> StoryDirector:
+	var d := await _director()
+	var steps: Array=[{"evenement":"essai_un","id":"prise_demo"}]
+	for text: String in texts:steps.append({"dit":"kame","texte":text,"action_montree_par":"prise_demo"})
+	d.catalog._scenes["essai_gestes"] = StoryScene.from_data({"id":"essai_gestes","etapes":steps})
+	d.play("essai_gestes")
+	return d
+
+func test_two_spoken_lines_do_not_repeat_the_same_fully_seen_action() -> void:
+	var words := ["(Il glisse.) Tu frappes comme lui.","(Il s’agenouille.) Je n’ai pas su."]
+	var d := await _narrated_take(words)
+	d.set_meta("prises_vues",{"prise_demo":true})
+	d.resume()
+	assert_eq(d.panel._pages[0],"Tu frappes comme lui.")
+	assert_eq(d.runner.current().texte,words[0],"ancre canonique intacte")
+	assert_eq(d.log.entries.back().texte,words[0])
+	d._next()
+	assert_eq(d.panel._pages[0],"Je n’ai pas su.")
+	assert_eq(d.runner.scene.steps[2].texte,words[1],"catalogue partagé intact")
+
+func test_an_unseen_action_keeps_the_accessible_description() -> void:
+	var words := "(Il glisse.) Tu frappes comme lui."
+	var d := await _narrated_take([words])
+	d.resume()
+	assert_eq(d.panel._pages[0],words,"prise absente, sautée, reprise ou mouvements réduits : description conservée")
+
+func test_the_transient_seen_record_does_not_leak_into_a_replayed_scene_or_save() -> void:
+	var d := await _narrated_take(["(He kneels.) Stay."])
+	d.set_meta("prises_vues",{"prise_demo":true})
+	d.resume()
+	assert_eq(d.panel._pages[0],"Stay.","le texte déjà traduit reste dans sa langue")
+	assert_false(d.host.state.flags.has("prises_vues"))
+	d._end(false)
+	d.play("essai_gestes")
+	d.resume()
+	assert_eq(d.panel._pages[0],"(He kneels.) Stay.","une nouvelle lecture sans geste conserve la description")

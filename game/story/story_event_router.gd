@@ -19,6 +19,10 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		return
 	if event == "jeu_scene":
 		var shown := await ScenePerformance.play(d, str(step.get("id", "")))
+		if shown and d.runner != null and str(d.runner.current().get("id", "")) == str(step.get("id", "")):
+			var seen: Dictionary = d.get_meta("prises_vues", {})
+			seen[str(step.id)] = true
+			d.set_meta("prises_vues", seen)
 		if shown and bool(step.get("didascalie_montree", false)): d.resume_visualized(true)
 		else: d.resume()
 		return

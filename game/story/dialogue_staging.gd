@@ -173,7 +173,7 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 		DialogueGesture.rest(body)
 	elif animated and gesture != "" and model.entry.get("clips", {}).has(gesture):
 		DialogueGesture.speak(model, gesture, who)
-		_talk_until[who] = _time + clampf(str(step.get("texte", "")).length() / LETTERS_PER_S, 0.8, 6.0)
+		_talk_until[who] = _time + clampf(str(step.get("texte_visible", step.get("texte", ""))).length() / LETTERS_PER_S, 0.8, 6.0)
 
 
 func _set_voice(face: FaceLife) -> void:

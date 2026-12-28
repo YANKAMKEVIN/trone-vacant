@@ -1,0 +1,46 @@
+{
+  "base": "c9a0f507 + lot jambes / texte",
+  "nature": "banc construit depuis le dernier souffle, pas nouveau parcours continu",
+  "images": 520,
+  "cadence_fixe": 24,
+  "audio": "Dummy, MP4 sans piste",
+  "fenetre": "minimisée dès création",
+  "revue": [
+    "début au sol : jambes plus relâchées, crâne conservé au-dessus du tapis",
+    "125 : canon complet dans le conducteur ; 180 : seules les paroles dans le vrai panneau",
+    "260 : réponse de Kamé sans répétition de son agenouillement",
+    "400 : main Akissi conservée au contact"
+  ],
+  "mesures_chevilles_m": {
+    "avant": [
+      0.29435,
+      0.25249
+    ],
+    "apres": [
+      0.14082,
+      0.12464
+    ],
+    "crane_apres": 0.12
+  },
+  "tests": {
+    "rouge": {
+      "tests": 22,
+      "echecs": 3,
+      "assertions_reussies": 158,
+      "assertions": 163
+    },
+    "vert": {
+      "tests": 22,
+      "echecs": 0,
+      "assertions": 163,
+      "secondes": 9.752,
+      "avertissements_GUT": 4
+    }
+  },
+  "limites": [
+    "banc construit ; continuité finale encore à produire",
+    "sept textures GPU signalées à la fermeture comme au banc précédent",
+    "aucune conclusion de fluidité humaine à partir des 24 fps imposées",
+    "témoins et finesse des visages encore stylisés"
+  ]
+}

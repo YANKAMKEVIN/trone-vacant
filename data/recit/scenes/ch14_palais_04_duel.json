@@ -149,13 +149,15 @@
       "interlocuteur": "kame",
       "humeur": "tristesse",
       "geste": "",
-      "objet": "essomba_sol"
+      "objet": "essomba_sol",
+      "action_montree_par": "essomba_dernier_souffle"
     },
     {
       "dit": "kame",
       "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su.",
       "plan": "insert",
-      "objet": "kame_genou"
+      "objet": "kame_genou",
+      "action_montree_par": "essomba_dernier_souffle"
     },
     {
       "evenement": "jeu_scene",

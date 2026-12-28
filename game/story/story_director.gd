@@ -168,6 +168,7 @@ func play(scene_id: String) -> bool:
 	runner = StoryRunner.new(catalog.scene(scene_id), host.state.flags, log, true)
 	subtitle.hide_now()
 	_set_exploring(false)
+	set_meta("prises_vues", {})
 	scene_started.emit(scene_id)
 	var first := runner.start()
 	ScenePerformance.restore(self, scene_id)
@@ -225,6 +226,10 @@ func _on_chosen(option: int) -> void:
 
 
 func _present(step: Dictionary) -> void:
+	var shown: Dictionary = get_meta("prises_vues", {})
+	if host.casts_3d() and shown.has(str(step.get("action_montree_par", ""))) and not StageDirection.covers(str(step.get("texte", ""))):
+		step = step.duplicate(true)
+		step["texte_visible"] = StageDirection.after_leading_action(str(step.get("texte", "")))
 	panel.visible = false
 	if StoryScene.kind_of(step) == "lieu":
 		# La scène est finie ; Kamé part pour le lieu suivant (voyage mené par le jeu).
@@ -269,6 +274,7 @@ func _on_event(event: String, step: Dictionary) -> void:
 
 
 func _end(save: bool = true) -> void:
+	set_meta("prises_vues", {})
 	var finished_id := runner.scene.id
 	ScenePerformance.forget(self, finished_id)
 	CastWalk3D.forget(self, finished_id)

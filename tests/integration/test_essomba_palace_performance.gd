@@ -25,6 +25,8 @@ func test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose() 
  assert_lt((pose.last_points.Head as Vector3).y-floor_y,.3,"pas de tête en lévitation")
  for bone: String in ["LeftForeArm","RightForeArm","LeftHand","RightHand"]:
   assert_gt((pose.last_points[bone] as Vector3).y-floor_y,.035,bone+": épaisseur de peau hors du sol")
+ for foot: String in ["LeftFoot","RightFoot"]:
+  assert_lt(float(pose.last_points[foot].y)-floor_y,.18,"la jambe relâchée laisse le talon près du tapis")
  place.free()
  HeroNames.flags = previous
 
