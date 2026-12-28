@@ -1,0 +1,46 @@
+{
+  "source": "88f886e9c92fc9fbc1c54b31cbe5ecb7591f1c45",
+  "fichiers_git_figes": 13125,
+  "assets_et_cache_independants": true,
+  "derive_source": [],
+  "session_valide": true,
+  "enveloppe_valide": true,
+  "reconstruction_gamestate_differences": [],
+  "payload_identique_a": "c5a3dfa2 / continuite-locomotion",
+  "bot": {
+    "ok": true,
+    "problems": [],
+    "secondes_jouees": 1293.89,
+    "secondes_reelles": 91.03
+  },
+  "extrait_ngono_serment": {
+    "images": 2798,
+    "secondes": 116.58333333333333,
+    "video": "/private/tmp/codex-porte-palace-ngono.mp4",
+    "revue_secondes": [
+      86,
+      88,
+      90,
+      92,
+      94,
+      104,
+      114
+    ],
+    "natifs": [
+      2125,
+      2650,
+      2785
+    ]
+  },
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "cadence_imposee": 24,
+  "textures_gpu_fermeture": 7,
+  "limites": [
+    "Revue de fenêtres ciblées ; pas une revue exhaustive de chaque image du palais.",
+    "Porte statique et disparition au raccord ; franchissement non abouti.",
+    "Contact des jumeaux encore peu lisible dans le gros plan de lumière ; à reprendre.",
+    "Châle Ngono et doigts Akissi attendent les ressources dédiées.",
+    "Les 24 images/s imposées ne certifient pas la fluidité humaine."
+  ]
+}

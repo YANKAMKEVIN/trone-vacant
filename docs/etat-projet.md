@@ -2688,3 +2688,12 @@ La dernière réplique montrait le roi devant un mur nu alors qu’il annonçait
 Deux nouveaux tests sur les viewports paysage 1920×1080 / 2340×1080 et l’accès au déclencheur. Le premier conducteur utilisait par erreur le viewport carré de GUT, puis un conflit de nom empêchait de charger le script : ces exécutions ne valent pas validation. Après correction du banc : **13 scripts / 96 tests / 1 644 assertions, 32,025 s**, tous réussis ; quatre avertissements GUT suivis. Données / taille / traductions : **2 127 / 1 822 / 5 035**, contrôles réussis.
 
 Banc natif canonique complet : **1 673 images / 69,708 s**, fenêtre minimisée, Dummy, MP4 sans audio. Dernières répliques et retour au contrôle revus entre 60 et 69 s ; sept textures GPU à la fermeture. Preuves `reference-antichambre-porte/`. Continuité sur commit livré à réaliser ; châle de Ngono, doigts d’Akissi et véritable franchissement de porte restent ouverts. Aucun 18/20.
+
+
+### Antichambre — continuité 88f886e9 et ressource manquante
+
+Parcours palais terminé depuis la vraie sauvegarde de sortie du siège, copie de **13 125 fichiers Git**, assets / cache indépendants, zéro dérive. **1 293,89 s jouées / 91,03 s réelles**, bot terminé sans problème, session / enveloppe / reconstruction GameState valides. **Payload final intégralement identique à c5a3dfa2** ; sept textures GPU à la fermeture.
+
+Extrait Ngono → serment → salle du trône : **2 798 images / 116,583 s**. Fenêtres 86 / 88 / 90 / 92 / 94 / 104 / 114 s et natifs 2125 / 2650 / 2785 relus. Porte et roi lisibles avec vrai panneau, passage au serment puis dialogue de salle du trône fonctionnels. Cela ne vaut pas revue exhaustive du film : contact des jumeaux encore trop peu lisible dans le gros plan lumineux, châle Ngono toujours rigide et doigts Akissi limités. Aucun 18/20. Preuves `reference-antichambre-porte/continuite-88f886e9.json`.
+
+L’asset de porte est un mesh unique non animé : demande précise préparée dans `art/decors/porte_trone/DEMANDE-ARTISTIQUE.md`, source et empreinte jointes. Vantaux / pivots / revers, dimensions, ouverture du vrai mur, collisions, sauvegardes et raccords y sont spécifiés. Aucun message envoyé à Claude, aucun changement narratif ni art livré présenté comme validé.
