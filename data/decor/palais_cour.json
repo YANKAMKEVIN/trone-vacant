@@ -32,8 +32,9 @@
       "rugosite": 0.5
     },
     "lanterne": {
-      "couleur": "ff9c40",
-      "emission": 1.25
+      "couleur": "ff8a2c",
+      "emission": 1.05,
+      "papier": true
     },
     "fenetre": {
       "couleur": "f09a48",

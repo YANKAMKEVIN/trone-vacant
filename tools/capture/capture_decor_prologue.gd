@@ -23,11 +23,15 @@ const SHOTS: Array[Dictionary] = [
 	{"nom": "appart_fete_joueur", "lieu": "appartements_aube", "eclairage": "fete", "kame": [0.0, 2.2]},
 	{"nom": "portes_cible", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 2.0], "vue": [0.0, 1.9, 7.8, 0.0, 4.4, -8.0]},
 	{"nom": "portes_joueur", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 1.0]},
+	{"nom": "portes_arrivee", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 6.0]},
+	{"nom": "portes_ouest", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 6.0], "vue": [3.0, 3.0, 5.0, -8.0, 6.5, -3.0]},
 	{"nom": "portes_regard", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 0.0], "regard_deg": 12.0},
 	{"nom": "portes_chute", "lieu": "portes_veilleuses", "eclairage": "", "kame": [0.0, 5.0], "vue": [3.6, 3.0, -0.5, 0.0, 6.2, -8.0]},
 	{"nom": "cour_fete_cible", "lieu": "grande_cour", "eclairage": "fete", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
 	{"nom": "cour_fete_joueur", "lieu": "grande_cour", "eclairage": "fete", "kame": [0.0, 6.0]},
 	{"nom": "cour_fete_regard", "lieu": "grande_cour", "eclairage": "fete", "kame": [2.0, 4.0], "regard_deg": -4.0, "cap_deg": 45.0},
+	{"nom": "cour_griot", "lieu": "grande_cour", "eclairage": "fete", "kame": [-1.0, 7.0], "vue": [0.9, 1.9, 3.6, 0.0, 1.5, 0.0]},
+	{"nom": "cour_couronnement_cible", "lieu": "grande_cour", "eclairage": "couronnement", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
 	{"nom": "cour_nuit_cible", "lieu": "grande_cour", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
 	{"nom": "cour_siege_cible", "lieu": "grande_cour", "eclairage": "siege", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
 	{"nom": "cour_aube_cible", "lieu": "grande_cour", "eclairage": "aube", "kame": [0.0, 6.0], "vue": [0.0, 6.6, 11.6, 0.0, 2.6, -8.0]},
@@ -79,6 +83,7 @@ func _run() -> void:
 				rig.tilt_by(deg_to_rad(float(shot.regard_deg)) - rig.pitch)
 			for i in 20:
 				await physics_frame
+		print(shot.nom, " ", tier, " avec personnages : ", load("res://game/debug/scene_stats.gd").collect(place))
 		RenderingServer.render_loop_enabled = true
 		for i in 5:
 			await process_frame

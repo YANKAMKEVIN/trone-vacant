@@ -21,8 +21,11 @@ static func build(spec: Dictionary, surfaces: Dictionary, parent: Node3D, glow: 
 	for key: String in ["lanterne", "fenetre"]:
 		if m.has(key):
 			_light_up(m[key], float(spec.matieres[key].get("emission", 1.0)) * glow)
+	if m.has("lanterne") and bool(spec.matieres.lanterne.get("papier", false)):
+		(m.lanterne as StandardMaterial3D).emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+		(m.lanterne as StandardMaterial3D).emission_texture = _paper()
 	for gallery: Dictionary in spec.get("galeries", []):
-		_gallery(gallery, root, m)
+		_gallery(gallery, root, m, glow > 0.0)
 	if spec.has("corniche"):
 		_cornice(spec.corniche, root, m)
 	if spec.has("poutres"):
@@ -42,6 +45,23 @@ static func _light_up(paint: StandardMaterial3D, force: float) -> void:
 	paint.emission_energy_multiplier = force
 
 
+## Papier huilé d'une lanterne : le ventre brûle, les pôles rougissent, les cerceaux restent sombres.
+static func _paper() -> GradientTexture2D:
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.2, 0.29, 0.31, 0.34, 0.48, 0.5, 0.53, 0.66, 0.69, 0.71, 0.82, 1.0])
+	var tones: Array[float] = [0.12, 0.3, 0.62, 0.3, 0.72, 1.0, 0.42, 1.0, 0.72, 0.3, 0.6, 0.28, 0.1]
+	var colors := PackedColorArray()
+	for tone in tones:
+		colors.append(Color(tone, tone * lerpf(0.45, 1.0, tone), tone * lerpf(0.2, 1.0, tone)))
+	fade.colors = colors
+	var paper := GradientTexture2D.new()
+	paper.gradient = fade
+	paper.width = 4
+	paper.height = 64
+	paper.fill_to = Vector2(0, 1)
+	return paper
+
+
 ## Les volumes lumineux ne font pas d'ombre : la leur tomberait sur le mur qu'ils éclairent.
 static func _finish(kit: EkondoMesh) -> void:
 	kit.finish()
@@ -53,7 +73,8 @@ static func _finish(kit: EkondoMesh) -> void:
 ## Une galerie contre un mur : `position` [x, z] au pied du mur, `tour` (°, 0 : la façade regarde +z), `longueur`,
 ## `profondeur`, `travees`, `etages` [plancher du balcon, haut des poteaux], `toit` [haut au mur, débord].
 ## `auvent` : le toit seul, sur consoles, sans poteau ni balcon.
-static func _gallery(s: Dictionary, root: Node3D, m: Dictionary) -> void:
+## [param lit] : les lanternes de la fête sont tendues ; les autres soirs, leurs cordes sont décrochées.
+static func _gallery(s: Dictionary, root: Node3D, m: Dictionary, lit: bool) -> void:
 	var kit := MountainYard._atelier(root, str(s.id), m)
 	kit.root.position = Vector3(s.position[0], 0, s.position[1])
 	kit.root.rotation.y = deg_to_rad(float(s.tour))
@@ -85,9 +106,10 @@ static func _gallery(s: Dictionary, root: Node3D, m: Dictionary) -> void:
 		_opening(kit, Vector3(x, low + 1.15, 0.0), Vector2(0.95, 1.35))
 		if i % 2 == 0:
 			_opening(kit, Vector3(x, low * 0.52, 0.0), Vector2(0.85, 1.1))
-		for y: float in [low - 0.28, high - 0.14]:
-			for shift: float in ([-0.55, 0.55] if y < low else [0.0]):
-				_lantern(kit, Vector3(x + shift, y, deep + 0.05), 0.2)
+		if lit:
+			var half := (long - 0.4) / bays / 2.0
+			_garland(kit, Vector3(x, low - 0.36, deep + 0.3), half, 3)
+			_garland(kit, Vector3(x, high - 0.22, deep + 0.2), half, 2)
 	_finish(kit)
 
 
@@ -137,6 +159,15 @@ static func _opening(kit: EkondoMesh, at: Vector3, size: Vector2) -> void:
 	for i in 3:
 		kit.block(Vector3(0.045, size.y, 0.04), at + Vector3((i - 1) * size.x * 0.25, 0, 0.08), "bois")
 		kit.block(Vector3(size.x, 0.045, 0.04), at + Vector3(0, (i - 1) * size.y * 0.25, 0.08), "bois")
+
+
+## Corde tendue entre deux poteaux, qui ploie, et ses [param count] lanternes.
+static func _garland(kit: EkondoMesh, at: Vector3, half: float, count: int) -> void:
+	var sag := func(x: float) -> Vector3: return at + Vector3(x * half, -0.2 * (1.0 - x * x), 0)
+	for i in 6:
+		kit.beam(sag.call(i / 3.0 - 1.0), sag.call((i + 1) / 3.0 - 1.0), 0.03, "bois_clair")
+	for i in count:
+		_lantern(kit, sag.call((i + 0.5) / count * 2.0 - 1.0), 0.21)
 
 
 ## Lanterne de papier huilé pendue à [param at] (son attache).

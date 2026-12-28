@@ -99,17 +99,54 @@ func test_gallery_posts_leave_the_passages_free() -> void:
 			assert_gt(Vector2(post.global_position.x, post.global_position.z).distance_to(point), 0.6, "poteau sur %s" % point)
 
 
-func test_lanterns_shine_at_the_feast_only() -> void:
+func test_lanterns_hang_and_shine_at_the_feast_only() -> void:
 	for lighting: String in ["fete", "couronnement", "nuit", "siege", "aube"]:
-		var lamp := _place("grande_cour", lighting).get_node("Salle/Palais/Ouest/lanterne") as MeshInstance3D
-		var paint := lamp.material_override as StandardMaterial3D
-		assert_eq(paint.emission_enabled, lighting in ["fete", "couronnement"], lighting)
+		var gallery := _place("grande_cour", lighting).get_node("Salle/Palais/Ouest")
+		var lit := lighting in ["fete", "couronnement"]
+		assert_eq(gallery.get_node_or_null("lanterne") != null, lit, "%s : lanternes décrochées hors fête" % lighting)
+		var window := (gallery.get_node("fenetre") as MeshInstance3D).material_override as StandardMaterial3D
+		assert_eq(window.emission_enabled, lit, lighting)
+
+
+## La lisse et les solives traversaient les bannières : elles pendent devant toute la charpente.
+func test_banners_hang_in_front_of_the_galleries() -> void:
+	var place := _place("grande_cour", "fete")
+	var west := place.get_node("Salle/Palais/Ouest/bois") as MeshInstance3D
+	var front := (west.global_transform * west.get_aabb()).end.x
+	var north := place.get_node("Salle/Palais/NordOuest/bois") as MeshInstance3D
+	var north_front := (north.global_transform * north.get_aabb()).end.z
+	for hanging: Dictionary in RoomLayout.load_place("grande_cour").data.hangings:
+		if absf(float(hanging.yaw_deg)) == 90.0:
+			assert_lt(absf(float(hanging.position[0])), absf(front), hanging.id)
+		else:
+			assert_gt(float(hanging.position[2]), north_front, hanging.id)
+
+
+func test_low_tier_keeps_the_griot_within_the_budget() -> void:
+	var spec := DataFile.load_dict(VillageLife.PATH % "grande_cour")
+	assert_eq(VillageLife.crowd("bas", spec), 1)
+	assert_eq(VillageLife.crowd("haut", spec), 16)
+	var first: Array = (spec.habitants as Array).filter(func(g: Dictionary) -> bool: return bool(g.get("priorite", false)))
+	assert_eq(first.size(), 1)
+	assert_eq(str(first[0].id), "griot")
+
+
+## Le décor masqué au niveau bas gardait un mur invisible.
+func test_hidden_props_are_not_solid() -> void:
+	var place := _place("grande_cour", "fete")
+	var shape := place.get_node("Salle/Objets/plante_no").find_children("*", "CollisionShape3D", true, false)[0] as CollisionShape3D
+	for tier: String in ["bas", "haut"]:
+		Graphics.apply(tier)
+		Graphics.apply_to_scene(place)
+		await get_tree().process_frame
+		assert_eq(shape.disabled, tier == "bas", tier)
+	Graphics.apply(Graphics.tiers.pick(OS.get_model_name(), false))
 
 
 func test_feast_guests_stand_for_the_feast_only_and_know_their_gestures() -> void:
 	var gestures: Dictionary = DataFile.load_dict(WorkPose.PATH).gestes
 	var guests: Array = DataFile.load_dict(VillageLife.PATH % "grande_cour").habitants
-	assert_between(guests.size(), 12, int(VillageLife.CROWD.haut))
+	assert_between(guests.size(), 12, VillageLife.crowd("haut"))
 	for guest: Dictionary in guests:
 		assert_eq(str(guest.si), "eclairage=fete", guest.id)
 		assert_has(gestures, guest.geste)

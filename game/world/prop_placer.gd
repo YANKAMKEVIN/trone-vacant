@@ -64,7 +64,7 @@ static func place(prop: Dictionary) -> Node3D:
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if tint != Color.WHITE and not modeled:
 			_tint(mesh, tint, float(prop.get("reflet", -1.0)))
-	# « dense » : décor seul, masqué au niveau bas (à réserver aux objets sans collision).
+	# « dense » : décor seul, masqué au niveau bas, sa collision avec lui.
 	if bool(prop.get("dense", false)):
 		body.add_to_group(TrailDressing.DENSE_GROUP)
 	body.set_meta("size", box.size * factor)
