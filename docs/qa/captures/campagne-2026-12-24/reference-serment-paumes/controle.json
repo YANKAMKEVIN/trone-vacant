@@ -1,0 +1,60 @@
+{
+  "base": "0066fcc6",
+  "source_avant_figee": "88f886e9",
+  "defaut": "normale de paume Y et axe des doigts Z inversés dans la branche doigts_paralleles ; anciens tests inversés eux aussi",
+  "red": {
+    "tests": 5,
+    "reussis": 1,
+    "assertions_reussies": 130,
+    "assertions": 198,
+    "secondes": 3.316
+  },
+  "cible": {
+    "scripts": 2,
+    "tests": 14,
+    "assertions": 331,
+    "secondes": 12.983,
+    "alertes_detectees": false
+  },
+  "capture": {
+    "type": "banc canonique construit",
+    "images": 371,
+    "duree": 15.458333333333334,
+    "fps_impose": 24,
+    "audio": false,
+    "fenetre_minimisee": true,
+    "revue_secondes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8,
+      12
+    ],
+    "textures_gpu_fermeture": 7
+  },
+  "candidats": [
+    "orientation seule : contact amélioré, témoin et sol distraient encore",
+    "cadre 24 degrés : encore trop de témoin et corps au sol, rejeté",
+    "cadre 16 degrés : mains dominantes, visage du témoin et corps hors champ, retenu"
+  ],
+  "limites": [
+    "Finesse des doigts et de la lueur encore insuffisante.",
+    "Pas de fluidité humaine déduite des 24 images/s imposées.",
+    "Parcours continu sur le commit livré encore à terminer."
+  ],
+  "runtime": {
+    "game/characters/performance_reach.gd": "8b50a253d2b901578bce2a38ce0b812f913675cd06cad3507b01c62649fa0852",
+    "data/recit/interpretation_3d.json": "d1f2d25bf4fc4877aa6081dd0f20679358226b3eef88313fcd86b423fa87187a"
+  },
+  "regression_elargie": {
+    "scripts": 62,
+    "tests": 413,
+    "assertions": 11041,
+    "secondes": 183.198,
+    "gut_warnings": 4,
+    "deprecated": 4,
+    "objectdb_fermeture": 14
+  }
+}

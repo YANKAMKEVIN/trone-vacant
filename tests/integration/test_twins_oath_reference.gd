@@ -40,8 +40,8 @@ func _joined(take: ScenePerformance) -> void:
 	assert_lt((points.LeftForeArm as Vector3).y,(points.LeftArm as Vector3).y-.05,"coude relâché sous l’épaule")
 	var a := PerformanceReach.palm(take.hero.model.skeleton,"LeftHand")
 	var b := PerformanceReach.palm(take.actors.sika.model.skeleton,"RightHand")
-	assert_gt((a.basis as Basis).y.dot((b.basis as Basis).y),.98,"doigts côte à côte dans le même sens")
-	assert_lt((a.basis as Basis).z.dot((b.basis as Basis).z),-.98,"paumes face à face")
+	assert_gt((a.basis as Basis).z.dot((b.basis as Basis).z),.98,"axe Z anatomique : doigts côte à côte dans le même sens")
+	assert_lt((a.basis as Basis).y.dot((b.basis as Basis).y),-.98,"axe Y anatomique : normales des paumes face à face")
 
 func test_the_real_hands_hold_while_the_first_words_are_read() -> void:
 	var place := await _place()

@@ -179,3 +179,25 @@ func test_the_balcony_is_present_from_the_fete_and_transfers_without_duplication
 	var finale := await _take(place,"couronnement_mains")
 	assert_eq(finale.objects.balcon.node,rail)
 	assert_true(place.state.party.to_dict()==party)
+
+func test_all_twins_holds_face_the_palms_with_fingers_in_the_same_direction() -> void:
+	var place := await _place()
+	for key: String in ["couronnement_premier_lien","couronnement_mains","couronnement_retrait_mains"]:
+		var take := await _take(place,key)
+		assert_not_null(take)
+		if take == null:return
+		if key == "couronnement_retrait_mains":
+			take._apply(0.0)
+			await wait_physics_frames(2)
+		var a := PerformanceReach.palm(take.hero.model.skeleton,"LeftHand")
+		var b := PerformanceReach.palm(take.actors.sika.model.skeleton,"RightHand")
+		assert_lt((a.basis as Basis).y.dot((b.basis as Basis).y),-.98,"normales des paumes opposées")
+		assert_gt((a.basis as Basis).z.dot((b.basis as Basis).z),.98,"doigts parallèles")
+		assert_lt((a.center as Vector3).distance_to(b.center),.015,"contact conservé")
+
+		if key == "couronnement_retrait_mains":
+			take._apply(float(take.spec.duree))
+			await wait_physics_frames(2)
+			a = PerformanceReach.palm(take.hero.model.skeleton,"LeftHand")
+			b = PerformanceReach.palm(take.actors.sika.model.skeleton,"RightHand")
+			assert_gt((a.center as Vector3).distance_to(b.center),.05,"mains libérées à la fin du retrait")

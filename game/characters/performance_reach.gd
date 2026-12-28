@@ -50,7 +50,7 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 	var bone := DialoguePose.bone_of(skel, side + "Hand")
 	var own_frame: Basis = own.basis
 	var other_frame: Basis = other.basis
-	var desired := Basis(-other_frame.x, other_frame.y, -other_frame.z) if parallel_fingers else Basis(other_frame.x, -other_frame.y, -other_frame.z)
+	var desired := Basis(-other_frame.x, -other_frame.y, other_frame.z) if parallel_fingers else Basis(other_frame.x, -other_frame.y, -other_frame.z)
 	var turn := desired * own_frame.inverse()
 	var world := skel.global_basis
 	var basis := turn * world * skel.get_bone_global_pose(bone).basis
