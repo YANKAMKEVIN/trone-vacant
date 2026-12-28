@@ -134,3 +134,8 @@ L'alpha d'une texture et les déplacements de sommets par shader ne sont pas int
 la preuve native reste nécessaire, notamment dans le feuillage. API moteur :
 [Mesh.generate_triangle_mesh](https://docs.godotengine.org/en/stable/classes/class_mesh.html#class-mesh-method-generate-triangle-mesh)
 et [TriangleMesh.intersect_segment](https://docs.godotengine.org/en/stable/classes/class_trianglemesh.html#class-trianglemesh-method-intersect-segment).
+
+
+### Raccord d’un recrutement 3D
+
+`interpretation_3d.json.retours.<scene>.compagnon` peut nommer le nouveau compagnon qui doit rester visible après son récit. `recruit_handoff_3d.gd` (helper sans classe globale) mémorise sa racine réelle avant la fin ; au différé, après retrait du PNJ et libération du dialogue, `PartyFollowers.focus` lui donne une place dans le plafond de corps existant et reprend ses appuis / orientation. Le suivi normal reprend ensuite. Aucun ordre d’équipe, actif / réserve, gain ou drapeau n’est changé ; la priorité visuelle utilise le même état transitoire que les interlocuteurs. Si une nouvelle scène a commencé, si le corps est encore montré par le récit ou si le personnage n’est pas dans l’équipe, aucun corps n’est forcé. `coupe:true` sur ce retour choisit une coupe franche vers la caméra de jeu plutôt que son glissement à travers le décor. La 2D ne passe pas par ce retour 3D.

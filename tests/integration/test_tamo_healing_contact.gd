@@ -122,3 +122,39 @@ func test_reduced_motion_and_skip_finish_in_the_same_released_state() -> void:
  assert_false(place.player.model.has_meta("garde_pose"))
  assert_eq(str(place.state.flags[ScenePerformance.TABLEAU_FLAG].prise),"tamo_relever")
  place.free()
+
+func test_recruitment_hands_the_visible_body_to_exploration_even_in_reserve() -> void:
+ for reduced in [false,true]:
+  Settings.values.switches["mouvements_reduits"] = reduced
+  var place := await _place()
+  _settle_recovery(place)
+  var source := place.story.cast.member("tamo")
+  var at := source.global_position
+  place.followers.set_physics_process(false)
+  PartyEvents.apply(place.state.party,"rejoint",{"combattant":"tamo","actif":not reduced})
+  place.story.host.party_changed()
+  assert_true("tamo" in (place.state.party.reserve if reduced else place.state.party.active),"le choix actif / réserve du récit est conservé")
+  place.state.flags["tamo.compagnon"] = true
+  place.state.flags["ch10.etape"] = "vallee_soir"
+  var party := place.state.party.to_dict()
+  var flags := place.state.flags.duplicate(true)
+  place.story._end(false)
+  await wait_process_frames(2)
+  var bodies := place.followers.followers.filter(func(f: Dictionary) -> bool: return f.id == "tamo")
+  assert_eq(bodies.size(),1,"Tamo ne disparaît pas derrière la notification")
+  if bodies.size() == 1:
+   assert_true((bodies[0].body as Node3D).is_visible_in_tree())
+   assert_lt((bodies[0].body as Node3D).global_position.distance_to(at),.15,"continuité depuis ses appuis réels")
+  assert_false(source.visible,"aucun double du personnage")
+  assert_null(place.story.staging.camera,"retour par une coupe sans panoramique vide")
+  assert_lte(place.followers.followers.size(),place.followers.trail.max_followers)
+  assert_eq(place.state.party.to_dict(),party,"ni actif, ni objet, ni récompense changés")
+  flags.erase(ScenePerformance.TABLEAU_FLAG)
+  assert_eq(place.state.flags,flags,"aucun nouveau drapeau persistant")
+  place.free()
+
+func _settle_recovery(place: Place) -> bool:
+ ScenePerformance.play(place.story,"tamo_relever")
+ for child: Node in place.get_children():
+  if child is ScenePerformance and child.id == "tamo_relever": child.settle()
+ return true

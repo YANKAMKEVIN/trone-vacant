@@ -28,6 +28,7 @@ var shot: Dictionary = {}
 ## Corps parlants de la scène : id → {frame, skeleton, model, pose, body}.
 var bodies: Dictionary = {}
 var reduced_motion: bool = false
+var cut_return: bool = false
 var _from: Dictionary = {}
 var _to: Dictionary = {}
 var _glide: float = 0.0
@@ -61,6 +62,7 @@ static func attach(target: StoryDirector) -> DialogueStaging:
 
 
 func _on_started(_scene_id: String) -> void:
+	cut_return = false
 	cut = DialogueCut.new(settings)
 	bodies.clear()
 	_last_other.clear()
@@ -175,7 +177,6 @@ func _act(who: String, partner: String, mood: String, step: Dictionary, speaking
 		DialogueGesture.speak(model, gesture, who)
 		_talk_until[who] = _time + clampf(str(step.get("texte_visible", step.get("texte", ""))).length() / LETTERS_PER_S, 0.8, 6.0)
 
-
 func _set_voice(face: FaceLife) -> void:
 	if is_instance_valid(_voice):
 		_voice.talking = false
@@ -262,7 +263,6 @@ func _on_finished(_scene_id: String) -> void:
 	PartyFollowers.focus_in(place, "")
 	_to_follow()
 
-
 ## Rend la main à la caméra d'exploration (en glissant, sauf mouvements réduits).
 func _to_follow() -> void:
 	if _key != null:
@@ -270,7 +270,7 @@ func _to_follow() -> void:
 	if shot.is_empty() or camera == null:
 		return
 	shot = {}
-	if reduced_motion or not place.is_inside_tree():
+	if reduced_motion or cut_return or not place.is_inside_tree():
 		_end_camera()
 		return
 	_from = _camera_pose()

@@ -63094,6 +63094,10 @@
         0.0,
         -7.0
       ]
+    },
+    "ch10_03_tamo": {
+      "compagnon": "tamo",
+      "coupe": true
     }
   },
   "tableaux_lieux": {

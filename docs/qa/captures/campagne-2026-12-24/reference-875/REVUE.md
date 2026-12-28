@@ -18,7 +18,7 @@ Revue : Tamo 0–40 s toutes les 5 s et image finale 1 029 ; Essomba 0–24 s to
 
 ## Ce qui interdit encore de déclarer ces scènes abouties
 
-- **Tamo disparaît au recrutement**, malgré la notification. Il reste en réserve lorsque les quatre actifs sont pleins ; cela est une règle de jeu à préserver. Il faut un raccord visuel, pas le rendre actif artificiellement.
+- **Tamo disparaît au recrutement**, malgré la notification. Il est actif dans le récit réel, mais troisième compagnon après le chef alors que deux corps seulement sont affichés. L’ordre de combat doit être préservé ; un raccord visuel suffit. La première interprétation « en réserve » était incorrecte.
 - Les témoins restent trop génériques ; un habitant marche aussi derrière le soin. Les regards doivent mieux suivre le patient sans agiter tout le groupe.
 - **Ngono porte une plaque rigide à la place du châle** au sol. La demande artistique précise existe dans `art/animation/ngono_chale/`. Ses avant-bras ont aussi un contraste excessif à vérifier dans les matériaux.
 - À 90 s, Essomba parle dos à un mur : l’intention du départ existe, sa destination spatiale reste confuse.
@@ -26,3 +26,7 @@ Revue : Tamo 0–40 s toutes les 5 s et image finale 1 029 ; Essomba 0–24 s to
 - Les flèches du siège restent racontées ; ne pas supprimer une description d’action non montrée.
 
 Le chapitre 10 produit exactement le même payload final que la continuité précédente, temps / position compris. Le siège conserve équipe, sac, bestiaire, récoltes et tous les drapeaux ; pose finale et temps changent avec les nouveaux déplacements. Aucune note de 18/20 n’est attribuée.
+
+## Correctif du raccord Tamo en cours de livraison
+
+Le diagnostic « réserve » a été rectifié : le vrai récit le rend actif ; le plafond d’affichage de deux corps l’écartait. Le raccord reprend maintenant sa racine dans un suiveur privilégié, sans changer l’ordre de combat. V1 rejetée après revue ; V3 choisit une coupe franche et replace le groupe avant le retour. Les 180 images du retour mesurées gardent au moins 1,121 m entre racines ; les natifs critiques montrent les silhouettes séparées. Voir `tamo-raccord-v3.json`. Validation ciblée : 34 tests / 195 assertions, cinq scripts. Cela reste un banc construit tant que la nouvelle continuité n’est pas revue.
