@@ -1,0 +1,56 @@
+{
+  "source": "daf759902d275233436f26960d1cf4585fd0177a",
+  "fichiers_source_comparés": 4287,
+  "ecarts_source": [],
+  "sauvegarde_entree_sha256": "52aa3746ce4e27f5fce53f7c6f8a818a4b88741b216f42fd507a23dce65471b0",
+  "parcours": "sortie exacte C13 avec serment du Grand Fleuve → fin siège et cour du palais",
+  "secondes_jouees": 1609.19999999887,
+  "secondes_reelles": 107.43,
+  "progression": true,
+  "cinematiques_passees": [],
+  "audio": "Dummy",
+  "capture_minimisee_des_creation": true,
+  "films": [
+    {
+      "video": "/private/tmp/codex-etonde-oath-continuity-v3.mp4",
+      "images": 493,
+      "audio": false
+    },
+    {
+      "video": "/private/tmp/codex-kouassi-oath-continuity-v3.mp4",
+      "images": 143,
+      "audio": false
+    },
+    {
+      "video": "/private/tmp/codex-jonction-oath-continuity-v3.mp4",
+      "images": 828,
+      "audio": false
+    }
+  ],
+  "relecture_sauvegarde": "enveloppe ouverte puis SaveCheck.differences(payload, GameState.to_dict()) : aucun écart ; deux victoires Kouassi présentes",
+  "comparaison_payload_qa_rejete": {
+    "party": true,
+    "bag": true,
+    "flags": true
+  },
+  "revue": "jonction ensemble 0–30 s / 5 s, retrait / relevé 25–30 s chaque seconde, retour 32–34 s relus",
+  "tests_etendus": {
+    "tests": 314,
+    "assertions": 9286,
+    "scripts": 47,
+    "secondes": 146.502,
+    "reussis": 314,
+    "avertissements_GUT": 4,
+    "deprecations": 4,
+    "ObjectDB_sortie": 14
+  },
+  "limites": [
+    "erreur moteur de texture 2D de la première passe non reproduite : cause intermittente non résolue",
+    "dominante orange du vrai soir",
+    "témoins regardent ailleurs",
+    "contacts et tissus encore stylisés",
+    "aucune fluidité humaine déduite des 24 fps imposées"
+  ],
+  "validation_artistique_complete": false,
+  "defaut_supplémentaire": "appui du départ de Kamé trop près du corps à 28 s ; corrigé dans le commit suivant, pas déclaré résolu par ce film"
+}

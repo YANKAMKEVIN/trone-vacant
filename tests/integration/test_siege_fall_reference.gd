@@ -121,6 +121,14 @@ func test_the_hands_are_lowered_before_the_twins_rise_without_teleporting() -> v
  for t in [1.2,2.7,3.1,4.8]:
   recovery._apply(t)
   await wait_physics_frames(6)
+ for at in [3.1,3.4,3.7,4.0,4.3,4.6,4.8]:
+  recovery._apply(at)
+  await wait_physics_frames(6)
+  for foot: String in ["LeftFoot","RightFoot"]:
+   var p: Vector3=recovery.hero.pose.last_points[foot]
+   for bone: String in ["Head","Spine2"]:
+    var body: Vector3=recovery.actors.abena.pose.last_points[bone]
+    assert_gt(Vector2(p.x,p.z).distance_to(Vector2(body.x,body.z)),.35,"les appuis contournent le crâne et le torse")
  assert_gt(float(recovery.hero.pose.last_points.Spine2.y)-15.,1.,"Kamé finit debout")
  assert_gt(float(recovery.actors.sika.pose.last_points.Spine2.y)-15.,1.,"Sika finit debout")
  assert_gte(float(recovery.actors.abena.pose.last_points.Head.y)-15.,.11,"corps soutenu")
