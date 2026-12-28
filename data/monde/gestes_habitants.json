@@ -9,6 +9,10 @@
     "parler": {"periode": 2.8, "os": [["RightArm", "x", -22, 10, 0], ["RightForeArm", "x", -48, 20, 60], ["LeftForeArm", "x", -26, 12, 210], ["Head", "x", 2, 4, 30]]},
     "saluer": {"periode": 0.8, "os": [["RightArm", "z", 105, 6, 0], ["RightForeArm", "z", 28, 22, 0], ["Head", "x", 5, 0, 0]]},
     "porter": {"periode": 3.0, "os": [["RightArm", "z", 118, 1, 0], ["RightForeArm", "z", 42, 1, 0]]},
-    "veiller": {"periode": 6.0, "os": [["Spine1", "y", 0, 14, 0], ["Head", "y", 0, 22, 20]]}
+    "veiller": {"periode": 6.0, "os": [["Spine1", "y", 0, 14, 0], ["Head", "y", 0, 22, 20]]},
+    "applaudir": {"periode": 0.62, "os": [["LeftArm", "x", -44, 3, 0], ["RightArm", "x", -44, 3, 0], ["LeftForeArm", "x", -52, 4, 0], ["RightForeArm", "x", -52, 4, 0], ["LeftForeArm", "y", -26, 16, 0, 0.8], ["RightForeArm", "y", 26, 16, 180, 0.8], ["Spine1", "z", 0, 3, 0]]},
+    "danser": {"periode": 1.24, "os": [["Spine", "z", 0, 7, 0], ["Spine1", "y", 0, 12, 90], ["LeftArm", "x", -58, 22, 0], ["RightArm", "x", -58, 22, 180], ["LeftForeArm", "x", -56, 14, 60], ["RightForeArm", "x", -56, 14, 240], ["Head", "z", 0, 6, 180]]},
+    "conter": {"periode": 4.2, "os": [["RightArm", "x", -62, 20, 0], ["RightForeArm", "x", -30, 16, 50], ["LeftArm", "x", -26, 12, 140], ["LeftForeArm", "x", -48, 14, 190], ["Spine1", "y", 0, 14, 90], ["Head", "x", -4, 5, 30]]},
+    "tambouriner": {"periode": 0.62, "os": [["Spine", "x", 12, 2, 0], ["LeftArm", "x", -34, 8, 0], ["RightArm", "x", -34, 8, 180], ["LeftForeArm", "x", -44, 20, 0, 0.7], ["RightForeArm", "x", -44, 20, 180, 0.7], ["Head", "x", 8, 5, 0]]}
   }
 }

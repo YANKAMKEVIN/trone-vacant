@@ -24,7 +24,8 @@ static func build(shafts: Array, parent: Node3D, moment: String = "") -> Node3D:
 
 ## Un rayon : `from` (centre de la fenêtre), `direction` (vers où tombe la lumière), `size`
 ## [largeur, hauteur] à la fenêtre, `length` en mètres, `color`, `intensity` (volume), `light`
-## (énergie de la tache au sol, 0 pour aucune), `dust` (nombre de grains de poussière).
+## (énergie de la tache au sol, 0 pour aucune), `tache` {centre [x, y, z], taille [l, L], tour (°), force} : le
+## dessin net de la baie posé sur le sol, `dust` (nombre de grains de poussière).
 static func place(shaft: Dictionary) -> Node3D:
 	var from: Array = shaft.get("from", [0.0, 3.0, 0.0])
 	var dir: Array = shaft.get("direction", [0.0, -0.6, 1.0])
@@ -43,10 +44,31 @@ static func place(shaft: Dictionary) -> Node3D:
 	var energy := float(shaft.get("light", 0.0))
 	if energy > 0.0:
 		node.add_child(_floor_light(length, energy, color, size))
+	if shaft.has("tache"):
+		node.add_child(_patch(shaft.tache, color, node.transform))
 	var dust := int(shaft.get("dust", 0))
 	if dust > 0:
 		node.add_child(_dust(half, dust, color))
 	return node
+
+
+## Dessin de la baie au sol, dans le repère du lieu ([param frame] : celui du rayon).
+static func _patch(spec: Dictionary, color: Color, frame: Transform3D) -> MeshInstance3D:
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(spec.taille[0], spec.taille[1])
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://game/world/light_patch.gdshader")
+	material.set_shader_parameter("couleur", color)
+	material.set_shader_parameter("force", float(spec.get("force", 0.4)))
+	var patch := MeshInstance3D.new()
+	patch.name = "Dessin"
+	patch.mesh = plane
+	patch.material_override = material
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var at := Transform3D(Basis(Vector3.UP, deg_to_rad(float(spec.get("tour", 180.0)))),
+		Vector3(spec.centre[0], spec.centre[1], spec.centre[2]))
+	patch.transform = frame.affine_inverse() * at
+	return patch
 
 
 static func _volume(half: Vector3, color: Color, intensity: float) -> MeshInstance3D:

@@ -1,0 +1,29 @@
+{
+  "_doc": "Chambre des enfants ([PalaceWork]), d'après PROLOGUE_APPARTEMENTS_FETE : solives et sablières au plafond. Les lampes à huile font partie des chevets (chevet.glb). Valeurs [D].",
+  "genre": "palais",
+  "surfaces": {
+    "bois": {
+      "albedo": "res://assets/decor/chapitre1/textures/bois_sombre.jpg",
+      "tile_m": 1.2,
+      "roughness": 0.9
+    }
+  },
+  "matieres": {
+    "bois": {
+      "surface": "bois",
+      "couleur": "d8b890",
+      "clarte": 3.4
+    },
+    "bois_clair": {
+      "surface": "bois",
+      "couleur": "e8c49a",
+      "clarte": 3.8
+    }
+  },
+  "poutres": {
+    "hauteur": 4.0,
+    "largeur": 10.0,
+    "profondeur": 14.0,
+    "nombre": 7
+  }
+}

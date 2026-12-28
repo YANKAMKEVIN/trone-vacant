@@ -49,6 +49,7 @@ static func build(layout: RoomLayout, root: Node3D, surfaces: Dictionary) -> Nod
 		_trees(spec.arbres, node)
 	PineGrove.build(spec.get("pins", []), layout, node)
 	CliffWall.build(spec.get("falaises", []), surfaces, node)
+	CliffWall.dress(spec.get("roches", {}), surfaces, root)
 	StoneWork.build(layout, spec, surfaces, node)
 	if spec.has("pieux"):
 		node.add_child(_stakes(spec.pieux))

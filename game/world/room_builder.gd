@@ -64,6 +64,8 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 			MountainYard.build(plan, surfaces, root)
 		elif str(plan.get("genre", "")) == "salle_monts":
 			GreatHall.build(plan, surfaces, root)
+		elif str(plan.get("genre", "")) == "palais":
+			PalaceWork.build(plan, surfaces, root, float(layout.data.get("lanternes", 1.0)))
 		else:
 			EkondoCourtyard.build(plan, surfaces.merged(plan.get("surfaces", {}), true), root)
 	WallHangings.build(layout.data.get("hangings", []), root)
@@ -73,6 +75,7 @@ static func build(layout: RoomLayout, parent: Node3D) -> Node3D:
 		TrailDressing.build(layout, root, surfaces)
 	SceneryScatter.build(layout, root)
 	Waterfalls.build(layout.data.get("cascades", []), root)
+	BasinFall.build(layout.data.get("chutes", []), surfaces, root)
 	PlaceSmoke.build(layout.data.get("fumees", []), root)
 	RunningWater.build(layout, root)
 	PlaceOutside.build(layout, root, surfaces)

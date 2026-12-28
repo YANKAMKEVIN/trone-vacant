@@ -141,6 +141,7 @@ func _ready() -> void:
 	camera_rig.height_scale = FollowCamera.height_scale_for(player.hero)
 	add_child(camera_rig)
 	camera_rig.snap()
+	_arrival_look(start)
 	if followers != null:
 		followers.snap()  # hors du regard de la caméra, qui vient d'arriver
 	player.gesture_began.connect(func(kind: String) -> void:
@@ -178,6 +179,15 @@ func _ready() -> void:
 	score = RegionScore.attach(self)
 	coach = CoachLayer.attach(self)
 	_build_sounds()
+
+
+## `regard_arrivee` du lieu {deg, depuis [x, z], rayon} : qui arrive là voit d'abord ce que le lieu a de haut.
+func _arrival_look(start: Vector3) -> void:
+	var look: Dictionary = layout.data.get("regard_arrivee", {})
+	if look.is_empty() or absf(wrapf(player.facing, -PI, PI)) > 0.6:
+		return
+	if Vector2(start.x, start.z).distance_to(Vector2(look.depuis[0], look.depuis[1])) <= float(look.rayon):
+		camera_rig.look_up(float(look.deg))
 
 
 ## Pose le héros, ses compagnons et la caméra en [param at] (x, z), dans le même lieu.

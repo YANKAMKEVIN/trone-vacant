@@ -40,7 +40,7 @@ func test_day_and_night_differ_and_the_tier_caps_the_crowd() -> void:
 	assert_has(ids.call(night), "veilleur_nord")
 	evening.choose(Vector2(8, 8))
 	var shown := evening.people.filter(func(p: Dictionary) -> bool: return (p.body as Node3D).visible).size()
-	assert_between(shown, 5, VillageLife.CROWD.moyen)
+	assert_between(shown, 5, VillageLife.crowd("moyen"))
 	for beast in evening.herd:
 		assert_lt((beast.mind as FaunaMind).home.distance_to(Vector2(-20, -22)), 4.0, "à l'enclos le soir")
 

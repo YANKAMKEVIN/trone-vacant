@@ -215,3 +215,13 @@ côté : le reculer d'un mètre vers le sol plat, ou l'enfoncer dans la pente.
 
 Appris : des joints effacés au milieu d'un pavage venaient de la texture, dont les bords avaient été fondus l'un dans
 l'autre (pierres dédoublées). `tools/assets/raccord_texture.py` recoud le centre net de l'image, sans génération.
+
+## Chute dans une vasque (`chutes`, `game/world/basin_fall.gd`)
+
+Une chute a un départ et une arrivée : `{id, faite, vasque, rayon, largeur, couleur, pierre, surface, bruine, filets}`. Trois
+voiles bombés dans un seul maillage (`basin_fall.gdshader`, filets sans image), nappe à cercles (`basin_pool.gdshader`),
+vasque tournée sur sa console, rochers de part et d'autre de l'encoche. Les rubans `cascades` ne changent pas.
+`dehors.roches {objets, roche, mousse, pente, relief}` donne à un objet modelé la roche des parois voisines ([CliffWall]).
+`regard_arrivee` d'un lieu `{deg, depuis: [x, z], rayon}` : qui arrive là, tourné vers le nord, a les yeux levés de `deg` ; le
+cadrage d'exploration revient après 2 m, ou dès que le pouce bouge la caméra ([FollowCamera].look_up). `maille` et `crete` d'une
+falaise : maille fine et faîte dentelé pour une paroi vue de près.

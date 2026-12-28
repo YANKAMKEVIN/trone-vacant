@@ -2,12 +2,13 @@ class_name VillageLife
 extends Node3D
 ## Vie d'un lieu (`data/monde/habitants/<lieu>.json`) : habitants qui travaillent, vont et viennent selon
 ## le moment du jour, regardent passer le héros et le saluent ; enfants qui courent derrière lui ; zébus au
-## pâturage, voiliers dans les tours, sons placés. Décor vivant : aucune collision, rien de sauvegardé.
+## pâturage, voiliers dans les tours, sons placés. `hauteur` d'un habitant : son socle (m, l'estrade) ;
+## `priorite` : toujours dessiné avant les autres (le griot). Décor vivant : aucune collision, rien de sauvegardé.
 
 const PATH: String = "res://data/monde/habitants/%s.json"
-## Au-delà, un habitant n'est ni animé ni dessiné, selon le niveau (m) ; et combien au plus à la fois [D].
+## Au-delà, un habitant n'est ni animé ni dessiné, selon le niveau (m) [D]. Combien au plus à la fois :
+## `habitants` du niveau (`data/graphics/tiers.json`), moins si le lieu le demande (`foule` : {niveau: nombre}).
 const REACH := {"haut": 52.0, "moyen": 34.0, "bas": 22.0}
-const CROWD := {"haut": 16, "moyen": 9, "bas": 4}
 ## Le héros est remarqué, puis salué (m) ; un enfant le suit sur cette durée (s) [D].
 const NOTICE: float = 7.0
 const GREET: float = 3.4
@@ -73,13 +74,21 @@ func _process(delta: float) -> void:
 		_graze(beast, delta, flat)
 
 
+static func crowd(tier: String, spec: Dictionary = {}) -> int:
+	var most := int(Graphics.tiers.settings(tier).get("habitants", 9))
+	return mini(most, int((spec.get("foule", {}) as Dictionary).get(tier, most)))
+
+
 ## Garde visibles les plus proches de [param hero], dans la limite du niveau.
 func choose(hero: Vector2) -> void:
 	var tier := Graphics.tier if REACH.has(Graphics.tier) else "moyen"
 	var near := people.filter(func(p: Dictionary) -> bool: return (p.at as Vector2).distance_to(hero) < float(REACH[tier]))
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var first := bool((a.spec as Dictionary).get("priorite", false))
+		if first != bool((b.spec as Dictionary).get("priorite", false)):
+			return first
 		return (a.at as Vector2).distance_squared_to(hero) < (b.at as Vector2).distance_squared_to(hero))
-	near = near.slice(0, int(CROWD[tier]))
+	near = near.slice(0, crowd(tier, spec))
 	for person in people:
 		var shown := person in near
 		var body := person.body as Node3D
@@ -184,7 +193,8 @@ static func _heading(direction: Vector2, fallback: float) -> float:
 
 func _stand(person: Dictionary, yaw: float) -> void:
 	var at: Vector2 = person.at
-	(person.body as Node3D).position = Vector3(at.x, place.layout.ground_y(at.x, at.y), at.y)
+	(person.body as Node3D).position = Vector3(at.x,
+		place.layout.ground_y(at.x, at.y) + float((person.spec as Dictionary).get("hauteur", 0.0)), at.y)
 	(person.body as Node3D).rotation.y = yaw
 
 

@@ -58,13 +58,15 @@ static func place(prop: Dictionary) -> Node3D:
 		_add_collider(body, str(prop.get("collider", "box")), box.size * factor,
 			float(prop.get("collider_scale", 1.0)))
 	var shadow := bool(prop.get("cast_shadow", true))
-	var tint := Color(str(prop.get("tint", "ffffff")))
+	# `clarte` : un bois trop sombre remonte au-dessus de sa propre valeur (comme les matières bâties).
+	var tint := Color(str(prop.get("tint", "ffffff"))) * float(prop.get("clarte", 1.0))
+	tint.a = 1.0
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if tint != Color.WHITE and not modeled:
 			_tint(mesh, tint, float(prop.get("reflet", -1.0)))
-	# « dense » : décor seul, masqué au niveau bas (à réserver aux objets sans collision).
+	# « dense » : décor seul, masqué au niveau bas, sa collision avec lui.
 	if bool(prop.get("dense", false)):
 		body.add_to_group(TrailDressing.DENSE_GROUP)
 	body.set_meta("size", box.size * factor)

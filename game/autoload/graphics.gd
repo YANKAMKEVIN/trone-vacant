@@ -104,3 +104,6 @@ func apply_to_scene(root: Node) -> void:
 	for node in root.find_children("*", "Node3D", true, false):
 		if node.is_in_group(TrailDressing.DENSE_GROUP):
 			(node as Node3D).visible = dense
+			# Un objet masqué ne retient plus le joueur ; affiché, il redevient solide.
+			for shape in node.find_children("*", "CollisionShape3D", true, false):
+				(shape as CollisionShape3D).set_deferred("disabled", not dense)
