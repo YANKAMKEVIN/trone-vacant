@@ -18,6 +18,7 @@ const SHOTS: Array[Dictionary] = [
 	{"nom": "appart_nuit_cible", "lieu": "appartements_aube", "kame": [0.0, 1.5], "vue": [0.0, 2.6, 6.6, 0.0, 0.9, -4.0]},
 	{"nom": "appart_nuit_joueur", "lieu": "appartements_aube", "kame": [0.0, 2.2]},
 	{"nom": "appart_nuit_fenetre", "lieu": "appartements_aube", "kame": [0.0, 1.5], "vue": [-4.2, 1.9, 3.6, 3.2, 1.0, -0.6]},
+	{"nom": "appart_chevets", "lieu": "appartements_aube", "kame": [0.0, 5.0], "vue": [0.0, 2.7, -1.6, 0.0, 1.0, -5.8]},
 	{"nom": "appart_nuit_nale", "lieu": "appartements_aube", "kame": [0.4, -1.6], "vue": [1.6, 1.7, 0.6, 0.0, 0.9, -5.0]},
 	{"nom": "appart_fete_cible", "lieu": "appartements_aube", "eclairage": "fete", "kame": [0.0, 1.5], "vue": [0.0, 2.6, 6.6, 0.0, 0.9, -4.0]},
 	{"nom": "appart_fete_joueur", "lieu": "appartements_aube", "eclairage": "fete", "kame": [0.0, 2.2]},

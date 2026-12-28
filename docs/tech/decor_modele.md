@@ -108,9 +108,9 @@ L'École des Monts (`ecole.py`) : grande salle sur sa terrasse, posée au-delà 
 
 ## Palais d'Ekondo (`genre: palais`, `game/world/palace_work.gd`)
 
-Plan `data/decor/<fichier>.json`, appelé par le champ `architecture` du lieu : `poutres` (solives et sablières), `lampes`
-(posées sur les chevets), `galeries` (deux étages, ou `auvent` : toit seul sur consoles) et `corniche`. Un appel de dessin par
+Plan `data/decor/<fichier>.json`, appelé par le champ `architecture` du lieu : `poutres` (solives et sablières),
+`galeries` (deux étages, ou `auvent` : toit seul sur consoles) et `corniche`. Un appel de dessin par
 matière et par ouvrage ; seuls les poteaux ont une collision. `lanternes` du lieu ou d'un éclairage (0 à 1) règle les lanternes et
-les fenêtres. Chambre des enfants : `chambre_aube.json`. Déplacer une lampe ou une torche des appartements demande
+les fenêtres. Chambre des enfants : `chambre_aube.json` ; ses lampes sont dans `chevet.glb`, aucune à poser. Déplacer une lampe ou une torche des appartements demande
 de recuire `base` et `nuit` (`tools/cuire_lumiere.sh appartements_aube [nuit]`, environ 3 min chacune). Grande cour : `palais_cour.json` ; ses invités
 sont dans `data/monde/habitants/grande_cour.json` (`hauteur` : socle d'un habitant, l'estrade du griot).

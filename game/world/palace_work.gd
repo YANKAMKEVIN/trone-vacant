@@ -2,7 +2,7 @@ class_name PalaceWork
 extends RefCounted
 ## Charpentes et galeries du palais d'Ekondo, d'après PROLOGUE_COUR_FETE et PROLOGUE_APPARTEMENTS_FETE :
 ## galeries à deux étages (poteaux, balustrade, avant-toit de tuiles, fenêtres, lanternes), auvents, corniche du
-## faîte des murs, poutres de plafond, lampes de chevet. Bâti depuis `data/decor/<fichier>.json` (`genre` : `palais`,
+## faîte des murs, poutres de plafond. Bâti depuis `data/decor/<fichier>.json` (`genre` : `palais`,
 ## champ `architecture` du lieu), regroupé par matière ([EkondoMesh]) : un appel de dessin par matière et par ouvrage.
 ##
 ## `lanternes` du lieu (0 à 1) : force des lanternes et des fenêtres ; un éclairage du lieu (`eclairages`) les éteint.
@@ -30,11 +30,6 @@ static func build(spec: Dictionary, surfaces: Dictionary, parent: Node3D, glow: 
 		_cornice(spec.corniche, root, m)
 	if spec.has("poutres"):
 		_beams(spec.poutres, root, m)
-	if spec.has("lampes"):
-		var kit := MountainYard._atelier(root, "Lampes", m)
-		for lamp: Array in spec.lampes:
-			_lamp(kit, Vector3(lamp[0], lamp[1], lamp[2]))
-		_finish(kit)
 	return root
 
 
@@ -181,19 +176,6 @@ static func _lantern(kit: EkondoMesh, at: Vector3, radius: float) -> void:
 	for y: float in [0.3, 2.55]:
 		kit.block(Vector3(radius, 0.05, radius), at - Vector3(0, radius * y, 0), "bois")
 	kit.block(Vector3(0.02, radius * 0.4, 0.02), at - Vector3(0, radius * 0.15, 0), "bois")
-
-
-## Lampe à huile posée en [param at] : socle, verre clair, anse.
-static func _lamp(kit: EkondoMesh, at: Vector3) -> void:
-	kit.frustum(0.05, 0.085, 0.07, at + Vector3(0, 0.035, 0), "bronze")
-	var glass := SphereMesh.new()
-	glass.radius = 0.075
-	glass.height = 0.2
-	glass.radial_segments = 12
-	glass.rings = 6
-	kit.put(glass, "lanterne", at + Vector3(0, 0.16, 0))
-	kit.frustum(0.03, 0.055, 0.05, at + Vector3(0, 0.27, 0), "bronze")
-	kit.ring(0.06, 0.012, at + Vector3(0, 0.33, 0), "bronze", Vector3(PI / 2.0, 0, 0))
 
 
 ## Corniche du faîte : bandeau de bois, abouts de solives, couvertine de tuiles. `murs` : [[x, z, tour, longueur], …].

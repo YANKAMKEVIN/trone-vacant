@@ -60,16 +60,18 @@ func test_moonbeam_comes_from_the_north_bay_and_reaches_nale() -> void:
 	assert_between(height, 0.8, 2.0)
 
 
-func test_bedroom_lamps_stand_on_their_tables() -> void:
-	var lamps: Array = DataFile.load_dict("res://data/decor/chambre_aube.json").lampes
+## Bug : une seconde lampe flottait au-dessus de celle que chevet.glb porte déjà.
+func test_bedside_tables_carry_a_single_lamp() -> void:
+	var place := _place("appartements_aube")
+	assert_not_null(place.get_node_or_null("Salle/Palais/Poutres"))
 	var tables: Array = RoomLayout.load_place("appartements_aube").data.props.filter(
 		func(p: Dictionary) -> bool: return str(p.id).begins_with("chevet"))
-	assert_eq(lamps.size(), tables.size())
-	for i in lamps.size():
-		assert_almost_eq(float(lamps[i][1]), float(tables[i].height), 0.01)
-		assert_lt(Vector2(lamps[i][0], lamps[i][2]).distance_to(
-			Vector2(tables[i].position[0], tables[i].position[2])), 0.25)
-	assert_not_null(_place("appartements_aube").get_node_or_null("Salle/Palais/Poutres"))
+	assert_eq(tables.size(), 3)
+	for mesh: MeshInstance3D in place.get_node("Salle/Palais").find_children("*", "MeshInstance3D", true, false):
+		var box := mesh.global_transform * mesh.get_aabb()
+		for table: Dictionary in tables:
+			var above := AABB(Vector3(table.position[0] - 0.4, float(table.height), table.position[2] - 0.4), Vector3(0.8, 1.2, 0.8))
+			assert_false(box.intersects(above), "%s au-dessus de %s" % [mesh.name, table.id])
 
 
 func test_gate_waterfall_starts_on_rock_and_ends_in_its_bowl() -> void:
