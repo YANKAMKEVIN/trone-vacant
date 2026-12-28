@@ -30,3 +30,14 @@ func test_the_held_hands_do_not_replace_the_injured_branchs_pose() -> void:
  assert_eq(loss.contacts_heros.kame.Right.os,"RightHand")
  assert_eq(loss.contacts.sika.Right.os,"LeftHand")
  assert_eq(loss.contacts.sika.Right.acteur,"nafi")
+
+func test_tidiane_keeps_his_party_identity_and_uses_his_adult_story_body() -> void:
+ for who in ["tidiane_guerrier","tidiane_eleve","tidiane"]:
+  var flags:={"fin.etre_cher":who}
+  var before:=flags.duplicate(true)
+  assert_eq(Cast.named("@fin.etre_cher",flags),"tidiane")
+  var source: Dictionary=DataFile.load_dict(ScenePerformance.STORY_PATH).scenes.jonction_corps.duplicate(true)
+  Cast.resolve(source,flags)
+  assert_true(source.acteurs.has("tidiane"))
+  assert_true(source.temoins.has("tidiane"))
+  assert_eq(flags,before,"l’identité d’équipe / décès n’est jamais réécrite")

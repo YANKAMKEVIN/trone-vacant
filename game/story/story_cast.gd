@@ -58,8 +58,10 @@ func refresh() -> void:
 	for member in members:
 		var body: StaticBody3D = member.body
 		var during := str(member.get("pendant", ""))
-		var here := StoryScene.holds(str(member.si), director.place.state.flags) and not body in _fighting \
-			and (during.is_empty() or during == scene_id)
+		var after := str(member.get("si_apres", ""))
+		var stays := not after.is_empty() and StoryScene.holds(after, director.place.state.flags)
+		var here := not body in _fighting and (stays or (StoryScene.holds(str(member.si), director.place.state.flags) \
+			and (during.is_empty() or during == scene_id)))
 		body.visible = here
 		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
@@ -113,7 +115,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	body.add_child(collider)
 	add_child(body)
 	members.append({"si": str(data.get("si_3d", data.get("si", ""))), "pendant": str(data.get("pendant", "")),
-		"body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
+		"si_apres": str(data.get("si_3d_apres", "")), "body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 
 func _volume() -> MeshInstance3D:

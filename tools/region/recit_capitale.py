@@ -83,6 +83,21 @@ def stealth():
 if __name__ == "__main__":
     pose(capitale.PLACE, "recit_capitale", "chapitres 12 à 14", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, sounds=SOUNDS, herds=HERDS,
          folk_if={"ville_": TOWN, "teint_": TOWN, "enfant": TOWN, "garde_": "ch12.etape & " + TOWN, "aube_": SIEGE})
+    # Les mêmes corps restent au sol après leur scène, exclusivement en 3D.
+    actors_file = "data/recit/declencheurs/capitale_region.json"
+    with open(os.path.join(ROOT, actors_file)) as stream:
+        actors_data = json.load(stream)
+    for actor in actors_data["acteurs"]:
+        if actor["id"].startswith("cher_"):
+            who = actor["personnage"]
+            actor["si_3d_apres"] = "recit.ch14_05_jonction & fin.issue=prix_fort & fin.etre_cher=" + who
+            if who == "tidiane":
+                aliases = ["tidiane", "tidiane_guerrier", "tidiane_eleve"]
+                actor["si_3d"] = " | ".join(key + "=" + name for key in ["fin.etre_cher", "fin.etre_cher_blesse"] for name in aliases)
+                actor["si_3d_apres"] = " | ".join("recit.ch14_05_jonction & fin.issue=prix_fort & fin.etre_cher=" + name for name in aliases)
+        elif actor["id"] == "etonde_porte":
+            actor["si_3d_apres"] = "recit.ch14_04_porte & ch14.etonde=tombee"
+    write(actors_file, actors_data, 1)
     write("data/recit/discretion/capitale_region.json", {"_doc": "Écrit par tools/region/recit_capitale.py : les toits (chapitre 12) et les jardins (chapitre 13) dans la région, jamais actifs ensemble. Valeurs [D].", "passages": stealth()}, 1)
     AWAKE = "ch14.palais=aube | ch14.palais=epilogue | ch14.palais=fin | chapitre14.fini"
     write("data/regions/capitale_recit.json", {

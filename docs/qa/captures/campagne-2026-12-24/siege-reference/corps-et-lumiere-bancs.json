@@ -1,0 +1,36 @@
+{
+  "base": "c9d369e4 + lots de travail corps et lumière",
+  "corps": {
+    "origine": "vraie sauvegarde QA de fin du siège, continuite-v3/chapitre14_region-save.json",
+    "capture": "corps-apres-reprise-v3.jpg",
+    "camera": "imposée par le banc après rechargement ; pas une nouvelle séquence continue",
+    "images": 16,
+    "code": 0,
+    "resultat": "même corps au sol, présent après rechargement ; décor sans panneau lisible",
+    "limites": "témoins restent trop génériques ; revue native Abéna seulement, les 13 autres cas ne sont pas déclarés vus"
+  },
+  "lumiere": {
+    "capture": "soir-calibre-banc-v6.jpg",
+    "moment": "soir",
+    "nature": "banc construit de la prise, vrai panneau, horaire du siège ; pas campagne",
+    "resultat": "peaux et dalles moins orangées, dominante chaude du soleil conservée",
+    "limites": "matériaux et coiffures restent stylisés"
+  },
+  "tests": {
+    "tests": 36,
+    "assertions": 639,
+    "scripts": 6,
+    "secondes": 19.167,
+    "resultat": "réussis, aucun script ignoré dans cette exécution"
+  },
+  "conducteur": [
+    "V1 corps : répertoire de sortie manquant, capture échouée ; pas défaut du jeu",
+    "V2 corps : limite du recorder atteinte exactement, arrêt QA avant nettoyage ; pas défaut du jeu",
+    "V3 corps : dossier et marge de limite corrigés, fin normale",
+    "test initial : reprise cour du palais déclenchée par le conducteur ; phase de fixture corrigée",
+    "tests élargis : fautes de syntaxe des nouveaux tests détectées et corrigées ; exécutions ignorées non comptées comme vertes"
+  ],
+  "audio": "Dummy, aucune piste enregistrée",
+  "volume_systeme": "inchangé",
+  "fenetres": "minimisées dès création"
+}

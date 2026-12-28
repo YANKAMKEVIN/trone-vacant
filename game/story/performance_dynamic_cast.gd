@@ -3,7 +3,7 @@ extends RefCounted
 ## drapeaux désigne (l'être cher du siège, `fin.etre_cher` : il change d'une partie à l'autre).
 ## Sans drapeau posé, l'acteur est retiré de la prise, avec ses réglages.
 
-const SECTIONS := ["acteurs", "pieds_au_sol", "vitesses_marche", "allures"]
+const SECTIONS := ["acteurs", "pieds_au_sol", "vitesses_marche", "allures", "temoins"]
 
 
 static func resolve(spec: Dictionary, flags: Dictionary) -> void:
@@ -35,5 +35,8 @@ static func resolve(spec: Dictionary, flags: Dictionary) -> void:
 static func named(key: String, flags: Dictionary) -> String:
 	for flag: String in key.substr(1).split("|"):
 		var who := str(flags.get(flag, ""))
-		if not who.is_empty() and who != "false": return who
+		if not who.is_empty() and who != "false":
+			if flag in ["fin.etre_cher", "fin.etre_cher_blesse"]:
+				who = str(SiegeEnding.data().get("etre_cher", {}).get("alias", {}).get(who, who))
+			return who
 	return ""

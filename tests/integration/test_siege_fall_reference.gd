@@ -189,3 +189,16 @@ func test_a_saved_held_hand_restores_without_replaying_the_fall_or_rewards() -> 
  assert_false(take.playing)
  assert_lt(float(take.hero.pose.last_contact_error.Right),.025)
  assert_eq(saved.party.to_dict(),party)
+
+func test_an_active_tidiane_uses_one_adult_story_body_during_the_fall() -> void:
+ var place:=await _place("jonction","tidiane_guerrier")
+ var take:=await _take(place,"jonction_fleches")
+ assert_not_null(take)
+ if take==null:return
+ assert_true(take.actors.has("tidiane"))
+ if not take.actors.has("tidiane"):return
+ assert_same(take.actors.tidiane.body,place.story.cast.member("cher_tidiane"))
+ assert_true(str(take.actors.tidiane.model.entry.model).contains("tidiane_adulte"))
+ if place.followers!=null:
+  for follower: Dictionary in place.followers.followers:
+   if follower.id=="tidiane_guerrier":assert_false(follower.body.is_visible_in_tree(),"aucun double suiveur debout")

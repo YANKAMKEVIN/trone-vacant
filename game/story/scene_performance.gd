@@ -66,11 +66,11 @@ static func forget(d: StoryDirector, scene_id: String) -> void:
 	if saved is Dictionary and str(saved.get("scene", "")) == scene_id:
 		d.host.state.flags.erase(TABLEAU_FLAG)
 
-
 func run() -> void:
 	place.story.title.hide_now()
 	place.story.subtitle.hide_now()
 	place.story.cast.refresh()
+	if place.followers != null: place.followers.refresh(false)
 	_insert_marks()
 	for who: String in spec.get("acteurs", {}):
 		var body := StagingCast.find(place, place.story.cast, who)
