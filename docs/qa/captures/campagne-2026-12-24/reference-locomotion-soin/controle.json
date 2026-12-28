@@ -60,6 +60,24 @@
       "secondes": 4.009,
       "code": 0
     },
-    "prefixe_instrumente": "en cours sur copie QA, aucune instrumentation runtime livrée"
+    "prefixe_instrumente": {
+      "scripts": 16,
+      "tests": 117,
+      "assertions": 5680,
+      "secondes": 49.091,
+      "code": 0,
+      "instrumentation_non_livree": true
+    },
+    "suite_complete_sans_instrumentation_relance": {
+      "scripts": 62,
+      "tests": 412,
+      "assertions": 11028,
+      "secondes": 168.906,
+      "code": 0,
+      "gut_warnings": 4,
+      "deprecations": 4,
+      "objectdb_fermeture": 14
+    },
+    "cause_du_premier_blocage_non_etablie": true
   }
 }
