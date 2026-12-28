@@ -1,0 +1,54 @@
+{
+  "source_base": "3281df4fd4b8395cabe5d13c67f11f668b6d1f2f",
+  "runtime_non_committe_au_tournage": {
+    "data/recit/interpretation_3d.json": "3f54f336eaee379909b803a5e3a3c4bd29e927d164da04c8b590f9d7c603d8b4",
+    "game/story/performance_observers.gd": "37c762278cee0bf1621ad4204e1b10923aee8cf9a49d06d5c2aca020a40ccbe3",
+    "game/story/performance_dynamic_cast.gd": "6223a321136067976246bbb384163fb1fe81e98b2d694f38362a986be5349d67",
+    "game/story/scene_performance.gd": "842269be4fc02a0fcb3eb78973fbdc2af0db987e6f0cf8a3c67df1b01ad23d1a"
+  },
+  "ciblage": {
+    "rouge_initial": "1 test, 22/30 assertions, regards et humeur absents",
+    "premier_correctif_refuse": "orientation du corps inversée : quatre erreurs angulaires de tête > 100 degrés",
+    "vert_final": {
+      "tests": 3,
+      "assertions": 54,
+      "secondes": 3.682
+    }
+  },
+  "regression": {
+    "scripts": 61,
+    "tests": 411,
+    "assertions": 11001,
+    "secondes": 178.949,
+    "gut_warnings": 4,
+    "deprecations": 4,
+    "objectdb_fermeture": 14
+  },
+  "banc_construit": {
+    "images": 429,
+    "duree": 17.875,
+    "fenetre_minimisee_des_creation": true,
+    "audio": false,
+    "fps_impose": 24,
+    "revue_secondes": [
+      13,
+      13.25,
+      13.5,
+      13.75,
+      14,
+      14.25
+    ],
+    "natifs_complementaires": [
+      360,
+      408
+    ],
+    "textures_gpu_fermeture": 7,
+    "video": "/private/tmp/codex-essomba-witness-v3.mp4"
+  },
+  "limites": [
+    "Réactions sobres, pas de performance faciale sur mesure.",
+    "Main Akissi trop fermée : brief artistique existant.",
+    "Nouvelle continuité sur commit identifié encore à produire.",
+    "Aucune conclusion sur fluidité humaine ni note automatique."
+  ]
+}

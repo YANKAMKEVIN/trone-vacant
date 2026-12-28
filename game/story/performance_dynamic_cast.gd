@@ -6,7 +6,7 @@ extends RefCounted
 const SECTIONS := ["acteurs", "pieds_au_sol", "vitesses_marche", "allures", "temoins"]
 
 
-static func resolve(spec: Dictionary, flags: Dictionary) -> void:
+static func resolve(spec: Dictionary, flags: Dictionary, place: Place = null) -> void:
 	# Variante de jeu seulement : les choix et drapeaux narratifs ne sont jamais modifiés.
 	for variant: Dictionary in spec.get("variantes", []):
 		if StoryScene.holds(str(variant.get("si", "")), flags):
@@ -30,6 +30,8 @@ static func resolve(spec: Dictionary, flags: Dictionary) -> void:
 				if not target.begins_with("@"): continue
 				if named(target, flags).is_empty(): hands.erase(side)
 				else: hands[side]["acteur"] = named(target, flags)
+
+	preload("res://game/story/performance_observers.gd").prepare(spec,place)
 
 
 static func named(key: String, flags: Dictionary) -> String:
