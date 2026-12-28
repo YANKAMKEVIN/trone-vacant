@@ -4,6 +4,7 @@ extends SkeletonModifier3D
 ## la flexion des jambes abaisse le bassin, plutôt que d'enfoncer le personnage dans le sol.
 
 var frame: Node3D
+var _face: FaceLife
 var angles: Dictionary = {}
 var breath: float = 0.0
 var clock: float = 0.0
@@ -43,6 +44,7 @@ static func attach_skeleton(skeleton: Skeleton3D, body: Node3D) -> PerformancePo
 	var pose := PerformancePose.new()
 	pose.name = "JeuCorps"
 	pose.frame = body
+	pose._face = FaceLife.of(body)
 	skeleton.add_child(pose)
 	return pose
 
@@ -136,6 +138,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
 		last_gaze_error = PerformanceReach.look(skel, frame, focus_point)
+		if is_instance_valid(_face): _face.look(focus_point)
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
 		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08

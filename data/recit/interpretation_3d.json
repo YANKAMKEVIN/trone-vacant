@@ -32827,7 +32827,10 @@
             ],
             "yaw": -54.7,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.35
           },
           {
             "temps": 4.4,
@@ -32837,7 +32840,10 @@
             ],
             "yaw": -54.7,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.35
           }
         ],
         "coumba": [
@@ -32849,7 +32855,10 @@
             ],
             "yaw": -71.0,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.35
           },
           {
             "temps": 4.4,
@@ -32859,7 +32868,10 @@
             ],
             "yaw": -71.0,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.35
           }
         ],
         "yande": [
@@ -32871,7 +32883,10 @@
             ],
             "yaw": -38.5,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.35
           },
           {
             "temps": 4.4,
@@ -32881,7 +32896,10 @@
             ],
             "yaw": -38.5,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.35
           }
         ],
         "tamo": [
@@ -32893,7 +32911,9 @@
             ],
             "yaw": 52.1,
             "pose": "a_terre",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "tristesse",
+            "expression": 0.8
           },
           {
             "temps": 4.4,
@@ -32903,7 +32923,9 @@
             ],
             "yaw": 52.1,
             "pose": "a_terre",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "humeur": "tristesse",
+            "expression": 0.8
           }
         ]
       },
@@ -58306,7 +58328,10 @@
             ],
             "yaw": -54.7,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.25
           },
           {
             "temps": 3.6,
@@ -58316,7 +58341,10 @@
             ],
             "yaw": -54.7,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.25
           }
         ],
         "coumba": [
@@ -58328,7 +58356,10 @@
             ],
             "yaw": -71.0,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.25
           },
           {
             "temps": 3.6,
@@ -58338,7 +58369,10 @@
             ],
             "yaw": -71.0,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.25
           }
         ],
         "yande": [
@@ -58350,7 +58384,10 @@
             ],
             "yaw": -38.5,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.25
           },
           {
             "temps": 3.6,
@@ -58360,7 +58397,10 @@
             ],
             "yaw": -38.5,
             "pose": "",
-            "souffle": 0.2
+            "souffle": 0.2,
+            "regard": "tamo",
+            "humeur": "tristesse",
+            "expression": 0.25
           }
         ],
         "tamo": [
@@ -58374,7 +58414,9 @@
             "pose": "a_terre",
             "contact": 0,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.65
           },
           {
             "temps": 0.9,
@@ -58386,7 +58428,9 @@
             "pose": "redresse",
             "contact": 0,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.65
           },
           {
             "temps": 1.8,
@@ -58398,7 +58442,9 @@
             "pose": "appui_genou",
             "contact": 0,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.65
           },
           {
             "temps": 3.1,
@@ -58411,7 +58457,8 @@
             "contact": 0,
             "souffle": 0.12,
             "regard": "sika",
-            "humeur": "triste"
+            "humeur": "tristesse",
+            "expression": 0.65
           },
           {
             "temps": 3.6,
@@ -58424,7 +58471,8 @@
             "contact": 0,
             "souffle": 0.12,
             "regard": "sika",
-            "humeur": "triste"
+            "humeur": "tristesse",
+            "expression": 0.65
           }
         ]
       },

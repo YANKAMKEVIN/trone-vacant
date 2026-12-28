@@ -106,6 +106,10 @@ func test_a_saved_care_restores_the_touch_without_recruiting_or_spending() -> vo
  assert_lt(float(pose.last_contact_error.get("Right",INF)),.04)
  assert_eq(restored.state.party.to_dict(),party)
  assert_false(restored.state.flags.get("tamo.compagnon",false))
+ var witness := StagingCast.find(restored,restored.story.cast,"ndeye")
+ var witness_face := FaceLife.of(witness.frame)
+ assert_not_null(witness_face)
+ if witness_face != null: assert_true(witness_face.target.is_finite(),"la reprise restaure aussi les yeux du témoin")
  restored.free()
 
 func test_reduced_motion_and_skip_finish_in_the_same_released_state() -> void:
@@ -161,3 +165,49 @@ func _settle_recovery(place: Place) -> bool:
  for child: Node in place.get_children():
   if child is ScenePerformance and child.id == "tamo_relever": child.settle()
  return true
+
+func test_witnesses_look_at_the_patient_instead_of_staring_past_the_care() -> void:
+ for absent in [false,true]:
+  var place := await _place()
+  if absent:
+   PartyEvents.apply(place.state.party,"quitte",{"combattant":"ndeye"})
+   place.story.host.party_changed()
+  ScenePerformance.play(place.story,"tamo_soin")
+  var take := place.get_node("Interpretation") as ScenePerformance
+  take.set_process(false)
+  for frame in 30:
+   take._apply(3.4)
+   await wait_process_frames(1)
+  var patient: PerformancePose = take.actors.tamo.pose
+  var watched := 0
+  for who: String in take.actors:
+   if who == "tamo": continue
+   watched += 1
+   var pose: PerformancePose = take.actors[who].pose
+   assert_true(pose.focus_point.is_finite(),who+": cible réelle du regard")
+   assert_lt(pose.focus_point.distance_to(patient.last_points.Head),.3,who+": regard vers le patient")
+   assert_lt(pose.last_gaze_error,.5,who+": tête effectivement orientée")
+   var face := FaceLife.of(take.actors[who].model)
+   assert_not_null(face)
+   if face != null:
+    assert_true(face.target.is_finite(),who+": les yeux suivent aussi")
+  assert_eq(watched,2,"deux témoins visibles, aucun troisième corps forcé")
+  var face := FaceLife.of(take.actors.tamo.model)
+  assert_false(face._mood.is_empty(),"la douleur ne se perd pas sur une humeur inconnue")
+  take.settle()
+  place.free()
+
+func test_reduced_care_keeps_the_witness_eyes_bound_after_the_take_settles() -> void:
+ Settings.values.switches["mouvements_reduits"] = true
+ var place := await _place()
+ await ScenePerformance.play(place.story,"tamo_soin")
+ var take := place.get_node("Interpretation") as ScenePerformance
+ assert_false(take.playing)
+ await wait_process_frames(12)
+ for who: String in take.actors:
+  if who == "tamo": continue
+  var pose: PerformancePose = take.actors[who].pose
+  var face := FaceLife.of(take.actors[who].model)
+  assert_true(pose.focus_point.is_finite(),who+": le tableau tient le regard")
+  assert_true(face.target.is_finite(),who+": les yeux restent liés sans piste en lecture")
+ place.free()

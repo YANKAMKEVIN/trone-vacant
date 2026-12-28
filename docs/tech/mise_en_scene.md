@@ -141,3 +141,8 @@ et [TriangleMesh.intersect_segment](https://docs.godotengine.org/en/stable/class
 `interpretation_3d.json.retours.<scene>.compagnon` peut nommer le nouveau compagnon qui doit rester visible après son récit. `recruit_handoff_3d.gd` (helper sans classe globale) mémorise sa racine réelle avant la fin ; au différé, après retrait du PNJ et libération du dialogue, `PartyFollowers.focus` lui donne une place dans le plafond de corps existant et reprend ses appuis / orientation. Le suivi normal reprend ensuite. Aucun ordre d’équipe, actif / réserve, gain ou drapeau n’est changé ; la priorité visuelle utilise le même état transitoire que les interlocuteurs. Si une nouvelle scène a commencé, si le corps est encore montré par le récit ou si le personnage n’est pas dans l’équipe, aucun corps n’est forcé. `coupe:true` sur ce retour choisit une coupe franche vers la caméra de jeu plutôt que son glissement à travers le décor. La 2D ne passe pas par ce retour 3D.
 
 La coupe explicite transmet aussi `instant:true` à `FollowCamera.set_dialogue` : tous les paramètres d’exploration sont appliqués synchroniquement, avant le premier rendu, plutôt qu’un tween de durée nulle. Le réglage mouvements réduits utilise le même chemin. Les transitions ordinaires gardent leur durée configurée.
+
+
+### Regard d’une pose tenue
+
+`PerformancePose` lie aussi les yeux au point calculé pour la tête. Le visage est retrouvé une fois à l’attachement ; la cible est actualisée après calcul du squelette. Une prise terminée / restaurée ou jouée en mouvements réduits garde donc ses yeux orientés sans dépendre de `_apply` encore exécuté à chaque image. Cela ne change ni l’humeur ni la fermeture des paupières ; la libération existante du personnage rend le regard au dialogue / repos.

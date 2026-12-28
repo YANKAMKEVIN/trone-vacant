@@ -1,0 +1,65 @@
+{
+  "base": "de8186dfa36000f96b8c9cf75d6cda555dc3fcf8",
+  "patch_sha256": "92ed1420a6c3c9bf1a0627cb007ec4c6745ccbf8edd7b0786d3f1c4ee67e212e",
+  "fichiers": {
+    "data/recit/interpretation_3d.json": "247196880757ce4402132b6a751b13143d2bf82807693ade4a815941a83835e5",
+    "game/characters/performance_pose.gd": "ea73e8686832637c640149fee09b1b15b513096bce4fc167b2a1a8ff499bb8cd",
+    "tests/integration/test_tamo_healing_contact.gd": "2d99e7f9e8e4ce517afe4b2a1d9c603771cc4eaea8ccb2de2adc0df6c73447d2"
+  },
+  "tests_cibles": {
+    "tests": 7,
+    "assertions": 100,
+    "secondes": 6.337,
+    "red_isole_ancien_pose": "7 tests, 97/100 assertions, trois échecs réels : reprise et mouvements réduits"
+  },
+  "suite_etendue": {
+    "scripts": 58,
+    "tests": 400,
+    "assertions": 10916,
+    "secondes": 157.643,
+    "warnings_gut": 4,
+    "deprecated": 4,
+    "objectdb_fermeture": 14,
+    "precedente_fermeture": 15,
+    "nettoyage": "Le nouveau banc termine explicitement ses prises avant libération."
+  },
+  "captures": {
+    "construites": true,
+    "audio": "Dummy, MP4 sans piste",
+    "fenetres": "minimisées dès la création",
+    "cadence_fixe": 24,
+    "tamo": {
+      "images": 740,
+      "film": "/private/tmp/codex-tamo-regards-v2.mp4",
+      "revue": "soin / retrait / redressement 3, 6, 9, 12, 15 s"
+    },
+    "essomba": {
+      "images": 520,
+      "film": "/private/tmp/codex-essomba-regards-v1.mp4",
+      "revue": "0, 4, 8, 12, 16, 20 s et natif 400",
+      "avertissements": [
+        "7 textures GPU à la fermeture"
+      ]
+    }
+  },
+  "conducteur": {
+    "premier_test_reprise": "Cherchait le visage via model, nul pour un suiveur ; correction vers frame.",
+    "preuve_rouge": "Fixture corrigée rejouée avec ancien PerformancePose et mêmes données dans une copie QA isolée ; trois échecs confirmés.",
+    "troisieme_temoin": "Premier test supposait Yandé toujours visible ; corrigé pour respecter deux corps, cas Ndèye présente puis absente."
+  },
+  "continuite_de8186": {
+    "git_files": 13014,
+    "derive": [],
+    "seconds_jouees": 5278.55000000733,
+    "secondes_reelles": 252.89,
+    "session": "valide",
+    "payload_final_identique_960": true,
+    "enveloppe_et_gamestate": "valides sans écart",
+    "journal_erreurs_et_avertissements": []
+  },
+  "limites": [
+    "Continuités sur le présent correctif de regards à produire après commit.",
+    "Compagnons autour de la mort d’Essomba encore passifs : prochain lot.",
+    "Finesse des doigts et expressions encore limitée ; aucune note 18/20."
+  ]
+}
