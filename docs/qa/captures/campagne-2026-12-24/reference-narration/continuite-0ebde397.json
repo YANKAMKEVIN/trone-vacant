@@ -1,0 +1,83 @@
+{
+  "source": "0ebde3979a59c96ecd96a32af9d01c3c0639ef1e",
+  "sources_figees": [
+    {
+      "copie": "/private/tmp/codex-scenes-narration-final",
+      "fichiers": 13068,
+      "derive": []
+    },
+    {
+      "copie": "/private/tmp/codex-scenes-narration-palais",
+      "fichiers": 13068,
+      "derive": []
+    }
+  ],
+  "assets_et_cache_independants": true,
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "cadence_imposee": 24,
+  "sessions_valides": true,
+  "enveloppes_valides": true,
+  "reconstruction_gamestate_differences": [],
+  "comparaison_payload": "seul play_time diffère, tous les autres champs identiques",
+  "parcours": {
+    "tamo": {
+      "bot_ok": true,
+      "problemes": [],
+      "secondes_jouees": 5227.68,
+      "secondes_reelles": 247.98,
+      "champs_payload_differents": [
+        "play_time"
+      ],
+      "play_time_nouveau": 34759.253333343964,
+      "play_time_precedent": 34766.69333334548
+    },
+    "essomba": {
+      "bot_ok": true,
+      "problemes": [],
+      "secondes_jouees": 1293.89,
+      "secondes_reelles": 91.32,
+      "champs_payload_differents": [
+        "play_time"
+      ],
+      "play_time_nouveau": 43606.20333514363,
+      "play_time_precedent": 43610.70333514455
+    }
+  },
+  "films": {
+    "tamo": {
+      "images": 971,
+      "secondes": 40.458333333333336,
+      "revue_secondes": [
+        0,
+        4,
+        8,
+        9,
+        10,
+        33,
+        35,
+        37,
+        39
+      ]
+    },
+    "essomba": {
+      "images": 498,
+      "secondes": 20.75,
+      "revue_secondes": [
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "textures_gpu_fermeture": 7
+    }
+  },
+  "defauts_restants": [
+    "Tamo : Sika relève trop le menton vers 8 s, revient en place vers 9 s.",
+    "Tamo : aide Serments et notification se superposent après la scène.",
+    "Essomba : ancien plan du début du geste coupe les visages ; lot de cadrage suivant en cours.",
+    "Main Akissi trop fermée : demande artistique déjà livrée.",
+    "Revue Ngono/serment de cet autre extrait encore partielle ; ne pas déclarer la campagne entière revue."
+  ]
+}
