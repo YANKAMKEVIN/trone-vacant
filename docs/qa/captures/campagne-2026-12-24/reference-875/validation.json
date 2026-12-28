@@ -1,0 +1,192 @@
+{
+  "source": "875ae2b7b7596b30009b2c301045375dc761079d",
+  "fichiers_git_figes": 11204,
+  "assets_et_cache_import_isoles": true,
+  "derive_source_apres_import_et_parcours": [],
+  "tests": {
+    "scripts": 57,
+    "tests": 380,
+    "assertions": 10801,
+    "secondes": 150.566,
+    "warnings_gut": 4,
+    "deprecated": 4,
+    "objectdb_fermeture": 14,
+    "journal": "/private/tmp/final-reference-875-tests.log"
+  },
+  "audio": "Dummy ; vidéos sans piste audio",
+  "cadence": "24 fixed-fps ; aucune conclusion de fluidité humaine",
+  "sauvegardes": {
+    "enveloppes_valides": 3,
+    "differences_gamestate": [],
+    "siege_etat_jeu_identique_daf75990": [
+      "party",
+      "flags",
+      "bestiaire",
+      "equipes",
+      "recolte",
+      "moment"
+    ],
+    "tamo_tout_payload_identique_continuite_v2": true
+  },
+  "parcours": {
+    "siege": {
+      "secondes_jouees": 1609.31666666553,
+      "secondes_reelles": 99.46,
+      "bot_ok": true,
+      "problemes": [],
+      "check_session": "réussi",
+      "journal_avertissements": [],
+      "sauvegarde_sha256": {
+        "chapitre14_region-save.json": "ec57d9d6a97539e1caecb976b4118c02b5042506ec3c3020d7566d9b612a598b"
+      }
+    },
+    "tamo": {
+      "secondes_jouees": 5278.55000000733,
+      "secondes_reelles": 277.36,
+      "bot_ok": true,
+      "problemes": [],
+      "check_session": "réussi",
+      "journal_avertissements": [
+        "WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available..."
+      ],
+      "sauvegarde_sha256": {
+        "chapitre10_region-save.json": "58652896b693de763e98f7a8103fa47cd248c4a5b556928399b16ab03e0afdab"
+      }
+    },
+    "palais": {
+      "secondes_jouees": 1304.53333333248,
+      "secondes_reelles": 108.3,
+      "bot_ok": true,
+      "problemes": [],
+      "check_session": "réussi",
+      "journal_avertissements": [
+        "WARNING: 7 RIDs of type \"Texture\" were leaked."
+      ],
+      "sauvegarde_sha256": {
+        "chapitre14_palais_region-save.json": "51467089dcdd987a2c06838e2efc550b9f388f50b88279a38cd08f4aee279cc1"
+      }
+    }
+  },
+  "limites": [
+    "Tamo disparaît au recrutement : raccord à corriger, pas scène achevée.",
+    "Châle rigide de Ngono : brief artistique séparé.",
+    "Témoins encore génériques ; flèches du siège non représentées.",
+    "Balcon de couronnement partiel et ressource Mariam manquante."
+  ],
+  "defauts_conducteur": [
+    "Premier essai palais utilisait ancienne route grande_cour pour sauvegarde capitale_region : échec explicite, exclu.",
+    "Deuxième essai interrompu : déconnexion sur nouveau lieu et rendu réactivé par libération du recorder ; exclu.",
+    "Troisième essai complet et contrôlé avec conducteur corrigé."
+  ],
+  "note": null,
+  "ngono": {
+    "images": 2798,
+    "secondes": 116.58333333333333,
+    "reperes": [
+      {
+        "image": 38,
+        "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous."
+      },
+      {
+        "image": 270,
+        "texte": "Tu parles comme un homme qui a déjà choisi."
+      },
+      {
+        "image": 421,
+        "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+      },
+      {
+        "image": 647,
+        "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+      },
+      {
+        "image": 720,
+        "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+      },
+      {
+        "image": 894,
+        "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+      },
+      {
+        "image": 1076,
+        "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+      },
+      {
+        "image": 1191,
+        "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+      },
+      {
+        "image": 1507,
+        "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit."
+      },
+      {
+        "image": 1725,
+        "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait."
+      },
+      {
+        "image": 1992,
+        "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle."
+      },
+      {
+        "image": 2125,
+        "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici."
+      },
+      {
+        "image": 2459,
+        "texte": "(Elle prend la main de son frère.) La dernière fois qu'on s'est tenu la main devant cette salle, on avait douze ans."
+      },
+      {
+        "image": 2617,
+        "texte": "Cette fois, personne ne la lâche."
+      },
+      {
+        "image": 2763,
+        "texte": "(Debout au pied de l'estrade, sous le rai de la verrière.) Vous êtes entrés par la porte du fleuve. Comme des voleurs. Comme la nuit où vous êtes sortis."
+      }
+    ]
+  },
+  "essomba": {
+    "images": 606,
+    "secondes": 25.25,
+    "reperes": [
+      {
+        "image": 124,
+        "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui."
+      },
+      {
+        "image": 198,
+        "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su."
+      },
+      {
+        "image": 398,
+        "texte": "(Il ne répond pas. Akissi lui ferme les yeux.)"
+      },
+      {
+        "image": 571,
+        "texte": "(Le jour se lève sur les dalles de la cour.) C'est la première aube que je vois ici depuis sept ans."
+      }
+    ]
+  },
+  "tamo": {
+    "images": 1030,
+    "secondes": 42.916666666666664,
+    "reperes": [
+      {
+        "image": 105,
+        "texte": "(Elle pose les mains sur ses côtes. La lumière vient, douce. Il serre les dents et ne dit rien.)"
+      },
+      {
+        "image": 371,
+        "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir."
+      },
+      {
+        "image": 610,
+        "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens."
+      },
+      {
+        "image": 852,
+        "texte": "Il parle peu, mais quand il parle, il dit oui. Je l'aime bien."
+      }
+    ]
+  }
+}
