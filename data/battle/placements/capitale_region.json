@@ -8,7 +8,7 @@
     {"id": "breche_renfort", "rencontre": "ch14_breche_renfort", "regard_deg": 180.0, "terrain": {"centre": [-41.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
     {"id": "bakary", "rencontre": "ch14_bakary", "regard_deg": 180.0, "terrain": {"centre": [-41.0, 40.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
     {"id": "montee", "rencontre": "ch14_porte_montee", "regard_deg": 180.0, "terrain": {"centre": [92.0, -16.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
-    {"id": "kouassi", "rencontre": "ch14_kouassi", "regard_deg": 180.0, "terrain": {"centre": [92.0, -22.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "kouassi_siege", "rencontre": "ch14_kouassi", "regard_deg": 180.0, "terrain": {"centre": [92.0, -22.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true, "victoire_legacy": {"drapeau": "combat.kouassi", "issue": "issue.kouassi", "ennemi": "kouassi_siege", "si": "ch14.bakary=rallie"}},
     {"id": "kouassi_seule", "rencontre": "ch14_kouassi_seule", "regard_deg": 180.0, "terrain": {"centre": [92.0, -22.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true}
   ]
 }

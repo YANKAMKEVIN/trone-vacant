@@ -59,6 +59,7 @@ func _ready() -> void:
 		if posts == null and data.has("guet"):
 			posts = GuardPosts2D.create(place, data.get("guet", {}))
 		for entry: Dictionary in data.get("rencontres", []):
+			preload("res://core/battle/encounter_legacy_victory.gd").restore(place.state,entry)
 			if StoryScene.holds(String(entry.get("si", "")), place.state.flags):
 				_entries.append(entry)
 	if posts == null:

@@ -28,7 +28,7 @@
       "sur_demande": true
     },
     {
-      "id": "kouassi",
+      "id": "kouassi_siege",
       "rencontre": "ch14_kouassi",
       "regard_deg": 180.0,
       "terrain": {
@@ -42,7 +42,13 @@
           "hauteur": 4.4
         }
       },
-      "sur_demande": true
+      "sur_demande": true,
+      "victoire_legacy": {
+        "drapeau": "combat.kouassi",
+        "ennemi": "kouassi_siege",
+        "si": "ch14.bakary=rallie",
+        "issue": "issue.kouassi"
+      }
     },
     {
       "id": "kouassi_seule",

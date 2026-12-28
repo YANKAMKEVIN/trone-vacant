@@ -98,7 +98,7 @@ func test_capital_commanders_yield_to_their_siege_profiles() -> void:
 		var phase := "plaine" if commander == "modou" else "porte"
 		var place := await _place("capitale_region", {"heros": "kame", "chapitre1.fini": true,
 			"ch14.etape": phase})
-		_yields(place, commander, [commander] as Array[String])
+		_yields(place, "kouassi_siege" if commander=="kouassi" else commander, [commander] as Array[String])
 
 
 func test_yande_has_a_body_for_her_meeting_and_bakary_replies() -> void:

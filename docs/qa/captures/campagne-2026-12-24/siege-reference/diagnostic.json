@@ -1,0 +1,62 @@
+{
+  "source": "e6d8f0e21b568767207561cdfec743628b95ad36",
+  "sauvegarde": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch13-12dc5698/chapitre13_region-save.json",
+  "sha256_sauvegarde": "52aa3746ce4e27f5fce53f7c6f8a818a4b88741b216f42fd507a23dce65471b0",
+  "parcours_sans_reinitialisation": true,
+  "ok_du_bot": true,
+  "validation_qa": false,
+  "secondes_jouees": 1317.39999999913,
+  "secondes_reelles": 78.89,
+  "defaut_jeu": "combat.kouassi du chapitre 11 fait disparaître le combat Kouassi du siège ; avertissement du vrai récit malgré un bot vert.",
+  "mesures_avant": {
+    "etonde_tete_au_dessus_sol": 0.060674,
+    "abena_tete_au_dessus_sol": 0.03819
+  },
+  "films": [
+    {
+      "video": "/private/tmp/codex-etonde-oath-continuity-v1.mp4",
+      "images": 493,
+      "audio": false,
+      "revue": "14–20,5 s à une image par seconde relus."
+    },
+    {
+      "video": "/private/tmp/codex-jonction-oath-continuity-v1.mp4",
+      "images": 740,
+      "audio": false,
+      "revue": "8–22 s toutes les deux secondes relus."
+    }
+  ],
+  "conducteur": [
+    "Premier banc de prise isolée : mauvais placement de héros, caméra non concluante.",
+    "Premier départ 5ac3a57d sans serment : Étondè normalement absente ; capture de combats automatiques interrompue, pas déclarée validée.",
+    "Reprise 12dc5698 avec serment réellement présent, sans drapeau injecté.",
+    "Deux extraits du même parcours ; combats joués normalement entre eux."
+  ],
+  "limites": [
+    "Aucune fluidité humaine déduite de la cadence fixe.",
+    "État du siège non validé tant que le combat manquant et les défauts visuels ne sont pas corrigés."
+  ],
+  "regression_combat": {
+    "reproduction_avant": {
+      "tests": 2,
+      "assertions": 4,
+      "echecs": 2
+    },
+    "cibles_apres": {
+      "scripts": 3,
+      "tests": 23,
+      "assertions": 1655
+    },
+    "etendus_apres": {
+      "scripts": 38,
+      "tests": 242,
+      "assertions": 8833,
+      "secondes": 124.726,
+      "avertissements_gut": 4,
+      "deprecations": 4,
+      "objectdb_sortie": 14
+    },
+    "migration": "Ancien drapeau + issue victoire + adversaire du siège vaincu + branche Bakary rallié. Aucun gain ; ancienne ancre du récit conservée.",
+    "validation_native_apres": "À produire sur commit identifié."
+  }
+}

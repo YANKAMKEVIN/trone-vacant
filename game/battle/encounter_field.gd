@@ -69,6 +69,7 @@ func _ready() -> void:
 		if _settings.is_empty():
 			_settings = data.get("guet", {})
 		for entry: Dictionary in data.get("rencontres", []):
+			preload("res://core/battle/encounter_legacy_victory.gd").restore(place.state,entry)
 			_entries.append(entry)
 			if _wanted(entry):
 				guards.append(_post(entry))

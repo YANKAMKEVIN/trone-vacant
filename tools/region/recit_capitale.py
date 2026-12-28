@@ -39,7 +39,7 @@ CROWD = {
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)
 FIGHTS = {
     "patrouille_faubourg": (F, [-108, 82], *WEST), "plaine_centre": (S, [0, 98], *NORTH), "modou": (S, [0, 75], *NORTH), "breche": (B, [-41, 40], *NORTH), "breche_renfort": (B, [-41, 40], *NORTH), "bakary": (B, [-41, 40], *NORTH),
-    "montee": (P, [92, -16], *NORTH), "kouassi": (P, [92, -22], *NORTH), "kouassi_seule": (P, [92, -22], *NORTH),
+    "montee": (P, [92, -16], *NORTH), "kouassi_siege": (P, [92, -22], *NORTH), "kouassi_seule": (P, [92, -22], *NORTH),
 }
 FREE = "chapitre14.fini"
 LINES = [

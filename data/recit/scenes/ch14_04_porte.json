@@ -67,7 +67,8 @@
     },
     {
       "evenement": "combat",
-      "groupe": "kouassi"
+      "groupe": "kouassi_siege",
+      "id": "kouassi"
     },
     {
       "cinematique": true
