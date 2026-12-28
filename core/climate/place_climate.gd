@@ -35,6 +35,10 @@ static func conditions(catalog: ClimateCatalog, block: Dictionary, override: Dic
 		chapter_of(catalog, region, block, flags), flags)
 	if region == String(block.get("region", "")):
 		result["lumiere"] = calibrated(result.get("lumiere", {}), block.get("etalonnage", {}), moment)
+		# Retouches purement visuelles du récit ; aucun drapeau ni effet météo n’est changé.
+		for variant: Dictionary in block.get("etalonnages_conditionnels", []):
+			if StoryScene.holds(str(variant.get("si", "")), flags):
+				result["lumiere"] = calibrated(result.lumiere, variant.get("etalonnage", {}), moment)
 	return result
 
 

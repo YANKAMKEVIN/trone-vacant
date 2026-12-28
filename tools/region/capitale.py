@@ -101,6 +101,8 @@ FEET = {"tour_rempart": .9, "maison_ekondo": .9, "maison_ekondo_claire": .9, "ma
 COURONNEMENT_SOIR = {'soleil': '#FFD2AD', 'energie': 1.4, 'ambiance': '#9696AE', 'exposition': 1.0, 'contraste': 1.04, 'contre_jour': {'couleur': '#A7B7D6', 'energie': 0.35}}
 COURONNEMENT_CLE = {'plans': ['rapproche', 'gros_plan', 'insert'], 'couleur': 'e4e9f2', 'energie': {'rapproche': 1.35, 'gros_plan': 1.6, 'insert': 1.0}}
 
+SIEGE_SOIR = {'soleil': '#FFE0C0', 'energie': 1.25, 'ambiance': '#9A9AA8', 'saturation': 0.95, 'contraste': 1.02, 'exposition': 1.0, 'contre_jour': {'couleur': '#A7B7D6', 'energie': 0.32}}
+
 def main():
     h, kind, slope, deep, town = relief()
     atelier.write_map(PLACE, h, kind, "capitale")
@@ -150,6 +152,7 @@ def main():
     }
     # La fête finale garde le soir du récit, avec des peaux moins orangées ; les autres moments restent identiques.
     place["eclairages"] = {"couronnement": {"climat": {**place["climat"], "etalonnage": {**LUMIERE, "soir": {**LUMIERE["soir"], **COURONNEMENT_SOIR}}}, "dialogue_lumiere": COURONNEMENT_CLE}}
+    place["climat"]["etalonnages_conditionnels"] = [{"si": "ch14.etape", "etalonnage": {"soir": SIEGE_SOIR}}]
     atelier.write(f"data/lieux/{PLACE}.json", place, 1)
     walk = lambda name, back=False: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(ROUTES[name][1])[::14]][::-1 if back else 1]
     ring = lambda *pts: [list(p) for p in pts]

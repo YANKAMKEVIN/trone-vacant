@@ -94,7 +94,26 @@
      "energie": 0.3
     }
    }
-  }
+  },
+  "etalonnages_conditionnels": [
+   {
+    "si": "ch14.etape",
+    "etalonnage": {
+     "soir": {
+      "soleil": "#FFE0C0",
+      "energie": 1.25,
+      "ambiance": "#9A9AA8",
+      "saturation": 0.95,
+      "contraste": 1.02,
+      "exposition": 1.0,
+      "contre_jour": {
+       "couleur": "#A7B7D6",
+       "energie": 0.32
+      }
+     }
+    }
+   }
+  ]
  },
  "lointain": {
   "origine": [
