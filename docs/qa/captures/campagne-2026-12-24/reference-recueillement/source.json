@@ -1,0 +1,34 @@
+{
+  "source_base": "2c69fd59ce81f202f86911bc8dff003c8f407961",
+  "runtime_capture_equivalence": {
+    "checked": 8593,
+    "drift": [],
+    "note": "Copie 6cf ; seule la prise de recueillement V5 change. Variante V6 non retenue, copie remise au V5 avant comparaison."
+  },
+  "candidate_sha256": {
+    "data/recit/interpretation_3d.json": "23144ae42c92d069f3006ee8d461a5ca015729fbf838241c0018303926d1b0b5",
+    "tests/integration/test_essomba_silent_recovery.gd": "cda6633debd010b3d94fe45eee32ff9e161ac417ea08b5e1dded9f3adfeda8db"
+  },
+  "constructed_movie": {
+    "frames": 453,
+    "fps": 24,
+    "duration": 18.875,
+    "audio": false,
+    "reviewed_seconds": [
+      15.5,
+      16,
+      16.5,
+      17,
+      17.5,
+      18,
+      18.5
+    ]
+  },
+  "qa": {
+    "before": "66/84",
+    "target": "84/84",
+    "first_full": "483/484 tests, 12145/12146 assertions, 279.590 s ; texture Dummy 2D null",
+    "isolated_kouassi": "3 exécutions, chacune 3 tests / 7 assertions vertes",
+    "repeat": "en cours"
+  }
+}

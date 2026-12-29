@@ -3,11 +3,15 @@
 _Mis à jour le 2026-12-29._
 
 
-## Références Tamo / Essomba — transitions émotionnelles
+## Références Tamo / Essomba — recueillement visible, finition artistique en cours
 
-Soulagement retenu de Tamo après le contact, concentration puis douceur de Sika ; fondu d’humeurs opt-in aux deux prises de soin. Essomba ne garde plus de respiration dans son tableau mort ; bouche détendue, mêmes positions et clips. Textes / durées / conséquences inchangés. Régression **9/18**, candidat **18/18** ; suite **81 scripts / 482 tests / 12 061 assertions, 263,737 s**, verte, quatre avertissements GUT / quatre dépréciations / 14 ObjectDB connus. Deux films construits relus ; preuves `reference-emotions/`. Continuités **6cf60cf9** terminées : deux copies de 13 360 fichiers / assets sans dérive ; C10 **5 227,68 s bot / 299,56 s réelles**, palais **1 293,89 / 115,24 s**. Sessions valides, états finaux strictement identiques aux références, quatre reconstructions valides. Films relus aux instants critiques ; aucune alerte de ressource au C10, sept textures GPU au palais.
+Le retrait d’Akissi se termine par un redressement retenu ; Kamé relâche les bras. Un plan commun conserve les deux têtes et le visage d’Essomba, corps / paupières / immobilité inchangés. Prise de 3,2 s au lieu de 2,2 s : une seconde de silence ajoutée ; aucun texte, choix, gain ou état narratif changé. Régression **66/84**, candidat **84/84, 2,502 s**. Film construit de 453 images relu sur le retrait et le tableau final ; 8 593 fichiers de runtime / données / assets de la copie comparés sans dérive. Preuves `reference-recueillement/`.
 
-Les scènes ne sont pas déclarées abouties : robe, finesse des doigts et expressions encore perfectibles. Nouveau prototype de vrai rig cinq doigts testé sur copie indépendante, modèle partagé inchangé. Dernier lot antérieur : continuité **4c5b2974**, 13 344 fichiers / assets figés sans dérive, palais 1 293,89 s bot / 169,35 s réelles, état final strictement identique à 1404 et deux reconstructions valides. Même branche, aucune fusion ; tests headless/Dummy et natifs minimisés / muets.
+Première suite de **82 scripts / 484 tests : 483 verts**, un échec de texture 2D sous Dummy ; trois reprises isolées vertes, second passage complet en cours. Aucune suite complète verte revendiquée pour ce lot avant sa fin. Continuité depuis son commit figé encore requise. Branche `codex/kelenga-arrivee-tribut`, PR #431, aucune fusion ; headless/Dummy, natifs minimisés / muets.
+
+Le lot émotionnel précédent reste validé : soulagement retenu de Tamo après le contact, concentration puis douceur de Sika, mort d’Essomba sans respiration perpétuelle ; **81 scripts / 482 tests / 12 061 assertions**, verts. Continuités 6cf de C10 et du palais sans dérive, états finaux strictement identiques aux références et quatre reconstructions valides (`reference-emotions/`).
+
+Les scènes ne sont pas déclarées abouties. Le rig cinq doigts séparés d’Akissi, testé dans une copie indépendante, réduit les écarts aux paupières mais garde une pose trop crispée : non intégré. Modèle partagé inchangé. Pour Sika, relevé réel : 165 sommets de tissu sous le sol, jusqu’à 9,5 cm ; correction de robe en préparation, sans déplacer mains ni appuis. Pas de note 18/20 déduite des tests.
 
 ## Akissi — vraie peau plutôt que repère de poignet
 

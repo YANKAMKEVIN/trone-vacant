@@ -1,0 +1,111 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_94317] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_essomba_silent_recovery.gd
+[0m* test_recovery_keeps_the_same_dead_king_and_releases_the_hand_in_all_resume_modes
+[31m    [Failed]:  [0m[0.30125918984413] expected to be < than [0.24601421356201]:  le vrai buste se redresse après le retrait, sans se lever
+      at line 63
+ESSOMBA_RECOVERY_TORSO skip 0.30751776695251 -> 0.30125918984413
+[31m    [Failed]:  [0m[35.00000000000000000000] expected to equal [10.0] +/- [0.01]:  bras de Kamé détendus après son dernier geste
+      at line 72
+[31m    [Failed]:  [0m[0.3013788163662] expected to be < than [0.24106698036194]:  le vrai buste se redresse après le retrait, sans se lever
+      at line 63
+ESSOMBA_RECOVERY_TORSO reduced 0.30133372545242 -> 0.3013788163662
+[31m    [Failed]:  [0m[35.00000000000000000000] expected to equal [10.0] +/- [0.01]:  bras de Kamé détendus après son dernier geste
+      at line 72
+[31m    [Failed]:  [0m[0.30133104324341] expected to be < than [0.24112937450409]:  le vrai buste se redresse après le retrait, sans se lever
+      at line 63
+ESSOMBA_RECOVERY_TORSO restore 0.30141171813011 -> 0.30133104324341
+[31m    [Failed]:  [0m[35.00000000000000000000] expected to equal [10.0] +/- [0.01]:  bras de Kamé détendus après son dernier geste
+      at line 72
+* test_the_final_shared_frame_keeps_both_witnesses_heads_and_the_kings_face_visible
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 0.6
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 0.6
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 1.3
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 1.3
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 3.2
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 3.2
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 0.6
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 0.6
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 1.3
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 1.3
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 3.2
+      at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 3.2
+      at line 110
+[1m0/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_essomba_silent_recovery.gd
+[0m- test_recovery_keeps_the_same_dead_king_and_releases_the_hand_in_all_resume_modes
+[31m    [Failed]:  [0m[0.30125918984413] expected to be < than [0.24601421356201]:  le vrai buste se redresse après le retrait, sans se lever
+          at line 63
+[31m    [Failed]:  [0m[35.00000000000000000000] expected to equal [10.0] +/- [0.01]:  bras de Kamé détendus après son dernier geste
+          at line 72
+[31m    [Failed]:  [0m[0.3013788163662] expected to be < than [0.24106698036194]:  le vrai buste se redresse après le retrait, sans se lever
+          at line 63
+[31m    [Failed]:  [0m[35.00000000000000000000] expected to equal [10.0] +/- [0.01]:  bras de Kamé détendus après son dernier geste
+          at line 72
+[31m    [Failed]:  [0m[0.30133104324341] expected to be < than [0.24112937450409]:  le vrai buste se redresse après le retrait, sans se lever
+          at line 63
+[31m    [Failed]:  [0m[35.00000000000000000000] expected to equal [10.0] +/- [0.01]:  bras de Kamé détendus après son dernier geste
+          at line 72
+- test_the_final_shared_frame_keeps_both_witnesses_heads_and_the_kings_face_visible
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 0.6
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 0.6
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 1.3
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 1.3
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 3.2
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (1920, 1080) à 3.2
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 0.6
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 0.6
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 1.3
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 1.3
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 3.2
+          at line 110
+[31m    [Failed]:  [0mvraie tête complète dans le plan de recueillement, (2340, 1080) à 3.2
+          at line 110
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests      none
+Failing Tests         2
+Asserts           66/84
+Time               2.5s
+
+
+[31m---- 2 failing tests ----
+[0m

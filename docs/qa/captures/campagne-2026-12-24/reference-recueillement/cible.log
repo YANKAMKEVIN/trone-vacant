@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_94337] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_essomba_silent_recovery.gd
+[0m* test_recovery_keeps_the_same_dead_king_and_releases_the_hand_in_all_resume_modes
+ESSOMBA_RECOVERY_TORSO skip 0.30751776695251 -> 0.13889597356319
+ESSOMBA_RECOVERY_TORSO reduced 0.3012590110302 -> 0.13894863426685
+ESSOMBA_RECOVERY_TORSO restore 0.30135524272919 -> 0.13893875479698
+* test_the_final_shared_frame_keeps_both_witnesses_heads_and_the_kings_face_visible
+[1m2/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         2
+Asserts              84
+Time              2.502s
+
+
+[32m---- All tests passed! ----
+[0m

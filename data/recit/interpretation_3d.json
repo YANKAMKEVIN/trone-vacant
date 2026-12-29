@@ -59350,7 +59350,7 @@
       "expressions_progressives": true
     },
     "essomba_recueillement": {
-      "duree": 2.2,
+      "duree": 3.2,
       "restaure_avant": [
         "essomba_dernier_souffle",
         "essomba_yeux_fermes"
@@ -59440,17 +59440,17 @@
         },
         "recueillement": {
           "Spine": [
-            25,
+            12,
             0,
             0
           ],
           "Spine2": [
-            45,
+            12,
             0,
             0
           ],
           "Neck": [
-            -30,
+            -8,
             0,
             0
           ],
@@ -59571,6 +59571,68 @@
             0,
             0
           ]
+        },
+        "recueillement_heros": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -2,
+            0,
+            -5
+          ],
+          "LeftForeArm": [
+            -10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -2,
+            0,
+            5
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
         }
       },
       "acteurs": {
@@ -59600,7 +59662,7 @@
             "regard": "essomba"
           },
           {
-            "temps": 2.2,
+            "temps": 3.2,
             "position": [
               -1.95,
               -1.23
@@ -59648,7 +59710,7 @@
       },
       "plans": [
         {
-          "duree": 2.2,
+          "duree": 0.55,
           "de": [
             -2.3,
             1.45,
@@ -59660,6 +59722,20 @@
             -0.85
           ],
           "champ": 32
+        },
+        {
+          "duree": 2.65,
+          "de": [
+            -3.4,
+            1.3,
+            1.3
+          ],
+          "regard": [
+            -2.1,
+            0.68,
+            -0.5
+          ],
+          "champ": 54
         }
       ],
       "inserts": {
@@ -59716,13 +59792,23 @@
             "regard": "essomba"
           },
           {
-            "temps": 2.2,
+            "temps": 1.3,
             "position": [
               -1.55,
               0.1
             ],
             "yaw": 45,
-            "pose": "agenouille",
+            "pose": "recueillement_heros",
+            "regard": "essomba"
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -1.55,
+              0.1
+            ],
+            "yaw": 45,
+            "pose": "recueillement_heros",
             "regard": "essomba"
           }
         ]
