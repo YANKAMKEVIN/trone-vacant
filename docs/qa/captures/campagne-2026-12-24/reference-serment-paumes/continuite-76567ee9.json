@@ -1,0 +1,35 @@
+{
+  "source": "76567ee9c625d04fda890dff8702656149df8847",
+  "fichiers_git_figes": 13140,
+  "assets_cache_independants": true,
+  "derive_source": [],
+  "session_valide": true,
+  "enveloppe_valide": true,
+  "reconstruction_gamestate_differences": [],
+  "bot": {
+    "ok": true,
+    "problems": [],
+    "secondes_jouees": 1293.89,
+    "secondes_reelles": 130.47
+  },
+  "payload_identique_a": "88f886e9 / continuite-porte",
+  "images_extrait": 2798,
+  "cadence_imposee": 24,
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "natifs_revus": [
+    2736,
+    2785
+  ],
+  "textures_gpu_fermeture": 7,
+  "limites": [
+    "Finesse des doigts et lueur schématique ouvertes.",
+    "Pas de fluidité humaine déduite des 24 images/s imposées.",
+    "Pas une nouvelle traversée du couronnement depuis le siège."
+  ],
+  "revue_secondes": [
+    110,
+    112,
+    114
+  ]
+}

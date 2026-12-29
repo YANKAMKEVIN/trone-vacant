@@ -56,5 +56,26 @@
     "gut_warnings": 4,
     "deprecated": 4,
     "objectdb_fermeture": 14
+  },
+  "couronnement_construit": {
+    "images": 1531,
+    "secondes": 63.791666666666664,
+    "video": "/private/tmp/codex-coronation-axes-after.mp4",
+    "revue_secondes": [
+      8,
+      10,
+      48,
+      50,
+      52
+    ],
+    "natifs": [
+      260,
+      1200
+    ],
+    "alertes_detectees": false,
+    "limites": [
+      "Décor du balcon encore trop sommaire ; ne vaut pas épilogue abouti.",
+      "Pas un parcours depuis la sortie réelle du siège."
+    ]
   }
 }
