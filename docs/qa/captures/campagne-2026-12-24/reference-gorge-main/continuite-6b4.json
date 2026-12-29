@@ -1,0 +1,36 @@
+{
+  "source_commit": "6b4a7e1d38ef7c38e6f377665469d89b8ae9b733",
+  "reference_commit": "8439758c5c485143a908176d8ff9ca23a7d11880",
+  "source_files": 13227,
+  "drift_after_run": [],
+  "played_seconds": 1795.18,
+  "real_seconds": 117.62,
+  "final_payload_equal_including_play_time": true,
+  "save_reconstruction": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-6b4/chapitre3_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-843/chapitre3_region-save.json",
+      "valide": true
+    }
+  ],
+  "capture_frames": 648,
+  "capture_fps": 24,
+  "capture_audio": false,
+  "reviewed_seconds": [
+    7.5,
+    8.5,
+    9.5,
+    10.5
+  ],
+  "capture_stop": "premier choix; parcours du chapitre poursuivi sans capture",
+  "closure_gpu_textures": 7
+}

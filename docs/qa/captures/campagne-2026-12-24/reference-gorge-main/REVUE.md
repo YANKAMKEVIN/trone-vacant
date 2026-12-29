@@ -13,3 +13,9 @@ python3 tools/qa/calibrate_ndeye_support.py docs/qa/captures/campagne-2026-12-24
 ```
 
 Cette sortie ne valide pas à elle seule une main : contrôle de toute la peau, relevé, mouvements réduits, libération et revue du mouvement restent nécessaires. Matières, rigidité du vêtement, tête et talons de Ndèye ne sont pas déclarés finis. Les ressources d’Akissi et du châle de Ngono restent ouvertes.
+
+## Parcours continu du commit livré
+
+Source figée **6b4a7e1d**, 13 227 fichiers contrôlés après le parcours, zéro dérive. Même vraie sauvegarde QA de fin C2 que 8439758c : **1 795,18 s bot / 117,62 s réelles**, session valide, sauvegarde finale strictement identique, play_time inclus. Enveloppes et reconstruction GameState valides sans différence. Sept textures GPU signalées à la fermeture native.
+
+Film de 648 images à 24 i/s, sans audio, caméra du jeu ; enregistrement arrêté au premier choix, parcours C3 poursuivi jusqu’au bout sans capture. Revue supplémentaire de 7,5 / 8,5 / 9,5 / 10,5 s : appui conservé et relevé raccordé. La tête reste haute, le vêtement rigide et les mains de Tano restent en suspension : le contrôle de cette seule main ne clôt pas la scène. `continuite-6b4.json` détaille les mesures et leurs limites.
