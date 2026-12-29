@@ -73,7 +73,8 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "gorge_soin_contact"
+      "id": "gorge_soin_contact",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",

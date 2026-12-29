@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Premier Soin de Sika — geste avant réaction, sans répétition
+
+Le Soin vu en entier enchaîne maintenant sur la découverte des mains ; la didascalie ne raconte plus la plaie après sa fermeture. Texte canonique, historique, 2D, passage rapide et mouvements réduits conservés. Une option existante de mise en scène, aucun dialogue réécrit ni gain changé. Régression **3/4 tests, 9/12 assertions avant ; 4/4, 12 après**. Suite élargie **65 scripts / 422 tests / 11 195 assertions, 177,442 s**, verte ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Banc 744 → 653 images, arrêt volontaire au premier choix ; 4 ObjectDB / 1 ressource à sa fermeture. Revue du raccord 6–14 s toutes les 2 s ; `reference-gorge-narration/`. Cadrage du visage au contact encore rouge, lot suivant.
+
+La continuité Tamo de **00ff655a** est terminée : **5 227,62 s bot / 206,89 s réelles**, 13 199 fichiers figés, zéro dérive, payload exactement identique à 432b2bd3. Enveloppe valide et reconstruction GameState sans écart ; natifs 24 / 72 / 936 relus. Palais sur **432b2bd3** également validé, sauvegarde reconstruite sans écart. Preuve `reference-tamo-preparation/continuite-00ff-432.json`. Les ressources artistiques des mains et du châle restent nécessaires ; ces validations ne valent pas une note de 18/20.
+
 ## Soin de Tamo — arrêt d’appui avant la descente
 
 Le banc révélait environ 18 cm d’avance pendant l’agenouillement et un début de contact prématuré. Approche jusqu’à 0,65 s, descente arrêtée jusqu’à 1,5 s, puis contact complet à 2 s ; durée totale 4,4 s conservée. Flexion du buste et de la tête allégée dans le soin et sa reprise pour séparer les fronts sans casser le contact. Positions finales, récit, gains et règles inchangés.

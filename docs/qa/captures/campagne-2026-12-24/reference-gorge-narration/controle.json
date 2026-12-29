@@ -1,0 +1,31 @@
+{
+  "base": "00ff655af9764bce90bd7131a5dba4360602209b",
+  "candidat": true,
+  "sha256_scene": "0059b7a077fdd63cecb8b2d59557a80883ffccb6e5ed109c350b10590113128d",
+  "changement": "didascalie_montree sur le Soin complet ; texte canonique inchangé",
+  "tests_avant": "3/4 ; 9/12 assertions, 3,013 s",
+  "tests_apres": "4/4 ; 12 assertions, 3,266 s",
+  "suite": {
+    "scripts": 65,
+    "tests": 422,
+    "assertions": 11195,
+    "secondes": 177.442,
+    "tous_reussis": true,
+    "avertissements_GUT": 4,
+    "depreciations": 4,
+    "ObjectDB_fermeture": 14
+  },
+  "banc": "reprise construite après le dernier chien ; arrêt volontaire au premier choix, pas fin de scène",
+  "images_avant": 744,
+  "images_apres": 653,
+  "video_apres": "27,208 s fixes à 24 Hz, sans audio",
+  "provenance": "scene.json source indique le commit de base ; ce manifeste identifie le candidat avec son SHA de donnée",
+  "revue": "film après 6 / 8 / 10 / 12 / 14 s et natifs 216 / 336 ; pas revue exhaustive",
+  "capture": "minimisée, Dummy, MP4 -an, profils QA isolés",
+  "alertes_apres": "4 ObjectDB et 1 ressource à la fermeture du banc arrêté au choix ; non attribués à une régression du jeu",
+  "limites": [
+    "cadrage coupe le visage de Sika au contact : lot suivant",
+    "matériaux et finesse du maillage ouverts",
+    "continuité finale C3 après cadrage à faire"
+  ]
+}

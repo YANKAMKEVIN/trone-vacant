@@ -1,0 +1,61 @@
+{
+  "parcours": [
+    {
+      "parcours": "tamo",
+      "commit": "00ff655af9764bce90bd7131a5dba4360602209b",
+      "fichiers_figes": 13199,
+      "derive": 0,
+      "manifest_sha256": "505a0eb360a8cb399352a4dc409b5170c5e29f09ebb8cfb5d9e8a5304aa6c115",
+      "secondes_bot": 5227.62,
+      "secondes_session": 5271.05000000744,
+      "secondes_reelles": 206.89,
+      "bot_ok": true,
+      "problems": [],
+      "payload_identique_reference": true,
+      "reference": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-432",
+      "save_sha256": "0a89c668ac55ee3b9c5dae8d9a981387a6281942fa9ab760e2a2471aec9eb281",
+      "audio": "Dummy",
+      "capture": "native minimisée ; fenêtres de scènes uniquement, pas un film exhaustif de chaque image du parcours"
+    },
+    {
+      "parcours": "palais",
+      "commit": "432b2bd3dbcdfb4d8517400f35cb193e5f3ec282",
+      "fichiers_figes": 13192,
+      "derive": 0,
+      "manifest_sha256": "5048cafd8bbce3f2a3eb53bd042c3878a428f1bfe9248efbc6c8be8e4cf2a3c3",
+      "secondes_bot": 1293.89,
+      "secondes_session": 1300.03333333248,
+      "secondes_reelles": 94.83,
+      "bot_ok": true,
+      "problems": [],
+      "payload_identique_reference": true,
+      "reference": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-ceremonie",
+      "save_sha256": "433bd28d01acbfed35d7a1f62e0f7653271d63319e249a74e79878366d8b2e81",
+      "audio": "Dummy",
+      "capture": "native minimisée ; fenêtres de scènes uniquement, pas un film exhaustif de chaque image du parcours"
+    }
+  ],
+  "reconstruction_sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-00ff/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-432/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ],
+  "limites": [
+    "7 textures GPU à la fermeture du palais",
+    "Tamo : 971 images, natifs 24 / 72 / 936 relus",
+    "palais : Essomba 16–20 s chaque seconde, Ngono 35–51 s chaque 4 s, serment 110–116 s chaque seconde",
+    "mains et châle rigides restent des limites artistiques",
+    "aucune validation humaine de fluidité ou du son"
+  ]
+}
