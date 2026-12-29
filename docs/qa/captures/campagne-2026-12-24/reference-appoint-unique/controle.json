@@ -1,0 +1,55 @@
+{
+  "base": "1b17ed43",
+  "defaut": "appoint de prise sans nom reconnu, puis second appoint ajouté par SkinLook.ensure_rig",
+  "red": {
+    "tests": 1,
+    "assertions_reussies": 3,
+    "assertions": 7,
+    "secondes": 1.577
+  },
+  "green": {
+    "tests": 1,
+    "assertions": 7,
+    "secondes": 1.578
+  },
+  "regressions": {
+    "scripts": 63,
+    "tests": 416,
+    "assertions": 11076,
+    "secondes": 183.182,
+    "gut_warnings": 4,
+    "deprecated": 4,
+    "objectdb_fermeture": 14
+  },
+  "mesure_native": {
+    "images_observees": [
+      24,
+      72,
+      216
+    ],
+    "appoint_prise_avant": 0.7,
+    "appoint_prise_apres": 0.45,
+    "appoint_dialogue_inchange": 0.25,
+    "contour_inchange": 0.6,
+    "tamo_images_par_film": 529,
+    "essomba_images": 429
+  },
+  "diagnostic_peau": {
+    "mains_masque_rouge_moyen": 1.0,
+    "avant_bras_masque_rouge_moyen": 0.6836,
+    "cible_cacao": "754128",
+    "correction": 0.6,
+    "conclusion": "Pas de masque absent sur les mains ; pas de retouche arbitraire de texture."
+  },
+  "limites": [
+    "Ce correctif ne suffit pas à valider les matières et la qualité artistique.",
+    "Ressource main Akissi toujours manquante.",
+    "Continuité sur commit livré encore à exécuter."
+  ],
+  "candidats_ecartes": [
+    "Réduire seulement appoint et lueur de Tamo : insuffisant.",
+    "Étalonnage temporaire global de la scène : écarté avant traitement du doublon réel."
+  ],
+  "audio": "Dummy",
+  "fenetres_minimisees": true
+}

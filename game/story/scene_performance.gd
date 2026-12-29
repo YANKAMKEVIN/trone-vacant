@@ -127,8 +127,9 @@ func run() -> void:
 	camera.far = place.camera_rig.camera.far
 	camera.near = 0.05
 	add_child(camera)
-	# Rebond doux des feux sur les corps seulement : pas de nouvelle ombre ni de décor surexposé.
+	# Appoint reconnu par la charte : pas de second remplissage ajouté sur la même caméra.
 	var fill := OmniLight3D.new()
+	fill.name = SkinLook.FILL_NAME
 	fill.light_color = Color("ffd9b2")
 	fill.light_energy = float(spec.get("appoint", 0.65))  # `appoint` : un corps resté dans l'ombre du décor
 	fill.light_specular = 0.0

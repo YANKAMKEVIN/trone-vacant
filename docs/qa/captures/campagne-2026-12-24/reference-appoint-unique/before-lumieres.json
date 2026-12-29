@@ -1,0 +1,60 @@
+[
+  {
+    "camera": "/root/Lieu/Interpretation/CameraJeu",
+    "image": 24,
+    "lampes": [
+      {
+        "energie": 0.449999988079071,
+        "nom": "@OmniLight3D@591",
+        "type": "OmniLight3D"
+      },
+      {
+        "energie": 0.600000023841858,
+        "nom": "LumiereContour",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "energie": 0.25,
+        "nom": "LumierePersonnage",
+        "type": "OmniLight3D"
+      }
+    ]
+  },
+  {
+    "camera": "/root/Lieu/Interpretation/CameraJeu",
+    "image": 72,
+    "lampes": [
+      {
+        "energie": 0.449999988079071,
+        "nom": "@OmniLight3D@591",
+        "type": "OmniLight3D"
+      },
+      {
+        "energie": 0.600000023841858,
+        "nom": "LumiereContour",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "energie": 0.25,
+        "nom": "LumierePersonnage",
+        "type": "OmniLight3D"
+      }
+    ]
+  },
+  {
+    "camera": "/root/Lieu/CameraDialogue",
+    "image": 216,
+    "lampes": [
+      {
+        "energie": 0.600000023841858,
+        "nom": "LumiereContour",
+        "type": "DirectionalLight3D"
+      },
+      {
+        "energie": 0.25,
+        "nom": "LumierePersonnage",
+        "type": "OmniLight3D"
+      }
+    ]
+  }
+]

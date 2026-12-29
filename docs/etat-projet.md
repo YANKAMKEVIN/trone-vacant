@@ -3,6 +3,14 @@
 _Mis à jour le 2026-12-29._
 
 
+## Reprise de la mission complète — priorité Tamo / Essomba
+
+Main revérifié : toujours **c1c889a6**, aucune nouvelle correction de Claude depuis le dernier contrôle ; les GLB déjà portés ne sont pas remplacés. Relecture critique : les scènes de référence ne sont pas déclarées abouties. Captures actuelles : blanc de Sika encore trop lumineux, peau de Tamo trop orangée, arrière-plan de soin distrayant ; main d’Akissi encore fermée malgré le contact.
+
+Défaut commun reproduit puis corrigé : l’appoint de `ScenePerformance` n’était pas reconnu par la charte, qui ajoutait une seconde lampe. Natifs 24 / 72 : **0,70 avant / 0,45 après** ; dialogue 216 inchangé à 0,25 et contour à 0,60. Un nom de nœud suffit, aucun réglage de lieu, texture, heure ou météo changé. **1 test / 7 assertions** vert après quatre assertions rouges ; **63 scripts / 416 tests / 11 076 assertions, 183,182 s**, tous réussis, quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Tamo 529 images avant / après ; Essomba 429, contact 360 revu, sept textures GPU à la fermeture du palais. Preuves `reference-appoint-unique/`.
+
+Réduction d’appoint seule et essai d’étalonnage temporaire écartés. Masque réel de Tamo vérifié : mains entièrement reconnues comme peau, avant-bras partiels (bracelets / vêtement inclus), cible cacao inchangée. Aucun repeint arbitraire. Le test de composition révèle aussi un changement d’axe entre soin, retrait et premières paroles ; reprise du cadre et contrôle texte masqué en cours. Continuités sur commit livré à refaire avant de clore le lot.
+
 ## Lot actuel — doigts, lueur et terrasse du couronnement
 
 - **9196b78e** : flexion légère des vraies phalanges dans les cinq prises des jumeaux, contact et relâchement conservés. Premier sens de flexion rejeté après mesure. Maillage du pouce non refait.
