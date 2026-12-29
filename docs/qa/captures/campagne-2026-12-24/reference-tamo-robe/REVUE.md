@@ -25,3 +25,11 @@ Film construit `tamo-robe-v4.mp4`, **529 images / 22,042 s**, 1170×540, 24 imag
 Les matrices ont été réexportées depuis le candidat réel avec l’outil livré et une empreinte de données explicite ; la régénération donne un buffer géométrique binaire identique. Un ancien export privé contenait un en-tête de commit obsolète : il n’est pas utilisé comme preuve de source exacte. Les anciennes formes moins denses et la sélection de tissu trop restrictive ont été rejetées avant livraison.
 
 Headless / pilote Dummy ; fenêtres natives minimisées dès création, aucun changement de volume, aucune sauvegarde personnelle. Travail des autres intervenants préservé. Ce lot termine la correction de robe du soin ; la scène entière attend encore le parcours continu final. La main d’Akissi reste un chantier artistique distinct : aucun 18/20 automatique et aucun prototype de main livré dans ce commit.
+
+## Continuité finale sur e3d9e29c
+
+**13 416 fichiers / assets figés**, comparés aux objets Git avant lancement, puis SHA-256 sans dérive après. Vraie sauvegarde QA de fin du chapitre 9 ; chapitre 10 terminé en **5 227,68 s bot / 252,30 s réelles**. Session valide, bot sans problème. **Enveloppe finale strictement identique à 6cf**, checksum et temps de jeu compris ; deux enveloppes et reconstructions GameState valides, aucune différence. Aucun avertissement ou erreur détecté dans le journal de ce parcours.
+
+Film continu : **971 images / 40,458 s**, muet et minimisé. Relu sur la gestuelle de 0 à 8 s par pas de 0,5 s, dialogues à 8 / 18 / 28 s, puis retour au contrôle, compagnons et dialogue suivant de 37 à 40,45 s par pas de 0,5 s, toutes les pages. Le bandeau d’objectif du banc construit n’apparaît pas pendant le soin réel. La robe est normale lors de la reprise de course ; Tamo reste présent et suit Sika. La lecture sans texte du soin reste compréhensible. Cadence fixe : pas de conclusion de fluidité humaine ou mobile. Détails et empreintes dans `continuite-e3d9.json`.
+
+La chaîne du soin et de sa récupération est désormais vérifiée dans la campagne. Les matières / visages génériques restent une limite du jeu ; ce résultat n’est pas une attribution de 18/20. Le dernier geste d’Akissi reste à finaliser séparément.

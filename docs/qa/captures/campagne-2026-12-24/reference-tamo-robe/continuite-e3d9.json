@@ -1,0 +1,47 @@
+{
+  "commit": "e3d9e29c7a04efa78c95ad672be01e334e9cdb31",
+  "tracked_files": 13416,
+  "git_blob_mismatches": [],
+  "sha256_drift_after_route": [],
+  "frozen_manifest_sha256": "9f10eeff32f533831ce98880ba8942a448a80ed6843117004b83f13e383cd12a",
+  "source_save": "/private/tmp/codex-scenes-reference-e3d9-tamo/build/tamo875/source-save.json",
+  "source_save_sha256": "694178d5d69a9578071e1f58e0101665f37023115bd20da8b15d2f435bc025f2",
+  "bot_ok": true,
+  "bot_problems": [],
+  "bot_seconds": 5227.68,
+  "real_seconds": 252.3,
+  "session_valid": true,
+  "final_envelope_identical_to_6cf": true,
+  "two_envelopes_and_reconstructions_valid": true,
+  "capture": {
+    "frames": 971,
+    "seconds": 40.458333333333336,
+    "fps_fixed": 24,
+    "audio": false,
+    "source_ref": "sediment://file_0000000072a4921094614dcda1318159",
+    "path": "/private/tmp/tamo-continuite-e3d9.mp4",
+    "reviewed_windows": [
+      {
+        "start": 0,
+        "end": 8,
+        "sample_fps": 2,
+        "all_pages": true
+      },
+      {
+        "times": [
+          8,
+          18,
+          28
+        ]
+      },
+      {
+        "start": 37,
+        "end": 40.45,
+        "sample_fps": 2,
+        "all_pages": true
+      }
+    ],
+    "human_or_mobile_fluency_validated": false
+  },
+  "warnings_or_errors_detected_in_continuity_log": false
+}

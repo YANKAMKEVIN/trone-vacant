@@ -3,9 +3,11 @@
 _Mis à jour le 2026-12-29._
 
 
-## Tamo — robe au-dessus du terrain, continuité finale à produire
+## Tamo — soin et récupération vérifiés en parcours continu
 
-Dérivé de Sika avec 15 correctifs géométriques de tissu, deux formes actives au plus ; corps au repos / UV / os / quatre animations / textures conservés, aucune simulation globale. Régression **119/138**, candidat **198/198** ; suite **84 scripts / 495 tests / 12 657 assertions**, 293,373 s, verte. Dernière cible **41 tests / 894 assertions**, marche / course comprises ; 11 tests Python de traductions verts. Relevé indépendant de 47 instants : −1,14 mm au pire. Film construit relu sur toute la gestuelle ; continuité figée à suivre. Preuves `reference-tamo-robe/`, outils et manifeste dans `art/animation/sika_soin/`. Essais de main d’Akissi encore non intégrés ; les deux références ne sont pas déclarées achevées artistiquement. Aucun changement de récit ni fusion, tests / captures muets.
+Dérivé de Sika avec 15 correctifs géométriques de tissu, deux formes actives au plus ; corps au repos / UV / os / quatre animations / textures conservés. Appuis de surface et préparation aux mains basses livrés séparément. Suite **84 scripts / 495 tests / 12 657 assertions**, 293,373 s, verte ; cible finale **41 tests / 894 assertions**, 11 tests Python i18n verts. Relevé indépendant de 47 instants : −1,14 mm au pire.
+
+Continuité **e3d9e29c** depuis fin exacte C9 : **13 416 fichiers / assets figés**, zéro dérive après ; **5 227,68 s bot / 252,30 s réelles**, session valide, aucune erreur / alerte détectée. Enveloppe finale strictement identique à 6cf, temps de jeu et checksum compris ; deux reconstructions valides. Film de **971 images / 40,458 s** relu sur le soin, le relevé, les répliques, le retour avec Tamo visible et le dialogue suivant. Preuves `reference-tamo-robe/continuite-e3d9.json`. Matières et visages génériques restent perfectibles ; aucune note 18/20 automatique. Main d’Akissi en prototype indépendant, non livrée. Même branche / PR #431, aucune fusion ; profils QA / Dummy, natifs minimisés et muets.
 
 ## Tamo — appuis de surface et mains différées
 
