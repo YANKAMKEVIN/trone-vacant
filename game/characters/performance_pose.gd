@@ -8,7 +8,10 @@ var _face: FaceLife
 var angles: Dictionary = {}
 var breath: float = 0.0
 var clock: float = 0.0
+## Écart osseux historique, ou pénétration résiduelle en mode `_appuis_surface`.
 var last_foot_error: float = 0.0
+var _surface_feet: RefCounted
+var last_surface_feet: Dictionary = {}
 var last_hip_drop: float = 0.0
 ## Hauteur de chaque appui d'un corps couché au-dessus du sol, après correction (mesure de test).
 var last_lying: Dictionary = {}
@@ -117,7 +120,19 @@ func _process_modification_with_delta(delta: float) -> void:
 	var parent := skel.get_bone_parent(hips)
 	var parent_basis := skel.global_basis * (skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis())
 	skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) - parent_basis.inverse() * Vector3.UP * lift)
+	last_surface_feet.clear()
+	var surfaces: Array = angles.get("_appuis_surface", [])
+	if not surfaces.is_empty() and float(surfaces[0]) > 0.0:
+		if _surface_feet == null:
+			_surface_feet = preload("res://game/characters/performance_foot_surface.gd").new(skel, frame)
+		last_surface_feet = _surface_feet.measure()
+		var rise := float(last_surface_feet.lift)
+		if rise > 0.0:
+			skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) + parent_basis.inverse() * Vector3.UP * rise)
+			last_hip_drop -= rise
 	last_foot_error = absf(_feet_y(skel, feet) - height)
+	if not last_surface_feet.is_empty():
+		last_foot_error = maxf(0.0, -float(last_surface_feet.minimum) - float(last_surface_feet.lift))
 	last_lying.clear()
 	if lying.size() >= 2 and float(lying[0]) > 0.0:
 		for name_: String in LYING:

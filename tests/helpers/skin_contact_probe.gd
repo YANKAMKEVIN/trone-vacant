@@ -3,6 +3,8 @@ var model: Node3D
 var side := ""
 ## Région osseuse optionnelle pour mesurer aussi les visages sans changer le corps cible.
 var region := ""
+## Filtre optionnel des triangles ; les anciens contrôles gardent leur sélection complète.
+var triangle_region := ""
 var points: Array = []
 var triangles: Array = []
 var groups: Array[String] = []
@@ -70,4 +72,5 @@ func _process_modification_with_delta(_delta: float):
     var b:=indices[i+1]
     var c:=indices[i+2]
     if side!="" and not (labels[a].contains(side+"Hand") or labels[b].contains(side+"Hand") or labels[c].contains(side+"Hand")):continue
+    if triangle_region!="" and not (labels[a].contains(triangle_region) or labels[b].contains(triangle_region) or labels[c].contains(triangle_region)):continue
     triangles.append([world[a],world[b],world[c]])

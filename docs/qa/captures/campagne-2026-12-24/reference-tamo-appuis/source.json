@@ -1,0 +1,12 @@
+{
+  "base": "6d64e08314379613d2325d254bab7cc89fe8fb38",
+  "files": {
+    "data/recit/interpretation_3d.json": "3bd48dea1e3cbe2d6898d587ea10513fd935abbc1d1c8c4da6ae7d5b22eb99da",
+    "data/personnages/appuis_surface.json": "8ec4ef5fbb52f6fa63205e2d566cf0561cc73cfe8e4a97771a2bad2e50a3f2dd",
+    "game/characters/performance_pose.gd": "861eaaebb65aa266974ad9769b03e97c51637299429bb584ea1a9831c9172f27",
+    "game/characters/performance_foot_surface.gd": "54743095f77398f0d3c9416650c5e3ef705489a7541f13e5a23bab65ef9fa762",
+    "tests/integration/test_tamo_foot_support.gd": "f569026f08a1f6eb1c33b1d74e48f060ca1c6c76b008efb4f3fca93f0be8f09c"
+  },
+  "movie": "/private/tmp/tamo-pieds-v3.mp4",
+  "audio": false
+}

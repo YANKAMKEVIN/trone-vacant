@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_97660] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tamo_foot_support.gd
+[0m* test_played_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT played 0 {"error":"","frame":663,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT played 1 {"error":"","frame":663,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_skipped_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT skip 0 {"error":"","frame":694,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT skip 1 {"error":"","frame":694,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_reduced_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT reduced 0 {"error":"","frame":724,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT reduced 1 {"error":"","frame":724,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_restored_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT restore 0 {"error":"","frame":754,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT restore 1 {"error":"","frame":754,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_the_whole_descent_and_recovery_keep_shoes_out_of_the_ground
+* test_sika_keeps_her_hands_clear_of_the_real_head_before_reaching_the_wound
+[1m6/6 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 6
+Passing Tests         6
+Asserts             314
+Time              11.62s
+
+
+[32m---- All tests passed! ----
+[0m

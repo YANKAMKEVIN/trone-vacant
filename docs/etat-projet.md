@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Tamo — appuis de surface et mains différées
+
+Chevilles recalibrées, enveloppe opt-in de 52 vrais sommets pour garder les pieds hors du terrain durant les transitions ; pose de préparation aux mains basses, puis contact sur la blessure. Même durée, règles et textes. Régression **261/314**, candidat **314/314** ; suite **9 scripts / 28 tests / 673 assertions**, 51,490 s, verte. Film construit de 529 images relu sur toute la séquence ; ce n’est pas encore une nouvelle continuité figée par commit. Preuves `reference-tamo-appuis/`. Robe et main d’Akissi encore en finition, aucune note de qualité déduite des tests. Headless / Dummy, natif minimisé et muet, aucune fusion.
+
 ## Références Tamo / Essomba — recueillement visible, finition artistique en cours
 
 Le retrait d’Akissi se termine par un redressement retenu ; Kamé relâche les bras. Un plan commun conserve les deux têtes et le visage d’Essomba, corps / paupières / immobilité inchangés. Prise de 3,2 s au lieu de 2,2 s : une seconde de silence ajoutée ; aucun texte, choix, gain ou état narratif changé. Régression **66/84**, candidat **84/84, 2,502 s**. Film construit de 453 images relu sur le retrait et le tableau final ; 8 593 fichiers de runtime / données / assets de la copie comparés sans dérive. Preuves `reference-recueillement/`.
