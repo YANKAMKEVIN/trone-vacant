@@ -3,6 +3,16 @@
 _Mis à jour le 2026-12-29._
 
 
+## Tamo / Essomba — versions livrées et parcours continus vérifiés
+
+Soin de Tamo : préparation aux mains basses, contact sur la blessure, appuis et robe corrigés jusqu’au relevé, récupération puis retour au dialogue. Essomba : vraie anatomie gauche d’Akissi, deux pulpes sur les paupières, approche dégagée puis fermeture, retrait avant relâchement des doigts et recueillement commun avec Kamé. Source Essomba **415ff467**, Tamo **38d7c5ec / e3d9e29c** ; fabrication et limites dans les dossiers artistiques.
+
+Validation **86 scripts / 499 tests / 13 949 assertions verts par processus séparés**, couverture exacte. Réserve : blocage intermittent du test de fin de combat dans la reprise monolithique ; trois reprises isolées du fichier original vertes. Cause non démontrée, pas de correction revendiquée. Quatre avertissements / quatre dépréciations GUT, 15 ObjectDB à la fermeture d’un lot ; sept textures à la fermeture de capture du palais. 11 tests Python i18n, données / taille / droits / modèles / traduction contrôlés.
+
+Deux parcours sur les mêmes **13 448 fichiers / assets figés de 415ff467**, aucune dérive : C10 **5 227,68 s bot / 251,73 s réelles**, sauvegarde finale identique octet pour octet à e3d9 ; palais **1 295,67 / 102,49 s**, tous champs identiques à 2b0 hors temps +0,783333 s (geste allongé de 0,8 s moins un pas de simulation). Quatre enveloppes / reconstructions valides. Films revus aux fenêtres critiques et jusqu’aux dialogues suivants ; preuves `reference-tamo-robe/continuite-415f.json` et `reference-essomba-doigts/`. Visages / peaux et coude d’Akissi restent stylisés : aucune note 18/20 automatique et aucune validation mobile ou sonore.
+
+Même branche / PR #431, aucune fusion. Tests headless / Dummy, natifs minimisés dès création et muets ; profils QA isolés, sauvegarde personnelle et volume système préservés, WIP des autres intervenants intact. Les entrées suivantes gardent l’historique des états provisoires, remplacés par ce bilan.
+
 ## Essomba — deux pulpes, retrait dégagé et appuis réels
 
 Dérivé de main gauche d’Akissi à 43 os / 21 024 triangles, corps et texture conservés, poignet fermé contrôlé indépendamment. Index / majeur mesurés sur les vrais triangles ; animation de repos figée pendant le contact pour supprimer le flottement du mode joué. Approche / pose / fermeture différées, retrait de 6 cm avant libération, appuis opt-in de 16 points de chaussure. Prise +0,8 s ; textes, choix et conséquences préservés. Régression ancienne main 137/157 assertions ; cible exhaustive 157/157, puis geste + arbre QA exact 520/520 ; trajectoire indépendante **81 instants / 877 assertions**, verte.

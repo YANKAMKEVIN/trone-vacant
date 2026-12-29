@@ -1,0 +1,1992 @@
+{
+  "chaussures": [
+    {
+      "feet": {
+        "error": "",
+        "frame": 6698,
+        "missing_bindings": 0,
+        "rest_error": 0.00000356387067768082,
+        "sides": {
+          "Left": {
+            "contacts": 0,
+            "minimum": 0.0163742378354073,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 29,
+            "minimum": 0.000999926589429379,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6704,
+        "missing_bindings": 0,
+        "rest_error": 0.00000349745846506266,
+        "sides": {
+          "Left": {
+            "contacts": 0,
+            "minimum": 0.0509077534079552,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 9,
+            "minimum": 0.000999920070171356,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6710,
+        "missing_bindings": 0,
+        "rest_error": 0.00000349542619915155,
+        "sides": {
+          "Left": {
+            "contacts": 0,
+            "minimum": 0.0790368318557739,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 8,
+            "minimum": 0.00100002065300941,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.25
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6716,
+        "missing_bindings": 0,
+        "rest_error": 0.00000357581302523613,
+        "sides": {
+          "Left": {
+            "contacts": 0,
+            "minimum": 0.0557299591600895,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 9,
+            "minimum": 0.0010000467300415,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6722,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 0,
+            "minimum": 0.0139250718057156,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 8,
+            "minimum": 0.00100000947713852,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6728,
+        "missing_bindings": 0,
+        "rest_error": 0.00000362318905899883,
+        "sides": {
+          "Left": {
+            "contacts": 15,
+            "minimum": 0.00522184558212757,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 8,
+            "minimum": 0.00100003182888031,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6734,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 39,
+            "minimum": 0.000999998301267624,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 38,
+            "minimum": 0.00153436732944101,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.55
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6740,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 39,
+            "minimum": 0.00100001809187233,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 38,
+            "minimum": 0.00140944414306432,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6746,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 40,
+            "minimum": 0.000569750147406012,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991870474535972,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.7
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6752,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 39,
+            "minimum": 0.001234081806615,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000990320113487542,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.75
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6758,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 37,
+            "minimum": 0.00197721994481981,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991291599348187,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.8
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6764,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 35,
+            "minimum": 0.00347523065283895,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991269407677464,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 0.9
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6770,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 35,
+            "minimum": 0.0046574529260397,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991593406070024,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.0
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6776,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00530649814754725,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.000099104487162549,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6782,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00547808920964599,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000990885164355859,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6788,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00543274590745568,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991826818790287,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6794,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.35
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6800,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6806,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6812,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6818,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.7
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6824,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.75
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6830,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.8
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6836,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.85
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6842,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 1.9
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6848,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.0
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6854,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.05
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6860,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6866,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6872,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.25
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6878,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6884,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6890,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6896,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6902,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.7
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6908,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.75
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6914,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.8
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6920,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 2.9
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6926,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.0
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6932,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6938,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6944,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6950,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6956,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6962,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "fermeture",
+      "time": 3.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6968,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.05
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6974,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6980,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.15
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6986,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6992,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 6998,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.35
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7004,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7010,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7016,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7022,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.65
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7028,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.7
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7034,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.8
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7040,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 0.9
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7046,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.0
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7052,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7058,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7064,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7070,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7076,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7082,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7088,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.7
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7094,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.8
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7100,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 1.9
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7106,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.0
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7112,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7118,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.2
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7124,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.3
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7130,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.4
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7136,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.5
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7142,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.6
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7148,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.7
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7154,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.8
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7160,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 2.9
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7166,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 3.0
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7172,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 3.1
+    },
+    {
+      "feet": {
+        "error": "",
+        "frame": 7178,
+        "missing_bindings": 0,
+        "rest_error": 0.00000353785708284704,
+        "sides": {
+          "Left": {
+            "contacts": 34,
+            "minimum": 0.00541795557364821,
+            "vertices": 529
+          },
+          "Right": {
+            "contacts": 41,
+            "minimum": 0.0000991694396361709,
+            "vertices": 540
+          }
+        }
+      },
+      "phase": "retrait",
+      "time": 3.2
+    }
+  ],
+  "main_visage": [
+    {
+      "minimum": 0.0306717848469162,
+      "phase": "fermeture",
+      "signed": 0.0306625030934811,
+      "time": 1.85
+    },
+    {
+      "minimum": 0.0174583111818422,
+      "phase": "fermeture",
+      "signed": 0.0174581166356802,
+      "time": 1.9
+    },
+    {
+      "minimum": 0.000508426320229733,
+      "phase": "fermeture",
+      "signed": -0.00204030144959688,
+      "time": 2.0
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.05
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.1
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.2
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.25
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.3
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.4
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.5
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.6
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.7
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.75
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.8
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 2.9
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.0
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.1
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.2
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.3
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.4
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.5
+    },
+    {
+      "minimum": 0.000168135194634688,
+      "phase": "fermeture",
+      "signed": -0.00291311135515571,
+      "time": 3.6
+    },
+    {
+      "minimum": 0.000517997957353949,
+      "phase": "retrait",
+      "signed": -0.00270356377586722,
+      "time": 0.05
+    },
+    {
+      "minimum": 0.00301258229557819,
+      "phase": "retrait",
+      "signed": 0.00299413898028433,
+      "time": 0.1
+    },
+    {
+      "minimum": 0.0118524553217888,
+      "phase": "retrait",
+      "signed": 0.0118208155035973,
+      "time": 0.15
+    },
+    {
+      "minimum": 0.0232925402544148,
+      "phase": "retrait",
+      "signed": 0.0232306532561779,
+      "time": 0.2
+    },
+    {
+      "minimum": 0.0414930455639482,
+      "phase": "retrait",
+      "signed": 0.0396723374724388,
+      "time": 0.3
+    },
+    {
+      "minimum": 0.0441991020964711,
+      "phase": "retrait",
+      "signed": 0.0418659932911396,
+      "time": 0.35
+    },
+    {
+      "minimum": 0.0405200842594651,
+      "phase": "retrait",
+      "signed": 0.0396181643009186,
+      "time": 0.4
+    },
+    {
+      "minimum": 0.0446897917773387,
+      "phase": "retrait",
+      "signed": 0.0394921377301216,
+      "time": 0.5
+    },
+    {
+      "minimum": 0.102312505298805,
+      "phase": "retrait",
+      "signed": 0.102103337645531,
+      "time": 0.6
+    },
+    {
+      "minimum": 0.108902955662174,
+      "phase": "retrait",
+      "signed": 0.1088832244277,
+      "time": 0.65
+    },
+    {
+      "minimum": 0.109446655370853,
+      "phase": "retrait",
+      "signed": 0.109427578747272,
+      "time": 0.7
+    },
+    {
+      "minimum": 0.113888322429327,
+      "phase": "retrait",
+      "signed": 0.113708510994911,
+      "time": 0.8
+    }
+  ]
+}

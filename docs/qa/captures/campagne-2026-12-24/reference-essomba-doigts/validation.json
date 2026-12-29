@@ -1,0 +1,63 @@
+{
+  "commit": "415ff4673ee102e2472d500326f9b91348eb9121",
+  "validation_par_processus_separes": true,
+  "monolithique_integral_vert": false,
+  "lots": [
+    {
+      "lot": 1,
+      "scripts": 29,
+      "tests": 200,
+      "assertions": 6998,
+      "secondes_gut": 105.374,
+      "vert": true
+    },
+    {
+      "lot": 2,
+      "scripts": 28,
+      "tests": 201,
+      "assertions": 3926,
+      "secondes_gut": 70.289,
+      "vert": true
+    },
+    {
+      "lot": 3,
+      "scripts": 28,
+      "tests": 93,
+      "assertions": 2975,
+      "secondes_gut": 102.705,
+      "vert": true
+    },
+    {
+      "lot": "combat_original_isole",
+      "scripts": 1,
+      "tests": 5,
+      "assertions": 50,
+      "secondes_gut": 3.909,
+      "vert": true,
+      "reprises_originales_vertes": 3
+    }
+  ],
+  "scripts_uniques": 86,
+  "tests_uniques": 499,
+  "assertions_uniques": 13949,
+  "secondes_gut_couverture": 282.277,
+  "couverture_exacte_selection_initiale": true,
+  "pilote_audio": "Dummy",
+  "headless": true,
+  "profils_qa_isoles": true,
+  "intermittence_non_resolue": "blocage du test_last_dog en monolithique et sur une première copie instrumentée ; trois reprises du fichier original vertes",
+  "avertissements_gut": 4,
+  "deprecations_gut": 4,
+  "objectdb_signales_fermeture_lot2": 15,
+  "python_i18n_tests": 11,
+  "donnees_valides": 2130,
+  "code_fichiers_sous_400_lignes": 1874,
+  "assets_couverts_droits": 2924,
+  "textes_anglais": 5035,
+  "trajectoire": {
+    "instants": 81,
+    "minimum_chaussure_gauche_m": 0.000569750147406012,
+    "minimum_chaussure_droite_m": 9.90320113487542e-05,
+    "minimum_signe_main_visage_m": -0.00291311135515571
+  }
+}

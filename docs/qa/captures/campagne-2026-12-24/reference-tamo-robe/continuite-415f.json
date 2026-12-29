@@ -1,0 +1,42 @@
+{
+  "commit": "415ff4673ee102e2472d500326f9b91348eb9121",
+  "fichiers_assets_figes": 13448,
+  "derives_apres_parcours": [],
+  "bot_ok": true,
+  "problemes": [],
+  "secondes_bot": 5227.68,
+  "secondes_reelles": 251.73,
+  "session_valide": true,
+  "enveloppe_finale_octets_identiques_e3d9": true,
+  "sha256_sauvegarde": "1479b78e741528eb063d0d0c51970f131b83e2530aea0f432b549cc5411f3d42",
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-415f/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-e3d9/chapitre10_region-save.json",
+      "valide": true
+    }
+  ],
+  "film": {
+    "path": "/private/tmp/tamo-continuite-415f.mp4",
+    "images": 971,
+    "dimensions": [
+      1170,
+      540
+    ],
+    "fps_construits": 24,
+    "audio": false
+  },
+  "avertissements_erreurs": [],
+  "relecture": "0–8 s à 0,5 s ; répliques 8/18/28 s ; 37–40,458 s à 0,5 s",
+  "volume_systeme_modifie": false,
+  "sauvegarde_personnelle_utilisee": false
+}

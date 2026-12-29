@@ -1,0 +1,18 @@
+{
+  "commit": "415ff4673ee102e2472d500326f9b91348eb9121",
+  "runtime_donnees_assets_controles": 8603,
+  "git_blob_mismatches": [],
+  "film_cible": "/private/tmp/essomba-reference-final.mp4",
+  "images": 472,
+  "dimensions": [
+    960,
+    540
+  ],
+  "fps_construits": 24,
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "mouvements_reduits_personnels": false,
+  "sauvegarde_personnelle_utilisee": false,
+  "pilote_audio": "Dummy",
+  "limite": "capture native construite ; pas une mesure de fluidité humaine ou mobile"
+}

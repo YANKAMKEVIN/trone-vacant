@@ -33,3 +33,9 @@ Headless / pilote Dummy ; fenêtres natives minimisées dès création, aucun ch
 Film continu : **971 images / 40,458 s**, muet et minimisé. Relu sur la gestuelle de 0 à 8 s par pas de 0,5 s, dialogues à 8 / 18 / 28 s, puis retour au contrôle, compagnons et dialogue suivant de 37 à 40,45 s par pas de 0,5 s, toutes les pages. Le bandeau d’objectif du banc construit n’apparaît pas pendant le soin réel. La robe est normale lors de la reprise de course ; Tamo reste présent et suit Sika. La lecture sans texte du soin reste compréhensible. Cadence fixe : pas de conclusion de fluidité humaine ou mobile. Détails et empreintes dans `continuite-e3d9.json`.
 
 La chaîne du soin et de sa récupération est désormais vérifiée dans la campagne. Les matières / visages génériques restent une limite du jeu ; ce résultat n’est pas une attribution de 18/20. Le dernier geste d’Akissi reste à finaliser séparément.
+
+## Confirmation commune avec Essomba — 415ff467
+
+Parcours complet C10 repris depuis la même sauvegarde QA de fin C9 sur les **13 448 fichiers / assets figés** de 415ff467 ; zéro dérive après les deux parcours. **5 227,68 s bot / 251,73 s réelles**, bot réussi sans problème, session valide, aucune erreur / alerte détectée. La sauvegarde finale est **identique octet pour octet à e3d9**, temps / checksum compris ; les deux enveloppes et reconstructions sont valides. `continuite-415f.json` contient les empreintes.
+
+Film de 971 images / 40,458 s, 1170 × 540, muet et minimisé dès création. Revue du soin / retrait / relevé de 0 à 8 s à 0,5 s, répliques à 8 / 18 / 28 s, puis retour avec Tamo visible et prochain dialogue de 37 à 40,458 s à 0,5 s. Aucune nouvelle dérive visible de contact ou de robe dans ce parcours. Les limites de visage / matières déjà notées demeurent ; cette confirmation n’attribue pas une note 18/20.

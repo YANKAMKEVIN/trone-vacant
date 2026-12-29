@@ -1,0 +1,46 @@
+{
+  "commit": "415ff4673ee102e2472d500326f9b91348eb9121",
+  "fichiers_assets_figes": 13448,
+  "derives_apres_parcours": [],
+  "bot_ok": true,
+  "problemes": [],
+  "secondes_bot": 1295.67,
+  "secondes_reelles": 102.49,
+  "session_valide": true,
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-415f/chapitre14_palais_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-2b0/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ],
+  "payload_identique_hors_temps": true,
+  "delta_play_time_vs_2b0_s": 0.7833333334929193,
+  "duree_prise_ajoutee_s": 0.8,
+  "ecart_temps_vs_duree_s": -0.016666666507080707,
+  "precision": "delta inférieur d’un pas de simulation (1/60 s) à la durée authored",
+  "film": {
+    "path": "/private/tmp/essomba-continuite-415f.mp4",
+    "images": 541,
+    "dimensions": [
+      1170,
+      540
+    ],
+    "fps_construits": 24,
+    "audio": false
+  },
+  "avertissements": [
+    "7 textures GPU à la fermeture de capture, déjà observées sur la référence"
+  ],
+  "sauvegarde_personnelle_utilisee": false,
+  "volume_systeme_modifie": false
+}

@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_3227] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_essomba_palace_performance.gd
+[0m* test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose
+* test_death_take_is_only_on_the_price_branch_before_the_last_words
+* test_saved_fall_restores_the_final_pose_without_a_second_film
+* test_skip_reduced_motion_and_full_take_agree_then_restore_control
+* test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         5
+Asserts             117
+Time              9.509s
+
+
+[32m---- All tests passed! ----
+[0m
