@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Premier Soin de Sika — visage et contact dans le même cadre
+
+Deux plans et l’insert du Soin recadrés : le visage de Sika n’est plus coupé pendant le contact, Tano ne domine plus le premier plan. Premier essai rejeté car trop distant malgré le test vert ; second resserré après comparaison native. Poses, trajectoires, contacts et durées inchangés.
+
+Régression à deux formats : **53/62 assertions avant, 62/62 après, 2,480 s**, contacts réels toujours <2,5 cm. La fixture de clôture a été corrigée séparément pour éviter une erreur de runner nul et un faux jingle. Film 4,5–8 s relu chaque 0,5 s, natifs 120 / 180, `reference-gorge-cadre/`. **2 127 données et 1 829 fichiers de code ≤400 lignes** vérifiés. Suite élargie et parcours C3 depuis C2 à lancer sur le commit livré ; matières, maillage et précision des appuis restent à contrôler. Pas de note automatique de 18/20.
+
 ## Premier Soin de Sika — geste avant réaction, sans répétition
 
 Le Soin vu en entier enchaîne maintenant sur la découverte des mains ; la didascalie ne raconte plus la plaie après sa fermeture. Texte canonique, historique, 2D, passage rapide et mouvements réduits conservés. Une option existante de mise en scène, aucun dialogue réécrit ni gain changé. Régression **3/4 tests, 9/12 assertions avant ; 4/4, 12 après**. Suite élargie **65 scripts / 422 tests / 11 195 assertions, 177,442 s**, verte ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Banc 744 → 653 images, arrêt volontaire au premier choix ; 4 ObjectDB / 1 ressource à sa fermeture. Revue du raccord 6–14 s toutes les 2 s ; `reference-gorge-narration/`. Cadrage du visage au contact encore rouge, lot suivant.

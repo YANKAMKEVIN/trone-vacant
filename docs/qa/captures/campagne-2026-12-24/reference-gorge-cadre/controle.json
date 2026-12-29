@@ -1,0 +1,21 @@
+{
+  "base": "51bec665c86cad0de42707b4062731451c1002c1",
+  "candidat": true,
+  "sha256_interpretation": "338470c543f4e6a320502ff34cfc690b38930f4d36d7186c839453166fb24523",
+  "modifie": "plans 2/3 et insert soin de gorge_soin_contact ; poses, trajectoires, durées et contacts inchangés",
+  "regression_avant": "53/62 assertions, 2,325 s ; neuf points hors cadre utile ; fixture de clôture préalablement corrigée",
+  "regression_apres": "62/62 assertions, deux formats, 2,480 s ; contact réel <2,5 cm",
+  "premier_essai": "cadre vert mais trop distant ; écarté après capture",
+  "images": 653,
+  "finie": false,
+  "arret": "volontaire au premier choix ; banc construit, pas continuité C3",
+  "audio": "Dummy ; MP4 -an",
+  "fenetre": "minimisée dès création",
+  "revue": "film 4,5–8 s toutes les 0,5 s ; natifs 120 / 180",
+  "limites": [
+    "matières et détails de maillage ouverts",
+    "finesse des appuis à examiner sur surfaces réelles, pas seulement os",
+    "pas de verdict de fluidité humaine",
+    "continuité depuis C2 à lancer sur commit figé"
+  ]
+}
