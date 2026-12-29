@@ -17,6 +17,8 @@ var last_hip_drop: float = 0.0
 ## Hauteur de chaque appui d'un corps couché au-dessus du sol, après correction (mesure de test).
 var last_lying: Dictionary = {}
 var last_face: Vector3 = Vector3.INF
+var last_head:=Transform3D.IDENTITY
+var last_head_valid:=false
 var last_hands: Dictionary = {}
 var last_palm_frames: Dictionary = {}
 var last_fingers: Dictionary = {}
@@ -145,7 +147,7 @@ func _process_modification_with_delta(delta: float) -> void:
 				last_lying[name_] = (skel.global_transform * skel.get_bone_global_pose(bone)).origin.y - frame.global_position.y
 	for side: String in open_palms: PerformanceReach.offer(skel, frame, side)
 	for side: String in contacts:
-		var target := _target(contacts[side])
+		var target := _target(contacts[side])+_hand_shift(side)
 		if target != Vector3.INF:
 			if bool(contacts[side].get("paume_sol", false)) or bool(contacts[side].get("paume_surface", false)):
 				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight,
@@ -154,7 +156,11 @@ func _process_modification_with_delta(delta: float) -> void:
 				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)))
 			else:
 				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight, bool(contacts[side].get("coude_serre", false)))
-	last_fingers = preload("res://game/characters/performance_fingers.gd").apply(skel, angles)
+	var finger_targets: Dictionary={}
+	for side: String in contacts:
+		for finger: String in contacts[side].get("doigts",{}):
+			finger_targets[side+"_"+finger]=_target(contacts[side].doigts[finger])+_hand_shift(side)
+	last_fingers = preload("res://game/characters/performance_fingers.gd").apply(skel, angles, finger_targets, contact_weight)
 	var wanted := _target(focus)
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
@@ -162,7 +168,9 @@ func _process_modification_with_delta(delta: float) -> void:
 		if is_instance_valid(_face): _face.look(focus_point)
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
-		last_face = skel.global_transform * skel.get_bone_global_pose(head).origin + Vector3.UP * 0.08
+		last_head=skel.global_transform*skel.get_bone_global_pose(head)
+		last_head_valid=true
+		last_face = last_head.origin + Vector3.UP * 0.08
 	for bone_name: String in ["Spine2", "Head", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftHand", "RightHand", "LeftHandIndex1", "RightHandIndex1", "LeftHandThumb1", "RightHandThumb1", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "Hips"]:
 		var bone := DialoguePose.bone_of(skel, bone_name)
 		if bone >= 0: last_points[bone_name] = PerformanceReach.point(skel, bone)
@@ -170,6 +178,11 @@ func _process_modification_with_delta(delta: float) -> void:
 		if last_points.has(side + "Hand"):
 			last_hands[side] = frame.to_local(last_points[side + "Hand"])
 			last_palm_frames[side] = skel.global_transform * skel.get_bone_global_pose(DialoguePose.bone_of(skel, side+"Hand"))
+
+
+func _hand_shift(side: String) -> Vector3:
+	var raw: Array=angles.get("_offset_contact_"+side,[])
+	return Vector3(raw[0],raw[1],raw[2]) if raw.size()==3 else Vector3.ZERO
 
 
 func _feet_y(skel: Skeleton3D, feet: Array) -> float:
@@ -194,10 +207,11 @@ func _target(binding: Dictionary) -> Vector3:
 	var bone := DialoguePose.bone_of(skel, str(binding.get("os", "Head")))
 	if bone < 0:
 		return Vector3.INF
+	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
 	if str(binding.get("repere", "")) == "tete":
 		var rest := skel.get_bone_global_rest(bone).basis
-		return skel.global_transform * skel.get_bone_global_pose(bone) * (rest.inverse() * (binding.get("decalage", Vector3.ZERO) as Vector3))
-	var performed := skel.get_node_or_null("JeuCorps") as PerformancePose
+		var played:=performed.last_head if performed!=null and performed.last_head_valid else skel.global_transform*skel.get_bone_global_pose(bone)
+		return played*(rest.inverse()*(binding.get("decalage",Vector3.ZERO) as Vector3))
 	if str(binding.get("os", "Head")) == "Head" and performed != null and performed.last_face != Vector3.INF:
 		return performed.last_face + (binding.get("decalage", Vector3.ZERO) as Vector3)
 	var point: Vector3 = performed.last_points.get(str(binding.get("os", "Head")), Vector3.INF) if performed != null else Vector3.INF

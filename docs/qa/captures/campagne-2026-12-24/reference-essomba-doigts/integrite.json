@@ -1,0 +1,21 @@
+{
+  "source_sha256": "28dd45e45140a10122c538a68ddfa0d46d9813afe872136f10fe6bf3e90abb0d",
+  "target_sha256": "33c8869c40a2dec85c257da4ed5f8842c098a87cb8d7d1f3bb91257ec5a162f6",
+  "unchanged_body_triangles_outside_left_hand": 19546,
+  "unchanged_nonfinger_animation_channels": 87,
+  "original_texture_bytes_identical": [
+    {
+      "name": "0",
+      "sha256": "34658b54af5f0a5d38aa55423764bde362434e78f46f842b44a2a62030091149"
+    }
+  ],
+  "nonfinger_bind_matrices_identical": true,
+  "skin_uv_samples": 9121,
+  "minimum_skin_mask_red": 1.0,
+  "wrist_weld_tolerance_m": 2e-06,
+  "wrist_open_edges_source": 0,
+  "wrist_open_edges_target": 0,
+  "triangles": 21024,
+  "joints": 43,
+  "budget_principal_valid": true
+}

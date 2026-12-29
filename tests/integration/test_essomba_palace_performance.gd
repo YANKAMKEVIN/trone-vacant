@@ -204,7 +204,7 @@ func test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed() -> 
   var mark: Vector4=material.get_shader_parameter(side)
   eyes.uvs.append(Vector2((mark.x+mark.y)*.5,mark.z))
  face.skeleton.add_child(eyes)
- for at: float in [1.7,2.8]:
+ for at: float in [2.4,3.6]:
   touch._apply(at)
   await wait_process_frames(7)
   var pose: PerformancePose = touch.actors.akissi.pose
@@ -218,8 +218,9 @@ func test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed() -> 
    var normal: Vector3=(eyes.normals[0]+eyes.normals[1]).normalized()
    var center: Vector3=(eyes.points[0]+eyes.points[1])*.5
    assert_gt((palm.basis as Basis).y.dot(normal),.97,"paume parallèle aux paupières réelles, pas au plan horizontal")
-   assert_lt(target.distance_to(center),.035,"le repère reste au-dessus des yeux peints")
-  if at >= 2.8: assert_almost_eq((touch.witnesses.essomba as FaceLife).closed_lids,1.0,.01)
+   var fingers: Vector3=((pose.last_fingers.Left_Index as Vector3)+(pose.last_fingers.Left_Middle as Vector3))*.5
+   assert_lt(fingers.distance_to(center),.015,"les pulpes restent au-dessus des yeux peints ; le talon de paume reste dégagé")
+  if at >= 3.6: assert_almost_eq((touch.witnesses.essomba as FaceLife).closed_lids,1.0,.01)
   else: assert_gt((touch.witnesses.essomba as FaceLife).closed_lids,.85,"fermeture en cours sous la main")
  touch.settle()
  var worst := 0.0

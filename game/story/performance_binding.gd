@@ -7,6 +7,8 @@ static func make(place: Place, data: Dictionary) -> Dictionary:
 		"doigts_etendus":bool(data.get("doigts_etendus",false)),
 		"direction_doigts":_vector(data.get("direction_doigts",[])),
 		"normale":_vector(data.get("normale",[0,1,0])), "paume_sol":bool(data.get("paume_sol",false))}
+	result["doigts"]={}
+	for finger: String in data.get("doigts",{}):result.doigts[finger]=make(place,data.doigts[finger])
 	if data.has("point"):
 		var p: Array = data.point
 		result.point = place.to_global(Vector3(p[0],place.layout.ground_y(p[0],p[2])+float(p[1]),p[2]))

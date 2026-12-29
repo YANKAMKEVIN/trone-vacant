@@ -1,0 +1,40 @@
+{
+  "source_sha256": "28dd45e45140a10122c538a68ddfa0d46d9813afe872136f10fe6bf3e90abb0d",
+  "donor_sha256": "fe6b3fc39e1b4a7d1ee348244e09dc542002ed037a45d6742bc4d32418d988e7",
+  "uv_island_center": [
+    0.21509116888,
+    0.18548867106
+  ],
+  "uv_island_span": 0.0015,
+  "method": "main Sika + raccord fermé 13/12 + raffinement local ; atlas peau original Akissi",
+  "removed_finger_animation_channels": 18,
+  "animations": [
+    "marche",
+    "parler",
+    "repos"
+  ],
+  "unmapped_nonzero_influences": [],
+  "wrist_bridge": {
+    "host_ring": 13,
+    "donor_ring": 12,
+    "triangles": 25,
+    "duplicated_host_boundary_has_identical_position_and_weights": true
+  },
+  "wrist_closed_loops": [
+    4,
+    3
+  ],
+  "wrist_cap_triangles": 3,
+  "geometry": {
+    "vertices": 15234,
+    "triangles": 21024,
+    "selected_refinement_faces": 328
+  },
+  "donor_patch": {
+    "vertices_with_bridge": 376,
+    "triangles_with_bridge": 468
+  },
+  "bytes": 1375520,
+  "joints": 43,
+  "target_sha256": "33c8869c40a2dec85c257da4ed5f8842c098a87cb8d7d1f3bb91257ec5a162f6"
+}

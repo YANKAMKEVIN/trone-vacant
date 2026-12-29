@@ -1,24 +1,37 @@
 extends RefCounted
 ## Une prise souple : flexion des phalanges vers la paume, après le contact du poignet.
 ## Les angles sont des degrés propres au geste ; les os absents ne sont pas inventés.
-static func apply(skel: Skeleton3D, angles: Dictionary) -> Dictionary:
+static func apply(skel: Skeleton3D, angles: Dictionary, targets: Dictionary = {}, weight: float = 1.) -> Dictionary:
  var points := {}
  for side: String in ["Left", "Right"]:
   var thumb: Array=angles.get("_pouce_"+side,[])
   if not thumb.is_empty():_open_thumb(skel,side,float(thumb[0]))
   var curl: Array = angles.get("_prise_" + side, [])
-  if curl.is_empty(): continue
+  var specific:=false
+  for finger: String in ["Index","Middle","Ring","Pinky"]:
+   if angles.has("_prise_"+side+"_"+finger):specific=true
+  if curl.is_empty() and not specific:continue
   var palm := PerformanceReach.palm(skel, side + "Hand", false)
   if palm.is_empty(): continue
   var axis: Vector3 = (palm.basis as Basis).x
   for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
+   var flex: Array=angles.get("_prise_"+side+"_"+finger,curl)
+   if flex.is_empty():continue
    for joint in 3:
     var bone := DialoguePose.bone_of(skel, side + "Hand" + finger + str(joint + 1))
     if bone < 0: continue
     var parent := skel.get_bone_parent(bone)
     var basis := skel.global_basis * skel.get_bone_global_pose(parent).basis
     var local := (basis.inverse() * axis).normalized()
-    skel.set_bone_pose_rotation(bone, Quaternion(local, deg_to_rad(float(curl[joint]))) * skel.get_bone_pose_rotation(bone))
+    skel.set_bone_pose_rotation(bone, Quaternion(local, deg_to_rad(float(flex[joint]))) * skel.get_bone_pose_rotation(bone))
+
+  if not targets.is_empty():
+   var pads: Dictionary=preload("res://game/characters/performance_palm.gd")._entry(skel,side+"Hand").get("points_doigts",{})
+   for finger: String in pads:
+    if not targets.has(side+"_"+finger):continue
+    var solver:=preload("res://game/characters/performance_finger_contact.gd")
+    solver.solve(skel,side,finger,pads[finger],targets[side+"_"+finger],weight)
+    points[side+"_"+finger]=solver._point(skel,pads[finger])
 
   var tip := DialoguePose.bone_of(skel,side+"HandIndex4")
   if tip < 0:tip = DialoguePose.bone_of(skel,side+"HandIndex3")

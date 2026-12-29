@@ -99,7 +99,7 @@
     "clips": {"idle": "repos", "walk": "marche", "talk": "parler"}
   },
   "akissi": {
-    "model": "res://assets/personnages/akissi/akissi.glb",
+    "model": "res://assets/personnages/akissi/soin/akissi.glb",
     "classe": "principal",
     "taille": 1.72,
     "yaw_offset_deg": 180.0,

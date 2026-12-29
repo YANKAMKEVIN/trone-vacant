@@ -1,5 +1,5 @@
 {
-  "_doc": "Points exacts de peau / chaussures, issus des skins Godot sur la trajectoire de Tamo ; enveloppe de contact verticale, opt-in. Le contrôle QA indépendant relit les meshes complets.",
+  "_doc": "Points exacts de peau / chaussures, issus des skins Godot sur les trajectoires Tamo et adieu à Essomba ; enveloppe de contact verticale, opt-in. Le contrôle QA indépendant relit les meshes complets.",
   "marge_m": 0.001,
   "modeles": {
     "alma_adulte": {
@@ -880,6 +880,305 @@
                   0.042898357,
                   0.505659342,
                   0.03948579
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "akissi": {
+      "source": "assets/personnages/akissi/soin/akissi.glb",
+      "source_sha256": "33c8869c40a2dec85c257da4ed5f8842c098a87cb8d7d1f3bb91257ec5a162f6",
+      "pieds": {
+        "Left": [
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.337148100137711,
+                "point": [
+                  -0.0954733267426491,
+                  -0.0411779135465622,
+                  -0.0782264843583107
+                ]
+              },
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.662851929664612,
+                "point": [
+                  -0.0894496515393257,
+                  0.088105097413063,
+                  -0.0869311541318893
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.334721893072128,
+                "point": [
+                  -0.0846270695328712,
+                  0.115965098142624,
+                  -0.0608403831720352
+                ]
+              },
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.665278077125549,
+                "point": [
+                  -0.0845327749848366,
+                  -0.00852860510349274,
+                  -0.0610657185316086
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.260730892419815,
+                "point": [
+                  -0.0820708945393562,
+                  -0.0614527091383934,
+                  -0.083517037332058
+                ]
+              },
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.739269077777863,
+                "point": [
+                  -0.0724039152264595,
+                  0.0737736374139786,
+                  -0.0980097204446793
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.298237591981888,
+                "point": [
+                  -0.0940579995512962,
+                  -0.0503168776631355,
+                  -0.0803444534540176
+                ]
+              },
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.701762437820435,
+                "point": [
+                  -0.08625677973032,
+                  0.0805316641926765,
+                  -0.0916701629757881
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.25293356180191,
+                "point": [
+                  -0.0689607486128807,
+                  -0.0668575614690781,
+                  -0.0836493447422981
+                ]
+              },
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.74706643819809,
+                "point": [
+                  -0.0584797635674477,
+                  0.0717191994190216,
+                  -0.0997427701950073
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.255161374807358,
+                "point": [
+                  -0.0567829683423042,
+                  -0.0676615610718727,
+                  -0.0810936391353607
+                ]
+              },
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.744838654994965,
+                "point": [
+                  -0.0462692901492119,
+                  0.0729583874344826,
+                  -0.0975416079163551
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.461127638816833,
+                "point": [
+                  -0.0290324166417122,
+                  -0.0401922315359116,
+                  -0.0629772841930389
+                ]
+              },
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.538872361183167,
+                "point": [
+                  -0.023892380297184,
+                  0.0994867533445358,
+                  -0.0720783323049545
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_LeftFoot",
+                "poids": 0.150942251086235,
+                "point": [
+                  -0.00102894008159637,
+                  0.12771375477314,
+                  -0.0440128967165947
+                ]
+              },
+              {
+                "os": "mixamorig_LeftToeBase",
+                "poids": 0.849057734012604,
+                "point": [
+                  -0.000427208840847015,
+                  -0.0104727819561958,
+                  -0.0428361482918262
+                ]
+              }
+            ]
+          }
+        ],
+        "Right": [
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  0.0610744208097458,
+                  0.0213549807667732,
+                  -0.0446875840425491
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  0.0663475692272186,
+                  0.019961766898632,
+                  -0.0439962297677994
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  0.059153214097023,
+                  0.0388767495751381,
+                  -0.0357072800397873
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  0.0525800883769989,
+                  0.0516395345330238,
+                  -0.0293257012963295
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  -0.0341771729290485,
+                  0.0229074880480766,
+                  -0.0186551511287689
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  -0.00104248523712158,
+                  0.082574687898159,
+                  -0.000815719366073608
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 1.0,
+                "point": [
+                  0.0314080342650414,
+                  0.0744160935282707,
+                  -0.0133499205112457
+                ]
+              }
+            ]
+          },
+          {
+            "liaisons": [
+              {
+                "os": "mixamorig_RightToeBase",
+                "poids": 0.30449378490448,
+                "point": [
+                  0.0817375928163528,
+                  -0.014512725174427,
+                  -0.0671754628419876
+                ]
+              },
+              {
+                "os": "mixamorig_RightFoot",
+                "poids": 0.69550621509552,
+                "point": [
+                  0.0750833600759506,
+                  0.12288236618042,
+                  -0.0683781951665878
                 ]
               }
             ]

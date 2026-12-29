@@ -1,5 +1,7 @@
 # Akissi — main délicate et lisible pour fermer les yeux d’Essomba
 
+> Document historique de demande. Le dérivé intégré, ses mesures actuelles et ses limites sont décrits dans [LIVRAISON.md](LIVRAISON.md). Les valeurs ci-dessous décrivent l’ancien geste, pas la calibration livrée.
+
 ## Objectif prioritaire
 
 Améliorer la ressource de la **main gauche d’Akissi** dans `essomba_yeux_fermes`, puis son retrait dans `essomba_recueillement`. Sans texte, on doit voir un geste doux sur les paupières ; la main ne doit pas évoquer un poing posé sur le nez. La dernière calibration rapproche la peau des paupières et limite la pénétration, mais la silhouette de la main reste trop massive. Ne pas déplacer les corps ou changer la caméra pour cacher la main. Le geste n’est pas déclaré abouti.

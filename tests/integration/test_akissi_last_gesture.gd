@@ -86,6 +86,12 @@ func _contact(mode: String) -> void:
   hand.model=second.actors.akissi.model
   hand.side="Left"
   hand.model.skeleton.add_child(hand)
+  var fingertips: Array=[]
+  for finger: String in ["Index","Middle"]:
+   var tip:=load("res://tests/helpers/skin_contact_probe.gd").new() as SkeletonModifier3D
+   tip.model=second.actors.akissi.model
+   tip.region="LeftHand"+finger+"3";tip.triangle_region=tip.region
+   tip.model.skeleton.add_child(tip);tip.requested=true;fingertips.append(tip)
   eyes.requested=true
   hand.requested=true
   await wait_physics_frames(3)
@@ -115,9 +121,22 @@ func _contact(mode: String) -> void:
     distances.append(gap)
     assert_lt(gap,.03,"la peau reste à moins de 3 cm de chaque paupière peinte")
     print("AKISSI_EYE_SKIN ",gap," ",eye)
+   for index in fingertips.size():
+    var tip: Node=fingertips[index]
+    assert_eq(tip.frame,eyes.frame,"pulpe et paupière sur la même image")
+    assert_eq(tip.missing_bindings,0)
+    assert_lt(tip.rest_error,.001)
+    assert_gt(tip.points.size(),12,"la dernière phalange du vrai doigt existe")
+    assert_gt(tip.triangles.size(),12,"vrais triangles distaux, pas un repère de solveur")
+    var gap:=INF
+    for triangle: Array in tip.triangles:
+     gap=minf(gap,(eyes.points[index] as Vector3).distance_to(geometry.closest(eyes.points[index],triangle[0],triangle[1],triangle[2])))
+    assert_lt(gap,.006,"chaque doigt touche sa propre paupière à moins de 6 mm")
+    print("AKISSI_LID_FINGERTIP ",index," ",gap)
    var surface: Dictionary=geometry.measure(hand,eyes,middle,normal,eyes.triangle_normals)
    assert_gte(surface.signed_minimum,-.003,"pas de pénétration supérieure à 3 mm sur les sommets mesurés")
-   assert_lt(surface.palm_minimum,.012,"une surface de paume reste au contact du visage")
+   assert_gte(surface.palm_minimum,.008,"la paume reste libre : ce sont les deux pulpes qui ferment les yeux")
+   assert_lt(surface.palm_minimum,.06,"la main reste proche du front")
    print("AKISSI_FACE_SURFACE ",JSON.stringify(surface)," hand points ",hand.points.size())
    var dump:=OS.get_environment("TV_QA_CONTACT_DUMP")
    if not dump.is_empty():

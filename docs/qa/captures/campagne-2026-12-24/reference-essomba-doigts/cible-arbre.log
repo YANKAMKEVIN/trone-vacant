@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_1829] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_akissi_last_gesture.gd
+[0m* test_the_gesture_is_between_kames_last_words_and_the_silent_death_line
+* test_contact_and_closed_eyes_restore_over_the_existing_tableau
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+* test_played_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+* test_skipped_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+* test_reduced_motion_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_triangle_nearest.gd
+[0m* test_curved_surfaces_edges_vertices_and_degenerate_triangles_match_exhaustive_search
+* test_equal_distances_keep_the_first_original_triangle_for_its_normal
+* test_empty_input_is_explicitly_missing
+[1m3/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               2
+Tests                 8
+Passing Tests         8
+Asserts             520
+Time              7.532s
+
+
+[32m---- All tests passed! ----
+[0m

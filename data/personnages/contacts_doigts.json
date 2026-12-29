@@ -1,0 +1,7 @@
+{
+  "_doc": "Paramètres de contact optionnel des pulpes, sans allonger les phalanges. Les poses ordinaires ne passent pas dans ce solveur.",
+  "iterations": 10,
+  "pas_racine_rad": 0.3,
+  "pas_charniere_rad": 0.25,
+  "amplitude_charniere_rad": 0.6
+}

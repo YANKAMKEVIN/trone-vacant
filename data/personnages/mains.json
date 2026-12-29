@@ -133,6 +133,87 @@
     }
    },
    "_doc": "Corps jouable adulte de Sika : repères de peau mesurés dans Hand ; axe du pouce mesuré dans le même repère. Pas de nouveau maillage."
+  },
+  "akissi": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      -0.012712,
+      0.001967,
+      0.026502
+     ],
+     "normale": [
+      0.019932,
+      -0.079729,
+      -0.996617
+     ],
+     "doigts": [
+      0.001084,
+      0.996816,
+      -0.079724
+     ],
+     "pouce_releve_deg": 30,
+     "contacts_surface_seulement": true,
+     "points_doigts": {
+      "Index": {
+       "liaisons": [
+        {
+         "os": "mixamorig_LeftHandIndex2",
+         "poids": 0.08812085259705782,
+         "point": [
+          -0.004627495687112991,
+          0.033938873973521924,
+          0.005439966525766562
+         ]
+        },
+        {
+         "os": "mixamorig_LeftHandIndex3",
+         "poids": 0.911879152059555,
+         "point": [
+          -0.004502417888275797,
+          0.0126387185062175,
+          0.007154235392606286
+         ]
+        }
+       ],
+       "sommets": [
+        15124,
+        15160,
+        15123,
+        14602
+       ]
+      },
+      "Middle": {
+       "liaisons": [
+        {
+         "os": "mixamorig_LeftHandMiddle2",
+         "poids": 0.1191199105232954,
+         "point": [
+          -0.0022524727316547413,
+          0.038457999525112696,
+          -0.00021554991758273762
+         ]
+        },
+        {
+         "os": "mixamorig_LeftHandMiddle3",
+         "poids": 0.8808800876140594,
+         "point": [
+          -0.002059736386199506,
+          0.016688769875247277,
+          0.0013613819442176614
+         ]
+        }
+       ],
+       "sommets": [
+        15212,
+        14640,
+        15211,
+        15218
+       ]
+      }
+     }
+    }
+   }
   }
  }
 }

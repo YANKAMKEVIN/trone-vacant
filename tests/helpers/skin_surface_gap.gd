@@ -11,19 +11,16 @@ static func measure(hand: Node, receiver: Node, target: Vector3, normal: Vector3
    outward.append(triangle_normals[index] if triangle_normals.size()==receiver.triangles.size() else normal.normalized())
  var result := {"minimum":INF,"signed_minimum":INF,"palm_minimum":INF,"palm_contacts":0,"triangles":candidates.size()}
  var patches := {}
+ var tree:=preload("res://tests/helpers/triangle_nearest.gd").build(candidates)
  for i in hand.points.size():
   var sample: Vector3 = hand.points[i]
   var distance := INF
   var nearest := Vector3.ZERO
   var nearest_normal:=normal.normalized()
-  for index in candidates.size():
-   var triangle: Array=candidates[index]
-   var point := closest(sample,triangle[0],triangle[1],triangle[2])
-   var squared := sample.distance_squared_to(point)
-   if squared<distance:
-    distance=squared
-    nearest=point
-    nearest_normal=outward[index]
+  var found:=preload("res://tests/helpers/triangle_nearest.gd").nearest(sample,tree,candidates)
+  distance=float(found.distance)
+  nearest=found.point
+  if int(found.index)>=0:nearest_normal=outward[int(found.index)]
   var gap := sqrt(distance)
   result.minimum=minf(result.minimum,gap)
   var signed:=nearest_normal.dot(sample-nearest)

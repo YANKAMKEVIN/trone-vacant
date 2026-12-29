@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_2529] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_akissi_gesture_motion.gd
+[0m* test_the_real_approach_and_recovery_keep_support_and_clear_the_face
+AKISSI_MOTION_SURFACES [{"minimum":0.0306717848469162,"phase":"fermeture","signed":0.0306625030934811,"time":1.85},{"minimum":0.0174583111818422,"phase":"fermeture","signed":0.0174581166356802,"time":1.9},{"minimum":0.000508426320229733,"phase":"fermeture","signed":-0.00204030144959688,"time":2.0},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.05},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.1},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.2},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.25},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.3},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.4},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.5},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.6},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.7},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.75},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.8},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.9},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.0},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.1},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.2},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.3},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.4},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.5},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.6},{"minimum":0.000517997957353949,"phase":"retrait","signed":-0.00270356377586722,"time":0.05},{"minimum":0.00301258229557819,"phase":"retrait","signed":0.00299413898028433,"time":0.1},{"minimum":0.0118524553217888,"phase":"retrait","signed":0.0118208155035973,"time":0.15},{"minimum":0.0232925402544148,"phase":"retrait","signed":0.0232306532561779,"time":0.2},{"minimum":0.0414930455639482,"phase":"retrait","signed":0.0396723374724388,"time":0.3},{"minimum":0.0441991020964711,"phase":"retrait","signed":0.0418659932911396,"time":0.35},{"minimum":0.0405200842594651,"phase":"retrait","signed":0.0396181643009186,"time":0.4},{"minimum":0.0446897917773387,"phase":"retrait","signed":0.0394921377301216,"time":0.5},{"minimum":0.102312505298805,"phase":"retrait","signed":0.102103337645531,"time":0.6},{"minimum":0.108902955662174,"phase":"retrait","signed":0.1088832244277,"time":0.65},{"minimum":0.109446655370853,"phase":"retrait","signed":0.109427578747272,"time":0.7},{"minimum":0.113888322429327,"phase":"retrait","signed":0.113708510994911,"time":0.8}]
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests         1
+Asserts             877
+Time              22.744s
+
+
+[32m---- All tests passed! ----
+[0m

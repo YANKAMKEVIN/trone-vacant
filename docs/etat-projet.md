@@ -3,11 +3,17 @@
 _Mis à jour le 2026-12-29._
 
 
+## Essomba — deux pulpes, retrait dégagé et appuis réels
+
+Dérivé de main gauche d’Akissi à 43 os / 21 024 triangles, corps et texture conservés, poignet fermé contrôlé indépendamment. Index / majeur mesurés sur les vrais triangles ; animation de repos figée pendant le contact pour supprimer le flottement du mode joué. Approche / pose / fermeture différées, retrait de 6 cm avant libération, appuis opt-in de 16 points de chaussure. Prise +0,8 s ; textes, choix et conséquences préservés. Régression ancienne main 137/157 assertions ; cible exhaustive 157/157, puis geste + arbre QA exact 520/520 ; trajectoire indépendante **81 instants / 877 assertions**, verte.
+
+Film cible de 472 images / 19,667 s relu entièrement à 0,5 s et aux contacts : geste sans texte, maintien, retrait et recueillement commun visibles. Coude anguleux, visages et peaux restent des limites ; sept textures GPU à la fermeture de capture, non déclarées corrigées. Suite complète et continuité figée du nouveau lot encore en validation. Preuves `reference-essomba-doigts/`, fabrication `art/animation/akissi_mains/LIVRAISON.md`. Aucun 18/20 automatique. Même branche / PR #431, aucune fusion ; headless / Dummy et natifs minimisés / muets.
+
 ## Tamo — soin et récupération vérifiés en parcours continu
 
 Dérivé de Sika avec 15 correctifs géométriques de tissu, deux formes actives au plus ; corps au repos / UV / os / quatre animations / textures conservés. Appuis de surface et préparation aux mains basses livrés séparément. Suite **84 scripts / 495 tests / 12 657 assertions**, 293,373 s, verte ; cible finale **41 tests / 894 assertions**, 11 tests Python i18n verts. Relevé indépendant de 47 instants : −1,14 mm au pire.
 
-Continuité **e3d9e29c** depuis fin exacte C9 : **13 416 fichiers / assets figés**, zéro dérive après ; **5 227,68 s bot / 252,30 s réelles**, session valide, aucune erreur / alerte détectée. Enveloppe finale strictement identique à 6cf, temps de jeu et checksum compris ; deux reconstructions valides. Film de **971 images / 40,458 s** relu sur le soin, le relevé, les répliques, le retour avec Tamo visible et le dialogue suivant. Preuves `reference-tamo-robe/continuite-e3d9.json`. Matières et visages génériques restent perfectibles ; aucune note 18/20 automatique. Main d’Akissi en prototype indépendant, non livrée. Même branche / PR #431, aucune fusion ; profils QA / Dummy, natifs minimisés et muets.
+Continuité **e3d9e29c** depuis fin exacte C9 : **13 416 fichiers / assets figés**, zéro dérive après ; **5 227,68 s bot / 252,30 s réelles**, session valide, aucune erreur / alerte détectée. Enveloppe finale strictement identique à 6cf, temps de jeu et checksum compris ; deux reconstructions valides. Film de **971 images / 40,458 s** relu sur le soin, le relevé, les répliques, le retour avec Tamo visible et le dialogue suivant. Preuves `reference-tamo-robe/continuite-e3d9.json`. Matières et visages génériques restent perfectibles ; aucune note 18/20 automatique. Main d’Akissi : lot plus récent en tête de ce dossier. Même branche / PR #431, aucune fusion ; profils QA / Dummy, natifs minimisés et muets.
 
 ## Tamo — appuis de surface et mains différées
 

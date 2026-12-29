@@ -1,0 +1,141 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_1144] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_akissi_last_gesture.gd
+[0m* test_the_gesture_is_between_kames_last_words_and_the_silent_death_line
+* test_contact_and_closed_eyes_restore_over_the_existing_tableau
+AKISSI_EYE_SKIN 0.02632727101445 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01470410544425 (-2.007452, 0.138702, -0.849377)
+[31m    [Failed]:  [0m[0.06291526556015] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 0 0.06291526556015
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+      at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+      at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 1 inf
+[31m    [Failed]:  [0m[0.00537606640398] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+      at line -1
+AKISSI_FACE_SURFACE {"minimum":0.00199293335852602,"palm_contacts":1,"palm_minimum":0.00537606640397654,"signed_minimum":-0.00199293345212936,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023274, 0.172469, -0.866703)"} hand points 227
+* test_played_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.02631639316678 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01868102885783 (-2.007452, 0.138702, -0.849377)
+[31m    [Failed]:  [0m[0.06291536986828] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 0 0.06291536986828
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+      at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+      at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 1 inf
+[31m    [Failed]:  [0m[0.00541279632884] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+      at line -1
+AKISSI_FACE_SURFACE {"minimum":0.00199346163908608,"palm_contacts":1,"palm_minimum":0.00541279632883829,"signed_minimum":-0.00199346174485981,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023274, 0.172469, -0.866703)"} hand points 227
+* test_skipped_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.02632610872388 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01492692623287 (-2.007452, 0.138702, -0.849377)
+[31m    [Failed]:  [0m[0.06291541457176] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 0 0.06291541457176
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+      at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+      at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 1 inf
+[31m    [Failed]:  [0m[0.00537666423431] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+      at line -1
+AKISSI_FACE_SURFACE {"minimum":0.00199289992988911,"palm_contacts":1,"palm_minimum":0.00537666423431084,"signed_minimum":-0.00199290015734732,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023274, 0.172469, -0.866703)"} hand points 227
+* test_reduced_motion_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.02632596902549 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01494861673564 (-2.007452, 0.138702, -0.849377)
+[31m    [Failed]:  [0m[0.06291531026363] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 0 0.06291531026363
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+      at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+      at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+      at line -1
+AKISSI_LID_FINGERTIP 1 inf
+[31m    [Failed]:  [0m[0.00537666254275] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+      at line -1
+AKISSI_FACE_SURFACE {"minimum":0.00199296667251419,"palm_contacts":1,"palm_minimum":0.00537666254275116,"signed_minimum":-0.00199296674691141,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023274, 0.172469, -0.866703)"} hand points 227
+[1m1/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_akissi_last_gesture.gd
+[0m- test_contact_and_closed_eyes_restore_over_the_existing_tableau
+[31m    [Failed]:  [0m[0.06291526556015] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+          at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0.00537606640398] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+          at line -1
+- test_played_gesture_keeps_the_same_real_surface_contact
+[31m    [Failed]:  [0m[0.06291536986828] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+          at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0.00541279632884] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+          at line -1
+- test_skipped_gesture_keeps_the_same_real_surface_contact
+[31m    [Failed]:  [0m[0.06291541457176] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+          at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0.00537666423431] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+          at line -1
+- test_reduced_motion_keeps_the_same_real_surface_contact
+[31m    [Failed]:  [0m[0.06291531026363] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  la dernière phalange du vrai doigt existe
+          at line -1
+[31m    [Failed]:  [0m[0] expected to be > than [12]:  vrais triangles distaux, pas un repère de solveur
+          at line -1
+[31m    [Failed]:  [0m[inf.0] expected to be < than [0.006]:  chaque doigt touche sa propre paupière à moins de 6 mm
+          at line -1
+[31m    [Failed]:  [0m[0.00537666254275] expected to be >= than [0.008]:  la paume reste libre : ce sont les deux pulpes qui ferment les yeux
+          at line -1
+
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         1
+Failing Tests         4
+Asserts           137/157
+Time              19.029s
+
+
+[31m---- 4 failing tests ----
+[0m
