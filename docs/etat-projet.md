@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Confirmation de continuité Tamo — commit 9a4c8d67
+
+Suite complète à cadence libre : **69 scripts / 440 tests / 11 337 assertions, 187,61 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Le conducteur borné termine l’enchaînement qui avait dépassé les premiers délais. Aucun échec initial effacé.
+
+Parcours C10 depuis la vraie fin C9 : **5 227,68 s bot / 206,88 s réelles**, session valide, aucune erreur du bot. **13 238 fichiers** correspondant aux blobs Git avant exécution et zéro dérive après. Par rapport à 00ff655a, seul `play_time` varie de **+0,06 s** ; enveloppes et reconstruction GameState valides sans écart. Film continu de 971 images relu sur le soin, le relevé, les paroles et le raccord Bilong ; fermeture native : **34 ObjectDB / douze ressources**. `reference-tamo-base/continuite-9a4.json` conserve les preuves. Contact réel des paumes toujours ouvert ; prototype de calibration dans une copie séparée, non livré.
+
 ## Soin de Tamo — base stable pendant le geste et le tableau
 
 Le nouveau test lit réellement la prise puis maintient le tableau : ancien code **6b4a7e1d, 109/113 assertions**, rouge (jusqu’à **18,2 cm** à droite), candidat vert. Base de repos tenue sur les seules prises Tamo, arbre de locomotion conservé et vitesse rendue à la libération ; appui rapproché de 2 cm et buste moins penché. Les premières postures qui rapprochaient trop les fronts sont rejetées. Respiration, durée, identité, histoire et gains conservés.

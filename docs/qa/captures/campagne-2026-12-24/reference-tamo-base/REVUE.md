@@ -20,3 +20,12 @@ Avertissement de cadrage `tribut_corde` avant l’enregistrement du soin. Fermet
 Mesure finale à 3,42 s, après lecture automatique : sondes des deux corps sur **la même image 94**. Distance minimale de la paume au vêtement : **51,5 mm gauche / 51,4 mm droite** ; repères à **77,4 / 78,4 mm** du vêtement. Erreur de contact IK : **29,4 / 38,8 mm**. Les coordonnées de skinning sont vérifiées au repos. Cette distance réelle explique l’impression de suspension et constitue le prochain défaut à corriger, malgré la régression IK verte. `mesure-surface-finale.json` conserve les relevés. Il ne faut pas écrire que les mains sont déjà posées sur le corps.
 
 Après correction du conducteur (attente bornée sur les images physiques), l’enchaînement soin → sorties de combat à cadence libre réussit : **14 tests / 163 assertions, 17,362 s**. Les premiers délais dépassés restent consignés ; ils ne sont pas assimilés à une régression visuelle ni effacés des résultats.
+
+
+## Confirmation du commit livré
+
+Sur **9a4c8d67**, nouvelle suite complète à cadence libre : **69 scripts / 440 tests / 11 337 assertions, 187,61 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Le conducteur borné ne bloque plus cet enchaînement. Les deux premiers essais interrompus ne sont pas effacés.
+
+Parcours C10 depuis la même vraie sauvegarde QA de fin C9 que 00ff655a : **5 227,68 s bot / 206,88 s réelles**, session valide, aucune erreur du bot. Copie indépendante de **13 238 fichiers**, tous identiques aux blobs Git avant exécution, zéro dérive après. Seul `play_time` varie de **+0,060000000012 s** ; tous les autres champs sont identiques. Deux enveloppes et reconstructions GameState valides sans différence.
+
+Film continu : **971 images / 40,46 s à 24 i/s**, sans audio ; revue à 2 / 4 / 6 / 8 / 16 / 24 / 32 / 40 s. Soin, relevé, paroles et raccord à Bilong visibles. L’ambiance est celle du soir réellement joué, différente du banc construit de jour. Les paumes restent visiblement en suspension ; le contrôle de continuité ne résout pas ce défaut. Le dernier plan appartient déjà au dialogue de Bilong, pas au soin. Le reste du chapitre est parcouru sans enregistrement. Fermeture native : **34 ObjectDB et douze ressources** encore en usage ; limite consignée, pas une preuve de fuite pendant le jeu. Détail dans `continuite-9a4.json`.

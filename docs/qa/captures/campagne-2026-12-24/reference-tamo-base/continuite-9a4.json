@@ -1,0 +1,57 @@
+{
+  "source_commit": "9a4c8d6732b6befa90837db3070603ac16acca6d",
+  "reference_commit": "00ff655af9764bce90bd7131a5dba4360602209b",
+  "source_files": 13238,
+  "git_blob_mismatches": [],
+  "drift_after_run": [],
+  "played_seconds": 5227.68,
+  "real_seconds": 206.88,
+  "changed_payload_fields": {
+    "play_time": {
+      "before": 34759.19333334395,
+      "after": 34759.253333343964
+    }
+  },
+  "save_reconstruction": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-9a4/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-00ff/chapitre10_region-save.json",
+      "valide": true
+    }
+  ],
+  "capture_frames": 971,
+  "capture_fps": 24,
+  "capture_audio": false,
+  "reviewed_seconds": [
+    2,
+    4,
+    6,
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "native_closure": {
+    "ObjectDB": 34,
+    "resources": 12
+  },
+  "cadence_libre_suite": {
+    "scripts": 69,
+    "tests": 440,
+    "assertions": 11337,
+    "seconds": 187.61,
+    "gut_warnings": 4,
+    "deprecated": 4,
+    "ObjectDB": 14
+  }
+}
