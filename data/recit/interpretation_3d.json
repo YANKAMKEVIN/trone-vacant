@@ -32813,10 +32813,22 @@
             "yaw": -127.9,
             "pose": "",
             "souffle": 0.2,
-            "depuis_joueur": true
+            "depuis_joueur": true,
+            "contact": 0
           },
           {
-            "temps": 1.2,
+            "temps": 0.65,
+            "position": [
+              112.95,
+              50.86
+            ],
+            "yaw": -127.6,
+            "pose": "",
+            "souffle": 0.2,
+            "contact": 0
+          },
+          {
+            "temps": 1.5,
             "position": [
               112.95,
               50.86
@@ -33161,12 +33173,12 @@
             0
           ],
           "Spine": [
-            14,
+            8,
             0,
             0
           ],
           "Head": [
-            12,
+            4,
             0,
             0
           ],
@@ -58738,12 +58750,12 @@
             0
           ],
           "Spine": [
-            14,
+            8,
             0,
             0
           ],
           "Head": [
-            12,
+            4,
             0,
             0
           ],

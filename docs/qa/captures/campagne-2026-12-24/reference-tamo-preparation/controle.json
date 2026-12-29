@@ -1,0 +1,41 @@
+{
+  "base": "432b2bd3dbcdfb4d8517400f35cb193e5f3ec282",
+  "candidat": true,
+  "sha256_interpretation": "9247774aa56a4b0235ff6fe12e3227c9e95a5df9d9c9710ebca7ad25f077a702",
+  "duree_soin_inchangee": 4.4,
+  "approche_fin": 0.65,
+  "agenouillement_fin": 1.5,
+  "contact_complet": 2.0,
+  "tests_avant": "7/8 ; 102/106 assertions, 6,895 s",
+  "tests_apres": "8/8 ; 107 assertions, 11,474 s avant terminaison explicite de la prise dans le test",
+  "suite": {
+    "scripts": 64,
+    "tests": 418,
+    "assertions": 11183,
+    "secondes": 207.855,
+    "tous_reussis": true,
+    "avertissements_GUT": 4,
+    "depreciations": 4,
+    "ObjectDB_fermeture": 15
+  },
+  "sonde_tetes": {
+    "echantillons": 36,
+    "minimum_metres": 0.293932497501373,
+    "maximum_metres": 0.418902575969696,
+    "nature": "mesure headless à 24 Hz, pas un test vert ; aucune assertion dans la sonde GUT, signalée risky"
+  },
+  "capture": {
+    "images": 529,
+    "cadence_fixe": 24,
+    "audio": "Dummy, MP4 -an",
+    "fenetre": "minimisée dès création",
+    "banc": "séquence construite, pas la continuité finale"
+  },
+  "revue": "film 0–3,5 s par pas de 0,5 s ; natifs 12/24/36/72",
+  "limites": [
+    "pas de verdict de fluidité humaine",
+    "matières et finesse des doigts encore ouvertes",
+    "continuité finale sur nouveau commit à lancer"
+  ],
+  "tests_apres_terminaison_explicite": "8/8 ; 107 assertions, 6,734 s"
+}

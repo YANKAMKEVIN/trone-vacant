@@ -211,3 +211,27 @@ func test_reduced_care_keeps_the_witness_eyes_bound_after_the_take_settles() -> 
   assert_true(pose.focus_point.is_finite(),who+": le tableau tient le regard")
   assert_true(face.target.is_finite(),who+": les yeux restent liés sans piste en lecture")
  place.free()
+
+func test_the_approach_stops_before_sika_lowers_her_knees_and_hands() -> void:
+ var place := await _place()
+ ScenePerformance.play(place.story,"tamo_soin")
+ var take := place.get_node("Interpretation") as ScenePerformance
+ take.set_process(false)
+ var support: Vector3
+ var first_head: Vector3
+ for at: float in [.75,1.1,1.5]:
+  take._apply(at)
+  await wait_process_frames(6)
+  var head: Vector3 = take.hero.pose.last_points.Head
+  if at == .75:
+   support = place.player.global_position
+   first_head = head
+  else:
+   assert_lt(place.player.global_position.distance_to(support),.005,"appui arrêté pendant l’agenouillement")
+  assert_almost_eq(float(take.hero.pose.contact_weight),0.,.001,"mains libres pendant la descente")
+ assert_gt(first_head.y-(take.hero.pose.last_points.Head as Vector3).y,.2,"la descente se fait sur place")
+ var gap := (take.hero.pose.last_face as Vector3).distance_to(take.actors.tamo.pose.last_face)
+ assert_gt(gap,.28,"les fronts restent séparés au soin")
+ take.settle()
+ place.free()
+ await wait_process_frames(2)

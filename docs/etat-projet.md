@@ -3,6 +3,14 @@
 _Mis à jour le 2026-12-29._
 
 
+## Soin de Tamo — arrêt d’appui avant la descente
+
+Le banc révélait environ 18 cm d’avance pendant l’agenouillement et un début de contact prématuré. Approche jusqu’à 0,65 s, descente arrêtée jusqu’à 1,5 s, puis contact complet à 2 s ; durée totale 4,4 s conservée. Flexion du buste et de la tête allégée dans le soin et sa reprise pour séparer les fronts sans casser le contact. Positions finales, récit, gains et règles inchangés.
+
+Régression avant : **7/8 tests, 102/106 assertions**. Après correction et ajout du contrôle des têtes : **8/8, 107 assertions**. Suite élargie **64 scripts / 418 tests / 11 183 assertions, 207,855 s**, verte ; quatre avertissements GUT, quatre dépréciations, 15 ObjectDB à la fermeture. Le nouveau test termine ensuite explicitement sa prise avant destruction ; contrôle ciblé refait, sans revendiquer une correction globale de fuite. Sonde du mouvement des têtes : minimum **29,4 cm** entre repères de visage ; mesure de diagnostic, pas un test vert. Natifs et film de préparation relus, `reference-tamo-preparation/`.
+
+Continuités de **432b2bd3**, 13 192 fichiers Git figés par copie, zéro dérive : C10 depuis fin C9, **5 227,62 s bot / 306,67 s réelles** ; palais depuis vraie sortie du siège, **1 293,89 / 94,83 s**. Deux sessions valides, bot sans problème ; payloads strictement identiques aux références précédentes. Films des mains / du serment / du retrait relus par fenêtres ; châle de Ngono rigide et main d’Akissi restent ouverts. La nouvelle préparation n’est pas incluse dans ces deux anciennes continuités : nouvelle continuité à lancer après commit.
+
 ## Soin de Tamo — continuité de caméra corrigée
 
 Les coupes inversaient Sika / Tamo et un repère de visage sortait du cadre utile. Même axe conservé du soin aux premières paroles, cadre d’approche relevé et élargi, mains dégagées ; figurants distrayants écartés par composition. Positions, contacts, durées et récit inchangés. Premier candidat rejeté après capture : Sika cachait les mains malgré un test vert.
