@@ -1,0 +1,80 @@
+extends RefCounted
+func run(tree: SceneTree) -> void:
+ Engine.set_meta("qa",true)
+ Graphics.setup("haut")
+ var out := "/private/tmp/codex-tamo-v1"
+ for arg: String in OS.get_cmdline_user_args():
+  if arg.begins_with("--sortie="): out = arg.get_slice("=",1)
+ var opened := SaveEnvelope.unwrap(FileAccess.get_file_as_string("res://build/reference/c9-source-save.json"))
+ var state := GameState.from_dict(opened.payload)
+ state.flags.erase(StoryRunner.RESUME_FLAG)
+ state.flags.erase(ScenePerformance.TABLEAU_FLAG)
+ state.flags["recit.ch10_03_tribut"] = true
+ state.flags["ch10.etape"] = "vallee"
+ state.position = Vector3(112.5,0,50.5)
+ state.position.y = RoomLayout.load_place(state.place).ground_y(112.5,50.5)
+ ChapterCards.mark_seen(state.flags)
+ HeroNames.flags = state.flags
+ var place := Place.create(state)
+ place.shots_enabled = true
+ tree.root.add_child(place)
+ place.story.set_process(false)
+ place.story.set_physics_process(false)
+ place.player.set_physics_process(false)
+ for i in 12: await tree.process_frame
+ if place.story.runner != null: place.story._end(false)
+ var tribute_done := [false]
+ place.story.scene_finished.connect(func(scene: String):
+  if scene == "ch10_03_tribut": tribute_done[0] = true)
+ place.story.play("ch10_03_tribut")
+ place.story.set_process(true)
+ while not tribute_done[0]:
+  await tree.process_frame
+  if place.story.panel.visible and place.story.panel.is_waiting(): place.story.panel.tap()
+ DirAccess.make_dir_recursive_absolute(out)
+ var recorder := load("res://build/reference/frame_counter.gd").new() as Node
+ recorder.folder = out
+ recorder.limit = 2000
+ tree.root.add_child(recorder)
+ var ended := [false]
+ place.story.scene_finished.connect(func(id: String):
+  if id == "ch10_03_tamo": ended[0] = true)
+ place.story.play("ch10_03_tamo")
+ place.story.set_process(true)
+ var probes:Array=[]
+ place.story.line_presented.connect(func(step:Dictionary):
+  if str(step.get("dit",""))=="tamo" and probes.is_empty():
+   var probe=load("res://build/reference/listener_gaze_probe.gd").new()
+   probe.model=place.player.model
+   probe.place=place
+   place.player.model.skeleton.add_child(probe)
+   probes.append(probe))
+ var tail := 0
+ var since := 0
+ var line := ""
+ var marks: Array = []
+ while not ended[0] or tail < 60:
+  await recorder.frame_rendered
+  if ended[0]: tail += 1
+  if place.story.panel.visible and place.story.runner != null and place.story.runner.current_kind() == "dit":
+   var text := str(place.story.runner.current().get("texte",""))
+   if text != line:
+    line = text
+    since = recorder.frames
+    marks.append({"image":recorder.frames,"texte":text})
+   if place.story.panel.is_waiting() and recorder.frames-since > 90: place.story.panel.tap()
+ FileAccess.open(out.path_join("scene.json"),FileAccess.WRITE).store_string(JSON.stringify({"construite":true,"images":recorder.frames,"finie":ended[0],"reperes":marks},"  "))
+ FileAccess.open("/private/tmp/tamo-listener-gaze-after-cache.json",FileAccess.WRITE).store_string(JSON.stringify(probes[0].rows if not probes.is_empty() else [],"  "))
+ print("TAMO_CAPTURE_COMPLETE ",recorder.frames," ",ended[0])
+ recorder.set_process(false)
+ place.queue_free()
+ for i in 12:await tree.process_frame
+ _stop_audio(tree.root)
+ for i in 12:await tree.process_frame
+ tree.quit()
+
+func _stop_audio(node: Node):
+ if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+  node.stop()
+  node.stream=null
+ for child in node.get_children():_stop_audio(child)

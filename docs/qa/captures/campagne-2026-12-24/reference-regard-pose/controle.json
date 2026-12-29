@@ -1,0 +1,63 @@
+{
+  "base_commit": "1404aa5094cc233eccd8f54af68afd1749272701",
+  "runtime_sha256": {
+    "game/characters/face_life.gd": "b6c748c5328df1c6838c648f4e8892683b0285af10e16fb21a1cf97839345a54"
+  },
+  "tests_sha256": {
+    "tests/helpers/posed_eye_probe.gd": "cc8b2d02c5eb44beaeb1b9a477dbe2bc7570487ed5690758762f537413855bd7",
+    "tests/integration/test_posed_eye_gaze.gd": "f26ab2e9f1c482e6324ddccde3893bd0c58e0d99e5a083b706a5978adba03e3a"
+  },
+  "mesures": {
+    "avant": {
+      "echantillons": 508,
+      "iris_ecart_mediane": 0.13073543459177,
+      "iris_ecart_maximum": 0.195360392332077,
+      "tete_angle_mediane_deg": 8.064826544102125,
+      "tete_angle_maximum_deg": 12.5713926155525,
+      "cible_ecart_maximum_m": 0.0,
+      "source_brute_sha256": "c1d681c95360198330287dc75ed9d30bade1807443159fdfee1deef50aa11ca4"
+    },
+    "apres": {
+      "echantillons": 508,
+      "iris_ecart_mediane": 0.004556264961138365,
+      "iris_ecart_maximum": 0.0346493646502495,
+      "tete_angle_mediane_deg": 8.064826544102125,
+      "tete_angle_maximum_deg": 12.5713926155525,
+      "cible_ecart_maximum_m": 0.0,
+      "source_brute_sha256": "f25758564c1b9a7bd889a10a7d8c39528c35e9f7286a41eb35e5c4c71efe58f0"
+    }
+  },
+  "capture": {
+    "images": 529,
+    "secondes": 22.041666666666668,
+    "source": "scène construite depuis le checkpoint QA C9, caméra et panneau réels",
+    "audio": "Dummy, MP4 -an",
+    "cadence": 24,
+    "revue_secondes": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "native": {
+      "construite": true,
+      "finie": true,
+      "images": 529,
+      "reperes": [
+        {
+          "image": 193,
+          "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir."
+        },
+        {
+          "image": 285,
+          "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens."
+        },
+        {
+          "image": 378,
+          "texte": "Il parle peu, mais quand il parle, il dit oui. Je l'aime bien."
+        }
+      ]
+    }
+  }
+}

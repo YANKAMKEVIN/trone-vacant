@@ -1,0 +1,24 @@
+extends SkeletonModifier3D
+var place:Place
+var model:KameModel
+var rows:Array=[]
+var line:=""
+var start:=0
+func _process_modification_with_delta(_delta):
+ var runner:=place.story.runner
+ if runner==null or runner.scene.id!="ch10_03_tamo" or runner.current_kind()!="dit":return
+ var step:Dictionary=runner.current()
+ if str(step.get("dit",""))!="tamo":return
+ var text:=str(step.get("texte",""))
+ if text!=line:line=text;start=Engine.get_process_frames()
+ var skel:=get_skeleton()
+ var head:=DialoguePose.bone_of(skel,"Head")
+ var rest:=skel.global_basis*skel.get_bone_global_rest(head).basis
+ var local:=rest.inverse()*-model.global_basis.z
+ var forward:Vector3=(skel.global_basis*skel.get_bone_global_pose(head).basis*local).normalized()
+ var origin:Vector3=skel.global_transform*skel.get_bone_global_pose(head).origin
+ var target:=StagingCast.face_of(StagingCast.find(place,place.story.cast,"tamo"),1.48)
+ var face:=FaceLife.of(model)
+ var pose:=skel.get_node_or_null("PostureDialogue") as DialoguePose
+ var expected:Vector2=FaceLife.gaze_to(face.head_space()*target-Vector3(0,.07,0))+face._dart
+ rows.append({"line":line.left(30),"elapsed":float(Engine.get_process_frames()-start)/24.,"head_error_bone_deg":rad_to_deg(forward.angle_to((target-origin).normalized())),"head_error_eye_deg":rad_to_deg(forward.angle_to((target-origin-Vector3.UP*.08).normalized())),"target_error_m":face.target.distance_to(target),"eye_error":face.gaze.distance_to(expected),"eyes":str(face.gaze),"expected":str(expected),"look":str(pose.look) if pose!=null else "absent","look_target":str(pose.look_target) if pose!=null else "absent","head_mood":str(pose.current) if pose!=null else "absent","hero_forward":str(forward),"face_projected":face.projected})

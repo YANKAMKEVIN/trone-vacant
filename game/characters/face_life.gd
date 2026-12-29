@@ -40,6 +40,8 @@ var _blink: float = -1.0
 var _wait: int = 0
 var _near: bool = false
 var _rng := RandomNumberGenerator.new()
+var _posed_space := Transform3D.IDENTITY
+var _posed_space_valid := false
 
 
 static func data() -> Dictionary:
@@ -77,11 +79,11 @@ static func attach(model: Node, path: String) -> FaceLife:
 	if not skeletons.is_empty():
 		life.skeleton = skeletons[0]
 		life._head = DialoguePose.bone_of(life.skeleton, "Head")
-	if flat:
-		if life._head < 0:
-			life.free()
-			return null
-		# Après l'animation et ses retouches : la peinture doit suivre la tête sans une image de retard.
+	if flat and life._head < 0:
+		life.free()
+		return null
+	if life._head >= 0:
+		# Même repère réellement joué pour les iris HD et pour la peinture projetée.
 		life.skeleton.skeleton_updated.connect(life._follow_head)
 	life._rng.seed = hash(path) + face.get_instance_id()
 	life._next_blink = life._rng.randf_range(0.5, 4.0)
@@ -113,8 +115,11 @@ func head_space() -> Transform3D:
 func _follow_head() -> void:
 	if not _near or not mesh.is_inside_tree():
 		return
+	_posed_space = head_space()
+	_posed_space_valid = true
+	if not projected: return
 	# Depuis le maillage, pas depuis le monde : une ruée ne décale pas le visage d'une image.
-	var t := head_space() * mesh.global_transform
+	var t := _posed_space * mesh.global_transform
 	for row in 3:
 		var line := Vector4(t.basis.x[row], t.basis.y[row], t.basis.z[row], t.origin[row])
 		mesh.set_instance_shader_parameter(["tete_x", "tete_y", "tete_z"][row], line)
@@ -143,7 +148,8 @@ func _look(delta: float) -> void:
 		_dart = Vector2(_rng.randf_range(-reach, reach), _rng.randf_range(-reach, reach) * 0.35)
 	var goal := _dart
 	if target.is_finite() and _head >= 0:
-		goal += gaze_to(head_space() * target - Vector3(0, 0.07, 0))
+		var space := _posed_space if _posed_space_valid else head_space()
+		goal += gaze_to(space * target - Vector3(0, 0.07, 0))
 	gaze = gaze.lerp(goal, clampf(delta * 18.0, 0.0, 1.0))
 	mesh.set_instance_shader_parameter("regard", gaze)
 
@@ -172,6 +178,7 @@ func _process(delta: float) -> void:
 
 ## Visage de la peinture d'origine, yeux ouverts (il sort du champ : rien ne doit rester figé à mi-chemin).
 func rest() -> void:
+	_posed_space_valid = false
 	now = Vector4(clampf(closed_lids, 0.0, 1.0), 0.0, 0.0, 0.0)
 	smile = 0.0
 	gaze = Vector2.ZERO

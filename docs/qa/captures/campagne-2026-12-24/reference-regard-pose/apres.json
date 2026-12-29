@@ -1,0 +1,3558 @@
+[
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.00150776049122214,
+    "head_error_eye_deg": 6.21834381237077,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.00102321163285524,
+    "head_error_eye_deg": 6.24153315837661,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.00112972920760512,
+    "head_error_eye_deg": 6.27197360396006,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.00183493120130152,
+    "head_error_eye_deg": 6.27138193882321,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.875,
+    "eye_error": 0.00137213419657201,
+    "head_error_eye_deg": 6.29989157530567,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.875,
+    "eye_error": 0.00114090438000858,
+    "head_error_eye_deg": 6.32910813636722,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.875,
+    "eye_error": 0.00179919204674661,
+    "head_error_eye_deg": 6.31421960463706,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.00133320654276758,
+    "head_error_eye_deg": 6.34175764671008,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.000983475707471371,
+    "head_error_eye_deg": 6.35708544498124,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.0007820890750736,
+    "head_error_eye_deg": 6.37278164658075,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.00158754456788301,
+    "head_error_eye_deg": 6.33796859926802,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.958333333333333,
+    "eye_error": 0.00127400469500571,
+    "head_error_eye_deg": 6.34698530274608,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.958333333333333,
+    "eye_error": 0.000966019346378744,
+    "head_error_eye_deg": 6.35616465010376,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 0.958333333333333,
+    "eye_error": 0.00161286210641265,
+    "head_error_eye_deg": 6.31469729099214,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.0,
+    "eye_error": 0.00125660037156194,
+    "head_error_eye_deg": 6.33434689146062,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.0,
+    "eye_error": 0.000906017376109958,
+    "head_error_eye_deg": 6.3541386452412,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.0,
+    "eye_error": 0.000693598063662648,
+    "head_error_eye_deg": 6.38157167315574,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.0,
+    "eye_error": 0.00144186744000763,
+    "head_error_eye_deg": 6.32272575147467,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.04166666666667,
+    "eye_error": 0.0011528447503224,
+    "head_error_eye_deg": 6.34967597039225,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.04166666666667,
+    "eye_error": 0.001043620868586,
+    "head_error_eye_deg": 6.37533229534893,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.04166666666667,
+    "eye_error": 0.0346493646502495,
+    "head_error_eye_deg": 6.31203949363136,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.0344387292861938,
+    "head_error_eye_deg": 6.33751012281998,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.0340025089681149,
+    "head_error_eye_deg": 6.38349949404897,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.0335912480950356,
+    "head_error_eye_deg": 6.42916741950015,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.00924227759242058,
+    "head_error_eye_deg": 6.35126697758203,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.125,
+    "eye_error": 0.00871879328042269,
+    "head_error_eye_deg": 6.40607497680316,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.125,
+    "eye_error": 0.00818645115941763,
+    "head_error_eye_deg": 6.46063025902499,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.125,
+    "eye_error": 0.00300412438809872,
+    "head_error_eye_deg": 6.37660612562914,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00243503460660577,
+    "head_error_eye_deg": 6.44442264701137,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00192202185280621,
+    "head_error_eye_deg": 6.51215507168945,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00149884819984436,
+    "head_error_eye_deg": 6.58233739984544,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00151378428563476,
+    "head_error_eye_deg": 6.47841393718958,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.20833333333333,
+    "eye_error": 0.00113894022069871,
+    "head_error_eye_deg": 6.54897960971275,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.20833333333333,
+    "eye_error": 0.00136102584656328,
+    "head_error_eye_deg": 6.61590479140829,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.20833333333333,
+    "eye_error": 0.00129048549570143,
+    "head_error_eye_deg": 6.50982811161659,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.25,
+    "eye_error": 0.0012654063757509,
+    "head_error_eye_deg": 6.57735221552498,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.25,
+    "eye_error": 0.00176469935104251,
+    "head_error_eye_deg": 6.67126560906536,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.25,
+    "eye_error": 0.00254298443906009,
+    "head_error_eye_deg": 6.76582744369007,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.25,
+    "eye_error": 0.00123239844106138,
+    "head_error_eye_deg": 6.64230475321086,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.29166666666667,
+    "eye_error": 0.00128186505753547,
+    "head_error_eye_deg": 6.74342356943879,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.29166666666667,
+    "eye_error": 0.00191548350267112,
+    "head_error_eye_deg": 6.84456586444198,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.29166666666667,
+    "eye_error": 0.00112739345058799,
+    "head_error_eye_deg": 6.71652244250587,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.00103466911241412,
+    "head_error_eye_deg": 6.81974922586639,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.00168954860419035,
+    "head_error_eye_deg": 6.92299180403936,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.00259745051153004,
+    "head_error_eye_deg": 7.02845376680577,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.0010470028501004,
+    "head_error_eye_deg": 6.87744340689866,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.375,
+    "eye_error": 0.000975302187725902,
+    "head_error_eye_deg": 6.98333439092231,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.375,
+    "eye_error": 0.00225951289758086,
+    "head_error_eye_deg": 7.11998000923123,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.375,
+    "eye_error": 0.00117511686403304,
+    "head_error_eye_deg": 6.96463930939034,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00143449462484568,
+    "head_error_eye_deg": 7.1028528830006,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.0026258819270879,
+    "head_error_eye_deg": 7.25619404496197,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00405550841242075,
+    "head_error_eye_deg": 7.41023871640785,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00111614295747131,
+    "head_error_eye_deg": 7.22743041081975,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.45833333333333,
+    "eye_error": 0.00163291243370622,
+    "head_error_eye_deg": 7.38843248370894,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.45833333333333,
+    "eye_error": 0.00309037300758064,
+    "head_error_eye_deg": 7.55014916514004,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.45833333333333,
+    "eye_error": 0.00123623001854867,
+    "head_error_eye_deg": 7.36329226492142,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.5,
+    "eye_error": 0.00171611947007477,
+    "head_error_eye_deg": 7.53916365963372,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.5,
+    "eye_error": 0.00343007105402648,
+    "head_error_eye_deg": 7.71655391766271,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.5,
+    "eye_error": 0.00530722225084901,
+    "head_error_eye_deg": 7.90476661043158,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.5,
+    "eye_error": 0.00122800259850919,
+    "head_error_eye_deg": 7.69145382623656,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.54166666666667,
+    "eye_error": 0.00199912395328283,
+    "head_error_eye_deg": 7.8801386558318,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.54166666666667,
+    "eye_error": 0.00387021154165268,
+    "head_error_eye_deg": 8.07158544317268,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.54166666666667,
+    "eye_error": 0.00139334623236209,
+    "head_error_eye_deg": 7.85588550786274,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00177323934622109,
+    "head_error_eye_deg": 8.04840975754518,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00361402914859354,
+    "head_error_eye_deg": 8.26063568788852,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00566164776682854,
+    "head_error_eye_deg": 8.47438816551136,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00131279486231506,
+    "head_error_eye_deg": 8.23024219985561,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.625,
+    "eye_error": 0.0019257718231529,
+    "head_error_eye_deg": 8.41340994414878,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.625,
+    "eye_error": 0.0036061555147171,
+    "head_error_eye_deg": 8.59794628759689,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.625,
+    "eye_error": 0.00171655602753162,
+    "head_error_eye_deg": 8.34919421311962,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00160897884052247,
+    "head_error_eye_deg": 8.553095850412,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00328395608812571,
+    "head_error_eye_deg": 8.75908837936407,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00521151348948479,
+    "head_error_eye_deg": 8.96215331848313,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00168456777464598,
+    "head_error_eye_deg": 8.67754189708964,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.70833333333333,
+    "eye_error": 0.00166449369862676,
+    "head_error_eye_deg": 8.88175174666832,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.70833333333333,
+    "eye_error": 0.00318480166606605,
+    "head_error_eye_deg": 9.08108313363233,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.70833333333333,
+    "eye_error": 0.00205241655930877,
+    "head_error_eye_deg": 8.79212600437942,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.75,
+    "eye_error": 0.00119614333380014,
+    "head_error_eye_deg": 8.99268426407309,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.75,
+    "eye_error": 0.00246840319596231,
+    "head_error_eye_deg": 9.15888752601524,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.75,
+    "eye_error": 0.00410457793623209,
+    "head_error_eye_deg": 9.32619215596105,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.75,
+    "eye_error": 0.00218334654346108,
+    "head_error_eye_deg": 9.00771921798358,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.79166666666667,
+    "eye_error": 0.00157110532745719,
+    "head_error_eye_deg": 9.17696532920097,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.79166666666667,
+    "eye_error": 0.00250807940028608,
+    "head_error_eye_deg": 9.34708228953754,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.79166666666667,
+    "eye_error": 0.0025458715390414,
+    "head_error_eye_deg": 9.03347671511734,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00171292258892208,
+    "head_error_eye_deg": 9.20659981246236,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00252720573917031,
+    "head_error_eye_deg": 9.38137923068111,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00419840728864074,
+    "head_error_eye_deg": 9.55273843167298,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00251688086427748,
+    "head_error_eye_deg": 9.21482848286493,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.875,
+    "eye_error": 0.00202452461235225,
+    "head_error_eye_deg": 9.3878730330345,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.875,
+    "eye_error": 0.00328166433610022,
+    "head_error_eye_deg": 9.58294835837194,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.875,
+    "eye_error": 0.00277168187312782,
+    "head_error_eye_deg": 9.24885904663088,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00212020892649889,
+    "head_error_eye_deg": 9.44591256550668,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00330529827624559,
+    "head_error_eye_deg": 9.64677220729748,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00518848979845643,
+    "head_error_eye_deg": 9.84875968407498,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00268981629051268,
+    "head_error_eye_deg": 9.48950966297888,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.95833333333333,
+    "eye_error": 0.00248106056824327,
+    "head_error_eye_deg": 9.69261302191202,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.95833333333333,
+    "eye_error": 0.00389432301744819,
+    "head_error_eye_deg": 9.89775177721783,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 1.95833333333333,
+    "eye_error": 0.0029756233561784,
+    "head_error_eye_deg": 9.54310444984867,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.0,
+    "eye_error": 0.0026737074367702,
+    "head_error_eye_deg": 9.74000258192086,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.0,
+    "eye_error": 0.00401399796828628,
+    "head_error_eye_deg": 9.93933311511122,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.0,
+    "eye_error": 0.00622193142771721,
+    "head_error_eye_deg": 10.1502655783805,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.0,
+    "eye_error": 0.00308682187460363,
+    "head_error_eye_deg": 9.77314351354741,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.04166666666667,
+    "eye_error": 0.00335766491480172,
+    "head_error_eye_deg": 9.98814933088295,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.04166666666667,
+    "eye_error": 0.00487909326329827,
+    "head_error_eye_deg": 10.1662712729268,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.04166666666667,
+    "eye_error": 0.00336472038179636,
+    "head_error_eye_deg": 9.79884466162052,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00330624426715076,
+    "head_error_eye_deg": 9.98044573127282,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00431510200724006,
+    "head_error_eye_deg": 10.1542065975316,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00586373452097178,
+    "head_error_eye_deg": 10.3298910158154,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00347301154397428,
+    "head_error_eye_deg": 9.94927445544817,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.125,
+    "eye_error": 0.00317600485868752,
+    "head_error_eye_deg": 10.1429180023809,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.125,
+    "eye_error": 0.00404212903231382,
+    "head_error_eye_deg": 10.3373666578619,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.125,
+    "eye_error": 0.00353788211941719,
+    "head_error_eye_deg": 9.96319608852395,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.0028894382994622,
+    "head_error_eye_deg": 10.1612493763395,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.00349886203184724,
+    "head_error_eye_deg": 10.3601171642136,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.00442975061014295,
+    "head_error_eye_deg": 10.5650621129017,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.0034053276758641,
+    "head_error_eye_deg": 10.1689179712302,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.20833333333333,
+    "eye_error": 0.0022963338997215,
+    "head_error_eye_deg": 10.3742505331537,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.20833333333333,
+    "eye_error": 0.002461256692186,
+    "head_error_eye_deg": 10.5824099396199,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.20833333333333,
+    "eye_error": 0.00356480083428323,
+    "head_error_eye_deg": 10.1909154492258,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.25,
+    "eye_error": 0.00219774851575494,
+    "head_error_eye_deg": 10.3991013226751,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.25,
+    "eye_error": 0.00151022581849247,
+    "head_error_eye_deg": 10.5958850490787,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.25,
+    "eye_error": 0.00245211669243872,
+    "head_error_eye_deg": 10.7924894830166,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.25,
+    "eye_error": 0.00341884349472821,
+    "head_error_eye_deg": 10.3751154058573,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.29166666666667,
+    "eye_error": 0.00180796149652451,
+    "head_error_eye_deg": 10.5555297301413,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.29166666666667,
+    "eye_error": 0.000475169828860089,
+    "head_error_eye_deg": 10.7362070167084,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.29166666666667,
+    "eye_error": 0.0038215322420001,
+    "head_error_eye_deg": 10.3243892984389,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.00209328252822161,
+    "head_error_eye_deg": 10.5181062699052,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.000492920924443752,
+    "head_error_eye_deg": 10.7119009347732,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.00156936980783939,
+    "head_error_eye_deg": 10.9139345153276,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.0037463444750756,
+    "head_error_eye_deg": 10.4697613371862,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.375,
+    "eye_error": 0.00206494191661477,
+    "head_error_eye_deg": 10.6715908658391,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.375,
+    "eye_error": 0.00126785214524716,
+    "head_error_eye_deg": 10.8556601951027,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.375,
+    "eye_error": 0.00420491117984056,
+    "head_error_eye_deg": 10.4158984653915,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00284574762918055,
+    "head_error_eye_deg": 10.599914860689,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00212498661130667,
+    "head_error_eye_deg": 10.7850915343718,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00255846558138728,
+    "head_error_eye_deg": 10.9699036467077,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00435644807294011,
+    "head_error_eye_deg": 10.500787471491,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.45833333333333,
+    "eye_error": 0.0034356452524662,
+    "head_error_eye_deg": 10.6811138570894,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.45833333333333,
+    "eye_error": 0.00321530736982822,
+    "head_error_eye_deg": 10.8618731059265,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.45833333333333,
+    "eye_error": 0.00478753866627812,
+    "head_error_eye_deg": 10.4017898558872,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.5,
+    "eye_error": 0.00422426266595721,
+    "head_error_eye_deg": 10.5653156836747,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.5,
+    "eye_error": 0.00433598505333066,
+    "head_error_eye_deg": 10.7295407520784,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.5,
+    "eye_error": 0.0050959624350071,
+    "head_error_eye_deg": 10.8828093432799,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.5,
+    "eye_error": 0.00512560643255711,
+    "head_error_eye_deg": 10.4070909364567,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.54166666666667,
+    "eye_error": 0.00478115677833557,
+    "head_error_eye_deg": 10.5633306599471,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.54166666666667,
+    "eye_error": 0.00472074840217829,
+    "head_error_eye_deg": 10.6969513582274,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.54166666666667,
+    "eye_error": 0.00531548634171486,
+    "head_error_eye_deg": 10.2411284386828,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00471613230183721,
+    "head_error_eye_deg": 10.3762799531108,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00439859740436077,
+    "head_error_eye_deg": 10.4982252967786,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00437923753634095,
+    "head_error_eye_deg": 10.6198820649539,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00538087589666247,
+    "head_error_eye_deg": 10.1611716829377,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.625,
+    "eye_error": 0.0045898980461061,
+    "head_error_eye_deg": 10.2705503323063,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.625,
+    "eye_error": 0.00389150809496641,
+    "head_error_eye_deg": 10.3800553401745,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.625,
+    "eye_error": 0.00536466203629971,
+    "head_error_eye_deg": 9.94979269605145,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00449543865397573,
+    "head_error_eye_deg": 10.0507727740619,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00367515021935105,
+    "head_error_eye_deg": 10.1520858237943,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00267725926823914,
+    "head_error_eye_deg": 10.2571862134215,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00521469861268997,
+    "head_error_eye_deg": 9.83296060275109,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.70833333333333,
+    "eye_error": 0.0041586272418499,
+    "head_error_eye_deg": 9.93678545455081,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.70833333333333,
+    "eye_error": 0.00309090130031109,
+    "head_error_eye_deg": 10.0571905905607,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.70833333333333,
+    "eye_error": 0.00517732836306095,
+    "head_error_eye_deg": 9.66169190176573,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.75,
+    "eye_error": 0.00409615645185113,
+    "head_error_eye_deg": 9.78077710371855,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.75,
+    "eye_error": 0.00288280076347291,
+    "head_error_eye_deg": 9.86220320390885,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.75,
+    "eye_error": 0.00170848541893065,
+    "head_error_eye_deg": 9.94506876646674,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.75,
+    "eye_error": 0.00501488568261266,
+    "head_error_eye_deg": 9.54934126633454,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.79166666666667,
+    "eye_error": 0.00365312374196947,
+    "head_error_eye_deg": 9.65787724111427,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.79166666666667,
+    "eye_error": 0.002292784396559,
+    "head_error_eye_deg": 9.76742579143846,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.79166666666667,
+    "eye_error": 0.00503804301843047,
+    "head_error_eye_deg": 9.39817808094476,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00373053341172636,
+    "head_error_eye_deg": 9.50420310743086,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00242727319709957,
+    "head_error_eye_deg": 9.61097518585744,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00125224736984819,
+    "head_error_eye_deg": 9.68678089413448,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00493423966690898,
+    "head_error_eye_deg": 9.32207782075977,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.875,
+    "eye_error": 0.00373862660489976,
+    "head_error_eye_deg": 9.39460076936696,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.875,
+    "eye_error": 0.00241807848215103,
+    "head_error_eye_deg": 9.44909116479168,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.875,
+    "eye_error": 0.0187913961708546,
+    "head_error_eye_deg": 9.111542362236,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.017066664993763,
+    "head_error_eye_deg": 9.16172120074715,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.0154935233294964,
+    "head_error_eye_deg": 9.20891183149641,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.0139223914593458,
+    "head_error_eye_deg": 9.25936900021624,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.00783202424645424,
+    "head_error_eye_deg": 8.92507051393184,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.95833333333333,
+    "eye_error": 0.00622803205624223,
+    "head_error_eye_deg": 8.92503209411776,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.95833333333333,
+    "eye_error": 0.00479871360585093,
+    "head_error_eye_deg": 8.92964503312845,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 2.95833333333333,
+    "eye_error": 0.00558958994224668,
+    "head_error_eye_deg": 8.61951090235392,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.0,
+    "eye_error": 0.00444868486374617,
+    "head_error_eye_deg": 8.58530616876414,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.0,
+    "eye_error": 0.00412944983690977,
+    "head_error_eye_deg": 8.55708724220823,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.0,
+    "eye_error": 0.00519046140834689,
+    "head_error_eye_deg": 8.49756555868615,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.0,
+    "eye_error": 0.00491100456565619,
+    "head_error_eye_deg": 8.18550189947109,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.04166666666667,
+    "eye_error": 0.00449710246175528,
+    "head_error_eye_deg": 8.12051264951842,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.04166666666667,
+    "eye_error": 0.00544950785115361,
+    "head_error_eye_deg": 8.04226087974487,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.04166666666667,
+    "eye_error": 0.00484745157882571,
+    "head_error_eye_deg": 7.75513594873682,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00457951799035072,
+    "head_error_eye_deg": 7.67189472577458,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00578843848779798,
+    "head_error_eye_deg": 7.58702194137435,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00792055856436491,
+    "head_error_eye_deg": 7.51515042205925,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00453187059611082,
+    "head_error_eye_deg": 7.22205419816931,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.125,
+    "eye_error": 0.00506890472024679,
+    "head_error_eye_deg": 7.11820714825479,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.125,
+    "eye_error": 0.00729823671281338,
+    "head_error_eye_deg": 7.0322440949083,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.125,
+    "eye_error": 0.00435115350410342,
+    "head_error_eye_deg": 6.75429893814474,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00506740994751453,
+    "head_error_eye_deg": 6.65107983874704,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00790496170520782,
+    "head_error_eye_deg": 6.57409378840406,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.0116579942405224,
+    "head_error_eye_deg": 6.51497252472208,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00396773125976324,
+    "head_error_eye_deg": 6.21731202691928,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.20833333333333,
+    "eye_error": 0.00577840022742748,
+    "head_error_eye_deg": 6.16553492414235,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.20833333333333,
+    "eye_error": 0.00952710025012493,
+    "head_error_eye_deg": 6.13716957540611,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.20833333333333,
+    "eye_error": 0.00368363759480417,
+    "head_error_eye_deg": 5.84244093630453,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.25,
+    "eye_error": 0.00540936179459095,
+    "head_error_eye_deg": 5.82808686687693,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.25,
+    "eye_error": 0.0093082757666707,
+    "head_error_eye_deg": 5.83297856298313,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.25,
+    "eye_error": 0.0135817816480994,
+    "head_error_eye_deg": 5.87866014881264,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.25,
+    "eye_error": 0.00350354518741369,
+    "head_error_eye_deg": 5.55114404037407,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.29166666666667,
+    "eye_error": 0.00631906744092703,
+    "head_error_eye_deg": 5.57795338664001,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.29166666666667,
+    "eye_error": 0.0103557612746954,
+    "head_error_eye_deg": 5.64627320758671,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.29166666666667,
+    "eye_error": 0.00329992221668363,
+    "head_error_eye_deg": 5.32594544636275,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.00583005929365754,
+    "head_error_eye_deg": 5.37800642887706,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.00991991069167852,
+    "head_error_eye_deg": 5.47433813627045,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.014330985955894,
+    "head_error_eye_deg": 5.60666024483475,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.0034208158031106,
+    "head_error_eye_deg": 5.26211177904028,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.375,
+    "eye_error": 0.00652023544535041,
+    "head_error_eye_deg": 5.42022126681597,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.375,
+    "eye_error": 0.0110306469723582,
+    "head_error_eye_deg": 5.59494604352136,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.375,
+    "eye_error": 0.00306670088320971,
+    "head_error_eye_deg": 5.2564764460882,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.00599851738661528,
+    "head_error_eye_deg": 5.46104701503243,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.0102445846423507,
+    "head_error_eye_deg": 5.69789663110732,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.0147267049178481,
+    "head_error_eye_deg": 5.96639734379604,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.00307744648307562,
+    "head_error_eye_deg": 5.61494142231657,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.45833333333333,
+    "eye_error": 0.00635843118652701,
+    "head_error_eye_deg": 5.88038391780442,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.45833333333333,
+    "eye_error": 0.0105776004493237,
+    "head_error_eye_deg": 6.17253416049432,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.45833333333333,
+    "eye_error": 0.00260077347047627,
+    "head_error_eye_deg": 5.84516746244384,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.5,
+    "eye_error": 0.00485660182312131,
+    "head_error_eye_deg": 6.089937536635,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.5,
+    "eye_error": 0.00834364630281925,
+    "head_error_eye_deg": 6.35130838560388,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.5,
+    "eye_error": 0.0116327218711376,
+    "head_error_eye_deg": 6.58714884122889,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.5,
+    "eye_error": 0.00233171274885535,
+    "head_error_eye_deg": 6.2939796196922,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.54166666666667,
+    "eye_error": 0.00462845619767904,
+    "head_error_eye_deg": 6.53851874811205,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.54166666666667,
+    "eye_error": 0.00702539272606373,
+    "head_error_eye_deg": 6.67823880532112,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.54166666666667,
+    "eye_error": 0.00196594255976379,
+    "head_error_eye_deg": 6.43077977103109,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.00319363735616207,
+    "head_error_eye_deg": 6.57588159041931,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.00517093390226364,
+    "head_error_eye_deg": 6.70822077445654,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.00730549823492765,
+    "head_error_eye_deg": 6.84623755324134,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.00163739512208849,
+    "head_error_eye_deg": 6.65256924687292,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.625,
+    "eye_error": 0.00287621840834618,
+    "head_error_eye_deg": 6.76103606598731,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.625,
+    "eye_error": 0.00467068376019597,
+    "head_error_eye_deg": 6.87441592554905,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.625,
+    "eye_error": 0.00125122547615319,
+    "head_error_eye_deg": 6.72619441725743,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.0026000184006989,
+    "head_error_eye_deg": 6.74908750380802,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.00435800664126873,
+    "head_error_eye_deg": 6.77808720636342,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.0061839665286243,
+    "head_error_eye_deg": 6.81111031722679,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.00111301615834236,
+    "head_error_eye_deg": 6.72722791025622,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.70833333333333,
+    "eye_error": 0.00265875342302024,
+    "head_error_eye_deg": 6.76395127610244,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.70833333333333,
+    "eye_error": 0.00436835689470172,
+    "head_error_eye_deg": 6.75723207750644,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.70833333333333,
+    "eye_error": 0.000567486509680748,
+    "head_error_eye_deg": 6.71042564489799,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.75,
+    "eye_error": 0.00193402054719627,
+    "head_error_eye_deg": 6.70627715875085,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.75,
+    "eye_error": 0.00349604454822838,
+    "head_error_eye_deg": 6.69257238418122,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.75,
+    "eye_error": 0.00506134796887636,
+    "head_error_eye_deg": 6.68333839531018,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.75,
+    "eye_error": 0.000197442350327037,
+    "head_error_eye_deg": 6.68485896617416,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.79166666666667,
+    "eye_error": 0.00133049581199884,
+    "head_error_eye_deg": 6.6241949335134,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.79166666666667,
+    "eye_error": 0.00264717941172421,
+    "head_error_eye_deg": 6.56597440102821,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "C'était la dernière. Ils en on",
+    "elapsed": 3.79166666666667,
+    "eye_error": 0.000953200447838753,
+    "head_error_eye_deg": 6.59711963675664,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.003086615819484,
+    "head_error_eye_deg": 5.36890135982661,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.00350379897281528,
+    "head_error_eye_deg": 5.55406437313107,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.0046736616641283,
+    "head_error_eye_deg": 5.67479308935292,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.833333333333333,
+    "eye_error": 0.00440146354958415,
+    "head_error_eye_deg": 5.54320650678487,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.875,
+    "eye_error": 0.00277035776525736,
+    "head_error_eye_deg": 5.65122039897992,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.875,
+    "eye_error": 0.00180494540836662,
+    "head_error_eye_deg": 5.71272539868224,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.875,
+    "eye_error": 0.00484752841293812,
+    "head_error_eye_deg": 5.59392108825903,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.00313030928373337,
+    "head_error_eye_deg": 5.6436627946633,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.00159411213826388,
+    "head_error_eye_deg": 5.6535866326405,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.916666666666667,
+    "eye_error": 5.85443995078094e-05,
+    "head_error_eye_deg": 5.66874196863512,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.916666666666667,
+    "eye_error": 0.00486926455050707,
+    "head_error_eye_deg": 5.53871565740558,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.958333333333333,
+    "eye_error": 0.00361466384492815,
+    "head_error_eye_deg": 5.48069661550091,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.958333333333333,
+    "eye_error": 0.0027371421456337,
+    "head_error_eye_deg": 5.42818526738821,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 0.958333333333333,
+    "eye_error": 0.00526580726727843,
+    "head_error_eye_deg": 5.3207813964634,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.0,
+    "eye_error": 0.00439569214358926,
+    "head_error_eye_deg": 5.21305650664761,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.0,
+    "eye_error": 0.00408384995535016,
+    "head_error_eye_deg": 5.11006194971887,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.0,
+    "eye_error": 0.00455836672335863,
+    "head_error_eye_deg": 5.00008267059015,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.0,
+    "eye_error": 0.00552898831665516,
+    "head_error_eye_deg": 4.89591460178464,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.04166666666667,
+    "eye_error": 0.00491069164127111,
+    "head_error_eye_deg": 4.7727440929345,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.04166666666667,
+    "eye_error": 0.00485555082559586,
+    "head_error_eye_deg": 4.65959987489913,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.04166666666667,
+    "eye_error": 0.00577976414933801,
+    "head_error_eye_deg": 4.58736848999213,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.00510155130177736,
+    "head_error_eye_deg": 4.4608716790162,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.00514930672943592,
+    "head_error_eye_deg": 4.31933137639332,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.00574383419007063,
+    "head_error_eye_deg": 4.18181789717298,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.08333333333333,
+    "eye_error": 0.00604821974411607,
+    "head_error_eye_deg": 4.12988199249785,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.125,
+    "eye_error": 0.00558552099391818,
+    "head_error_eye_deg": 4.00873450030251,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.125,
+    "eye_error": 0.00546596618369222,
+    "head_error_eye_deg": 3.89073700597502,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.125,
+    "eye_error": 0.00627219630405307,
+    "head_error_eye_deg": 3.89599710540957,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00572305405512452,
+    "head_error_eye_deg": 3.78836911890263,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00540228700265288,
+    "head_error_eye_deg": 3.68274878112484,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00557119166478515,
+    "head_error_eye_deg": 3.55825663067031,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.16666666666667,
+    "eye_error": 0.00682046497240663,
+    "head_error_eye_deg": 3.63141094488891,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.20833333333333,
+    "eye_error": 0.00647197384387255,
+    "head_error_eye_deg": 3.4966316757707,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.20833333333333,
+    "eye_error": 0.00630313204601407,
+    "head_error_eye_deg": 3.40756302078597,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.20833333333333,
+    "eye_error": 0.00677927723154426,
+    "head_error_eye_deg": 3.56870340500585,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.25,
+    "eye_error": 0.00640277471393347,
+    "head_error_eye_deg": 3.47322995357035,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.25,
+    "eye_error": 0.00617846893146634,
+    "head_error_eye_deg": 3.33479866768029,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.25,
+    "eye_error": 0.00620066886767745,
+    "head_error_eye_deg": 3.19676203865822,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.25,
+    "eye_error": 0.00695436308160424,
+    "head_error_eye_deg": 3.46622580801991,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.29166666666667,
+    "eye_error": 0.00666282698512077,
+    "head_error_eye_deg": 3.33780331058487,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.29166666666667,
+    "eye_error": 0.00655909907072783,
+    "head_error_eye_deg": 3.20973705020371,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.29166666666667,
+    "eye_error": 0.00701604224741459,
+    "head_error_eye_deg": 3.56739457000614,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.00674296217039227,
+    "head_error_eye_deg": 3.43834390861086,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.00664759473875165,
+    "head_error_eye_deg": 3.30975193710703,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.0067994175478816,
+    "head_error_eye_deg": 3.17058256389979,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.33333333333333,
+    "eye_error": 0.00728653185069561,
+    "head_error_eye_deg": 3.6483472527096,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.375,
+    "eye_error": 0.00706902192905545,
+    "head_error_eye_deg": 3.51626185288872,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.375,
+    "eye_error": 0.00716792186722159,
+    "head_error_eye_deg": 3.38809698165143,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.375,
+    "eye_error": 0.00732173584401608,
+    "head_error_eye_deg": 3.92068610482505,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00717374915257096,
+    "head_error_eye_deg": 3.80280301616616,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00715773273259401,
+    "head_error_eye_deg": 3.66639474693089,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00744132464751601,
+    "head_error_eye_deg": 3.53312110763784,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.41666666666667,
+    "eye_error": 0.00749687105417252,
+    "head_error_eye_deg": 4.15301029368798,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.45833333333333,
+    "eye_error": 0.00701894098892808,
+    "head_error_eye_deg": 4.00052802801474,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.45833333333333,
+    "eye_error": 0.0069028353318572,
+    "head_error_eye_deg": 3.85115136397974,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.45833333333333,
+    "eye_error": 0.0073069054633379,
+    "head_error_eye_deg": 4.4828734258801,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.5,
+    "eye_error": 0.00673745200037956,
+    "head_error_eye_deg": 4.32699271420795,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.5,
+    "eye_error": 0.00663667777553201,
+    "head_error_eye_deg": 4.1752246301898,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.5,
+    "eye_error": 0.00720395194366574,
+    "head_error_eye_deg": 4.04006884689359,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.5,
+    "eye_error": 0.00728591484948993,
+    "head_error_eye_deg": 4.72263867895694,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.54166666666667,
+    "eye_error": 0.00698858592659235,
+    "head_error_eye_deg": 4.5977900780051,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.54166666666667,
+    "eye_error": 0.00732353562489152,
+    "head_error_eye_deg": 4.49550287254228,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.54166666666667,
+    "eye_error": 0.00727001763880253,
+    "head_error_eye_deg": 5.15412904958332,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00708798225969076,
+    "head_error_eye_deg": 5.06038513011172,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00752614391967654,
+    "head_error_eye_deg": 4.99954564696665,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.0082883108407259,
+    "head_error_eye_deg": 4.94564819733926,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.58333333333333,
+    "eye_error": 0.00742482161149383,
+    "head_error_eye_deg": 5.61697681868924,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.625,
+    "eye_error": 0.00760435126721859,
+    "head_error_eye_deg": 5.58751607836486,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.625,
+    "eye_error": 0.00802795123308897,
+    "head_error_eye_deg": 5.56328427473694,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.625,
+    "eye_error": 0.00733016198500991,
+    "head_error_eye_deg": 6.19360486719698,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00785121228545904,
+    "head_error_eye_deg": 6.2264905205033,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00849082041531801,
+    "head_error_eye_deg": 6.26229181081157,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00929114781320095,
+    "head_error_eye_deg": 6.31494872733096,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.66666666666667,
+    "eye_error": 0.00764771085232496,
+    "head_error_eye_deg": 6.93305395334726,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.70833333333333,
+    "eye_error": 0.00825750548392534,
+    "head_error_eye_deg": 6.98653091945387,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.70833333333333,
+    "eye_error": 0.00893421284854412,
+    "head_error_eye_deg": 7.04473608401343,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.70833333333333,
+    "eye_error": 0.00726582668721676,
+    "head_error_eye_deg": 7.61342062251645,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.75,
+    "eye_error": 0.00783069524914026,
+    "head_error_eye_deg": 7.67271520224863,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.75,
+    "eye_error": 0.00855459552258253,
+    "head_error_eye_deg": 7.74084548544586,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.75,
+    "eye_error": 0.00935867615044117,
+    "head_error_eye_deg": 7.81086516972224,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.75,
+    "eye_error": 0.007134391926229,
+    "head_error_eye_deg": 8.3523301237223,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.79166666666667,
+    "eye_error": 0.00761470897123218,
+    "head_error_eye_deg": 8.40310575001217,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.79166666666667,
+    "eye_error": 0.00812323670834303,
+    "head_error_eye_deg": 8.45535755093641,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.79166666666667,
+    "eye_error": 0.00635450007393956,
+    "head_error_eye_deg": 8.93572048639518,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00662907492369413,
+    "head_error_eye_deg": 8.96986204073514,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00719128455966711,
+    "head_error_eye_deg": 9.00729745380233,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00775682181119919,
+    "head_error_eye_deg": 9.01987524715891,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.83333333333333,
+    "eye_error": 0.00557832000777125,
+    "head_error_eye_deg": 9.44538578716695,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.875,
+    "eye_error": 0.00581580959260464,
+    "head_error_eye_deg": 9.4581753163878,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.875,
+    "eye_error": 0.00633518118411303,
+    "head_error_eye_deg": 9.49221868675843,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.875,
+    "eye_error": 0.00474503450095654,
+    "head_error_eye_deg": 9.85074129270792,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00509466324001551,
+    "head_error_eye_deg": 9.88426642247529,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00588095560669899,
+    "head_error_eye_deg": 9.94969878095036,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00678717158734798,
+    "head_error_eye_deg": 10.0160899272302,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.91666666666667,
+    "eye_error": 0.00408591795712709,
+    "head_error_eye_deg": 10.2926451404976,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.95833333333333,
+    "eye_error": 0.00464275060221553,
+    "head_error_eye_deg": 10.3464670311573,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.95833333333333,
+    "eye_error": 0.00522112799808383,
+    "head_error_eye_deg": 10.4005083416441,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 1.95833333333333,
+    "eye_error": 0.00318400235846639,
+    "head_error_eye_deg": 10.6104683567303,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.0,
+    "eye_error": 0.00385590735822916,
+    "head_error_eye_deg": 10.6730977763248,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.0,
+    "eye_error": 0.00452805031090975,
+    "head_error_eye_deg": 10.7354309364639,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.0,
+    "eye_error": 0.00499255489557981,
+    "head_error_eye_deg": 10.7656724527878,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.0,
+    "eye_error": 0.00247749011032283,
+    "head_error_eye_deg": 10.9036806938362,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.04166666666667,
+    "eye_error": 0.00296314735896885,
+    "head_error_eye_deg": 10.9346948753099,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.04166666666667,
+    "eye_error": 0.00433283904567361,
+    "head_error_eye_deg": 10.9947988324587,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.04166666666667,
+    "eye_error": 0.00159637699835002,
+    "head_error_eye_deg": 11.0713994040004,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00301584834232926,
+    "head_error_eye_deg": 11.1352796019866,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00507436553016305,
+    "head_error_eye_deg": 11.1866810443592,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00727519299834967,
+    "head_error_eye_deg": 11.2434962654226,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.08333333333333,
+    "eye_error": 0.00107975082937628,
+    "head_error_eye_deg": 11.2201318958193,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.125,
+    "eye_error": 0.00369708961807191,
+    "head_error_eye_deg": 11.2696353993763,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.125,
+    "eye_error": 0.00639277463778853,
+    "head_error_eye_deg": 11.3277671394022,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.125,
+    "eye_error": 0.000620518170762807,
+    "head_error_eye_deg": 11.2350609817977,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.00350512051954865,
+    "head_error_eye_deg": 11.303408123501,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.00654413364827633,
+    "head_error_eye_deg": 11.3816445253489,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.00982035975903273,
+    "head_error_eye_deg": 11.4700724232122,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.16666666666667,
+    "eye_error": 0.0016796188428998,
+    "head_error_eye_deg": 11.2640687952027,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.20833333333333,
+    "eye_error": 0.00429510558024049,
+    "head_error_eye_deg": 11.3602762785306,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.20833333333333,
+    "eye_error": 0.00765715260058641,
+    "head_error_eye_deg": 11.4756919613518,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.20833333333333,
+    "eye_error": 0.00222024112008512,
+    "head_error_eye_deg": 11.2081671119407,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.25,
+    "eye_error": 0.00403063092380762,
+    "head_error_eye_deg": 11.3316005830739,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.25,
+    "eye_error": 0.00731039606034756,
+    "head_error_eye_deg": 11.4743967867304,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.25,
+    "eye_error": 0.0107898069545627,
+    "head_error_eye_deg": 11.6296179582608,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.25,
+    "eye_error": 0.00310485670343041,
+    "head_error_eye_deg": 11.2556847379965,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.29166666666667,
+    "eye_error": 0.00491146370768547,
+    "head_error_eye_deg": 11.4248685237377,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.29166666666667,
+    "eye_error": 0.00804608128964901,
+    "head_error_eye_deg": 11.6063073763972,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.29166666666667,
+    "eye_error": 0.003611029824242,
+    "head_error_eye_deg": 11.1954603987636,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.00471163401380181,
+    "head_error_eye_deg": 11.3785538647495,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.00767153408378363,
+    "head_error_eye_deg": 11.5744616193921,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.0109997419640422,
+    "head_error_eye_deg": 11.8006698007401,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.33333333333333,
+    "eye_error": 0.00425450690090656,
+    "head_error_eye_deg": 11.3093205060013,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.375,
+    "eye_error": 0.0054285591468215,
+    "head_error_eye_deg": 11.5445249002599,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.375,
+    "eye_error": 0.00825087167322636,
+    "head_error_eye_deg": 11.7838094787739,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.375,
+    "eye_error": 0.00457949284464121,
+    "head_error_eye_deg": 11.2783934094395,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00517617678269744,
+    "head_error_eye_deg": 11.5264872244355,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00767441606149077,
+    "head_error_eye_deg": 11.7590671185055,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.0107400361448526,
+    "head_error_eye_deg": 11.9996656546611,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.41666666666667,
+    "eye_error": 0.00511102424934506,
+    "head_error_eye_deg": 11.4397830955641,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.45833333333333,
+    "eye_error": 0.00591213256120682,
+    "head_error_eye_deg": 11.6847836886397,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.45833333333333,
+    "eye_error": 0.00815914291888475,
+    "head_error_eye_deg": 11.9369235369454,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.45833333333333,
+    "eye_error": 0.0163382664322853,
+    "head_error_eye_deg": 11.3819646904663,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.5,
+    "eye_error": 0.0149085316807032,
+    "head_error_eye_deg": 11.644499232915,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.5,
+    "eye_error": 0.0140928095206618,
+    "head_error_eye_deg": 11.9124040115987,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.5,
+    "eye_error": 0.0138423852622509,
+    "head_error_eye_deg": 12.181644092265,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.5,
+    "eye_error": 0.00824533123522997,
+    "head_error_eye_deg": 11.5872759080486,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.54166666666667,
+    "eye_error": 0.007587646599859,
+    "head_error_eye_deg": 11.8636475599822,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.54166666666667,
+    "eye_error": 0.00784564856439829,
+    "head_error_eye_deg": 12.1447687547098,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.54166666666667,
+    "eye_error": 0.0064807259477675,
+    "head_error_eye_deg": 11.5634590384128,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.0057285544462502,
+    "head_error_eye_deg": 11.8501306156147,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00620943401008844,
+    "head_error_eye_deg": 12.143882537665,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00779375294223428,
+    "head_error_eye_deg": 12.4397415730742,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.58333333333333,
+    "eye_error": 0.00606405502185225,
+    "head_error_eye_deg": 11.8281203310143,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.625,
+    "eye_error": 0.00526478700339794,
+    "head_error_eye_deg": 12.0999294165823,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.625,
+    "eye_error": 0.00558854592964053,
+    "head_error_eye_deg": 12.3728091343026,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.625,
+    "eye_error": 0.00614823447540402,
+    "head_error_eye_deg": 11.7887229461081,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00488706445321441,
+    "head_error_eye_deg": 12.053716356658,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.0045541631989181,
+    "head_error_eye_deg": 12.3196079370838,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00512824207544327,
+    "head_error_eye_deg": 12.5713926155525,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.66666666666667,
+    "eye_error": 0.00606320798397064,
+    "head_error_eye_deg": 11.9786645305106,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.70833333333333,
+    "eye_error": 0.00477198464795947,
+    "head_error_eye_deg": 12.231690595861,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.70833333333333,
+    "eye_error": 0.00413460470736027,
+    "head_error_eye_deg": 12.4705397498154,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.70833333333333,
+    "eye_error": 0.00619984464719892,
+    "head_error_eye_deg": 11.9147023702544,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.75,
+    "eye_error": 0.00471686199307442,
+    "head_error_eye_deg": 12.1536949581813,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.75,
+    "eye_error": 0.00356188998557627,
+    "head_error_eye_deg": 12.3624323694061,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.75,
+    "eye_error": 0.00319593981839716,
+    "head_error_eye_deg": 12.5709367004254,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.75,
+    "eye_error": 0.00603338377550244,
+    "head_error_eye_deg": 12.0105265092151,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.79166666666667,
+    "eye_error": 0.00447718007490039,
+    "head_error_eye_deg": 12.2103385707419,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.79166666666667,
+    "eye_error": 0.0032362297642976,
+    "head_error_eye_deg": 12.4103230945453,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.79166666666667,
+    "eye_error": 0.00615677144378424,
+    "head_error_eye_deg": 11.8857611511937,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00453404756262898,
+    "head_error_eye_deg": 12.0524843612864,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00296201393939555,
+    "head_error_eye_deg": 12.2198709535023,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00142520223744214,
+    "head_error_eye_deg": 12.3464582644847,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.83333333333333,
+    "eye_error": 0.00593422399833798,
+    "head_error_eye_deg": 11.8183480378593,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.875,
+    "eye_error": 0.00438172416761518,
+    "head_error_eye_deg": 11.9423117024268,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.875,
+    "eye_error": 0.00298739643767476,
+    "head_error_eye_deg": 12.0454202381374,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.875,
+    "eye_error": 0.00600488344207406,
+    "head_error_eye_deg": 11.5523283913866,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.00458604050800204,
+    "head_error_eye_deg": 11.652806450493,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.00339592434465885,
+    "head_error_eye_deg": 11.7370081688073,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.00268239690922201,
+    "head_error_eye_deg": 11.8237515712665,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.91666666666667,
+    "eye_error": 0.00579231791198254,
+    "head_error_eye_deg": 11.3237979457208,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.95833333333333,
+    "eye_error": 0.00452537788078189,
+    "head_error_eye_deg": 11.4127688436231,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.95833333333333,
+    "eye_error": 0.00344885792583227,
+    "head_error_eye_deg": 11.5038374633741,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 2.95833333333333,
+    "eye_error": 0.00579247763380408,
+    "head_error_eye_deg": 11.0348561843935,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.0,
+    "eye_error": 0.00445686560124159,
+    "head_error_eye_deg": 11.1278790920209,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.0,
+    "eye_error": 0.00334099517203867,
+    "head_error_eye_deg": 11.2226573582649,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.0,
+    "eye_error": 0.00288841384463012,
+    "head_error_eye_deg": 11.3052684962762,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.0,
+    "eye_error": 0.00551448948681355,
+    "head_error_eye_deg": 10.823574527703,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.04166666666667,
+    "eye_error": 0.00432889442890882,
+    "head_error_eye_deg": 10.9031820900267,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.04166666666667,
+    "eye_error": 0.00365205318666995,
+    "head_error_eye_deg": 10.9694246796921,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.04166666666667,
+    "eye_error": 0.00550252199172974,
+    "head_error_eye_deg": 10.5176460859098,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00446866545826197,
+    "head_error_eye_deg": 10.5814537131361,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00391188403591514,
+    "head_error_eye_deg": 10.6382860096725,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00399758899584413,
+    "head_error_eye_deg": 10.698108221518,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.08333333333333,
+    "eye_error": 0.00519250938668847,
+    "head_error_eye_deg": 10.2481071844673,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.125,
+    "eye_error": 0.00489841215312481,
+    "head_error_eye_deg": 10.2408492547005,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.125,
+    "eye_error": 0.00524055631831288,
+    "head_error_eye_deg": 10.2373940327541,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.125,
+    "eye_error": 0.00519860209897161,
+    "head_error_eye_deg": 9.82733850329052,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00509346928447485,
+    "head_error_eye_deg": 9.80267895906584,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00586788961663842,
+    "head_error_eye_deg": 9.7836355378862,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00744774285703897,
+    "head_error_eye_deg": 9.75183246956332,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.16666666666667,
+    "eye_error": 0.00502992700785398,
+    "head_error_eye_deg": 9.34572222811906,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.20833333333333,
+    "eye_error": 0.0054302723146975,
+    "head_error_eye_deg": 9.31339579655103,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.20833333333333,
+    "eye_error": 0.00676351459696889,
+    "head_error_eye_deg": 9.282575421695,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.20833333333333,
+    "eye_error": 0.00476308632642031,
+    "head_error_eye_deg": 8.90743496549486,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.25,
+    "eye_error": 0.00513514503836632,
+    "head_error_eye_deg": 8.87760240674754,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.25,
+    "eye_error": 0.00647443067282438,
+    "head_error_eye_deg": 8.85618293351038,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.25,
+    "eye_error": 0.00832454580813646,
+    "head_error_eye_deg": 8.84259000328841,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.25,
+    "eye_error": 0.00459870556369424,
+    "head_error_eye_deg": 8.46044262677349,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.29166666666667,
+    "eye_error": 0.00519384210929275,
+    "head_error_eye_deg": 8.43675296941095,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.29166666666667,
+    "eye_error": 0.00651725754141808,
+    "head_error_eye_deg": 8.42014536444406,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.29166666666667,
+    "eye_error": 0.00432311650365591,
+    "head_error_eye_deg": 8.06907449487905,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.00467762956395745,
+    "head_error_eye_deg": 8.0605785933252,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.00601640064269304,
+    "head_error_eye_deg": 8.05968042344935,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.00785232428461313,
+    "head_error_eye_deg": 8.04038001640218,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.33333333333333,
+    "eye_error": 0.00408526510000229,
+    "head_error_eye_deg": 7.69189181211708,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.375,
+    "eye_error": 0.00480419024825096,
+    "head_error_eye_deg": 7.67411709857577,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.375,
+    "eye_error": 0.00616135355085135,
+    "head_error_eye_deg": 7.69365485469659,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.375,
+    "eye_error": 0.00369342183694243,
+    "head_error_eye_deg": 7.3804018887923,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.00402279570698738,
+    "head_error_eye_deg": 7.40279381021254,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.00552882580086589,
+    "head_error_eye_deg": 7.44915286543035,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.00761709082871675,
+    "head_error_eye_deg": 7.50564279873459,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.41666666666667,
+    "eye_error": 0.00943863112479448,
+    "head_error_eye_deg": 7.19591506421567,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.45833333333333,
+    "eye_error": 0.0114620663225651,
+    "head_error_eye_deg": 7.27890015508403,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.45833333333333,
+    "eye_error": 0.0137124294415116,
+    "head_error_eye_deg": 7.37254034105761,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.45833333333333,
+    "eye_error": 0.000960728153586388,
+    "head_error_eye_deg": 7.08695732525469,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.5,
+    "eye_error": 0.00376862403936684,
+    "head_error_eye_deg": 7.17788934122236,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.5,
+    "eye_error": 0.00658616283908486,
+    "head_error_eye_deg": 7.28043524009999,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.5,
+    "eye_error": 0.00944687146693468,
+    "head_error_eye_deg": 7.39485883794428,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.5,
+    "eye_error": 0.00183791341260076,
+    "head_error_eye_deg": 7.1105005604369,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.54166666666667,
+    "eye_error": 0.0036489765625447,
+    "head_error_eye_deg": 7.23066279784446,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.54166666666667,
+    "eye_error": 0.00629984540864825,
+    "head_error_eye_deg": 7.35123185839447,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.54166666666667,
+    "eye_error": 0.00205873628146946,
+    "head_error_eye_deg": 7.09062641749945,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.0031556838657707,
+    "head_error_eye_deg": 7.21741308462828,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.00546577386558056,
+    "head_error_eye_deg": 7.32769673406189,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.00795249361544847,
+    "head_error_eye_deg": 7.44710893132123,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.58333333333333,
+    "eye_error": 0.0020513036288321,
+    "head_error_eye_deg": 7.18501664362127,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.625,
+    "eye_error": 0.00329259154386818,
+    "head_error_eye_deg": 7.27974197589923,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.625,
+    "eye_error": 0.0053793084807694,
+    "head_error_eye_deg": 7.38206589362884,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.625,
+    "eye_error": 0.00205234973691404,
+    "head_error_eye_deg": 7.14394586236833,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.00283192726783454,
+    "head_error_eye_deg": 7.22034921219774,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.00464729312807322,
+    "head_error_eye_deg": 7.30383973706469,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.00679911905899644,
+    "head_error_eye_deg": 7.36845588793395,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.66666666666667,
+    "eye_error": 0.00210604933090508,
+    "head_error_eye_deg": 7.1356902980959,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.70833333333333,
+    "eye_error": 0.00328343687579036,
+    "head_error_eye_deg": 7.2047558903226,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.70833333333333,
+    "eye_error": 0.00515834102407098,
+    "head_error_eye_deg": 7.27510683877373,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.70833333333333,
+    "eye_error": 0.00200114771723747,
+    "head_error_eye_deg": 7.06365101225931,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.75,
+    "eye_error": 0.00285503291524947,
+    "head_error_eye_deg": 7.13816837610415,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.75,
+    "eye_error": 0.00487431278452277,
+    "head_error_eye_deg": 7.22374210866795,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.75,
+    "eye_error": 0.00713096326217055,
+    "head_error_eye_deg": 7.31796286072098,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.75,
+    "eye_error": 0.00193063053302467,
+    "head_error_eye_deg": 7.10474911426892,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.79166666666667,
+    "eye_error": 0.00354358530603349,
+    "head_error_eye_deg": 7.19106221481037,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.79166666666667,
+    "eye_error": 0.00587736070156097,
+    "head_error_eye_deg": 7.28680866036926,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.79166666666667,
+    "eye_error": 0.00176656374242157,
+    "head_error_eye_deg": 7.0896027428976,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.83333333333333,
+    "eye_error": 0.00307005015201867,
+    "head_error_eye_deg": 7.19265877152887,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.83333333333333,
+    "eye_error": 0.00533747393637896,
+    "head_error_eye_deg": 7.30436566163078,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.83333333333333,
+    "eye_error": 0.00762927578762174,
+    "head_error_eye_deg": 7.41277613168451,
+    "target_error_m": 0.0
+  },
+  {
+    "line": "Je m'appelle Tamo. Je connais ",
+    "elapsed": 3.83333333333333,
+    "eye_error": 0.00170224253088236,
+    "head_error_eye_deg": 7.20525278658472,
+    "target_error_m": 0.0
+  }
+]

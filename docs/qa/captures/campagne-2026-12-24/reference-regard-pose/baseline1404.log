@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_72766] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/integration/test_posed_eye_gaze.gd
+* test_hd_eyes_keep_the_partner_when_the_head_turns_in_a_dialogue
+    --- Awaiting 90 physics frames  ---
+    [Failed]:  [0.29536247253418] expected to be < than [0.06]:  l’iris suit la tête rendue, pas sa pose avant retouche
+      at line -1
+POSED_EYE alma_adulte 43 0.29536247253418
+* test_projected_eyes_use_the_same_performed_head_as_the_face_painting
+    --- Awaiting 90 physics frames  ---
+    [Failed]:  [0.24299119412899] expected to be < than [0.06]:  l’iris suit la tête rendue, pas sa pose avant retouche
+      at line -1
+POSED_EYE alma 44 0.24299119412899
+0/2 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/integration/test_posed_eye_gaze.gd
+- test_hd_eyes_keep_the_partner_when_the_head_turns_in_a_dialogue
+    [Failed]:  [0.29536247253418] expected to be < than [0.06]:  l’iris suit la tête rendue, pas sa pose avant retouche
+          at line -1
+- test_projected_eyes_use_the_same_performed_head_as_the_face_painting
+    [Failed]:  [0.24299119412899] expected to be < than [0.06]:  l’iris suit la tête rendue, pas sa pose avant retouche
+          at line -1
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests      none
+Failing Tests         2
+Asserts            8/10
+Time              0.223s
+
+
+---- 2 failing tests ----
+

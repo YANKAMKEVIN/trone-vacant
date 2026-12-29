@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Regard — repère de tête joué
+
+Les iris lisaient une pose antérieure à la retouche de dialogue. Ils utilisent désormais le repère publié après déformation, sur les visages HD et projetés ; cibles et rotations de tête conservées. Régression sur 1404 : deux tests rouges, 8/10 assertions ; candidat 10/10. Dans le soin réel construit, 508 échantillons : écart médian de regard **0,13074 → 0,00456** en coordonnées shader, orientation de tête inchangée. Film natif de 529 images relu sur l’écoute, gain fin et cheveux encore masquants ; expressions non déclarées abouties.
+
+Suite finale **74 scripts / 465 tests / 11 797 assertions, 236,382 s**, verte ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Données / taille contrôlées ; WIP protégé inchangé. Preuves `reference-regard-pose/`. Continuité du nouveau commit encore à vérifier ; les parcours 1404 documentés ci-dessous ne contiennent pas ce correctif.
+
 ## Soin de Tamo — vraie géométrie des mains et relevé lisible
 
 Les paumes passent d’environ **5 cm d’air à 0,2–3,6 mm** du vêtement, lecture automatique / mouvements réduits, pouce et doigts contrôlés. Repères du vrai modèle, normales des côtes, épaules préparées, direction des doigts explicite, pouce autour d’un axe mesuré ; aucun GLB, os ou identité changé. Outil de calibration reproductible. Retrait / appui plus droits : séparation des têtes au relevé **34,3 cm sur 9a4 → 31,8 cm dans notre prototype rejeté → 40,1 cm** corrigés. Durées, choix, gains et règles conservés.
