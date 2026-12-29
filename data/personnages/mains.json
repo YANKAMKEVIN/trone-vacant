@@ -1,5 +1,5 @@
 {
- "_doc": "Mains qui se ferment sur une arme (docs/tech/combat.md). modele : reprise des doigts dans le GLB par tools/assets/main_prise.py, distances en mètres dans le repère de l'os de la main (y vers les doigts, 0 aux jointures) : phalanges (base de chaque phalange), fondu (demi-largeur des transitions), paume (la peau passe de l'avant-bras à la main entre ces deux places). prise : pose jouée par WeaponGrip quand une arme est tenue : doigts_deg (flexion des trois phalanges, absolue), decalage_m (place du manche dans la main, remplace `position` d'armes_combat.json). Personnage absent : main et arme d'avant. Valeurs [D] du 27 décembre. paumes : repères de surface dans l’os Hand pour un index de base confondu avec la main ; centre_m et normale mesurés sur le GLB, doigts donne la direction anatomique. Aucune phalange inventée.",
+ "_doc": "Mains qui se ferment sur une arme (docs/tech/combat.md). modele : reprise des doigts dans le GLB par tools/assets/main_prise.py, distances en mètres dans le repère de l'os de la main (y vers les doigts, 0 aux jointures) : phalanges (base de chaque phalange), fondu (demi-largeur des transitions), paume (la peau passe de l'avant-bras à la main entre ces deux places). prise : pose jouée par WeaponGrip quand une arme est tenue : doigts_deg (flexion des trois phalanges, absolue), decalage_m (place du manche dans la main, remplace `position` d'armes_combat.json). Personnage absent : main et arme d'avant. Valeurs [D] du 27 décembre. paumes : repères de surface dans l’os Hand, y compris les rigs dont les jointures ne décrivent pas la peau ; centre_m et normale mesurés sur le GLB, doigts donne la direction anatomique. pouce_releve_deg : ouverture locale du pouce pendant un contact à doigts étendus, pondérée par ce contact. Aucune phalange inventée.",
  "mains": {
   "essomba": {
    "modele": {
@@ -60,6 +60,28 @@
       1,
       0
      ]
+    }
+   }
+  },
+  "ndeye": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      -0.031135,
+      0.013623,
+      0.021655
+     ],
+     "normale": [
+      0.099504,
+      0.0,
+      -0.995037
+     ],
+     "doigts": [
+      -0.001546,
+      0.999999,
+      -0.000155
+     ],
+     "pouce_releve_deg": 35
     }
    }
   }

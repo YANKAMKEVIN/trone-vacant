@@ -95,6 +95,7 @@ static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
 	var current := (world * pose.basis).orthonormalized().get_rotation_quaternion()
 	pose.basis = world.inverse() * Basis(current.slerp(basis.orthonormalized().get_rotation_quaternion(), weight))
 	skel.set_bone_global_pose(bone, pose)
+	if straight_fingers: preload("res://game/characters/performance_palm.gd").lift_thumb(skel, side, weight)
 	var actual := palm(skel, side + "Hand", false)
 	return (actual.center as Vector3).distance_to(target)
 

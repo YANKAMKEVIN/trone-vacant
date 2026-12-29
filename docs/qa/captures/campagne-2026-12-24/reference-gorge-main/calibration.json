@@ -1,0 +1,31 @@
+{
+  "paume": {
+    "centre_m": [
+      -0.031135,
+      0.013623,
+      0.021655
+    ],
+    "normale": [
+      0.099504,
+      0.0,
+      -0.995037
+    ],
+    "doigts": [
+      -0.001546,
+      0.999999,
+      -0.000155
+    ],
+    "pouce_releve_deg": 35.0
+  },
+  "hauteur_appui_m": 0.009915,
+  "ecarts_patches_m": [
+    0.0015146394905501681,
+    0.00034823999881328574,
+    0.0012286841509572717,
+    0.001198436643444302,
+    0.0
+  ],
+  "score": 0.0019132993631877102,
+  "sommets_ajustement": 533,
+  "validation": "test de toute la peau, pouce inclus ; captures et relevé obligatoires"
+}

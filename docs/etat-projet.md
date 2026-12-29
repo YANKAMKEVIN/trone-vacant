@@ -3,6 +3,14 @@
 _Mis à jour le 2026-12-29._
 
 
+## Main d’appui de Ndèye — surface réellement posée
+
+Repère mesuré sur le GLB existant et ouverture douce du pouce pendant l’appui. Mains, doigts et os ne sont pas remplacés ; le buste n’est pas abaissé. Trois phases (chute, soin, reprise) partagent la nouvelle hauteur d’appui. Repères chargés une fois, ouverture pondérée par le contact, autres corps inchangés par défaut.
+
+Même régression finale sur **8439758c : 19/24 assertions**, rouge ; candidat **24/24**, soin / relevé / mouvements réduits / libération. Un premier contrôle à 8 mm était trop permissif ; resserré à **2 mm**, puis pouce revu à 35 degrés. Peau à 7,5 s : minimum **−48,4 mm → +0,55 mm**. Propositions qui laissaient le pouce ou les doigts sous le sol écartées. Macro de diagnostic avant/après distincte de la vraie caméra ; vrai film 7,5–11 s relu chaque 0,5 s. Preuves et calibration reproductible `reference-gorge-main/`.
+
+Suite finale **67 scripts / 424 tests / 11 281 assertions, 189,058 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Banc construit : 653 images, arrêt au premier choix ; quatre ObjectDB et une ressource à la fermeture. Continuité du nouveau commit à lancer ; tête, talons, rigidité du vêtement et ressources artistiques restent ouverts. Main d’Akissi non déclarée parfaite. Main distant revérifié : toujours **c1c889a6** ; WIP cheveux / 11 imports audio préservé.
+
 ## Validation des références et prochain défaut mesuré
 
 Sur **8439758c**, **66 scripts / 423 tests / 11 257 assertions, 178,552 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Deux parcours C3 depuis la même vraie sauvegarde QA de fin C2 : référence **432b2bd3**, **1 801,53 s bot / 115,70 s réelles** ; corrigé **8439758c**, **1 795,18 / 115,82 s**. Deux sessions valides, bot sans problème ; seules **6,3567 s de play_time** diffèrent après retrait de la description répétée. Tous les autres champs sont identiques, enveloppes et reconstructions GameState sans écart. Copies figées 13 192 / 13 213 fichiers, zéro dérive ; sept textures GPU à chaque fermeture. Preuve `reference-gorge-cadre/continuite-843-432.json`. Film continu à relire.

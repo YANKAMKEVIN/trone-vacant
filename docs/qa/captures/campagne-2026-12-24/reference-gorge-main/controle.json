@@ -1,0 +1,49 @@
+{
+  "base": "2db880429bd9bc500178ecb4d9d074d25d270693",
+  "candidat": true,
+  "sha256_sources": {
+    "data/personnages/mains.json": "4aeca81dca18a086abab8cc7ada36c43fea5a539fd75d96993c3bb086dc251c2",
+    "data/recit/interpretation_3d.json": "e28e391dddc820977d5edf3e88b98c5b10613594e4f62c48dc93d1a379c86a41",
+    "game/characters/performance_palm.gd": "37b381d1df5a6311697f7a7b73f28c4d9252fe1de42ac085ee263d83664dded2",
+    "game/characters/performance_reach.gd": "5d8c683060a5034af4e6a31aad5fb8e8fdc5edd4d1934b3f4a11508a0c72a1f5"
+  },
+  "regression_avant": "même test final sur 8439758c : 19/24 assertions, 2,356 s",
+  "regression_apres": "24/24, 2,462 s ; soin, relevé, mouvements réduits et libération",
+  "suite": {
+    "scripts": 67,
+    "tests": 424,
+    "assertions": 11281,
+    "secondes": 189.058,
+    "tous_reussis": true,
+    "avertissements_GUT": 4,
+    "depreciations": 4,
+    "ObjectDB_fermeture": 14
+  },
+  "tolerance_terrain_m": 0.002,
+  "min_main_m_avant": -0.0484414100647,
+  "min_main_m_apres": 0.000552654266357422,
+  "point_mesure": "soin 7,5 s ; peau déformée, pas os seuls",
+  "modele_modifie": false,
+  "pouce_degres": 35,
+  "tentatives_ecartees": [
+    "paume seule : doigts encore sous sol",
+    "jointures seules : petit doigt encore sous sol",
+    "quatre doigts : pouce encore sous sol",
+    "pouce à 25 degrés : tolérance 8 mm trop permissive, contrôle durci à 2 mm",
+    "premier gros plan placé dans le corps : erreur de conducteur, pas défaut du jeu"
+  ],
+  "captures": {
+    "vraie_camera": "653 images, arrêt volontaire au premier choix ; 27,208 s fixes ; 7,5–11 s revu toutes les 0,5 s",
+    "macro": "caméra de diagnostic distincte, œil et cible identiques avant/après, aucune retouche",
+    "audio": "Dummy ; MP4 -an",
+    "fenetre": "minimisée dès création",
+    "sauvegarde": "profil QA isolé"
+  },
+  "alertes_banc": "4 ObjectDB et 1 ressource à la fermeture du banc arrêté au choix ; non attribués à la correction",
+  "limites": [
+    "matières et vêtement rigides",
+    "tête et talons de Ndèye à revoir",
+    "ni fluidité humaine ni validation son ni 18/20 automatique",
+    "nouvelle continuité sur commit livré à faire"
+  ]
+}
