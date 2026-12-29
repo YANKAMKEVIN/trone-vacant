@@ -1,11 +1,21 @@
 # État du projet
 
-_Mis à jour le 2026-12-26._
+_Mis à jour le 2026-12-29._
 
 
-## Lot actuel — doigts du serment et du couronnement
+## Lot actuel — doigts, lueur et terrasse du couronnement
 
-Flexion souple des vraies phalanges, après le contact du poignet, sur les cinq prises des jumeaux ; relâchement interpolé conservé. Premier sens de flexion rejeté après mesure : ouvrait les doigts. Banc corrigé pour mesurer les points pendant le modifier et le retour dans le repère du poignet. **15 tests / 342 assertions, 15,127 s**, tous réussis ; prise native de 371 images, natifs 48 / 72 / 300 relus, fenêtre minimisée / Dummy. Maillage du pouce et finesse de peau non refaits. Preuves `reference-doigts-lueur/doigts.json`. Lueur : deux filaments effilés or / Source remplacent les anneaux croisés (768 triangles), énergie locale réduite. Test rouge à 5 cm de séparation puis extinction effective au-delà de 2 cm, lumière comprise : **16 tests / 346 assertions, 16,622 s**, tous réussis. Natifs 300 / 316 / 324 relus, 371 images, sept textures GPU à la fermeture. Preuves `reference-doigts-lueur/lueur.json`. Terrasse : dallage d’origine conservé sous forme plane (449 triangles), matériau du palais, galerie à glyphes et jardinières existantes. L’ancien sol visible montait de 16–17 cm au-dessus des appuis ; remplacé visuellement pendant la cérémonie, sans changer terrain ni collisions, puis restauré à la libération. Candidats au sol masqué / sans motifs / matériau différent rejetés. **16 tests / 359 assertions, 14,580 s**, réussis : mosaïque, niveau du sol, transfert unique et restauration compris. Banc natif v6 de **1 531 images / 63,792 s**, sans alerte détectée ; fenêtres minimisées / Dummy, MP4 sans audio. Preuves `reference-terrasse-couronnement/`. Panorama régional encore sommaire ; Première suite élargie : 414/415 réussis, unique échec sur l’ancienne teinte du couronnement attendue par le test du siège ; référence artistique actualisée, sans changer l’éclairage du siège ni les autres chapitres. Suite complète à relancer, puis continuité finale. Aucun 18/20 automatique.
+- **9196b78e** : flexion légère des vraies phalanges dans les cinq prises des jumeaux, contact et relâchement conservés. Premier sens de flexion rejeté après mesure. Maillage du pouce non refait.
+- **ecec0013** : deux filaments effilés or / Source, lumière réduite ; extinction au-delà de 2 cm de séparation. Défaut à 5 cm reproduit puis corrigé, lumière comprise.
+- **c877c08a** : galerie à glyphes, jardinières et mosaïque du palais aplanie (449 triangles). Ancien sol visible 16–17 cm trop haut remplacé visuellement pendant la cérémonie puis restauré ; terrain et collisions inchangés. Candidats au sol masqué / sans motifs / matériau différent rejetés.
+
+**Validation locale : 62 scripts / 415 tests / 11 069 assertions, 168,567 s**, tous réussis. Première suite : 414/415, ancienne teinte attendue par un test ; référence artistique actualisée. Quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus demeurent. Droits / données / taille / traductions : **2 922 assets / 2 127 données / 1 825 fichiers ≤400 lignes / 5 035 textes anglais**, contrôles réussis.
+
+Deux copies figées de **13 166 fichiers Git**, assets / caches indépendants, zéro dérive. Palais depuis vraie sortie QA du siège : **1 293,89 s jouées / 79,19 s réelles**, payload identique à 76567ee9. Profil QA couronnement existant adapté spatialement à la région (**pas** une sortie réelle du siège) : **1 298,24 / 97,01 s**, payload identique à sa continuité v3 précédente. Sessions, enveloppes et reconstructions GameState valides. Sept textures GPU à chaque fermeture.
+
+Bancs natifs serment / couronnement et fenêtres des parcours continus relus, vrai panneau ; fenêtres minimisées, Dummy, MP4 sans audio. Couronnement continu : **2 217 images / 92,375 s**, arrêt au début du générique avant les 48 images de queue ; JPEG complets, métadonnées reconstituées après fermeture. Générique intégral non validé. Panorama, finesse des mains et Mariam portée restent ouverts. Ni essai téléphone, ni fluidité humaine, ni 18/20 automatique revendiqués.
+
+Preuves : `reference-doigts-lueur/validation-finale.json`, `reference-doigts-lueur/continuite-c877c08a.json`, `reference-terrasse-couronnement/continuite-c877c08a.json`. Films locaux : `build/qa-campagne/reference-terrasse-couronnement/{serment,couronnement,couronnement-continu}.mp4`.
 
 ## Reprise Codex — scène de référence Tamo
 

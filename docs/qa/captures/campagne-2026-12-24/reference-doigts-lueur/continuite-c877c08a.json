@@ -1,0 +1,35 @@
+{
+  "source": "c877c08ad18a3e79c004023cdcd077a59bab5322",
+  "fichiers_git_figes": 13166,
+  "assets_et_cache_independants": true,
+  "derive_source": [],
+  "entree": "Vraie sauvegarde QA de sortie du siège, aucune sauvegarde personnelle",
+  "secondes_jouees": 1293.89,
+  "secondes_reelles": 79.19,
+  "bot_ok": true,
+  "problems": [],
+  "session_valide": true,
+  "enveloppe_valide": true,
+  "reconstruction_gamestate_differences": [],
+  "payload_identique_a": "76567ee9 / continuite-paumes",
+  "captures": {
+    "ngono_serment": 2798,
+    "essomba": 498,
+    "natifs_revus": [
+      2736,
+      432
+    ]
+  },
+  "textures_gpu_fermeture": 7,
+  "audio": "Dummy",
+  "fenetre_minimisee_des_creation": true,
+  "cadence_imposee": 24,
+  "limites": [
+    "Pas un essai humain ni une preuve de fluidité au téléphone.",
+    "Ressources mains d’Akissi et châle Ngono restent ouvertes."
+  ],
+  "revue_video_secondes": [
+    112,
+    114
+  ]
+}

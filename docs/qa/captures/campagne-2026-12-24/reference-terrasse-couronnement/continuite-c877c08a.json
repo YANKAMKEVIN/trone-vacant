@@ -1,0 +1,42 @@
+{
+  "source": "c877c08ad18a3e79c004023cdcd077a59bab5322",
+  "fichiers_git_figes": 13166,
+  "assets_et_cache_independants": true,
+  "derive_source": [],
+  "entree": "Profil debug couronnement existant, adapté spatialement à capitale_region (position, region.capitale et trajets 0/3/4 du conducteur). Pas une vraie sortie du siège.",
+  "secondes_jouees": 1298.24,
+  "secondes_reelles": 97.01,
+  "bot_ok": true,
+  "problems": [],
+  "session_valide": true,
+  "enveloppe_valide": true,
+  "reconstruction_gamestate_differences": [],
+  "payload_identique_a": "profil QA couronnement / continuite-v3 antérieure",
+  "capture": {
+    "images": 2217,
+    "secondes": 92.375,
+    "video": "build/qa-campagne/reference-terrasse-couronnement/couronnement-continu.mp4",
+    "revue_secondes": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "generique_integral": false,
+    "metadonnees_reconstituees_apres_fermeture": true,
+    "limite_conducteur": "Fin du bot après les drapeaux de fin ; nettoyage avant les 48 images de queue, capture.json non émis. Tous les JPEG sont encodés ; arrêt au début du générique."
+  },
+  "textures_gpu_fermeture": 7,
+  "audio": "Dummy",
+  "fenetre_minimisee_des_creation": true,
+  "cadence_imposee": 24,
+  "limites": [
+    "Panorama encore sommaire.",
+    "Mariam portée reste une ressource manquante, brief existant ; texte canonique conservé.",
+    "Finesse de la main et du pouce non équivalente à une nouvelle sculpture.",
+    "Cadence imposée, pas de validation de fluidité humaine ou téléphone."
+  ]
+}

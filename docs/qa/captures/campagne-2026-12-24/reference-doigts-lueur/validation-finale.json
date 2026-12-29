@@ -1,0 +1,34 @@
+{
+  "source_runtime": "c877c08ad18a3e79c004023cdcd077a59bab5322",
+  "suite": {
+    "scripts": 62,
+    "tests": 415,
+    "assertions": 11069,
+    "secondes": 168.567,
+    "reussis": 415,
+    "gut_warnings": 4,
+    "deprecated": 4,
+    "objectdb_fermeture": 14
+  },
+  "premiere_suite": {
+    "reussis": 414,
+    "tests": 415,
+    "echec": "ancienne teinte du couronnement dans test_siege_lighting ; référence artistique actualisée",
+    "secondes": 171.083
+  },
+  "controles": {
+    "donnees_valides": 2127,
+    "fichiers_code_max400": 1825,
+    "textes_anglais": 5035,
+    "assets_couverts_registre": 2922
+  },
+  "parcours": [
+    "reference-doigts-lueur/continuite-c877c08a.json",
+    "reference-terrasse-couronnement/continuite-c877c08a.json"
+  ],
+  "limites": [
+    "Validation locale, aucune validation téléphone ou mesure de fluidité humaine.",
+    "Panorama régional sommaire, main/pouce non resculptés, Mariam portée encore manquante.",
+    "Générique uniquement commencé dans le parcours couronnement."
+  ]
+}
