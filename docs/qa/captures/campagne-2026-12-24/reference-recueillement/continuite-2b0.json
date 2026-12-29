@@ -1,0 +1,51 @@
+{
+  "commit": "2b0cb57b9da193647aae60d1f3e490db68ff267a",
+  "frozen_files": 13374,
+  "drift": [],
+  "bot_ok": true,
+  "problems": [],
+  "bot_seconds": 1294.89,
+  "real_seconds": 102.02,
+  "session_valid": true,
+  "final_payload_identical_except_play_time": true,
+  "play_time_delta_seconds": 1.0000000002037268,
+  "save_checks": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-2b0/chapitre14_palais_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-6cf/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ],
+  "film": {
+    "frames": 522,
+    "fps": 24,
+    "duration_seconds": 21.75,
+    "audio": false,
+    "reviewed_seconds": [
+      17,
+      17.5,
+      18,
+      18.5,
+      19,
+      19.5,
+      20,
+      20.5,
+      21,
+      21.5
+    ],
+    "next_cursor": null
+  },
+  "closure": [
+    "7 textures GPU"
+  ],
+  "source_save_sha256": "ec57d9d6a97539e1caecb976b4118c02b5042506ec3c3020d7566d9b612a598b"
+}

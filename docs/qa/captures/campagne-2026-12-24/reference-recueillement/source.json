@@ -29,6 +29,14 @@
     "target": "84/84",
     "first_full": "483/484 tests, 12145/12146 assertions, 279.590 s ; texture Dummy 2D null",
     "isolated_kouassi": "3 exécutions, chacune 3 tests / 7 assertions vertes",
-    "repeat": "en cours"
+    "repeat": "82 scripts / 484 tests / 12145 assertions, 280.687 s, tous verts ; 4 avertissements GUT, 4 dépréciations, 14 ObjectDB connus"
+  },
+  "continuity": "continuite-2b0.json",
+  "static_checks": {
+    "data_json_files": 2127,
+    "code_files_at_most_400_lines": 1851,
+    "registered_asset_files": 2922,
+    "complete_english_texts": 5035,
+    "protected_wip_unchanged": true
   }
 }
