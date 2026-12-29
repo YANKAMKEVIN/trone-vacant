@@ -1,0 +1,20 @@
+{
+  "base": "201a112a",
+  "capture": "/private/tmp/codex-oath-fingers-v2",
+  "images": 371,
+  "audio": "Dummy",
+  "minimisee": true,
+  "natifs_revus": [
+    48,
+    72,
+    300
+  ],
+  "tests": 15,
+  "assertions": 342,
+  "secondes": 15.127,
+  "limites": [
+    "Finesse du maillage et du pouce non refaite.",
+    "Comparaison native construite ; continuité finale à refaire."
+  ],
+  "candidat_rejete": "Premier sens de flexion ouvrait les doigts mesurés ; inversé puis revu."
+}

@@ -134,3 +134,36 @@ func test_manual_skip_keeps_the_unseen_action_in_the_displayed_line() -> void:
 	assert_false(place.story.runner.current().has("texte_visible"),"description conservée après passage rapide")
 	assert_true(str(place.story.runner.current().get("texte","")).begins_with("(Elle prend"))
 	_joined(take)
+
+func test_soft_fingers_close_without_moving_the_joined_palms_then_release() -> void:
+	var place := await _place()
+	ScenePerformance.play(place.story,"porte_lumiere",true)
+	await wait_physics_frames(8)
+	var take := _take(place,"porte_lumiere")
+	assert_not_null(take)
+	if take == null:return
+	for held: Dictionary in [take.hero,take.actors.sika]:
+		held.pose.breath = 0.
+		held.model.set_process(false)
+	await wait_physics_frames(4)
+	for body: Dictionary in [take.hero,take.actors.sika]:
+		var side := "Left" if body == take.hero else "Right"
+		var pose := body.pose as PerformancePose
+		pose.breath = 0.
+		body.model.set_process(false)
+		var key := "_prise_"+side
+		var curl: Array = pose.angles[key]
+		pose.angles[key] = [0,0,0]
+		await wait_physics_frames(4)
+		assert_true(pose.last_fingers.has(side),"vrai doigt terminal du modèle, pas un point inventé")
+		if not pose.last_fingers.has(side):return
+		var open_tip: Vector3 = pose.last_fingers[side]
+		var wrist: Vector3 = pose.last_points[side+"Hand"]
+		pose.angles[key] = curl
+		await wait_physics_frames(4)
+		assert_lt((pose.last_fingers[side] as Vector3).distance_to(pose.last_points[side+"Hand"]),open_tip.distance_to(wrist)-.002,"doigts légèrement refermés")
+		assert_lt((pose.last_points[side+"Hand"] as Vector3).distance_to(wrist),.002,"la flexion ne déplace pas le poignet")
+		assert_lt(float(pose.last_contact_error[side]),.015)
+		pose.angles[key] = [0,0,0]
+		await wait_physics_frames(4)
+		assert_lt(((pose.last_fingers[side] as Vector3)-(pose.last_points[side+"Hand"] as Vector3)).distance_to(open_tip-wrist),.003,"retour à la main libre")

@@ -15,6 +15,7 @@ var last_lying: Dictionary = {}
 var last_face: Vector3 = Vector3.INF
 var last_hands: Dictionary = {}
 var last_palm_frames: Dictionary = {}
+var last_fingers: Dictionary = {}
 ## Les poses modifiées sont temporaires dans Godot : exporter leurs points réels pour les partenaires.
 var last_points: Dictionary = {}
 var contacts: Dictionary = {}
@@ -134,6 +135,7 @@ func _process_modification_with_delta(delta: float) -> void:
 				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)))
 			else:
 				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight, bool(contacts[side].get("coude_serre", false)))
+	last_fingers = preload("res://game/characters/performance_fingers.gd").apply(skel, angles)
 	var wanted := _target(focus)
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
