@@ -1,0 +1,130 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_98897] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tamo_foot_support.gd
+[0m* test_played_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT played 0 {"error":"","frame":664,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT played 1 {"error":"","frame":664,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_skipped_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT skip 0 {"error":"","frame":694,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT skip 1 {"error":"","frame":694,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_reduced_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT reduced 0 {"error":"","frame":726,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT reduced 1 {"error":"","frame":726,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_restored_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT restore 0 {"error":"","frame":756,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT restore 1 {"error":"","frame":756,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_the_whole_descent_and_recovery_keep_shoes_out_of_the_ground
+* test_sika_keeps_her_hands_clear_of_the_real_head_before_reaching_the_wound
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_skin_contact.gd
+[0m* test_distance_to_a_triangle_handles_its_face_edges_and_degenerate_case
+* test_the_real_palms_touch_the_clothing_without_burying_fingers_in_it
+TAMO_SKIN false Left {"minimum":0.000114094687284185,"palm_contacts":9,"palm_minimum":0.000767257510972069,"signed_minimum":-0.00200883555226028,"triangles":2440,"worst_group":"mixamorig_LeftHandPinky3","worst_point":"(113.304, 7.484581, 51.10324)","worst_surface":"(113.3046, 7.481326, 51.10028)"}
+TAMO_SKIN false Right {"minimum":0.000652239506721237,"palm_contacts":4,"palm_minimum":0.00345957658550343,"signed_minimum":-0.0018586345249787,"triangles":2446,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(113.2339, 7.480841, 51.18188)","worst_surface":"(113.232, 7.480466, 51.18188)"}
+TAMO_SKIN true Left {"minimum":0.000206747815871413,"palm_contacts":9,"palm_minimum":0.000206747815871413,"signed_minimum":-0.00231026951223612,"triangles":2432,"worst_group":"mixamorig_LeftHandPinky3","worst_point":"(113.3033, 7.485107, 51.10269)","worst_surface":"(113.3036, 7.482203, 51.09948)"}
+TAMO_SKIN true Right {"minimum":0.00089389405115166,"palm_contacts":3,"palm_minimum":0.0035387180079094,"signed_minimum":-0.00187365524470806,"triangles":2439,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(113.2337, 7.480906, 51.1824)","worst_surface":"(113.2318, 7.480526, 51.1824)"}
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_healing_contact.gd
+[0m* test_the_playable_hero_receives_both_healing_contacts
+* test_recovery_releases_the_hands_before_standing_and_returns_control
+* test_a_saved_care_restores_the_touch_without_recruiting_or_spending
+* test_reduced_motion_and_skip_finish_in_the_same_released_state
+* test_recruitment_hands_the_visible_body_to_exploration_even_in_reserve
+* test_witnesses_look_at_the_patient_instead_of_staring_past_the_care
+* test_reduced_care_keeps_the_witness_eyes_bound_after_the_take_settles
+* test_the_approach_stops_before_sika_lowers_her_knees_and_hands
+* test_recovery_keeps_the_two_head_silhouettes_separate_after_withdrawal
+* test_continuous_care_keeps_both_hands_reachable_through_the_hold
+[1m10/10 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_care_attention.gd
+[0m* test_sika_watches_the_wound_during_care_then_the_partner_when_standing
+TAMO_HEAD_CLEARANCE false 21914 181 1184 0.03289939835668
+TAMO_ATTENTION false 25.4080800237521 (113.2319, 7.572214, 51.07709)
+[33m    --- Awaiting 40 physics frames  ---
+[0mTAMO_HEAD_CLEARANCE true 21914 182 1193 0.0499924980104
+TAMO_ATTENTION true 25.3858323900781 (113.2319, 7.572266, 51.07741)
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_reference_composition.gd
+[0m* test_care_recovery_and_first_words_keep_the_same_axis_and_readable_faces
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_reduced_heal_anchor.gd
+[0m* test_reduced_skipped_and_restored_heals_follow_the_performed_wound
+HEAL_ANCHOR reduit 0.0
+HEAL_ANCHOR passe 0.0
+HEAL_ANCHOR repris 0.0
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_reference_emotional_beats.gd
+[0m* test_relief_follows_the_care_and_stays_restrained
+* test_the_last_breath_stops_before_the_closed_eyes_are_held
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_narration.gd
+[0m* test_a_fully_seen_care_goes_to_recovery_then_the_original_words
+* test_manually_passing_the_care_keeps_its_description
+* test_reduced_motion_keeps_the_complete_care_description
+* test_the_non_3d_host_keeps_the_same_canonical_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_staged_hero_locomotion.gd
+[0m* test_a_staged_care_cancels_the_old_braking_clip_and_speed_in_every_mode
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m* test_played_robe_keeps_its_surface_above_the_ground
+* test_skipped_robe_keeps_its_surface_above_the_ground
+* test_reduced_robe_keeps_its_surface_above_the_ground
+* test_restored_robe_keeps_its_surface_above_the_ground
+* test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_foot_alignment.gd
+[0m* test_kame_feet_point_forward_when_walking_and_running
+* test_sika_feet_point_forward_too
+* test_adult_feet_point_forward_too
+* test_raw_animation_was_duck_footed
+* test_foot_kicked_back_is_not_a_flipper
+* test_raw_run_kicks_a_pointed_foot
+* test_idle_pose_is_left_alone
+* test_companions_get_straight_feet_only_when_walking
+[1m8/8 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts              11
+Tests                41
+Passing Tests        41
+Asserts             894
+Time              78.818s
+
+
+[32m---- All tests passed! ----
+[0m

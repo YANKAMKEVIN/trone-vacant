@@ -25,7 +25,8 @@
     "climat/sons.json",
     "audio/mixage.json",
     "audio/niveaux.json",
-    "personnages/armes_combat.json"
+    "personnages/armes_combat.json",
+    "personnages/tissu_soin_sika.json"
   ],
   "cles_exclues": [
     "paumes_ouvertes",
@@ -66,7 +67,8 @@
   "motifs_valeurs_exclues": [
     "^[a-z0-9_./:#%\\-]+$",
     "^#[0-9A-Fa-f]{3,8}$",
-    "^@[a-z0-9_.|]+$", "^res://",
+    "^@[a-z0-9_.|]+$",
+    "^res://",
     "^user://"
   ],
   "cles_a_l_affichage": [

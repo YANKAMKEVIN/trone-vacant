@@ -1,0 +1,10 @@
+{
+  "base": "38d7c5ec3bc24c2fd56b52bc87d40ed88d4ded0e",
+  "source_originale_sha256": "fe6b3fc39e1b4a7d1ee348244e09dc542002ed037a45d6742bc4d32418d988e7",
+  "derive_sha256": "f61e4c83eba66940769c99239a0a384302d72de4f5b9c98eee32af073fa49fa2",
+  "buffer_geometrique_sha256": "f0b02871692c508036d2fb3c336d1b3129a65f08ae4a6033fb5af198341224b2",
+  "buffer_identique_avant_apres_actualisation_provenance": true,
+  "film_construit": "/private/tmp/tamo-robe-v4.mp4",
+  "audio": false,
+  "continuite_figee": "a_produire"
+}

@@ -1,0 +1,30 @@
+{
+  "source_sha256": "fe6b3fc39e1b4a7d1ee348244e09dc542002ed037a45d6742bc4d32418d988e7",
+  "target_sha256": "f61e4c83eba66940769c99239a0a384302d72de4f5b9c98eee32af073fa49fa2",
+  "base_arrays_identical": 25,
+  "triangles_unchanged": 51220,
+  "animations_identical": 4,
+  "nodes_identical": 70,
+  "original_textures_identical": [
+    {
+      "path": "assets/personnages/alma_adulte/alma_adulte_0.jpg",
+      "sha256": "3da4aee5ecc6f5f83c6a9ebd8c5d3cf335ce8d2e43da7d22a315f68e137c7d8d"
+    },
+    {
+      "path": "assets/personnages/alma_adulte/alma_adulte_visage.jpg",
+      "sha256": "e86172e7c6266e4fa355ff00ead4322facb2b40b88b16a28de1354ef2e37ae02"
+    },
+    {
+      "path": "assets/personnages/alma_adulte/alma_adulte_coiffure.jpg",
+      "sha256": "88893c8d1ebb7542a4d0c8fdc46a7a206b4bc1d637bc18e61b6c2f057af74bd3"
+    },
+    {
+      "path": "assets/personnages/alma_adulte/alma_adulte_coiffure_ras.jpg",
+      "sha256": "64027e52905b86a2c3306067c7287b570de46e52764df7996e6143a8d3506a03"
+    },
+    {
+      "path": "assets/personnages/alma_adulte/alma_adulte_buste.jpg",
+      "sha256": "d5cca4b60ba19e861e65027fec9dced013fc8290c9d18545426116f6a597ecf4"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "_doc": "Prototype : correctifs géométriques de sol pour la robe de Sika, sans simulation de tissu. Les formes sont interpolées selon les poses, sans horloge.",
+  "prefixe": "RobeTamo_",
+  "descente": [
+    {
+      "t": 0.0,
+      "forme": ""
+    },
+    {
+      "t": 0.0625,
+      "forme": "RobeTamo_d01"
+    },
+    {
+      "t": 0.125,
+      "forme": "RobeTamo_d02"
+    },
+    {
+      "t": 0.1875,
+      "forme": "RobeTamo_d03"
+    },
+    {
+      "t": 0.25,
+      "forme": "RobeTamo_d04"
+    },
+    {
+      "t": 0.3125,
+      "forme": "RobeTamo_d05"
+    },
+    {
+      "t": 0.375,
+      "forme": "RobeTamo_d06"
+    },
+    {
+      "t": 0.4375,
+      "forme": "RobeTamo_d07"
+    },
+    {
+      "t": 0.5,
+      "forme": "RobeTamo_d08"
+    },
+    {
+      "t": 0.5625,
+      "forme": "RobeTamo_d09"
+    },
+    {
+      "t": 0.625,
+      "forme": "RobeTamo_d10"
+    },
+    {
+      "t": 0.6875,
+      "forme": "RobeTamo_d11"
+    },
+    {
+      "t": 0.75,
+      "forme": "RobeTamo_d12"
+    },
+    {
+      "t": 0.8125,
+      "forme": "RobeTamo_d13"
+    },
+    {
+      "t": 0.875,
+      "forme": "RobeTamo_d14"
+    },
+    {
+      "t": 0.9375,
+      "forme": "RobeTamo_d15"
+    },
+    {
+      "t": 1.0,
+      "forme": "RobeTamo_d16"
+    }
+  ],
+  "appui": [
+    {
+      "t": 0.0,
+      "forme": "RobeTamo_d16"
+    },
+    {
+      "t": 0.125,
+      "forme": "RobeTamo_b01"
+    },
+    {
+      "t": 0.25,
+      "forme": "RobeTamo_b02"
+    },
+    {
+      "t": 0.375,
+      "forme": "RobeTamo_b03"
+    },
+    {
+      "t": 0.5,
+      "forme": "RobeTamo_b04"
+    },
+    {
+      "t": 0.625,
+      "forme": "RobeTamo_b05"
+    },
+    {
+      "t": 0.75,
+      "forme": "RobeTamo_b06"
+    },
+    {
+      "t": 0.875,
+      "forme": "RobeTamo_b07"
+    },
+    {
+      "t": 1.0,
+      "forme": "RobeTamo_b08"
+    }
+  ],
+  "releve": [
+    {
+      "t": 0.0,
+      "forme": "RobeTamo_b08"
+    },
+    {
+      "t": 0.125,
+      "forme": "RobeTamo_u01"
+    },
+    {
+      "t": 0.25,
+      "forme": "RobeTamo_u02"
+    },
+    {
+      "t": 0.375,
+      "forme": "RobeTamo_u03"
+    },
+    {
+      "t": 0.5,
+      "forme": "RobeTamo_u04"
+    },
+    {
+      "t": 0.625,
+      "forme": "RobeTamo_u05"
+    },
+    {
+      "t": 0.75,
+      "forme": "RobeTamo_u06"
+    },
+    {
+      "t": 0.875,
+      "forme": "RobeTamo_u07"
+    },
+    {
+      "t": 1.0,
+      "forme": ""
+    }
+  ]
+}

@@ -1,0 +1,1078 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_98298] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tamo_healing_contact.gd
+[0m* test_the_playable_hero_receives_both_healing_contacts
+* test_recovery_releases_the_hands_before_standing_and_returns_control
+* test_a_saved_care_restores_the_touch_without_recruiting_or_spending
+* test_reduced_motion_and_skip_finish_in_the_same_released_state
+* test_recruitment_hands_the_visible_body_to_exploration_even_in_reserve
+* test_witnesses_look_at_the_patient_instead_of_staring_past_the_care
+* test_reduced_care_keeps_the_witness_eyes_bound_after_the_take_settles
+* test_the_approach_stops_before_sika_lowers_her_knees_and_hands
+* test_recovery_keeps_the_two_head_silhouettes_separate_after_withdrawal
+* test_continuous_care_keeps_both_hands_reachable_through_the_hold
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_ch10_staging.gd
+[0m* test_the_collector_strikes_the_shepherd_on_screen
+* test_sika_heals_tamo_with_her_hands_on_him
+* test_the_oath_stone_lights_up_under_her_palm_and_the_eagle_comes
+* test_the_signal_fire_is_lit_and_the_next_ridge_answers
+* test_companions_are_kept_out_of_the_frame
+* test_flame_object_is_registered
+* test_review_fixes_hold
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_scene_performance.gd
+[0m* test_reloading_the_judgment_restores_massambas_wounded_body_without_replaying_victory
+* test_skip_and_full_playback_leave_the_same_reunion_tableau
+* test_reduced_motion_settles_without_a_camera_or_a_wait
+* test_defeated_massamba_keeps_his_posture_during_the_choice
+* test_assiatous_crouch_lowers_the_body_without_lifting_the_supporting_foot
+* test_the_rooftop_has_a_savannah_below_it_instead_of_an_empty_horizon
+* test_composed_shots_keep_the_performed_faces_inside_the_image
+* test_the_wounded_hands_stay_in_front_of_the_body_instead_of_behind_his_back
+* test_the_ceremony_keeps_its_cast_without_workers_crossing_the_portraits
+* test_resuming_after_the_victory_does_not_replay_the_guards_arrival
+* test_reunion_contacts_reach_the_child_without_stretching_the_arms
+* test_the_walk_clock_follows_the_movement_instead_of_sliding_at_constant_pace
+* test_the_wounded_portrait_tracks_the_actual_face_and_keeps_both_hands_in_frame
+* test_the_first_after_battle_frame_does_not_restore_a_healthy_body
+[1m14/14 passed.
+[0m[4m
+
+res://tests/integration/test_performance_actor_handoff.gd
+[0m* test_repeated_take_replaces_the_real_porters_pose_instead_of_stacking_it
+* test_a_saved_tableau_restored_twice_keeps_one_body_pose_and_no_new_reward
+* test_ahou_and_the_novices_are_free_to_talk_after_the_gathering
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_monts_vein_gesture.gd
+[0m* test_the_story_keeps_its_words_and_reveals_the_pulse_only_after_the_contact
+* test_the_palm_touches_the_real_floor_in_both_spaces_without_stretching_the_arm
+* test_reduced_motion_restores_the_same_contact_without_a_camera_or_wait
+* test_recovery_replaces_the_old_pose_in_the_same_frame_then_returns_control
+* test_the_circle_slab_meets_the_walkable_ground_instead_of_covering_the_feet
+* test_the_awakened_halo_keeps_its_opacity_and_stays_below_the_shoes
+* test_a_saved_contact_restores_the_actual_pose_without_replaying_the_take
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_companions_staging.gd
+[0m* test_the_group_is_present_before_the_first_line_at_both_stops
+* test_the_real_dialogue_does_not_film_tano_back_in_the_courtyard
+* test_a_saved_tableau_restores_the_actual_group_after_reloading_the_region
+* test_reduced_motion_settles_without_a_camera_and_legacy_positions_stay_local
+* test_the_existing_choices_and_battles_are_unchanged
+* test_the_old_save_after_returning_does_not_repeat_the_three_point_bonus
+* test_an_old_resume_without_a_tableau_still_has_the_novices_in_the_gorge
+* test_departure_companions_leave_the_descent_path_clear
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/test_story_checkpoint.gd
+[0m* test_inserted_staging_does_not_repeat_the_loyalty_gain_before_the_saved_line
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_checkpoint_after_payment_still_resumes_after_payment_when_steps_are_added
+* test_unmade_choice_is_still_a_choice_after_wording_and_order_change
+* test_rewritten_line_uses_its_successor_without_replaying_a_gain
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_main_checkpoint_after_showing_sika_does_not_repeat_four_points
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_qa_checkpoint_keeps_the_line_after_an_inserted_approach
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_french_checkpoint_resumes_the_same_line_in_english
+* test_unknown_legacy_scene_keeps_its_index_without_inventing_a_choice
+* test_identical_lines_keep_distinct_checkpoints_when_camera_metadata_changes
+[1m9/9 passed.
+[0m[4m
+
+res://tests/unit/test_story_runner.gd
+[0m* test_lines_play_in_order_and_finish_sets_done_flag
+* test_scene_not_once_leaves_no_done_flag
+* test_silent_steps_are_skipped_and_applied
+* test_choice_sets_flags_and_branches
+* test_advance_refuses_to_skip_a_choice
+ERROR: essai : un choix attend choose(), pas advance()
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://core/story/story_runner.gd:68)
+       [1] test_advance_refuses_to_skip_a_choice (res://tests/unit/test_story_runner.gd:61)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected push_error error containing 'attend choose'.  
+* test_conditional_jump_reads_flags
+* test_objective_is_kept_in_flags_for_the_save
+* test_jump_loop_is_stopped
+ERROR: essai : boucle de sauts sans fin
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _settle (res://core/story/story_runner.gd:142)
+       [1] start (res://core/story/story_runner.gd:47)
+       [2] test_jump_loop_is_stopped (res://tests/unit/test_story_runner.gd:82)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected push_error error containing 'boucle'.  
+* test_log_keeps_the_last_lines_and_choices
+* test_conditions
+* test_validation_finds_every_mistake
+* test_valid_scene_has_no_error
+* test_place_step_finishes_the_scene_and_stays_current
+* test_place_step_is_validated
+* test_conditions_joined_by_and
+[1m15/15 passed.
+[0m[4m
+
+res://tests/unit/test_dialogue_face_panel.gd
+[0m* test_a_face_aimed_at_eye_level_sits_under_the_panel_line_only_when_too_low
+* test_a_face_out_of_frame_or_far_away_is_not_a_face_shot
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_palace_performance.gd
+[0m* test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose
+* test_death_take_is_only_on_the_price_branch_before_the_last_words
+* test_saved_fall_restores_the_final_pose_without_a_second_film
+* test_skip_reduced_motion_and_full_take_agree_then_restore_control
+* test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_ch14_palais_staging.gd
+[0m* test_ebongue_and_ngono_have_a_body
+* test_every_new_take_is_playable
+* test_scene_lines_use_inserts_of_the_take_just_played
+* test_antechamber_plays_the_stabbing_in_order
+* test_trigger_bodies_start_where_the_first_take_puts_them
+* test_exile_king_sits_with_the_letter
+* test_third_round_keeps_weapons_in_fists_and_the_crown_on_the_head
+* test_the_fallen_queen_is_not_grounded_by_her_feet_and_wears_her_face
+* test_the_real_palace_entries_request_the_siege_light
+[1m9/9 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_first_heal.gd
+[0m* test_the_takes_frame_the_existing_lines_without_touching_fights_or_rewards
+* test_each_branch_plays_only_its_own_return_and_keeps_its_reward
+* test_ndeye_gathers_with_one_real_basket_and_the_old_gorge_is_untouched
+* test_the_last_dog_reaches_ndeye_who_stands_between_it_and_sika
+* test_the_glow_waits_for_the_story_and_stays_small_under_real_hands
+[33m    --- Awaiting 0.8 seconds  ---
+[0m* test_the_bite_marks_one_forearm_and_the_heal_closes_that_same_mark
+* test_sika_really_reaches_the_ferns_then_each_return_is_physical
+* test_saved_tableaux_resume_in_place_without_replaying_anything
+* test_reduced_motion_settles_every_take_and_the_end_frees_poses_and_props
+* test_the_palms_stay_on_the_wound_and_the_recovery_keeps_a_real_support
+[1m10/10 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_fall.gd
+[0m* test_ndeye_lies_on_the_ground_after_the_bite
+* test_her_knees_give_way_before_the_ground_and_she_rises_from_her_back
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_altar_aftermath.gd
+[0m* test_each_duel_is_followed_by_its_own_retreat_then_the_original_lines
+* test_owona_steps_back_bent_with_a_hand_on_his_flank_and_stays_so
+* test_his_men_gather_behind_him_and_each_line_keeps_an_authored_frame
+* test_aya_walks_in_from_the_gate_and_stops_at_a_speaking_distance
+* test_a_saved_aftermath_resumes_in_place_without_reward_or_duel
+* test_reduced_motion_settles_and_the_end_frees_everyone
+* test_his_other_hand_crosses_to_the_wound_on_the_side_the_camera_sees
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/test_room_layout.gd
+[0m* test_throne_room_is_valid
+* test_bot_path_avoids_columns
+* test_validate_reports_problems
+* test_hits_column
+* test_lighting_variant_replaces_keys
+* test_prologue_places_are_valid
+* test_the_siege_light_preserves_the_prologue_and_the_room_geometry
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_battle_outcome_shot.gd
+[0m* test_victory_frames_the_standing_winners_and_defeat_the_fallen_team
+* test_a_stopped_lesson_does_not_frame_a_fall_or_claim_the_hero_is_down
+* test_palace_conclusions_skip_celebration_but_keep_real_defeats
+* test_written_conclusion_finishes_without_interactive_results_and_keeps_rewards
+* test_the_last_dog_follows_the_first_pack_without_celebration_or_lost_rewards
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_performance_visualized.gd
+[0m* test_natural_take_goes_to_choice_and_keeps_history
+* test_manual_skip_keeps_the_unseen_description
+* test_reduced_motion_keeps_description_and_choice
+* test_2d_keeps_description_without_performance
+* test_missing_take_does_not_consume_description
+* test_real_choice_uses_the_cache_camera_without_a_stale_spoken_line
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_story_event_gate.gd
+[0m* test_late_panel_taps_do_not_skip_two_consecutive_external_events
+* test_visualized_narration_stays_in_history_and_does_not_skip_the_next_choice
+* test_visualized_resume_keeps_an_actual_spoken_line
+* test_a_played_action_keeps_spoken_words_and_the_complete_canonical_history
+* test_the_existing_vision_api_does_not_strip_a_spoken_address
+* test_two_spoken_lines_do_not_repeat_the_same_fully_seen_action
+* test_an_unseen_action_keeps_the_accessible_description
+* test_the_transient_seen_record_does_not_leak_into_a_replayed_scene_or_save
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_handoff.gd
+[0m* test_animated_fall_then_contact_restarts_a_neutral_base_without_crossfade
+* test_a_custom_combat_idle_cannot_replace_the_authored_neutral_base
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_ngono_reference.gd
+[0m* test_the_real_bodies_hold_the_hand_above_the_carpet_during_reading
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_the_real_bodies_hold_the_hand_above_the_carpet_during_reading (res://tests/integration/test_ngono_reference.gd:43)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+* test_lids_close_while_the_canonical_words_are_still_visible
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_lids_close_while_the_canonical_words_are_still_visible (res://tests/integration/test_ngono_reference.gd:58)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+[33m    --- Awaiting 0.65 seconds  ---
+[0m[33m    --- Awaiting 0.7 seconds  ---
+[0m* test_reduced_motion_and_reload_restore_the_final_lids_without_replaying
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_reduced_motion_and_reload_restore_the_final_lids_without_replaying (res://tests/integration/test_ngono_reference.gd:75)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] play (res://game/story/story_director.gd:179)
+         [5] test_reduced_motion_and_reload_restore_the_final_lids_without_replaying (res://tests/integration/test_ngono_reference.gd:81)
+         [6] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+* test_fast_end_cancels_the_tween_without_touching_a_reused_face
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_fast_end_cancels_the_tween_without_touching_a_reused_face (res://tests/integration/test_ngono_reference.gd:88)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+[33m    --- Awaiting 1.3 seconds  ---
+[0m* test_the_2d_story_keeps_the_same_words_without_a_3d_cue
+* test_both_fallen_bodies_remain_above_the_floor_after_the_stroke
+* test_a_checkpoint_from_another_scene_does_not_skip_the_eye_motion
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_a_checkpoint_from_another_scene_does_not_skip_the_eye_motion (res://tests/integration/test_ngono_reference.gd:127)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+* test_a_played_fall_reaches_the_last_clip_frame_before_the_next_line
+* test_akissi_and_essomba_stay_in_the_shot_during_the_complete_crossing
+* test_the_threat_keeps_the_blade_up_and_away_from_ebongues_face
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_performance_palm.gd
+[0m* test_wrist_and_index_define_a_rest_palm_without_a_thumb
+* test_the_fallback_rotates_with_the_hand_and_matches_the_thumb_reference
+* test_a_rig_without_an_index_does_not_fabricate_a_palm
+* test_essombas_coincident_knuckle_uses_the_measured_skin_surface
+* test_the_measured_surface_stays_with_the_modified_hand_during_reading
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_ngono_legacy.gd
+[0m* test_known_numeric_3d_checkpoints_keep_their_canonical_step
+* test_old_main_2d_checkpoints_keep_their_unambiguous_mapping
+* test_fall_end_uses_the_final_clip_flag_without_rewinding_other_deaths
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/test_stage_direction_display.gd
+[0m* test_only_a_balanced_leading_direction_is_removed
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_palace_aftermath.gd
+[0m* test_dead_bodies_restore_with_low_colliders_without_replaying_the_scene
+* test_refresh_and_another_scene_do_not_duplicate_or_release_the_bodies
+* test_save_and_reload_keep_party_and_restore_the_same_corpses
+* test_the_2d_actor_conditions_are_preserved
+* test_restoration_under_a_later_dialogue_does_not_replace_its_checkpoint
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_scene_return.gd
+[0m* test_a_marked_scene_turns_the_camera_toward_its_point
+* test_an_unmarked_scene_keeps_the_camera
+* test_the_camp_returns_toward_the_camp_lantern
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_story_cast_battle.gd
+[0m* test_tidiane_yields_to_his_training_body_while_sekou_keeps_watching
+* test_fatou_yields_to_her_ally_body_while_alma_remains_at_the_gate
+* test_source_training_profiles_yield_their_actual_story_bodies
+* test_adult_tidiane_yields_during_the_commandment_exercise
+* test_both_perspectives_of_the_twins_duel_have_one_body_per_opponent
+* test_yande_yields_to_the_scout_encounter
+* test_capital_commanders_yield_to_their_siege_profiles
+* test_yande_has_a_body_for_her_meeting_and_bakary_replies
+* test_fleuve_confession_and_assault_have_their_speaking_bodies
+* test_the_chapter12_messenger_is_present_only_for_his_report
+* test_aya_is_present_for_the_pardon_but_absent_from_the_chapter4_chamber
+[1m11/11 passed.
+[0m[4m
+
+res://tests/integration/test_twins_oath_reference.gd
+[0m* test_the_real_hands_hold_while_the_first_words_are_read
+* test_light_requires_actual_joined_palms_and_cleans_up_with_the_take
+* test_old_numeric_checkpoints_still_map_to_the_same_canonical_words
+* test_reduced_motion_and_reload_restore_the_hold_without_replaying_it
+* test_manual_skip_keeps_the_unseen_action_in_the_displayed_line
+* test_soft_fingers_close_without_moving_the_joined_palms_then_release
+* test_the_bond_goes_dark_when_the_exported_palms_are_five_centimetres_apart
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/test_chapter14_palais_story.gd
+[0m* test_every_scene_exists_validates_and_speakers_are_known
+* test_the_palace_opens_only_after_the_siege_and_once
+* test_each_stage_offers_one_scene_in_its_place
+* test_each_ending_has_its_epilogue_where_the_dawn_sends_the_twins
+* test_every_ending_closes_the_chapter_and_the_game
+* test_the_door_teaches_the_two_halves_before_the_duel
+* test_the_duel_plays_its_three_fights_and_one_last_phase_per_ending
+* test_only_the_dear_one_is_named_by_a_hole
+* test_variable_dear_one_is_not_assumed_to_be_a_man_in_either_language
+* test_only_the_brothers_who_joined_speak_at_the_coronation
+* test_sekou_speaks_only_if_he_came_back
+* test_chronicles_tell_the_palace_and_only_the_ending_played
+* test_new_faces_of_the_palace_appear_in_the_chronicles
+[1m13/13 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_insert_handoff.gd
+[0m* test_two_inserts_of_the_same_speaker_switch_to_the_second_object
+* test_two_lines_on_the_same_object_keep_the_same_camera
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_coronation_reference.gd
+[0m* test_the_first_reply_holds_the_real_hands_without_a_new_reward
+* test_sekou_really_touches_the_shoulder_during_his_words
+* test_the_final_hold_is_kept_for_the_last_words
+* test_the_coronation_light_preserves_the_base_climate_and_game_rules
+* test_current_and_old_replies_reload_with_one_crown_and_the_held_hands
+* test_reduced_motion_and_manual_skip_keep_the_final_hold_without_rewards
+* test_sekous_approach_starts_with_his_head_and_supports_inside_the_frame
+* test_the_balcony_is_present_from_the_fete_and_transfers_without_duplication
+* test_all_twins_holds_face_the_palms_with_fingers_in_the_same_direction
+[1m9/9 passed.
+[0m[4m
+
+res://tests/unit/test_performance_resume_phase.gd
+[0m* test_an_old_reply_uses_the_new_gesture_only_inside_its_phase
+* test_a_current_tableau_and_an_unrelated_scene_are_not_replaced
+* test_sekous_old_reply_restores_his_contact_without_replaying_the_walk
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_kouassi_siege_identity.gd
+[0m* test_the_real_region_still_has_the_siege_fight_after_chapter11
+* test_the_2d_gate_has_the_same_distinct_siege_fight
+* test_an_old_2d_siege_victory_is_not_rewarded_twice
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/test_encounter_legacy_victory.gd
+[0m* test_chapter11_alone_is_never_a_siege_victory
+* test_an_actual_legacy_siege_victory_keeps_its_rewards_and_does_not_repeat
+* test_seen_and_solo_victories_do_not_skip_bakarys_branch
+* test_unrelated_entries_and_new_outcomes_stay_unchanged
+* test_old_checkpoints_before_and_after_the_boss_keep_their_position
+* test_killing_the_boss_in_a_lost_or_fled_fight_is_not_a_legacy_victory
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_bestiary.gd
+[0m* test_a_battle_counts_each_profile_once_seen_and_each_body_beaten
+* test_revealed_weaknesses_stay_and_feed_the_next_battle
+* test_log_survives_a_save_round_trip_and_ignores_garbage
+* test_fauna_is_noted_once
+* test_tiers_unlock_step_by_step
+* test_weaknesses_show_only_once_revealed
+* test_grouped_entry_shows_the_strongest_profile_met
+* test_fauna_is_known_once_sighted_and_never_shows_fight_data
+* test_counts_and_rows
+* test_backfill_reads_won_and_lost_groups
+* test_save_v7_to_v8_backfills_and_keeps_an_existing_bestiary
+* test_every_placed_enemy_has_an_entry_or_is_excluded
+* test_entries_are_well_formed
+* test_fauna_entries_name_real_species_with_a_body
+[1m14/14 passed.
+[0m[4m
+
+res://tests/integration/test_encounter_field.gd
+[0m* test_guards_stand_only_when_the_place_allows_it
+[33m    2 Orphans[0m
+[33m        * [Personnages:<Node3D#30610231927978>(story_cast.gd)]
+        * [Personnages:<Node3D#30591558898383>(story_cast.gd)][0m
+* test_a_won_guard_never_comes_back
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#30641806649512>(story_cast.gd)][0m
+* test_fight_happens_on_site_then_exploration_resumes
+* test_fleeing_leaves_the_guards_with_a_respite
+* test_defeat_goes_back_to_the_last_save
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#30911970162159>(story_cast.gd)][0m
+* test_story_mode_defeat_resumes_on_site_without_reloading
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#30960741526131>(story_cast.gd)][0m
+* test_story_mode_defeat_relaunches_a_story_fight
+* test_walking_into_sight_starts_the_fight
+* test_bot_retries_a_lost_fight_with_another_draw
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#31149317436180>(story_cast.gd)][0m
+* test_narrative_bot_parries_real_fights_but_not_training
+[33m    2 Orphans[0m
+[33m        * [Personnages:<Node3D#31214362704157>(story_cast.gd)]
+        * [Personnages:<Node3D#31284491467983>(story_cast.gd)][0m
+* test_walking_texts_leave_the_screen_when_a_fight_starts
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#31324303797357>(story_cast.gd)][0m
+* test_fog_is_lighter_during_a_fight_and_comes_back
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#31373746249331>(story_cast.gd)][0m
+[33m1 orphans[0m
+[1m12/12 passed.
+[0m[4m
+
+res://tests/unit/test_chapter11_bestiary.gd
+[0m* test_every_encounter_exists_and_names_known_fighters
+* test_levels_climb_from_thirty_eight_to_forty_one
+* test_each_bank_fights_with_its_own_hero
+* test_nobody_wins_the_twins_fight
+* test_kouassi_withdraws_wounded
+* test_first_fight_side_by_side_can_use_the_storm_lance
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_chapter14_story.gd
+[0m* test_every_scene_exists_and_speakers_are_known
+* test_the_ending_is_written_before_the_breach
+* test_the_dear_one_falls_only_in_the_high_price
+* test_the_junction_hands_over_to_the_palace
+* test_names_are_filled_and_never_left_raw
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/deux_d/test_siege_2d.gd
+[0m* test_the_battle_screen_opens_on_the_plain_and_the_story_waits
+    [DEPRECATED]:  wait_frames has been replaced with wait_physics_frames which is counted in _physics_process.  wait_process_frames has also been added which is counted in _process.
+    [DEPRECATED]:  wait_frames has been replaced with wait_physics_frames which is counted in _physics_process.  wait_process_frames has also been added which is counted in _process.
+    [DEPRECATED]:  wait_frames has been replaced with wait_physics_frames which is counted in _physics_process.  wait_process_frames has also been added which is counted in _process.
+[33m    --- Awaiting 30 physics frames  ---
+[0m* test_battle_screen_hides_place_title_and_shows_goal_and_time
+    [DEPRECATED]:  wait_frames has been replaced with wait_physics_frames which is counted in _physics_process.  wait_process_frames has also been added which is counted in _process.
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/test_save_envelope.gd
+[0m* test_fnv1a_known_vectors
+* test_round_trip_keeps_payload
+* test_round_trip_is_stable_after_rewrite
+* test_tampered_payload_is_rejected
+* test_bad_files_are_rejected_with_reason
+* test_a_real_near_zero_world_coordinate_survives_write_and_read
+* test_sealing_the_root_does_not_change_a_nested_checksum_or_text
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/test_save_system.gd
+[0m* test_no_save_is_a_new_game
+* test_write_then_read
+* test_write_is_atomic_and_keeps_backup
+* test_failed_write_leaves_previous_game
+* test_truncated_write_is_detected
+* test_power_cut_between_renames_restores_backup
+* test_corrupt_main_is_kept_aside_and_backup_used
+* test_corrupt_without_backup_is_an_error
+* test_newer_version_is_refused_and_never_overwritten
+* test_storage_full_touches_nothing
+* test_migrations_run_in_order
+* test_missing_migration_step_refuses_without_touching
+* test_settings_mode_keeps_no_backup
+* test_erase_removes_game_and_backup
+* test_real_disk_round_trip
+* test_an_invalid_serialized_envelope_is_not_promoted_to_a_save
+[1m16/16 passed.
+[0m[4m
+
+res://tests/unit/test_save_migration_chain.gd
+[0m* test_each_fixture_declares_the_version_of_its_name
+* test_each_fixture_rewrites_and_rereads_identically
+* test_migration_never_changes_its_input
+* test_step_by_step_equals_the_whole_chain
+* test_unknown_extra_keys_do_not_break_an_old_game
+* test_a_wrongly_typed_old_game_still_opens
+* test_a_tampered_fixture_is_set_aside_and_the_backup_is_used
+* test_a_tampered_fixture_without_backup_is_a_clear_error
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/test_save_fixtures.gd
+[0m* test_every_version_has_a_fixture
+* test_every_older_version_has_a_migration_step
+* test_every_fixture_loads_with_this_build
+* test_v1_gets_the_starting_party
+* test_v2_keeps_party_bag_and_cauris
+* test_migration_step_does_not_touch_an_existing_party
+* test_v2_gets_the_place_moment
+* test_v3_keeps_the_moment_and_the_climate_flags
+* test_v2_to_v3_does_not_touch_an_existing_moment
+* test_v3_gets_the_experience_of_each_profile_level
+* test_v4_keeps_the_experience
+* test_v3_to_v4_does_not_touch_an_existing_experience
+* test_v4_gets_an_empty_harvest_and_no_forged_weapon
+* test_v5_keeps_the_harvest_and_the_forge_ranks
+* test_v4_to_v5_does_not_touch_an_existing_harvest
+* test_v6_keeps_one_party_per_hero
+* test_v7_keeps_mastery_crans
+* test_v7_gets_an_empty_bestiary_from_its_flags
+* test_v8_keeps_the_bestiary
+[1m19/19 passed.
+[0m[4m
+
+res://tests/unit/test_save_check.gd
+[0m* test_identical_state_has_no_difference
+* test_disk_round_trip_is_identical
+* test_a_lost_flag_is_named
+* test_several_differences_are_listed_sorted
+* test_position_tolerates_float_noise_but_not_a_move
+* test_a_missing_key_is_a_difference
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_saves_service.gd
+[0m* test_new_slot_is_a_new_game
+* test_background_saves_with_capture
+* test_no_background_save_before_a_world_exists
+* test_newer_game_is_never_overwritten
+WARNING: Sauvegarde t : sauvegarde v9 plus récente que ce jeu (v8)
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] open (res://game/autoload/saves.gd:54)
+         [1] test_newer_game_is_never_overwritten (res://tests/integration/test_saves_service.gd:40)
+         [2] _run_test (res://addons/gut/gut.gd:622)
+         [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+* test_reopen_restores_state
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_qa_saved_boot.gd
+[0m* test_boot_reopens_actual_qa_save_instead_of_resetting_to_bot_start
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_siege_fall_reference.gd
+[0m* test_etondes_skull_and_forearms_stay_above_the_ground
+* test_the_junctions_fallen_bodies_are_supported_without_new_rewards
+* test_etondes_camera_keeps_her_standing_head_before_the_fall
+* test_the_twins_hold_the_fallen_bodys_real_hands
+* test_the_hands_are_lowered_before_the_twins_rise_without_teleporting
+* test_skip_and_reduced_motion_leave_the_same_recovery_without_gains
+* test_a_saved_held_hand_restores_without_replaying_the_fall_or_rewards
+* test_an_active_tidiane_uses_one_adult_story_body_during_the_fall
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/test_performance_variants.gd
+[0m* test_only_the_death_branch_uses_the_authored_recovery_variant
+* test_the_injured_and_absent_branches_keep_their_existing_standing_take
+* test_the_held_hands_do_not_replace_the_injured_branchs_pose
+* test_tidiane_keeps_his_party_identity_and_uses_his_adult_story_body
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_siege_aftermath.gd
+[0m* test_all_thirteen_losses_and_etonde_keep_their_fallen_bodies
+* test_save_reload_and_refresh_keep_one_body_without_changing_the_party
+* test_wounded_branches_and_2d_do_not_get_these_corpses
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/test_siege_lighting.gd
+[0m* test_the_siege_evening_has_readable_skin_without_changing_weather_or_rules
+* test_other_chapters_and_the_coronation_keep_their_own_light
+* test_the_same_save_reloads_the_same_siege_light
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/test_place_climate.gd
+[0m* test_place_without_climate_keeps_its_lighting
+* test_block_gives_the_conditions
+* test_override_changes_region_and_moment
+* test_bad_override_is_reported_and_ignored
+* test_unknown_region_in_place_data_gives_no_climate
+* test_parse_override
+* test_climate_option_alone_starts_on_the_bench
+* test_saved_moment_fills_the_override
+* test_saved_moment_changes_the_place_conditions
+* test_calibration_retouches_the_region_light
+* test_calibration_is_dropped_when_the_region_is_overridden
+* test_school_mist_calibration_keeps_the_weather_and_cold_rules
+[1m12/12 passed.
+[0m[4m
+
+res://tests/unit/test_climate_resolver.gd
+[0m* test_clock_waits_to_the_next_moment_and_loops
+* test_mist_lakes_mist_morning_and_evening_only
+* test_mountains_cold_all_day_as_a_child_only_at_night_grown_up
+* test_kossa_marsh_until_the_dyke_is_repaired
+* test_no_state_indoors
+* test_savanna_harmattan_in_the_afternoon_and_ford_storm_at_dusk
+* test_forest_gloom_under_the_canopy_never_in_the_open_glades
+* test_resolution_is_deterministic_and_carries_light_and_season
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/test_climate_data.gd
+[0m* test_ten_regions_and_eleven_states
+* test_every_region_has_its_four_moments
+* test_states_and_zones_cited_exist
+* test_every_state_reads_in_both_languages
+* test_a_room_with_its_own_ambient_is_indoors
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_sky_profile.gd
+[0m* test_every_weather_of_every_region_has_a_rendering
+* test_every_graphics_tier_has_its_weather_settings
+* test_rain_thins_out_with_the_tier_but_never_disappears
+* test_mist_keeps_its_fog_on_the_low_tier
+* test_mist_thickens_the_fog_and_dims_the_sun
+* test_sun_follows_the_moment
+* test_darkest_night_stays_readable
+* test_indoor_has_no_weather
+* test_unknown_tier_falls_back_to_medium
+* test_same_conditions_same_sky
+* test_lightning_is_a_fixed_rhythm
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/test_color_grading.gd
+[0m* test_every_region_has_a_grade
+* test_grades_stay_discreet
+* test_night_desaturates_and_evening_warms
+* test_unknown_place_is_neutral
+* test_sky_applies_the_grade
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_battle_equipment.gd
+[0m* test_every_weapon_is_a_bounded_mesh_and_follows_the_real_hand
+* test_yande_scout_holds_both_daggers_before_her_first_attack
+* test_the_sabre_blade_has_an_edge_and_no_facets
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_weapon_grip.gd
+[0m* test_phalanges_have_real_lengths
+* test_fingers_close_on_the_handle_in_every_clip
+* test_grip_follows_the_weapon_and_spares_other_bodies
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_face_hd.gd
+[0m* test_every_hero_has_a_face_with_its_own_mask
+* test_face_mask_holds_skin
+* test_repainted_face_center_is_skin_not_hair
+* test_without_face_mask_the_face_is_cloth
+* test_face_budget_is_counted_apart
+* test_bust_wears_its_own_mask
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:96)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_narration.gd
+[0m* test_a_fully_seen_care_goes_to_recovery_then_the_original_words
+* test_manually_passing_the_care_keeps_its_description
+* test_reduced_motion_keeps_the_complete_care_description
+* test_the_non_3d_host_keeps_the_same_canonical_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_narration.gd
+[0m* test_natural_eye_closing_goes_to_quiet_withdrawal_and_keeps_history
+* test_skip_keeps_the_unseen_gesture_description
+* test_reduced_motion_keeps_the_description
+* test_non_3d_keeps_the_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_witnesses.gd
+[0m* test_visible_companions_watch_the_actual_king_and_keep_their_own_bodies
+* test_reduced_motion_and_reload_keep_the_attention_without_an_extra_body
+* test_a_lone_hero_does_not_invent_companions
+* test_attention_begins_at_the_last_breath_and_akissi_does_not_snap_at_the_next_gesture
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_staged_hero_locomotion.gd
+[0m* test_a_staged_care_cancels_the_old_braking_clip_and_speed_in_every_mode
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_staged_light_ownership.gd
+[0m* test_skin_sync_does_not_add_a_second_fill_to_the_real_performance_camera
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_reference_composition.gd
+[0m* test_care_recovery_and_first_words_keep_the_same_axis_and_readable_faces
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_narration.gd
+[0m* test_the_shown_first_heal_goes_to_the_hands_reaction_and_keeps_history
+* test_skip_keeps_the_unseen_gesture_description
+* test_reduced_motion_keeps_the_description
+* test_non_3d_keeps_the_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_composition.gd
+[0m* test_the_contact_shots_keep_sikas_face_and_both_real_palms_in_frame
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_hand_support.gd
+[0m* test_ndeyes_supporting_palm_and_fingers_rest_above_the_real_ground
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_kame_model.gd
+[0m* test_model_has_the_three_animations
+* test_kame_is_a_twelve_year_old
+* test_strides_in_data_match_the_model
+* test_feet_do_not_slide_when_walking
+* test_feet_do_not_slide_when_running
+* test_feet_do_not_slide_at_half_walk
+* test_lean_follows_turns_and_stays_bounded
+* test_body_leans_forward_to_start_and_back_to_stop
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/test_locomotion.gd
+[0m* test_weights_sum_to_one_and_follow_speed
+* test_natural_speeds_come_from_strides
+* test_phase_advances_with_distance_travelled
+* test_phase_rests_when_idle
+* test_walk_and_run_share_the_same_pose_at_a_phase
+* test_smooth_curve
+* test_motor_speeds_match_the_animations
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_skin_contact.gd
+[0m* test_distance_to_a_triangle_handles_its_face_edges_and_degenerate_case
+* test_the_real_palms_touch_the_clothing_without_burying_fingers_in_it
+TAMO_SKIN false Left {"minimum":0.000114094687284185,"palm_contacts":9,"palm_minimum":0.000767438408864692,"signed_minimum":-0.00200883555226028,"triangles":2440,"worst_group":"mixamorig_LeftHandPinky3","worst_point":"(113.304, 7.484581, 51.10324)","worst_surface":"(113.3046, 7.481326, 51.10028)"}
+TAMO_SKIN false Right {"minimum":0.000652239506721237,"palm_contacts":4,"palm_minimum":0.00345957658550343,"signed_minimum":-0.0018586345249787,"triangles":2446,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(113.2339, 7.480841, 51.18188)","worst_surface":"(113.232, 7.480466, 51.18188)"}
+TAMO_SKIN true Left {"minimum":0.000215720729844373,"palm_contacts":9,"palm_minimum":0.000215720729844373,"signed_minimum":-0.00232925126329064,"triangles":2431,"worst_group":"mixamorig_LeftHandPinky3","worst_point":"(113.3033, 7.485147, 51.10273)","worst_surface":"(113.3036, 7.482224, 51.09949)"}
+TAMO_SKIN true Right {"minimum":0.000911122394372647,"palm_contacts":3,"palm_minimum":0.00354941899170001,"signed_minimum":-0.00191947829443961,"triangles":2436,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(113.2338, 7.480933, 51.1825)","worst_surface":"(113.2318, 7.480542, 51.1825)"}
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_posed_eye_gaze.gd
+[0m* test_hd_eyes_keep_the_partner_when_the_head_turns_in_a_dialogue
+[33m    --- Awaiting 90 physics frames  ---
+[0mPOSED_EYE alma_adulte 44 0.00373890507035
+* test_projected_eyes_use_the_same_performed_head_as_the_face_painting
+[33m    --- Awaiting 90 physics frames  ---
+[0mPOSED_EYE alma 44 0.00858638528734
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_face_life.gd
+[0m* test_every_hd_face_has_sane_marks
+* test_projected_marks_stay_on_the_face
+* test_moods_match_the_staging
+* test_eyes_blink_and_open_again
+* test_the_mouth_moves_only_while_words_are_written
+* test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it
+* test_bodies_without_an_hd_face_keep_their_look
+* test_eyes_turn_toward_the_person_and_ignore_what_is_behind
+* test_a_one_piece_body_finds_its_face_from_its_head_bone
+* test_headgear_rests_on_the_skull_above_the_eyes
+* test_a_body_taken_off_the_scene_asks_nothing_of_the_world
+[34m[ExpectedError][0m
+* test_a_tableau_can_hold_the_lids_closed_without_a_blink_reopening_them
+[1m12/12 passed.
+[0m[4m
+
+res://tests/integration/test_battle_gaze.gd
+[0m* test_human_fighters_get_a_combat_gaze_distinct_from_dialogue
+* test_watching_the_enemy_in_front_needs_almost_no_turn
+* test_bystanders_turn_their_head_towards_the_actor
+* test_a_fallen_fighter_lets_go_of_his_gaze
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_battle_gaze_rules.gd
+[0m* test_everyone_follows_the_actor_who_keeps_his_clip
+* test_actor_may_look_at_his_first_standing_target
+* test_idle_watches_the_nearest_standing_threat
+* test_fallen_actor_falls_back_to_idle_and_lone_side_looks_nowhere
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_care_attention.gd
+[0m* test_sika_watches_the_wound_during_care_then_the_partner_when_standing
+TAMO_HEAD_CLEARANCE false 21914 181 1187 0.03289771825075
+TAMO_ATTENTION false 25.4066439764791 (113.232, 7.572212, 51.07708)
+[33m    --- Awaiting 40 physics frames  ---
+[0mTAMO_HEAD_CLEARANCE true 21914 182 1197 0.03654026612639
+TAMO_ATTENTION true 25.3843792673322 (113.2319, 7.572298, 51.0775)
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_reduced_heal_anchor.gd
+[0m* test_reduced_skipped_and_restored_heals_follow_the_performed_wound
+HEAL_ANCHOR reduit 0.0
+HEAL_ANCHOR passe 0.0
+HEAL_ANCHOR repris 0.0
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_akissi_last_gesture.gd
+[0m* test_the_gesture_is_between_kames_last_words_and_the_silent_death_line
+* test_contact_and_closed_eyes_restore_over_the_existing_tableau
+AKISSI_EYE_SKIN 0.02632748149335 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01466868631542 (-2.007452, 0.138702, -0.849377)
+AKISSI_FACE_SURFACE {"minimum":0.00199352927535235,"palm_contacts":1,"palm_minimum":0.0053761481147609,"signed_minimum":-0.00199352949857712,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023274, 0.172469, -0.866703)"} hand points 227
+* test_played_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.02592945285141 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01928717084229 (-2.007452, 0.138702, -0.849377)
+AKISSI_FACE_SURFACE {"minimum":0.00199293335852602,"palm_contacts":1,"palm_minimum":0.00538259799526242,"signed_minimum":-0.00199293345212936,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023274, 0.172469, -0.866703)"} hand points 227
+* test_skipped_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.02632757276297 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01471350342035 (-2.007452, 0.138702, -0.849377)
+AKISSI_FACE_SURFACE {"minimum":0.00199300101272049,"palm_contacts":1,"palm_minimum":0.0053760680957238,"signed_minimum":-0.00199300097301602,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172338, -0.867818)","worst_surface":"(-2.023275, 0.172469, -0.866703)"} hand points 227
+* test_reduced_motion_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.02632743306458 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.01470192801207 (-2.007452, 0.138702, -0.849377)
+AKISSI_FACE_SURFACE {"minimum":0.00199323133920936,"palm_contacts":1,"palm_minimum":0.00537628446580967,"signed_minimum":-0.00199323147535324,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex1","worst_point":"(-2.024921, 0.172339, -0.867818)","worst_surface":"(-2.023274, 0.17247, -0.866703)"} hand points 227
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_face_lid_holds.gd
+[0m* test_releasing_the_older_take_keeps_the_newer_eyes_closed
+* test_releasing_the_newer_take_returns_to_the_live_older_value
+* test_duplicate_claim_and_unknown_release_do_not_change_a_reused_face
+* test_a_destroyed_owner_cannot_leave_eyes_locked
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_opening_composition.gd
+[0m* test_the_opening_keeps_akissis_performed_head_and_the_kings_face_inside_cinema_bars
+ESSOMBA_OPENING (1920, 1080) 0.05 (1148.222, 158.7147)
+ESSOMBA_OPENING (1920, 1080) 0.6 (1132.819, 176.1016)
+ESSOMBA_OPENING (1920, 1080) 1.4 (1146.766, 174.9937)
+ESSOMBA_OPENING (1920, 1080) 3.2 (1148.425, 175.2766)
+ESSOMBA_OPENING (2340, 1080) 0.05 (1358.222, 158.7147)
+ESSOMBA_OPENING (2340, 1080) 0.6 (1343.136, 176.1698)
+ESSOMBA_OPENING (2340, 1080) 1.4 (1356.542, 175.0057)
+ESSOMBA_OPENING (2340, 1080) 3.2 (1358.361, 175.2621)
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_pose_thumb_open.gd
+[0m* test_the_real_thumb_opens_away_from_the_palm_without_moving_the_wrist
+* test_a_rig_without_a_thumb_does_not_invent_one
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_reference_emotional_beats.gd
+[0m* test_relief_follows_the_care_and_stays_restrained
+* test_the_last_breath_stops_before_the_closed_eyes_are_held
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_silent_recovery.gd
+[0m* test_recovery_keeps_the_same_dead_king_and_releases_the_hand_in_all_resume_modes
+ESSOMBA_RECOVERY_TORSO skip 0.30751776695251 -> 0.1389451622963
+ESSOMBA_RECOVERY_TORSO reduced 0.30129331350327 -> 0.13894428312778
+ESSOMBA_RECOVERY_TORSO restore 0.30132114887238 -> 0.13893975317478
+* test_the_final_shared_frame_keeps_both_witnesses_heads_and_the_kings_face_visible
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_foot_support.gd
+[0m* test_played_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT played 0 {"error":"","frame":16539,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT played 1 {"error":"","frame":16539,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_skipped_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT skip 0 {"error":"","frame":16559,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT skip 1 {"error":"","frame":16559,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_reduced_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT reduced 0 {"error":"","frame":16580,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT reduced 1 {"error":"","frame":16580,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_restored_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT restore 0 {"error":"","frame":16600,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT restore 1 {"error":"","frame":16600,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_the_whole_descent_and_recovery_keep_shoes_out_of_the_ground
+* test_sika_keeps_her_hands_clear_of_the_real_head_before_reaching_the_wound
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m* test_played_robe_keeps_its_surface_above_the_ground
+* test_skipped_robe_keeps_its_surface_above_the_ground
+* test_reduced_robe_keeps_its_surface_above_the_ground
+* test_restored_robe_keeps_its_surface_above_the_ground
+* test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              4
+Deprecated            4
+
+Scripts              84
+Tests               495
+Passing Tests       495
+Asserts           12657
+Time              293.373s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,285 @@
+{
+  "selection_sha256": "3113d2cb88ea85d654fdb7793b9358444353476eed0b287bf19d6c126408639c",
+  "sample_sha256": {
+    "d01": "a54e65078d0d9a6bd30daf8eb1c83b16d3079c63702ea253948fb1f80ba1825f",
+    "d02": "3bec8deb31eab9e7ad6f096aacafb5503a5d2b36c651492495b5e931f0a92e05",
+    "d03": "03f58c8c9ca825cd89aa9d7547cefbde77e85865050633798f76fd75f2bc9e0d",
+    "d04": "93bd9b4212e54ee889258d964455d3cb7fff559fb5164e5efeecf8f7cfcd0872",
+    "d05": "01b1d18e9124c3156f60ad90213a74aeed973ec6c3103d0d9b6a8d0c4a0df478",
+    "d06": "9c933758aa82be67a27ce8e7a225b5587b8cdff9659476deb431fbff040926a4",
+    "d07": "3e04a81a6defcbb751702f0de093a41bda6867d43847db7368a78a5792fee204",
+    "d08": "88ea005d3e0636eeff72c31b46da17b38aaf72cc6ea5a45707b9b6b94a6ce680",
+    "d09": "aa4db03d6650a6fd6983b2f64c0bc00645b92ac7d0a08b562a226b1bf1d66211",
+    "d10": "b7c43304b9d5fb8843d7f1f9c29d2e469f9a29bf93e7e9d9ca492b9747c650b9",
+    "d11": "d9849e20eedc0c1fcc29563d24f40c9b01b2b1795179c06b02ded90cf40e754c",
+    "d12": "45a1c08e29116d2d675926494cd461183104ffc2c5c4526fdda88a517dd18ff4",
+    "d13": "f76f79641bbf8403eb78ec3a76a60f9d4f55b7760a3bc38a5b72b284b89a0bb1",
+    "d14": "9294c8e578f57e7291369b56ec129f00b168d05c4492f862c4e28f91ba45a854",
+    "d15": "71266dfc5733539f9a6a17571b7c1c0e2b36d832ad53713280b802b8868a7d49",
+    "d16": "d58980dd2b430d3f29b37b4373331cccaedf2f734e16dee8892d0aa80e9b33cf",
+    "b01": "7351970601419ead3a73cbb1a201386b185912dccf23279c51b4e4997ab1918a",
+    "b02": "3c545df5c64e6b54d69cc1c0525bc02821fffd1f4b992d1d122a71aac39d4805",
+    "b03": "91a4968508a8c8eaf3e72c420a7cc87cbbed224647d436ee5f8d7c66ae438ff7",
+    "b04": "24a1029b7ef6472ea73caea57408e9354b9a0e78da5803800ae0ecdd21ba7380",
+    "b05": "5a94fa3573d861a0eab552514882ef1db2cde980716e8d701970420b71644a14",
+    "b06": "1103ce68234bda181d782c24357d0de1e84052546333c763b58050d881c01677",
+    "b07": "ec20f04d9c53007a488d07917e34b1ea3443e1d43e285bc4a794aed720b08b4c",
+    "b08": "d881c744fafa20ce4fdbb83b4f931b4f8c3d5b0646bed3345369f22a1d59c24d",
+    "u01": "73b562bdd069dbe846bd32ced9fa89abe04ed16fcd38e68c47ecae47856419c5",
+    "u02": "5136559f31cac88a084560198d0d71522fc20bba4b15313e9262e5aad37d70ed",
+    "u03": "d027f2d47579e22b644177e8b6ea835b30885b80647e41fc9e06ca9c3cd6ed6c",
+    "u04": "1fb66959ed192328b49fb9ab606c3d1b340d7595034fddd0664e8d090c929fa8",
+    "u05": "092154f5ea773dd87d342226787d99936e7f2b581b774ac580a131436e2f09d0",
+    "u06": "ac3065cb087005a64f15de6467cc3d24b97d7ea995e9572749842144b12fd7b4",
+    "u07": "aaf1f05bbebaa1a75a6312be88442983b21ac74e2d5352f68562bd50de681441"
+  },
+  "source_sha256": "fe6b3fc39e1b4a7d1ee348244e09dc542002ed037a45d6742bc4d32418d988e7",
+  "capture_base_commit": "38d7c5ec3bc24c2fd56b52bc87d40ed88d4ded0e",
+  "candidate_interpretation_sha256": "49b6fcd6122be7d55f5616e5bce3ac6ce6965af13268c7cc1fcd54d1f46f37d5",
+  "method": "projection douce du seul tissu sur le vrai sol ; aucune simulation",
+  "margin_m": 0.004,
+  "smoothing_m": 0.008,
+  "samples": {
+    "d01": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.21412897109984996,
+      "cloth_after_min": 0.21412897109984996,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d02": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1996579170227104,
+      "cloth_after_min": 0.1996579170227104,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d03": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1834626197814897,
+      "cloth_after_min": 0.1834626197814897,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d04": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1657423973083496,
+      "cloth_after_min": 0.1657423973083496,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d05": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1467952728271502,
+      "cloth_after_min": 0.1467952728271502,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d06": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1269149780273402,
+      "cloth_after_min": 0.1269149780273402,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d07": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1053438186645499,
+      "cloth_after_min": 0.1053438186645499,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d08": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.08302211761474965,
+      "cloth_after_min": 0.08302211761474965,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d09": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.06034231185912997,
+      "cloth_after_min": 0.06034231185912997,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d10": {
+      "modified_vertices": 19,
+      "cloth_before_min": 0.03754901885985973,
+      "cloth_after_min": 0.03766884846356788,
+      "max_lift": 0.00011982960370801599,
+      "protected_drift": 0.0
+    },
+    "d11": {
+      "modified_vertices": 48,
+      "cloth_before_min": 0.014888763427729934,
+      "cloth_after_min": 0.01671463857058697,
+      "max_lift": 0.0018258751428566998,
+      "protected_drift": 0.0
+    },
+    "d12": {
+      "modified_vertices": 92,
+      "cloth_before_min": -0.007403373718259942,
+      "cloth_after_min": 0.005723516790606453,
+      "max_lift": 0.013126890508866014,
+      "protected_drift": 0.0
+    },
+    "d13": {
+      "modified_vertices": 133,
+      "cloth_before_min": -0.029098510742190165,
+      "cloth_after_min": 0.004126716554700316,
+      "max_lift": 0.03322522729689047,
+      "protected_drift": 0.0
+    },
+    "d14": {
+      "modified_vertices": 170,
+      "cloth_before_min": -0.04997682571411044,
+      "cloth_after_min": 0.004009388699219407,
+      "max_lift": 0.05398621441332956,
+      "protected_drift": 0.0
+    },
+    "d15": {
+      "modified_vertices": 223,
+      "cloth_before_min": -0.07295465469359996,
+      "cloth_after_min": 0.004000531438269839,
+      "max_lift": 0.07695518613186987,
+      "protected_drift": 0.0
+    },
+    "d16": {
+      "modified_vertices": 418,
+      "cloth_before_min": -0.09505701065063032,
+      "cloth_after_min": 0.004000033542848058,
+      "max_lift": 0.09905704419347851,
+      "protected_drift": 0.0
+    },
+    "b01": {
+      "modified_vertices": 233,
+      "cloth_before_min": -0.07700395584106001,
+      "cloth_after_min": 0.004000320357511633,
+      "max_lift": 0.08100427619857199,
+      "protected_drift": 0.0
+    },
+    "b02": {
+      "modified_vertices": 180,
+      "cloth_before_min": -0.05132198333739968,
+      "cloth_after_min": 0.00400793634499319,
+      "max_lift": 0.05532991968239253,
+      "protected_drift": 0.0
+    },
+    "b03": {
+      "modified_vertices": 137,
+      "cloth_before_min": -0.026328563690189988,
+      "cloth_after_min": 0.004178563694607007,
+      "max_lift": 0.030507127384797012,
+      "protected_drift": 0.0
+    },
+    "b04": {
+      "modified_vertices": 105,
+      "cloth_before_min": -0.005406379699709696,
+      "cloth_after_min": 0.006151496659919431,
+      "max_lift": 0.011557876359629555,
+      "protected_drift": 0.0
+    },
+    "b05": {
+      "modified_vertices": 81,
+      "cloth_before_min": 0.012008190155030185,
+      "cloth_after_min": 0.014512081807390054,
+      "max_lift": 0.002503891652359534,
+      "protected_drift": 0.0
+    },
+    "b06": {
+      "modified_vertices": 47,
+      "cloth_before_min": 0.02541160583496005,
+      "cloth_after_min": 0.02594394993919824,
+      "max_lift": 0.0005323441042384622,
+      "protected_drift": 0.0
+    },
+    "b07": {
+      "modified_vertices": 33,
+      "cloth_before_min": 0.03394842147826971,
+      "cloth_after_min": 0.034135574072383434,
+      "max_lift": 0.00018715259411412888,
+      "protected_drift": 0.0
+    },
+    "b08": {
+      "modified_vertices": 28,
+      "cloth_before_min": 0.03687477111815962,
+      "cloth_after_min": 0.037005052526778215,
+      "max_lift": 0.0001302814086183851,
+      "protected_drift": 0.0
+    },
+    "u01": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.059573650360110086,
+      "cloth_after_min": 0.059573650360110086,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "u02": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.0723204612731898,
+      "cloth_after_min": 0.0723204612731898,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "u03": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.0847878456115696,
+      "cloth_after_min": 0.0847878456115696,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "u04": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.10321140289306996,
+      "cloth_after_min": 0.10321140289306996,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "u05": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1338729858398402,
+      "cloth_after_min": 0.1338729858398402,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "u06": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.1827712059020996,
+      "cloth_after_min": 0.1827712059020996,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "u07": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.2178664207458496,
+      "cloth_after_min": 0.2178664207458496,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    }
+  },
+  "morph_names": [
+    "RobeTamo_d10",
+    "RobeTamo_d11",
+    "RobeTamo_d12",
+    "RobeTamo_d13",
+    "RobeTamo_d14",
+    "RobeTamo_d15",
+    "RobeTamo_d16",
+    "RobeTamo_b01",
+    "RobeTamo_b02",
+    "RobeTamo_b03",
+    "RobeTamo_b04",
+    "RobeTamo_b05",
+    "RobeTamo_b06",
+    "RobeTamo_b07",
+    "RobeTamo_b08"
+  ],
+  "textures_reused": [
+    "assets/personnages/alma_adulte/alma_adulte_0.jpg",
+    "assets/personnages/alma_adulte/alma_adulte_visage.jpg",
+    "assets/personnages/alma_adulte/alma_adulte_coiffure.jpg",
+    "assets/personnages/alma_adulte/alma_adulte_coiffure_ras.jpg",
+    "assets/personnages/alma_adulte/alma_adulte_buste.jpg"
+  ]
+}

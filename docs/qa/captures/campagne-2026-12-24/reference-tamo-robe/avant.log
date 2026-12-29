@@ -1,0 +1,118 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_98099] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m* test_played_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu played : tissu et chaussures hors du terrain
+      at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+      at line -1
+* test_skipped_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu skip : tissu et chaussures hors du terrain
+      at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+      at line -1
+* test_reduced_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu reduced : tissu et chaussures hors du terrain
+      at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+      at line -1
+* test_restored_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu restore : tissu et chaussures hors du terrain
+      at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+      at line -1
+* test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[31m    [Failed]:  [0m[-0.01670408248901] expected to be >= than [-0.003]:  soin 1.24 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.05305147171021] expected to be >= than [-0.003]:  soin 1.32 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.08690071105957] expected to be >= than [-0.003]:  soin 1.42 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.09456253051758] expected to be >= than [-0.003]:  soin 1.47 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin 1.5 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin 2.0 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  releve 0.7 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.09766483306885] expected to be >= than [-0.003]:  releve 1.34 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.09325218200684] expected to be >= than [-0.003]:  releve 1.39 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.06547451019287] expected to be >= than [-0.003]:  releve 1.49 : tissu et chaussures hors du terrain
+      at line 71
+[31m    [Failed]:  [0m[-0.00540590286255] expected to be >= than [-0.003]:  releve 1.65 : tissu et chaussures hors du terrain
+      at line 71
+[1m0/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m- test_played_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu played : tissu et chaussures hors du terrain
+          at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+          at line -1
+- test_skipped_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu skip : tissu et chaussures hors du terrain
+          at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+          at line -1
+- test_reduced_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu reduced : tissu et chaussures hors du terrain
+          at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+          at line -1
+- test_restored_robe_keeps_its_surface_above_the_ground
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin tenu restore : tissu et chaussures hors du terrain
+          at line -1
+[31m    [Failed]:  [0mcorrectif de tissu actif seulement pendant le soin
+          at line -1
+- test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[31m    [Failed]:  [0m[-0.01670408248901] expected to be >= than [-0.003]:  soin 1.24 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.05305147171021] expected to be >= than [-0.003]:  soin 1.32 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.08690071105957] expected to be >= than [-0.003]:  soin 1.42 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.09456253051758] expected to be >= than [-0.003]:  soin 1.47 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin 1.5 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  soin 2.0 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.09505701065063] expected to be >= than [-0.003]:  releve 0.7 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.09766483306885] expected to be >= than [-0.003]:  releve 1.34 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.09325218200684] expected to be >= than [-0.003]:  releve 1.39 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.06547451019287] expected to be >= than [-0.003]:  releve 1.49 : tissu et chaussures hors du terrain
+          at line 71
+[31m    [Failed]:  [0m[-0.00540590286255] expected to be >= than [-0.003]:  releve 1.65 : tissu et chaussures hors du terrain
+          at line 71
+
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests      none
+Failing Tests         5
+Asserts           119/138
+Time              10.975s
+
+
+[31m---- 5 failing tests ----
+[0m

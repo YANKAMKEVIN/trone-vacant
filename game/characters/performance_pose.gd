@@ -10,6 +10,7 @@ var breath: float = 0.0
 var clock: float = 0.0
 ## Écart osseux historique, ou pénétration résiduelle en mode `_appuis_surface`.
 var last_foot_error: float = 0.0
+var _cloth: RefCounted
 var _surface_feet: RefCounted
 var last_surface_feet: Dictionary = {}
 var last_hip_drop: float = 0.0
@@ -61,6 +62,9 @@ func _process_modification_with_delta(delta: float) -> void:
 	var skel := get_skeleton()
 	if skel == null or not is_instance_valid(frame):
 		return
+	if angles.has("_robe_tamo") or _cloth!=null:
+		if _cloth==null:_cloth=preload("res://game/characters/performance_cloth.gd").new(frame,self)
+		_cloth.apply(angles.get("_robe_tamo",[0,0,0]))
 	clock += delta
 	var hips := DialoguePose.bone_of(skel, "Hips")
 	var feet := [DialoguePose.bone_of(skel, "LeftFoot"), DialoguePose.bone_of(skel, "RightFoot")]
@@ -203,3 +207,7 @@ func _target(binding: Dictionary) -> Vector3:
 	if toward != "" and performed != null and performed.last_points.has(toward):
 		point = point.lerp(performed.last_points[toward], float(binding.get("part", .5)))
 	return point + (binding.get("decalage", Vector3.ZERO) as Vector3)
+
+
+func _exit_tree() -> void:
+	if _cloth!=null:_cloth.release()

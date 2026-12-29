@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Tamo — robe au-dessus du terrain, continuité finale à produire
+
+Dérivé de Sika avec 15 correctifs géométriques de tissu, deux formes actives au plus ; corps au repos / UV / os / quatre animations / textures conservés, aucune simulation globale. Régression **119/138**, candidat **198/198** ; suite **84 scripts / 495 tests / 12 657 assertions**, 293,373 s, verte. Dernière cible **41 tests / 894 assertions**, marche / course comprises ; 11 tests Python de traductions verts. Relevé indépendant de 47 instants : −1,14 mm au pire. Film construit relu sur toute la gestuelle ; continuité figée à suivre. Preuves `reference-tamo-robe/`, outils et manifeste dans `art/animation/sika_soin/`. Essais de main d’Akissi encore non intégrés ; les deux références ne sont pas déclarées achevées artistiquement. Aucun changement de récit ni fusion, tests / captures muets.
+
 ## Tamo — appuis de surface et mains différées
 
 Chevilles recalibrées, enveloppe opt-in de 52 vrais sommets pour garder les pieds hors du terrain durant les transitions ; pose de préparation aux mains basses, puis contact sur la blessure. Même durée, règles et textes. Régression **261/314**, candidat **314/314** ; suite **9 scripts / 28 tests / 673 assertions**, 51,490 s, verte. Film construit de 529 images relu sur toute la séquence ; ce n’est pas encore une nouvelle continuité figée par commit. Preuves `reference-tamo-appuis/`. Robe et main d’Akissi encore en finition, aucune note de qualité déduite des tests. Headless / Dummy, natif minimisé et muet, aucune fusion.

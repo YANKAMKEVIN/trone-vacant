@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_98212] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m* test_played_robe_keeps_its_surface_above_the_ground
+* test_skipped_robe_keeps_its_surface_above_the_ground
+* test_reduced_robe_keeps_its_surface_above_the_ground
+* test_restored_robe_keeps_its_surface_above_the_ground
+* test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         5
+Asserts             198
+Time              11.092s
+
+
+[32m---- All tests passed! ----
+[0m
