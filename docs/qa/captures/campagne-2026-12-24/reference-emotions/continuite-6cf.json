@@ -1,0 +1,70 @@
+{
+  "parcours": [
+    {
+      "route": "tamo",
+      "commit": "6cf60cf938f09fc5547e08f55c1f174ab8b78710",
+      "files": 13360,
+      "derive_apres": [],
+      "session_valide": true,
+      "secondes_bot": 5227.68,
+      "secondes_reelles": 299.56,
+      "bot_ok": true,
+      "bot_problems": [],
+      "payload_identique_reference": "continuite-reference-heal",
+      "ecarts": [],
+      "images": 971,
+      "fps_impose": 24,
+      "capture_audio": false,
+      "images_brutes": "/private/tmp/codex-tamo-reference-6cf-continuity",
+      "fermeture": "sans avertissement de ressource"
+    },
+    {
+      "route": "palais",
+      "commit": "6cf60cf938f09fc5547e08f55c1f174ab8b78710",
+      "files": 13360,
+      "derive_apres": [],
+      "session_valide": true,
+      "secondes_bot": 1293.89,
+      "secondes_reelles": 115.24,
+      "bot_ok": true,
+      "bot_problems": [],
+      "payload_identique_reference": "continuite-reference-4c5",
+      "ecarts": [],
+      "images": 498,
+      "fps_impose": 24,
+      "capture_audio": false,
+      "images_brutes": "/private/tmp/codex-reference-6cf-palace-essomba",
+      "fermeture": "sept textures GPU"
+    }
+  ],
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-6cf/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-heal/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-6cf/chapitre14_palais_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-4c5/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ]
+}
