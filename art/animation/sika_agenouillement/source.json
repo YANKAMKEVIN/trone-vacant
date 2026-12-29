@@ -1,0 +1,16 @@
+{
+  "commit_reference": "1ab1a63375ce0c967ab90a05f499d5d9901d0220",
+  "modele": "assets/personnages/alma_adulte/alma_adulte.glb",
+  "sha256": "fe6b3fc39e1b4a7d1ee348244e09dc542002ed037a45d6742bc4d32418d988e7",
+  "identite_jouable": "sika",
+  "figure_originale": "alma_adulte",
+  "taille_m": 1.68,
+  "prises": [
+    "tamo_soin",
+    "tamo_relever"
+  ],
+  "donnees_pose": "data/recit/interpretation_3d.json",
+  "preuves": "docs/qa/captures/campagne-2026-12-24/reference-tamo-attention",
+  "mains": "data/personnages/mains.json : mains.alma_adulte.paumes",
+  "limite": "vêtement aux genoux et raccord aux chaussures ; ne pas corriger le jeu de mains en déplaçant les corps"
+}
