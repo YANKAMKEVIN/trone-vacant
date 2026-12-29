@@ -1,0 +1,30 @@
+{
+  "base": "9196b78e",
+  "capture": "/private/tmp/codex-oath-filaments-v1",
+  "images": 371,
+  "audio": "Dummy",
+  "minimisee": true,
+  "natifs_revus": [
+    300,
+    316,
+    324
+  ],
+  "triangles_filaments": 768,
+  "distance_contact_max_m": 0.02,
+  "red": {
+    "tests": 16,
+    "reussis": 15,
+    "assertions_reussies": 344,
+    "assertions": 346
+  },
+  "green": {
+    "tests": 16,
+    "assertions": 346,
+    "secondes": 16.622
+  },
+  "limites": [
+    "Lueur volontairement discrète, pas une attaque spectaculaire.",
+    "Continuité finale à refaire."
+  ],
+  "textures_gpu_fermeture": 7
+}

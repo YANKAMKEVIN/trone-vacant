@@ -167,3 +167,22 @@ func test_soft_fingers_close_without_moving_the_joined_palms_then_release() -> v
 		pose.angles[key] = [0,0,0]
 		await wait_physics_frames(4)
 		assert_lt(((pose.last_fingers[side] as Vector3)-(pose.last_points[side+"Hand"] as Vector3)).distance_to(open_tip-wrist),.003,"retour à la main libre")
+
+func test_the_bond_goes_dark_when_the_exported_palms_are_five_centimetres_apart() -> void:
+	var place := await _place()
+	ScenePerformance.play(place.story,"porte_lumiere",true)
+	await wait_physics_frames(8)
+	var take := _take(place,"porte_lumiere")
+	assert_not_null(take)
+	if take == null:return
+	var effect = preload("res://game/story/performance_bond.gd")
+	effect.update(take,"lien",take.spec.objets.lien,1.8)
+	var light := take.objects.lien.node as Node3D
+	assert_true(light.visible)
+	var pose: PerformancePose = take.actors.sika.pose
+	# Contrat des points réellement exportés par le modifier, sans réévaluer l’IK entre les deux.
+	for key: String in ["RightHand","RightHandIndex1"]:
+		pose.last_points[key] += Vector3(.05,0,0)
+	effect.update(take,"lien",take.spec.objets.lien,1.8)
+	assert_false(light.visible,"5 cm d’air ne doivent pas être masqués par la lueur")
+	assert_eq((light.get_node("Lueur") as OmniLight3D).light_energy,0.)

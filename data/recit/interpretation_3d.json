@@ -61723,8 +61723,11 @@
               "e7b65f",
               "63c8cf"
             ],
-            "lumiere": 0.18,
-            "rayon": 0.055
+            "lumiere": 0.09,
+            "rayon": 0.055,
+            "distance_contact": 0.02,
+            "longueur": 0.14,
+            "epaisseur": 0.0015
           }
         ]
       },

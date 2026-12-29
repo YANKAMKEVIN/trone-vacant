@@ -5,7 +5,7 @@ _Mis à jour le 2026-12-26._
 
 ## Lot actuel — doigts du serment et du couronnement
 
-Flexion souple des vraies phalanges, après le contact du poignet, sur les cinq prises des jumeaux ; relâchement interpolé conservé. Premier sens de flexion rejeté après mesure : ouvrait les doigts. Banc corrigé pour mesurer les points pendant le modifier et le retour dans le repère du poignet. **15 tests / 342 assertions, 15,127 s**, tous réussis ; prise native de 371 images, natifs 48 / 72 / 300 relus, fenêtre minimisée / Dummy. Maillage du pouce et finesse de peau non refaits. Preuves `reference-doigts-lueur/doigts.json`. Suite du lot : lueur puis terrasse ; continuité finale à exécuter.
+Flexion souple des vraies phalanges, après le contact du poignet, sur les cinq prises des jumeaux ; relâchement interpolé conservé. Premier sens de flexion rejeté après mesure : ouvrait les doigts. Banc corrigé pour mesurer les points pendant le modifier et le retour dans le repère du poignet. **15 tests / 342 assertions, 15,127 s**, tous réussis ; prise native de 371 images, natifs 48 / 72 / 300 relus, fenêtre minimisée / Dummy. Maillage du pouce et finesse de peau non refaits. Preuves `reference-doigts-lueur/doigts.json`. Lueur : deux filaments effilés or / Source remplacent les anneaux croisés (768 triangles), énergie locale réduite. Test rouge à 5 cm de séparation puis extinction effective au-delà de 2 cm, lumière comprise : **16 tests / 346 assertions, 16,622 s**, tous réussis. Natifs 300 / 316 / 324 relus, 371 images, sept textures GPU à la fermeture. Preuves `reference-doigts-lueur/lueur.json`. Suite du lot : terrasse ; continuité finale à exécuter.
 
 ## Reprise Codex — scène de référence Tamo
 
