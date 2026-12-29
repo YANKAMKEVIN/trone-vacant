@@ -354,15 +354,7 @@ func _insert_marks() -> void:
 
 
 func _binding(data: Dictionary) -> Dictionary:
-	if data.has("point"):
-		return {"point":place.to_global(_world(data.point)), "coude_serre":bool(data.get("coude_serre",false)), "paume_sol":bool(data.get("paume_sol", false)), "doigts_etendus":bool(data.get("doigts_etendus", false))}
-	var body := StagingCast.find(place, place.story.cast, str(data.get("acteur", "")))
-	var offset: Array = data.get("decalage", [0, 0, 0])
-	return {"skeleton": body.get("skeleton"), "os": str(data.get("os", "Head")), "repere": str(data.get("repere", "monde")),
-		"decalage": Vector3(offset[0], offset[1], offset[2]), "paume": bool(data.get("paume", false)), "doigts_paralleles":bool(data.get("doigts_paralleles",false)),
-		"paume_surface":bool(data.get("paume_surface",false)), "doigts_etendus":bool(data.get("doigts_etendus",false)),
-		"normale":Vector3(data.get("normale",[0,1,0])[0],data.get("normale",[0,1,0])[1],data.get("normale",[0,1,0])[2]),
-		"vers": str(data.get("vers", "")), "part": float(data.get("part", .5)), "coude_serre": bool(data.get("coude_serre", false))}
+	return preload("res://game/story/performance_binding.gd").make(place,data)
 
 
 func _world(p: Array) -> Vector3:

@@ -1,0 +1,25 @@
+{
+  "base_commit": "dbebf16c7b53763e4812908100501516622a4637",
+  "runtime_sha256": {
+    "data/personnages/mains.json": "f4b04bcac4b19b5bdb5609474aafcd1c77cf95e8c9031c6674fcd61bba752c7c",
+    "data/recit/interpretation_3d.json": "58523a20c9c5f49fb20f566bde4077eb8cdf1ee4d4f3b06e4092299815ad6bdc",
+    "game/characters/performance_palm.gd": "4ff284b7ae00165be62d4e301a584a4e5822b97731bd7bbc766e3c5668e469cf",
+    "game/characters/performance_pose.gd": "d50fc291c8e12ade4b53567f3189051b331c53cabc1f416efab8f144a9e3abf7",
+    "game/characters/performance_reach.gd": "57042c780bda796584a18fe12bafeab8cb8ff8050a74d6fff6fa2adea555ce24",
+    "game/story/scene_performance.gd": "9131a3b347fa7e96eea14108ac7324f70775f05f6b55a3b1549d44c142ce7d62",
+    "game/story/performance_binding.gd": "ecb490c5d7da1680369d83145475af6cd7ac768a17cec40a998d505e5f21f214",
+    "game/story/performance_heal.gd": "b8d184555798972e03cc30339a71abe6b8bffa32fab842bea509a565cf6929c6"
+  },
+  "source_qa_c9_sha256": "694178d5d69a9578071e1f58e0101665f37023115bd20da8b15d2f435bc025f2",
+  "modele_sha256": "fe6b3fc39e1b4a7d1ee348244e09dc542002ed037a45d6742bc4d32418d988e7",
+  "macro": {
+    "cadre": "diagnostic distinct, même œil / cible / champ avant-après, lueur masquée",
+    "script_sha256": "0b3a6067071db40eeeb6cd482754eaa00c2a1db0ed3d0cc9f9b4d9874451d60f"
+  },
+  "tests_sha256": {
+    "tests/integration/test_tamo_healing_contact.gd": "c5c09febe4fea33a1609da6d41b227611d957dd193fcbc0390083f58b872f2a3",
+    "tests/integration/test_tamo_skin_contact.gd": "3750195a448a930b0c0e20b6c7537c3f6e1fcd1ee31e03db6adc10619bed96b4",
+    "tests/helpers/skin_contact_probe.gd": "e10864d639e9a75067c9941618f079807a5d8d26e928a236caa57aa3baee1b8e",
+    "tests/helpers/skin_surface_gap.gd": "fa169dd277bed23eb188ad965194e1b8b55766229b6e194939b2a9ffaff76e27"
+  }
+}

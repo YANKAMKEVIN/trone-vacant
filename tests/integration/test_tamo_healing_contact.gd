@@ -47,7 +47,7 @@ func test_the_playable_hero_receives_both_healing_contacts() -> void:
    var palm := PerformanceReach.palm(place.player.model.skeleton,side+"Hand")
    var target := pose._target(pose.contacts[side])
    assert_lt((palm.center as Vector3).distance_to(target),.04,"la peau, pas le poignet")
-   assert_gt((palm.basis as Basis).y.dot(Vector3(-.79,0,-.61).normalized()),.97,"la paume regarde les côtes")
+   assert_gt((palm.basis as Basis).y.dot((pose.contacts[side].normale as Vector3).normalized()),.97,"la paume regarde les côtes")
   for point: Vector3 in pose.last_ground_points:
    assert_gte(point.y,place.player.global_position.y-.01,"les pieds ne traversent pas le sol")
   assert_lt((pose.last_points.LeftLeg as Vector3).y-place.player.global_position.y,.15,"un genou près du sol")
@@ -233,6 +233,29 @@ func test_the_approach_stops_before_sika_lowers_her_knees_and_hands() -> void:
  var gap := (take.hero.pose.last_face as Vector3).distance_to(take.actors.tamo.pose.last_face)
  assert_gt(gap,.28,"les fronts restent séparés au soin")
  take.settle()
+ place.free()
+ await wait_process_frames(2)
+
+func test_recovery_keeps_the_two_head_silhouettes_separate_after_withdrawal() -> void:
+ var place:=await _place()
+ ScenePerformance.play(place.story,"tamo_soin",true)
+ await wait_physics_frames(4)
+ ScenePerformance.play(place.story,"tamo_relever")
+ var recovery:ScenePerformance
+ for node:Node in place.get_children():
+  if node is ScenePerformance and node.id=="tamo_relever":recovery=node
+ var minimum:=INF
+ var samples:=0
+ for frame in 360:
+  await wait_physics_frames(1)
+  if recovery.hero.is_empty():break
+  if recovery.time>=1.0 and recovery.time<=3.0:
+   samples+=1
+   minimum=minf(minimum,(recovery.hero.pose.last_face as Vector3).distance_to(recovery.actors.tamo.pose.last_face))
+  if not recovery.playing:break
+ assert_gt(samples,15,"relevé lu sans saut direct au tableau")
+ assert_gt(minimum,.35,"les deux inclinaisons ne referment pas les têtes l'une contre l'autre")
+ recovery.settle()
  place.free()
  await wait_process_frames(2)
 

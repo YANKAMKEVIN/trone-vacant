@@ -1,0 +1,23 @@
+extends RefCounted
+## Repère d'un contact ou d'un regard : point du lieu, ou os d'un vrai corps.
+
+static func make(place: Place, data: Dictionary) -> Dictionary:
+	var result := {"coude_serre":bool(data.get("coude_serre",false)),
+		"doigts_etendus":bool(data.get("doigts_etendus",false)),
+		"direction_doigts":_vector(data.get("direction_doigts",[])),
+		"normale":_vector(data.get("normale",[0,1,0])), "paume_sol":bool(data.get("paume_sol",false))}
+	if data.has("point"):
+		var p: Array = data.point
+		result.point = place.to_global(Vector3(p[0],place.layout.ground_y(p[0],p[2])+float(p[1]),p[2]))
+		return result
+	var body := StagingCast.find(place,place.story.cast,str(data.get("acteur","")))
+	result.merge({"skeleton":body.get("skeleton"), "os":str(data.get("os","Head")),
+		"repere":str(data.get("repere","monde")), "decalage":_vector(data.get("decalage",[0,0,0])),
+		"paume":bool(data.get("paume",false)), "paume_surface":bool(data.get("paume_surface",false)),
+		"doigts_paralleles":bool(data.get("doigts_paralleles",false)),
+		"vers":str(data.get("vers","")), "part":float(data.get("part",.5))})
+	return result
+
+
+static func _vector(values: Array) -> Vector3:
+	return Vector3(values[0],values[1],values[2]) if values.size()==3 else Vector3.INF

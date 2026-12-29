@@ -1,0 +1,133 @@
+{
+  "source_base_commit": "dbebf16c7b53763e4812908100501516622a4637",
+  "suite_finale": {
+    "scripts": 70,
+    "tests": 443,
+    "assertions": 11387,
+    "secondes": 194.897,
+    "avertissements_GUT": 4,
+    "deprecations": 4,
+    "ObjectDB_fermeture": 14
+  },
+  "regressions_finales_sur_9a4": {
+    "scripts": 2,
+    "tests": 12,
+    "tests_rouges": 2,
+    "assertions_reussies": 153,
+    "assertions_total": 163,
+    "secondes": 8.936
+  },
+  "suite_intermediaire_rejetee": {
+    "scripts": 70,
+    "tests": 442,
+    "tests_rouges": 2,
+    "assertions_reussies": 11372,
+    "assertions_total": 11382,
+    "secondes": 190.13,
+    "motif": "calibration de surface appliquée aux prises main dans la main, corrigée par restriction déclarative"
+  },
+  "metriques_geometrie": [
+    {
+      "mouvements_reduits": false,
+      "main": "Left",
+      "minimum": 0.00011692918306288,
+      "palm_contacts": 9,
+      "palm_minimum": 0.000766896476631412,
+      "signed_minimum": -0.00200208160094917,
+      "triangles": 2440
+    },
+    {
+      "mouvements_reduits": false,
+      "main": "Right",
+      "minimum": 0.00064819623408605,
+      "palm_contacts": 4,
+      "palm_minimum": 0.00345957658550343,
+      "signed_minimum": -0.00186612457036972,
+      "triangles": 2446
+    },
+    {
+      "mouvements_reduits": true,
+      "main": "Left",
+      "minimum": 0.000158396806207649,
+      "palm_contacts": 8,
+      "palm_minimum": 0.000158396806207649,
+      "signed_minimum": -0.00214218301698565,
+      "triangles": 2428
+    },
+    {
+      "mouvements_reduits": true,
+      "main": "Right",
+      "minimum": 0.000915004660495052,
+      "palm_contacts": 3,
+      "palm_minimum": 0.00354468466274415,
+      "signed_minimum": -0.00194908468984067,
+      "triangles": 2432
+    }
+  ],
+  "tetes_releve": {
+    "source_9a4_min_m": 0.34299343824387,
+    "prototype_rapproche_rejete_min_m": 0.31786236166954,
+    "apres_min_m": 0.4010029733181,
+    "fenetre_s": [
+      1.0,
+      3.0
+    ]
+  },
+  "macro": {
+    "avant": {
+      "camera": "diagnostic, pas le cadre du jeu",
+      "effets_de_soin_masques": true,
+      "eye": "(111.65, 8.25, 52.8)",
+      "fov": 14.0,
+      "target": "(113.2455, 7.577268, 51.09074)",
+      "time": 3.41666666666666
+    },
+    "apres": {
+      "camera": "diagnostic, pas le cadre du jeu",
+      "effets_de_soin_masques": true,
+      "eye": "(111.65, 8.25, 52.8)",
+      "fov": 14.0,
+      "target": "(113.2455, 7.577268, 51.09074)",
+      "time": 3.41666666666666
+    },
+    "cameras_identiques": true,
+    "soin_masque": true,
+    "UI_non_validee_par_ce_banc": true
+  },
+  "video_finale": {
+    "images": 529,
+    "fps": 24,
+    "audio": false,
+    "sequence_construite_terminee": true,
+    "revue_s": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "ObjectDB_signales": 0,
+    "ressources_signalees": 0,
+    "avertissement_avant_capture": "tribut_corde : visage du collecteur sous le panneau de 0,07"
+  },
+  "macro_fermeture": {
+    "avant": {
+      "ObjectDB": 4,
+      "ressources": 1
+    },
+    "apres": {
+      "ObjectDB": 24,
+      "ressources": 6
+    }
+  }
+}

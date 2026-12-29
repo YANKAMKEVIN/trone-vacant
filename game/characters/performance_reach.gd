@@ -66,7 +66,8 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 
 ## Poser la paume sur une dalle, sans tirer le bras ni faire traverser la pierre aux doigts.
 static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
-		target: Vector3, weight: float, straight_fingers: bool = false, surface_normal: Vector3 = Vector3.UP) -> float:
+		target: Vector3, weight: float, straight_fingers: bool = false, surface_normal: Vector3 = Vector3.UP,
+		finger_direction: Vector3 = Vector3.INF) -> float:
 	if weight <= 0.0: return INF
 	if straight_fingers:
 		for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
@@ -78,7 +79,7 @@ static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
 	if own.is_empty(): return INF
 	var normal := surface_normal.normalized()
 	if normal.length_squared() < .5: return INF
-	var forward := -frame.global_basis.z
+	var forward := finger_direction if finger_direction.is_finite() else -frame.global_basis.z
 	forward -= normal * forward.dot(normal)
 	if forward.length_squared() < .01:
 		forward = Vector3.DOWN - normal * Vector3.DOWN.dot(normal)

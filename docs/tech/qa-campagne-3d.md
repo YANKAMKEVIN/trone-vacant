@@ -1888,3 +1888,10 @@ Calibration de Ndèye : `tools/qa/calibrate_ndeye_support.py`, source et résult
 ### Référence Tamo : portée pendant la lecture réelle
 
 Repos du patient et base de locomotion de la soigneuse tenus pendant le soin et son tableau final, puis libérés. Régression finale rouge sur 6b4a7e1d (109/113), verte sur le candidat ; 69 scripts / 440 tests / 11 337 assertions à 60 i/s, 86,59 s. Première suite libre au délai maximal de 300 s : non réussie. Après attente QA bornée sur les images physiques, enchaînement soin puis sorties de combat à cadence libre : 14 tests / 163 assertions, 17,362 s, tous réussis. Revue de la séquence réelle construite, 529 images / 22,04 s, puis mesure des deux peaux sur la même image : minimum paume/vêtement encore 51,5 / 51,4 mm. Cette correction stabilise le geste ; elle ne ferme pas la référence. Preuves, sources, avertissements et limites : `docs/qa/captures/campagne-2026-12-24/reference-tamo-base/REVUE.md`.
+
+
+### Tamo : le repère IK ne suffit pas à valider un contact
+
+Calibrage des vraies paumes / normales des côtes, direction explicite des doigts, pouce mesuré et relevé moins incliné. Contrôle après skinning : proximité de paume, surface de contact et minima signés, pouce inclus, modes normal / réduit. Deux régressions de prises de main détectées puis corrigées par limitation du nouveau repère aux contacts de surface concernés. Appoint derrière la plaie reproduit puis corrigé, intensité réduite après revue native. Outil reproductible et preuves dans `docs/qa/captures/campagne-2026-12-24/reference-tamo-peau/`.
+
+Source 9a4 : 12 tests / deux rouges / 153 sur 163 assertions ; final : 70 scripts / 443 tests / 11 387 assertions, 194,897 s, tous réussis. Film construit complet et macro contrôlée relus ; cela ne clôt pas les défauts de vêtements, bandeau, attention, expressions et éclairage général. Parcours continu du nouveau commit à vérifier séparément.

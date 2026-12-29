@@ -3,6 +3,16 @@
 _Mis à jour le 2026-12-29._
 
 
+## Soin de Tamo — vraie géométrie des mains et relevé lisible
+
+Les paumes passent d’environ **5 cm d’air à 0,2–3,6 mm** du vêtement, lecture automatique / mouvements réduits, pouce et doigts contrôlés. Repères du vrai modèle, normales des côtes, épaules préparées, direction des doigts explicite, pouce autour d’un axe mesuré ; aucun GLB, os ou identité changé. Outil de calibration reproductible. Retrait / appui plus droits : séparation des têtes au relevé **34,3 cm sur 9a4 → 31,8 cm dans notre prototype rejeté → 40,1 cm** corrigés. Durées, choix, gains et règles conservés.
+
+Première calibration globale rejetée après deux régressions serment / couronnement ; limitée aux contacts de surface concernés. Appoint de soin derrière la plaie reproduit puis corrigé ; premier essai visible trop fort à 0,35 rejeté, réglé à **0,10**. Macro sans effet avant/après, même caméra diagnostique ; film construit final relu jusqu’au dialogue et au contrôle. Preuves `reference-tamo-peau/`.
+
+Régressions finales sur 9a4 : **153/163 assertions, deux tests rouges sur douze**. Candidat : **33 tests / 535 assertions**, puis **70 scripts / 443 tests / 11 387 assertions, 194,897 s**, tous réussis à cadence libre. Quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Aucun avertissement de ressources à la fermeture du film final ; les macros en ont encore. Données / taille / droits contrôlés ; WIP cheveux et 11 imports audio préservé ; main distant toujours c1c889a6.
+
+**La référence complète n’est pas déclarée achevée** : bandeau d’objectif, déformations de vêtements, accessoires, écoute de Sika après le relevé, expressions et lumière générale restent à reprendre. Continuité du nouveau commit à lancer ; aucune note de 18/20 automatique.
+
 ## Confirmation de continuité Tamo — commit 9a4c8d67
 
 Suite complète à cadence libre : **69 scripts / 440 tests / 11 337 assertions, 187,61 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Le conducteur borné termine l’enchaînement qui avait dépassé les premiers délais. Aucun échec initial effacé.

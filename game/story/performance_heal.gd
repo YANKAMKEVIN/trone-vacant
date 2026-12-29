@@ -112,6 +112,7 @@ static func _build(take: ScenePerformance, spec: Dictionary) -> Dictionary:
 	light.light_specular = 0.0
 	light.omni_range = float(spec.get("portee", 1.1))
 	light.shadow_enabled = false
-	light.position = Vector3(0, 0, .12)
+	var offset: Array = spec.get("decalage_lumiere",[0,0,.12])
+	light.position = Vector3(offset[0],offset[1],offset[2])
 	root.add_child(light)
 	return {"node": root, "materials": materials, "light": light}

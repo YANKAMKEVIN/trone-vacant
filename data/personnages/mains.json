@@ -84,6 +84,55 @@
      "pouce_releve_deg": 35
     }
    }
+  },
+  "alma_adulte": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      -0.012712,
+      0.001967,
+      0.026502
+     ],
+     "normale": [
+      0.019932,
+      -0.079729,
+      -0.996617
+     ],
+     "doigts": [
+      0.001084,
+      0.996816,
+      -0.079724
+     ],
+     "pouce_releve_deg": 0,
+     "contacts_surface_seulement": true
+    },
+    "Right": {
+     "centre_m": [
+      0.011711,
+      0.023727,
+      0.021534
+     ],
+     "normale": [
+      -0.039684,
+      -0.119051,
+      -0.992095
+     ],
+     "doigts": [
+      -0.003925,
+      0.992888,
+      -0.11899
+     ],
+     "pouce_releve_deg": 35,
+     "pouce_au_repos": true,
+     "axe_pouce_m": [
+      -0.789632,
+      0.612151,
+      -0.041872
+     ],
+     "contacts_surface_seulement": true
+    }
+   },
+   "_doc": "Corps jouable adulte de Sika : repères de peau mesurés dans Hand ; axe du pouce mesuré dans le même repère. Pas de nouveau maillage."
   }
  }
 }

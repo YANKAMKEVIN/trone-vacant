@@ -1,0 +1,66 @@
+extends SkeletonModifier3D
+var model: Node3D
+var side := ""
+var points: Array = []
+var triangles: Array = []
+var groups: Array[String] = []
+var rest_error := 0.
+var frame := -1
+var requested := false
+var missing_bindings := 0
+func _process_modification_with_delta(_delta: float):
+ if not requested:return
+ requested=false
+ points=[]
+ triangles=[]
+ groups=[]
+ missing_bindings=0
+ rest_error=0.
+ frame=Engine.get_process_frames()
+ var skeleton:=get_skeleton()
+ for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+  if mesh.skin==null or mesh.mesh==null:continue
+  var skin:=mesh.skin
+  var bones: Array[int]=[]
+  for i in skin.get_bind_count():
+   var bone:=skin.get_bind_bone(i)
+   if bone<0:bone=skeleton.find_bone(str(skin.get_bind_name(i)))
+   bones.append(bone)
+  for surface in mesh.mesh.get_surface_count():
+   var arrays:=mesh.mesh.surface_get_arrays(surface)
+   var vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+   var joints: PackedInt32Array=arrays[Mesh.ARRAY_BONES]
+   var weights: PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
+   var indices: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+   if vertices.is_empty() or joints.is_empty():continue
+   var influences:=int(joints.size()/vertices.size())
+   var world: Array[Vector3]=[]
+   for v in vertices.size():
+    var current:=Vector3.ZERO
+    var original:=Vector3.ZERO
+    var largest:=-1.
+    var name_:=""
+    for i in influences:
+     var slot:=v*influences+i
+     if weights[slot]<=0.:continue
+     var bind:=joints[slot]
+     var bone:=bones[bind]
+     if bone<0:
+      missing_bindings+=1
+      continue
+     current+=(skeleton.get_bone_global_pose(bone)*skin.get_bind_pose(bind)*vertices[v])*weights[slot]
+     original+=(skeleton.get_bone_global_rest(bone)*skin.get_bind_pose(bind)*vertices[v])*weights[slot]
+     if weights[slot]>largest:
+      largest=weights[slot]
+      name_=skeleton.get_bone_name(bone)
+    rest_error=maxf(rest_error,(skeleton.global_transform*original).distance_to(mesh.global_transform*vertices[v]))
+    var rendered:=skeleton.global_transform*current
+    world.append(rendered)
+    if side!="" and name_.contains(side+"Hand"):
+     points.append(rendered)
+     groups.append(name_)
+   if side=="":
+    if indices.is_empty():
+     for v in range(0,world.size()-2,3):triangles.append([world[v],world[v+1],world[v+2]])
+    else:
+     for i in range(0,indices.size()-2,3):triangles.append([world[indices[i]],world[indices[i+1]],world[indices[i+2]]])
