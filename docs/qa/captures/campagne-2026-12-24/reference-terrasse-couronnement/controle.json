@@ -1,0 +1,50 @@
+{
+  "base": "ecec0013",
+  "capture": "/private/tmp/codex-coronation-terrace-v6",
+  "images": 1531,
+  "secondes": 63.791666666666664,
+  "audio": "Dummy",
+  "minimisee": true,
+  "natifs_revus": [
+    40,
+    1200
+  ],
+  "alertes_detectees": false,
+  "mosaïque": {
+    "source": "assets/decor/monts/dallage_monts_haut.glb",
+    "derive": "assets/decor/recit/mosaique_couronnement.res",
+    "triangles": 449,
+    "outil": "tools/art/build_coronation_paving.gd",
+    "au_dessus_terrain_m": 0.0025
+  },
+  "tests": {
+    "tests": 16,
+    "assertions": 359,
+    "secondes": 14.58
+  },
+  "candidats_rejetes": [
+    "v1 : nouveau dallage sous le sol ancien",
+    "v2 : nouveau dallage 2 mm sous le terrain",
+    "v3 : sol lisible mais motif du palais perdu",
+    "v4 : sélection par normales omettait les dalles orientées à l’envers",
+    "v5 : matériau différent du palais ; matériau réel rétabli en v6"
+  ],
+  "limites": [
+    "Panorama encore constitué du décor régional existant.",
+    "Pas une traversée depuis le siège ; continuité finale à exécuter.",
+    "Pas de note 18 déduite des tests."
+  ],
+  "runtime": {
+    "data/recit/interpretation_3d.json": "24385741aa8be532f349dd040d361e0cb2cf8c0b6f4b142cb5d0fd930b128b90",
+    "data/lieux/capitale_region.json": "6253866df31038561141ac4a6bcd35786162a85b9fa315d6b363052ecd8278e9",
+    "game/story/ceremonial_paving.gd": "0d57024ca2dc617cffa816ca819f55c81a5ac4534e3fd49985f8eb6b7e83140c"
+  },
+  "revue_video_secondes": [
+    0,
+    4,
+    8,
+    48,
+    50,
+    52
+  ]
+}

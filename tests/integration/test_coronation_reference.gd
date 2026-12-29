@@ -173,11 +173,32 @@ func test_the_balcony_is_present_from_the_fete_and_transfers_without_duplication
 	assert_gt(box.size.x,7.9,"balustrade ouverte sur la ville")
 	assert_almost_eq(rail.global_position.y,place.layout.ground_y(0,-65.1),.01,"socle au sol")
 	assert_gt(rail.global_position.z,place.player.global_position.z+1.,"garde-corps derrière le couple")
+	assert_true(opening.objects.has("terrasse"))
+	assert_true(opening.objects.has("galerie"))
+	if not opening.objects.has("terrasse") or not opening.objects.has("galerie"):return
+	var floor: Node3D = opening.objects.terrasse.node
+	var gallery: Node3D = opening.objects.galerie.node
+	var paving := PropPlacer.bounds(floor)
+	assert_gt(paving.size.x,29.9)
+	assert_false((place.get_node("Salle/Batisses/dallage_cour") as Node3D).visible,"ancien sol épais masqué pendant la cérémonie")
+	assert_almost_eq(floor.global_position.y+paving.end.y,place.layout.ground_y(0,-67.5)+.004,.001,"dallage au niveau réel des pieds")
+	var mosaic := floor.find_child("Mosaique",true,false) as MeshInstance3D
+	assert_not_null(mosaic)
+	if mosaic == null:return
+	assert_almost_eq(mosaic.mesh.get_aabb().size.y,0.,.0001,"motif original aplani, sans marches sous les pieds")
+	assert_true((mosaic.mesh.surface_get_material(0) as StandardMaterial3D).vertex_color_use_as_albedo,"couleurs de la mosaïque préservées")
+	assert_gt(mosaic.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size(),400)
+	assert_eq(floor.find_children("*","CollisionShape3D",true,false).size(),0,"aucune collision ajoutée à la scène")
 	var joined := await _take(place,"couronnement_premier_lien")
 	assert_eq(joined.objects.balcon.node,rail,"un seul garde-corps transféré")
 	assert_false(opening.objects.has("balcon"))
 	var finale := await _take(place,"couronnement_mains")
 	assert_eq(finale.objects.balcon.node,rail)
+	assert_eq(finale.objects.terrasse.node,floor,"un seul dallage transféré")
+	assert_eq(finale.objects.galerie.node,gallery,"une seule galerie transférée")
+	finale.free()
+	await wait_process_frames(3)
+	assert_true((place.get_node("Salle/Batisses/dallage_cour") as Node3D).visible,"ancien décor restauré après libération")
 	assert_true(place.state.party.to_dict()==party)
 
 func test_all_twins_holds_face_the_palms_with_fingers_in_the_same_direction() -> void:

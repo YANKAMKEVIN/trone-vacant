@@ -26,7 +26,7 @@ func test_other_chapters_and_the_coronation_keep_their_own_light() -> void:
  assert_eq(old.lumiere.soleil,"#FF9A58")
  var coronation:=RoomLayout.load_place("capitale_region","couronnement")
  var tuned:=PlaceClimate.conditions(cat,coronation.data.climat,{"moment":"soir"},{"ch14.etape":"palais"})
- assert_eq(tuned.lumiere.soleil,"#FFD2AD")
+ assert_eq(tuned.lumiere.soleil,"#FFE0C4")
  var day:=PlaceClimate.conditions(cat,map.climat,{"moment":"jour"},{"ch14.etape":"plaine"})
  assert_eq(day.lumiere.soleil,map.climat.etalonnage.jour.soleil)
 func test_the_same_save_reloads_the_same_siege_light() -> void:

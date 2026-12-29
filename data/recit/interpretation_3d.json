@@ -57568,7 +57568,7 @@
         }
       },
       "duree": 2.0,
-      "appoint": 0.6,
+      "appoint": 0.18,
       "debut_heros_courant": true,
       "heros": {
         "kame": [
@@ -57710,6 +57710,32 @@
             ],
             "hauteur": 1.04
           }
+        ],
+        "terrasse": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/terrasse_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              -0.078,
+              -76
+            ],
+            "hauteur": 0.082
+          }
+        ],
+        "galerie": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/galerie_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.0
+            ],
+            "hauteur": 3.71
+          }
         ]
       }
     },
@@ -57721,7 +57747,7 @@
         }
       },
       "duree": 3.4,
-      "appoint": 0.35,
+      "appoint": 0.18,
       "pieds_au_sol": {
         "sika": true
       },
@@ -58024,6 +58050,32 @@
               -65.1
             ],
             "hauteur": 1.04
+          }
+        ],
+        "terrasse": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/terrasse_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              -0.078,
+              -76
+            ],
+            "hauteur": 0.082
+          }
+        ],
+        "galerie": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/galerie_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.0
+            ],
+            "hauteur": 3.71
           }
         ]
       }
@@ -61778,7 +61830,7 @@
         }
       },
       "duree": 3.4,
-      "appoint": 0.35,
+      "appoint": 0.18,
       "debut_heros_courant": true,
       "debut_acteurs_courant": true,
       "pieds_au_sol": {
@@ -62084,6 +62136,32 @@
             ],
             "hauteur": 1.04
           }
+        ],
+        "terrasse": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/terrasse_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              -0.078,
+              -76
+            ],
+            "hauteur": 0.082
+          }
+        ],
+        "galerie": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/galerie_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.0
+            ],
+            "hauteur": 3.71
+          }
         ]
       }
     },
@@ -62095,7 +62173,7 @@
         }
       },
       "duree": 1.2,
-      "appoint": 0.35,
+      "appoint": 0.18,
       "pieds_au_sol": {
         "sika": true
       },
@@ -62333,6 +62411,32 @@
             ],
             "hauteur": 1.04
           }
+        ],
+        "terrasse": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/terrasse_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              -0.078,
+              -76
+            ],
+            "hauteur": 0.082
+          }
+        ],
+        "galerie": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/galerie_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.0
+            ],
+            "hauteur": 3.71
+          }
         ]
       }
     },
@@ -62344,7 +62448,7 @@
         }
       },
       "duree": 4.0,
-      "appoint": 0.35,
+      "appoint": 0.18,
       "pieds_au_sol": {
         "sika": true,
         "sekou": true
@@ -62626,6 +62730,32 @@
             ],
             "hauteur": 1.04
           }
+        ],
+        "terrasse": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/terrasse_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              -0.078,
+              -76
+            ],
+            "hauteur": 0.082
+          }
+        ],
+        "galerie": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/galerie_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.0
+            ],
+            "hauteur": 3.71
+          }
         ]
       }
     },
@@ -62637,7 +62767,7 @@
         }
       },
       "duree": 3.2,
-      "appoint": 0.35,
+      "appoint": 0.18,
       "pieds_au_sol": {
         "sika": true,
         "sekou": true
@@ -62891,6 +63021,32 @@
               -65.1
             ],
             "hauteur": 1.04
+          }
+        ],
+        "terrasse": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/terrasse_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              -0.078,
+              -76
+            ],
+            "hauteur": 0.082
+          }
+        ],
+        "galerie": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/galerie_couronnement.tscn",
+            "temps": 0,
+            "point": [
+              0,
+              0,
+              -65.0
+            ],
+            "hauteur": 3.71
           }
         ]
       }

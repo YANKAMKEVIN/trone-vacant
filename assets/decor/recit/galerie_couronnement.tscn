@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="PackedScene" path="res://assets/decor/prologue/pilier_glyphes.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/decor/prologue/plante_pot.glb" id="2"]
+[sub_resource type="StandardMaterial3D" id="bronze"]
+albedo_color = Color(0.25,0.17,0.09,1)
+metallic = 0.55
+roughness = 0.6
+[sub_resource type="BoxMesh" id="lintel"]
+material = SubResource("bronze")
+size = Vector3(8.15,0.16,0.5)
+[sub_resource type="BoxMesh" id="cornice"]
+material = SubResource("bronze")
+size = Vector3(8.4,0.08,0.65)
+[node name="GalerieCouronnement" type="Node3D"]
+[node name="Linteau" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.55,0)
+mesh = SubResource("lintel")
+[node name="Corniche" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.67,0)
+mesh = SubResource("cornice")
+
+[node name="Pilier0" parent="." instance=ExtResource("1")]
+position = Vector3(-3.8,1.76,0)
+scale = Vector3(1.85,1.85,1.85)
+
+[node name="Pilier1" parent="." instance=ExtResource("1")]
+position = Vector3(3.8,1.76,0)
+scale = Vector3(1.85,1.85,1.85)
+
+[node name="Jardiniere0" parent="." instance=ExtResource("2")]
+position = Vector3(-2.6,0.584,0.4)
+scale = Vector3(0.65,0.65,0.65)
+
+[node name="Jardiniere1" parent="." instance=ExtResource("2")]
+position = Vector3(2.6,0.584,0.4)
+scale = Vector3(0.65,0.65,0.65)
