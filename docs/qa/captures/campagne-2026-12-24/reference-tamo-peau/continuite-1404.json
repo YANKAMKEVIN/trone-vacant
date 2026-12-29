@@ -1,0 +1,117 @@
+{
+  "commit": "1404aa5094cc233eccd8f54af68afd1749272701",
+  "conditions": {
+    "profils": "QA isolés, reprise des sorties réelles C9 / siège",
+    "audio": "Dummy",
+    "capture": "minimisée dès création, MP4 sans audio, 24 i/s fixes",
+    "essai_humain": false
+  },
+  "parcours": [
+    {
+      "chapitre": "C10",
+      "fichiers_source": 13264,
+      "derive_apres": [],
+      "session_sha256": "24cb3d28d18e7f330e18085072957641d26d77640a927225f64cbb58a4a1e199",
+      "journal_sha256": "fe8ef2c4ae666005030326c452abedbe4035e17167a4b75f9cc327da264b3014",
+      "bot_ok": true,
+      "bot_problemes": [],
+      "secondes_bot": 5227.68,
+      "secondes_reelles": 211.33,
+      "reference_comparaison": "9a4",
+      "sauvegarde": "chapitre10_region-save.json",
+      "contenu_strictement_identique": true,
+      "avertissements_fermeture": []
+    },
+    {
+      "chapitre": "C14",
+      "fichiers_source": 13264,
+      "derive_apres": [],
+      "session_sha256": "7d33b11203a9a8fbb3596e938e14ac92c55eb1756757f773137f6aaf9d18c0b7",
+      "journal_sha256": "166f11d4b2c836add58aebe7dc0a2f68b0913c6dd0305d318e8a050953092edb",
+      "bot_ok": true,
+      "bot_problemes": [],
+      "secondes_bot": 1293.89,
+      "secondes_reelles": 84.3,
+      "reference_comparaison": "432",
+      "sauvegarde": "chapitre14_palais_region-save.json",
+      "contenu_strictement_identique": true,
+      "avertissements_fermeture": []
+    }
+  ],
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-1404/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-9a4/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-1404/chapitre14_palais_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-432/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ],
+  "films": [
+    {
+      "nom": "soin-continu-1404.mp4",
+      "images": 971,
+      "secondes": 40.458333333333336,
+      "revue_secondes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        16,
+        24,
+        32,
+        40
+      ]
+    },
+    {
+      "nom": "palais-ngono-1404.mp4",
+      "images": 2798,
+      "secondes": 116.58333333333333,
+      "revue_secondes": [
+        38,
+        42,
+        46,
+        110,
+        112,
+        114,
+        116
+      ]
+    },
+    {
+      "nom": "palais-essomba-1404.mp4",
+      "images": 498,
+      "secondes": 20.75,
+      "revue_secondes": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ]
+}

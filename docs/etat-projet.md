@@ -11,7 +11,7 @@ Première calibration globale rejetée après deux régressions serment / couron
 
 Régressions finales sur 9a4 : **153/163 assertions, deux tests rouges sur douze**. Candidat : **33 tests / 535 assertions**, puis **70 scripts / 443 tests / 11 387 assertions, 194,897 s**, tous réussis à cadence libre. Quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Aucun avertissement de ressources à la fermeture du film final ; les macros en ont encore. Données / taille / droits contrôlés ; WIP cheveux et 11 imports audio préservé ; main distant toujours c1c889a6.
 
-**La référence complète n’est pas déclarée achevée** : bandeau d’objectif, déformations de vêtements, accessoires, écoute de Sika après le relevé, expressions et lumière générale restent à reprendre. Continuité du nouveau commit à lancer ; aucune note de 18/20 automatique.
+**La référence complète n’est pas déclarée achevée** : bandeau d’objectif, déformations de vêtements, accessoires, écoute de Sika après le relevé, expressions et lumière générale restent à reprendre. Continuité 1404 maintenant vérifiée : C10 **5 227,68 s bot / 211,33 s réelles**, palais **1 293,89 / 84,30 s** ; 13 264 fichiers figés, zéro dérive, sauvegardes finales strictement identiques aux références, quatre reconstructions valides. Films de soin, serment / Ngono et Essomba relus aux fenêtres critiques ; châle, mains d’Akissi et expressions restent ouverts. Le bandeau du banc construit ne domine pas le soin continu du soir. Détail `reference-tamo-peau/continuite-1404.json` ; aucune note de 18/20 automatique.
 
 ## Confirmation de continuité Tamo — commit 9a4c8d67
 

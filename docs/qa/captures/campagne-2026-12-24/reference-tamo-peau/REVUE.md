@@ -30,4 +30,15 @@ L’avertissement de cadrage du collecteur appartient au tribut précédant la c
 
 ## Limites encore visibles
 
-Le bandeau d’objectif domine le début du geste. L’approche et les doigts restent perfectibles, les vêtements se déforment mal aux genoux et certains accessoires restent grossiers en macro. Pendant les paroles suivantes, l’attention de Sika paraît parfois se détourner : à mesurer et corriger, pas à déclarer terminée. Les expressions et l’éclairage général demandent encore du travail. Le parcours continu du nouveau commit est à vérifier après livraison. Aucune conclusion de 18/20 et aucune déclaration que la référence complète est achevée.
+Le bandeau d’objectif domine le début du geste. L’approche et les doigts restent perfectibles, les vêtements se déforment mal aux genoux et certains accessoires restent grossiers en macro. Pendant les paroles suivantes, l’attention de Sika paraît parfois se détourner : à mesurer et corriger, pas à déclarer terminée. Les expressions et l’éclairage général demandent encore du travail. Les parcours continus du commit 1404 sont maintenant vérifiés ci-dessous. Aucune conclusion de 18/20 et aucune déclaration que la référence complète est achevée.
+
+
+## Continuité du commit 1404aa50
+
+Deux copies indépendantes correspondent aux **13 264 fichiers suivis** du commit livré, assets compris ; zéro dérive après les parcours. Reprise des vraies sauvegardes QA de fin C9 et de sortie du siège, aucune sauvegarde personnelle. C10 : **5 227,68 s bot / 211,33 s réelles** ; palais : **1 293,89 / 84,30 s**. Les deux sessions passent `check_session.py`, sans problème du conducteur. Les contenus des sauvegardes finales sont strictement identiques aux références 9a4 et 432, durée de jeu incluse ; quatre enveloppes valides et reconstructions sans écart. Détail et empreintes dans `continuite-1404.json`.
+
+Film Tamo : **971 images / 40,46 s**, revue 0 / 2 / 4 / 6 / 8 / 16 / 24 / 32 / 40 s. Le soin est visible dans son vrai contexte du soir. Le bandeau d’objectif vu sur le banc construit n’y domine pas le geste ; un coach et le bouton d’interaction apparaissent brièvement à l’entrée. À 40 s, il s’agit déjà du dialogue de Bilong, avec son propre bandeau : ne pas attribuer ce plan au soin. Le reste de C10 se poursuit hors de la fenêtre enregistrée.
+
+Film palais : **2 798 images / 116,58 s** pour Ngono et le serment, puis **498 / 20,75 s** pour Essomba. Revue Ngono 38 / 42 / 46 s, serment 110 / 112 / 114 / 116 s, Essomba chaque seconde 14–20. Le châle de Ngono reste une plaque très visible ; les mains du serment restent grossières malgré le contact et la lueur lisibles. Essomba : la descente d’Akissi, le gros plan et le raccord vers la porte sont conservés, mais la prise du visage paraît rigide et l’éclairage chaud écrase certains détails. Ces défauts artistiques ne sont pas déclarés résolus. Aucun avertissement ObjectDB / ressource / texture GPU signalé à la fermeture de ces deux parcours.
+
+Les séquences sont rendues à cadence fixe, sans piste audio ; ces inspections échantillonnées ne prouvent ni la fluidité humaine, ni une traversée visuelle exhaustive de la campagne. Le correctif ultérieur des iris de Sika n’appartient pas à ces sources 1404.
