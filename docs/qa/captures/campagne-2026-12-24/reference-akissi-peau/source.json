@@ -1,0 +1,20 @@
+{
+  "base_commit": "09ae0db0964d0d8c7f64eb9c42a6a2b8dedfc713",
+  "sha256": {
+    "data/recit/interpretation_3d.json": "a2d152df4f260693e1ae21d88712eccde7bbeb1674dda3db9d89b580aa167276",
+    "game/characters/performance_fingers.gd": "eb2a0a21abda85a099d02eb2230f69b23f8f549e29735f87124f301e75b7f286",
+    "tests/integration/test_akissi_last_gesture.gd": "3d06717e1c781e31569edde183094c8e5fcdea087e91493bb73ff37070fa06fe",
+    "tests/integration/test_essomba_palace_performance.gd": "013df3a9b601f51a92e700ebeb5b31007363974ce33144e2672f5424b980ac98",
+    "tests/helpers/skin_contact_probe.gd": "105becf2307f8d982a4cf754d65d7749646c276855caca4c3b0c3cbd05c0f442",
+    "tests/helpers/skin_uv_probe.gd": "9491c2c1a746d608d0fc65ea874e4cb011eb3041d7d36c690a0442d7123f964c",
+    "tests/helpers/skin_surface_gap.gd": "72c4392cb63fbcf765d7913dc77f1601932004bb41edf6e70d1e91d1c32fa721",
+    "tests/integration/test_pose_thumb_open.gd": "1e5a7def4b7383301660566234ee977ced5eea1572c26aacaa38c3d70421f0ed"
+  },
+  "baseline": "57be7100bc57ef60c02c2fe9cfa06aac4817a953",
+  "capture_construite": true,
+  "capture_images": 429,
+  "capture_fps_impose": 24,
+  "capture_audio": false,
+  "formats_capture": "960x540",
+  "suite_globale": "en cours"
+}

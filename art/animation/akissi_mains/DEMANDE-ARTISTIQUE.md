@@ -2,15 +2,15 @@
 
 ## Objectif prioritaire
 
-Améliorer la ressource de la **main gauche d’Akissi** dans `essomba_yeux_fermes`, puis son retrait dans `essomba_recueillement`. Sans texte, on doit voir un geste doux sur les paupières ; la main ne doit pas évoquer un poing posé sur le nez. Le contact atteint déjà le visage et se retire correctement : ne pas déplacer les corps ou changer la caméra pour cacher la main.
+Améliorer la ressource de la **main gauche d’Akissi** dans `essomba_yeux_fermes`, puis son retrait dans `essomba_recueillement`. Sans texte, on doit voir un geste doux sur les paupières ; la main ne doit pas évoquer un poing posé sur le nez. La dernière calibration rapproche la peau des paupières et limite la pénétration, mais la silhouette de la main reste trop massive. Ne pas déplacer les corps ou changer la caméra pour cacher la main. Le geste n’est pas déclaré abouti.
 
 ## Sources et constat vérifié
 
-- Branche de référence : `codex/kelenga-arrivee-tribut`, code du regard `3f9c22e5`. Dernier main examiné : `c1c889a6` ; le GLB d’Akissi est identique sur les deux, blob `3dbb19ff8a177aa27ad2caec03233d575af29edc`.
+- Branche de référence : `codex/kelenga-arrivee-tribut`, caméra d’ouverture `09ae0db0`, calibration de surface décrite ci-dessous. Dernier main examiné : `c1c889a6` ; le GLB d’Akissi est identique sur les deux, blob `3dbb19ff8a177aa27ad2caec03233d575af29edc`.
 - Modèle : `assets/personnages/akissi/akissi.glb`, entrée `akissi` de `data/personnages/modeles.json`, taille finale **1,72 m**, `yaw_offset_deg:180`, clips `repos`, `marche`, `parler`.
 - Robe rouge et noire, coiffure, visage, âge, peau, bijoux et identité actuels à conserver. Ne pas remplacer Akissi par un autre personnage ou une nouvelle interprétation.
 - Inventaire réel après import Godot : chaînes gauches **Thumb et Index seulement**. Middle / Ring / Pinky ne sont pas disponibles pour diriger séparément ces doigts. Voir `mesures-actuelles.json`.
-- Hypothèse d’une erreur de rotation au repos examinée et non reproduite : 1 test / 12 assertions passent sur Akissi, Alma et Essomba. Ne pas « corriger » les rotations de contact qui fonctionnent déjà. Ce contrôle mathématique ne prouve pas qu’une main est artistiquement aboutie.
+- Hypothèse d’une erreur de rotation au repos examinée et non reproduite : 1 test / 12 assertions passent sur Akissi, Alma et Essomba. Ce contrôle de rotations ne prouve ni le contact de peau ni la qualité artistique. La revue ultérieure sur les vrais triangles a découvert 63/68 mm de distance aux yeux et jusqu’à 33 mm de pénétration locale ailleurs dans la main, malgré cet ancien test vert.
 - `main-contact-actuelle.jpg` et `main-retrait-actuelle.jpg` sont des natifs du jeu, avec le vrai panneau, sans retouche. Le banc est construit ; ce ne sont pas des images promotionnelles.
 
 ## Travail demandé dans Blender
@@ -28,7 +28,9 @@ Améliorer la ressource de la **main gauche d’Akissi** dans `essomba_yeux_ferm
 
 Scènes dans `data/recit/interpretation_3d.json` : `essomba_dernier_souffle`, `essomba_yeux_fermes`, `essomba_recueillement`. Utiliser les vrais personnages, la vraie caméra et le panneau ; une main isolée dans un éclairage de studio ne valide pas ce travail.
 
-Le contact actuel est `contacts.akissi.Left` : acteur `essomba`, os `Head`, décalage `[0.12,0,-0.025]`, `paume_surface:true`, normale `[0,1,0]`, `doigts_etendus:true`. Passer par le runtime pour interpréter les repères ; ne pas les convertir au hasard en coordonnées Blender.
+Le contact recalibré est `contacts.akissi.Left` : acteur `essomba`, os `Head`, décalage `[0.178727,-0.041369,-0.036431]`, `paume_surface:true`, normale `[0.569867,0.815587,-0.100348]`, direction des doigts `[-0.818691,0.574010,0.016040]`, `doigts_etendus:true`. Les deux poses `se_pencher` ajoutent `_prise_Left:[-60,45,20]` et `_pouce_Left:[45,0,0]` sur les seuls os existants. Ne pas reconstruire l’ancien contact. Mesures sur le tableau tenu : paume à environ 5,4 mm de la peau, distances minimales des vrais triangles de main aux centres UV des yeux 26,3 / 14,7 mm, enfoncement local maximal échantillonné environ 2 mm. Cela rapproche le geste sans prouver une fermeture tactile des deux paupières : la nouvelle main doit permettre un geste doux réellement posé sur celles-ci, sans la masse des phalanges actuelle. Les contraintes de test sont des garde-fous et ne constituent pas le critère artistique.
+
+Passer par le runtime pour interpréter les repères ; ne pas les convertir au hasard en coordonnées Blender.
 
 Vérifier approche, paume au visage, fermeture des paupières, maintien sous la réplique, retrait et immobilité. Contrôler aussi passage rapide, mouvements réduits et reprise d’un tableau sauvegardé. Le geste doit rester intelligible sans lire le texte. Les doigts ne pénètrent pas le visage et la paume ne flotte pas ; conserver les tolérances de contact des tests existants.
 

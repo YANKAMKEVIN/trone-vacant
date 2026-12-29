@@ -855,6 +855,16 @@
             0,
             0,
             -20
+          ],
+          "_prise_Left": [
+            -60,
+            45,
+            20
+          ],
+          "_pouce_Left": [
+            45,
+            0,
+            0
           ]
         },
         "recueillement": {
@@ -1093,17 +1103,22 @@
             "acteur": "essomba",
             "os": "Head",
             "decalage": [
-              0.12,
-              0,
-              -0.025
+              0.178727,
+              -0.041369,
+              -0.036431
             ],
             "paume_surface": true,
             "normale": [
-              0,
-              1,
-              0
+              0.569867,
+              0.815587,
+              -0.100348
             ],
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "direction_doigts": [
+              -0.818691,
+              0.57401,
+              0.01604
+            ]
           }
         }
       },
@@ -59308,6 +59323,16 @@
             0,
             0,
             -20
+          ],
+          "_prise_Left": [
+            -60,
+            45,
+            20
+          ],
+          "_pouce_Left": [
+            45,
+            0,
+            0
           ]
         },
         "recueillement": {
@@ -59491,17 +59516,22 @@
             "acteur": "essomba",
             "os": "Head",
             "decalage": [
-              0.12,
-              0,
-              -0.025
+              0.178727,
+              -0.041369,
+              -0.036431
             ],
             "paume_surface": true,
             "normale": [
-              0,
-              1,
-              0
+              0.569867,
+              0.815587,
+              -0.100348
             ],
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "direction_doigts": [
+              -0.818691,
+              0.57401,
+              0.01604
+            ]
           }
         }
       },

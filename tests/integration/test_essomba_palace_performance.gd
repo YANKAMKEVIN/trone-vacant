@@ -177,6 +177,8 @@ func test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed() -> 
  var state := Boot.debug_state("chapitre14_palais_region")
  state.place = "salle_du_trone"
  state.flags["ch14.palais"] = "duel"
+ for trigger: Dictionary in StoryCatalog.triggers(state.place):
+  if trigger.get("arrivee",false):state.flags[StoryDirector.runner_flag(str(trigger.recit))]=true
  ChapterCards.mark_seen(state.flags)
  HeroNames.flags = state.flags
  var place := Place.create(state)
@@ -185,6 +187,7 @@ func test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed() -> 
  place.story.set_process(false)
  place.story.set_physics_process(false)
  await wait_process_frames(6)
+ if place.story.runner!=null:place.story._end(false)
  var scene := StoryCatalog.shared().scene("ch14_palais_04_duel")
  place.story.runner = StoryRunner.new(scene,state.flags)
  ScenePerformance.play(place.story,"essomba_dernier_souffle",true)
@@ -193,15 +196,29 @@ func test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed() -> 
  for node: Node in place.get_children():
   if node is ScenePerformance and node.id == "essomba_yeux_fermes": touch = node
  touch.set_process(false)
+ var face:=touch.witnesses.essomba as FaceLife
+ var eyes:=load("res://tests/helpers/skin_uv_probe.gd").new() as SkeletonModifier3D
+ eyes.mesh=face.mesh
+ var material:=face.mesh.get_surface_override_material(0) as ShaderMaterial
+ for side: String in ["oeil_g","oeil_d"]:
+  var mark: Vector4=material.get_shader_parameter(side)
+  eyes.uvs.append(Vector2((mark.x+mark.y)*.5,mark.z))
+ face.skeleton.add_child(eyes)
  for at: float in [1.7,2.8]:
   touch._apply(at)
   await wait_process_frames(7)
   var pose: PerformancePose = touch.actors.akissi.pose
   var palm := PerformanceReach.palm(touch.actors.akissi.model.skeleton,"LeftHand")
+  eyes.requested=true
+  await wait_physics_frames(3)
   var target := pose._target(pose.contacts.Left)
-  assert_lt((palm.center as Vector3).distance_to(target),.025,"la peau, pas le poignet")
-  assert_gt((palm.basis as Basis).y.dot(Vector3.UP),.97,"la paume descend sur le visage")
-  assert_gt(target.y,.18,"le contact ne doit pas viser sous la tête")
+  assert_lt((palm.center as Vector3).distance_to(target),.025,"repère de contact")
+  assert_eq(eyes.points.size(),2)
+  if eyes.points.size()==2:
+   var normal: Vector3=(eyes.normals[0]+eyes.normals[1]).normalized()
+   var center: Vector3=(eyes.points[0]+eyes.points[1])*.5
+   assert_gt((palm.basis as Basis).y.dot(normal),.97,"paume parallèle aux paupières réelles, pas au plan horizontal")
+   assert_lt(target.distance_to(center),.035,"le repère reste au-dessus des yeux peints")
   if at >= 2.8: assert_almost_eq((touch.witnesses.essomba as FaceLife).closed_lids,1.0,.01)
   else: assert_gt((touch.witnesses.essomba as FaceLife).closed_lids,.85,"fermeture en cours sous la main")
  touch.settle()

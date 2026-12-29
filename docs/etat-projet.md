@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Akissi — vraie peau plutôt que repère de poignet
+
+Contrôle UV / triangles : ancien écart aux paupières 63/68 mm et pénétration locale 33 mm ; candidat 26,3/14,7 mm, paume 5,4 mm, pénétration échantillonnée 2 mm. Index / pouce existants ouverts, deux prises recalibrées ; aucun GLB modifié. Régression finale 57be **89/105**, candidat **5 tests / 105 assertions**, quatre modes. Prises natives normales / sans texte relues, doigts encore trop massifs : scène non déclarée aboutie. Anciennes assertions de hauteur remplacées par les yeux réels. Suite élargie relancée après défaut de profil QA ; continuité finale à produire. Preuves `reference-akissi-peau/`, demande artistique actualisée.
+
 ## Essomba — coiffure et visage dans le cadre d’ouverture
 
 Caméra relevée et champ 54°, axe horizontal conservé. Régression sur 57be **40/48**, candidat **48/48**, deux formats paysage et quatre instants sur la tête déformée. Natif 16:9 relu ; preuve `reference-essomba-cadrage/`. Ce lot valide le cadrage d’ouverture, pas le contact encore expérimental de la main ni une nouvelle continuité complète.

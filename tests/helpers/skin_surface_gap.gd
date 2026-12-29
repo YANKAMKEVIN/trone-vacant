@@ -1,24 +1,37 @@
 extends RefCounted
 ## Contrôle indépendant : distance des sommets skinnés aux vrais triangles du partenaire.
 
-static func measure(hand: Node, receiver: Node, target: Vector3, normal: Vector3) -> Dictionary:
+static func measure(hand: Node, receiver: Node, target: Vector3, normal: Vector3, triangle_normals: Array = []) -> Dictionary:
  var candidates: Array = []
- for triangle: Array in receiver.triangles:
+ var outward: Array[Vector3]=[]
+ for index in receiver.triangles.size():
+  var triangle: Array=receiver.triangles[index]
   if closest(target,triangle[0],triangle[1],triangle[2]).distance_squared_to(target)<.0576:
    candidates.append(triangle)
+   outward.append(triangle_normals[index] if triangle_normals.size()==receiver.triangles.size() else normal.normalized())
  var result := {"minimum":INF,"signed_minimum":INF,"palm_minimum":INF,"palm_contacts":0,"triangles":candidates.size()}
  var patches := {}
  for i in hand.points.size():
   var sample: Vector3 = hand.points[i]
   var distance := INF
   var nearest := Vector3.ZERO
-  for triangle: Array in candidates:
+  var nearest_normal:=normal.normalized()
+  for index in candidates.size():
+   var triangle: Array=candidates[index]
    var point := closest(sample,triangle[0],triangle[1],triangle[2])
    var squared := sample.distance_squared_to(point)
-   if squared<distance:distance=squared;nearest=point
+   if squared<distance:
+    distance=squared
+    nearest=point
+    nearest_normal=outward[index]
   var gap := sqrt(distance)
   result.minimum=minf(result.minimum,gap)
-  result.signed_minimum=minf(result.signed_minimum,normal.normalized().dot(sample-nearest))
+  var signed:=nearest_normal.dot(sample-nearest)
+  if signed<result.signed_minimum:
+   result.signed_minimum=signed
+   result.worst_group=hand.groups[i]
+   result.worst_point=str(sample)
+   result.worst_surface=str(nearest)
   if str(hand.groups[i]).ends_with(str(hand.side)+"Hand"):
    result.palm_minimum=minf(result.palm_minimum,gap)
    if gap<=.012:patches[sample.snapped(Vector3.ONE*.001)]=true

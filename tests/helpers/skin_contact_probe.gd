@@ -37,6 +37,7 @@ func _process_modification_with_delta(_delta: float):
    if vertices.is_empty() or joints.is_empty():continue
    var influences:=int(joints.size()/vertices.size())
    var world: Array[Vector3]=[]
+   var labels: Array[String]=[]
    for v in vertices.size():
     var current:=Vector3.ZERO
     var original:=Vector3.ZERO
@@ -58,11 +59,15 @@ func _process_modification_with_delta(_delta: float):
     rest_error=maxf(rest_error,(skeleton.global_transform*original).distance_to(mesh.global_transform*vertices[v]))
     var rendered:=skeleton.global_transform*current
     world.append(rendered)
+    labels.append(name_)
     if (side!="" and name_.contains(side+"Hand")) or (region!="" and name_.contains(region)):
      points.append(rendered)
      groups.append(name_)
-   if side=="":
-    if indices.is_empty():
-     for v in range(0,world.size()-2,3):triangles.append([world[v],world[v+1],world[v+2]])
-    else:
-     for i in range(0,indices.size()-2,3):triangles.append([world[indices[i]],world[indices[i+1]],world[indices[i+2]]])
+   if indices.is_empty():
+    for i in world.size():indices.append(i)
+   for i in range(0,indices.size()-2,3):
+    var a:=indices[i]
+    var b:=indices[i+1]
+    var c:=indices[i+2]
+    if side!="" and not (labels[a].contains(side+"Hand") or labels[b].contains(side+"Hand") or labels[c].contains(side+"Hand")):continue
+    triangles.append([world[a],world[b],world[c]])

@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_81064] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/qa_palace_contact.gd
+[0m* test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose
+* test_death_take_is_only_on_the_price_branch_before_the_last_words
+* test_saved_fall_restores_the_final_pose_without_a_second_film
+* test_skip_reduced_motion_and_full_take_agree_then_restore_control
+* test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed
+EYE_POSE_DIAG 1.7 target=(-1.997162, 0.158631, -0.884594) center=(-2.014259, 0.134164, -0.881584) actualhead=[X: (0.184373, 0.806846, 0.561254), Y: (0.129502, -0.586008, 0.79989), Z: (0.974287, -0.074795, -0.212532), O: (1.21199, 1.76249, 0.944978)] pose=(-1.997162, 0.158631, -0.884594)
+EYE_POSE_DIAG 2.8 target=(-1.997162, 0.158631, -0.884594) center=(-2.014259, 0.134164, -0.881584) actualhead=[X: (0.184373, 0.806846, 0.561254), Y: (0.129502, -0.586008, 0.79989), Z: (0.974287, -0.074795, -0.212532), O: (1.21199, 1.76249, 0.944978)] pose=(-1.997162, 0.158631, -0.884594)
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         5
+Asserts             117
+Time              9.905s
+
+
+[32m---- All tests passed! ----
+[0m
