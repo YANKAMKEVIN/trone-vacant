@@ -1,0 +1,31 @@
+{
+  "base_commit": "1ab1a63375ce0c967ab90a05f499d5d9901d0220",
+  "sha256": {
+    "game/story/performance_heal.gd": "e7e3fec0642e0188749022649db78cd588d7f1b1a57154ab410a4910087156cb",
+    "game/story/performance_heal_anchor.gd": "e5c59abd19f0ceec63aa7f7af9ba3d3228f1e26ba7279bf1a9ad2f657efa0e11",
+    "tests/integration/test_reduced_heal_anchor.gd": "372eca2d4b9ebf9065a48c1ddc990b1fae4738225a8215a19bf5b9ad149b8f9c"
+  },
+  "module_avant_commit": "1ab1a633",
+  "module_avant_sha256": "b8d184555798972e03cc30339a71abe6b8bffa32fab842bea509a565cf6929c6",
+  "film_normal": {
+    "construite": true,
+    "finie": true,
+    "images": 529,
+    "reperes": [
+      {
+        "image": 193,
+        "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir."
+      },
+      {
+        "image": 285,
+        "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens."
+      },
+      {
+        "image": 378,
+        "texte": "Il parle peu, mais quand il parle, il dit oui. Je l'aime bien."
+      }
+    ]
+  },
+  "diagnostic": "deux processus sur la même pose et caméra de diagnostic ; seul le module de soin 1ab est substitué dans le cache ResourceLoader pour avant ; aucune donnée de jeu modifiée",
+  "fermeture_diagnostic": "premiers essais limite du conducteur trop courte puis nettoyages audio incomplets rejetés ; finaux code 0 sans avertissement de ressources ; conversions RGB8/RGBA8 en verbose après"
+}

@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Lueur de soin — mouvements réduits, passage rapide et reprise
+
+L’effet était construit avant la pose finale et flottait environ **51 cm** au-dessus de sa cible. Il suit maintenant le squelette après déformation et regarde la caméra depuis ce point ; effet / connexion détruits avec la scène. Régression sur 1404 **3/9**, candidat : trois écarts mesurés nuls, orientation / destruction contrôlées. Comparaison native contrôlée de 12 images avant / après ; caméra diagnostique explicitement distinguée du mode joué. Film normal complet de 529 images relu sur le contact et le retrait, fermeture propre.
+
+Suite finale **76 scripts / 467 tests / 11 829 assertions, 274,297 s**, verte ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Données / taille / droits contrôlés, WIP protégé inchangé. Preuves `reference-soin-ancrage/`. Continuité du nouveau commit à lancer ; les sources e2b et 1404 précédemment validées ne contiennent pas ces dernières corrections.
+
 ## Ressource artistique à produire — robe de Sika
 
 Demande précise préparée dans `art/animation/sika_agenouillement/DEMANDE-ARTISTIQUE.md`, avec commit, modèle et empreinte source. Le tissu entre les genoux et aux chevilles reste trop rigide pendant la descente et le relevé. Livrable dérivé limité, poids / topologie à contrôler, vraies prises Godot, budgets et contacts existants à préserver ; aucun GLB partagé modifié. Ce document est une demande de ressource, pas une amélioration visuelle déjà intégrée. Les demandes de main d’Akissi et châle de Ngono restent ouvertes.

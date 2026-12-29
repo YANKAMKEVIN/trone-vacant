@@ -73,9 +73,12 @@ static func _wound(take: ScenePerformance, spec: Dictionary) -> Vector3:
 
 
 static func _build(take: ScenePerformance, spec: Dictionary) -> Dictionary:
-	var root := Node3D.new()
+	var root := preload("res://game/story/performance_heal_anchor.gd").new()
 	root.name = "LueurSoin"
 	take.add_child(root)
+	var body := StagingCast.find(take.place,take.place.story.cast,str(spec.cible.acteur))
+	var skeleton := body.get("skeleton") as Skeleton3D
+	if skeleton != null: root.bind(skeleton,func() -> Vector3: return _wound(take,spec))
 	var signs := Node3D.new()
 	signs.name = "Signes"
 	root.add_child(signs)

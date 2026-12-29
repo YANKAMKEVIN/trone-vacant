@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_75552] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/integration/test_reduced_heal_anchor.gd
+* test_reduced_skipped_and_restored_heals_follow_the_performed_wound
+    [Failed]:  [0.51164424419403] expected to be < than [0.01]:  reduit: effet sur la plaie après déformation
+      at line 25
+    [Failed]:  [0.99894362688065] expected to be > than [0.999]:  la lueur fait face à la caméra depuis sa vraie position
+      at line 28
+HEAL_ANCHOR reduit 0.51164424419403
+    [Failed]:  [0.51164424419403] expected to be < than [0.01]:  passe: effet sur la plaie après déformation
+      at line 25
+    [Failed]:  [0.73226207494736] expected to be > than [0.999]:  la lueur fait face à la caméra depuis sa vraie position
+      at line 28
+HEAL_ANCHOR passe 0.51164424419403
+    [Failed]:  [0.51164424419403] expected to be < than [0.01]:  repris: effet sur la plaie après déformation
+      at line 25
+    [Failed]:  [0.99894362688065] expected to be > than [0.999]:  la lueur fait face à la caméra depuis sa vraie position
+      at line 28
+HEAL_ANCHOR repris 0.51164424419403
+0/1 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/integration/test_reduced_heal_anchor.gd
+- test_reduced_skipped_and_restored_heals_follow_the_performed_wound
+    [Failed]:  [0.51164424419403] expected to be < than [0.01]:  reduit: effet sur la plaie après déformation
+          at line 25
+    [Failed]:  [0.99894362688065] expected to be > than [0.999]:  la lueur fait face à la caméra depuis sa vraie position
+          at line 28
+    [Failed]:  [0.51164424419403] expected to be < than [0.01]:  passe: effet sur la plaie après déformation
+          at line 25
+    [Failed]:  [0.73226207494736] expected to be > than [0.999]:  la lueur fait face à la caméra depuis sa vraie position
+          at line 28
+    [Failed]:  [0.51164424419403] expected to be < than [0.01]:  repris: effet sur la plaie après déformation
+          at line 25
+    [Failed]:  [0.99894362688065] expected to be > than [0.999]:  la lueur fait face à la caméra depuis sa vraie position
+          at line 28
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts             3/9
+Time              5.321s
+
+
+---- 1 failing tests ----
+
