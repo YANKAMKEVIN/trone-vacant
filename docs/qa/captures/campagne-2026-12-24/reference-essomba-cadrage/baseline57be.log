@@ -1,0 +1,74 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_77548] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/qa_essomba_composition_candidate.gd
+[0m* test_the_opening_keeps_akissis_performed_head_and_the_kings_face_inside_cinema_bars
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (1920, 1080) 0.05 (1190.988, -43.08125)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (1920, 1080) 0.6 (1172.86, -22.90392)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (1920, 1080) 1.4 (1189.748, -25.02739)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (1920, 1080) 3.2 (1191.911, -24.60201)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (2340, 1080) 0.05 (1400.988, -43.08125)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (2340, 1080) 0.6 (1382.86, -22.90392)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (2340, 1080) 1.4 (1399.748, -25.02739)
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+      at line 59
+ESSOMBA_OPENING (2340, 1080) 3.2 (1401.911, -24.60201)
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/qa_essomba_composition_candidate.gd
+[0m- test_the_opening_keeps_akissis_performed_head_and_the_kings_face_inside_cinema_bars
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+[31m    [Failed]:  [0mla tête complète reste hors des bandes noires
+          at line 59
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           40/48
+Time              0.666s
+
+
+[31m---- 1 failing tests ----
+[0m

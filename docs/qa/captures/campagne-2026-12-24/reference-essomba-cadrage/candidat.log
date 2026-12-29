@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_77472] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_essomba_opening_composition.gd
+[0m* test_the_opening_keeps_akissis_performed_head_and_the_kings_face_inside_cinema_bars
+ESSOMBA_OPENING (1920, 1080) 0.05 (1148.222, 158.7147)
+ESSOMBA_OPENING (1920, 1080) 0.6 (1133.525, 176.1479)
+ESSOMBA_OPENING (1920, 1080) 1.4 (1147.269, 175.0102)
+ESSOMBA_OPENING (1920, 1080) 3.2 (1149.033, 175.4151)
+ESSOMBA_OPENING (2340, 1080) 0.05 (1358.222, 158.7147)
+ESSOMBA_OPENING (2340, 1080) 0.6 (1343.525, 176.1479)
+ESSOMBA_OPENING (2340, 1080) 1.4 (1357.269, 175.0102)
+ESSOMBA_OPENING (2340, 1080) 3.2 (1359.033, 175.4151)
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests         1
+Asserts              48
+Time              0.915s
+
+
+[32m---- All tests passed! ----
+[0m

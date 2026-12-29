@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Essomba — coiffure et visage dans le cadre d’ouverture
+
+Caméra relevée et champ 54°, axe horizontal conservé. Régression sur 57be **40/48**, candidat **48/48**, deux formats paysage et quatre instants sur la tête déformée. Natif 16:9 relu ; preuve `reference-essomba-cadrage/`. Ce lot valide le cadrage d’ouverture, pas le contact encore expérimental de la main ni une nouvelle continuité complète.
+
 ## Paupières — libération des prises dans n’importe quel ordre
 
 Les prises superposées ne rétablissent plus chacune un ancien instant : un propriétaire actif conserve sa fermeture, le dernier rend la vraie valeur d’origine. Tableaux et répliques de Ngono partagent cette règle ; tweens, reprises et mode réduit conservés. Le nettoyage Akissi revient à 0 au lieu de 0,2. Ciblé **3 scripts / 26 tests / 698 assertions, 8,950 s**, vert ; premier lancement incomplet après erreur d’indentation rejeté. Preuves `reference-paupieres-prises/`. Le contact de main reste un défaut distinct en cours de correction ; aucun nouveau verdict global vert avant sa validation.
