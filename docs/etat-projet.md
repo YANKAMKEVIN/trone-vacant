@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Validation des références et prochain défaut mesuré
+
+Sur **8439758c**, **66 scripts / 423 tests / 11 257 assertions, 178,552 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Deux parcours C3 depuis la même vraie sauvegarde QA de fin C2 : référence **432b2bd3**, **1 801,53 s bot / 115,70 s réelles** ; corrigé **8439758c**, **1 795,18 / 115,82 s**. Deux sessions valides, bot sans problème ; seules **6,3567 s de play_time** diffèrent après retrait de la description répétée. Tous les autres champs sont identiques, enveloppes et reconstructions GameState sans écart. Copies figées 13 192 / 13 213 fichiers, zéro dérive ; sept textures GPU à chaque fermeture. Preuve `reference-gorge-cadre/continuite-843-432.json`. Film continu à relire.
+
+La mesure des vraies surfaces de Ndèye révèle une limite des anciens tests sur les os : des doigts de la main d’appui descendent à **−4,84 cm** malgré un contact de paume valide. Reconstruction de skinning contrôlée au repos, erreur maximale **0,095 mm**, aucune liaison manquante. Nouveau test de surface **6/8 assertions**, rouge sur les doigts ; calibration du repère de paume en cours, sans abaisser tout le corps. Pas de nouvelle ressource artistique ni de modification d’identité.
+
 ## Premier Soin de Sika — visage et contact dans le même cadre
 
 Deux plans et l’insert du Soin recadrés : le visage de Sika n’est plus coupé pendant le contact, Tano ne domine plus le premier plan. Premier essai rejeté car trop distant malgré le test vert ; second resserré après comparaison native. Poses, trajectoires, contacts et durées inchangés.

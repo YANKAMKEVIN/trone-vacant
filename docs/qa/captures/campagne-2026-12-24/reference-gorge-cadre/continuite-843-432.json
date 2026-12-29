@@ -1,0 +1,61 @@
+{
+  "depart": "sauvegarde QA réelle fin C2 : film-ch2-b3f55892/chapitre2_region-save.json",
+  "parcours": [
+    {
+      "commit": "432b2bd3dbcdfb4d8517400f35cb193e5f3ec282",
+      "fichiers_figes": 13192,
+      "derive": 0,
+      "secondes_bot": 1801.53,
+      "secondes_reelles": 115.7,
+      "bot_ok": true,
+      "problems": [],
+      "images": 801,
+      "capture": "geste du Soin jusqu’au premier choix ; le chapitre continue sans enregistrement"
+    },
+    {
+      "commit": "8439758c5c485143a908176d8ff9ca23a7d11880",
+      "fichiers_figes": 13213,
+      "derive": 0,
+      "secondes_bot": 1795.18,
+      "secondes_reelles": 115.82,
+      "bot_ok": true,
+      "problems": [],
+      "images": 648,
+      "capture": "geste du Soin jusqu’au premier choix ; le chapitre continue sans enregistrement"
+    }
+  ],
+  "ecarts_payload": [
+    "play_time"
+  ],
+  "delta_play_time": -6.356666666573801,
+  "autres_donnees_identiques": true,
+  "cause_delta": "didascalie déjà jouée non relue ; durée du geste inchangée",
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-432/chapitre3_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-843/chapitre3_region-save.json",
+      "valide": true
+    }
+  ],
+  "suite": {
+    "scripts": 66,
+    "tests": 423,
+    "assertions": 11257,
+    "secondes": 178.552,
+    "tous_reussis": true,
+    "avertissements_GUT": 4,
+    "depreciations": 4,
+    "ObjectDB": 14
+  },
+  "alertes_natives": "7 textures GPU à chaque fermeture",
+  "revue": "film continu encore à relire ; natifs de banc déjà revus, aucun verdict de fluidité humaine"
+}
