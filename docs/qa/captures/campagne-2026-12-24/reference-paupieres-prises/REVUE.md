@@ -1,0 +1,9 @@
+# Paupières — prises superposées et répliques
+
+Deux prises mémorisaient chacune leur ancienne fermeture. Libérées dans l’ordre de création, la première remettait 0 puis la seconde remettait **0,2**. Le résultat dépendait donc de l’ordre de destruction. Les fermetures sont désormais détenues par leurs propriétaires : libérer une ancienne prise conserve celle encore active, puis le dernier propriétaire rend la vraie valeur d’origine. Un propriétaire détruit ne laisse pas un verrou orphelin. Les références faibles évitent de prolonger sa durée de vie.
+
+La même règle est utilisée par les tableaux et les répliques de fermeture des yeux, dont Ngono. Les tweens gardent durée et courbe ; ils sont tués en fin de scène et ne peuvent pas écraser un visage réutilisé après libération. Aucune sauvegarde, durée, phrase ou règle narrative changée ; `closed_lids` reste compatible avec les contrôles existants.
+
+Régression réelle d’Akissi : nettoyage **0,2 au lieu de 0** avant ; assertion de nettoyage réussie après. Les journaux du contact restent volontairement rouges, car la sonde de surface a trouvé un autre défaut de placement de la main : ne pas les présenter comme un lot global vert. Tests dédiés : **trois scripts / 26 tests / 698 assertions, 8,950 s**, tous réussis, comprenant propriété des prises dans les deux ordres, actualisation d’un propriétaire inférieur, propriétaire disparu, doublon / propriétaire inconnu, Ngono, mouvements réduits, reprise, arrêt rapide et visages.
+
+Un premier lancement n’a exécuté que les quatre tests unitaires après une erreur d’indentation de FaceLife ; il est rejeté, même si GUT affichait une fin verte pour cette sélection tronquée. Le résultat ci-dessus provient du lancement corrigé ayant réellement exécuté les trois scripts. Validation globale et parcours continus du candidat combiné encore requis. Aucun verdict de 18/20.

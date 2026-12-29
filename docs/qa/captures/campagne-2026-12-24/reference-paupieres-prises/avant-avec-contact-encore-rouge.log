@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_77936] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/integration/test_akissi_last_gesture.gd
+* test_the_gesture_is_between_kames_last_words_and_the_silent_death_line
+* test_contact_and_closed_eyes_restore_over_the_existing_tableau
+FACE_SKELETON true /root/GutRunner/@Node@12/Lieu/Personnages/Pnj_essomba_duel/essomba/Modele/Node/Skeleton3D/Visage ..
+    [Failed]:  [0.06301817297935] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+      at line 90
+AKISSI_EYE_SKIN 0.06301817297935 (-2.021065, 0.129625, -0.913791) head-space (-0.034148, 0.124187, 0.108543)
+    [Failed]:  [0.07466497272253] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+      at line 90
+AKISSI_EYE_SKIN 0.07466497272253 (-2.007452, 0.138702, -0.849377) head-space (0.032294, 0.125034, 0.109753)
+    [Failed]:  [0.2] expected to equal [0.0]:  le verrou de paupières est nettoyé avec la scène
+      at line 98
+1/2 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/integration/test_akissi_last_gesture.gd
+- test_contact_and_closed_eyes_restore_over_the_existing_tableau
+    [Failed]:  [0.06301817297935] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+          at line 90
+    [Failed]:  [0.07466497272253] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+          at line 90
+    [Failed]:  [0.2] expected to equal [0.0]:  le verrou de paupières est nettoyé avec la scène
+          at line 98
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         1
+Failing Tests         1
+Asserts           24/27
+Time              1.329s
+
+
+---- 1 failing tests ----
+

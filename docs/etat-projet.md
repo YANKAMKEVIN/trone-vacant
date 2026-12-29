@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Paupières — libération des prises dans n’importe quel ordre
+
+Les prises superposées ne rétablissent plus chacune un ancien instant : un propriétaire actif conserve sa fermeture, le dernier rend la vraie valeur d’origine. Tableaux et répliques de Ngono partagent cette règle ; tweens, reprises et mode réduit conservés. Le nettoyage Akissi revient à 0 au lieu de 0,2. Ciblé **3 scripts / 26 tests / 698 assertions, 8,950 s**, vert ; premier lancement incomplet après erreur d’indentation rejeté. Preuves `reference-paupieres-prises/`. Le contact de main reste un défaut distinct en cours de correction ; aucun nouveau verdict global vert avant sa validation.
+
 ## Contrôle ciblé du palais — mesure corrigée, nettoyage à reprendre
 
 Une sélection différente du palais a exposé deux résultats rouges malgré la suite élargie précédente : contact mesuré depuis la tête avant déformation, et paupières restant à 0,2 après nettoyage de prises superposées. La mesure utilise désormais le repère réellement publié, avec la même tolérance de 4 cm ; le défaut de mesure ne doit pas être présenté comme une main ayant reculé. Le nettoyage des paupières est un défaut distinct en cours de correction ; aucun nouveau verdict global vert n’est avancé avant cette reprise.

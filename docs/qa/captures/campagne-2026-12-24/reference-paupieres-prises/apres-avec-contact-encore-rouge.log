@@ -1,0 +1,51 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_78064] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/integration/test_akissi_last_gesture.gd
+* test_the_gesture_is_between_kames_last_words_and_the_silent_death_line
+* test_contact_and_closed_eyes_restore_over_the_existing_tableau
+FACE_SKELETON true /root/GutRunner/@Node@12/Lieu/Personnages/Pnj_essomba_duel/essomba/Modele/Node/Skeleton3D/Visage ..
+EYE_SURFACE middle (-2.014259, 0.134164, -0.881584) rest (-0.000927, 0.124611, 0.109148) normal (0.569867, 0.815587, -0.100348) down (-0.568682, 0.822315, -0.019948)
+    [Failed]:  [0.06301809847355] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+      at line 96
+AKISSI_EYE_SKIN 0.06301809847355 (-2.021065, 0.129625, -0.913791) head-space (-0.034148, 0.124187, 0.108543)
+    [Failed]:  [0.07466462254524] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+      at line 96
+AKISSI_EYE_SKIN 0.07466462254524 (-2.007452, 0.138702, -0.849377) head-space (0.032294, 0.125034, 0.109753)
+1/2 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/integration/test_akissi_last_gesture.gd
+- test_contact_and_closed_eyes_restore_over_the_existing_tableau
+    [Failed]:  [0.06301809847355] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+          at line 96
+    [Failed]:  [0.07466462254524] expected to be < than [0.04]:  la peau de la main atteint chaque paupière peinte
+          at line 96
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         1
+Failing Tests         1
+Asserts           25/27
+Time              1.332s
+
+
+---- 1 failing tests ----
+
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -112,7 +112,7 @@ func run() -> void:
 		var face := FaceLife.of(witness.get("frame"))
 		if face != null:
 			witnesses[who] = face
-			if spec.temoins[who].has("yeux_fermes"): lids_before[who] = face.closed_lids
+			if spec.temoins[who].has("yeux_fermes"): lids_before[who] = face.claim_lids(self)
 	for who: String in actors:
 		(actors[who].pose as PerformancePose).open_palms.assign(spec.get("paumes_ouvertes", {}).get(who, []))
 		var contacts: Dictionary = spec.get("contacts", {}).get(who, {})
@@ -228,7 +228,7 @@ func _apply(at: float) -> void:
 		if lids_before.has(who):
 			var start := float(mood.get("debut_yeux", 0.0))
 			var close := smoothstep(start, start + maxf(.001, float(mood.get("duree_yeux", .4))), at)
-			face.closed_lids = lerpf(float(lids_before[who]), float(mood.yeux_fermes), close)
+			face.hold_lids(lerpf(float(lids_before[who]), float(mood.yeux_fermes), close),self)
 		var target := StagingCast.find(place, place.story.cast, str(mood.get("regard", "")))
 		if not target.is_empty(): face.look(StagingCast.face_of(target, 1.48))
 	preload("res://game/story/performance_objects.gd").update(self, at)
@@ -385,7 +385,7 @@ func _exit_tree() -> void:
 	for who: String in witnesses:
 		var face: FaceLife = witnesses[who]
 		if is_instance_valid(face):
-			if lids_before.has(who): face.closed_lids = float(lids_before[who])
+			if lids_before.has(who): face.release_lids(self)
 			face.look(Vector3.INF)
 			face.feel("")
 	preload("res://game/story/performance_actor_handoff.gd").release_all(self, true)

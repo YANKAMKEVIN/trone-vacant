@@ -1,0 +1,11 @@
+{
+  "base_commit": "1861733d",
+  "sha256": {
+    "game/characters/face_lid_holds.gd": "ad7547dcc239023fa2d4e8349bf42de87478ffc3e689724dc76429b77f807797",
+    "game/characters/face_life.gd": "4aec90d2cb8e654ce6bfb78554fb3a6891641cf6f9346c54b38d8fe26add1882",
+    "game/story/scene_performance.gd": "622691000d8d9dcb87182918b98ef3542cc3209637c4f7128f4d39e03688a0ab",
+    "game/story/performance_face_cue.gd": "dc6ff70f6bed7fa50d58eb7815771308ab8b42338488d97a5bff8d73e0873b36",
+    "tests/unit/test_face_lid_holds.gd": "1a62cb5c1eb51c6c38005dfb524b8c6a51110f79f0f6e932fe3c38fc0c0a93e0"
+  },
+  "limite": "le contrôle de contact Akissi reste rouge sur la surface ; ce lot corrige seulement la propriété et le nettoyage des paupières"
+}

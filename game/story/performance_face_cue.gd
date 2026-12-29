@@ -26,20 +26,20 @@ func _line(step: Dictionary) -> void:
 		var face := FaceLife.of(body.get("frame"))
 		if face == null: continue
 		if not held.any(func(entry: Dictionary) -> bool: return entry.face == face):
-			held.append({"face":face,"before":face.closed_lids})
+			held.append({"face":face,"before":face.claim_lids(self)})
 		if instant:
-			face.closed_lids = 1.0
+			face.hold_lids(1.0,self)
 		else:
 			var tween := create_tween()
 			tweens.append(tween)
-			tween.tween_property(face,"closed_lids",1.0,1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tween.tween_method(face.hold_lids.bind(self),face.closed_lids,1.0,1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _finished(_id: String) -> void:
 	for tween in tweens:
 		if tween.is_valid(): tween.kill()
 	tweens.clear()
 	for entry in held:
-		if is_instance_valid(entry.face): entry.face.closed_lids = float(entry.before)
+		if is_instance_valid(entry.face): entry.face.release_lids(self)
 	held.clear()
 
 func _exit_tree() -> void:

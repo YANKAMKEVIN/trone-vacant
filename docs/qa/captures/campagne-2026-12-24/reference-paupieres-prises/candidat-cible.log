@@ -1,0 +1,164 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_78025] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/unit/test_face_lid_holds.gd
+* test_releasing_the_older_take_keeps_the_newer_eyes_closed
+* test_releasing_the_newer_take_returns_to_the_live_older_value
+* test_duplicate_claim_and_unknown_release_do_not_change_a_reused_face
+* test_a_destroyed_owner_cannot_leave_eyes_locked
+4/4 passed.
+
+
+res://tests/integration/test_ngono_reference.gd
+* test_the_real_bodies_hold_the_hand_above_the_carpet_during_reading
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_the_real_bodies_hold_the_hand_above_the_carpet_during_reading (res://tests/integration/test_ngono_reference.gd:43)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+* test_lids_close_while_the_canonical_words_are_still_visible
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_lids_close_while_the_canonical_words_are_still_visible (res://tests/integration/test_ngono_reference.gd:58)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+    --- Awaiting 0.65 seconds  ---
+    --- Awaiting 0.7 seconds  ---
+* test_reduced_motion_and_reload_restore_the_final_lids_without_replaying
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_reduced_motion_and_reload_restore_the_final_lids_without_replaying (res://tests/integration/test_ngono_reference.gd:75)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] play (res://game/story/story_director.gd:179)
+         [5] test_reduced_motion_and_reload_restore_the_final_lids_without_replaying (res://tests/integration/test_ngono_reference.gd:81)
+         [6] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+* test_fast_end_cancels_the_tween_without_touching_a_reused_face
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_fast_end_cancels_the_tween_without_touching_a_reused_face (res://tests/integration/test_ngono_reference.gd:88)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+    --- Awaiting 1.3 seconds  ---
+* test_the_2d_story_keeps_the_same_words_without_a_3d_cue
+* test_both_fallen_bodies_remain_above_the_floor_after_the_stroke
+* test_a_checkpoint_from_another_scene_does_not_skip_the_eye_motion
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] play (res://game/story/story_director.gd:179)
+         [10] test_a_checkpoint_from_another_scene_does_not_skip_the_eye_motion (res://tests/integration/test_ngono_reference.gd:127)
+         [11] _place (res://tests/integration/test_ngono_reference.gd:36)
+         [12] _end_wait (res://addons/gut/awaiter.gd:126)
+         [13] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+* test_a_played_fall_reaches_the_last_clip_frame_before_the_next_line
+* test_akissi_and_essomba_stay_in_the_shot_during_the_complete_crossing
+* test_the_threat_keeps_the_blade_up_and_away_from_ebongues_face
+10/10 passed.
+
+
+res://tests/integration/test_face_life.gd
+* test_every_hd_face_has_sane_marks
+* test_projected_marks_stay_on_the_face
+* test_moods_match_the_staging
+* test_eyes_blink_and_open_again
+* test_the_mouth_moves_only_while_words_are_written
+* test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it
+* test_bodies_without_an_hd_face_keep_their_look
+* test_eyes_turn_toward_the_person_and_ignore_what_is_behind
+* test_a_one_piece_body_finds_its_face_from_its_head_bone
+* test_headgear_rests_on_the_skull_above_the_eyes
+* test_a_body_taken_off_the_scene_asks_nothing_of_the_world
+[ExpectedError]
+* test_a_tableau_can_hold_the_lids_closed_without_a_blink_reopening_them
+12/12 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+Totals
+------
+Scripts               3
+Tests                26
+Passing Tests        26
+Asserts             698
+Time              8.95s
+
+
+---- All tests passed! ----
+

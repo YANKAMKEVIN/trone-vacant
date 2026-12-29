@@ -42,6 +42,7 @@ var _near: bool = false
 var _rng := RandomNumberGenerator.new()
 var _posed_space := Transform3D.IDENTITY
 var _posed_space_valid := false
+var _lids := preload("res://game/characters/face_lid_holds.gd").new()
 
 
 static func data() -> Dictionary:
@@ -89,6 +90,17 @@ static func attach(model: Node, path: String) -> FaceLife:
 	life._next_blink = life._rng.randf_range(0.5, 4.0)
 	face.add_child(life)
 	return life
+
+
+## Chaque prise rend sa propre fermeture ; l’ordre de destruction ne doit pas rouvrir un autre tableau.
+func claim_lids(owner: Object) -> float:
+	return _lids.claim(owner,closed_lids)
+
+func hold_lids(value: float, owner: Object) -> void:
+	closed_lids=_lids.hold(value,owner,closed_lids)
+
+func release_lids(owner: Object) -> void:
+	closed_lids=_lids.release(owner,closed_lids)
 
 
 ## Le visage vivant porté par [param frame] ou un de ses enfants ; null sans visage HD.
@@ -189,6 +201,7 @@ func rest() -> void:
 
 
 func advance(delta: float) -> void:
+	closed_lids = _lids.read(closed_lids)
 	_clock += delta
 	_look(delta)
 	var ease_ := clampf(delta * EASE, 0.0, 1.0)
