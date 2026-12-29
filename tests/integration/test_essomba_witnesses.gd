@@ -140,3 +140,60 @@ func test_a_lone_hero_does_not_invent_companions() -> void:
  place.story._end(false)
  await wait_process_frames(3)
  place.free()
+
+
+func test_attention_begins_at_the_last_breath_and_akissi_does_not_snap_at_the_next_gesture() -> void:
+ for mode in ["joue","reduit","repris"]:
+  Settings.values.switches["mouvements_reduits"]=mode=="reduit"
+  var place:=await _place()
+  var visible:=_visible(place)
+  var party:=place.state.party.to_dict()
+  place.story.cast.refresh()
+  var akissi:=StagingCast.find(place,place.story.cast,"akissi")
+  assert_false(akissi.is_empty(),"la distribution du duel est réellement active")
+  if akissi.is_empty():place.free();return
+  var at: Vector3=akissi.body.global_position
+  ScenePerformance.play(place.story,"essomba_dernier_souffle",mode=="repris")
+  var take:=_take(place,"essomba_dernier_souffle")
+  if mode=="joue":
+   for tick in 240:
+    await wait_physics_frames(1)
+    if take.time>=1.6 or not take.playing:break
+  take.set_process(false)
+  await wait_physics_frames(20)
+  assert_true(take.actors.has("akissi"),"Akissi réagit dès les derniers mots, pas seulement au geste suivant")
+  var king:=StagingCast.find(place,place.story.cast,"essomba")
+  var target:=StagingCast.face_of(king,1.48)
+  for who: String in ["akissi"]:
+   var body:=StagingCast.find(place,place.story.cast,who)
+   var face:=FaceLife.of(body.frame)
+   assert_true(face.target.is_finite(),mode+": les yeux visent le roi")
+   if face.target.is_finite():assert_lt(face.target.distance_to(target),.12)
+   assert_false(face._mood.is_empty(),"une réaction retenue, sans sourire de repos")
+   var pose:=body.skeleton.get_node_or_null("JeuCorps") as PerformancePose
+   assert_not_null(pose)
+   if pose!=null:assert_lt(pose.last_gaze_error,10.,"le visage s’incline vers le mourant")
+  assert_lt(akissi.body.global_position.distance_to(at),.01,"position de scène conservée")
+  for follower: Dictionary in visible:
+   var face:=FaceLife.of(follower.model)
+   assert_true(face.target.is_finite(),str(follower.id)+": témoin attentif dès la chute")
+  assert_eq(place.state.party.to_dict(),party)
+  take.settle()
+  await wait_physics_frames(2)
+  var before: Transform3D=akissi.body.global_transform
+  var live_face:=FaceLife.of(akissi.frame)
+  var head_before: Basis=live_face._posed_space.basis
+  ScenePerformance.play(place.story,"essomba_yeux_fermes")
+  var next:=_take(place,"essomba_yeux_fermes")
+  next.set_process(false)
+  if mode!="reduit":
+   await wait_physics_frames(4)
+   assert_lt(Quaternion(live_face._posed_space.basis.orthonormalized()).angle_to(Quaternion(head_before.orthonormalized())),.08,"le raccord conserve aussi l’inclinaison réelle du visage")
+   assert_lt(akissi.body.global_position.distance_to(before.origin),.01,"aucun saut à l’approche du visage")
+   assert_lt(Quaternion(akissi.body.global_basis).angle_to(Quaternion(before.basis)),.03,"aucune rotation sèche au raccord")
+  else:
+   assert_null(next.camera,"le mode réduit rejoint directement le tableau sans mouvement de caméra")
+  next.settle()
+  place.story._end(false)
+  place.free()
+  await wait_physics_frames(2)

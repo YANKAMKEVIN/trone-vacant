@@ -413,6 +413,47 @@
             "pose": "couche_sol",
             "souffle": 0.05
           }
+        ],
+        "akissi": [
+          {
+            "temps": 0,
+            "position": [
+              -1.8,
+              -1.6
+            ],
+            "yaw": -155.8,
+            "pose": "",
+            "souffle": 0.08,
+            "regard": "essomba",
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              -1.8,
+              -1.6
+            ],
+            "yaw": 154,
+            "pose": "veille_roi",
+            "souffle": 0.08,
+            "regard": "essomba",
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              -1.8,
+              -1.6
+            ],
+            "yaw": 154,
+            "pose": "veille_roi",
+            "souffle": 0.08,
+            "regard": "essomba",
+            "humeur": "tristesse",
+            "expression": 0.65
+          }
         ]
       },
       "plans": [
@@ -577,6 +618,38 @@
             0,
             0
           ]
+        },
+        "veille_roi": {
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -8,
+            0,
+            -6
+          ],
+          "RightArm": [
+            -8,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ]
         }
       },
       "heros": {
@@ -671,7 +744,40 @@
           "champ": 32
         }
       },
-      "appoint": 0.3
+      "appoint": 0.3,
+      "compagnons_temoins": {
+        "regard": "essomba",
+        "humeur": "tristesse",
+        "expression": 0.55,
+        "duree_reaction": 0.8,
+        "pose": {
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -8,
+            0,
+            -6
+          ],
+          "RightArm": [
+            -8,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ]
+        }
+      }
     },
     "essomba_yeux_fermes": {
       "duree": 2.8,
@@ -884,6 +990,38 @@
             0,
             0
           ]
+        },
+        "veille_roi": {
+          "Spine2": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -8,
+            0,
+            -6
+          ],
+          "RightArm": [
+            -8,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ]
         }
       },
       "acteurs": {
@@ -896,7 +1034,8 @@
             ],
             "yaw": -155.8,
             "humeur": "tristesse",
-            "regard": "essomba"
+            "regard": "essomba",
+            "pose": "veille_roi"
           },
           {
             "temps": 0.8,
@@ -1104,7 +1243,8 @@
             0
           ]
         }
-      }
+      },
+      "debut_acteurs_courant": true
     },
     "kame_main_nale": {
       "duree": 2.5,

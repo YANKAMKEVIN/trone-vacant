@@ -1,0 +1,42 @@
+{
+  "base_runtime_commit": "76b3cd1188a086201afd9f1a24f2afe407aadc6a",
+  "sha256": {
+    "data/recit/interpretation_3d.json": "c4d165b161ed87b350cc9acbb464e3087a615e319dad3bc2f1ddc54cc4566506",
+    "tests/integration/test_essomba_witnesses.gd": "677a950528388dd2c774cae0506948a239fce9a087c21d3f8dd94f903e5325bf"
+  },
+  "donnees_avant_sha256": "edcce363c2377e732e8e253d0cff22e21e870a74db1aa971027514b5ec11b62e",
+  "test_final_identique_sur_copie_figee": true,
+  "captures": {
+    "before": {
+      "construite": true,
+      "finie": true,
+      "images": 429,
+      "reperes": [
+        {
+          "image": 125,
+          "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui."
+        },
+        {
+          "image": 217,
+          "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su."
+        }
+      ]
+    },
+    "after-v2": {
+      "construite": true,
+      "finie": true,
+      "images": 429,
+      "reperes": [
+        {
+          "image": 125,
+          "texte": "(Il glisse au pied de la colonne, celle où Kamé s'était caché enfant.) Tu frappes comme lui."
+        },
+        {
+          "image": 217,
+          "texte": "(Il s'agenouille.) Il m'a demandé de ne pas être injuste avec toi. Je n'ai pas su."
+        }
+      ]
+    }
+  },
+  "fermeture": "avant sept textures GPU ; après v1 quatorze ObjectDB / deux ressources ; après v2 avec fin explicite du récit avant destruction : aucune ressource signalée ; aucune fuite de jeu déduite"
+}

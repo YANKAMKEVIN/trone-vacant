@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Essomba — témoins attentifs dès le dernier souffle
+
+Akissi et les vrais compagnons visibles regardent le roi dès les derniers instants, avec réaction sobre, sans équipe imposée. Le geste suivant reprend la position, l’orientation et la posture ; inclinaison réelle du visage également contrôlée au raccord. Mode réduit instantané conservé. Régression finale sur 76b3 **68/88**, candidat ciblé **4 tests / 94 assertions** ; suite **76 scripts / 468 tests / 11 869 assertions, 253,027 s**, verte, quatre avertissements GUT / quatre dépréciations / 14 ObjectDB connus. Films construits de 429 images avant / après ; fermeture du conducteur final propre. Preuves `reference-essomba-attention/`. Main d’Akissi, cadrage initial, expressions et lumière restent ouverts ; continuité du nouveau lot au palais encore requise.
+
 ## Lueur de soin — mouvements réduits, passage rapide et reprise
 
 L’effet était construit avant la pose finale et flottait environ **51 cm** au-dessus de sa cible. Il suit maintenant le squelette après déformation et regarde la caméra depuis ce point ; effet / connexion détruits avec la scène. Régression sur 1404 **3/9**, candidat : trois écarts mesurés nuls, orientation / destruction contrôlées. Comparaison native contrôlée de 12 images avant / après ; caméra diagnostique explicitement distinguée du mode joué. Film normal complet de 529 images relu sur le contact et le retrait, fermeture propre.
