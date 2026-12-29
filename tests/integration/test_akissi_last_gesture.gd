@@ -54,7 +54,8 @@ func test_contact_and_closed_eyes_restore_over_the_existing_tableau() -> void:
   await wait_process_frames(8)
   var pose:PerformancePose=second.actors.akissi.pose
   assert_lt(float(pose.last_contact_error.get("Left",INF)),.04,"la main atteint le visage sans allonger le bras")
-  var eyelids:=face.head_space().affine_inverse()*Vector3(0,.085,.085)
+  assert_true(face._posed_space_valid,"repère de tête réellement publié après déformation")
+  var eyelids:=face._posed_space.affine_inverse()*Vector3(0,.085,.085)
   assert_lt((pose.last_points.LeftHand as Vector3).distance_to(eyelids),.04,"la paume atteint les paupières, pas seulement la nuque")
   assert_lt(pose.last_foot_error,.01,"les appuis sont conservés")
   second.settle()

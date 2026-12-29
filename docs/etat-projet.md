@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Contrôle ciblé du palais — mesure corrigée, nettoyage à reprendre
+
+Une sélection différente du palais a exposé deux résultats rouges malgré la suite élargie précédente : contact mesuré depuis la tête avant déformation, et paupières restant à 0,2 après nettoyage de prises superposées. La mesure utilise désormais le repère réellement publié, avec la même tolérance de 4 cm ; le défaut de mesure ne doit pas être présenté comme une main ayant reculé. Le nettoyage des paupières est un défaut distinct en cours de correction ; aucun nouveau verdict global vert n’est avancé avant cette reprise.
+
 ## Essomba — témoins attentifs dès le dernier souffle
 
 Akissi et les vrais compagnons visibles regardent le roi dès les derniers instants, avec réaction sobre, sans équipe imposée. Le geste suivant reprend la position, l’orientation et la posture ; inclinaison réelle du visage également contrôlée au raccord. Mode réduit instantané conservé. Régression finale sur 76b3 **68/88**, candidat ciblé **4 tests / 94 assertions** ; suite **76 scripts / 468 tests / 11 869 assertions, 253,027 s**, verte, quatre avertissements GUT / quatre dépréciations / 14 ObjectDB connus. Films construits de 429 images avant / après ; fermeture du conducteur final propre. Preuves `reference-essomba-attention/`. Main d’Akissi, cadrage initial, expressions et lumière restent ouverts ; continuité du nouveau lot au palais encore requise.
