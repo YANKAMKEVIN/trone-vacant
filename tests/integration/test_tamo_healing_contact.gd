@@ -235,3 +235,30 @@ func test_the_approach_stops_before_sika_lowers_her_knees_and_hands() -> void:
  take.settle()
  place.free()
  await wait_process_frames(2)
+
+func test_continuous_care_keeps_both_hands_reachable_through_the_hold() -> void:
+ var place := await _place()
+ ScenePerformance.play(place.story,"tamo_soin")
+ var take := place.get_node("Interpretation") as ScenePerformance
+ var maximum := {"Left":0.0,"Right":0.0}
+ var samples := 0
+ for frame in 360:
+  await wait_physics_frames(1)
+  if not take.playing or take.time >= 4.25: break
+  if take.time < 2.2: continue
+  samples += 1
+  for side: String in maximum:
+   maximum[side] = maxf(maximum[side],float(take.hero.pose.last_contact_error.get(side,INF)))
+ assert_gt(samples,15,"lecture réelle, sans sauter directement au tableau de soin")
+ assert_gte(take.time,4.2,"le conducteur atteint le maintien sans attente non bornée")
+ for side: String in maximum:
+  assert_lt(float(maximum[side]),.04,side+": contact tenu pendant la lecture continue")
+ take.settle()
+ for frame in 90:
+  await wait_physics_frames(1)
+  for side: String in maximum:
+   maximum[side] = maxf(maximum[side],float(take.hero.pose.last_contact_error.get(side,INF)))
+ for side: String in maximum:
+  assert_lt(float(maximum[side]),.04,side+": le tableau tenu ne reprend pas un repos qui écarte les mains")
+ place.free()
+ await wait_process_frames(2)

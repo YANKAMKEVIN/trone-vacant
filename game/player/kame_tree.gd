@@ -14,6 +14,8 @@ static func build(player: AnimationPlayer, loco: Locomotion) -> AnimationTree:
 	var root := AnimationNodeBlendTree.new()
 	var nodes := {
 		"idle": _clip(loco.clips.idle), "walk": _clip(loco.clips.walk),
+		"seek_idle": AnimationNodeTimeSeek.new(),
+		"idle_rate": AnimationNodeTimeScale.new(),
 		"run_clip": _clip(loco.clips.run), "seek_walk": AnimationNodeTimeSeek.new(),
 		"seek_run": AnimationNodeTimeSeek.new(), "run": AnimationNodeBlend2.new(),
 		"move": AnimationNodeBlend2.new(), "gest_clip": _clip(""),
@@ -28,7 +30,9 @@ static func build(player: AnimationPlayer, loco: Locomotion) -> AnimationTree:
 	root.connect_node("seek_run", 0, "run_clip")
 	root.connect_node("run", 0, "seek_walk")
 	root.connect_node("run", 1, "seek_run")
-	root.connect_node("move", 0, "idle")
+	root.connect_node("seek_idle", 0, "idle")
+	root.connect_node("idle_rate", 0, "seek_idle")
+	root.connect_node("move", 0, "idle_rate")
 	root.connect_node("move", 1, "run")
 	# Clip d'exploration (geste, arrêt, demi-tour) mêlé au déplacement ([ExplorationClips]).
 	root.connect_node("seek_gest", 0, "gest_clip")

@@ -1,0 +1,41 @@
+{
+  "base_commit": "5d2075ab",
+  "fps": 24,
+  "audio": false,
+  "frames": 529,
+  "constructed_checkpoint": true,
+  "scene_finished": true,
+  "review_head_seconds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "review_tail_seconds": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "native_closure": {
+    "ObjectDB": 24,
+    "resources": 6
+  },
+  "warnings": [
+    "Visage sous panneau : tribut_corde insert collecteur baisser 0.07, avant la capture du soin"
+  ],
+  "candidate_runtime_files": {
+    "game/player/kame_tree.gd": "5d84e2af95b39cd4f7b01163587fb5e5963582576955ae6d5c6c8aa3ea877201",
+    "game/story/scene_performance.gd": "c0b210395899b097baf7c091c0b47572817359c6641f6909db15c715e350b6fa",
+    "game/story/performance_hero_base.gd": "326bc00cfa4257fc2b5d7fc735f4504415d9788cdf77e5c60f6c75152e841e51",
+    "data/recit/interpretation_3d.json": "1e3f28aa61095880c2223675fea23c25c55d3e2c0cfa3ef03175c2b43d741b1a"
+  },
+  "regression_sha256": "651fc465b6a4c562ad13c9303c49c20a0bad8dc84b42ff963a0635a7a7e613e9"
+}

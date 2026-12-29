@@ -3,6 +3,14 @@
 _Mis à jour le 2026-12-29._
 
 
+## Soin de Tamo — base stable pendant le geste et le tableau
+
+Le nouveau test lit réellement la prise puis maintient le tableau : ancien code **6b4a7e1d, 109/113 assertions**, rouge (jusqu’à **18,2 cm** à droite), candidat vert. Base de repos tenue sur les seules prises Tamo, arbre de locomotion conservé et vitesse rendue à la libération ; appui rapproché de 2 cm et buste moins penché. Les premières postures qui rapprochaient trop les fronts sont rejetées. Respiration, durée, identité, histoire et gains conservés.
+
+Validation déterministe headless / Dummy : **69 scripts / 440 tests / 11 337 assertions, 86,59 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations, 18 ObjectDB à la fermeture. Première suite à cadence libre interrompue au délai de **300 s**, pas comptée comme réussie ; sortie de combat isolée verte. Après attente QA bornée sur les images physiques, enchaînement soin → sorties de combat à cadence libre : **14 tests / 163 assertions, 17,362 s**, tous réussis. Relecture native de 529 images / 22,04 s, scène terminée, caméra / panneau réels, fenêtre minimisée et MP4 sans son ; fermeture : 24 ObjectDB / six ressources. Preuves `reference-tamo-base/`.
+
+**Le soin n’est pas terminé visuellement.** Mesure indépendante finale sur la même image des deux corps : paumes à **51,5 / 51,4 mm** du vêtement ; repères à **77,4 / 78,4 mm**. L’impression de mains flottantes est donc un défaut visible confirmé, malgré les tests IK verts. Calibration des vraies paumes et de la surface à poursuivre ; vêtements au relevé, bandeau d’objectif, expressions et éclairage restent ouverts. Le prochain parcours continu devra identifier le commit livré.
+
 ## Main d’appui de Ndèye — surface réellement posée
 
 Repère mesuré sur le GLB existant et ouverture douce du pouce pendant l’appui. Mains, doigts et os ne sont pas remplacés ; le buste n’est pas abaissé. Trois phases (chute, soin, reprise) partagent la nouvelle hauteur d’appui. Repères chargés une fois, ouverture pondérée par le contact, autres corps inchangés par défaut.

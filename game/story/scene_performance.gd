@@ -287,13 +287,11 @@ func _focus(shot: Dictionary, k: float) -> Vector3:
 func _apply_hero(at: float) -> void:
 	if hero.is_empty(): return
 	var sample := _sample(spec.heros[place.player.hero], at)
-	var model: KameModel = hero.model
 	var point: Array = sample.position
 	place.player.position = Vector3(point[0], place.layout.ground_y(point[0], point[1]), point[1])
 	place.player.set_facing(deg_to_rad(float(sample.yaw)))
 	var walking := bool(sample.marche) and at < float(spec.duree)
-	model.animate(float(sample.vitesse) if walking else 0.0, 0.0, maxf(0.0, at - float(hero.time)))
-	if model.life != null: model.life.external = 0.0
+	preload("res://game/story/performance_hero_base.gd").update(self, sample, walking, at)
 	hero.time = at
 	var pose: PerformancePose = hero.pose
 	pose.angles = sample.pose
@@ -385,6 +383,7 @@ func _release_hero() -> void:
 		if is_instance_valid(hero.model):
 			var model: KameModel = hero.model
 			model.remove_meta("garde_pose")
+			model.tree.set("parameters/idle_rate/scale", 1.0)
 			if model.life != null: model.life.external = hero.life
 	hero.clear()
 
