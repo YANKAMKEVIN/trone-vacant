@@ -165,7 +165,7 @@ static func turn_toward(skel: Skeleton3D, bone: int, from: Vector3, to: Vector3)
 
 
 ## Le repère de face vient du repos du rig : indépendant de l'axe propre de l'os Mixamo.
-static func look(skel: Skeleton3D, frame: Node3D, target: Vector3) -> float:
+static func look(skel: Skeleton3D, frame: Node3D, target: Vector3, maximum_degrees: float = 38.0) -> float:
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head < 0:
 		return INF
@@ -175,8 +175,9 @@ static func look(skel: Skeleton3D, frame: Node3D, target: Vector3) -> float:
 	var toward := (target - point(skel, head)).normalized()
 	var rotation := Quaternion(current, toward)
 	var angle := rotation.get_angle()
-	if angle > deg_to_rad(38.0):
-		rotation = Quaternion.IDENTITY.slerp(rotation, deg_to_rad(38.0) / angle)
+	var limit := deg_to_rad(clampf(maximum_degrees,0.0,38.0))
+	if angle > limit:
+		rotation = Quaternion.IDENTITY.slerp(rotation, limit / angle)
 	var pose := skel.get_bone_global_pose(head)
 	pose.basis = skel.global_basis.inverse() * Basis(rotation) * skel.global_basis * pose.basis
 	skel.set_bone_global_pose(head, pose)

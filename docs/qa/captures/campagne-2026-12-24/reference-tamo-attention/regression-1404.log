@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_74880] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/integration/test_tamo_care_attention.gd
+* test_sika_watches_the_wound_during_care_then_the_partner_when_standing
+    [Failed]:  une cible réelle pendant le geste
+      at line 31
+    [Failed]:  les yeux accompagnent la tête
+      at line 32
+    [Failed]:  [0.01150990370661] expected to be > than [0.025]:  les deux silhouettes de tête restent séparées
+      at line 68
+TAMO_HEAD_CLEARANCE false 21914 181 1184 0.01150990370661
+TAMO_ATTENTION false inf (inf, inf, inf)
+    --- Awaiting 40 physics frames  ---
+    [Failed]:  une cible réelle pendant le geste
+      at line 31
+    [Failed]:  les yeux accompagnent la tête
+      at line 32
+    [Failed]:  [0.01182139199227] expected to be > than [0.025]:  les deux silhouettes de tête restent séparées
+      at line 68
+TAMO_HEAD_CLEARANCE true 21914 181 1189 0.01182139199227
+TAMO_ATTENTION true inf (inf, inf, inf)
+0/1 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/integration/test_tamo_care_attention.gd
+- test_sika_watches_the_wound_during_care_then_the_partner_when_standing
+    [Failed]:  une cible réelle pendant le geste
+          at line 31
+    [Failed]:  les yeux accompagnent la tête
+          at line 32
+    [Failed]:  [0.01150990370661] expected to be > than [0.025]:  les deux silhouettes de tête restent séparées
+          at line 68
+    [Failed]:  une cible réelle pendant le geste
+          at line 31
+    [Failed]:  les yeux accompagnent la tête
+          at line 32
+    [Failed]:  [0.01182139199227] expected to be > than [0.025]:  les deux silhouettes de tête restent séparées
+          at line 68
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           11/17
+Time              2.241s
+
+
+---- 1 failing tests ----
+

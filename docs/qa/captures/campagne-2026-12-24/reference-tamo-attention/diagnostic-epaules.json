@@ -1,0 +1,32 @@
+[
+  {
+    "delta": 10,
+    "code": 0,
+    "mesures": [
+      "TAMO_SKIN false Left {\"minimum\":0.000114094687284185,\"palm_contacts\":9,\"palm_minimum\":0.000767257510972069,\"signed_minimum\":-0.00200883555226028,\"triangles\":2440}",
+      "TAMO_SKIN false Right {\"minimum\":0.000652239506721237,\"palm_contacts\":4,\"palm_minimum\":0.00345957658550343,\"signed_minimum\":-0.0018586345249787,\"triangles\":2446}",
+      "TAMO_SKIN true Left {\"minimum\":0.000138647322428789,\"palm_contacts\":9,\"palm_minimum\":0.000740154648717677,\"signed_minimum\":-0.00205382169224322,\"triangles\":2430}",
+      "TAMO_SKIN true Right {\"minimum\":0.000833225555873944,\"palm_contacts\":3,\"palm_minimum\":0.00351904582199763,\"signed_minimum\":-0.00182122550904751,\"triangles\":2447}"
+    ]
+  },
+  {
+    "delta": 20,
+    "code": 0,
+    "mesures": [
+      "TAMO_SKIN false Left {\"minimum\":0.000111266658322287,\"palm_contacts\":10,\"palm_minimum\":0.000691263248214954,\"signed_minimum\":-0.00200004363432527,\"triangles\":2440}",
+      "TAMO_SKIN false Right {\"minimum\":0.000645532733354394,\"palm_contacts\":3,\"palm_minimum\":0.00347328971597955,\"signed_minimum\":-0.0018586345249787,\"triangles\":2446}",
+      "TAMO_SKIN true Left {\"minimum\":0.000183025978636096,\"palm_contacts\":10,\"palm_minimum\":0.000759374515143348,\"signed_minimum\":-0.0020722602494061,\"triangles\":2430}",
+      "TAMO_SKIN true Right {\"minimum\":0.000828814997249177,\"palm_contacts\":3,\"palm_minimum\":0.00353100101817058,\"signed_minimum\":-0.00182122550904751,\"triangles\":2447}"
+    ]
+  },
+  {
+    "delta": -10,
+    "code": 1,
+    "mesures": [
+      "TAMO_SKIN false Left {\"minimum\":0.021387820672689,\"palm_contacts\":0,\"palm_minimum\":0.031915742583041,\"signed_minimum\":0.0178262703120708,\"triangles\":2440}",
+      "TAMO_SKIN false Right {\"minimum\":0.0226834409428425,\"palm_contacts\":0,\"palm_minimum\":0.0288902475227693,\"signed_minimum\":0.0214323326945305,\"triangles\":2446}",
+      "TAMO_SKIN true Left {\"minimum\":0.0229161943062774,\"palm_contacts\":0,\"palm_minimum\":0.0338344491719585,\"signed_minimum\":0.0190141350030899,\"triangles\":2430}",
+      "TAMO_SKIN true Right {\"minimum\":0.0198797354701388,\"palm_contacts\":0,\"palm_minimum\":0.0261685007147752,\"signed_minimum\":0.0179037880152464,\"triangles\":2447}"
+    ]
+  }
+]

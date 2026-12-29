@@ -2,7 +2,8 @@ extends RefCounted
 ## Repère d'un contact ou d'un regard : point du lieu, ou os d'un vrai corps.
 
 static func make(place: Place, data: Dictionary) -> Dictionary:
-	var result := {"coude_serre":bool(data.get("coude_serre",false)),
+	var result := {"rotation_max_deg":clampf(float(data.get("rotation_max_deg",38.0)),0.0,38.0),
+		"coude_serre":bool(data.get("coude_serre",false)),
 		"doigts_etendus":bool(data.get("doigts_etendus",false)),
 		"direction_doigts":_vector(data.get("direction_doigts",[])),
 		"normale":_vector(data.get("normale",[0,1,0])), "paume_sol":bool(data.get("paume_sol",false))}

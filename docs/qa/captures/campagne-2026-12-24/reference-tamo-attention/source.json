@@ -1,0 +1,31 @@
+{
+  "base_commit": "e2b7cee66fe41229e9ff96ba50ca0834a522201a",
+  "sha256": {
+    "data/recit/interpretation_3d.json": "edcce363c2377e732e8e253d0cff22e21e870a74db1aa971027514b5ec11b62e",
+    "game/story/performance_binding.gd": "cb086e6f8b364084093696a8ce8fd7e9d199a4a113506d125e254343718f7a60",
+    "game/characters/performance_pose.gd": "1de841705df6a880ea2d4bf34cd9213505f71708b543b03744631e3e3e5450bc",
+    "game/characters/performance_reach.gd": "cd280ce64fffd6c17750bb8f6624713eaa3c7b33a69dde8593ff48571cdb1d7d",
+    "tests/helpers/skin_contact_probe.gd": "fdf727bdfeca14e99ea1200a9714fe2bf5a8b92b731038383a99741d39ba12e8",
+    "tests/integration/test_tamo_care_attention.gd": "bac0d3387bbdfab1c19577a0113c83c0ff62e6bc1f9be2d2b38c202f822e23db"
+  },
+  "capture": {
+    "construite": true,
+    "finie": true,
+    "images": 529,
+    "reperes": [
+      {
+        "image": 193,
+        "texte": "C'était la dernière. Ils en ont pris neuf avant. Je ne pleure pas pour une vache, guérisseuse. Je pleure parce que je l'ai laissée partir."
+      },
+      {
+        "image": 285,
+        "texte": "Je m'appelle Tamo. Je connais chaque sentier des falaises. Les lycaons descendent sur les bergeries, ces nuits-ci. Si tu y montes, je viens."
+      },
+      {
+        "image": 378,
+        "texte": "Il parle peu, mais quand il parle, il dit oui. Je l'aime bien."
+      }
+    ]
+  },
+  "sonde_baseline": "runtime et assets 1404 ; test final et extension région de skin_contact_probe fournis comme instrumentation ; helper suivi rétabli après diagnostic"
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "rotation_max": 0,
+    "tamo_head": 18,
+    "code": 1,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 181 1184 0.01150990370661",
+      "TAMO_ATTENTION false 35.5046722680874 (113.2319, 7.572212, 51.07708)",
+      "TAMO_HEAD_CLEARANCE true 21914 181 1189 0.01182139199227",
+      "TAMO_ATTENTION true 35.4932180408492 (113.2319, 7.572228, 51.07724)"
+    ]
+  },
+  {
+    "rotation_max": 6,
+    "tamo_head": 18,
+    "code": 0,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 182 1184 0.00878413207829",
+      "TAMO_ATTENTION false 29.5046686860276 (113.2319, 7.572212, 51.07708)",
+      "\u001b[0mTAMO_HEAD_CLEARANCE true 21914 182 1189 0.00870039314032",
+      "TAMO_ATTENTION true 29.4932144587894 (113.2319, 7.572228, 51.07724)"
+    ]
+  },
+  {
+    "rotation_max": 12,
+    "tamo_head": 18,
+    "code": 0,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 182 1184 0.00682028289884",
+      "TAMO_ATTENTION false 23.5046668115151 (113.2319, 7.572212, 51.07708)",
+      "\u001b[0mTAMO_HEAD_CLEARANCE true 21914 182 1189 0.00679914793",
+      "TAMO_ATTENTION true 23.4932108767297 (113.2319, 7.572228, 51.07724)"
+    ]
+  },
+  {
+    "rotation_max": 38,
+    "tamo_head": 18,
+    "code": 1,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 181 1184 0.00110990495887",
+      "TAMO_ATTENTION false 0.00000638905713 (113.2319, 7.572212, 51.07708)",
+      "TAMO_HEAD_CLEARANCE true 21914 181 1189 0.00080086628441",
+      "TAMO_ATTENTION true 0.000004829673 (113.2319, 7.572228, 51.07724)"
+    ]
+  }
+]

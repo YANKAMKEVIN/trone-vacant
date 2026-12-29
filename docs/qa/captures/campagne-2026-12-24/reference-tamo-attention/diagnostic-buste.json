@@ -1,0 +1,35 @@
+[
+  {
+    "rotation_max": 12,
+    "code": 0,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 181 1184 0.02101007290184",
+      "TAMO_ATTENTION false 24.7578101562738 (113.2319, 7.572212, 51.07708)",
+      "\u001b[0mTAMO_HEAD_CLEARANCE true 21914 181 1189 0.02155194245279",
+      "TAMO_ATTENTION true 24.7472250706075 (113.2319, 7.572228, 51.07724)"
+    ],
+    "sika_spine": -4
+  },
+  {
+    "rotation_max": 12,
+    "code": 0,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 181 1184 0.05496845766902",
+      "TAMO_ATTENTION false 26.0724456941301 (113.2319, 7.572212, 51.07708)",
+      "\u001b[0mTAMO_HEAD_CLEARANCE true 21914 181 1189 0.05535163357854",
+      "TAMO_ATTENTION true 26.0626426651238 (113.2319, 7.572228, 51.07724)"
+    ],
+    "sika_spine": -8
+  },
+  {
+    "rotation_max": 6,
+    "code": 1,
+    "mesures": [
+      "TAMO_HEAD_CLEARANCE false 21914 182 1184 0.02888912893832",
+      "TAMO_ATTENTION false 30.7578137383336 (113.2319, 7.572212, 51.07708)",
+      "TAMO_HEAD_CLEARANCE true 21914 182 1189 0.02927019633353",
+      "TAMO_ATTENTION true 30.7472303602146 (113.2319, 7.572228, 51.07724)"
+    ],
+    "sika_spine": -4
+  }
+]

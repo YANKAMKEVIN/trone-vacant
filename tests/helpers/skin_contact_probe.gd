@@ -1,6 +1,8 @@
 extends SkeletonModifier3D
 var model: Node3D
 var side := ""
+## Région osseuse optionnelle pour mesurer aussi les visages sans changer le corps cible.
+var region := ""
 var points: Array = []
 var triangles: Array = []
 var groups: Array[String] = []
@@ -56,7 +58,7 @@ func _process_modification_with_delta(_delta: float):
     rest_error=maxf(rest_error,(skeleton.global_transform*original).distance_to(mesh.global_transform*vertices[v]))
     var rendered:=skeleton.global_transform*current
     world.append(rendered)
-    if side!="" and name_.contains(side+"Hand"):
+    if (side!="" and name_.contains(side+"Hand")) or (region!="" and name_.contains(region)):
      points.append(rendered)
      groups.append(name_)
    if side=="":

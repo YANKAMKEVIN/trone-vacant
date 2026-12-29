@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-29._
 
 
+## Soin de Tamo — intention et silhouettes
+
+Sika suit la plaie avec une inclinaison de tête limitée à 12° ; buste plus droit de 6°, épaules préparées pour conserver les contacts. Essai trop penché rejeté visuellement ; correction isolée du buste rejetée après régression de paume. Échantillon du haut des têtes : **3,3 / 5,0 cm** de séparation normal / réduit contre environ 1,2 cm avant ; mesure bornée, pas une preuve exhaustive de collision. Les paumes restent à **0,2–3,6 mm**. Régression finale sur 1404 **11/17**, candidat ciblé **31 tests / 648 assertions, 47,001 s**, vert. Film natif final de 529 images relu sur le geste et le raccord. Preuves `reference-tamo-attention/`. L’ancrage de lueur en mouvements réduits est un défaut distinct à corriger ; vêtements, accessoires, lumière et expressions restent ouverts.
+
 ## Regard — repère de tête joué
 
 Les iris lisaient une pose antérieure à la retouche de dialogue. Ils utilisent désormais le repère publié après déformation, sur les visages HD et projetés ; cibles et rotations de tête conservées. Régression sur 1404 : deux tests rouges, 8/10 assertions ; candidat 10/10. Dans le soin réel construit, 508 échantillons : écart médian de regard **0,13074 → 0,00456** en coordonnées shader, orientation de tête inchangée. Film natif de 529 images relu sur l’écoute, gain fin et cheveux encore masquants ; expressions non déclarées abouties.

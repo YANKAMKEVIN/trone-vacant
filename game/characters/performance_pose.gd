@@ -139,7 +139,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var wanted := _target(focus)
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
-		last_gaze_error = PerformanceReach.look(skel, frame, focus_point)
+		last_gaze_error = PerformanceReach.look(skel, frame, focus_point, float(focus.get("rotation_max_deg",38.0)))
 		if is_instance_valid(_face): _face.look(focus_point)
 	var head := DialoguePose.bone_of(skel, "Head")
 	if head >= 0:
