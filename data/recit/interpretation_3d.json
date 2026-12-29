@@ -1032,6 +1032,53 @@
             0,
             0
           ]
+        },
+        "couche_sol": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "LeftArm": [
+            0,
+            -90,
+            0
+          ],
+          "RightArm": [
+            0,
+            110,
+            0
+          ],
+          "LeftForeArm": [
+            0,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            0,
+            0,
+            0
+          ],
+          "_poing_Left": [
+            12,
+            0,
+            0
+          ],
+          "_poing_Right": [
+            12,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            15,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            15,
+            0,
+            0
+          ]
         }
       },
       "acteurs": {
@@ -1095,6 +1142,38 @@
             "humeur": "tristesse",
             "regard": "essomba"
           }
+        ],
+        "essomba": [
+          {
+            "temps": 0,
+            "position": [
+              -2.8,
+              -0.5
+            ],
+            "yaw": 145,
+            "clip": "chute",
+            "clip_vitesse": 1.0,
+            "clip_fin": true,
+            "humeur": "neutre",
+            "pose": "couche_sol",
+            "souffle": 0,
+            "expression": 0
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -2.8,
+              -0.5
+            ],
+            "yaw": 145,
+            "clip": "chute",
+            "clip_vitesse": 1.0,
+            "clip_fin": true,
+            "humeur": "neutre",
+            "pose": "couche_sol",
+            "souffle": 0,
+            "expression": 0
+          }
         ]
       },
       "contacts": {
@@ -1124,7 +1203,7 @@
       },
       "temoins": {
         "essomba": {
-          "humeur": "tristesse",
+          "humeur": "neutre",
           "yeux_fermes": 1.0,
           "debut_yeux": 1.35,
           "duree_yeux": 0.45
@@ -32973,7 +33052,9 @@
             "pose": "",
             "souffle": 0.2,
             "depuis_joueur": true,
-            "contact": 0
+            "contact": 0,
+            "humeur": "solennel",
+            "expression": 0.45
           },
           {
             "temps": 0.65,
@@ -32984,7 +33065,9 @@
             "yaw": -128.1,
             "pose": "",
             "souffle": 0.2,
-            "contact": 0
+            "contact": 0,
+            "humeur": "solennel",
+            "expression": 0.45
           },
           {
             "temps": 1.5,
@@ -32995,7 +33078,9 @@
             "yaw": -128.1,
             "pose": "soigne",
             "souffle": 0.2,
-            "contact": 0
+            "contact": 0,
+            "humeur": "solennel",
+            "expression": 0.45
           },
           {
             "temps": 2.0,
@@ -33006,7 +33091,9 @@
             "yaw": -128.1,
             "pose": "soigne",
             "souffle": 0.2,
-            "contact": 1
+            "contact": 1,
+            "humeur": "solennel",
+            "expression": 0.45
           },
           {
             "temps": 4.4,
@@ -33017,7 +33104,9 @@
             "yaw": -128.1,
             "pose": "soigne",
             "souffle": 0.2,
-            "contact": 1
+            "contact": 1,
+            "humeur": "solennel",
+            "expression": 0.45
           }
         ]
       },
@@ -33484,7 +33573,8 @@
           ],
           "rotation_max_deg": 12.0
         }
-      }
+      },
+      "expressions_progressives": true
     },
     "ngambi_fuite": {
       "actif": false,
@@ -58561,7 +58651,9 @@
             "pose": "soigne",
             "contact": 1,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "solennel",
+            "expression": 0.45
           },
           {
             "temps": 0.7,
@@ -58573,7 +58665,9 @@
             "pose": "soigne",
             "contact": 0,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "solennel",
+            "expression": 0.45
           },
           {
             "temps": 1.3,
@@ -58585,7 +58679,9 @@
             "pose": "retrait",
             "contact": 0,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "tendresse",
+            "expression": 0.25
           },
           {
             "temps": 2,
@@ -58597,7 +58693,9 @@
             "pose": "appui_genou",
             "contact": 0,
             "souffle": 0.12,
-            "regard": ""
+            "regard": "",
+            "humeur": "tendresse",
+            "expression": 0.25
           },
           {
             "temps": 3.2,
@@ -58609,7 +58707,9 @@
             "pose": "",
             "contact": 0,
             "souffle": 0.12,
-            "regard": "tamo"
+            "regard": "tamo",
+            "humeur": "tendresse",
+            "expression": 0.25
           },
           {
             "temps": 3.6,
@@ -58621,7 +58721,9 @@
             "pose": "",
             "contact": 0,
             "souffle": 0.12,
-            "regard": "tamo"
+            "regard": "tamo",
+            "humeur": "tendresse",
+            "expression": 0.25
           }
         ]
       },
@@ -58750,8 +58852,8 @@
             "contact": 0,
             "souffle": 0.12,
             "regard": "",
-            "humeur": "tristesse",
-            "expression": 0.65
+            "humeur": "solennel",
+            "expression": 0.4
           },
           {
             "temps": 3.1,
@@ -58764,8 +58866,8 @@
             "contact": 0,
             "souffle": 0.12,
             "regard": "sika",
-            "humeur": "tristesse",
-            "expression": 0.65
+            "humeur": "tendresse",
+            "expression": 0.22
           },
           {
             "temps": 3.6,
@@ -58778,8 +58880,8 @@
             "contact": 0,
             "souffle": 0.12,
             "regard": "sika",
-            "humeur": "tristesse",
-            "expression": 0.65
+            "humeur": "tendresse",
+            "expression": 0.22
           }
         ]
       },
@@ -59244,7 +59346,8 @@
         "tamo_soin"
       ],
       "libere_heros_apres": true,
-      "libere_acteurs_apres": false
+      "libere_acteurs_apres": false,
+      "expressions_progressives": true
     },
     "essomba_recueillement": {
       "duree": 2.2,
@@ -59537,7 +59640,7 @@
       },
       "temoins": {
         "essomba": {
-          "humeur": "tristesse",
+          "humeur": "neutre",
           "yeux_fermes": 1.0,
           "debut_yeux": 0,
           "duree_yeux": 0.1

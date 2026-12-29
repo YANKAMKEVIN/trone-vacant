@@ -3,11 +3,11 @@
 _Mis à jour le 2026-12-29._
 
 
-## Références — validation finale 4c5b2974
+## Références Tamo / Essomba — transitions émotionnelles
 
-**80 scripts / 480 tests / 12 043 assertions, 351,371 s**, tous verts ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Données / taille / droits / traductions : **2 127 / 1 848 fichiers ≤400 lignes / 2 922 assets / 5 035 textes**, contrôles réussis.
+Soulagement retenu de Tamo après le contact, concentration puis douceur de Sika ; fondu d’humeurs opt-in aux deux prises de soin. Essomba ne garde plus de respiration dans son tableau mort ; bouche détendue, mêmes positions et clips. Textes / durées / conséquences inchangés. Régression **9/18**, candidat **18/18** ; suite **81 scripts / 482 tests / 12 061 assertions, 263,737 s**, verte, quatre avertissements GUT / quatre dépréciations / 14 ObjectDB connus. Deux films construits relus ; preuves `reference-emotions/`. Continuités figées à produire pour ce nouveau lot.
 
-Palais depuis vraie sortie QA du siège, **13 344 fichiers / assets figés, zéro dérive** : **1 293,89 s bot / 169,35 s réelles**, session valide, état final strictement identique à 1404, deux reconstructions strictes valides. Films Ngono / serment (2 798 images) et Essomba (498) relus aux instants critiques ; sept textures GPU de fermeture. Les prises sans texte de Tamo et Essomba ont aussi été relues : soin, recueillement et retour compréhensibles, mais dernier souffle, doigts, tissus et expressions ne sont pas déclarés aboutis. Demandes artistiques Akissi / robe Sika / châle Ngono restent nécessaires. Preuves `reference-akissi-peau/`. Même branche, aucune fusion, volume et sauvegardes personnels préservés ; aucune note 18/20 automatique.
+Les scènes ne sont pas déclarées abouties : robe, finesse des doigts et expressions encore perfectibles. Nouveau prototype de vrai rig cinq doigts testé sur copie indépendante, modèle partagé inchangé. Dernier lot antérieur : continuité **4c5b2974**, 13 344 fichiers / assets figés sans dérive, palais 1 293,89 s bot / 169,35 s réelles, état final strictement identique à 1404 et deux reconstructions valides. Même branche, aucune fusion ; tests headless/Dummy et natifs minimisés / muets.
 
 ## Akissi — vraie peau plutôt que repère de poignet
 

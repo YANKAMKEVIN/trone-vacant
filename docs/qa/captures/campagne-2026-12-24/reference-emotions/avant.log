@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_90188] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_reference_emotional_beats.gd
+[0m* test_relief_follows_the_care_and_stays_restrained
+[31m    [Failed]:  [0mSika est concentrée, pas un visage de repos
+      at line 50
+[31m    [Failed]:  [0m[-0.4225] expected to be > than [0.0]:  relâchement après le relevé
+      at line 57
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.0]:  réponse douce de Sika
+      at line 59
+* test_the_last_breath_stops_before_the_closed_eyes_are_held
+[31m    [Failed]:  [0m[0.05] expected to equal [0.0]:  skip: immobilité finale, pas une respiration perpétuelle
+      at line 76
+[31m    [Failed]:  [0m[-0.55249999999999999112] expected to equal [0.0] +/- [0.001]:  mâchoire détendue au repos final
+      at line 79
+[31m    [Failed]:  [0m[0.05] expected to equal [0.0]:  reduced: immobilité finale, pas une respiration perpétuelle
+      at line 76
+[31m    [Failed]:  [0m[-0.55249999999999999112] expected to equal [0.0] +/- [0.001]:  mâchoire détendue au repos final
+      at line 79
+[31m    [Failed]:  [0m[0.05] expected to equal [0.0]:  restore: immobilité finale, pas une respiration perpétuelle
+      at line 76
+[31m    [Failed]:  [0m[-0.55249999999999999112] expected to equal [0.0] +/- [0.001]:  mâchoire détendue au repos final
+      at line 79
+[1m0/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_reference_emotional_beats.gd
+[0m- test_relief_follows_the_care_and_stays_restrained
+[31m    [Failed]:  [0mSika est concentrée, pas un visage de repos
+          at line 50
+[31m    [Failed]:  [0m[-0.4225] expected to be > than [0.0]:  relâchement après le relevé
+          at line 57
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.0]:  réponse douce de Sika
+          at line 59
+- test_the_last_breath_stops_before_the_closed_eyes_are_held
+[31m    [Failed]:  [0m[0.05] expected to equal [0.0]:  skip: immobilité finale, pas une respiration perpétuelle
+          at line 76
+[31m    [Failed]:  [0m[-0.55249999999999999112] expected to equal [0.0] +/- [0.001]:  mâchoire détendue au repos final
+          at line 79
+[31m    [Failed]:  [0m[0.05] expected to equal [0.0]:  reduced: immobilité finale, pas une respiration perpétuelle
+          at line 76
+[31m    [Failed]:  [0m[-0.55249999999999999112] expected to equal [0.0] +/- [0.001]:  mâchoire détendue au repos final
+          at line 79
+[31m    [Failed]:  [0m[0.05] expected to equal [0.0]:  restore: immobilité finale, pas une respiration perpétuelle
+          at line 76
+[31m    [Failed]:  [0m[-0.55249999999999999112] expected to equal [0.0] +/- [0.001]:  mâchoire détendue au repos final
+          at line 79
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests      none
+Failing Tests         2
+Asserts            9/18
+Time              2.542s
+
+
+[31m---- 2 failing tests ----
+[0m

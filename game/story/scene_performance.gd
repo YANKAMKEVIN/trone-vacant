@@ -203,7 +203,7 @@ func _apply(at: float) -> void:
 		pose.focus = _binding({"acteur": str(sample.get("regard", "")), "os": "Head"})
 		var face := FaceLife.of(actor.model)
 		if face != null:
-			face.feel(str(sample.get("humeur", "")), float(sample.get("expression", 0.75)))
+			preload("res://game/story/performance_expression.gd").apply(face,sample)
 			if pose.focus_point != Vector3.INF: face.look(pose.focus_point)
 		var walking := bool(sample.get("marche", false)) and at < float(spec.duree)
 		if not _clip(actor.model, sample):
@@ -324,7 +324,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 	var u := clampf((at - float(from.temps)) / maxf(float(to.temps) - float(from.temps), 0.001), 0.0, 1.0)
 	var speed := Vector2(from.position[0], from.position[1]).distance_to(Vector2(to.position[0], to.position[1])) \
 		/ maxf(float(to.temps) - float(from.temps), 0.001) * 6.0 * u * (1.0 - u)
-	return {"position": [p.x, p.y], "yaw": rad_to_deg(lerp_angle(deg_to_rad(from.yaw), deg_to_rad(to.yaw), k)),
+	var sample := {"position": [p.x, p.y], "yaw": rad_to_deg(lerp_angle(deg_to_rad(from.yaw), deg_to_rad(to.yaw), k)),
 		"pose": poses, "souffle": lerpf(float(from.get("souffle", 0)), float(to.get("souffle", 0)), k),
 		"contact": lerpf(float(from.get("contact", 0.0)), float(to.get("contact", 0.0)), k),
 		"humeur": str(to.get("humeur", "")), "expression": float(to.get("expression", 0.75)),
@@ -333,6 +333,9 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
 		"clip_end": bool(to.get("clip_fin", false)) if u >= 1.0 else bool(from.get("clip_fin", false)),
 		"marche": speed > 0.1, "vitesse": speed}
+	if bool(spec.get("expressions_progressives",false)):
+		sample.merge({"humeur_precedente":str(from.get("humeur","")), "expression_precedente":float(from.get("expression",.75)), "transition_expression":k})
+	return sample
 
 
 ## Repères temporaires d’un geste : l’insert suit la dalle visée et disparaît avec la prise.

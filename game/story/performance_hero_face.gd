@@ -8,7 +8,7 @@ static func update(take: ScenePerformance, sample: Dictionary) -> void:
 	var face := FaceLife.of(take.hero.get("model"))
 	if face == null: return
 	take.hero["face_override"] = true
-	face.feel(mood, float(sample.get("expression", .75)))
+	preload("res://game/story/performance_expression.gd").apply(face,sample)
 	face.look(take.hero.pose.focus_point)
 
 

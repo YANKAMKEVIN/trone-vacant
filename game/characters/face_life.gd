@@ -174,6 +174,18 @@ func feel(mood: String, share: float = 1.0) -> void:
 		_mood[key] = float(found[key]) * share
 
 
+## Une transition de prise commence sur la douleur présente, sans anticiper le soulagement.
+func feel_between(from: String, from_share: float, to: String, to_share: float, weight: float) -> void:
+	var before: Dictionary = data().humeurs.get(from,{})
+	var after: Dictionary = data().humeurs.get(to,{})
+	_mood = {}
+	var keys := before.keys()
+	for key: String in after:
+		if not key in keys: keys.append(key)
+	for key: String in keys:
+		_mood[key] = lerpf(float(before.get(key,0.))*from_share, float(after.get(key,0.))*to_share, clampf(weight,0.,1.))
+
+
 func _process(delta: float) -> void:
 	_wait -= 1
 	if _wait < 0:

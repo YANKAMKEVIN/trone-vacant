@@ -1,0 +1,16 @@
+{
+  "base": "13bb42ac195b3afc7f411b868aac750f1144ea93",
+  "sha256": {
+    "data/recit/interpretation_3d.json": "13b386d8b291282d2dd5622df750ed2b6103bfb9f6823a1a5b8a49f013058259",
+    "game/characters/face_life.gd": "d5b75ff94969637732b7ec8f0123705a29591479a881e969893dae1409e3f9b7",
+    "game/story/scene_performance.gd": "1ce91379cbf525df1e8009b12b1b0d227ed062a34055bab66e0115ff3e5e2e68",
+    "game/story/performance_expression.gd": "1de1db8af4b84a8cdef72c9834009ecfa09fada8b140c038a55623a2d0c2287e",
+    "game/story/performance_hero_face.gd": "001bec6dfa0ea9786b7ad60924c8202121c54b3279fe162b78b4dcf377cdcb21",
+    "tests/integration/test_reference_emotional_beats.gd": "6162115cbadad6c1b4165c0716b0e22080d588db19259cd5b8dc4684375d6eee"
+  },
+  "captures_construites": true,
+  "audio": false,
+  "fps_impose": 24,
+  "tamo_images": 529,
+  "essomba_images": 429
+}
