@@ -1,0 +1,31 @@
+{
+  "commit": "e2b7cee66fe41229e9ff96ba50ca0834a522201a",
+  "fichiers_source": 13277,
+  "derive_apres": [],
+  "session_sha256": "24cb3d28d18e7f330e18085072957641d26d77640a927225f64cbb58a4a1e199",
+  "journal_sha256": "fe8ef2c4ae666005030326c452abedbe4035e17167a4b75f9cc327da264b3014",
+  "bot_ok": true,
+  "bot_problemes": [],
+  "secondes_bot": 5227.68,
+  "secondes_reelles": 300.03,
+  "film_images": 971,
+  "film_secondes": 40.458333333333336,
+  "sauvegarde_reference": "1404aa50",
+  "contenus_identiques": true,
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-e2b/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-1404/chapitre10_region-save.json",
+      "valide": true
+    }
+  ]
+}

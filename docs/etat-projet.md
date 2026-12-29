@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-29._
 
 Les iris lisaient une pose antérieure à la retouche de dialogue. Ils utilisent désormais le repère publié après déformation, sur les visages HD et projetés ; cibles et rotations de tête conservées. Régression sur 1404 : deux tests rouges, 8/10 assertions ; candidat 10/10. Dans le soin réel construit, 508 échantillons : écart médian de regard **0,13074 → 0,00456** en coordonnées shader, orientation de tête inchangée. Film natif de 529 images relu sur l’écoute, gain fin et cheveux encore masquants ; expressions non déclarées abouties.
 
-Suite finale **74 scripts / 465 tests / 11 797 assertions, 236,382 s**, verte ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Données / taille contrôlées ; WIP protégé inchangé. Preuves `reference-regard-pose/`. Continuité du nouveau commit encore à vérifier ; les parcours 1404 documentés ci-dessous ne contiennent pas ce correctif.
+Suite finale **74 scripts / 465 tests / 11 797 assertions, 236,382 s**, verte ; quatre avertissements GUT, quatre dépréciations, 14 ObjectDB connus. Données / taille contrôlées ; WIP protégé inchangé. Preuves `reference-regard-pose/`. Continuité **e2b7cee6** confirmée : 13 277 fichiers figés, zéro dérive, C10 **5 227,68 s bot / 300,03 s réelles**, session valide, contenu final strictement identique à 1404 et deux reconstructions valides. Film continu de 971 images relu sur l’écoute 10–14 s ; aucun avertissement de ressources à la fermeture. Les parcours 1404 ci-dessous ne contiennent pas ce correctif.
 
 ## Soin de Tamo — vraie géométrie des mains et relevé lisible
 
