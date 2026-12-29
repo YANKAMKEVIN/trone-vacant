@@ -14,4 +14,15 @@ Avant, la spirale flotte au-dessus de Tamo ; après, elle se tient près des mai
 
 Film normal final : **529 images / 22,04 s à 24 i/s**, caméra et panneau réels, séquence terminée ; contact et retrait relus chaque seconde 2–6. Le raccord de dialogue et le retour au contrôle sont conservés dans le film ; les assertions de destruction et de contrôle complètent la revue. Fenêtres minimisées dès création, pilote Dummy, MP4 sans audio ; aucun volume ou emplacement personnel modifié. Un avertissement de visage sous le panneau appartient au tribut précédant la capture, aucun avertissement de ressources à la fermeture du film final.
 
-Données : **2 127 fichiers valides** ; code sous 400 lignes ; droits **2 922 assets / 391 motifs**. WIP cheveux et 11 imports audio préservé. Le parcours continu du nouveau commit reste à identifier après livraison. La robe de Sika, la main d’Akissi, le châle de Ngono, les expressions et l’éclairage restent des limites ; pas de note automatique de 18/20.
+Données : **2 127 fichiers valides** ; code sous 400 lignes ; droits **2 922 assets / 391 motifs**. WIP cheveux et 11 imports audio préservé. Les parcours continus du commit livré sont confirmés ci-dessous. La robe de Sika, la main d’Akissi, le châle de Ngono, les expressions et l’éclairage restent des limites ; pas de note automatique de 18/20.
+
+
+## Confirmation continue du commit 76b3cd11
+
+Deux copies indépendantes de **13 303 fichiers suivis**, assets compris, correspondent aux blobs Git avant les parcours et ne dérivent pas après. Reprise des vraies sauvegardes QA de fin C9 et C2, profils séparés, priorité CPU abaissée. C10 : **5 227,68 s bot / 314,53 s réelles** ; C3 : **1 795,18 / 203,13 s**. Deux sessions valides, aucune erreur du bot. Les contenus finaux sont strictement identiques aux références e2b et 6b4, durée de jeu incluse ; quatre enveloppes valides et reconstructions sans écart. Ces temps avec diagnostics concurrents ne sont pas un benchmark. Détail et empreintes `continuite-76b3.json`.
+
+Film Tamo **971 images / 40,46 s** : contact / retrait / relevé relus chaque seconde 2–6, puis écoute à 10 et 14 s. Le soin fonctionne dans son contexte du soir sans le grand bandeau du banc construit. Les visages se séparent et les paumes restent lisibles. L’éclairage de peau reste très chaud ; robe, chaussures / bijoux et expressions demeurent perfectibles. Les premières paroles et le reste du parcours sont conservés ; la fenêtre enregistrée se termine au dialogue de Bilong, le reste de C10 continue hors enregistrement.
+
+Première gorge **648 images / 27 s**, jusqu’au premier choix avant décision ; le reste de C3 continue sans enregistrement. Revue **7,5–10,5 s chaque 0,5 s** : soin, effet, retrait et début de redressement. Main d’appui conservée ; tête / talons de Ndèye, mains de Tano en suspension, rigidité des figures et vêtements restent visibles. Ne pas confondre l’amélioration d’ancrage avec une scène complète aboutie. Aucun avertissement de ressources à la fermeture de ces parcours. Cadence fixe 24 i/s ; aucune fluidité humaine ou mobile déduite.
+
+Les réactions précoces des témoins d’Essomba préparées après 76b3 ne sont pas dans ces sources et ne sont pas validées par ces parcours.

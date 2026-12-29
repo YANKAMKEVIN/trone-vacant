@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-29._
 
 L’effet était construit avant la pose finale et flottait environ **51 cm** au-dessus de sa cible. Il suit maintenant le squelette après déformation et regarde la caméra depuis ce point ; effet / connexion détruits avec la scène. Régression sur 1404 **3/9**, candidat : trois écarts mesurés nuls, orientation / destruction contrôlées. Comparaison native contrôlée de 12 images avant / après ; caméra diagnostique explicitement distinguée du mode joué. Film normal complet de 529 images relu sur le contact et le retrait, fermeture propre.
 
-Suite finale **76 scripts / 467 tests / 11 829 assertions, 274,297 s**, verte ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Données / taille / droits contrôlés, WIP protégé inchangé. Preuves `reference-soin-ancrage/`. Continuité du nouveau commit à lancer ; les sources e2b et 1404 précédemment validées ne contiennent pas ces dernières corrections.
+Suite finale **76 scripts / 467 tests / 11 829 assertions, 274,297 s**, verte ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Données / taille / droits contrôlés, WIP protégé inchangé. Preuves `reference-soin-ancrage/`. Continuité **76b3cd11** confirmée : deux copies de 13 303 fichiers figés, zéro dérive, C10 **5 227,68 s bot / 314,53 s réelles**, C3 **1 795,18 / 203,13 s**. Sessions valides, contenus finaux strictement identiques aux références, quatre reconstructions valides. Films continus relus aux fenêtres critiques ; aucun avertissement de ressources à la fermeture. Peau très chaude, vêtements et figures restent perfectibles. Les réactions d’Essomba préparées ensuite sont exclues de cette validation.
 
 ## Ressource artistique à produire — robe de Sika
 

@@ -1,0 +1,65 @@
+{
+  "commit": "76b3cd1188a086201afd9f1a24f2afe407aadc6a",
+  "profils": "QA isolés ; fin C9 et fin C2 réelles",
+  "audio": "Dummy, MP4 sans audio, fenêtres minimisées dès création",
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-heal/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-tamo/continuite-reference-e2b/chapitre10_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-heal/chapitre3_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-6b4/chapitre3_region-save.json",
+      "valide": true
+    }
+  ],
+  "parcours": [
+    {
+      "scene": "tamo",
+      "fichiers_source": 13303,
+      "derive_apres": [],
+      "session_sha256": "24cb3d28d18e7f330e18085072957641d26d77640a927225f64cbb58a4a1e199",
+      "journal_sha256": "fe8ef2c4ae666005030326c452abedbe4035e17167a4b75f9cc327da264b3014",
+      "bot_ok": true,
+      "bot_problemes": [],
+      "secondes_bot": 5227.68,
+      "secondes_reelles": 314.53,
+      "reference_comparaison": "e2b",
+      "contenus_sauvegardes_identiques": true,
+      "avertissements_fermeture": []
+    },
+    {
+      "scene": "gorge",
+      "fichiers_source": 13303,
+      "derive_apres": [],
+      "session_sha256": "8b732e9f4b7a596d554fc78d3aec954602d5f3145e00e813363f59166b8f2c0f",
+      "journal_sha256": "26e268b48c07afce67d95dd38282cffd4180b4e80d42f283766d8feffb8bf7bc",
+      "bot_ok": true,
+      "bot_problemes": [],
+      "secondes_bot": 1795.18,
+      "secondes_reelles": 203.13,
+      "reference_comparaison": "6b4",
+      "contenus_sauvegardes_identiques": true,
+      "avertissements_fermeture": []
+    }
+  ]
+}
