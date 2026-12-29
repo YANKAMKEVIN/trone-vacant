@@ -1,0 +1,53 @@
+{
+  "commit": "4c5b29746fab4bcc6595e2424e350897acc46cdb",
+  "fichiers_git_assets_figes": 13344,
+  "derive_apres": [],
+  "session_valide": true,
+  "bot_ok": true,
+  "bot_problems": [],
+  "secondes_bot": 1293.89,
+  "secondes_session": 1300.03333333248,
+  "secondes_reelles": 169.35,
+  "payload_identique_reference": "1404aa50",
+  "ecarts_payload": [],
+  "sauvegardes": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-4c5/chapitre14_palais_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-1404/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ],
+  "parcours_depuis": "vraie sauvegarde QA de sortie du siège, aucune sauvegarde personnelle",
+  "source_save_sha256": "ec57d9d6a97539e1caecb976b4118c02b5042506ec3c3020d7566d9b612a598b",
+  "capture": {
+    "ngono_serment": {
+      "images": 2798,
+      "secondes": 116.58333333333333,
+      "revue": "38,40,42,44,46 et 110,112,114,116 s"
+    },
+    "essomba": {
+      "images": 498,
+      "secondes": 20.75,
+      "revue": "0–12 s toutes les 2 s ; 14–20 s chaque seconde"
+    },
+    "fps_impose": 24,
+    "audio": false,
+    "fenetres": "minimisées dès création",
+    "fermeture": "7 textures GPU ; pas de ObjectDB / ressource sur ce parcours"
+  },
+  "limites": [
+    "main trop massive et fermeture tactile de chaque paupière non démontrée",
+    "châle de Ngono rigide",
+    "expressions encore faibles",
+    "pas de conclusion de fluidité humaine ni de note 18/20"
+  ]
+}

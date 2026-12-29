@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-29._
 
 
+## Références — validation finale 4c5b2974
+
+**80 scripts / 480 tests / 12 043 assertions, 351,371 s**, tous verts ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Données / taille / droits / traductions : **2 127 / 1 848 fichiers ≤400 lignes / 2 922 assets / 5 035 textes**, contrôles réussis.
+
+Palais depuis vraie sortie QA du siège, **13 344 fichiers / assets figés, zéro dérive** : **1 293,89 s bot / 169,35 s réelles**, session valide, état final strictement identique à 1404, deux reconstructions strictes valides. Films Ngono / serment (2 798 images) et Essomba (498) relus aux instants critiques ; sept textures GPU de fermeture. Les prises sans texte de Tamo et Essomba ont aussi été relues : soin, recueillement et retour compréhensibles, mais dernier souffle, doigts, tissus et expressions ne sont pas déclarés aboutis. Demandes artistiques Akissi / robe Sika / châle Ngono restent nécessaires. Preuves `reference-akissi-peau/`. Même branche, aucune fusion, volume et sauvegardes personnels préservés ; aucune note 18/20 automatique.
+
 ## Akissi — vraie peau plutôt que repère de poignet
 
 Contrôle UV / triangles : ancien écart aux paupières 63/68 mm et pénétration locale 33 mm ; candidat 26,3/14,7 mm, paume 5,4 mm, pénétration échantillonnée 2 mm. Index / pouce existants ouverts, deux prises recalibrées ; aucun GLB modifié. Régression finale 57be **89/105**, candidat **5 tests / 105 assertions**, quatre modes. Prises natives normales / sans texte relues, doigts encore trop massifs : scène non déclarée aboutie. Anciennes assertions de hauteur remplacées par les yeux réels. Suite élargie relancée après défaut de profil QA ; continuité finale à produire. Preuves `reference-akissi-peau/`, demande artistique actualisée.

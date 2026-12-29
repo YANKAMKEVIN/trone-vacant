@@ -16,5 +16,15 @@
   "capture_fps_impose": 24,
   "capture_audio": false,
   "formats_capture": "960x540",
-  "suite_globale": "en cours"
+  "suite_globale": {
+    "source_commit": "4c5b29746fab4bcc6595e2424e350897acc46cdb",
+    "scripts": 80,
+    "tests": 480,
+    "assertions": 12043,
+    "secondes": 351.371,
+    "reussie": true,
+    "warnings_gut": 4,
+    "deprecated": 4,
+    "objectdb_sortie": 14
+  }
 }
