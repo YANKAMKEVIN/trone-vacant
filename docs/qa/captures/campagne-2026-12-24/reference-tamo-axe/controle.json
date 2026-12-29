@@ -1,0 +1,41 @@
+{
+  "base": "3e6345f69e0d547cbb3646d8099d7e7f0b5e44bd",
+  "candidat": true,
+  "sha256_interpretation": "6062c1a68db4b9a192d36fe48c0e00dd638d89f4aef98e066b4c2d4fae5266ab",
+  "scenes": [
+    "tamo_soin",
+    "tamo_relever"
+  ],
+  "images": 529,
+  "cadence_fixe": 24,
+  "taille": [
+    1170,
+    540
+  ],
+  "audio": "Dummy ; MP4 -an",
+  "profil": "QA isolé ; aucune sauvegarde personnelle",
+  "fenetre": "minimisée dès création",
+  "banc": "séquence canonique construite depuis sauvegarde QA de fin C9 ; pas un parcours continu",
+  "controle_geometrique": {
+    "avant": "89/100 assertions ; axe et repère de visage hors cadre",
+    "apres": "100/100 ; 4,462 s ; deux formats"
+  },
+  "revue": "0–9,5 s par pas de 0,5 s, puis natifs 24 / 72 / 144 / 216 ; pas chaque image",
+  "rejet": "premier nouveau cadrage dans le dos de Sika masquait les mains malgré un test vert",
+  "limites": [
+    "peau de Tamo encore orangée",
+    "blancs à affiner",
+    "main et appuis à continuer de juger dans le parcours continu",
+    "aucune conclusion de fluidité humaine à partir du fixed FPS"
+  ],
+  "suite": {
+    "scripts": 64,
+    "tests": 417,
+    "assertions": 11176,
+    "secondes": 206.998,
+    "reussie": true,
+    "avertissements_GUT": 4,
+    "depreciations": 4,
+    "ObjectDB_fermeture": 14
+  }
+}

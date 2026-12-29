@@ -3,6 +3,14 @@
 _Mis à jour le 2026-12-29._
 
 
+## Soin de Tamo — continuité de caméra corrigée
+
+Les coupes inversaient Sika / Tamo et un repère de visage sortait du cadre utile. Même axe conservé du soin aux premières paroles, cadre d’approche relevé et élargi, mains dégagées ; figurants distrayants écartés par composition. Positions, contacts, durées et récit inchangés. Premier candidat rejeté après capture : Sika cachait les mains malgré un test vert.
+
+Régression réelle à deux formats : **89/100 avant, 100/100 après**. Suite élargie **64 scripts / 417 tests / 11 176 assertions, 206,998 s**, tous réussis ; quatre avertissements GUT, quatre dépréciations et 14 ObjectDB connus. Données / taille / droits : **2 127 / 1 827 ≤400 lignes / 2 922 assets couverts par 391 motifs**, réussis. Captures construites Tamo avec / sans texte : **529 images chacune** ; mouvement 0–9,5 s revu toutes les 0,5 s, panneau réel. Preuves `reference-tamo-axe/`. Pas de conclusion de fluidité humaine.
+
+Essomba sans texte : **429 images**, fin atteinte ; fenêtre 12–17 s relue chaque seconde. Le conducteur v1 accédait au panneau avant `add_child` : arrêté puis corrigé, défaut de conducteur, pas du jeu. V2 conserve les sept textures GPU à la fermeture. La main d’Akissi reste raide ; le brief artistique demeure requis. Peau de Tamo et blancs ne sont pas déclarés finis. Continuités figées sur le nouveau commit à lancer avant clôture.
+
 ## Reprise de la mission complète — priorité Tamo / Essomba
 
 Main revérifié : toujours **c1c889a6**, aucune nouvelle correction de Claude depuis le dernier contrôle ; les GLB déjà portés ne sont pas remplacés. Relecture critique : les scènes de référence ne sont pas déclarées abouties. Captures actuelles : blanc de Sika encore trop lumineux, peau de Tamo trop orangée, arrière-plan de soin distrayant ; main d’Akissi encore fermée malgré le contact.
