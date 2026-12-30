@@ -1,0 +1,214 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_22963] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_gorge_lying_reference.gd
+[0m* test_the_whole_torso_and_both_feet_have_real_support
+NDEYE_LYING gorge_soin_contact 1.2 torse 0.0043625831604 pieds { "mixamorig_LeftUpLeg": 0.07490205764771, "mixamorig_RightUpLeg": 0.07783079147339, "mixamorig_LeftLeg": 0.08397436141968, "mixamorig_LeftToeBase": 0.00447273254395, "mixamorig_LeftFoot": 0.00547647476196, "mixamorig_RightLeg": 0.08576965332031, "mixamorig_RightFoot": 0.00356864929199, "mixamorig_RightToeBase": 0.00124311447144 }
+NDEYE_LYING gorge_soin_contact 4.6 torse 0.00397396087646 pieds { "mixamorig_LeftUpLeg": 0.07490205764771, "mixamorig_RightUpLeg": 0.07783079147339, "mixamorig_LeftLeg": 0.08397436141968, "mixamorig_LeftToeBase": 0.00447273254395, "mixamorig_LeftFoot": 0.00547647476196, "mixamorig_RightLeg": 0.08576965332031, "mixamorig_RightFoot": 0.00356864929199, "mixamorig_RightToeBase": 0.00124311447144 }
+NDEYE_LYING gorge_soin_contact 8.0 torse 0.00387096405029 pieds { "mixamorig_LeftUpLeg": 0.07490205764771, "mixamorig_RightUpLeg": 0.07783079147339, "mixamorig_LeftLeg": 0.08397436141968, "mixamorig_LeftToeBase": 0.00447273254395, "mixamorig_LeftFoot": 0.00547647476196, "mixamorig_RightLeg": 0.08576965332031, "mixamorig_RightFoot": 0.00356864929199, "mixamorig_RightToeBase": 0.00124311447144 }
+* test_the_free_hand_supports_the_occiput_without_crossing_the_head_or_floor
+NDEYE_OCCIPUT 1.2 gap 0.00617413318984 separation -0.00109434127808 bras 0.00069189071655
+NDEYE_OCCIPUT 4.6 gap 0.0055260007953 separation 0.0003228187561 bras 0.00069046020508
+NDEYE_OCCIPUT 6.2 gap 0.00567598431906 separation 0.00011253356934 bras 0.00068950653076
+NDEYE_OCCIPUT 8.0 gap 0.00580639718543 separation -0.00006914138794 bras 0.00068998336792
+* test_fall_and_recovery_keep_the_visible_body_and_free_arm_above_the_terrain
+NDEYE_TRANSITION gorge_dernier_chien 3.3 { "Spine": 0.60076713562012, "LeftArm": 0.63503408432007, "LeftForeArm": 0.60661172866821, "LeftHand": 0.54795265197754 }
+NDEYE_TRANSITION gorge_dernier_chien 3.46 { "Spine": 0.44530820846558, "LeftArm": 0.49912071228027, "LeftForeArm": 0.49589920043945, "LeftHand": 0.56652069091797 }
+NDEYE_TRANSITION gorge_dernier_chien 3.62 { "Spine": 0.30284118652344, "LeftArm": 0.465989112854, "LeftForeArm": 0.51051187515259, "LeftHand": 0.62352085113525 }
+NDEYE_TRANSITION gorge_dernier_chien 3.8 { "Spine": 0.21269464492798, "LeftArm": 0.25169229507446, "LeftForeArm": 0.26209926605225, "LeftHand": 0.32071590423584 }
+NDEYE_TRANSITION gorge_dernier_chien 3.95 { "Spine": 0.00397682189941, "LeftArm": 0.01754570007324, "LeftForeArm": 0.00597715377808, "LeftHand": 0.00055360794067 }
+NDEYE_TRANSITION gorge_dernier_chien 4.05 { "Spine": 0.00399446487427, "LeftArm": 0.08076667785645, "LeftForeArm": 0.03515958786011, "LeftHand": 0.02055740356445 }
+NDEYE_TRANSITION gorge_dernier_chien 4.15 { "Spine": 0.00398731231689, "LeftArm": 0.08208894729614, "LeftForeArm": 0.05360221862793, "LeftHand": 0.04055500030518 }
+NDEYE_TRANSITION gorge_dernier_chien 4.3 { "Spine": 0.00395631790161, "LeftArm": 0.09103631973267, "LeftForeArm": 0.0676589012146, "LeftHand": 0.03353643417358 }
+NDEYE_TRANSITION gorge_dernier_chien 4.5 { "Spine": 0.00390243530273, "LeftArm": 0.10420799255371, "LeftForeArm": 0.06330347061157, "LeftHand": 0.00786018371582 }
+NDEYE_TRANSITION gorge_dernier_chien 4.65 { "Spine": 0.00382852554321, "LeftArm": 0.10965538024902, "LeftForeArm": 0.07179880142212, "LeftHand": 0.00068855285645 }
+NDEYE_TRANSITION gorge_dernier_chien 4.75 { "Spine": 0.00375080108643, "LeftArm": 0.1200475692749, "LeftForeArm": 0.0749716758728, "LeftHand": 0.00069284439087 }
+NDEYE_TRANSITION gorge_dernier_chien 4.85 { "Spine": 0.00365924835205, "LeftArm": 0.1009316444397, "LeftForeArm": 0.0700364112854, "LeftHand": 0.00069284439087 }
+NDEYE_TRANSITION gorge_dernier_chien 4.95 { "Spine": 0.0035719871521, "LeftArm": 0.03973960876465, "LeftForeArm": 0.02775764465332, "LeftHand": 0.00069093704224 }
+NDEYE_TRANSITION gorge_dernier_chien 5.05 { "Spine": 0.00349760055542, "LeftArm": 0.03315114974976, "LeftForeArm": 0.02706241607666, "LeftHand": 0.00069046020508 }
+NDEYE_TRANSITION gorge_dernier_chien 5.15 { "Spine": 0.00344324111938, "LeftArm": 0.03733015060425, "LeftForeArm": 0.01816654205322, "LeftHand": 0.0006856918335 }
+NDEYE_TRANSITION gorge_dernier_chien 5.25 { "Spine": 0.00340270996094, "LeftArm": 0.03028249740601, "LeftForeArm": 0.00817489624023, "LeftHand": 0.00068855285645 }
+NDEYE_TRANSITION gorge_dernier_chien 8.4 { "Spine": 0.00338840484619, "LeftArm": 0.03028297424316, "LeftForeArm": 0.00818252563477, "LeftHand": 0.00068664550781 }
+NDEYE_TRANSITION gorge_premier_soin 0.0 { "Spine": 0.00418472290039, "LeftArm": 0.0297908782959, "LeftForeArm": 0.00805711746216, "LeftHand": 0.0006890296936 }
+NDEYE_TRANSITION gorge_premier_soin 0.075 { "Spine": 0.00375843048096, "LeftArm": 0.03821086883545, "LeftForeArm": 0.02343273162842, "LeftHand": 0.00069046020508 }
+NDEYE_TRANSITION gorge_premier_soin 0.15 { "Spine": 0.00379133224487, "LeftArm": 0.0395040512085, "LeftForeArm": 0.02772521972656, "LeftHand": 0.0006856918335 }
+NDEYE_TRANSITION gorge_premier_soin 0.225 { "Spine": 0.00382041931152, "LeftArm": 0.13340759277344, "LeftForeArm": 0.07717561721802, "LeftHand": 0.00069236755371 }
+NDEYE_TRANSITION gorge_premier_soin 0.3 { "Spine": 0.0038366317749, "LeftArm": 0.1096568107605, "LeftForeArm": 0.07180118560791, "LeftHand": 0.00069046020508 }
+NDEYE_TRANSITION gorge_premier_soin 0.4 { "Spine": 0.0038423538208, "LeftArm": 0.09625387191772, "LeftForeArm": 0.05817079544067, "LeftHand": 0.00956201553345 }
+NDEYE_TRANSITION gorge_premier_soin 0.5 { "Spine": 0.00383520126343, "LeftArm": 0.09183645248413, "LeftForeArm": 0.07074928283691, "LeftHand": 0.03152275085449 }
+NDEYE_TRANSITION gorge_premier_soin 0.6 { "Spine": 0.00378894805908, "LeftArm": 0.08192586898804, "LeftForeArm": 0.05360221862793, "LeftHand": 0.04055690765381 }
+NDEYE_TRANSITION gorge_premier_soin 0.8 { "Spine": 0.05038738250732, "LeftArm": 0.13594961166382, "LeftForeArm": 0.04596567153931, "LeftHand": 0.03018760681152 }
+NDEYE_TRANSITION gorge_premier_soin 1.0 { "Spine": 0.0345253944397, "LeftArm": 0.12931108474731, "LeftForeArm": 0.02557611465454, "LeftHand": 0.01092576980591 }
+NDEYE_TRANSITION gorge_premier_soin 1.2 { "Spine": 0.06083250045776, "LeftArm": 0.14557361602783, "LeftForeArm": 0.02412986755371, "LeftHand": 0.00562572479248 }
+NDEYE_TRANSITION gorge_premier_soin 1.8 { "Spine": 0.09965515136719, "LeftArm": 0.16634893417358, "LeftForeArm": 0.02084970474243, "LeftHand": 0.00055742263794 }
+NDEYE_TRANSITION gorge_premier_soin 2.4 { "Spine": 0.13430738449097, "LeftArm": 0.16965198516846, "LeftForeArm": 0.02307271957397, "LeftHand": 0.0005521774292 }
+NDEYE_TRANSITION gorge_premier_soin 3.0 { "Spine": 0.20068264007568, "LeftArm": 0.2203688621521, "LeftForeArm": 0.02833890914917, "LeftHand": 0.0005521774292 }
+* test_tano_never_steps_on_the_patients_free_hand
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 3.95 2.07536649110168
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.4 0.7488133261367
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.65 0.41504965375962
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.7 0.24696664557754
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.85 0.30514413898458
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 5.0 0.1697274005022
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 5.15 0.29732151082634
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 5.25 0.41748159308031
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 8.4 0.30419343847964
+NDEYE_TANO_CLEARANCE gorge_soin_contact 1.2 0.35206644179475
+NDEYE_TANO_CLEARANCE gorge_soin_contact 8.0 0.35207208153655
+NDEYE_TANO_CLEARANCE gorge_premier_soin 0.0 0.35206473821521
+NDEYE_TANO_CLEARANCE gorge_premier_soin 1.2 0.69622391533743
+NDEYE_TANO_CLEARANCE gorge_premier_soin 2.4 0.69858763359121
+NDEYE_TANO_CLEARANCE gorge_premier_soin 3.0 0.69805495946437
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_first_heal.gd
+[0m* test_the_takes_frame_the_existing_lines_without_touching_fights_or_rewards
+* test_each_branch_plays_only_its_own_return_and_keeps_its_reward
+* test_ndeye_gathers_with_one_real_basket_and_the_old_gorge_is_untouched
+* test_the_last_dog_reaches_ndeye_who_stands_between_it_and_sika
+* test_the_glow_waits_for_the_story_and_stays_small_under_real_hands
+[33m    --- Awaiting 0.8 seconds  ---
+[0m* test_the_bite_marks_one_forearm_and_the_heal_closes_that_same_mark
+* test_sika_really_reaches_the_ferns_then_each_return_is_physical
+* test_saved_tableaux_resume_in_place_without_replaying_anything
+* test_reduced_motion_settles_every_take_and_the_end_frees_poses_and_props
+* test_the_palms_stay_on_the_wound_and_the_recovery_keeps_a_real_support
+[1m10/10 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_narration.gd
+[0m* test_the_shown_first_heal_goes_to_the_hands_reaction_and_keeps_history
+* test_skip_keeps_the_unseen_gesture_description
+* test_reduced_motion_keeps_the_description
+* test_non_3d_keeps_the_description
+* test_the_shown_fall_goes_directly_to_tanos_urgent_call_and_keeps_history
+* test_skipped_fall_keeps_its_unseen_description
+* test_reduced_motion_fall_keeps_its_description
+* test_non_3d_fall_keeps_its_description
+* test_old_resume_on_the_fall_description_keeps_its_caption_without_replaying
+[1m9/9 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_composition.gd
+[0m* test_the_contact_shots_keep_sikas_face_and_both_real_palms_in_frame
+* test_the_next_real_dialogue_keeps_the_three_faces_above_its_panel
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_fall.gd
+[0m* test_ndeye_lies_on_the_ground_after_the_bite
+* test_her_knees_give_way_before_the_ground_and_she_rises_from_her_back
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_hand_support.gd
+[0m* test_ndeyes_supporting_palm_and_fingers_rest_above_the_real_ground
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_handoff.gd
+[0m* test_animated_fall_then_contact_restarts_a_neutral_base_without_crossfade
+* test_a_custom_combat_idle_cannot_replace_the_authored_neutral_base
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_companions_staging.gd
+[0m* test_the_group_is_present_before_the_first_line_at_both_stops
+* test_the_real_dialogue_does_not_film_tano_back_in_the_courtyard
+* test_a_saved_tableau_restores_the_actual_group_after_reloading_the_region
+* test_reduced_motion_settles_without_a_camera_and_legacy_positions_stay_local
+* test_the_existing_choices_and_battles_are_unchanged
+* test_the_old_save_after_returning_does_not_repeat_the_three_point_bonus
+* test_an_old_resume_without_a_tableau_still_has_the_novices_in_the_gorge
+* test_departure_companions_leave_the_descent_path_clear
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_reference_emotional_beats.gd
+[0m* test_relief_follows_the_care_and_stays_restrained
+* test_the_last_breath_stops_before_the_closed_eyes_are_held
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_scene_performance.gd
+[0m* test_reloading_the_judgment_restores_massambas_wounded_body_without_replaying_victory
+* test_skip_and_full_playback_leave_the_same_reunion_tableau
+* test_reduced_motion_settles_without_a_camera_or_a_wait
+* test_defeated_massamba_keeps_his_posture_during_the_choice
+* test_assiatous_crouch_lowers_the_body_without_lifting_the_supporting_foot
+* test_the_rooftop_has_a_savannah_below_it_instead_of_an_empty_horizon
+* test_composed_shots_keep_the_performed_faces_inside_the_image
+* test_the_wounded_hands_stay_in_front_of_the_body_instead_of_behind_his_back
+* test_the_ceremony_keeps_its_cast_without_workers_crossing_the_portraits
+* test_resuming_after_the_victory_does_not_replay_the_guards_arrival
+* test_reunion_contacts_reach_the_child_without_stretching_the_arms
+* test_the_walk_clock_follows_the_movement_instead_of_sliding_at_constant_pace
+* test_the_wounded_portrait_tracks_the_actual_face_and_keeps_both_hands_in_frame
+* test_the_first_after_battle_frame_does_not_restore_a_healthy_body
+[1m14/14 passed.
+[0m[4m
+
+res://tests/integration/test_aya_key_reference.gd
+[0m* test_one_half_key_stays_owned_through_lift_hold_release_and_scene_end
+* test_old_saved_lines_restore_the_matching_tableau_including_reduced_motion
+* test_the_cord_is_supported_by_real_hand_skin_and_the_hand_does_not_cross_sika
+AYA_CORD_SKIN 1.7 distance 0.00249211941809
+AYA_CORD_SKIN 2.1 distance 0.00251360835283
+AYA_CORD_SKIN 2.6 distance 0.00251715683131
+AYA_CORD_SKIN 3.8 distance 0.00251715683131
+AYA_RELEASE_SKIN 0.0 distance 0.00251715683131
+AYA_RELEASE_SKIN 0.4 distance 0.00251878079431
+AYA_RELEASE_SKIN 0.8 distance 0.00252009841099
+* test_ayas_reply_and_the_key_remain_above_the_real_panel_in_two_formats
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_surface_reference.gd
+[0m* test_real_kneeling_soles_and_skull_are_supported_without_cloth_under_the_floor
+GORGE_MODELS res://assets/personnages/alma/alma.glb res://assets/personnages/ndeye/ndeye.glb
+GORGE_SURFACE_REFERENCE [{"feet":{"error":"","frame":3030,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1586151123047,7.15832138061523,97.3039779663086],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7981262207031,7.5644998550415,97.5315017700195],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.105686664581299,"time":4.6},{"feet":{"error":"","frame":3036,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.1576714515686,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7990646362305,7.56407642364502,97.5315093994141],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.104251384735107,"time":5.3},{"feet":{"error":"","frame":3042,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15779829025269,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7991409301758,7.56403875350952,97.5314865112305],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.10447883605957,"time":6.2},{"feet":{"error":"","frame":3048,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15789699554443,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7991943359375,7.56400918960571,97.5314712524414],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.104656219482422,"time":8.0},{"feet":{"error":"","frame":3054,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15742444992065,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7956008911133,7.56558656692505,97.5324325561523],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.110804080963135,"time":0.1},{"feet":{"error":"","frame":3060,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15749883651733,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.75244140625,7.57893133163452,97.5439987182617],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.111140727996826,"time":0.6},{"feet":{"error":"","frame":3066,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.0826721191406,7.42583608627319,97.2373886108398],"Hips":[-97.7632904052734,7.14637899398804,96.9627838134766],"LeftFoot":[-97.2504806518555,7.11431646347046,96.3396606445312],"LeftLeg":[-97.5145645141602,7.20706176757812,96.5700759887695],"RightFoot":[-97.0552825927734,7.103919506073,96.5664901733398],"RightLeg":[-97.3253936767578,7.19872808456421,96.7885894775391]},"group_minima":{"mixamorig_LeftFoot":0.0523629188537598,"mixamorig_LeftLeg":0.0678248405456543,"mixamorig_LeftToeBase":0.202822208404541,"mixamorig_LeftUpLeg":0.0133509635925293,"mixamorig_RightFoot":0.0354213714599609,"mixamorig_RightLeg":0.0615034103393555,"mixamorig_RightToeBase":0.158654689788818,"mixamorig_RightUpLeg":0.016273021697998},"minimum":0.0133509635925293,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7525329589844,7.57891273498535,97.5439758300781],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.421654224395752,"time":1.2},{"feet":{"error":"","frame":3072,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.0645751953125,7.57375717163086,97.0221328735352],"Hips":[-97.7632904052734,7.17350244522095,96.9627838134766],"LeftFoot":[-97.2555618286133,7.11261987686157,96.34423828125],"LeftLeg":[-97.519645690918,7.20536518096924,96.5746459960938],"RightFoot":[-97.0595550537109,7.103919506073,96.5703353881836],"RightLeg":[-97.3296661376953,7.19872760772705,96.7924423217773]},"group_minima":{"mixamorig_LeftFoot":0.0506668090820312,"mixamorig_LeftLeg":0.0661282539367676,"mixamorig_LeftToeBase":0.201126098632812,"mixamorig_LeftUpLeg":0.0113158226013184,"mixamorig_RightFoot":0.0354213714599609,"mixamorig_RightLeg":0.0615034103393555,"mixamorig_RightToeBase":0.158654689788818,"mixamorig_RightUpLeg":0.0215110778808594},"minimum":0.0113158226013184,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7526702880859,7.57888221740723,97.5439376831055],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.581186294555664,"time":2.4},{"feet":{"error":"","frame":3078,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-97.8516159057617,7.68578290939331,97.0293426513672],"Hips":[-97.7632904052734,7.18333387374878,96.9627838134766],"LeftFoot":[-97.2639999389648,7.1070237159729,96.3518295288086],"LeftLeg":[-97.5280838012695,7.19976902008057,96.5822448730469],"RightFoot":[-97.3662872314453,7.15319728851318,96.8465194702148],"RightLeg":[-97.4854125976562,7.48435688018799,96.9326705932617]},"group_minima":{"mixamorig_LeftFoot":0.000999927520751953,"mixamorig_LeftLeg":0.0690150260925293,"mixamorig_LeftToeBase":0.109896659851074,"mixamorig_LeftUpLeg":0.0231156349182129,"mixamorig_RightFoot":0.0511608123779297,"mixamorig_RightLeg":0.144405841827393,"mixamorig_RightToeBase":0.0577149391174316,"mixamorig_RightUpLeg":0.0901565551757812},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":8},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.752685546875,7.57887935638428,97.5439376831055],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.634456157684326,"time":3.3},{"feet":{"error":"","frame":3084,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-97.8064956665039,7.68578338623047,96.8340911865234],"Hips":[-97.7597427368164,7.18333387374878,96.9343414306641],"LeftFoot":[-97.2659530639648,7.1070237159729,97.5497436523438],"LeftLeg":[-97.4364242553711,7.19976902008057,97.2435302734375],"RightFoot":[-97.7285614013672,7.15319728851318,97.3468322753906],"RightLeg":[-97.7880630493164,7.48435688018799,97.21240234375]},"group_minima":{"mixamorig_LeftFoot":0.000999927520751953,"mixamorig_LeftLeg":0.0690150260925293,"mixamorig_LeftToeBase":0.109896659851074,"mixamorig_LeftUpLeg":0.0231156349182129,"mixamorig_RightFoot":0.0511608123779297,"mixamorig_RightLeg":0.144405841827393,"mixamorig_RightToeBase":0.0577144622802734,"mixamorig_RightUpLeg":0.0901565551757812},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":8},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7526626586914,7.57888412475586,97.5439376831055],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.68193244934082,"time":4.8}]
+* test_tanos_palms_rest_on_his_own_legs_instead_of_hanging_over_the_patient
+TANO_PALM_SURFACES [{"bone_error":0.00000238418579101562,"side":"Left","surface":{"contact_signed_minimum":0.002197265625,"intersections":{"crossings":0,"edges":512,"error":"","examples":[]},"minimum":0.00411159248362936,"palm_contacts":4,"palm_minimum":0.00411159248362936,"signed_minimum":-0.0122332572937012,"triangles":8789,"worst_group":"mixamorig_LeftHand","worst_point":"(-98.72525, 7.612922, 97.26054)","worst_surface":"(-98.76112, 7.625155, 97.29859)"},"time":5.3},{"bone_error":0.00000143051147460938,"side":"Right","surface":{"contact_signed_minimum":0.0113338651135564,"intersections":{"crossings":0,"edges":656,"error":"","examples":[]},"minimum":0.0117120338605735,"palm_contacts":1,"palm_minimum":0.0117120338605735,"signed_minimum":0.0113338651135564,"triangles":8905,"worst_group":"mixamorig_RightHand","worst_point":"(-98.80479, 7.638426, 97.6188)","worst_surface":"(-98.80816, 7.637784, 97.6076)"},"time":5.3},{"bone_error":0.000010884010407608,"side":"Left","surface":{"contact_signed_minimum":0.00221061706542969,"intersections":{"crossings":0,"edges":512,"error":"","examples":[]},"minimum":0.00411028319853356,"palm_contacts":4,"palm_minimum":0.00411028319853356,"signed_minimum":-0.0120534896850586,"triangles":8790,"worst_group":"mixamorig_LeftHand","worst_point":"(-98.72525, 7.612914, 97.26055)","worst_surface":"(-98.76144, 7.624967, 97.29872)"},"time":6.6},{"bone_error":0.000011444091796875,"side":"Right","surface":{"contact_signed_minimum":0.0113995904102921,"intersections":{"crossings":0,"edges":656,"error":"","examples":[]},"minimum":0.011771212556722,"palm_contacts":1,"palm_minimum":0.011771212556722,"signed_minimum":0.0113995904102921,"triangles":8903,"worst_group":"mixamorig_RightHand","worst_point":"(-98.80479, 7.638386, 97.61891)","worst_surface":"(-98.80821, 7.637743, 97.60767)"},"time":6.6},{"bone_error":0.00000764428114052862,"side":"Left","surface":{"contact_signed_minimum":0.00221157073974609,"intersections":{"crossings":0,"edges":512,"error":"","examples":[]},"minimum":0.00411079607735347,"palm_contacts":4,"palm_minimum":0.00411079607735347,"signed_minimum":-0.0120182037353516,"triangles":8737,"worst_group":"mixamorig_LeftHand","worst_point":"(-98.72525, 7.612916, 97.26056)","worst_surface":"(-98.76147, 7.624935, 97.29874)"},"time":8.0},{"bone_error":0.00000764428114052862,"side":"Right","surface":{"contact_signed_minimum":0.0113852480426431,"intersections":{"crossings":0,"edges":656,"error":"","examples":[]},"minimum":0.0117594216796484,"palm_contacts":1,"palm_minimum":0.0117594216796484,"signed_minimum":0.0113852480426431,"triangles":8817,"worst_group":"mixamorig_RightHand","worst_point":"(-98.8048, 7.638381, 97.6189)","worst_surface":"(-98.8082, 7.637741, 97.60767)"},"time":8.0}]
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_witness_path.gd
+[0m* test_tano_runs_around_sika_before_kneeling_by_ndeye
+TANO_SIKA_PATH 3.4 distance 1.95601236820221 crossings 0
+TANO_SIKA_PATH 3.55 distance 1.45330846309662 crossings 0
+TANO_SIKA_PATH 3.7 distance 1.11839687824249 crossings 0
+TANO_SIKA_PATH 3.85 distance 1.03945696353912 crossings 0
+TANO_SIKA_PATH 4.0 distance 1.05948305130005 crossings 0
+TANO_SIKA_PATH 4.15 distance 0.93507361412048 crossings 0
+TANO_SIKA_PATH 4.3 distance 0.70425289869308 crossings 0
+TANO_SIKA_PATH 4.45 distance 0.63829362392426 crossings 0
+TANO_SIKA_PATH 4.6 distance 0.76271414756775 crossings 0
+TANO_SIKA_PATH 4.75 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 4.9 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 5.1 distance 0.80777299404144 crossings 0
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts              13
+Tests                61
+Passing Tests        61
+Asserts            1501
+Time              72.793s
+
+
+[32m---- All tests passed! ----
+[0m

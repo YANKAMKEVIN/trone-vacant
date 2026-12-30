@@ -1,0 +1,423 @@
+{
+	"format": "trone-vacant",
+	"version": 8,
+	"checksum": "92a01844",
+	"payload": {
+		"bestiaire": {
+			"combat": {
+				"ahou_maitre": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"aigle_cretes": {
+					"faiblesses": [],
+					"vaincus": 4.0,
+					"vus": 2.0
+				},
+				"chasseur_archer": {
+					"faiblesses": [],
+					"vaincus": 3.0,
+					"vus": 3.0
+				},
+				"chasseur_bouclier": {
+					"faiblesses": [],
+					"vaincus": 3.0,
+					"vus": 3.0
+				},
+				"chasseur_pieges": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"chercheur_lance": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"chien_meneur": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 2.0
+				},
+				"chien_sauvage": {
+					"faiblesses": [],
+					"vaincus": 10.0,
+					"vus": 5.0
+				},
+				"eclaireur_lance": {
+					"faiblesses": [],
+					"vaincus": 6.0,
+					"vus": 3.0
+				},
+				"eleve_ecole": {
+					"faiblesses": [],
+					"vaincus": 3.0,
+					"vus": 2.0
+				},
+				"leopard_brumes": {
+					"faiblesses": [
+						"feu"
+					],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"loup_gris": {
+					"faiblesses": [
+						"feu"
+					],
+					"vaincus": 5.0,
+					"vus": 4.0
+				},
+				"mannequin_paille": {
+					"faiblesses": [
+						"feu"
+					],
+					"vaincus": 4.0,
+					"vus": 2.0
+				},
+				"ndeye_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"owona": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"poteau": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 2.0
+				},
+				"ramata": {
+					"faiblesses": [],
+					"vaincus": 0.0,
+					"vus": 1.0
+				},
+				"sanglier_noir": {
+					"faiblesses": [],
+					"vaincus": 4.0,
+					"vus": 3.0
+				},
+				"singe_voleur": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				},
+				"soldat_lance": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				},
+				"tano_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"tchami": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"tidiane_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 2.0
+				},
+				"tidiane_exercice": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				}
+			},
+			"faune": {
+				"aigle": true,
+				"calao": true,
+				"chauve_souris": true
+			}
+		},
+		"equipes": {
+			"kame": {
+				"actifs": [
+					"kame",
+					"tidiane_guerrier"
+				],
+				"cauris": 0.0,
+				"chef": "kame",
+				"membres": {
+					"kame": {
+						"arme": "lance",
+						"posture": "assaut",
+						"pv": 266.0,
+						"xp": 3760.0
+					},
+					"tidiane_guerrier": {
+						"pv": 309.0,
+						"xp": 3680.0
+					}
+				},
+				"reserve": [],
+				"sac": {}
+			}
+		},
+		"flags": {
+			"aide.conseil": true,
+			"aide.courir": true,
+			"aide.courir_ch1": true,
+			"aide.examiner": true,
+			"aide.lecture.discretion_foret": 8.250000000000018,
+			"aide.marcher": true,
+			"aide.sauvegarde": true,
+			"aide.se_cacher": true,
+			"allegeance.ndeye": 13.0,
+			"allegeance.tidiane": 22.0,
+			"ch1.aveu": true,
+			"ch1.etape": "fin",
+			"ch1.tidiane": "sauve",
+			"ch1.veine": true,
+			"ch2.apprentis": "abri",
+			"ch2.apprentis_aides": true,
+			"ch2.charbon": 3.0,
+			"ch2.etape": "fin",
+			"ch2.lettre": true,
+			"ch2.tchami": "epargne",
+			"ch3.cachee": true,
+			"ch3.cour_traversee": true,
+			"ch3.etape": "fin",
+			"ch3.revenue": true,
+			"ch4.etape": "gorge",
+			"chapitre1.fini": true,
+			"chapitre2.fini": true,
+			"chapitre3.fini": true,
+			"cinematique.carton": "chapitre4",
+			"combat.ahou": true,
+			"combat.aigles_1": true,
+			"combat.aigles_2": true,
+			"combat.apprentis": true,
+			"combat.belvedere_singes": true,
+			"combat.chasseurs_1_abri": true,
+			"combat.chasseurs_2_abri": true,
+			"combat.chiens": true,
+			"combat.eclaireurs_1": true,
+			"combat.eclaireurs_2": true,
+			"combat.eclaireurs_3": true,
+			"combat.exercice": true,
+			"combat.feu": true,
+			"combat.leopard": true,
+			"combat.loups": true,
+			"combat.maitrise": true,
+			"combat.meute_1": true,
+			"combat.meute_2": true,
+			"combat.ndeye": true,
+			"combat.owona": true,
+			"combat.poteau": true,
+			"combat.ramata": true,
+			"combat.sanglier": true,
+			"combat.sangliers_1": true,
+			"combat.sangliers_2": true,
+			"combat.soldats_porte": true,
+			"combat.source_chiens": true,
+			"combat.tano": true,
+			"combat.tchami_abri": true,
+			"combat.tidiane_1": true,
+			"combat.tidiane_2": true,
+			"deblocage.assaut": true,
+			"deblocage.changer": true,
+			"deblocage.commandement": true,
+			"deblocage.defendre": true,
+			"deblocage.feu": true,
+			"deblocage.lance": true,
+			"deblocage.maitrise": true,
+			"deblocage.masse": true,
+			"deblocage.objets": true,
+			"deblocage.sabre": true,
+			"deblocage.voie.soin": true,
+			"deblocage.voie.vision": true,
+			"dit.mon_cercle": true,
+			"dit.mon_cretes": true,
+			"dit.mon_foret": true,
+			"dit.mon_foret_nuit": true,
+			"dit.mon_nuages": true,
+			"dit.mon_passe": true,
+			"dit.mon_pont": true,
+			"dit.mon_retour": true,
+			"dit.mon_steles": true,
+			"dit.sou_bassin": true,
+			"dit.sou_chemin": true,
+			"dit.sou_gorge": true,
+			"dit.sou_terrasses": true,
+			"eclairage": "",
+			"forge.allumee": true,
+			"fragment.1": true,
+			"fragment.2": true,
+			"heros": "sika",
+			"indice.tidiane_1": true,
+			"indice.tidiane_2": true,
+			"indice.tidiane_3": true,
+			"issue.ahou": "victoire",
+			"issue.aigles_1": "victoire",
+			"issue.aigles_2": "victoire",
+			"issue.apprentis": "victoire",
+			"issue.belvedere_singes": "victoire",
+			"issue.chasseurs_1_abri": "victoire",
+			"issue.chasseurs_2_abri": "victoire",
+			"issue.chiens": "victoire",
+			"issue.eclaireurs_1": "victoire",
+			"issue.eclaireurs_2": "victoire",
+			"issue.eclaireurs_3": "victoire",
+			"issue.exercice": "victoire",
+			"issue.feu": "victoire",
+			"issue.leopard": "victoire",
+			"issue.loups": "victoire",
+			"issue.maitrise": "victoire",
+			"issue.meute_1": "victoire",
+			"issue.meute_2": "victoire",
+			"issue.ndeye": "victoire",
+			"issue.owona": "victoire",
+			"issue.poteau": "victoire",
+			"issue.ramata": "defaite",
+			"issue.sanglier": "victoire",
+			"issue.sangliers_1": "victoire",
+			"issue.sangliers_2": "victoire",
+			"issue.soldats_porte": "victoire",
+			"issue.source_chiens": "victoire",
+			"issue.tano": "victoire",
+			"issue.tchami_abri": "victoire",
+			"issue.tidiane_1": "defaite",
+			"issue.tidiane_2": "victoire",
+			"objectif": "Remonter la Gorge aux échos",
+			"objet.demi_cle_aube": true,
+			"prologue.alma_jouee": false,
+			"prologue.couloir_traverse": true,
+			"prologue.en_cours": false,
+			"prologue.essomba_parti": true,
+			"prologue.fini": true,
+			"prologue.foret_traversee": true,
+			"prologue.main": "alma",
+			"prologue.manche": "fini",
+			"quete.eau": "finie",
+			"quete.fougeres": "finie",
+			"quete.ruches": "finie",
+			"recit.ch1_01_montee": true,
+			"recit.ch1_01_porte": true,
+			"recit.ch1_02_foyer": true,
+			"recit.ch1_03_cour": true,
+			"recit.ch1_03_lance": true,
+			"recit.ch1_04_aveu": true,
+			"recit.ch1_04_berger": true,
+			"recit.ch1_04_depart": true,
+			"recit.ch1_04_foret": true,
+			"recit.ch1_04_retour": true,
+			"recit.ch1_05_cercle": true,
+			"recit.ch1_05_marchand": true,
+			"recit.ch1_05_secret": true,
+			"recit.ch1_05_veine": true,
+			"recit.ch1_06_epreuve": true,
+			"recit.ch1_06_leopard": true,
+			"recit.ch1_07_saut": true,
+			"recit.ch2_01_porte": true,
+			"recit.ch2_01_retour": true,
+			"recit.ch2_02_maitrise": true,
+			"recit.ch2_03_cretes": true,
+			"recit.ch2_03_duel": true,
+			"recit.ch2_03_ramata": true,
+			"recit.ch2_04_charbon_1": true,
+			"recit.ch2_04_charbon_2": true,
+			"recit.ch2_04_charbon_3": true,
+			"recit.ch2_04_forge": true,
+			"recit.ch2_04_ngando": true,
+			"recit.ch2_05_feu": true,
+			"recit.ch2_06_cercle": true,
+			"recit.ch2_06_veille": true,
+			"recit.ch2_07_alerte": true,
+			"recit.ch2_07_passe": true,
+			"recit.ch2_08_tchami": true,
+			"recit.ch2_09_depart": true,
+			"recit.ch2_fin": true,
+			"recit.ch2_q_apprentis": true,
+			"recit.ch2_tidiane_1": true,
+			"recit.ch2_tidiane_2": true,
+			"recit.ch2_tidiane_3": true,
+			"recit.ch3_01_reve": true,
+			"recit.ch3_02_cle": true,
+			"recit.ch3_03_exercice": true,
+			"recit.ch3_04_gorge": true,
+			"recit.ch3_04_soin": true,
+			"recit.ch3_05_calme": true,
+			"recit.ch3_06_autel": true,
+			"recit.ch3_06_chemin": true,
+			"recit.ch3_06_fouille": true,
+			"recit.ch3_06_retour": true,
+			"recit.ch3_06_soldats": true,
+			"recit.ch3_07_mensonge": true,
+			"recit.ch3_q_eau_1": true,
+			"recit.ch3_q_eau_2": true,
+			"recit.ch3_q_eau_jarre": true,
+			"recit.ch3_q_fougeres_1": true,
+			"recit.ch3_q_fougeres_2": true,
+			"recit.ch3_q_fougeres_cueillette": true,
+			"recit.ch3_q_ruches_1": true,
+			"recit.ch3_q_ruches_2": true,
+			"recit.ch3_q_ruches_rucher": true,
+			"recit.ch4_01_retour": true,
+			"recit.prologue_01": true,
+			"recit.prologue_01_coffre": true,
+			"recit.prologue_01_lit": true,
+			"recit.prologue_01_rideau": true,
+			"recit.prologue_02": true,
+			"recit.prologue_02_porte": true,
+			"recit.prologue_03": true,
+			"recit.prologue_04": true,
+			"recit.prologue_05": true,
+			"recit.prologue_05_sortie": true,
+			"recit.prologue_06": true,
+			"recit.prologue_07": true,
+			"recit.prologue_08": true,
+			"recit.prologue_08_fleuve": true,
+			"recit.prologue_08_foret": true,
+			"recit.prologue_09": true,
+			"recit.prologue_09_arrivee": true,
+			"region.monts": true,
+			"region.monts.rallume": true,
+			"region.source": true,
+			"secret.roi_01": true,
+			"serment.tidiane": true,
+			"tombe.ahou.sika": true,
+			"tombe.ramata.kame": true,
+			"tombe.tidiane_1.kame": true,
+			"trace.compassion": true,
+			"trace.misericorde": true
+		},
+		"moment": "matin",
+		"party": {
+			"actifs": [
+				"sika"
+			],
+			"cauris": 30.0,
+			"chef": "sika",
+			"membres": {
+				"sika": {
+					"arme": "baton",
+					"pv": 194.0,
+					"xp": 1080.0
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 3.0,
+				"remede": 1.0
+			}
+		},
+		"place": "source_region",
+		"play_time": 5551.060000003715,
+		"position": [
+			-98.0,
+			7.000312328338623,
+			95.0
+		],
+		"recolte": {},
+		"yaw": 0.0
+	}
+}

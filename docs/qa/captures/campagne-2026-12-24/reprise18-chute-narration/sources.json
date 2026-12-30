@@ -1,0 +1,9 @@
+{
+  "base": "a3db03d502f8b7464aa4a49e9f45b550b7a974b5",
+  "figes": 13799,
+  "derive": [],
+  "candidat": {
+    "data/recit/scenes/ch3_04_soin.json": "f6806819a12d037c0071874f78cff2a1b151a8db9a1f72604c7868b2f483949e",
+    "tests/integration/test_gorge_heal_narration.gd": "179a0653312011e2a3717a9fde0ce53190385b98106f9d27c8a2d5875a4442ca"
+  }
+}

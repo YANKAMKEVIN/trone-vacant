@@ -1,0 +1,10 @@
+{
+  "chapitre3_region": {
+    "identique_octet_pour_octet": true,
+    "sha256": "98c304e88f3af52c5b91407e815b930195e1d1fc4bde69748cd27454a084516c"
+  },
+  "chapitre4_region": {
+    "identique_octet_pour_octet": true,
+    "sha256": "2aba48266ce35f3ac7d03d3cfa32fe5c5e01009646180985a8a48c7f15cbf9cb"
+  }
+}

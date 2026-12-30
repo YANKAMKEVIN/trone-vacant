@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "resultats": [
+    {
+      "cle": true,
+      "cle_initiale_reprise": true,
+      "enveloppe": true,
+      "equipe_sika_conservee": true,
+      "heros": "sika",
+      "heros_attendu": "sika",
+      "lieu": "source_region",
+      "niveau_sika": 7,
+      "phase": "chapitre3_region",
+      "progression": true
+    }
+  ]
+}

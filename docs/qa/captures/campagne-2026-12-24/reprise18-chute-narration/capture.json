@@ -1,0 +1,15 @@
+{
+  "appuis_sha256": "4cad16443b4661ad78b1c8d06a7ca5f4c1470358f244facfccd18a3db0f6c771",
+  "construite": true,
+  "finie": false,
+  "images": 260,
+  "interpretation_sha256": "5ac69f271de2a0e4120e4fa80df903da90fc69947f3cca07c72c0d5b2d8f634c",
+  "reperes": [
+    {
+      "image": 202,
+      "texte": "Ndèye ! Ndèye, réponds !"
+    }
+  ],
+  "source": "a3db03d502f8b7464aa4a49e9f45b550b7a974b5 + candidat narration chute; reprise après combat, arrêt après réplique de chute",
+  "texte_masque": false
+}

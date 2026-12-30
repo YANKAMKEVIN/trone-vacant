@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_22857] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_gorge_heal_narration.gd
+[0m* test_the_shown_first_heal_goes_to_the_hands_reaction_and_keeps_history
+* test_skip_keeps_the_unseen_gesture_description
+* test_reduced_motion_keeps_the_description
+* test_non_3d_keeps_the_description
+* test_the_shown_fall_goes_directly_to_tanos_urgent_call_and_keeps_history
+[31m    [Failed]:  [0m["sika"] expected to equal ["tano"]:  
+      at line 106
+[31m    [Failed]:  [0m["(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)"] expected to equal ["Ndèye ! Ndèye, réponds !"]:  
+      at line 107
+* test_skipped_fall_keeps_its_unseen_description
+* test_reduced_motion_fall_keeps_its_description
+* test_non_3d_fall_keeps_its_description
+[1m7/8 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_gorge_heal_narration.gd
+[0m- test_the_shown_fall_goes_directly_to_tanos_urgent_call_and_keeps_history
+[31m    [Failed]:  [0m["sika"] expected to equal ["tano"]:  
+          at line 106
+[31m    [Failed]:  [0m["(Un dernier chien bondit vers Sika. Ndèye se jette devant elle. Les crocs, le cri. Ndèye tombe.)"] expected to equal ["Ndèye ! Ndèye, réponds !"]:  
+          at line 107
+
+Totals
+------
+Scripts               1
+Tests                 8
+Passing Tests         7
+Failing Tests         1
+Asserts           22/24
+Time              5.245s
+
+
+[31m---- 1 failing tests ----
+[0m

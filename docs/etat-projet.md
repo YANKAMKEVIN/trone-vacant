@@ -1,5 +1,14 @@
 # État du projet
 
+### 30 décembre — premier soin vérifié en continuité, raccord de chute corrigé
+
+**1cb6938d** : la chute montrée enchaîne sur l’appel de Tano, avec texte canonique conservé pour l’historique, la 2D, les passages rapides, les mouvements réduits et les anciennes reprises. **61 tests / 1 501 assertions**, capture du vrai panneau et C3 2D (11,16 s) verts. [Preuves](qa/captures/campagne-2026-12-24/reprise18-chute-narration/REVUE.md).
+
+Le parcours natif **1185cb7b** est terminé, C3 → C4 : **613,225 s**, 173 repères, 13 782 fichiers sans dérive ; deux sauvegardes identiques octet pour octet à 34be, clé et équipe conservées. Le raccord narratif suivant est contrôlé séparément en C3 continu headless, **122,537 s**, 78 repères, état identique hors temps. Limites de cadence et post-traitement documentées, aucun rendu prétendu dans ce contrôle. [Revue native](qa/captures/campagne-2026-12-24/reprise18-continuite-1185/REVUE.md).
+
+Prochains défauts C4 confirmés visuellement : mère de Kossa utilisant le corps enfant de Mariam, malades / soins et tissu au tombeau absents. Aucune note 18 automatique ; chute, chevilles et expressions restent à affiner. Fermetures GPU / objets encore suivies dans les preuves.
+
+
 ### 30 décembre — Tano contourne Sika
 
 `1185cb7b` corrige une traversée réelle du corps de l’enfant pendant l’arrivée du témoin : régression rouge (409 arêtes), puis zéro traversée sur le trajet corrigé. **56 tests / 1 469 assertions**, puis main densifiée **4 / 386**, verts ; preuve native figée relue. [Revue](qa/captures/campagne-2026-12-24/reprise18-tano-trajet/REVUE.md). C3 → C4 en continu depuis la vraie fin QA de C2 lancé sur ce commit, non encore terminé. Didascalie de chute et limites artistiques encore ouvertes. `main` revérifié distant : `c1c889a6`, aucun nouvel apport depuis le contrôle précédent.

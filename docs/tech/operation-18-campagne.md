@@ -115,3 +115,14 @@ Validation du lot : `8c056175` puis `1de4c75c`. **55 tests / 1 420 assertions**,
 ### Complément de revue — arrivée de Tano (`1185cb7b`)
 
 Le témoin passait dans Sika pendant sa course : 11,2 cm entre racines / 409 traversées d’arêtes à 4 s, reproduits avant correction. Trajet extérieur, rotation puis agenouillement raccordés ; zéro traversée aux douze instants contrôlés, distance minimale 63,8 cm. **56 tests / 1 469 assertions**, 69,107 s, puis contrôle de main densifié **4 / 386**, 14,427 s, verts. Capture native construite 260 images, 13 782 fichiers figés sans dérive, revue comparative. [Preuves](../qa/captures/campagne-2026-12-24/reprise18-tano-trajet/REVUE.md). Parcours continu C3 → C4 lancé sur `1185cb7b` ; résultat en attente. La didascalie de chute après le geste reste à reprendre ; aucune note 18.
+
+
+## Raccord narratif et clôture des parcours — 1cb6938d / 1185cb7b
+
+La chute montrée en entier enchaîne maintenant sur l’appel de Tano ; description complète dans l’historique, en 2D, mouvements réduits, passage rapide et ancienne reprise sur la légende. **9 / 28** ciblés, puis **61 tests / 1 501 assertions**, 72,793 s, verts. Capture native du vrai panneau : premier appel à l’image 202, 260 images, 13 799 fichiers figés. Quatre objets / une ressource à la fermeture, non attribués. C3 2D complet **11,16 s**, vert, six objets à la sortie.
+
+La continuité native **1185cb7b** est terminée : C3 → C4, 173 repères, **613,225 s**, 13 782 fichiers sans dérive ; deux sauvegardes **identiques octet pour octet à 34be896b**, temps compris. Clé et équipe conservées, Sika 7 puis 13 rangée après C4, Kamé actif. Sept textures à la fermeture. [Revue native et défauts C4](../qa/captures/campagne-2026-12-24/reprise18-continuite-1185/REVUE.md).
+
+Le dernier raccord narratif est vérifié séparément en C3 continu **headless 1cb6938d**, vraie fin C2 : **122,537 s**, 78 repères, 13 799 fichiers sans dérive, état hors temps identique, delta −21,536667 s (texte et cadences différentes). Vérification fonctionnelle distincte d’un film, enveloppe/GameState relus. Le premier post-traitement appelait le mauvais vérificateur de film ; les champs de cadence nominale 24 du conducteur ne décrivent pas un rendu, absent, moteur headless lancé à 60. [Détails et limites](../qa/captures/campagne-2026-12-24/reprise18-chute-narration/REVUE.md).
+
+La revue actuelle reproduit les soins de Kossa seulement décrits, une mère portée par le modèle enfant de Mariam, et le tissu / départ au tombeau absent. Priorités suivantes : cohérence adulte de la mère, puis un soin réellement incarné ; les ressources de chute restent demandées séparément. Aucune note 18 acquise.

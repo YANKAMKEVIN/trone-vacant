@@ -1,0 +1,18 @@
+{
+  "source": "1cb6938d4c315ef865be291906decae98b57923a",
+  "dimension": "2d",
+  "parcours": "chapitre3",
+  "mode": "headless",
+  "audio": "Dummy",
+  "cadence_fixe": 60,
+  "code": 0,
+  "delai_depasse": false,
+  "progression_reussie": true,
+  "ok": true,
+  "captures": [],
+  "erreurs": [],
+  "secondes_reelles": 11.16,
+  "revue_visuelle": "non_applicable",
+  "essai_humain": false,
+  "son_ecoute": false
+}

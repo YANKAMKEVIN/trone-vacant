@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "controles": {
+    "terminee": true,
+    "aucune_suite": true,
+    "bot_vert": true,
+    "aucun_saut": true,
+    "vitesses_normales": true,
+    "headless_explicite": true,
+    "pas_essai_humain": true,
+    "reperes_complets": true,
+    "journal_sans_erreur": true,
+    "appel_tano_present": true,
+    "description_chute_non_redite": true,
+    "etat_hors_temps_identique": true
+  },
+  "reperes": 78,
+  "differences_finales": [
+    "play_time"
+  ],
+  "delta_temps": -21.53666666636218,
+  "cadence_moteur": 60,
+  "cadence_nominale_du_conducteur": 24,
+  "aucun_film": true,
+  "limite": "le champ seconde_film du conducteur nominal à 24 ne représente aucun film et ne doit pas servir à analyser un mouvement ; contrôle fonctionnel uniquement",
+  "erreur_post_traitement_corrigee": "check_session attend un film.log et refuse explicitement les contrôles headless ; validation fonctionnelle indépendante, sans modifier session.json"
+}
