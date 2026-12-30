@@ -1,0 +1,108 @@
+{
+	"format": "trone-vacant",
+	"version": 8,
+	"checksum": "8e18b738",
+	"payload": {
+		"bestiaire": {
+			"combat": {
+				"soldat_lance": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				}
+			},
+			"faune": {}
+		},
+		"equipes": {
+			"sika": {
+				"actifs": [
+					"sika"
+				],
+				"cauris": 0.0,
+				"chef": "sika",
+				"membres": {
+					"sika": {
+						"arme": "baton"
+					}
+				},
+				"reserve": [],
+				"sac": {
+					"baume": 2.0
+				}
+			}
+		},
+		"flags": {
+			"aide.conseil": true,
+			"aide.courir": true,
+			"aide.courir_ch1": true,
+			"aide.examiner": true,
+			"aide.marcher": true,
+			"aide.sauvegarde": true,
+			"aide.se_cacher": true,
+			"ch1.etape": "montee",
+			"cinematique.carton": "chapitre1",
+			"combat.soldats_porte": true,
+			"eclairage": "",
+			"heros": "kame",
+			"issue.soldats_porte": "victoire",
+			"objectif": "Monter le Sentier des brumes",
+			"objet.demi_cle_aube": true,
+			"prologue.alma_jouee": false,
+			"prologue.couloir_traverse": true,
+			"prologue.en_cours": false,
+			"prologue.essomba_parti": true,
+			"prologue.fini": true,
+			"prologue.foret_traversee": true,
+			"prologue.main": "alma",
+			"prologue.manche": "fini",
+			"recit.ch1_01_montee": true,
+			"recit.prologue_01": true,
+			"recit.prologue_01_coffre": true,
+			"recit.prologue_01_lit": true,
+			"recit.prologue_01_rideau": true,
+			"recit.prologue_02": true,
+			"recit.prologue_02_porte": true,
+			"recit.prologue_03": true,
+			"recit.prologue_04": true,
+			"recit.prologue_05": true,
+			"recit.prologue_05_sortie": true,
+			"recit.prologue_06": true,
+			"recit.prologue_07": true,
+			"recit.prologue_08": true,
+			"recit.prologue_08_fleuve": true,
+			"recit.prologue_08_foret": true,
+			"recit.prologue_09": true,
+			"recit.prologue_09_arrivee": true,
+			"region.monts": true
+		},
+		"moment": "nuit",
+		"party": {
+			"actifs": [
+				"kame"
+			],
+			"cauris": 0.0,
+			"chef": "kame",
+			"membres": {
+				"kame": {
+					"arme": "lance",
+					"posture": "assaut",
+					"pv": 230.0,
+					"xp": 140.0
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 3.0
+			}
+		},
+		"place": "monts_region",
+		"play_time": 471.8666666665662,
+		"position": [
+			0.0,
+			14.00031280517578,
+			141.0
+		],
+		"recolte": {},
+		"yaw": 0.0
+	}
+}

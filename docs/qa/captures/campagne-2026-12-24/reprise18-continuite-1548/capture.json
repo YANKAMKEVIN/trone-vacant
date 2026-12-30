@@ -1,0 +1,21 @@
+{
+  "audio": false,
+  "dernieres_images_moteur": {
+    "chapitre1_region": 36770,
+    "chapitre2_region": 92786,
+    "prologue": 13289
+  },
+  "fps_film": 8,
+  "fps_simulation": 24,
+  "images": {
+    "chapitre1_region": 7827,
+    "chapitre2_region": 18672,
+    "prologue": 4430
+  },
+  "premieres_images_moteur": {
+    "chapitre1_region": 13292,
+    "chapitre2_region": 36773,
+    "prologue": 2
+  },
+  "source": "1548593a"
+}

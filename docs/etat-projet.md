@@ -3,11 +3,15 @@
 _Mis à jour le 2026-12-30._
 
 
+## Opération 18/20 — continuité et refuge
+
+Premier réglage local du refuge : blancs de Sékou atténués, ambiance chaude conservée ; C1 complet **20,07 s**, vert, trois vues natives relues avec le panneau réel. Peau encore orange et bol / couverture seulement décrits : scène non terminée. Preuves `reprise18-refuge-lumiere/`. Second contrôle de campagne : omission de quêtes du conducteur C10 en diagnostic, aucune exigence retirée.
+
 ## Opération 18/20 — premier lot du prologue
 
 Aya a maintenant son vrai corps 3D à sa première prise de parole, après l’appel de Fatou ; deux visages au-dessus du panneau, sans changer l’héroïne ni la 2D. Mains de Nalé / Alma : base stable, doigts préparés, approche et retrait dégagés ; 66 poses mesurées, zéro traversée d’arête détectée dans les deux sens. Le raccord de la clé cadre Nalé, avec toute sa tête dans le 16:9. Durées, positions finales, textes, choix et effets conservés.
 
-Cible **68 tests / 856 assertions**, haut **7 / 471**, verts ; prologue 2D complet **7,85 s**. Films construits des deux mains et d’Aya revus ; continuité du nouveau lot encore à exécuter. Preuves `reprise18-prologue-famille/`. Limites : expressions / doigts stylisés, faiblesse de Nalé et épuisement de Fatou à reprendre en contexte ; ouverture / arrivée d’Aya non animées, blancs forts aux Portes, sept textures à la fermeture. Aucun 18/20 acquis.
+Cible **68 tests / 856 assertions**, haut **7 / 471**, verts ; prologue 2D complet **7,85 s**. Films construits des deux mains et d’Aya revus ; continuité `1548593a` prologue → C1 → C2 exécutée : trois phases vertes, 206 repères et 13 578 fichiers sans dérive ; revue artistique encore partielle. Preuves `reprise18-prologue-famille/`. Limites : expressions / doigts stylisés, faiblesse de Nalé et épuisement de Fatou à reprendre en contexte ; ouverture / arrivée d’Aya non animées, blancs forts aux Portes, sept textures à la fermeture. Aucun 18/20 acquis.
 
 Toute la campagne : premier contrôle **23/24 parcours verts sur 5d6cbaac**, sources inchangées ; seul échec, conducteur C12 revenant dans la pierre après le geste. Correction **e1dba4fb**, 19 tests / 74 assertions, puis C12 complet sur **13 549 fichiers figés sans dérive**, **23,58 s**, vert. Rapport initial rouge conservé. Programme `docs/tech/operation-18-campagne.md`, preuves `reprise18-etat-initial/` et `reprise18-conducteur-tombeau/`. Même branche / PR #431, sans fusion ; headless / Dummy, natifs minimisés / muets, WIP tiers préservés.
 

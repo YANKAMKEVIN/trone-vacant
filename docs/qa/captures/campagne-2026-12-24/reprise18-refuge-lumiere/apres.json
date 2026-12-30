@@ -1,0 +1,37 @@
+{
+  "base": "c9a7645f + candidat refuge",
+  "fichiers": {
+    "distribution": "63311880c07756e3dafed88395199e926324371b50201237e6405b3c0f171dd2",
+    "interpretation": "4eb0d8fb7c487d04f2697f6991230b04c727c289ce63d532af43c1307021fa93",
+    "lieu": "7491d19c43bedf9777543ddda968fae80abde7af82d63014ed683f85753616bc",
+    "scene": "f326075f483e1641397a157138595b6c511d94845fc7d5601f0813b284156112"
+  },
+  "fin_dialogues": true,
+  "images": 571,
+  "reperes": [
+    {
+      "image": 20,
+      "texte": "(Il tend un bol fumant, puis pose une couverture sur les épaules de l'enfant.) Mange."
+    },
+    {
+      "image": 112,
+      "texte": "(Il regarde longtemps le visage de l'enfant.) Les yeux de Ndoumbé. Tu es Kamé. Je t'ai porté quand tu tenais dans un seul bras."
+    },
+    {
+      "image": 204,
+      "texte": "Ce feu brûle depuis que cette école existe. Personne ne l'a jamais laissé mourir."
+    },
+    {
+      "image": 296,
+      "texte": "Pourquoi ?"
+    },
+    {
+      "image": 388,
+      "texte": "Parce qu'un jour, quelqu'un arrive dans la nuit et a besoin d'un feu. Ce soir, c'est toi."
+    },
+    {
+      "image": 480,
+      "texte": "Dors. Demain, nous verrons."
+    }
+  ]
+}

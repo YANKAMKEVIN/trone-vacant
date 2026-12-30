@@ -45,3 +45,7 @@ Les limites de fermeture du lot précédent (textures / ObjectDB), les expressio
 Les 24 départs / variantes du manifeste ont été exécutés sur `5d6cbaac` : **23 réussites / un échec**, en 1 182,36 s réelles, sources inchangées après les parcours. Ce sont des départs QA indépendants ; aucune traversée d’un seul tenant de la campagne n’est déduite. Le seul échec concerne le conducteur après le tombeau d’Aya au chapitre 12 : geste déjà réussi, mais retour insistant vers son ancien point. Correction séparée **e1dba4fb**, 19 tests / 74 assertions, puis C12 complet sur 13 549 fichiers figés, **23,58 s**, vert. Les résultats bruts antérieurs sont conservés dans `reprise18-etat-initial/`.
 
 La qualité artistique reste à revoir chapitre par chapitre. Ce contrôle ne juge ni plaisir du combat, ni émotion sonore, ni fluidité réelle sur téléphone.
+
+## Continuité du premier lot
+
+`1548593a` : prologue → C1 → C2 sans réinitialisation, 206 repères, trois phases vertes et 13 578 fichiers figés sans dérive après exécution. Capture native minimisée / muette, 8 images/s pour une simulation à 24 Hz ; ce contrôle ne démontre pas la fluidité réelle. Premières images C1 : blancs de Sékou trop forts, gestes d’accueil seulement décrits, forêt géométrique. Revue intégrale encore en cours ; preuves `reprise18-continuite-1548/`. Le second contrôle des 24 parcours a révélé une omission d’objectifs secondaires du conducteur C10 : diagnostic en cours, exigences conservées.

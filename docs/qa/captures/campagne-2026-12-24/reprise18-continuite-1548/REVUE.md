@@ -1,0 +1,7 @@
+# Continuité prologue → chapitres 1 et 2
+
+Code figé `1548593a01540b632091d5b494eb72edc240a9e8`, 13 578 fichiers / assets contrôlés sans dérive après exécution. Profil QA isolé ; natif minimisé dès création, pilote Dummy, simulation 24 Hz, capture 8 images/s sans audio. Code 0, 524,858 s réelles. `check_session.py` : progression, vitesse normale, 206 repères et journaux valides. Trois phases sans réinitialisation ; aucune cinématique passée. Les sauvegardes QA intermédiaires sont conservées.
+
+Films locaux : `/private/tmp/codex-reprise18-1548-films/` ; 4 430 images de prologue, 7 827 de C1, 18 672 de C2. Le code est validé fonctionnellement, pas artistiquement dans son ensemble. Le film de C1 est encodé en MP4 : `sediment://file_00000000d25491f4b35a7e6084506478`, 978,375 s, 8 images/s, sans audio. Première revue espacée seulement : 0–450 s tous les 50 s et 900/950 s ; les images 500–850 s, omises par la limite d’affichage de l’outil, ne sont pas déclarées examinées. Lecture ciblée des scènes encore requise.
+
+Constats actuels : accueil de Sékou trop orange et blancs très forts ; geste du bol / couverture seulement décrit ; premier entraînement long dans ce parcours automatisé ; sapins géométriques visibles et fenêtres très lumineuses. Ces observations ne suffisent pas à noter le rythme humain. Les menus de choix de combat ne sont pas évaluables via l’autoplay. Le plan de 0 s est un raccord transitoire, à examiner en mouvement avant de le qualifier de défaut. Aucune note 18 acquise.

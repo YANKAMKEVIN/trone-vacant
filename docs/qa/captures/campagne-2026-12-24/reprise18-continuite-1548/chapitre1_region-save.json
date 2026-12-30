@@ -1,0 +1,190 @@
+{
+	"format": "trone-vacant",
+	"version": 8,
+	"checksum": "2c1c955a",
+	"payload": {
+		"bestiaire": {
+			"combat": {
+				"eclaireur_lance": {
+					"faiblesses": [],
+					"vaincus": 6.0,
+					"vus": 3.0
+				},
+				"leopard_brumes": {
+					"faiblesses": [
+						"feu"
+					],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"loup_gris": {
+					"faiblesses": [
+						"feu"
+					],
+					"vaincus": 3.0,
+					"vus": 2.0
+				},
+				"poteau": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"soldat_lance": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				},
+				"tidiane_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 2.0
+				}
+			},
+			"faune": {
+				"aigle": true,
+				"chauve_souris": true
+			}
+		},
+		"equipes": {
+			"sika": {
+				"actifs": [
+					"sika"
+				],
+				"cauris": 0.0,
+				"chef": "sika",
+				"membres": {
+					"sika": {
+						"arme": "baton"
+					}
+				},
+				"reserve": [],
+				"sac": {
+					"baume": 2.0
+				}
+			}
+		},
+		"flags": {
+			"aide.conseil": true,
+			"aide.courir": true,
+			"aide.courir_ch1": true,
+			"aide.examiner": true,
+			"aide.lecture.discretion_foret": 8.250000000000018,
+			"aide.marcher": true,
+			"aide.sauvegarde": true,
+			"aide.se_cacher": true,
+			"allegeance.tidiane": 18.0,
+			"ch1.aveu": true,
+			"ch1.etape": "fin",
+			"ch1.tidiane": "sauve",
+			"ch1.veine": true,
+			"ch2.etape": "retour",
+			"chapitre1.fini": true,
+			"cinematique.carton": "chapitre2",
+			"combat.eclaireurs_1": true,
+			"combat.eclaireurs_2": true,
+			"combat.eclaireurs_3": true,
+			"combat.leopard": true,
+			"combat.loups": true,
+			"combat.poteau": true,
+			"combat.soldats_porte": true,
+			"combat.tidiane_1": true,
+			"combat.tidiane_2": true,
+			"deblocage.assaut": true,
+			"deblocage.defendre": true,
+			"deblocage.lance": true,
+			"deblocage.objets": true,
+			"dit.mon_foret": true,
+			"dit.mon_foret_nuit": true,
+			"dit.mon_nuages": true,
+			"dit.mon_steles": true,
+			"eclairage": "",
+			"heros": "kame",
+			"issue.eclaireurs_1": "victoire",
+			"issue.eclaireurs_2": "victoire",
+			"issue.eclaireurs_3": "victoire",
+			"issue.leopard": "victoire",
+			"issue.loups": "victoire",
+			"issue.poteau": "victoire",
+			"issue.soldats_porte": "victoire",
+			"issue.tidiane_1": "defaite",
+			"issue.tidiane_2": "victoire",
+			"objectif": "Remonter à l'École après la garde de nuit",
+			"objet.demi_cle_aube": true,
+			"prologue.alma_jouee": false,
+			"prologue.couloir_traverse": true,
+			"prologue.en_cours": false,
+			"prologue.essomba_parti": true,
+			"prologue.fini": true,
+			"prologue.foret_traversee": true,
+			"prologue.main": "alma",
+			"prologue.manche": "fini",
+			"recit.ch1_01_montee": true,
+			"recit.ch1_01_porte": true,
+			"recit.ch1_02_foyer": true,
+			"recit.ch1_03_cour": true,
+			"recit.ch1_03_lance": true,
+			"recit.ch1_04_aveu": true,
+			"recit.ch1_04_berger": true,
+			"recit.ch1_04_depart": true,
+			"recit.ch1_04_foret": true,
+			"recit.ch1_04_retour": true,
+			"recit.ch1_05_cercle": true,
+			"recit.ch1_05_marchand": true,
+			"recit.ch1_05_secret": true,
+			"recit.ch1_05_veine": true,
+			"recit.ch1_06_epreuve": true,
+			"recit.ch1_06_leopard": true,
+			"recit.ch1_07_saut": true,
+			"recit.ch2_01_retour": true,
+			"recit.prologue_01": true,
+			"recit.prologue_01_coffre": true,
+			"recit.prologue_01_lit": true,
+			"recit.prologue_01_rideau": true,
+			"recit.prologue_02": true,
+			"recit.prologue_02_porte": true,
+			"recit.prologue_03": true,
+			"recit.prologue_04": true,
+			"recit.prologue_05": true,
+			"recit.prologue_05_sortie": true,
+			"recit.prologue_06": true,
+			"recit.prologue_07": true,
+			"recit.prologue_08": true,
+			"recit.prologue_08_fleuve": true,
+			"recit.prologue_08_foret": true,
+			"recit.prologue_09": true,
+			"recit.prologue_09_arrivee": true,
+			"region.monts": true,
+			"region.monts.rallume": true,
+			"secret.roi_01": true,
+			"tombe.tidiane_1.kame": true,
+			"trace.misericorde": true
+		},
+		"moment": "matin",
+		"party": {
+			"actifs": [
+				"kame"
+			],
+			"cauris": 0.0,
+			"chef": "kame",
+			"membres": {
+				"kame": {
+					"arme": "lance",
+					"posture": "assaut",
+					"pv": 266.0,
+					"xp": 1100.0
+				}
+			},
+			"reserve": [],
+			"sac": {}
+		},
+		"place": "monts_region",
+		"play_time": 1438.8983333324045,
+		"position": [
+			0.0,
+			14.00031280517578,
+			141.0
+		],
+		"recolte": {},
+		"yaw": 0.3
+	}
+}
