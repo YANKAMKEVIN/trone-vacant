@@ -98,4 +98,15 @@ L’idle reste incliné et le sourire stylisé. La remise de la clé est traité
 
 ## Aya — raccord contrôlé sur `34be896b`
 
-La nouvelle continuité depuis la vraie sauvegarde QA de fin C2 est terminée : C3 → C4 verts, 13 730 fichiers figés sans dérive, 173 repères, 592,217 s réelles. Demi-clé et équipe de Sika conservées dans les deux sauvegardes reconstruites ; fin C3 identique à `1fae3b37` hors temps +11,155 s. Revue native ciblée du Bassin jusqu’au retour à l’exploration puis à Ahou : raccord confirmé. Fermeture 7 textures, non corrigée. [Preuves](../qa/captures/campagne-2026-12-24/reprise18-continuite-34be/REVUE.md). Les appuis couchés de Ndèye restent au stade de recherche ; aucun prototype rejeté n’a été intégré au jeu.
+La nouvelle continuité depuis la vraie sauvegarde QA de fin C2 est terminée : C3 → C4 verts, 13 730 fichiers figés sans dérive, 173 repères, 592,217 s réelles. Demi-clé et équipe de Sika conservées dans les deux sauvegardes reconstruites ; fin C3 identique à `1fae3b37` hors temps +11,155 s. Revue native ciblée du Bassin jusqu’au retour à l’exploration puis à Ahou : raccord confirmé. Fermeture 7 textures, non corrigée. [Preuves](../qa/captures/campagne-2026-12-24/reprise18-continuite-34be/REVUE.md). À ce stade historique, les appuis couchés de Ndèye restaient au stade de recherche ; voir le lot suivant pour la correction et ses limites.
+
+
+## Lot suivant — Ndèye, vrais appuis et contournement de la tête
+
+Les mesures indépendantes reproduisaient un fourreau dorsal 7,6 cm sous le terrain et des pieds 3,2 / 5,2 cm au-dessus. La nouvelle posture repose sur ses surfaces réelles ; la main gauche soutient la nuque puis revient au sol pour le relevé. Contacts de chaque bras indépendants, orientation du coude et des doigts contrôlée durant le trajet. Le bras droit cesse de viser le chien après la morsure. Le contrôle intermédiaire a rejeté deux trajectoires qui traversaient le sol ou le crâne.
+
+La revue native a ensuite révélé le pied de Tano sur la main libre : placement corrigé en restant près de Ndèye, sans rupture lors de la fuite ou du retour. Vérification des arêtes et distances entre les deux personnages. Au total, 17 instants de chute et 14 de récupération contrôlent les surfaces ; 11 instants supplémentaires contrôlent la séparation avec Tano. Aucun changement de récit, récompense ou choix. Six prises de la Gorge modifiées, dont trois uniquement pour conserver le nouveau placement du témoin.
+
+Le lot conserve une limite artistique explicite : basculement encore raide et chevilles à affiner ; pas de note 18/20. [Preuves, tests et critique](../qa/captures/campagne-2026-12-24/reprise18-ndeye-appuis/REVUE.md). [Brief de ressource précis](../art/brief-ndeye-chute-recuperation.md). Après la validation ciblée, vérifier la continuité réelle sur le commit livré, puis poursuivre le réveil et les soins de Kossa / le tombeau.
+
+Validation du lot : `8c056175` puis `1de4c75c`. **55 tests / 1 420 assertions**, 67,353 s ; géométrie basse et haute **4 / 370** chacune (recoupement), 24,612 / 35,795 s, journaux finaux propres. Deux captures natives silencieuses figées : chute 260 images, soin/récupération/dialogue/fuite 653, arrêts QA volontaires. Les six sources de production correspondent au runtime livré ; WIP coiffure et onze imports intacts. Les captures ne remplacent pas le parcours réel sur `1de4c75c`.

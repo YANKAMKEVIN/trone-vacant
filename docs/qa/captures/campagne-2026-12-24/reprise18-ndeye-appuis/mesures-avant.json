@@ -1,0 +1,79 @@
+{
+  "base": "93ea335f; pose Gorge inchangée dans candidat Aya",
+  "groupes": {
+    "dos_tunique": {
+      "below": 468,
+      "count": 2147,
+      "minimum": -0.0247588157653809,
+      "point": "(-98.06467, 6.975241, 97.33588)",
+      "rest": "(-0.092842, 1.376519, -0.135483)"
+    },
+    "fourreau_rouleau": {
+      "below": 1310,
+      "count": 1470,
+      "minimum": -0.0760645866394043,
+      "point": "(-98.07647, 6.923935, 97.34116)",
+      "rest": "(-0.093468, 1.38668, -0.187393)"
+    },
+    "torse_devant": {
+      "below": 0,
+      "count": 2404,
+      "minimum": 0.060338020324707,
+      "point": "(-97.92953, 7.060338, 97.29333)",
+      "rest": "(-0.147003, 1.245691, -0.043457)"
+    }
+  },
+  "jambes": {
+    "active_shapes": {},
+    "bones": {
+      "Head": [
+        -98.1595611572266,
+        7.0813364982605,
+        97.3028793334961
+      ],
+      "Hips": [
+        -97.7632904052734,
+        7.10586738586426,
+        96.9627838134766
+      ],
+      "LeftFoot": [
+        -97.2534027099609,
+        7.09469890594482,
+        96.3422927856445
+      ],
+      "LeftLeg": [
+        -97.5174865722656,
+        7.18744421005249,
+        96.5727081298828
+      ],
+      "RightFoot": [
+        -97.1336822509766,
+        7.12418270111084,
+        96.5027694702148
+      ],
+      "RightLeg": [
+        -97.3698272705078,
+        7.23126554489136,
+        96.7558441162109
+      ]
+    },
+    "group_minima": {
+      "mixamorig_LeftFoot": 0.0313878059387207,
+      "mixamorig_LeftLeg": 0.0459880828857422,
+      "mixamorig_LeftToeBase": 0.17863655090332,
+      "mixamorig_LeftUpLeg": 0.0000510215759277344,
+      "mixamorig_RightFoot": 0.0523104667663574,
+      "mixamorig_RightLeg": 0.0774588584899902,
+      "mixamorig_RightToeBase": 0.177350997924805,
+      "mixamorig_RightUpLeg": 0.00529050827026367
+    },
+    "minimum": 0.0000510215759277344,
+    "missing_bindings": 0,
+    "rest_error": 0.000038268968637567,
+    "support_foot": {},
+    "vertices": 8998
+  },
+  "model": "res://assets/personnages/ndeye/ndeye_haut.glb",
+  "torse_maximum": 0.248377799987793,
+  "torse_minimum": -0.0760645866394043
+}

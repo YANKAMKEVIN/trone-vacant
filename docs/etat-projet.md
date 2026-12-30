@@ -1,5 +1,10 @@
 # État du projet
 
+### 30 décembre — premier Soin, appuis de Ndèye et place de Tano
+
+Correction des vrais appuis du dos équipé et des pieds ; main libre sous la nuque puis au sol pour le relevé ; arrêt du contact droit avec le chien après la morsure. La revue native a aussi révélé le pied de Tano sur cette main : nouveau placement rapproché, raccordé à la fuite et aux deux retours. Contrôles de contact livrés séparément dans `8c056175`, poses/appuis dans `1de4c75c`. **55 tests / 1 420 assertions** verts ; basses et hautes qualités **4 / 370** chacune, journaux propres. Deux captures natives figées, relues, arrêts QA volontaires. Choix, gains, texte et identités préservés. [Preuves et validation](qa/captures/campagne-2026-12-24/reprise18-ndeye-appuis/REVUE.md). La chute reste raide par moments ; [brief d’animation](art/brief-ndeye-chute-recuperation.md). Aucune note 18 acquise. Continuité de campagne sur le commit du lot encore à vérifier.
+
+
 ### 30 décembre — Aya et la demi-clé
 
 La rencontre au Bassin est jouée : Sika rejoint Aya, le cordon et une seule moitié de clé suivent les vrais os, l’avertissement garde l’objet visible au-dessus du panneau, puis son premier mot reçoit un contrechamp. Retrait hors champ, pas de simulation de tissu annoncée. Textes, effets, âge de Sika et règles préservés. Anciens points de reprise / mouvements réduits / 2D couverts. 10 tests / 255 assertions verts, haut 4 / 193 (recoupement) ; deux formats natifs figés, relus ; C3/C4 3D et C3 2D complets verts. Fermeture GUT haut : 8 instances / 2 ressources, non attribuées. [Preuves et critique](qa/captures/campagne-2026-12-24/reprise18-aya-cle/REVUE.md). Le parcours natif continu sur `34be896b` est terminé : retour au contrôle puis arrivée chez Ahou confirmés, C3 → C4 verts, 13 730 fichiers figés sans dérive, demi-clé et équipe de Sika conservées ; fin C3 identique à la référence hors temps +11,155 s. [Continuité](qa/captures/campagne-2026-12-24/reprise18-continuite-34be/REVUE.md). Fermeture native 7 textures, non corrigée.

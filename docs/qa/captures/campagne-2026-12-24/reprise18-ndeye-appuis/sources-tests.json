@@ -1,0 +1,16 @@
+{
+  "base": "8c056175",
+  "sources": {
+    "data/recit/interpretation_3d.json": "9116a2db91d8148bf27000c86a92fc840924068467791e40e1c54f111a0ecb2a",
+    "data/personnages/appuis_surface.json": "4cad16443b4661ad78b1c8d06a7ca5f4c1470358f244facfccd18a3db0f6c771",
+    "game/characters/performance_pose.gd": "2f16fa910e8e0b6cf534bad753dc8a183680044c674325c4e8fe51eaf4a669fa",
+    "game/characters/performance_fingers.gd": "e2681037cea43a846e6a728b823c6157dfb10c635bdbd679dd46dd1a2bae054e",
+    "game/characters/performance_reach.gd": "d9ea767bb6f145c25fcdd3b50a312af7d15dcf9bb6c351b4097b12ce6868aee5",
+    "game/story/performance_binding.gd": "d1253fab976f8889f41c07cc42ecd55a3ffc6a3b12a0d50a1b7a51a15054b349",
+    "tests/integration/test_gorge_lying_reference.gd": "8c56477a01c5f03c6499e23e03b0153a50a3b007cb28c1a8ec1b95fad6c88b58",
+    "tests/integration/test_gorge_fall.gd": "c514a71405880cff72314c0efc8f54842d366a51f3685605879ededc2cfaabd2",
+    "tests/integration/test_gorge_hand_support.gd": "ed33a05fc445f2c1b37830a7eac6bbb7fe7b2971ac4ed9271ff7097815f0c505",
+    "tests/integration/test_gorge_surface_reference.gd": "daf2d3cfdca565ed4916dd69334fde5045d630b7434bed547ba97b1a54590106"
+  },
+  "derive": []
+}
