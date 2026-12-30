@@ -64,6 +64,14 @@ class ReferenceAuditTest(unittest.TestCase):
         self.assertFalse(report["ok"])
         self.assertEqual(len(report["erreurs"]), 1)
 
+    def test_engine_material_error_rejects_a_successful_progression(self):
+        self.fake('print("BOT RÉUSSI : chapitre4")\n'
+                  'print(\'ERROR: Parameter "material" is null.\')\n')
+        report = AUDIT.run(self.root, "2d", "chapitre4", True, env=self.env)
+        self.assertTrue(report["progression_reussie"])
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["erreurs"], ['ERROR: Parameter "material" is null.'])
+
     def test_stale_images_cannot_validate_a_new_empty_render(self):
         out = self.root / "build/audit_reference/natif/2d/prologue"
         out.mkdir(parents=True)
