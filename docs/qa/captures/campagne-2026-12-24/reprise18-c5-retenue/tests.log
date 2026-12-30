@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_44296] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_scene_opening.gd
+[0m* test_every_opening_belongs_to_a_scene_and_uses_known_bodies
+* test_the_first_line_waits_for_the_film_and_a_tap_skips_it
+* test_a_bot_goes_straight_to_the_words
+* test_the_light_comes_back_even_if_the_film_is_skipped
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#923753519073>(story_cast.gd)][0m
+* test_those_who_speak_are_there
+* test_four_deserters_are_four_men
+* test_skipping_the_tribute_leaves_the_cart_at_its_destination
+* test_opening_gestures_are_really_assigned_and_large_frames_finish_the_film
+* test_reduced_motion_restores_the_village_without_a_camera_film_or_a_light_wave
+[1m9/9 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/unit/test_chapter5_climax.gd
+[0m* test_massamba_changes_his_cycle_at_two_health_thresholds_once
+* test_the_trial_unlocks_wind_before_the_first_fight_that_teaches_it
+* test_the_refused_oath_does_not_claim_kame_has_won_the_province
+* test_the_saved_child_and_sworn_province_have_their_own_return
+* test_nafis_sling_throws_stones_and_stolen_wind_has_its_own_signature
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_chapter5_well.gd
+[0m* test_the_water_is_restored_before_its_announcement_without_changing_the_reward
+* test_reloading_during_the_water_announcement_keeps_the_pending_act
+[1m2/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               4
+Tests                33
+Passing Tests        33
+Asserts             197
+Time              15.13s
+
+
+[32m---- All tests passed! ----
+[0m

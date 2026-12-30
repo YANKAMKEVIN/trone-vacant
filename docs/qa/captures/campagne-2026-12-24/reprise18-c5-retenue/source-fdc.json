@@ -1,0 +1,15 @@
+{
+  "source": "fdc42833483fbf04002ff234bf7936dd7b3e70bd",
+  "base": "c3a837acf347471a28b9cf55c07f339fad1787f2",
+  "fichiers_source": 14038,
+  "candidats": {
+    "data/recit/scenes/ch5_02_assiatou.json": "d9e96f40727478b932e05d296666bffbde5d3005dff94a0abc5cbcc5b565ebbb",
+    "data/recit/scenes/ch5_02_koffi.json": "eed978ac20fcf2e89517ded8e0e22fb3e399afdf3ce08ac43b2e5825d15e1a87"
+  },
+  "verification_candidats_commit": true,
+  "audio": "Dummy",
+  "minimise": true,
+  "depart_debug_cible": true,
+  "parcours_c5_complet": false,
+  "volume_systeme_modifie": false
+}

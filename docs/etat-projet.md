@@ -2983,3 +2983,6 @@ Jeu `c3a837ac`, accessoire `989dcc45`, système `57390c4f`. Découverte / ramass
 
 
 C4 continu `c3a837ac` clos : **417,690 s**, 90 repères / 19 831 images, sources sans dérive. Sauvegarde identique à 954 hors temps +16,916667 s ; enveloppe / état / clé / équipe reconstruits. C4 2D complet : **40 sauvegardes relues**, aucun défaut de script / matériau. Sept textures GPU de fermeture restent suivies. [Preuves et critique en contexte](qa/captures/campagne-2026-12-24/reprise18-continuite-c3a/REVUE.md). Le lot du tombeau est poussé sur la PR #431, sans fusion ; la poursuite C5 repart d’un film actuel, pas des critiques anciennes.
+
+
+C5 `fdc42833` / cadrage étroit `1b6f914a` : regard de Kamé plus droit face à Assiatou, jeu de Koffi retenu, coiffe cadrée avec le vrai panneau. Aucun texte / effet / choix changé ; sauvegardes ciblées strictement identiques avant/après. **33 tests / 197 assertions**, natifs ciblés en deux formats ; C5 2D justice terminé, **55 sauvegardes relues**. Revue complète 3D sur la vraie fin QA C4 en cours, non déclarée terminée. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-c5-retenue/REVUE.md). Sourire de Koffi / entrée de Kamé encore perfectibles ; capuche manquante décrite dans un brief. Même branche / PR #431, sans fusion.

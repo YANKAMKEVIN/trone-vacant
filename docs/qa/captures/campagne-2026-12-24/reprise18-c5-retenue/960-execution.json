@@ -1,0 +1,10 @@
+{
+  "code": 0,
+  "secondes_reelles": 80.45670312503353,
+  "source": "fdc42833 + cadrage coiffe v4",
+  "fichiers_figes": 14038,
+  "derive": [],
+  "depart_debug_cible": true,
+  "audio": "Dummy",
+  "controle_natif_minimise": true
+}

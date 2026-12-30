@@ -1,0 +1,15 @@
+{
+  "audio": false,
+  "dernieres_images_moteur": {
+    "chapitre5_kelenga": 9335
+  },
+  "fps_film": 8,
+  "fps_simulation": 24,
+  "images": {
+    "chapitre5_kelenga": 3112
+  },
+  "premieres_images_moteur": {
+    "chapitre5_kelenga": 2
+  },
+  "source": "c3a837ac + candidat dialogues v3"
+}

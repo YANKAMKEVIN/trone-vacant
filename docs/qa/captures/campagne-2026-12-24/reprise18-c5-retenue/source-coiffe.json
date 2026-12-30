@@ -1,0 +1,10 @@
+{
+  "source": "1b6f914a39422a8b594c5da10107ef7d87a35d80",
+  "base": "fdc42833483fbf04002ff234bf7936dd7b3e70bd",
+  "candidats": {
+    "data/recit/scenes/ch5_02_assiatou.json": "2bcbd21575b84dd2a46c396993f6d26aa4436e4ddf5182c5bdf1e2703a316b4e"
+  },
+  "verification_candidats_commit": true,
+  "fichiers_source": 14038,
+  "derive": []
+}
