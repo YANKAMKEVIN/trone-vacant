@@ -40,7 +40,7 @@ static func play(d: StoryDirector, key: String, restore_only: bool = false) -> b
 		for old: Node in d.place.get_children():
 			if old is ScenePerformance and not old.hero.is_empty():
 				old._release_hero()
-				if old.actors.is_empty() and old.witnesses.is_empty(): old.free()
+				if old.actors.is_empty() and old.witnesses.is_empty(): old.queue_free()
 	var take := ScenePerformance.new()
 	take.name = "Interpretation"
 	take.place = d.place

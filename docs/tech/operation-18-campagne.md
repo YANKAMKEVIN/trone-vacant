@@ -77,3 +77,7 @@ Bustes des trois interactions orientés vers Kamé ; corps de veille aligné au 
 Ndèye orientée vers Sika au lieu de parler par-dessus l’épaule, clef locale de portrait plus douce / moins jaune ; scènes et conséquences inchangées. **24 tests / 12 924 assertions** normaux, **1 / 22** haut verts ; C3 3D **45,10 s**, C4 3D **54,95 s**, C3 2D **8,56 s**, verts. Vues d’accueil, Bassin, soir / nuit relues ; candidats à confirmer en continuité. Preuves `reprise18-source-accueil/`. Deux sauvegardes de la continuité `1fae3b37` reconstruites, niveaux / clés intacts.
 
 Prochain défaut reproduit en contexte C3 : le texte dit qu’Aya soulève le cordon alors qu’elle reste à environ 4,6 m de Sika. Traiter approche, demi-clé, contact, retrait et reprise, sans modifier l’histoire. Le réveil reste une autre scène à incarner ; il n’est pas assimilé à un geste terminé.
+
+## Raccord des prises du héros — 30 décembre
+
+Défaut reproduit dans le prototype Aya / clé : la suppression du premier tableau pendant son signal empêchait le geste suivant. Suppression différée, régression avant / après rouge puis verte ; 4 tests / 31 assertions en 3,222 s (fermeture : 4 instances / 1 ressource, attribution ouverte). [Preuves](../qa/captures/campagne-2026-12-24/reprise18-raccord-prises/REVUE.md). La rencontre Aya / Sika reste en chantier, sans conclusion de qualité acquise.
