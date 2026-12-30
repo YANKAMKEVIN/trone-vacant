@@ -4,12 +4,34 @@
   "lieu": "mbanda",
   "etapes": [
     {
+      "evenement": "jeu_scene",
+      "id": "mbanda_soin_bras",
+      "didascalie_montree": true
+    },
+    {
       "dit": "sika",
-      "texte": "(Elle pose les mains sur un bras brûlé. La lumière passe, douce.)"
+      "texte": "(Elle pose les mains sur un bras brûlé. La lumière passe, douce.)",
+      "plans_lieux": {
+        "lacs_region": {
+          "plan": "insert",
+          "objet": "bras_mbanda"
+        }
+      }
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "mbanda_linge_tendu",
+      "didascalie_montree": true
     },
     {
       "dit": "bintou",
-      "texte": "(Une femme lui tend un linge mouillé sans qu'elle le demande.) Le suivant a moins mal. Prends celui-là d'abord."
+      "texte": "(Une femme lui tend un linge mouillé sans qu'elle le demande.) Le suivant a moins mal. Prends celui-là d'abord.",
+      "plans_lieux": {
+        "lacs_region": {
+          "plan": "insert",
+          "objet": "linge_mbanda_parole"
+        }
+      }
     },
     {
       "dit": "sika",

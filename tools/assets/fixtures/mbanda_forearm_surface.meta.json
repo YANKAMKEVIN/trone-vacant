@@ -1,0 +1,16 @@
+{
+  "source_commit": "25d072213a14c2937dabd8fd17c547597962bd2d",
+  "corps": "pecheur",
+  "position": [
+    11.5,
+    9.3
+  ],
+  "yaw": 0,
+  "patient_sol": 1.5,
+  "triangles": 286,
+  "source_glb_sha256": {
+    "assets/personnages/tano/tano_haut.glb": "6a5c1af00d3f669f2044d8c7f3c6a88d343a982f6a39823d756b7eaebd9b6ff0",
+    "assets/personnages/tano/tano.glb": "349dba0f3fd0b85a5a04a237dadaeebd3983893d6647c4d6584a5e9b88c7829a"
+  },
+  "note": "Échantillon de surface déformée pour la pose mbanda_patient_brule ; regénérer si modèle, taille ou pose changent. La régression contrôle ensuite les sommets contre la peau réellement chargée."
+}

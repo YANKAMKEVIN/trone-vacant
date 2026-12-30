@@ -73986,6 +73986,1669 @@
           "repere_objet": "Prise"
         }
       }
+    },
+    "mbanda_patient_brule": {
+      "actif": false,
+      "lieux": {
+        "lacs_region": {
+          "actif": true
+        }
+      },
+      "duree": 0.1,
+      "acteurs": {
+        "patient_mbanda": [
+          {
+            "temps": 0,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1
+          },
+          {
+            "temps": 0.1,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            15,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            60
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            30,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -15,
+            0,
+            0
+          ]
+        }
+      },
+      "objets": {
+        "natte_patient_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "hauteur": 0.2,
+            "point": [
+              11.5,
+              0,
+              9.3
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "appui_bras_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/coussin_chevet.tscn",
+            "hauteur": 0.04,
+            "point": [
+              10.96,
+              0.2,
+              9.69
+            ],
+            "rotation_deg": [
+              0,
+              90,
+              0
+            ]
+          }
+        ],
+        "brulure_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/brulure_mbanda.tscn",
+            "point": [
+              10.9650001525879,
+              0.214823007583618,
+              9.6917896270752
+            ]
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 0.1,
+          "de": [
+            9,
+            1.5,
+            11.9
+          ],
+          "regard": [
+            11.1,
+            0.7,
+            9.1
+          ],
+          "champ": 44
+        }
+      ]
+    },
+    "mbanda_soin_bras": {
+      "actif": false,
+      "lieux": {
+        "lacs_region": {
+          "actif": true
+        }
+      },
+      "duree": 10.8,
+      "acteurs": {
+        "patient_mbanda": [
+          {
+            "temps": 0,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.3,
+            "regard": "sika"
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1,
+            "humeur": "solennel",
+            "expression": 0.3,
+            "regard": "sika"
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1,
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "regard": "sika"
+          }
+        ],
+        "bintou": [
+          {
+            "temps": 0,
+            "position": [
+              10.4,
+              7
+            ],
+            "yaw": -60,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 1.6,
+            "position": [
+              12.2,
+              7.8
+            ],
+            "yaw": -90,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 3,
+            "position": [
+              12.2,
+              9.5
+            ],
+            "yaw": 75,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              12.2,
+              9.5
+            ],
+            "yaw": 75,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              9.7,
+              9.7
+            ],
+            "yaw": -75,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 2,
+            "position": [
+              9.7,
+              9.7
+            ],
+            "yaw": -75,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              9.7,
+              9.7
+            ],
+            "yaw": -75,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            15,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            60
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            30,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -15,
+            0,
+            0
+          ]
+        },
+        "agenouille": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            -6,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -6
+          ],
+          "RightArm": [
+            0,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            0,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ]
+        },
+        "soigne": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            48,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -50,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -50,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -28,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -28,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            -45,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            40,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ],
+          "Spine2": [
+            16,
+            0,
+            0
+          ]
+        }
+      },
+      "objets": {
+        "natte_patient_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "hauteur": 0.2,
+            "point": [
+              11.5,
+              0,
+              9.3
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "soin_bras": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "patient_mbanda",
+              "os": "LeftForeArm",
+              "vers": "LeftHand",
+              "part": 0.5,
+              "decalage": [
+                0,
+                0.085,
+                0
+              ]
+            },
+            "debut": 3.9,
+            "fin": 7.1,
+            "reste": 0,
+            "lumiere": 0.2,
+            "portee": 0.4,
+            "energie": 1.0,
+            "filaments": 4,
+            "epaisseur": 0.0045,
+            "rayon_max": 0.08,
+            "couleurs": [
+              "e9bd67",
+              "38e6dc",
+              "ffd98a"
+            ],
+            "couleur_lumiere": "ffe0a0"
+          }
+        ],
+        "appui_bras_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/coussin_chevet.tscn",
+            "hauteur": 0.04,
+            "point": [
+              10.96,
+              0.2,
+              9.69
+            ],
+            "rotation_deg": [
+              0,
+              90,
+              0
+            ]
+          }
+        ],
+        "brulure_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/brulure_mbanda.tscn",
+            "point": [
+              10.9650001525879,
+              0.214823007583618,
+              9.6917896270752
+            ]
+          }
+        ],
+        "linge_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/linge_mbanda.tscn",
+            "acteur": "bintou",
+            "os": "RightHand",
+            "prise_tissu": true
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 0.9,
+          "de": [
+            11.7,
+            1.3,
+            10.7
+          ],
+          "regard": [
+            11.05,
+            0.32,
+            9.7
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 2.1,
+          "de": [
+            12.5,
+            1.8,
+            11.8
+          ],
+          "regard": [
+            11.1,
+            0.7,
+            9.4
+          ],
+          "champ": 44
+        },
+        {
+          "duree": 4.9,
+          "de": [
+            12.4,
+            1.8,
+            11.4
+          ],
+          "regard": [
+            11.15,
+            0.4,
+            9.95
+          ],
+          "champ": 42
+        },
+        {
+          "duree": 2.9,
+          "de": [
+            12.5,
+            1.8,
+            11.8
+          ],
+          "regard": [
+            11.1,
+            0.7,
+            9.4
+          ],
+          "champ": 42
+        }
+      ],
+      "debut_heros_courant": true,
+      "restaure_avant": [
+        "mbanda_patient_brule"
+      ],
+      "repos_fixe": {
+        "patient_mbanda": 0,
+        "sika": 0
+      },
+      "appoint": 0.35,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "depuis_joueur": true,
+            "noeud_contour": 0
+          },
+          {
+            "temps": 0.22,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 0,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.44,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 1,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.66,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 1,
+            "cap_contour": 2
+          },
+          {
+            "temps": 0.88,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 2,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.1,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 2,
+            "cap_contour": 3
+          },
+          {
+            "temps": 1.32,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 3,
+            "cap_contour": 3
+          },
+          {
+            "temps": 1.54,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 3,
+            "cap_contour": 4
+          },
+          {
+            "temps": 1.76,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 4,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.25,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda",
+            "noeud_contour": 4
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "agenouille",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 3.9,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 7.9,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "agenouille",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 9.2,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.14,
+            "humeur": "solennel",
+            "expression": 0.35,
+            "regard": "patient_mbanda"
+          }
+        ]
+      },
+      "contacts_heros": {
+        "sika": {
+          "Left": {
+            "acteur": "patient_mbanda",
+            "os": "LeftForeArm",
+            "vers": "LeftHand",
+            "part": 0.1,
+            "decalage": [
+              0.00048828125,
+              0.0665538311004639,
+              -0.000634193420410156
+            ],
+            "paume_surface": true,
+            "normale": [
+              0.24436517059803,
+              0.916361033916473,
+              -0.317124724388123
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0.5
+            ],
+            "doigts_etendus": true
+          },
+          "Right": {
+            "acteur": "patient_mbanda",
+            "os": "LeftForeArm",
+            "vers": "LeftHand",
+            "part": 0.9,
+            "decalage": [
+              -0.000639915466308594,
+              0.0436269044876099,
+              0.00018310546875
+            ],
+            "paume_surface": true,
+            "normale": [
+              -0.320005625486374,
+              0.942999362945557,
+              0.0913717076182365
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0.5
+            ],
+            "doigts_etendus": true
+          }
+        }
+      },
+      "inserts": {
+        "bras_mbanda": {
+          "point": [
+            11.15,
+            0.1,
+            9.5
+          ],
+          "de": [
+            12.8,
+            2.4,
+            12.0
+          ],
+          "champ": 47
+        }
+      },
+      "debut_acteurs_courant": true,
+      "contourne_zone": {
+        "centre": [
+          11.6,
+          9.25
+        ],
+        "taille": [
+          1.0,
+          2.1
+        ]
+      },
+      "rythme_approche": {
+        "dernier": 9,
+        "vitesse": 1.25,
+        "rotation_deg_s": 160
+      },
+      "expressions_progressives": true
+    },
+    "mbanda_linge_tendu": {
+      "actif": false,
+      "lieux": {
+        "lacs_region": {
+          "actif": true
+        }
+      },
+      "duree": 7.4,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "restaure_avant": [
+        "mbanda_patient_brule",
+        "mbanda_soin_bras"
+      ],
+      "appoint": 0.25,
+      "poses": {
+        "offre": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "RightArm": [
+            -40,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -45,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "recoit": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -32,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -55,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ]
+        },
+        "porte": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -10,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -80,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ]
+        },
+        "retrait": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            10,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -95,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              10.95,
+              9.35
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              10.25,
+              9.5
+            ],
+            "yaw": -130,
+            "pose": "",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.3,
+            "position": [
+              10.7,
+              10.7
+            ],
+            "yaw": -120,
+            "pose": "",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              11.08,
+              10.7
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.5,
+            "position": [
+              11.08,
+              10.7
+            ],
+            "yaw": -90,
+            "pose": "recoit",
+            "contact": 0.4,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              11.08,
+              10.7
+            ],
+            "yaw": -90,
+            "pose": "recoit",
+            "contact": 1,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              11.08,
+              10.7
+            ],
+            "yaw": -90,
+            "pose": "recoit",
+            "contact": 1,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.5,
+            "position": [
+              11.08,
+              10.7
+            ],
+            "yaw": -90,
+            "pose": "porte",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              11.08,
+              10.7
+            ],
+            "yaw": -90,
+            "pose": "porte",
+            "contact": 0,
+            "regard": "bintou",
+            "humeur": "solennel",
+            "expression": 0.3
+          }
+        ]
+      },
+      "acteurs": {
+        "bintou": [
+          {
+            "temps": 0,
+            "position": [
+              12.2,
+              9.5
+            ],
+            "yaw": 75,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              12.25,
+              10.7
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              11.95,
+              10.7
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.5,
+            "position": [
+              11.95,
+              10.7
+            ],
+            "yaw": 90,
+            "pose": "offre",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              11.95,
+              10.7
+            ],
+            "yaw": 90,
+            "pose": "offre",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 5.8,
+            "position": [
+              11.95,
+              10.7
+            ],
+            "yaw": 90,
+            "pose": "retrait",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              11.95,
+              10.7
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "solennel",
+            "expression": 0.3
+          }
+        ]
+      },
+      "contacts": {
+        "bintou": {
+          "Right": {
+            "point": [
+              11.45,
+              1.2,
+              10.55
+            ],
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              -1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "paume_surface": true
+          }
+        }
+      },
+      "contacts_heros": {
+        "sika": {
+          "Left": {
+            "objet": "linge_mbanda",
+            "repere_objet": "PriseReception",
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "paume_surface": true,
+            "doigts_etendus": true
+          }
+        }
+      },
+      "objets": {
+        "linge_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/linge_mbanda.tscn",
+            "acteur": "bintou",
+            "os": "RightHand",
+            "prise_tissu": true
+          },
+          {
+            "temps": 5.2,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/linge_mbanda.tscn",
+            "acteur": "sika",
+            "os": "LeftHand",
+            "prise_tissu": true,
+            "repere_tissu": "PriseReception",
+            "fige_contact": true
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 2.8,
+          "de": [
+            12.8,
+            2.1,
+            13.3
+          ],
+          "regard": [
+            11.4,
+            0.75,
+            10.5
+          ],
+          "champ": 45
+        },
+        {
+          "duree": 2.7,
+          "de": [
+            11.5,
+            1.65,
+            12.6
+          ],
+          "regard": [
+            11.45,
+            1.2,
+            10.55
+          ],
+          "champ": 42
+        },
+        {
+          "duree": 1.9,
+          "de": [
+            11.5,
+            1.8,
+            13.5
+          ],
+          "regard": [
+            11.45,
+            1.1,
+            10.7
+          ],
+          "champ": 43
+        }
+      ],
+      "inserts": {
+        "linge_mbanda_parole": {
+          "de": [
+            11.5,
+            1.8,
+            13.5
+          ],
+          "point": [
+            11.45,
+            1.1,
+            10.7
+          ],
+          "champ": 43,
+          "inclure": [
+            "sika",
+            "bintou"
+          ]
+        }
+      }
+    },
+    "mbanda_patient_repos": {
+      "actif": false,
+      "lieux": {
+        "lacs_region": {
+          "actif": true
+        }
+      },
+      "duree": 0.1,
+      "acteurs": {
+        "patient_mbanda": [
+          {
+            "temps": 0,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1,
+            "humeur": "solennel",
+            "expression": 0.2,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.1,
+            "position": [
+              11.5,
+              9.3
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "souffle": 0.1
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            15,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            60
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            30,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -15,
+            0,
+            0
+          ]
+        }
+      },
+      "objets": {
+        "natte_patient_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "hauteur": 0.2,
+            "point": [
+              11.5,
+              0,
+              9.3
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "appui_bras_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/coussin_chevet.tscn",
+            "hauteur": 0.04,
+            "point": [
+              10.96,
+              0.2,
+              9.69
+            ],
+            "rotation_deg": [
+              0,
+              90,
+              0
+            ]
+          }
+        ],
+        "brulure_mbanda": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/brulure_mbanda.tscn",
+            "point": [
+              10.9650001525879,
+              0.214823007583618,
+              9.6917896270752
+            ]
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 0.1,
+          "de": [
+            9,
+            1.5,
+            11.9
+          ],
+          "regard": [
+            11.1,
+            0.7,
+            9.1
+          ],
+          "champ": 44
+        }
+      ]
     }
   },
   "distribution": {
@@ -74229,6 +75892,19 @@
         "si": "!prologue.fini",
         "depuis_locuteur": "mere_aya"
       }
+    ],
+    "lacs_region": [
+      {
+        "id": "patient_mbanda",
+        "personnage": "patient_mbanda",
+        "corps": "pecheur",
+        "position": [
+          11.5,
+          9.3
+        ],
+        "orientation_deg": 0,
+        "si": "region.lacs & recit.ch6_02_patrouille"
+      }
     ]
   },
   "reprises_contextuelles": {
@@ -74240,7 +75916,8 @@
     "ch4_03_malade_2": "kossa_adjo_ecoute",
     "ch4_03_malade_1": "kossa_mere_ecoute",
     "ch4_03_malade_3": "kossa_soeur_ecoute",
-    "ch4_06_tombeau": "tombeau_decouverte"
+    "ch4_06_tombeau": "tombeau_decouverte",
+    "ch6_03_soins": "mbanda_patient_brule"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
@@ -74304,6 +75981,20 @@
         "si": "ch4.etape=kossa & kossa.malade_3 | ch4.etape=fievre_kossa & kossa.malade_3 | ch4.etape=digue & kossa.malade_3",
         "prise": "kossa_soeur_repos",
         "sauf_scene": "ch4_03_malade_3",
+        "apres_nettoyage": true
+      }
+    ],
+    "lacs_region": [
+      {
+        "si": "region.lacs & recit.ch6_02_patrouille & !recit.ch6_03_soins",
+        "prise": "mbanda_patient_brule",
+        "sauf_scene": "ch6_03_soins",
+        "apres_nettoyage": true
+      },
+      {
+        "si": "region.lacs & recit.ch6_03_soins",
+        "prise": "mbanda_patient_repos",
+        "sauf_scene": "ch6_03_soins",
         "apres_nettoyage": true
       }
     ]
@@ -74371,6 +76062,27 @@
         "apres": "tombeau_aya_depart",
         "avant_fin": true,
         "prise": "tombeau_aya_depart"
+      }
+    ],
+    "ch6_03_soins": [
+      {
+        "anciens_tableaux": [
+          "",
+          "mbanda_patient_brule"
+        ],
+        "apres": "mbanda_soin_bras",
+        "avant": "mbanda_linge_tendu",
+        "prise": "mbanda_soin_bras"
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "mbanda_patient_brule",
+          "mbanda_soin_bras"
+        ],
+        "apres": "mbanda_linge_tendu",
+        "avant_fin": true,
+        "prise": "mbanda_linge_tendu"
       }
     ]
   }

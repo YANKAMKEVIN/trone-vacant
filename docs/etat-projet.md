@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — soin de Mbanda intégré, preuves finales en cours
+
+Patient couché et persistant, approche contournant la natte, paumes sur le bras, lueur, retrait / relevé puis réception réelle du linge de Bintou. Matière de Bintou apaisée ; textes et effets conservés, anciens lieux / 2D / reprises couverts. **27 tests / 2 519 assertions**, six scripts, journal propre. [Contrat et limites](tech/soin-mbanda.md). Captures définitives à relancer avec manifeste corrigé, puis parcours continu sur commit ; aucune note 18 revendiquée.
+
 ### 31 décembre — banc de budget C6 stabilisé
 
 Le témoin reproduit 62 orphelins ; attendre les attaches différées et les destructions supprime le signalement. **7 tests / 1 843 assertions** inchangés, headless / Dummy / profils QA isolés. [Comparaison](qa/captures/campagne-2026-12-24/reprise18-c6-budget-qa/REVUE.md). Aucun changement de runtime. Soin de Mbanda encore en validation visuelle ; aucune note 18 revendiquée.

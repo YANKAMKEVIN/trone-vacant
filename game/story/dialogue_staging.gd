@@ -71,11 +71,11 @@ func _on_started(_scene_id: String) -> void:
 	_leaving = false
 	reduced_motion = Settings.values.switch("mouvements_reduits") if Settings.values != null else false
 
-
 ## Une réplique ou un choix est montré : plan, posture et regard.
 func _on_line(step: Dictionary) -> void:
 	if cut == null or place == null or place.player == null:
 		return
+	step = step.merged(step.get("plans_lieux", {}).get(place.layout.id, {}), true)
 	var choosing := StoryScene.kind_of(step) == "choix"
 	var hero := place.player.hero
 	var speaker := hero if choosing else str(step.get("dit", ""))
