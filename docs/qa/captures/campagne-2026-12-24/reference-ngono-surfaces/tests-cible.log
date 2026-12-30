@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_10965] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_ngono_contact_reference.gd
+[0m* test_the_real_blade_reaches_the_upper_torso_below_the_shoulder
+NGONO_BLADE_SKIN 1.25 0.02864686375267 tip (-0.0744, 1.151275, -2.564268) closest (-0.058882, 1.149861, -2.540229) upper (0.039934, 1.182504, -2.577518)
+NGONO_BLADE_SKIN 1.42 0.04676625432905 tip (-0.080975, 1.153276, -2.572124) closest (-0.055775, 1.150311, -2.53284) upper (0.041647, 1.175755, -2.569206)
+NGONO_BLADE_SKIN 1.65 0.03738763752903 tip (-0.087584, 1.161639, -2.574729) closest (-0.09701, 1.196275, -2.564274) upper (0.040674, 1.167872, -2.56393)
+* test_the_shawl_follows_the_real_chest_standing_and_during_the_last_words
+NGONO_CLOTH_SKIN antichambre_entree 0.0081697042718 0.01130284886441
+NGONO_CLOTH_SKIN antichambre_fils 0.00887989596068 0.01701560328797
+* test_the_sons_approach_has_no_position_jump_and_breath_stops_after_the_eyes_close
+* test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel
+NGONO_FACE_BOUNDS (1920, 1080) sage-femme (930.8253, 296.2505) (1199.759, 601.777) panel 773.200012207031
+NGONO_FACE_BOUNDS (1920, 1080) Elle ne demande pas pardon (928.9034, 281.4723) (1213.684, 605.2477) panel 773.200012207031
+NGONO_FACE_BOUNDS (2340, 1080) sage-femme (1140.635, 295.9946) (1409.314, 601.5219) panel 773.200012207031
+NGONO_FACE_BOUNDS (2340, 1080) Elle ne demande pas pardon (1138.743, 281.4847) (1423.583, 605.2823) panel 773.200012207031
+* test_the_real_held_palms_connect_and_the_skull_and_robe_rest_above_the_carpet
+NGONO_HAND_AND_SUPPORT {"hands":{"contact_signed_minimum":-0.0026930570602417,"minimum":0.000063912725407981,"palm_contacts":9,"palm_minimum":0.000311109936358188,"signed_minimum":-0.00667542219161987,"triangles":334,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(-0.211827, 0.302684, -2.929762)","worst_surface":"(-0.241139, 0.30936, -2.975157)"},"legs":{"active_shapes":{},"bones":{"Head":[0.11723667383194,0.169111877679825,-2.6428530216217],"Hips":[-0.412780225276947,0.261064976453781,-2.53320789337158],"LeftFoot":[-0.835626125335693,0.116036742925644,-1.9293053150177],"LeftLeg":[-0.690683484077454,0.356603026390076,-2.16835927963257],"RightFoot":[-1.19222187995911,0.120504468679428,-2.62942934036255],"RightLeg":[-0.853943288326263,0.256593376398087,-2.55847430229187]},"group_minima":{"mixamorig_LeftFoot":0.00573412794619799,"mixamorig_LeftLeg":0.0246610958129168,"mixamorig_LeftToeBase":0.0795314237475395,"mixamorig_LeftUpLeg":0.059029545634985,"mixamorig_RightFoot":0.0142145212739706,"mixamorig_RightLeg":0.00706197647377849,"mixamorig_RightToeBase":0.149718075990677,"mixamorig_RightUpLeg":0.00635494198650122},"minimum":0.00573412794619799,"missing_bindings":0,"rest_error":0.0000397842122765724,"support_foot":{"Left":3},"vertices":2684},"skull_minimum":0.00100001587998122}
+NGONO_FREE_HAND 0.00424995180219 palm 0.02879790589213
+NGONO_REAL_FOOT Left 0.0057341279462
+NGONO_REAL_FOOT Right 0.01421452127397
+* test_skip_reduced_motion_and_reload_keep_the_fallen_shawl_without_changing_rewards
+* test_ngono_rushes_between_the_blade_and_her_son_then_stops_before_impact
+* test_kame_takes_the_canonical_late_step_and_stays_too_far_to_catch_her
+* test_the_fall_finishes_without_skin_or_cloth_passing_through_the_carpet
+NGONO_FALL_SUPPORT 2.2 1.18503737449646 0.00100002554245
+NGONO_FALL_SUPPORT 2.7 1.22379779815674 0.00099999189842
+NGONO_FALL_SUPPORT 3.0 1.09762227535248 0.00100000947714
+NGONO_FALL_SUPPORT 3.3 0.61259007453918 0.00099999632221
+NGONO_FALL_SUPPORT 3.6 0.00099990225863 0.00482933688909
+* test_a_linked_palm_pose_offset_moves_the_actual_skin
+* test_the_real_hands_stay_clear_during_approach_and_held_reading
+NGONO_HAND_APPROACH 1.8 0
+NGONO_HAND_APPROACH 2.1 0
+NGONO_HAND_APPROACH 2.3 0
+NGONO_HAND_APPROACH 2.5 0
+NGONO_HAND_APPROACH 2.6 0
+NGONO_HAND_APPROACH 3.0 0
+* test_ebongue_steps_back_with_a_reversed_stride_and_is_still_after_his_death
+[1m12/12 passed.
+[0m[4m
+
+res://tests/integration/test_ngono_reference.gd
+[0m* test_the_real_bodies_hold_the_hand_above_the_carpet_during_reading
+* test_lids_close_while_the_canonical_words_are_still_visible
+[33m    --- Awaiting 0.65 seconds  ---
+[0m[33m    --- Awaiting 0.7 seconds  ---
+[0m* test_reduced_motion_and_reload_restore_the_final_lids_without_replaying
+* test_fast_end_cancels_the_tween_without_touching_a_reused_face
+[33m    --- Awaiting 1.3 seconds  ---
+[0m* test_the_2d_story_keeps_the_same_words_without_a_3d_cue
+* test_both_fallen_bodies_remain_above_the_floor_after_the_stroke
+* test_a_checkpoint_from_another_scene_does_not_skip_the_eye_motion
+* test_a_played_fall_reaches_the_last_clip_frame_before_the_next_line
+* test_akissi_and_essomba_stay_in_the_shot_during_the_complete_crossing
+* test_the_threat_keeps_the_blade_up_and_away_from_ebongues_face
+[1m10/10 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               2
+Tests                22
+Passing Tests        22
+Asserts             455
+Time              17.634s
+
+
+[32m---- All tests passed! ----
+[0m

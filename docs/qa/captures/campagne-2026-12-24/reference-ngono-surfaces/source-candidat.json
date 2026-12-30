@@ -1,0 +1,43 @@
+{
+  "base": "a36 + candidat antichambre recopié depuis a003d6e8 ; fichiers pertinents identifiés",
+  "fichiers": {
+    "assets/personnages/variantes/acc_chale_ngono.glb": "c6fb031545266e67ae12e00133e83cc0d7f8d8f8067e86509bd5e6240d457cd7",
+    "data/personnages/appuis_surface.json": "e8fda481c9a2c0892c16241d81cc06746eee6c93e33327fa6b7c3a54e1cb143d",
+    "data/personnages/mains.json": "f4cc093effa1950cbd5265500ed003fbe94b6aec5cdf810cffbb1a03248942e8",
+    "data/personnages/modeles.json": "5f77785adac4d7b1ac152ed4c1881e14dcdea1936adeee441ddc9a9a5b822790",
+    "data/personnages/tissu_chale_ngono.json": "b6a684abd93f069faf928d6833f499732e7e185b2efe2ba330d76635fd742c55",
+    "data/recit/interpretation_3d.json": "7365bc609f7ad762081c0447e8df6f679a702b87b9311d53941c694082775128",
+    "game/characters/performance_cloth.gd": "4415115a1412456ca6ac038c3ad52c88b79477b85958cb3483a72b82230314c5",
+    "game/characters/performance_pose.gd": "df77f5442d1e4c0c0a34f5c08061a9703fb85df99a94329ee6ad3a957b1c46d6",
+    "game/characters/performance_reach.gd": "8af48b716e12f0b454d29c534ae18cea73199aefe8467d0cd85905cec6193847",
+    "game/story/scene_performance.gd": "b2d466a02b8ef83440538d355439288961c674dd9f41fe2ca7eebfa6aa2d9962"
+  },
+  "finie": true,
+  "images": 902,
+  "reperes": [
+    {
+      "image": 48,
+      "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+    },
+    {
+      "image": 226,
+      "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+    },
+    {
+      "image": 318,
+      "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+    },
+    {
+      "image": 482,
+      "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+    },
+    {
+      "image": 574,
+      "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+    },
+    {
+      "image": 666,
+      "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+    }
+  ]
+}

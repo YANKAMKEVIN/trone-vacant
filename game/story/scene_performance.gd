@@ -220,7 +220,9 @@ func _apply(at: float) -> void:
 		var normal_speed := 1.25 * (actor.model as CharacterModel).height() / 1.74
 		# Allure de la foulée mesurée sur le clip existant, quand elle est connue.
 		normal_speed = maxf(0.1, float(spec.get("vitesses_marche", {}).get(who, normal_speed)))
-		(actor.model as CharacterModel).player.speed_scale = clampf(float(sample.vitesse) / normal_speed, 0.15, 2.0) if walking else 1.0
+		var rate := clampf(float(sample.vitesse) / normal_speed, 0.15, 2.0)
+		var backwards := bool(spec.get("allures_inversees", {}).get(who, false))
+		(actor.model as CharacterModel).player.speed_scale = (-rate if backwards else rate) if walking else 1.0
 	for who: String in witnesses:
 		var face := witnesses[who] as FaceLife
 		var mood: Dictionary = spec.temoins[who]

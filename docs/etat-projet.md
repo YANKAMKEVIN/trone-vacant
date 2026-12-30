@@ -3,11 +3,17 @@
 _Mis à jour le 2026-12-30._
 
 
+## Antichambre / Ngono — finition de la prise et des appuis
+
+Intervention en course, lame sous l’épaule, pas tardif de Kamé, recul animé d’Ebongué ; raccord d’Essomba conservé. Châle dédié ajusté, vrais pieds / crâne / main libre près du tapis, main droite tenue sans traversées aux instants contrôlés. Approche au-dessus puis descente, visage au-dessus du vrai panneau aux deux formats et immobilité des corps après leur mort. Histoire et gains conservés.
+
+Cible **22 tests / 455 assertions**, normale et haute, verte ; film construit v11 de **902 images / 37,583 s** revu. Données / taille / droits / modèles / traduction et 11 tests Python contrôlés. Limites : chute / visages stylisés, sept textures à la fermeture native ; haut : 4 ObjectDB / une ressource à la fermeture. Parcours continu et suite élargie du lot encore à exécuter sur commit figé. Preuves `reference-ngono-surfaces/`, fabrication `art/animation/ngono_chale/`. Même branche / PR #431, aucune fusion ; profils isolés, Dummy, captures minimisées ; WIP tiers inchangés.
+
 ## Premier soin de Sika — appuis et témoin corrigés
 
 La pose enfant reste celle de ses 12 ans. Jambes / tissu hors terrain, crâne de Ndèye abaissé (environ 107 → 27 mm), relevé protégé et paumes de Tano sur cuisse / flanc, sans traversée d’arêtes ; libération avant le pivot de fuite. Le vrai dialogue suivant garde les trois visages au-dessus du panneau, aux deux formats. Histoire, durées et gains conservés.
 
-Régression sur données a36 : **0/2 tests, 127/148 assertions** ; candidat **36 tests / 1 125 assertions verts**, surfaces haute qualité **166 assertions vertes**. Capture native finale 653 images relue jusqu’au premier choix, minimisée dès création, Dummy ; fermeture encore 4 ObjectDB / une ressource sur la dernière prise. Source, mesures, captures et limites : `reference-premier-soin-surfaces/`. Continuité C3 confirmée sur **1a716b24** : 13 490 fichiers figés, zéro dérive, 112,57 s réelles, sauvegarde finale identique octet pour octet à 843 et deux reconstructions valides. Sept textures à la fermeture native. Antichambre / Ngono en prototype séparé, non livrés à ce stade. Même branche / PR #431, aucune fusion ; WIP tiers préservés.
+Régression sur données a36 : **0/2 tests, 127/148 assertions** ; candidat **36 tests / 1 125 assertions verts**, surfaces haute qualité **166 assertions vertes**. Capture native finale 653 images relue jusqu’au premier choix, minimisée dès création, Dummy ; fermeture encore 4 ObjectDB / une ressource sur la dernière prise. Source, mesures, captures et limites : `reference-premier-soin-surfaces/`. Continuité C3 confirmée sur **1a716b24** : 13 490 fichiers figés, zéro dérive, 112,57 s réelles, sauvegarde finale identique octet pour octet à 843 et deux reconstructions valides. Sept textures à la fermeture native. Antichambre / Ngono : lot plus récent en tête de ce dossier. Même branche / PR #431, aucune fusion ; WIP tiers préservés.
 
 ## Tamo / Essomba — versions livrées et parcours continus vérifiés
 

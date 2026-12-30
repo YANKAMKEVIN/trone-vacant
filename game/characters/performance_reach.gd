@@ -42,7 +42,7 @@ static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, 
 
 ## Deux paumes se rejoignent sans étirer les bras ; doigts parallèles pour une prise côte à côte.
 static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Skeleton3D,
-		hand: String, weight: float, parallel_fingers: bool = false, tucked: bool = false) -> float:
+		hand: String, weight: float, parallel_fingers: bool = false, tucked: bool = false, surface_shift: Vector3 = Vector3.ZERO) -> float:
 	if weight <= 0.0 or not is_instance_valid(partner): return INF
 	var own := palm(skel, side + "Hand", false)
 	var other := palm(partner, hand)
@@ -54,14 +54,15 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 	var turn := desired * own_frame.inverse()
 	var world := skel.global_basis
 	var basis := turn * world * skel.get_bone_global_pose(bone).basis
-	var wanted: Vector3 = other.center - turn * (own.center - own.wrist)
+	var goal: Vector3 = (other.center as Vector3) + surface_shift
+	var wanted: Vector3 = goal - turn * (own.center - own.wrist)
 	arm(skel, frame, side, wanted, weight, tucked)
 	var pose := skel.get_bone_global_pose(bone)
 	var current := (world * pose.basis).orthonormalized().get_rotation_quaternion()
 	pose.basis = world.inverse() * Basis(current.slerp(basis.orthonormalized().get_rotation_quaternion(), weight))
 	skel.set_bone_global_pose(bone, pose)
 	var actual := palm(skel, side + "Hand", false)
-	return (actual.center as Vector3).distance_to(other.center)
+	return (actual.center as Vector3).distance_to(goal)
 
 
 ## Poser la paume sur une dalle, sans tirer le bras ni faire traverser la pierre aux doigts.

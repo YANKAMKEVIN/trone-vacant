@@ -143,7 +143,7 @@ func test_a_played_fall_reaches_the_last_clip_frame_before_the_next_line() -> vo
 	var player: AnimationPlayer = take.actors.ngono.model.player
 	assert_false(player.is_playing())
 	assert_almost_eq(player.current_animation_position,player.get_animation(player.assigned_animation).length,.001)
-	assert_almost_eq((take.actors.ngono.pose.last_points.Head as Vector3).y,.12,.02)
+	assert_between((take.actors.ngono.pose.last_points.Head as Vector3).y,.15,.18,"le test de peau indépendant contrôle le contact au tapis")
 
 func test_akissi_and_essomba_stay_in_the_shot_during_the_complete_crossing() -> void:
 	var place := await _place()

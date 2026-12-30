@@ -1,0 +1,185 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_11140] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_ngono_contact_reference.gd
+[0m* test_the_real_blade_reaches_the_upper_torso_below_the_shoulder
+NGONO_BLADE_SKIN 1.25 0.14340470062644 tip (-0.410378, 1.208111, -2.62491) closest (-0.281645, 1.151026, -2.652004) upper (0.039592, 1.183136, -2.578428)
+[31m    [Failed]:  [0mla lame coupe réellement la surface du thorax
+      at line 65
+[31m    [Failed]:  [0m[0.14340470062644] expected to be < than [0.05]:  pointe proche de la peau, pas profondément dans le corps
+      at line 69
+NGONO_BLADE_SKIN 1.42 0.14883214789933 tip (-0.41973, 1.191145, -2.635256) closest (-0.278549, 1.145076, -2.645079) upper (0.041568, 1.176797, -2.570153)
+[31m    [Failed]:  [0mla lame coupe réellement la surface du thorax
+      at line 65
+[31m    [Failed]:  [0m[0.14883214789933] expected to be < than [0.05]:  pointe proche de la peau, pas profondément dans le corps
+      at line 69
+NGONO_BLADE_SKIN 1.65 0.15485855672661 tip (-0.430079, 1.168009, -2.64162) closest (-0.281641, 1.126388, -2.656278) upper (0.041067, 1.169166, -2.564982)
+[31m    [Failed]:  [0mla lame coupe réellement la surface du thorax
+      at line 65
+[31m    [Failed]:  [0m[0.15485855672661] expected to be < than [0.05]:  pointe proche de la peau, pas profondément dans le corps
+      at line 69
+* test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono_aveu baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] play (res://game/story/story_director.gd:179)
+         [5] test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel (res://tests/integration/test_ngono_contact_reference.gd:129)
+         [6] _place (res://tests/integration/test_ngono_contact_reference.gd:39)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+NGONO_FACE_BOUNDS (1920, 1080) sage-femme (914.9023, 322.8842) (1295.405, 755.2571) panel 773.200012207031
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono_dernier_regard baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] play (res://game/story/story_director.gd:179)
+         [5] test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel (res://tests/integration/test_ngono_contact_reference.gd:129)
+         [6] _place (res://tests/integration/test_ngono_contact_reference.gd:39)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+NGONO_FACE_BOUNDS (1920, 1080) Elle ne demande pas pardon (911.5479, 307.6217) (1318.764, 770.3557) panel 773.200012207031
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono_aveu baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] play (res://game/story/story_director.gd:179)
+         [5] test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel (res://tests/integration/test_ngono_contact_reference.gd:129)
+         [6] _place (res://tests/integration/test_ngono_contact_reference.gd:39)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+NGONO_FACE_BOUNDS (2340, 1080) sage-femme (1124.736, 322.9427) (1505.333, 755.342) panel 773.200012207031
+WARNING: Visage sous le panneau : prise antichambre_fils insert ngono_dernier_regard baisser 0.06
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:81)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] play (res://game/story/story_director.gd:179)
+         [5] test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel (res://tests/integration/test_ngono_contact_reference.gd:129)
+         [6] _place (res://tests/integration/test_ngono_contact_reference.gd:39)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+NGONO_FACE_BOUNDS (2340, 1080) Elle ne demande pas pardon (1121.398, 307.752) (1528.768, 770.5093) panel 773.200012207031
+* test_the_real_held_palms_connect_and_the_skull_and_robe_rest_above_the_carpet
+NGONO_HAND_AND_SUPPORT {"hands":{"contact_signed_minimum":-0.0180461853742599,"minimum":0.000110234024776821,"palm_contacts":36,"palm_minimum":0.000110234024776821,"signed_minimum":-0.0180461853742599,"triangles":334,"worst_group":"mixamorig_RightHandIndex1","worst_point":"(-0.287395, 0.247803, -2.963248)","worst_surface":"(-0.284262, 0.265849, -2.958147)"},"legs":{"active_shapes":{},"bones":{"Head":[0.114867597818375,0.120000004768372,-2.64101505279541],"Hips":[-0.412780225276947,0.225561544299126,-2.53320789337158],"LeftFoot":[-0.898216843605042,0.286477327346802,-1.88057971000671],"LeftLeg":[-0.684947371482849,0.358145028352737,-2.17282462120056],"RightFoot":[-1.22309923171997,0.264475882053375,-2.60539174079895],"RightLeg":[-0.856379568576813,0.297957211732864,-2.55657768249512]},"group_minima":{"mixamorig_LeftFoot":0.188918381929398,"mixamorig_LeftLeg":0.0925400033593178,"mixamorig_LeftToeBase":0.323106676340103,"mixamorig_LeftUpLeg":0.0496947020292282,"mixamorig_RightFoot":0.181326746940613,"mixamorig_RightLeg":0.0560995489358902,"mixamorig_RightToeBase":0.344146311283112,"mixamorig_RightUpLeg":0.0295297428965569},"minimum":0.0295297428965569,"missing_bindings":0,"rest_error":0.0000397842122765724,"support_foot":{},"vertices":2684},"skull_minimum":-0.0507771894335747}
+[31m    [Failed]:  [0m[76] expected to equal [0]:  doigts et paumes sans traversées réelles
+      at line 167
+[31m    [Failed]:  [0m[-0.05077718943357467651] expected to be between [-0.003] and [0.04]:  arrière de tête posé sur le tapis
+      at line 173
+NGONO_FREE_HAND 0.09209395945072 palm 0.09209395945072
+[31m    [Failed]:  [0m[0.09209395945072174072] expected to be between [-0.003] and [0.015]:  doigts libres posés sans traverser le tapis
+      at line 180
+[31m    [Failed]:  [0m[0.09209395945072174072] expected to be between [-0.003] and [0.04]:  paume libre légèrement creuse, près du tapis
+      at line 181
+NGONO_REAL_FOOT Left 0.1889183819294
+[31m    [Failed]:  [0m[0.18891838192939758301] expected to be between [-0.003] and [0.025]:  chaque vrai pied rejoint le tapis
+      at line 188
+NGONO_REAL_FOOT Right 0.18132674694061
+[31m    [Failed]:  [0m[0.18132674694061279297] expected to be between [-0.003] and [0.025]:  chaque vrai pied rejoint le tapis
+      at line 188
+* test_the_real_hands_stay_clear_during_approach_and_held_reading
+NGONO_HAND_APPROACH 1.8 0
+NGONO_HAND_APPROACH 2.1 2
+[31m    [Failed]:  [0m[2] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+      at line 280
+NGONO_HAND_APPROACH 2.3 6
+[31m    [Failed]:  [0m[6] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+      at line 280
+NGONO_HAND_APPROACH 2.5 70
+[31m    [Failed]:  [0m[70] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+      at line 280
+NGONO_HAND_APPROACH 2.6 75
+[31m    [Failed]:  [0m[75] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+      at line 280
+NGONO_HAND_APPROACH 3.0 75
+[31m    [Failed]:  [0m[75] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+      at line 280
+[31m    [Failed]:  [0m[75] expected to equal [0]:  aucune traversée pendant les mots de Ngono
+      at line 285
+[31m    [Failed]:  [0m[75] expected to equal [0]:  aucune traversée pendant les mots de Ngono
+      at line 285
+[31m    [Failed]:  [0m[75] expected to equal [0]:  aucune traversée pendant les mots de Ngono
+      at line 285
+[1m1/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_ngono_contact_reference.gd
+[0m- test_the_real_blade_reaches_the_upper_torso_below_the_shoulder
+[31m    [Failed]:  [0mla lame coupe réellement la surface du thorax
+          at line 65
+[31m    [Failed]:  [0m[0.14340470062644] expected to be < than [0.05]:  pointe proche de la peau, pas profondément dans le corps
+          at line 69
+[31m    [Failed]:  [0mla lame coupe réellement la surface du thorax
+          at line 65
+[31m    [Failed]:  [0m[0.14883214789933] expected to be < than [0.05]:  pointe proche de la peau, pas profondément dans le corps
+          at line 69
+[31m    [Failed]:  [0mla lame coupe réellement la surface du thorax
+          at line 65
+[31m    [Failed]:  [0m[0.15485855672661] expected to be < than [0.05]:  pointe proche de la peau, pas profondément dans le corps
+          at line 69
+- test_the_real_held_palms_connect_and_the_skull_and_robe_rest_above_the_carpet
+[31m    [Failed]:  [0m[76] expected to equal [0]:  doigts et paumes sans traversées réelles
+          at line 167
+[31m    [Failed]:  [0m[-0.05077718943357467651] expected to be between [-0.003] and [0.04]:  arrière de tête posé sur le tapis
+          at line 173
+[31m    [Failed]:  [0m[0.09209395945072174072] expected to be between [-0.003] and [0.015]:  doigts libres posés sans traverser le tapis
+          at line 180
+[31m    [Failed]:  [0m[0.09209395945072174072] expected to be between [-0.003] and [0.04]:  paume libre légèrement creuse, près du tapis
+          at line 181
+[31m    [Failed]:  [0m[0.18891838192939758301] expected to be between [-0.003] and [0.025]:  chaque vrai pied rejoint le tapis
+          at line 188
+[31m    [Failed]:  [0m[0.18132674694061279297] expected to be between [-0.003] and [0.025]:  chaque vrai pied rejoint le tapis
+          at line 188
+- test_the_real_hands_stay_clear_during_approach_and_held_reading
+[31m    [Failed]:  [0m[2] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+          at line 280
+[31m    [Failed]:  [0m[6] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+          at line 280
+[31m    [Failed]:  [0m[70] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+          at line 280
+[31m    [Failed]:  [0m[75] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+          at line 280
+[31m    [Failed]:  [0m[75] expected to equal [0]:  mains dégagées pendant l’approche et la fermeture du contact
+          at line 280
+[31m    [Failed]:  [0m[75] expected to equal [0]:  aucune traversée pendant les mots de Ngono
+          at line 285
+[31m    [Failed]:  [0m[75] expected to equal [0]:  aucune traversée pendant les mots de Ngono
+          at line 285
+[31m    [Failed]:  [0m[75] expected to equal [0]:  aucune traversée pendant les mots de Ngono
+          at line 285
+
+Totals
+------
+Scripts               1
+Tests                 4
+Passing Tests         1
+Failing Tests         3
+Asserts           46/66
+Time              5.53s
+
+
+Ran Tests matching "test_the_real_"
+[31m---- 3 failing tests ----
+[0m

@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_11140] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_ngono_contact_reference.gd
+[0m* test_the_shawl_follows_the_real_chest_standing_and_during_the_last_words
+[31m    [Failed]:  [0mExpected [<null>] to be anything but NULL:  pièce dédiée à Ngono, pas le châle partagé rigide
+      at line 85
+[31m    [Failed]:  [0mExpected [<null>] to be anything but NULL:  pièce dédiée à Ngono, pas le châle partagé rigide
+      at line 85
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_ngono_contact_reference.gd
+[0m- test_the_shawl_follows_the_real_chest_standing_and_during_the_last_words
+[31m    [Failed]:  [0mExpected [<null>] to be anything but NULL:  pièce dédiée à Ngono, pas le châle partagé rigide
+          at line 85
+[31m    [Failed]:  [0mExpected [<null>] to be anything but NULL:  pièce dédiée à Ngono, pas le châle partagé rigide
+          at line 85
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts             0/2
+Time              0.998s
+
+
+Ran Tests matching "test_the_shawl_follows"
+[31m---- 1 failing tests ----
+[0m

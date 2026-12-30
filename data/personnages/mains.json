@@ -51,9 +51,9 @@
       0.010719
      ],
      "normale": [
-      -0.16003,
-      0.27014,
-      0.949429
+      0.16003,
+      -0.27014,
+      -0.949429
      ],
      "doigts": [
       0,
@@ -256,6 +256,28 @@
      "pouce_releve_deg": 25,
      "contacts_surface_seulement": true,
      "pouce_au_repos": true
+    }
+   }
+  },
+  "ngono": {
+   "paumes": {
+    "Right": {
+     "centre_m": [
+      -0.032911,
+      0.009663,
+      0.018149
+     ],
+     "normale": [
+      0.09919,
+      0.079352,
+      -0.9919
+     ],
+     "doigts": [
+      -0.012953,
+      0.996834,
+      0.078451
+     ],
+     "pouce_releve_deg": 0
     }
    }
   }
