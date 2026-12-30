@@ -22,7 +22,9 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		entry = {"node": item, "phase": -1}
 		take.objects[key] = entry
 		var item_id := item.get_instance_id()
-		take.tree_exiting.connect(func() -> void: _free(item_id), CONNECT_ONE_SHOT)
+		var owner_id := take.get_instance_id()
+		item.set_meta("prise_proprietaire", owner_id)
+		take.tree_exiting.connect(func() -> void: _free_owned(item_id, owner_id), CONNECT_ONE_SHOT)
 	var index := 0
 	for i in phases.size():
 		if float(phases[i].temps) <= at: index = i
@@ -77,6 +79,13 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 static func _free(id: int) -> void:
 	var node := instance_from_id(id) as Node
 	if is_instance_valid(node): node.queue_free()
+
+
+## Une prise terminée ne détruit pas l'accessoire déjà transmis à la suivante.
+static func _free_owned(id: int, owner_id: int) -> void:
+	var node := instance_from_id(id) as Node
+	if is_instance_valid(node) and int(node.get_meta("prise_proprietaire", 0)) == owner_id:
+		node.queue_free()
 
 
 static func _build(spec: Dictionary) -> Node3D:
