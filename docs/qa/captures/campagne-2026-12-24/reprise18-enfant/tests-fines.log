@@ -1,0 +1,108 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_30994] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_child_heal.gd
+[0m* test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+* test_skipping_keeps_the_unseen_caption_then_applies_rewards_once
+* test_reduced_motion_preserves_the_caption_and_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_quest
+* test_old_index_only_resume_does_not_replay_the_new_heal
+* test_a_heal_before_the_third_patient_keeps_its_original_consequences
+* test_canonical_witnesses_are_visible_without_recruitment_or_stat_changes
+* test_source_guests_leave_before_the_existing_rempart_cast
+* test_resume_after_the_shown_heal_does_not_repeat_the_gesture_or_reward
+* test_magic_uses_the_published_palms_without_stretching_arms_or_claiming_a_physical_touch
+* test_no_magic_is_created_before_the_existing_healing_unlock
+* test_ndeyes_real_face_stays_visible_above_the_dialogue_panel_in_both_formats
+[1m12/12 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_child_rest.gd
+[0m* test_feverish_and_recovering_children_rest_without_quest_effects
+* test_save_reload_restores_the_same_child_and_mat_without_replaying_dialogue
+* test_story_can_take_the_patient_and_mat_then_return_them_to_rest
+* test_departure_hides_the_patient_and_disables_his_collision
+* test_the_additional_patient_is_3d_only_and_does_not_replace_the_existing_brother
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_child_geometry.gd
+[0m* test_real_bodies_remain_separate_during_the_approach_channel_and_recovery
+Graphismes : niveau haut (Mac15,3)
+* test_walking_faces_its_actual_motion_and_respects_the_authored_speed
+Graphismes : niveau haut (Mac15,3)
+* test_the_real_back_of_the_head_rests_above_the_ground_on_the_mat
+Graphismes : niveau haut (Mac15,3)
+CHILD_HEAD_MAT 0.0 0.02611672878265
+CHILD_HEAD_MAT 8.2 0.02611672878265
+CHILD_HEAD_MAT 11.5 0.02230799198151
+CHILD_HEAD_MAT 13.2 0.02230799198151
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_adjo_narration.gd
+[0m* test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+* test_skipping_keeps_the_unseen_caption_then_applies_rewards_once
+* test_reduced_motion_preserves_the_caption_and_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_quest
+* test_old_index_only_resume_does_not_replay_the_new_heal
+* test_a_heal_before_the_third_patient_keeps_its_original_consequences
+* test_canonical_witnesses_are_visible_without_recruitment_or_stat_changes
+* test_source_guests_leave_before_the_existing_rempart_cast
+* test_resume_after_the_shown_heal_does_not_repeat_the_gesture_or_reward
+[1m9/9 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_first_heal.gd
+[0m* test_the_takes_frame_the_existing_lines_without_touching_fights_or_rewards
+* test_each_branch_plays_only_its_own_return_and_keeps_its_reward
+* test_ndeye_gathers_with_one_real_basket_and_the_old_gorge_is_untouched
+* test_the_last_dog_reaches_ndeye_who_stands_between_it_and_sika
+* test_the_glow_waits_for_the_story_and_stays_small_under_real_hands
+[33m    --- Awaiting 0.8 seconds  ---
+[0m* test_the_bite_marks_one_forearm_and_the_heal_closes_that_same_mark
+* test_sika_really_reaches_the_ferns_then_each_return_is_physical
+* test_saved_tableaux_resume_in_place_without_replaying_anything
+* test_reduced_motion_settles_every_take_and_the_end_frees_poses_and_props
+* test_the_palms_stay_on_the_wound_and_the_recovery_keeps_a_real_support
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_performance_zone_path.gd
+[0m* test_routes_from_both_sides_and_behind_keep_every_segment_outside_the_patient_and_mother
+* test_direct_route_does_not_add_a_detour
+* test_waypoints_and_headings_follow_the_route_without_changing_later_gestures
+* test_an_arrival_inside_the_safety_margin_walks_out_without_teleporting
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_performance_approach_timing.gd
+[0m* test_walking_retimes_the_gesture_light_and_camera_together
+* test_turns_use_the_shortest_angle_and_stationary_segments_do_not_wait
+* test_existing_or_invalid_tracks_remain_unchanged
+* test_the_patients_eyes_follow_the_same_clock_as_the_healing_light
+[1m4/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               7
+Tests                47
+Passing Tests        47
+Asserts            1052
+Time              120.604s
+
+
+[32m---- All tests passed! ----
+[0m

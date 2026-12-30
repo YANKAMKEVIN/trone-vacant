@@ -1,0 +1,18 @@
+{
+  "commit": "ed1d15a8dd1bb9b91a8c7454b7537e9ee1ff3ad1",
+  "capture_base": "1865304e9003e6e5238ae118a402c5c219d4a586",
+  "fichiers_candidats_identiques": {
+    "game/story/performance_heal.gd": true,
+    "game/story/performance_heal_thread.gd": true,
+    "game/story/performance_hero_path.gd": true,
+    "game/story/performance_approach_timing.gd": true,
+    "tests/unit/test_performance_approach_timing.gd": true,
+    "game/story/performance_zone_path.gd": true,
+    "data/recit/interpretation_3d.json": true,
+    "data/recit/scenes/ch4_03_malade_1.json": true,
+    "tests/integration/test_kossa_child_heal.gd": true,
+    "tests/integration/test_kossa_child_geometry.gd": true,
+    "tests/unit/test_performance_zone_path.gd": true
+  },
+  "derive_pendant_capture": []
+}

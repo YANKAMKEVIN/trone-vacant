@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_30878] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_child_heal.gd
+[0m* test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+* test_skipping_keeps_the_unseen_caption_then_applies_rewards_once
+* test_reduced_motion_preserves_the_caption_and_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_quest
+* test_old_index_only_resume_does_not_replay_the_new_heal
+* test_a_heal_before_the_third_patient_keeps_its_original_consequences
+* test_canonical_witnesses_are_visible_without_recruitment_or_stat_changes
+* test_source_guests_leave_before_the_existing_rempart_cast
+* test_resume_after_the_shown_heal_does_not_repeat_the_gesture_or_reward
+* test_magic_uses_the_published_palms_without_stretching_arms_or_claiming_a_physical_touch
+* test_no_magic_is_created_before_the_existing_healing_unlock
+* test_ndeyes_real_face_stays_visible_above_the_dialogue_panel_in_both_formats
+[1m12/12 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                12
+Passing Tests        12
+Asserts             103
+Time              15.494s
+
+
+[32m---- All tests passed! ----
+[0m

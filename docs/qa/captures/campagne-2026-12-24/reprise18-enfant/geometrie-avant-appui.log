@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_30508] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_child_geometry.gd
+[0m* test_real_bodies_remain_separate_during_the_approach_channel_and_recovery
+Graphismes : niveau haut (Mac15,3)
+* test_walking_faces_its_actual_motion_and_respects_the_authored_speed
+Graphismes : niveau haut (Mac15,3)
+[1m2/2 passed.
+[0m[4m
+
+res://build/reprise18/kossa_child_probe.gd
+[0m* test_measure_the_patient_and_actual_palms
+CHILD_HEAD_SUPPORT [{"bottom":-0.139552593231201,"bounds":"[P: (83.31186, 1.160447, 70.55941), S: (0.342857, 0.317341, 0.211365)]","head":"(83.48956, 1.403428, 70.56596)","neck":-30.0},{"bottom":-0.0982323884963989,"bounds":"[P: (83.31186, 1.201768, 70.56811), S: (0.342857, 0.303986, 0.244774)]","head":"(83.48956, 1.412528, 70.57501)","neck":-15.0},{"bottom":-0.0458379983901978,"bounds":"[P: (83.31186, 1.254162, 70.56708), S: (0.342857, 0.278224, 0.27227)]","head":"(83.48956, 1.423663, 70.58141)","neck":0.0},{"bottom":0.0134994983673096,"bounds":"[P: (83.31186, 1.313499, 70.56152), S: (0.342857, 0.25514, 0.293358)]","head":"(83.48956, 1.436073, 70.5847)","neck":15.0},{"bottom":0.0728045701980591,"bounds":"[P: (83.31186, 1.372805, 70.54733), S: (0.342857, 0.234404, 0.309135)]","head":"(83.48956, 1.448914, 70.58467)","neck":30.0}]
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               2
+Tests                 3
+Passing Tests         3
+Asserts             405
+Time              50.6s
+
+
+[32m---- All tests passed! ----
+[0m

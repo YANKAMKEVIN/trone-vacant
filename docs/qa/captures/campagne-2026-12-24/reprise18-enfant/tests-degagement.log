@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_27865] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_region_grass_clearings.gd
+[0m* test_grass_and_millet_are_cleared_without_changing_the_other_seeded_plants
+Graphismes : niveau haut (Mac15,3)
+* test_rotated_rectangles_use_the_same_axes_as_the_world
+Graphismes : niveau haut (Mac15,3)
+* test_empty_or_invalid_clearings_leave_the_world_unchanged
+Graphismes : niveau haut (Mac15,3)
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_region_rebuild.gd
+[0m* test_the_shapes_of_a_region_survive_a_change_of_hour
+* test_kept_shapes_are_replaced_when_what_they_depend_on_changes
+* test_two_villagers_of_one_body_share_clips_but_not_their_library
+* test_a_slice_tells_what_happened_since_the_last_one
+* test_a_freeze_is_measured_in_real_time
+* test_a_villager_far_or_out_of_sight_moves_less_often_but_loses_no_time
+* test_far_grass_has_fewer_blades
+* test_the_hidden_party_rests_during_a_fight
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_region_savanes.gd
+[0m* test_map_is_read_and_rejects_a_broken_file
+ERROR: Région illisible : vide
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] from_data (res://core/world/region_map.gd:35)
+       [1] test_map_is_read_and_rejects_a_broken_file (res://tests/integration/test_region_savanes.gd:25)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0mExpected push_error error containing 'Région illisible'.  
+Graphismes : niveau haut (Mac15,3)
+* test_bot_path_is_never_too_steep
+Graphismes : niveau haut (Mac15,3)
+* test_fights_stand_on_level_ground
+Graphismes : niveau haut (Mac15,3)
+* test_bridge_spans_the_ravine_level_with_its_banks
+Graphismes : niveau haut (Mac15,3)
+* test_every_piece_is_modelled_and_has_a_far_version
+Graphismes : niveau haut (Mac15,3)
+* test_grass_follows_the_hero_and_leaves_the_road_bare
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+[33m    3 Orphans[0m
+[33m        * [Meteo:<Node3D#1305753948748>(climate_weather.gd)] + 1
+        * [Personnages:<Node3D#1316004831878>(story_cast.gd)][0m
+* test_road_is_clear_of_pieces
+Graphismes : niveau haut (Mac15,3)
+* test_region_keeps_its_budget
+Graphismes : niveau moyen (Mac15,3)
+    moyen (0.0, 141.0) : { "draw_calls": 298, "triangles": 509542, "shadow_lights": 1 }
+    moyen (0.0, 10.0) : { "draw_calls": 407, "triangles": 561860, "shadow_lights": 1 }
+    moyen (75.0, 0.0) : { "draw_calls": 342, "triangles": 594274, "shadow_lights": 1 }
+    moyen (-131.0, -12.0) : { "draw_calls": 316, "triangles": 500642, "shadow_lights": 1 }
+    moyen (0.0, -93.0) : { "draw_calls": 350, "triangles": 565591, "shadow_lights": 1 }
+Graphismes : niveau haut (Mac15,3)
+    haut (0.0, 141.0) : { "draw_calls": 298, "triangles": 632250, "shadow_lights": 1 }
+    haut (0.0, 10.0) : { "draw_calls": 456, "triangles": 984335, "shadow_lights": 1 }
+    haut (75.0, 0.0) : { "draw_calls": 355, "triangles": 795688, "shadow_lights": 1 }
+    haut (-131.0, -12.0) : { "draw_calls": 321, "triangles": 625374, "shadow_lights": 1 }
+    haut (0.0, -93.0) : { "draw_calls": 353, "triangles": 777509, "shadow_lights": 1 }
+Graphismes : niveau haut (Mac15,3)
+* test_kame_sprints_across_a_region_and_his_party_keeps_up
+[33m    --- Awaiting 30 physics frames  ---
+[0m[33m    --- Awaiting 75 physics frames  ---
+[0mGraphismes : niveau haut (Mac15,3)
+[1m9/9 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               3
+Tests                20
+Passing Tests        20
+Asserts           17067
+Time              8.187s
+
+
+[32m---- All tests passed! ----
+[0m
