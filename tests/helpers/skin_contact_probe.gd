@@ -5,6 +5,7 @@ var side := ""
 var region := ""
 ## Filtre optionnel des triangles ; les anciens contrôles gardent leur sélection complète.
 var triangle_region := ""
+var triangle_exclude: PackedStringArray=[]
 var points: Array = []
 var triangles: Array = []
 var groups: Array[String] = []
@@ -53,7 +54,8 @@ func _process_modification_with_delta(_delta: float):
      if bone<0:
       missing_bindings+=1
       continue
-     current+=(skeleton.get_bone_global_pose(bone)*skin.get_bind_pose(bind)*vertices[v])*weights[slot]
+     var part:=skeleton.get_bone_global_pose(bone)*skin.get_bind_pose(bind)
+     current+=(part*vertices[v])*weights[slot]
      original+=(skeleton.get_bone_global_rest(bone)*skin.get_bind_pose(bind)*vertices[v])*weights[slot]
      if weights[slot]>largest:
       largest=weights[slot]
@@ -73,4 +75,8 @@ func _process_modification_with_delta(_delta: float):
     var c:=indices[i+2]
     if side!="" and not (labels[a].contains(side+"Hand") or labels[b].contains(side+"Hand") or labels[c].contains(side+"Hand")):continue
     if triangle_region!="" and not (labels[a].contains(triangle_region) or labels[b].contains(triangle_region) or labels[c].contains(triangle_region)):continue
+    var excluded:=false
+    for key: String in triangle_exclude:
+     if labels[a].contains(key) or labels[b].contains(key) or labels[c].contains(key):excluded=true;break
+    if excluded:continue
     triangles.append([world[a],world[b],world[c]])

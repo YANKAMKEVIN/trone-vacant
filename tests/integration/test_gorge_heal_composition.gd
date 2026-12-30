@@ -64,3 +64,29 @@ func test_the_contact_shots_keep_sikas_face_and_both_real_palms_in_frame() -> vo
   take.settle()
   take.place.story._end(false)
   await wait_process_frames(2)
+
+func test_the_next_real_dialogue_keeps_the_three_faces_above_its_panel() -> void:
+ for size: Vector2i in [Vector2i(1920,1080),Vector2i(2340,1080)]:
+  var care:=await _care(size);care.settle()
+  var place:=care.place
+  await ScenePerformance.play(place.story,"gorge_premier_soin",true)
+  var scene:=StoryCatalog.shared().scene("ch3_04_soin")
+  for index in scene.steps.size():
+   if str(scene.steps[index].get("texte","")).begins_with("Sika…"):
+    place.state.flags[StoryRunner.RESUME_FLAG]=StoryCheckpoint.capture(scene,index,true);break
+  place.story.runner=null;place.story.play(scene.id)
+  await wait_process_frames(6)
+  assert_true(place.story.panel.visible)
+  assert_eq(str(place.story.runner.current().get("objet","")),"mains")
+  var camera:=place.get_viewport().get_camera_3d()
+  var band:=CinemaBars.bar_height(Vector2(size),UiTokens.size("cinema_rapport"))
+  var bottom:=place.story.panel.box.get_global_rect().position.y-12.
+  for who: String in ["sika","ndeye","tano"]:
+   var body:=StagingCast.find(place,place.story.cast,who)
+   var face:=StagingCast.face_of(body,1.48)
+   for point: Vector3 in [face,face+Vector3.UP*.1]:
+    var screen:=camera.unproject_position(point)
+    assert_false(camera.is_position_behind(point))
+    assert_between(screen.x,24.,float(size.x)-24.,who+" dans le cadre")
+    assert_between(screen.y,band+12.,bottom,who+" visage complet entre bande et panneau")
+  place.story._end(false);place.free();await wait_process_frames(3)

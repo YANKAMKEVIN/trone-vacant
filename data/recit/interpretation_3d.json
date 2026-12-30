@@ -8897,7 +8897,7 @@
         "tombee": {
           "_sol": [
             1,
-            0.14,
+            0.06,
             0
           ],
           "Hips": [
@@ -8962,6 +8962,11 @@
           ],
           "RightForeArm": [
             -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
             0,
             0
           ]
@@ -9614,7 +9619,8 @@
             "pose": "genou_recul",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "surprise"
+            "humeur": "surprise",
+            "contact": 1
           },
           {
             "temps": 4.8,
@@ -9626,7 +9632,8 @@
             "pose": "genou_recul",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "surprise"
+            "humeur": "surprise",
+            "contact": 1
           }
         ]
       },
@@ -9698,7 +9705,7 @@
         "tombee": {
           "_sol": [
             1,
-            0.14,
+            0.06,
             0
           ],
           "Hips": [
@@ -9765,6 +9772,11 @@
             -135,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "coude": {
@@ -9827,16 +9839,21 @@
             -45,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "agenouillee": {
           "Spine": [
-            16,
+            20,
             0,
             0
           ],
           "Spine2": [
-            8,
+            10,
             0,
             0
           ],
@@ -9846,22 +9863,22 @@
             0
           ],
           "LeftUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "RightUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "LeftLeg": [
-            120,
+            130,
             0,
             0
           ],
           "RightLeg": [
-            120,
+            130,
             0,
             0
           ],
@@ -9884,6 +9901,11 @@
             -30,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "mains": {
@@ -9898,22 +9920,22 @@
             0
           ],
           "LeftUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "RightUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "LeftLeg": [
-            120,
+            130,
             0,
             0
           ],
           "RightLeg": [
-            120,
+            130,
             0,
             0
           ],
@@ -9951,11 +9973,16 @@
             30,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "genou": {
           "Spine": [
-            14,
+            24,
             0,
             0
           ],
@@ -10003,16 +10030,21 @@
             -20,
             0,
             0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
           ]
         },
         "genou_recul": {
           "Spine": [
-            -6,
+            24,
             0,
             0
           ],
           "Spine2": [
-            -6,
+            10,
             0,
             0
           ],
@@ -10120,6 +10152,11 @@
           ],
           "RightForeArm": [
             -10,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
             0,
             0
           ]
@@ -10338,6 +10375,11 @@
             -45,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "assise_lache": {
@@ -10410,6 +10452,11 @@
             -45,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         }
       },
@@ -10423,6 +10470,52 @@
             ],
             "paume_sol": true,
             "doigts_etendus": true
+          }
+        },
+        "tano": {
+          "Left": {
+            "acteur": "tano",
+            "os": "Hips",
+            "vers": "LeftLeg",
+            "part": 0.65,
+            "decalage": [
+              -0.025,
+              0.105,
+              -0.043
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              0.863,
+              0,
+              -0.505
+            ]
+          },
+          "Right": {
+            "acteur": "tano",
+            "os": "Hips",
+            "decalage": [
+              0.1,
+              0.17,
+              0.17
+            ],
+            "paume_surface": true,
+            "normale": [
+              0.499,
+              0.15,
+              0.853
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              0,
+              -1,
+              0
+            ]
           }
         }
       },
@@ -10518,30 +10611,30 @@
         {
           "duree": 3.3,
           "de": [
-            -99.1,
-            1.2,
-            96.0
+            -99.35,
+            1.35,
+            95.75
           ],
           "regard": [
             -97.9,
-            0.3,
-            97.0
+            0.45,
+            97
           ],
-          "champ": 44
+          "champ": 48
         },
         {
           "duree": 1.5,
           "de": [
-            -96.4,
-            1.2,
-            98.8
+            -96.0,
+            1.45,
+            99.2
           ],
           "regard": [
             -97.75,
-            0.4,
+            0.55,
             97.1
           ],
-          "champ": 44
+          "champ": 48
         }
       ],
       "inserts": {
@@ -10561,19 +10654,21 @@
         "mains": {
           "point": [
             -97.75,
-            0.4,
+            0.55,
             97.1
           ],
           "de": [
-            -96.4,
-            1.2,
-            98.8
+            -96.0,
+            1.45,
+            99.2
           ],
-          "champ": 44
+          "champ": 48
         }
       },
       "repos_fixe": {
-        "ndeye": 0.0
+        "ndeye": 0.0,
+        "sika": 0.0,
+        "tano": 0.0
       }
     },
     "gorge_sika_fuit": {
@@ -10741,10 +10836,24 @@
               97.7
             ],
             "yaw": -59.7,
-            "pose": "genou_recul",
+            "pose": "genou_soutien",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "surprise"
+            "humeur": "surprise",
+            "contact": 1
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -98.7,
+              97.7
+            ],
+            "yaw": -59.7,
+            "pose": "genou_soutien",
+            "souffle": 0.2,
+            "regard": "sika",
+            "humeur": "surprise",
+            "contact": 0
           },
           {
             "temps": 2.8,
@@ -10756,7 +10865,8 @@
             "pose": "genou_recul",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "peur"
+            "humeur": "peur",
+            "contact": 0
           },
           {
             "temps": 3.5,
@@ -10768,7 +10878,8 @@
             "pose": "genou",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "peur"
+            "humeur": "peur",
+            "contact": 0
           },
           {
             "temps": 5.1,
@@ -10780,7 +10891,8 @@
             "pose": "genou",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "peur"
+            "humeur": "peur",
+            "contact": 0
           },
           {
             "temps": 8.6,
@@ -10792,7 +10904,8 @@
             "pose": "genou",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "peur"
+            "humeur": "peur",
+            "contact": 0
           }
         ]
       },
@@ -11215,6 +11328,63 @@
             0,
             0
           ]
+        },
+        "genou_soutien": {
+          "Spine": [
+            24,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -88,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            4,
+            0,
+            0
+          ],
+          "RightLeg": [
+            92,
+            0,
+            0
+          ],
+          "RightFoot": [
+            35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -10,
+            0,
+            -4
+          ],
+          "LeftForeArm": [
+            -28,
+            0,
+            0
+          ],
+          "RightArm": [
+            -6,
+            0,
+            4
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ]
         }
       },
       "contacts": {
@@ -11227,6 +11397,52 @@
             ],
             "paume_sol": true,
             "doigts_etendus": true
+          }
+        },
+        "tano": {
+          "Left": {
+            "acteur": "tano",
+            "os": "Hips",
+            "vers": "LeftLeg",
+            "part": 0.65,
+            "decalage": [
+              -0.025,
+              0.105,
+              -0.043
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              0.863,
+              0,
+              -0.505
+            ]
+          },
+          "Right": {
+            "acteur": "tano",
+            "os": "Hips",
+            "decalage": [
+              0.1,
+              0.17,
+              0.17
+            ],
+            "paume_surface": true,
+            "normale": [
+              0.499,
+              0.15,
+              0.853
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              0,
+              -1,
+              0
+            ]
           }
         }
       },
@@ -11376,7 +11592,8 @@
         }
       ],
       "repos_fixe": {
-        "ndeye": 0.0
+        "ndeye": 0.0,
+        "tano": 0
       },
       "inserts": {
         "cachette": {
@@ -60622,7 +60839,8 @@
             "pose": "genou",
             "souffle": 0.2,
             "regard": "ndeye",
-            "humeur": "peur"
+            "humeur": "peur",
+            "contact": 1
           },
           {
             "temps": 5.6,
@@ -60634,7 +60852,8 @@
             "pose": "genou",
             "souffle": 0.2,
             "regard": "ndeye",
-            "humeur": "surprise"
+            "humeur": "surprise",
+            "contact": 1
           },
           {
             "temps": 6.6,
@@ -60646,7 +60865,8 @@
             "pose": "genou_recul",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "surprise"
+            "humeur": "surprise",
+            "contact": 1
           },
           {
             "temps": 12.6,
@@ -60658,7 +60878,8 @@
             "pose": "genou_recul",
             "souffle": 0.2,
             "regard": "sika",
-            "humeur": "surprise"
+            "humeur": "surprise",
+            "contact": 1
           }
         ]
       },
@@ -60730,7 +60951,7 @@
         "tombee": {
           "_sol": [
             1,
-            0.14,
+            0.06,
             0
           ],
           "Hips": [
@@ -60797,6 +61018,11 @@
             -135,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "coude": {
@@ -60859,16 +61085,21 @@
             -45,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "agenouillee": {
           "Spine": [
-            16,
+            20,
             0,
             0
           ],
           "Spine2": [
-            8,
+            10,
             0,
             0
           ],
@@ -60878,22 +61109,22 @@
             0
           ],
           "LeftUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "RightUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "LeftLeg": [
-            120,
+            130,
             0,
             0
           ],
           "RightLeg": [
-            120,
+            130,
             0,
             0
           ],
@@ -60916,6 +61147,11 @@
             -30,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "mains": {
@@ -60930,22 +61166,22 @@
             0
           ],
           "LeftUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "RightUpLeg": [
-            -30,
+            -60,
             0,
             0
           ],
           "LeftLeg": [
-            120,
+            130,
             0,
             0
           ],
           "RightLeg": [
-            120,
+            130,
             0,
             0
           ],
@@ -60983,11 +61219,16 @@
             30,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "genou": {
           "Spine": [
-            14,
+            24,
             0,
             0
           ],
@@ -61035,16 +61276,21 @@
             -20,
             0,
             0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
           ]
         },
         "genou_recul": {
           "Spine": [
-            -6,
+            24,
             0,
             0
           ],
           "Spine2": [
-            -6,
+            10,
             0,
             0
           ],
@@ -61154,6 +61400,11 @@
             -10,
             0,
             0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
           ]
         },
         "assise_bras": {
@@ -61239,6 +61490,52 @@
             ],
             "paume_sol": true,
             "doigts_etendus": true
+          }
+        },
+        "tano": {
+          "Left": {
+            "acteur": "tano",
+            "os": "Hips",
+            "vers": "LeftLeg",
+            "part": 0.65,
+            "decalage": [
+              -0.025,
+              0.105,
+              -0.043
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              0.863,
+              0,
+              -0.505
+            ]
+          },
+          "Right": {
+            "acteur": "tano",
+            "os": "Hips",
+            "decalage": [
+              0.1,
+              0.17,
+              0.17
+            ],
+            "paume_surface": true,
+            "normale": [
+              0.499,
+              0.15,
+              0.853
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              0,
+              -1,
+              0
+            ]
           }
         }
       },
@@ -61445,7 +61742,9 @@
         }
       },
       "repos_fixe": {
-        "ndeye": 0.0
+        "ndeye": 0.0,
+        "sika": 0.0,
+        "tano": 0.0
       }
     },
     "antichambre_retrait_main": {

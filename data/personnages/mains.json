@@ -214,6 +214,50 @@
      }
     }
    }
+  },
+  "tano": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      0.020381,
+      0.031528,
+      0.029392
+     ],
+     "normale": [
+      -0.059845,
+      -0.039896,
+      -0.99741
+     ],
+     "doigts": [
+      -0.000957,
+      0.999203,
+      -0.039911
+     ],
+     "pouce_releve_deg": 25,
+     "contacts_surface_seulement": true,
+     "pouce_au_repos": true
+    },
+    "Right": {
+     "centre_m": [
+      -0.017204,
+      0.027876,
+      0.031741
+     ],
+     "normale": [
+      0.119051,
+      -0.039684,
+      -0.992095
+     ],
+     "doigts": [
+      0.002091,
+      0.999209,
+      -0.039717
+     ],
+     "pouce_releve_deg": 25,
+     "contacts_surface_seulement": true,
+     "pouce_au_repos": true
+    }
+   }
   }
  }
 }

@@ -45,9 +45,9 @@ func test_ndeye_lies_on_the_ground_after_the_bite() -> void:
 	for name_: String in heights:
 		lowest = minf(lowest, float(heights[name_]))
 		if name_ in LOW: assert_lt(float(heights[name_]), .5, name_ + " repose près du sol")
-	assert_almost_eq(lowest, .14, .02, "l’épaisseur du corps reste hors du sol")
-	assert_between(float(heights.Hips),.1,.25,"le bassin est soutenu, pas suspendu")
-	assert_between(float(heights.Head),.1,.25,"la tête repose sans entrer dans le sol")
+	assert_almost_eq(lowest, .06, .02, "l’épaisseur du corps reste hors du sol")
+	assert_between(float(heights.Hips),.04,.25,"le bassin est soutenu, pas suspendu")
+	assert_between(float(heights.Head),.04,.25,"la tête repose sans entrer dans le sol")
 	place.free()
 
 

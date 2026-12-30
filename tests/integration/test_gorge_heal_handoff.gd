@@ -46,7 +46,7 @@ func _exercise(custom_idle: bool) -> void:
 		await wait_physics_frames(2)
 	var pose: PerformancePose = care.actors.ndeye.pose
 	var ground := place.layout.ground_y(-97.75,96.95)
-	assert_gt((pose.last_points.Head as Vector3).y-ground,.1)
+	assert_gt((pose.last_points.Head as Vector3).y-ground,.04)
 	assert_lt((pose.last_points.Head as Vector3).y-ground,.3,"pas de tête suspendue après une vraie chute")
 	assert_lt((pose.last_points.Hips as Vector3).y-ground,.3,"bassin soutenu")
 	var model: CharacterModel = care.actors.ndeye.model

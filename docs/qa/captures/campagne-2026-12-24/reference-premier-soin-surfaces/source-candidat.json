@@ -1,0 +1,30 @@
+{
+  "base": "a36c2b373893e1ec96991128ac2e0b87cbbb44ef",
+  "fichiers": {
+    "data/personnages/appuis_surface.json": "b38ddc3f75660b7a4045e46eaa89f367d89dc9fbaab2305473d5155a2e7e55af",
+    "data/personnages/mains.json": "4a665e89517855a5b7c847156def7e5071e7968005edb817850e3674fe09eb79",
+    "data/recit/interpretation_3d.json": "7bd9ffbe20341b62e8ae12910471b3f8860b2ce8e4e6f6687371b58e2df374f4",
+    "tests/helpers/skin_contact_probe.gd": "36479c7a90bc754d830d68d511969bb53454f5bc0170b50eafc07024d7646133",
+    "tests/helpers/skin_surface_gap.gd": "7693a22957f5fd48f2faf3e94c4f8d3143ec9b7cf787ba7f671a00ce8b829b1f",
+    "tests/helpers/skin_intersections.gd": "e06a69a738f423c1425cfa8c269fb18cef8fa9e22e7f146d449ec7d0d08616b6",
+    "tests/integration/test_gorge_surface_reference.gd": "1a6643228e8bcd8913c340f67f29aa4b4d41aea827f4308456bbf323ea6f25e3",
+    "tests/integration/test_gorge_heal_composition.gd": "5e10ca54323c3886c11a9d9b9dd64b09474c0e73137e79780977743c6d03d1d3"
+  },
+  "capture": {
+    "appuis_sha256": "b38ddc3f75660b7a4045e46eaa89f367d89dc9fbaab2305473d5155a2e7e55af",
+    "construite": true,
+    "finie": false,
+    "images": 653,
+    "interpretation_sha256": "7bd9ffbe20341b62e8ae12910471b3f8860b2ce8e4e6f6687371b58e2df374f4",
+    "reperes": [
+      {
+        "image": 308,
+        "texte": "Sika… Qu'est-ce que… Tes mains…"
+      }
+    ],
+    "source": "candidat après a36c2b37, arrêt volontaire au choix",
+    "texte_masque": false
+  },
+  "audio": "Dummy, MP4 sans piste audio",
+  "cadence": "24 images/s imposées, pas une mesure de fluidité humaine"
+}
