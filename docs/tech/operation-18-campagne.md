@@ -80,4 +80,10 @@ Prochain défaut reproduit en contexte C3 : le texte dit qu’Aya soulève le co
 
 ## Raccord des prises du héros — 30 décembre
 
-Défaut reproduit dans le prototype Aya / clé : la suppression du premier tableau pendant son signal empêchait le geste suivant. Suppression différée, régression avant / après rouge puis verte ; 4 tests / 31 assertions en 3,222 s (fermeture : 4 instances / 1 ressource, attribution ouverte). [Preuves](../qa/captures/campagne-2026-12-24/reprise18-raccord-prises/REVUE.md). La rencontre Aya / Sika reste en chantier, sans conclusion de qualité acquise.
+Défaut reproduit dans le prototype Aya / clé : la suppression du premier tableau pendant son signal empêchait le geste suivant. Suppression différée, régression avant / après rouge puis verte ; 4 tests / 31 assertions en 2,754 s, profil QA réellement créé et fermeture sans avertissement dans cette reprise. Le premier lancement dont le profil était refusé par le sandbox est conservé comme historique, sans servir de preuve finale. [Preuves](../qa/captures/campagne-2026-12-24/reprise18-raccord-prises/REVUE.md). La rencontre Aya / Sika reste en chantier, sans conclusion de qualité acquise.
+
+## Source — continuité figée `93ea335f`
+
+C3 → C4 terminé sans réinitialisation : 13 670 sources / assets figés sans dérive, progression verte, 179 repères, 634,265 s réelles. Deux sauvegardes reconstruites ; Sika niveau 7, équipe conservée après le retour à Kamé. Le départ direct QA ne sème pas le drapeau de demi-clé : ne pas assimiler cette absence à une perte de sauvegarde. Fermeture native : 7 textures, non corrigée. [Revue ciblée et données](../qa/captures/campagne-2026-12-24/reprise18-continuite-93ea/REVUE.md).
+
+Ndèye confirme son nouveau portrait dans le parcours. Le film a aussi reproduit le manque de contact Aya / clé (lot en cours), les soins de Kossa seulement décrits et le tombeau sans lambeau visible / départ joué. Les appuis couchés de Ndèye requièrent une mesure du dos et des vêtements : enveloppe Spine jusqu’à −7,61 cm, semelles au moins à +3,15 / +5,24 cm. Ne pas modifier ce tableau avant d’isoler les vrais contacts et de protéger le premier soin déjà réalisé. Aucun de ces segments n’acquiert une note 18 par la seule progression verte.

@@ -1,0 +1,285 @@
+{
+	"format": "trone-vacant",
+	"version": 8,
+	"checksum": "65268387",
+	"payload": {
+		"bestiaire": {
+			"combat": {
+				"ahou_maitre": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"archer_lance": {
+					"faiblesses": [],
+					"vaincus": 4.0,
+					"vus": 3.0
+				},
+				"chercheur_lance": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"chien_meneur": {
+					"faiblesses": [],
+					"vaincus": 3.0,
+					"vus": 3.0
+				},
+				"chien_sauvage": {
+					"faiblesses": [],
+					"vaincus": 12.0,
+					"vus": 6.0
+				},
+				"ewane": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"grand_varan": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"ndeye_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"owona": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"porte_bouclier": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 2.0
+				},
+				"singe_voleur": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				},
+				"soldat_ewane": {
+					"faiblesses": [],
+					"vaincus": 5.0,
+					"vus": 3.0
+				},
+				"tano_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"varan": {
+					"faiblesses": [],
+					"vaincus": 5.0,
+					"vus": 3.0
+				}
+			},
+			"faune": {
+				"calao": true
+			}
+		},
+		"equipes": {
+			"sika": {
+				"actifs": [
+					"sika",
+					"ndeye"
+				],
+				"cauris": 90.0,
+				"chef": "sika",
+				"membres": {
+					"ndeye": {
+						"xp": 120.0
+					},
+					"sika": {
+						"arme": "baton",
+						"xp": 4322.0
+					}
+				},
+				"reserve": [],
+				"sac": {
+					"baume": 5.0,
+					"remede": 3.0
+				}
+			}
+		},
+		"flags": {
+			"aide.conseil": true,
+			"aide.courir": true,
+			"aide.courir_ch1": true,
+			"aide.examiner": true,
+			"aide.foyer": true,
+			"aide.marcher": true,
+			"aide.se_cacher": true,
+			"allegeance.ndeye": 16.0,
+			"ch3.cachee": true,
+			"ch3.cour_traversee": true,
+			"ch3.etape": "fin",
+			"ch3.revenue": true,
+			"ch4.coffre_ouvert": true,
+			"ch4.etape": "fin",
+			"ch4.tombeau": true,
+			"ch5.etape": "col",
+			"ch5.pas": 1.0,
+			"chapitre1.fini": true,
+			"chapitre3.fini": true,
+			"chapitre4.fini": true,
+			"cinematique.carton": "chapitre5",
+			"combat.ahou": true,
+			"combat.belvedere_singes": true,
+			"combat.chiens": true,
+			"combat.chiens_retour": true,
+			"combat.ewane": true,
+			"combat.grand_varan": true,
+			"combat.meute_1": true,
+			"combat.meute_2": true,
+			"combat.ndeye": true,
+			"combat.owona": true,
+			"combat.siege_1": true,
+			"combat.siege_2": true,
+			"combat.soldats_kossa": true,
+			"combat.source_chiens": true,
+			"combat.tano": true,
+			"combat.varans_1": true,
+			"combat.varans_2": true,
+			"deblocage.defendre": true,
+			"deblocage.maitrise": true,
+			"deblocage.maitrise.voies": true,
+			"deblocage.objets": true,
+			"deblocage.voie.rempart": true,
+			"deblocage.voie.soin": true,
+			"deblocage.voie.vision": true,
+			"dit.sou_bassin": true,
+			"dit.sou_chemin": true,
+			"dit.sou_digue": true,
+			"dit.sou_gorge": true,
+			"dit.sou_marais": true,
+			"dit.sou_retour": true,
+			"dit.sou_siege": true,
+			"dit.sou_terrasses": true,
+			"eclairage": "",
+			"fragment.1": true,
+			"fragment.2": true,
+			"fragment.3": true,
+			"heros": "kame",
+			"issue.ahou": "victoire",
+			"issue.belvedere_singes": "victoire",
+			"issue.chiens": "victoire",
+			"issue.chiens_retour": "victoire",
+			"issue.ewane": "victoire",
+			"issue.grand_varan": "victoire",
+			"issue.meute_1": "victoire",
+			"issue.meute_2": "victoire",
+			"issue.ndeye": "victoire",
+			"issue.owona": "victoire",
+			"issue.siege_1": "victoire",
+			"issue.siege_2": "victoire",
+			"issue.soldats_kossa": "victoire",
+			"issue.source_chiens": "victoire",
+			"issue.tano": "victoire",
+			"issue.varans_1": "victoire",
+			"issue.varans_2": "victoire",
+			"kossa.digue_reparee": true,
+			"kossa.malade_1": true,
+			"kossa.malade_2": true,
+			"kossa.malade_3": true,
+			"kossa.soignes": 3.0,
+			"kossa.tous_soignes": true,
+			"ndeye.compagne": true,
+			"objectif": "Descendre jusqu’à Kélenga",
+			"prologue.fini": true,
+			"quete.eau": "finie",
+			"quete.fougeres": "finie",
+			"quete.nim": "finie",
+			"quete.pirogue": "finie",
+			"quete.riz": "finie",
+			"quete.ruches": "finie",
+			"recit.ch3_01_reve": true,
+			"recit.ch3_02_cle": true,
+			"recit.ch3_03_exercice": true,
+			"recit.ch3_04_gorge": true,
+			"recit.ch3_04_soin": true,
+			"recit.ch3_05_calme": true,
+			"recit.ch3_06_autel": true,
+			"recit.ch3_06_chemin": true,
+			"recit.ch3_06_fouille": true,
+			"recit.ch3_06_retour": true,
+			"recit.ch3_06_soldats": true,
+			"recit.ch3_07_mensonge": true,
+			"recit.ch3_q_eau_1": true,
+			"recit.ch3_q_eau_2": true,
+			"recit.ch3_q_eau_jarre": true,
+			"recit.ch3_q_fougeres_1": true,
+			"recit.ch3_q_fougeres_2": true,
+			"recit.ch3_q_fougeres_cueillette": true,
+			"recit.ch3_q_ruches_1": true,
+			"recit.ch3_q_ruches_2": true,
+			"recit.ch3_q_ruches_rucher": true,
+			"recit.ch4_01_retour": true,
+			"recit.ch4_01_sommet": true,
+			"recit.ch4_02_maitrise": true,
+			"recit.ch4_03_cheffe": true,
+			"recit.ch4_03_kossa": true,
+			"recit.ch4_03_malade_1": true,
+			"recit.ch4_03_malade_2": true,
+			"recit.ch4_03_malade_3": true,
+			"recit.ch4_04_digue": true,
+			"recit.ch4_04_grand_varan": true,
+			"recit.ch4_04_marais": true,
+			"recit.ch4_05_rempart": true,
+			"recit.ch4_06_coffre": true,
+			"recit.ch4_06_porte_aya": true,
+			"recit.ch4_06_soir": true,
+			"recit.ch4_06_tombeau": true,
+			"recit.ch4_07_ewane": true,
+			"recit.ch4_07_siege": true,
+			"recit.ch4_08_depart": true,
+			"recit.ch4_q_nim_1": true,
+			"recit.ch4_q_nim_2": true,
+			"recit.ch4_q_nim_cueillette": true,
+			"recit.ch4_q_pirogue_1": true,
+			"recit.ch4_q_pirogue_2": true,
+			"recit.ch4_q_pirogue_trouvee": true,
+			"recit.ch4_q_riz_1": true,
+			"recit.ch4_q_riz_grenier": true,
+			"recit.ch4_q_riz_paniers": true,
+			"recit.ch5_00_raccord": true,
+			"recit.ch5_01_col": true,
+			"region.savanes": true,
+			"region.source": true,
+			"region.source.rallume": true,
+			"tombe.ahou.sika": true,
+			"trace.compassion": true,
+			"trace.curiosite": true,
+			"trace.misericorde": true
+		},
+		"moment": "matin",
+		"party": {
+			"actifs": [
+				"kame"
+			],
+			"cauris": 0.0,
+			"chef": "kame",
+			"membres": {
+				"kame": {
+					"arme": "lance",
+					"posture": "assaut"
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 3.0
+			}
+		},
+		"place": "savanes_region",
+		"play_time": 4243.320000022264,
+		"position": [
+			0.0,
+			24.00031280517578,
+			141.0
+		],
+		"recolte": {},
+		"yaw": 0.0
+	}
+}

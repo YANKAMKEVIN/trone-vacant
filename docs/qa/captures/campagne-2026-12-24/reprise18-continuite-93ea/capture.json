@@ -1,0 +1,18 @@
+{
+  "audio": false,
+  "dernieres_images_moteur": {
+    "chapitre3_region": 44315,
+    "chapitre4_region": 102716
+  },
+  "fps_film": 8,
+  "fps_simulation": 24,
+  "images": {
+    "chapitre3_region": 14772,
+    "chapitre4_region": 19467
+  },
+  "premieres_images_moteur": {
+    "chapitre3_region": 2,
+    "chapitre4_region": 44318
+  },
+  "source": "93ea335f"
+}

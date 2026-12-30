@@ -1,5 +1,11 @@
 # État du projet
 
+### 30 décembre — continuité de la Source et raccord des gestes
+
+La continuité C3 → C4 sur `93ea335f` est terminée : 13 670 fichiers figés sans dérive, deux parcours verts, 179 repères, 634,265 s réelles ; deux sauvegardes reconstruites, l’équipe de Sika conservée lors du retour à Kamé. Fermeture native : 7 textures, non corrigée. Revue ciblée, sans note 18 acquise : Kossa et le tombeau gardent des actions seulement décrites ; les appuis couchés de Ndèye restent à isoler et corriger. [Preuves](qa/captures/campagne-2026-12-24/reprise18-continuite-93ea/REVUE.md).
+
+`6e6c393c` corrige l’enchaînement de deux gestes du héros depuis le signal de fin : régression rouge sur le moteur antérieur, puis 4 tests / 31 assertions verts en 2,754 s avec profil effectivement créé. Le premier lancement dont le répertoire QA était refusé par le sandbox est conservé comme historique et remplacé par cette reprise autorisée. [Preuves](qa/captures/campagne-2026-12-24/reprise18-raccord-prises/REVUE.md).
+
 _Mis à jour le 2026-12-30._
 
 

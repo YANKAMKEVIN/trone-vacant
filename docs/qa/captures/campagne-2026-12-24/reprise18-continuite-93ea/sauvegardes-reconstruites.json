@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "resultats": [
+    {
+      "cle": false,
+      "cle_initiale_debug": false,
+      "enveloppe": true,
+      "equipe_sika_conservee": true,
+      "heros": "sika",
+      "heros_attendu": "sika",
+      "lieu": "source_region",
+      "niveau_sika": 7,
+      "phase": "chapitre3_region",
+      "progression": true
+    },
+    {
+      "cle": false,
+      "cle_initiale_debug": false,
+      "enveloppe": true,
+      "equipe_sika_conservee": true,
+      "heros": "kame",
+      "heros_attendu": "kame",
+      "lieu": "savanes_region",
+      "niveau_sika": 13,
+      "phase": "chapitre4_region",
+      "progression": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "base": "93ea335f; pose Gorge inchangée dans candidat Aya",
+  "jambes": {
+    "active_shapes": {},
+    "bones": {
+      "Head": [
+        -98.1594619750977,
+        7.08129453659058,
+        97.3029937744141
+      ],
+      "Hips": [
+        -97.7632904052734,
+        7.10598087310791,
+        96.9627838134766
+      ],
+      "LeftFoot": [
+        -97.2534027099609,
+        7.09481239318848,
+        96.3422927856445
+      ],
+      "LeftLeg": [
+        -97.5174865722656,
+        7.18755769729614,
+        96.5727081298828
+      ],
+      "RightFoot": [
+        -97.1336822509766,
+        7.12429618835449,
+        96.5027694702148
+      ],
+      "RightLeg": [
+        -97.3698272705078,
+        7.23137903213501,
+        96.7558441162109
+      ]
+    },
+    "group_minima": {
+      "mixamorig_LeftFoot": 0.031501293182373,
+      "mixamorig_LeftLeg": 0.0461015701293945,
+      "mixamorig_LeftToeBase": 0.178750514984131,
+      "mixamorig_LeftUpLeg": 0.000164508819580078,
+      "mixamorig_RightFoot": 0.0524239540100098,
+      "mixamorig_RightLeg": 0.0775723457336426,
+      "mixamorig_RightToeBase": 0.177464485168457,
+      "mixamorig_RightUpLeg": 0.00540399551391602
+    },
+    "minimum": 0.000164508819580078,
+    "missing_bindings": 0,
+    "rest_error": 0.000038268968637567,
+    "support_foot": {},
+    "vertices": 8998
+  },
+  "model": "res://assets/personnages/ndeye/ndeye_haut.glb",
+  "torse_maximum": 0.248495101928711,
+  "torse_minimum": -0.0760793685913086
+}

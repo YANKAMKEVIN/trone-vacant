@@ -1,0 +1,178 @@
+{
+	"format": "trone-vacant",
+	"version": 8,
+	"checksum": "51926dbd",
+	"payload": {
+		"bestiaire": {
+			"combat": {
+				"ahou_maitre": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"chercheur_lance": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"chien_meneur": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 2.0
+				},
+				"chien_sauvage": {
+					"faiblesses": [],
+					"vaincus": 10.0,
+					"vus": 5.0
+				},
+				"ndeye_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"owona": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"singe_voleur": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				},
+				"tano_eleve": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				}
+			},
+			"faune": {
+				"calao": true
+			}
+		},
+		"equipes": {
+			"kame": {
+				"actifs": [
+					"kame"
+				],
+				"cauris": 0.0,
+				"chef": "kame",
+				"membres": {
+					"kame": {
+						"arme": "lance",
+						"posture": "assaut"
+					}
+				},
+				"reserve": [],
+				"sac": {
+					"baume": 3.0
+				}
+			}
+		},
+		"flags": {
+			"aide.courir": true,
+			"aide.courir_ch1": true,
+			"aide.examiner": true,
+			"aide.marcher": true,
+			"aide.se_cacher": true,
+			"allegeance.ndeye": 13.0,
+			"ch3.cachee": true,
+			"ch3.cour_traversee": true,
+			"ch3.etape": "fin",
+			"ch3.revenue": true,
+			"ch4.etape": "gorge",
+			"chapitre1.fini": true,
+			"chapitre3.fini": true,
+			"cinematique.carton": "chapitre4",
+			"combat.ahou": true,
+			"combat.belvedere_singes": true,
+			"combat.chiens": true,
+			"combat.meute_1": true,
+			"combat.meute_2": true,
+			"combat.ndeye": true,
+			"combat.owona": true,
+			"combat.source_chiens": true,
+			"combat.tano": true,
+			"deblocage.defendre": true,
+			"deblocage.objets": true,
+			"deblocage.voie.soin": true,
+			"deblocage.voie.vision": true,
+			"dit.sou_bassin": true,
+			"dit.sou_chemin": true,
+			"dit.sou_gorge": true,
+			"dit.sou_terrasses": true,
+			"eclairage": "",
+			"fragment.1": true,
+			"fragment.2": true,
+			"heros": "sika",
+			"issue.ahou": "victoire",
+			"issue.belvedere_singes": "victoire",
+			"issue.chiens": "victoire",
+			"issue.meute_1": "victoire",
+			"issue.meute_2": "victoire",
+			"issue.ndeye": "victoire",
+			"issue.owona": "victoire",
+			"issue.source_chiens": "victoire",
+			"issue.tano": "victoire",
+			"objectif": "Remonter la Gorge aux échos",
+			"prologue.fini": true,
+			"quete.eau": "finie",
+			"quete.fougeres": "finie",
+			"quete.ruches": "finie",
+			"recit.ch3_01_reve": true,
+			"recit.ch3_02_cle": true,
+			"recit.ch3_03_exercice": true,
+			"recit.ch3_04_gorge": true,
+			"recit.ch3_04_soin": true,
+			"recit.ch3_05_calme": true,
+			"recit.ch3_06_autel": true,
+			"recit.ch3_06_chemin": true,
+			"recit.ch3_06_fouille": true,
+			"recit.ch3_06_retour": true,
+			"recit.ch3_06_soldats": true,
+			"recit.ch3_07_mensonge": true,
+			"recit.ch3_q_eau_1": true,
+			"recit.ch3_q_eau_2": true,
+			"recit.ch3_q_eau_jarre": true,
+			"recit.ch3_q_fougeres_1": true,
+			"recit.ch3_q_fougeres_2": true,
+			"recit.ch3_q_fougeres_cueillette": true,
+			"recit.ch3_q_ruches_1": true,
+			"recit.ch3_q_ruches_2": true,
+			"recit.ch3_q_ruches_rucher": true,
+			"recit.ch4_01_retour": true,
+			"region.source": true,
+			"tombe.ahou.sika": true,
+			"trace.compassion": true
+		},
+		"moment": "matin",
+		"party": {
+			"actifs": [
+				"sika"
+			],
+			"cauris": 30.0,
+			"chef": "sika",
+			"membres": {
+				"sika": {
+					"arme": "baton",
+					"pv": 194.0,
+					"xp": 1080.0
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 3.0,
+				"remede": 1.0
+			}
+		},
+		"place": "source_region",
+		"play_time": 1832.1249999987208,
+		"position": [
+			-98.0,
+			7.000312328338623,
+			95.0
+		],
+		"recolte": {},
+		"yaw": 0.0
+	}
+}
