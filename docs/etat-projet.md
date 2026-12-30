@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — regards de Mbanda rendus au dialogue
+
+Le continu `60c24efe` montre Ndèye encore tournée vers le malade pendant l’alerte sur Sadio. La remise du linge libère désormais les deux témoins pour leurs répliques ; le patient reste couché. **12 tests / 252 assertions** ciblés, journal propre, y compris vrai achèvement et pose publiée sur huit images. Le cadrage du combat suivant présente un défaut de relais, reproduit séparément ; correction en validation. Aucun 18/20 acquis.
+
 ### 31 décembre — soin de Mbanda intégré, preuves finales en cours
 
 Patient couché et persistant, approche contournant la natte, paumes sur le bras, lueur, retrait / relevé puis réception réelle du linge de Bintou. Matière de Bintou apaisée ; textes et effets conservés, anciens lieux / 2D / reprises couverts. **27 tests / 2 519 assertions**, six scripts, journal propre. [Contrat et limites](tech/soin-mbanda.md). Captures définitives à relancer avec manifeste corrigé, puis parcours continu sur commit ; aucune note 18 revendiquée.

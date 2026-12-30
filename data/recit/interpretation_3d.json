@@ -75358,6 +75358,30 @@
             "humeur": "solennel",
             "expression": 0.3
           }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              9.7,
+              9.7
+            ],
+            "yaw": -75,
+            "regard": "patient_mbanda",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              9.7,
+              9.7
+            ],
+            "yaw": -75,
+            "regard": "patient_mbanda",
+            "humeur": "solennel",
+            "expression": 0.3
+          }
         ]
       },
       "contacts": {
@@ -75487,7 +75511,8 @@
             "bintou"
           ]
         }
-      }
+      },
+      "libere_acteurs_apres": true
     },
     "mbanda_patient_repos": {
       "actif": false,

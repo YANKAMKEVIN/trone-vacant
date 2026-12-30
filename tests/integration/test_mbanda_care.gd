@@ -24,6 +24,10 @@ func test_shown_care_and_cloth_keep_words_and_do_not_change_party():
  assert_eq(d.runner.current().dit,"bintou")
  assert_eq(d.staging.shot.get("plan",""),"insert","le plan régional est réellement appliqué")
  assert_true(d.log.entries.any(func(e:Dictionary)->bool:return e.get("texte","")==CAPTION))
+ for who:String in ["bintou","ndeye"]:
+  var model:Node3D=StagingCast.find(d.place,d.cast,who).frame
+  assert_false(model.has_meta("garde_pose"),"le dialogue reprend les regards de "+who)
+ assert_true(_take(d,CARE).actors.has("patient_mbanda"),"le patient reste couché pendant l'échange")
  assert_eq(d.host.state.party.to_dict(),party)
  assert_false(bool(d.host.state.flags.get("recit.ch6_03_soins",false)),"aucune conséquence anticipée")
  d._end(false);await wait_process_frames(4)
@@ -79,3 +83,17 @@ func test_legacy_place_keeps_caption_and_its_original_camera_without_missing_ins
  assert_null(_take(place.story,CARE));assert_eq(place.story.runner.current().texte,CAPTION)
  assert_ne(place.story.staging.shot.get("plan",""),"insert","pas de repère régional dans l'ancien dispensaire")
  place.story._end(false)
+func test_real_scene_completion_keeps_patient_lying_before_control_returns():
+ var d:=await _director();d.play(SCENE);_take(d,CARE).settle();d._next();_take(d,CLOTH).settle()
+ for i in 16:
+  if d.runner==null:break
+  d._next()
+ assert_null(d.runner)
+ assert_true(bool(d.host.state.flags.get("recit.ch6_03_soins",false)))
+ var patient:CharacterModel=StagingCast.find(d.place,d.cast,"patient_mbanda").model
+ for i in 8:
+  await wait_process_frames(1)
+  var pose:=patient.skeleton.get_node_or_null("JeuCorps") as PerformancePose
+  assert_not_null(pose,"le tableau garde un modificateur actif")
+  if pose!=null:assert_lt((pose.last_points.get("Head",Vector3.INF) as Vector3).y-patient.global_position.y,.7,"la pose réellement publiée reste couchée")
+ assert_not_null(_take(d,"mbanda_patient_repos"))
