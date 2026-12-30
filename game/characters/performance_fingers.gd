@@ -4,6 +4,13 @@ extends RefCounted
 static func apply(skel: Skeleton3D, angles: Dictionary, targets: Dictionary = {}, weight: float = 1., contact_factors: Dictionary = {}) -> Dictionary:
  var points := {}
  for side: String in ["Left", "Right"]:
+  # Une main offerte quitte progressivement les doigts courbés de l’idle ; repos réel du rig.
+  var relaxed: Array=angles.get("_doigts_repos_"+side,[])
+  if not relaxed.is_empty():
+   for finger: String in ["Index","Middle","Ring","Pinky"]:
+    for joint in range(1,4):
+     var bone:=DialoguePose.bone_of(skel,side+"Hand"+finger+str(joint))
+     if bone>=0:skel.set_bone_pose_rotation(bone,skel.get_bone_pose_rotation(bone).slerp(skel.get_bone_rest(bone).basis.get_rotation_quaternion(),clampf(float(relaxed[0]),0.,1.)))
   var thumb: Array=angles.get("_pouce_"+side,[])
   if not thumb.is_empty():_open_thumb(skel,side,float(thumb[0]))
   var curl: Array = angles.get("_prise_" + side, [])
