@@ -116,7 +116,7 @@ func test_tano_never_steps_on_the_patients_free_hand() -> void:
 		var witness:=StagingCast.find(place,place.story.cast,"tano")
 		var hand:=Surface.new();hand.model=patient.model;hand.side="Left";patient.skeleton.add_child(hand)
 		var other:=Surface.new();other.model=witness.model;other.region="Foot";witness.skeleton.add_child(other)
-		var times:Array=[3.95,4.4,4.65,5.25,8.4]
+		var times:Array=[3.95,4.4,4.65,4.7,4.85,5.,5.15,5.25,8.4]
 		if key=="gorge_soin_contact":times=[1.2,8.]
 		if key=="gorge_premier_soin":times=[0.,1.2,2.4,3.]
 		for at:float in times:

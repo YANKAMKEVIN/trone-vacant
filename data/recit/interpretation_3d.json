@@ -8730,18 +8730,18 @@
               -100.6,
               94.2
             ],
-            "yaw": -151.5,
+            "yaw": -172.0,
             "pose": "",
             "souffle": 0.2,
             "regard": "ndeye"
           },
           {
-            "temps": 4.4,
+            "temps": 4.0,
             "position": [
-              -98.9,
-              97.45
+              -100.2,
+              97.05
             ],
-            "yaw": -151.5,
+            "yaw": -107.1,
             "pose": "",
             "souffle": 0.2,
             "regard": "ndeye"
@@ -8752,13 +8752,24 @@
               -98.9,
               97.45
             ],
+            "yaw": -107.1,
+            "pose": "",
+            "souffle": 0.2,
+            "regard": "ndeye"
+          },
+          {
+            "temps": 5.0,
+            "position": [
+              -98.9,
+              97.45
+            ],
             "yaw": -51.7,
             "pose": "",
             "souffle": 0.2,
             "regard": "ndeye"
           },
           {
-            "temps": 5.5,
+            "temps": 5.8,
             "position": [
               -98.9,
               97.45
