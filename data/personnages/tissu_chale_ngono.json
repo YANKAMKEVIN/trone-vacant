@@ -1,0 +1,34 @@
+{
+  "_doc": "Drapé mesuré du seul châle de Ngono ; deux états correctifs, aucune simulation.",
+  "prefixe": "ChaleNgono_",
+  "descente": [
+    {
+      "t": 0.0,
+      "forme": ""
+    },
+    {
+      "t": 1.0,
+      "forme": "ChaleNgono_couche"
+    }
+  ],
+  "appui": [
+    {
+      "t": 0.0,
+      "forme": ""
+    },
+    {
+      "t": 1.0,
+      "forme": "ChaleNgono_couche"
+    }
+  ],
+  "releve": [
+    {
+      "t": 0.0,
+      "forme": ""
+    },
+    {
+      "t": 1.0,
+      "forme": "ChaleNgono_couche"
+    }
+  ]
+}

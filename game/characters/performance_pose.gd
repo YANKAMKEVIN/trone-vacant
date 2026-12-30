@@ -10,6 +10,7 @@ var breath: float = 0.0
 var clock: float = 0.0
 ## Écart osseux historique, ou pénétration résiduelle en mode `_appuis_surface`.
 var last_foot_error: float = 0.0
+var _cloth_ngono: RefCounted
 var _cloth: RefCounted
 var _surface_feet: RefCounted
 var last_surface_feet: Dictionary = {}
@@ -67,6 +68,9 @@ func _process_modification_with_delta(delta: float) -> void:
 	if angles.has("_robe_tamo") or _cloth!=null:
 		if _cloth==null:_cloth=preload("res://game/characters/performance_cloth.gd").new(frame,self)
 		_cloth.apply(angles.get("_robe_tamo",[0,0,0]))
+	if angles.has("_chale_ngono") or _cloth_ngono!=null:
+		if _cloth_ngono==null:_cloth_ngono=preload("res://game/characters/performance_cloth.gd").new(frame,self,"res://data/personnages/tissu_chale_ngono.json")
+		_cloth_ngono.apply(angles.get("_chale_ngono",[0,0,0]))
 	clock += delta
 	var hips := DialoguePose.bone_of(skel, "Hips")
 	var feet := [DialoguePose.bone_of(skel, "LeftFoot"), DialoguePose.bone_of(skel, "RightFoot")]
@@ -153,7 +157,7 @@ func _process_modification_with_delta(delta: float) -> void:
 				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight,
 					bool(contacts[side].get("doigts_etendus", false)), contacts[side].get("normale", Vector3.UP), contacts[side].get("direction_doigts", Vector3.INF))
 			elif bool(contacts[side].get("paume", false)):
-				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)))
+				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)), _hand_shift(side))
 			else:
 				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight, bool(contacts[side].get("coude_serre", false)))
 	var finger_targets: Dictionary={}
@@ -225,3 +229,4 @@ func _target(binding: Dictionary) -> Vector3:
 
 func _exit_tree() -> void:
 	if _cloth!=null:_cloth.release()
+	if _cloth_ngono!=null:_cloth_ngono.release()

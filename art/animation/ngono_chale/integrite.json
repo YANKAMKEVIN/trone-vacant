@@ -1,0 +1,31 @@
+{
+  "source_sha256": "69d0a44c85ffc12d3380016d5f1f25bfa8f829e18eec8ec19c863303841016b4",
+  "target_sha256": "c6fb031545266e67ae12e00133e83cc0d7f8d8f8067e86509bd5e6240d457cd7",
+  "nodes_materials_colors_indices_unchanged": true,
+  "meshes": [
+    {
+      "state": "shared",
+      "vertices": 300,
+      "triangles": 444,
+      "degenerate_under_1e_10": 0,
+      "area_minimum": 6.983192724874243e-05,
+      "area_total": 0.28160610795021057
+    },
+    {
+      "state": "standing",
+      "vertices": 300,
+      "triangles": 444,
+      "degenerate_under_1e_10": 0,
+      "area_minimum": 3.233016343529016e-07,
+      "area_total": 0.18275876343250275
+    },
+    {
+      "state": "fallen",
+      "vertices": 300,
+      "triangles": 444,
+      "degenerate_under_1e_10": 0,
+      "area_minimum": 3.1917146259274887e-08,
+      "area_total": 0.18006595969200134
+    }
+  ]
+}

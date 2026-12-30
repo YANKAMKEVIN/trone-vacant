@@ -1,0 +1,56 @@
+{
+  "source_sha256": "c4644a57ec8ee1f6d08807362efe2128a9fa7c9d3b7cb9ba14525a3366b342e7",
+  "paumes": {
+    "Right": {
+      "centre_m": [
+        -0.032911,
+        0.009663,
+        0.018149
+      ],
+      "normale": [
+        0.09919,
+        0.079352,
+        -0.9919
+      ],
+      "doigts": [
+        -0.012953,
+        0.996834,
+        0.078451
+      ],
+      "pouce_releve_deg": 0
+    }
+  },
+  "mesures": {
+    "Right": {
+      "paume": {
+        "centre_m": [
+          -0.032911,
+          0.009663,
+          0.018149
+        ],
+        "normale": [
+          0.09919,
+          0.079352,
+          -0.9919
+        ],
+        "doigts": [
+          -0.012953,
+          0.996834,
+          0.078451
+        ],
+        "pouce_releve_deg": 0
+      },
+      "hauteur_appui_m": 0.006272,
+      "ecarts_patches_m": [
+        0.0,
+        0.0008771126694926377,
+        0.0024774345821520494,
+        0.002943582743401736,
+        9.348501479808369e-05
+      ],
+      "score": 0.002976382743401736,
+      "sommets_ajustement": 235,
+      "validation": "test de toute la peau, pouce inclus ; captures et relevé obligatoires"
+    }
+  }
+}

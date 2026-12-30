@@ -5,9 +5,9 @@ var owner_id: int
 var curves: Dictionary
 var names: Array[String]=[]
 
-func _init(frame: Node3D,owner: Node) -> void:
+func _init(frame: Node3D,owner: Node,curve_path: String="res://data/personnages/tissu_soin_sika.json") -> void:
  owner_id=owner.get_instance_id()
- curves=DataFile.load_dict("res://data/personnages/tissu_soin_sika.json",false)
+ curves=DataFile.load_dict(curve_path,false)
  for mesh: MeshInstance3D in frame.find_children("*","MeshInstance3D",true,false):
   if mesh.mesh==null:continue
   var found:=false

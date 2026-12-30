@@ -26,7 +26,8 @@
     "audio/mixage.json",
     "audio/niveaux.json",
     "personnages/armes_combat.json",
-    "personnages/tissu_soin_sika.json"
+    "personnages/tissu_soin_sika.json",
+    "personnages/tissu_chale_ngono.json"
   ],
   "cles_exclues": [
     "paumes_ouvertes",

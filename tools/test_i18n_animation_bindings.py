@@ -25,6 +25,7 @@ class AnimationBindingTranslations(unittest.TestCase):
 
     def test_cloth_shape_identifiers_are_excluded_only_in_the_technical_file(self):
         self.assertTrue(self.rules.file_excluded("personnages/tissu_soin_sika.json"))
+        self.assertTrue(self.rules.file_excluded("personnages/tissu_chale_ngono.json"))
         self.assertFalse(self.rules.file_excluded("recit/scenes/ch10_03_tamo.json"))
         texts = []
         i18n.walk({"texte": "RobeTamo_"}, "", self.rules, texts, [])

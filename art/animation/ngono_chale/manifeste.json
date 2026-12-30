@@ -1,0 +1,28 @@
+{
+  "source_sha256": "69d0a44c85ffc12d3380016d5f1f25bfa8f829e18eec8ec19c863303841016b4",
+  "standing_sha256": "9203cccc69bb9baa2c8fa7196a1c02884ef406d1c1d091a9ccf2058953cf6b2f",
+  "fallen_sha256": "fa63c474aa423184a1950c8a88556a8fa9855f8c76103bbdc71a974fd1775c50",
+  "method": "surface du thorax mesurée dans Godot ; état debout et état couché, sans simulation",
+  "offset_local_m": 0.007,
+  "meshes": [
+    {
+      "state": 0,
+      "repaired_projected_faces": 2,
+      "cloth_vertices": 240,
+      "brooch_vertices": 60,
+      "mean_original_gap_local_m": 0.05106873176409863,
+      "max_original_gap_local_m": 0.12190542370080948
+    },
+    {
+      "state": 1,
+      "repaired_projected_faces": 2,
+      "cloth_vertices": 240,
+      "brooch_vertices": 60,
+      "mean_original_gap_local_m": 0.049966880851813285,
+      "max_original_gap_local_m": 0.11520063132047653
+    }
+  ],
+  "vertices": 300,
+  "triangles": 444,
+  "target_sha256": "c6fb031545266e67ae12e00133e83cc0d7f8d8f8067e86509bd5e6240d457cd7"
+}
