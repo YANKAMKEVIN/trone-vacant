@@ -1,0 +1,21 @@
+{
+  "audio": false,
+  "construite": true,
+  "controle_rendu": true,
+  "images": 943,
+  "province": true,
+  "reperes": [
+    {
+      "image": 499,
+      "texte": "(Elle s'éveille au fond d'une pirogue. Le collier, d'instinct, glisse sous son pagne.)"
+    },
+    {
+      "image": 620,
+      "texte": "Tu dors, je pagaie. Tu rêves, je pagaie. Un jour, c'est toi qui pagaieras."
+    },
+    {
+      "image": 741,
+      "texte": "(La pirogue tangue. Quelque chose de long passe sous la coque.) … Et ce jour-là, il n'y aura pas d'anguilles."
+    }
+  ]
+}

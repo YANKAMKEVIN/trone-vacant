@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 439.72712220903486,
+  "source": "142d3f8a0c5e0003d87e23de22365a338482fd8f",
+  "fichiers_figes": 14040,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C5 sur fdc42833 (film refus\u00e9, \u00e9tat reconstruit)",
+  "sauvegarde_sha256": "cd2446cbf1019819875a504c2a05c8af44fcdc3abdd394c695f1069a9d62ed26",
+  "audio": "Dummy",
+  "controle_natif_minimise": true
+}

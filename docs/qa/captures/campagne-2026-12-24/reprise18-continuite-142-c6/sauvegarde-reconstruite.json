@@ -1,0 +1,18 @@
+{
+  "faits": {
+    "appel": true,
+    "brume": true,
+    "chapitre6_fini": true,
+    "cle": true,
+    "coumba": true,
+    "enveloppe": true,
+    "heros": "sika",
+    "justice_conservee": true,
+    "kame_conserve": true,
+    "lieu": "lacs_region",
+    "owona": "repeche",
+    "province": true,
+    "voile": true
+  },
+  "ok": true
+}

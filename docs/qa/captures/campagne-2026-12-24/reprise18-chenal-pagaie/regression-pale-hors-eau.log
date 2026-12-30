@@ -1,0 +1,66 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_47364] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_chenal_paddle.gd
+[0m* test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+[31m    [Failed]:  [0m[1] expected to be >= than [3]:  la pale atteint réellement l'eau pendant les coups, pas seulement les mains
+      at line 72
+* test_skip_reduced_motion_and_handoff_keep_one_paddle
+[1m1/2 passed.
+[0m[4m
+
+res://tests/integration/test_performance_prop_handoff.gd
+[0m* test_transferred_mat_survives_the_previous_take_and_leaves_with_its_current_owner
+KOSSA_MAT_BOUNDS [P: (-0.625, 0.0, -1.17), S: (1.25, 0.24, 2.34)]
+* test_untransferred_mat_leaves_with_its_original_take
+* test_distinct_patient_mats_keep_their_own_owner
+* test_a_restore_that_leaves_then_returns_to_one_hand_keeps_the_same_object
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_scene_performance.gd
+[0m* test_reloading_the_judgment_restores_massambas_wounded_body_without_replaying_victory
+* test_skip_and_full_playback_leave_the_same_reunion_tableau
+* test_reduced_motion_settles_without_a_camera_or_a_wait
+* test_defeated_massamba_keeps_his_posture_during_the_choice
+* test_assiatous_crouch_lowers_the_body_without_lifting_the_supporting_foot
+* test_the_rooftop_has_a_savannah_below_it_instead_of_an_empty_horizon
+* test_composed_shots_keep_the_performed_faces_inside_the_image
+* test_the_wounded_hands_stay_in_front_of_the_body_instead_of_behind_his_back
+* test_the_ceremony_keeps_its_cast_without_workers_crossing_the_portraits
+* test_resuming_after_the_victory_does_not_replay_the_guards_arrival
+* test_reunion_contacts_reach_the_child_without_stretching_the_arms
+* test_the_walk_clock_follows_the_movement_instead_of_sliding_at_constant_pace
+* test_the_wounded_portrait_tracks_the_actual_face_and_keeps_both_hands_in_frame
+* test_the_first_after_battle_frame_does_not_restore_a_healthy_body
+[1m14/14 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_chenal_paddle.gd
+[0m- test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+[31m    [Failed]:  [0m[1] expected to be >= than [3]:  la pale atteint réellement l'eau pendant les coups, pas seulement les mains
+          at line 72
+
+Totals
+------
+Scripts               3
+Tests                20
+Passing Tests        19
+Failing Tests         1
+Asserts           153/154
+Time              9.158s
+
+
+[31m---- 1 failing tests ----
+[0m
