@@ -26,6 +26,7 @@ static func prepare(place: Place, spec: Dictionary) -> void:
 				frame.yaw = _bearing(Vector2(point.x-float(frame.position[0]),point.z-float(frame.position[1])),float(frame.yaw))
 	preload("res://game/story/performance_walk_timing.gd").prepare(spec, frames)
 	if spec.has("contourne_zone"):
+		preload("res://game/story/performance_zone_cast.gd").prepare(place,spec)
 		preload("res://game/story/performance_zone_path.gd").prepare(spec,frames)
 		preload("res://game/story/performance_approach_timing.gd").prepare(spec,frames)
 		return

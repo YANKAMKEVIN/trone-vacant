@@ -98,6 +98,7 @@ func run() -> void:
 			BattleEquipment.equip(body.body, weapon, who)
 	if spec.get("heros", {}).has(place.player.hero):
 		preload("res://game/story/performance_hero_path.gd").prepare(place, spec)
+		if bool(spec.get("_contour_indisponible",false)): instant=true # La didascalie reste lisible, le héros reste au départ.
 		var model := place.player.model
 		var pose := PerformancePose.attach_skeleton(model.skeleton, model)
 		if pose != null:
