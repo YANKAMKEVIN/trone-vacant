@@ -49,3 +49,7 @@ La qualité artistique reste à revoir chapitre par chapitre. Ce contrôle ne ju
 ## Continuité du premier lot
 
 `1548593a` : prologue → C1 → C2 sans réinitialisation, 206 repères, trois phases vertes et 13 578 fichiers figés sans dérive après exécution. Capture native minimisée / muette, 8 images/s pour une simulation à 24 Hz ; ce contrôle ne démontre pas la fluidité réelle. Premières images C1 : blancs de Sékou trop forts, gestes d’accueil seulement décrits, forêt géométrique. Revue intégrale encore en cours ; preuves `reprise18-continuite-1548/`. Le second contrôle des 24 parcours a révélé une omission d’objectifs secondaires du conducteur C10 : diagnostic en cours, exigences conservées.
+
+## Conducteur C10
+
+Point du secret trop près du bord de son rayon après le retrait animé de la Pierre. Marge de trajet corrigée dans le manifeste et son générateur ; exigences conservées. Régression unitaire reproduite, **20 tests / 79 assertions** verts, puis C10 complet **87,89 s** vert avec secret et trois feux. Preuves `reprise18-conducteur-secret/` ; confirmation figée à exécuter.

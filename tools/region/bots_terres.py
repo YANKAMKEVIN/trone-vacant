@@ -67,7 +67,7 @@ if __name__ == "__main__":
             leg(CARE + [[107, 55], stop(103.2, 60.2), [102, 56], [95, 56]] + walk("colline")[1:-1] + [stop(80.6, 58)] + walk("colline", True) + [[107, 57], stop(111.6, 62.4), [108, 56], [111, 49], stop(118.2, 45.2)], ["soigner", "bilong", "colline", "veuve", "depart_vallee"], [1]),
             leg(SHEEP + [[97, -30], stop(91.2, -28.2), [93.6, -33], [93, -38.5], [88, -48]], ["berger"]),
             leg(via([[87, -53]] + RAMP, 84, -61) + [[57, -96], [51.6, -97], [57, -98], [61, -104], stop(63.4, -107.8), [61, -104], [56, -97.6]] + NORTH + [[9.6, -76.6], stop(10, -75.4), [5, -76]] + STONE
-                + [stop(3.2, -80.2), [0, -77], [-7, -81], stop(-11.4, -84.6), [-7, -80]] + DOWN, ["cavalier", "cairn", "pierre", "secret", "feu_1"]),
+                + [stop(3.6, -80.7), [0, -77], [-7, -81], stop(-11.4, -84.6), [-7, -80]] + DOWN, ["cavalier", "cairn", "pierre", "secret", "feu_1"]),
             leg([stop(0, 12, 1), [-1, 6], stop(-4, 2.6, 2), stop(-3.8, 2.4, 2), [0, -2], [2, -9], stop(5.6, -13.4), [2, -9], [-2, -4], [-7, -2], stop(-10.6, -2.4)], ["mvondo", "vision", "frere", "tour"], [0, 0]),
             OLD["chapitre10"]["etapes"][7], leg([[-8, 2], [-6, 7], stop(-6.8, 10)], ["ayissi"]), leg([stop(0, -75, 1)]),
             leg([stop(0, 13, 1), [-2, 4]] + GATE, ["depart"], [0]),
