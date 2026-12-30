@@ -32,11 +32,11 @@ func _director() -> StoryDirector:
  if place.story.runner != null: place.story._end(false)
  return place.story
 
-func _start(d: StoryDirector) -> void:
- ScenePerformance.play(d,"gorge_dernier_chien",true)
+func _start(d: StoryDirector, key:String="gorge_soin_contact") -> void:
+ ScenePerformance.play(d,"gorge_cueillette" if key=="gorge_dernier_chien" else "gorge_dernier_chien",true)
  var scene := d.catalog.scene(SCENE)
  for i in scene.steps.size():
-  if scene.steps[i].get("id","") == "gorge_soin_contact":
+  if scene.steps[i].get("id","") == key:
    d.host.state.flags[StoryRunner.RESUME_FLAG] = StoryCheckpoint.capture(scene,i,true)
    break
  d.play(SCENE)
@@ -46,10 +46,10 @@ func _take(d: StoryDirector, key: String) -> ScenePerformance:
   if node is ScenePerformance and node.id == key: return node
  return null
 
-func _description(d: StoryDirector) -> String:
+func _description(d: StoryDirector, key:String="gorge_soin_contact") -> String:
  var steps := d.catalog.scene(SCENE).steps
  for i in steps.size():
-  if steps[i].get("id","") == "gorge_soin_contact": return str(steps[i+1].texte)
+  if steps[i].get("id","") == key: return str(steps[i+1].texte)
  return ""
 
 func test_the_shown_first_heal_goes_to_the_hands_reaction_and_keeps_history() -> void:
@@ -93,4 +93,57 @@ func test_non_3d_keeps_the_description() -> void:
  assert_null(_take(d,"gorge_soin_contact"))
  assert_eq(d.runner.current_kind(),"dit")
  assert_eq(d.runner.current().texte,_description(d))
+ d._end(false)
+
+
+func test_the_shown_fall_goes_directly_to_tanos_urgent_call_and_keeps_history() -> void:
+ var d:=await _director();_start(d,"gorge_dernier_chien")
+ var take:=_take(d,"gorge_dernier_chien")
+ assert_not_null(take)
+ if take==null:return
+ take.time=float(take.spec.duree)-.001;take._process(.002)
+ assert_eq(d.runner.current_kind(),"dit")
+ assert_eq(str(d.runner.current().get("dit","")),"tano")
+ assert_eq(str(d.runner.current().get("texte","")),"Ndèye ! Ndèye, réponds !")
+ assert_true(d.log.entries.any(func(entry:Dictionary)->bool:return str(entry.get("texte",""))==_description(d,"gorge_dernier_chien")))
+ d._end(false)
+
+func test_skipped_fall_keeps_its_unseen_description() -> void:
+ var d:=await _director();_start(d,"gorge_dernier_chien")
+ _take(d,"gorge_dernier_chien").settle()
+ assert_eq(d.runner.current_kind(),"dit")
+ assert_eq(d.runner.current().texte,_description(d,"gorge_dernier_chien"))
+ d._end(false)
+
+func test_reduced_motion_fall_keeps_its_description() -> void:
+ Settings.values.switches["mouvements_reduits"]=true
+ var d:=await _director();_start(d,"gorge_dernier_chien")
+ assert_eq(d.runner.current_kind(),"dit")
+ assert_eq(d.runner.current().texte,_description(d,"gorge_dernier_chien"))
+ d._end(false)
+
+func test_non_3d_fall_keeps_its_description() -> void:
+ var d:=await _director();d.place.shots_enabled=false
+ d.line_presented.disconnect(d.staging._on_line)
+ var host:=StoryHost.new();host.state=d.host.state;d.host=host
+ _start(d,"gorge_dernier_chien")
+ assert_null(_take(d,"gorge_dernier_chien"))
+ assert_eq(d.runner.current_kind(),"dit")
+ assert_eq(d.runner.current().texte,_description(d,"gorge_dernier_chien"))
+ d._end(false)
+
+
+func test_old_resume_on_the_fall_description_keeps_its_caption_without_replaying() -> void:
+ var d:=await _director();var scene:=d.catalog.scene(SCENE)
+ var text:=_description(d,"gorge_dernier_chien")
+ for index in scene.steps.size():
+  if str(scene.steps[index].get("texte",""))==text:
+   d.host.state.flags[StoryRunner.RESUME_FLAG]=StoryCheckpoint.capture(scene,index,true);break
+ d.host.state.flags[ScenePerformance.TABLEAU_FLAG]={"scene":SCENE,"prise":"gorge_dernier_chien"}
+ d.play(SCENE)
+ assert_eq(d.runner.current_kind(),"dit")
+ assert_eq(str(d.runner.current().get("texte","")),text)
+ var take:=_take(d,"gorge_dernier_chien")
+ assert_not_null(take)
+ if take!=null:assert_false(take.playing,"la reprise restaure le tableau sans rejouer la morsure")
  d._end(false)

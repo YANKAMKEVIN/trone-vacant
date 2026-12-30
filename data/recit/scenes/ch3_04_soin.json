@@ -42,7 +42,8 @@
     },
     {
       "evenement": "jeu_scene",
-      "id": "gorge_dernier_chien"
+      "id": "gorge_dernier_chien",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",
