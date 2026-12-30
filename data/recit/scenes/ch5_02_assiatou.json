@@ -10,46 +10,69 @@
       "dit": "assiatou",
       "texte": "Le convoi est passé. Qu’est-ce que tu viens prendre ?",
       "humeur": "doute",
-      "geste": ""
+      "geste": "",
+      "interlocuteur": "kame",
+      "plan": "large"
     },
     {
       "dit": "kame",
       "texte": "Rien. L’ancien m’a envoyé vers vous. Ils ont pris jusqu’à la semence.",
-      "humeur": "tristesse"
+      "humeur": "solennel",
+      "interlocuteur": "assiatou",
+      "geste": "",
+      "plan": "epaule"
     },
     {
       "dit": "assiatou",
       "texte": "Et les cristaux du puits. Demain, il faudra choisir qui aura la force de remonter l’eau.",
       "humeur": "tristesse",
-      "geste": ""
+      "geste": "",
+      "interlocuteur": "kame",
+      "plan": "rapproche",
+      "cadrage": 0.1
     },
     {
       "dit": "kame",
       "texte": "Qui peut faire rendre ce qu’ils ont pris ?",
-      "humeur": "question"
+      "humeur": "question",
+      "interlocuteur": "assiatou",
+      "geste": "",
+      "plan": "epaule"
     },
     {
       "dit": "assiatou",
       "texte": "Massamba tient le Grenier. Koffi, l’envoyé d’Essomba, nous explique pourquoi nous devons le remercier. Il est sous l’arbre.",
       "humeur": "colere",
-      "geste": "talk"
+      "geste": "",
+      "interlocuteur": "kame",
+      "plan": "rapproche",
+      "cadrage": 0.1
     },
     {
       "dit": "kame",
       "texte": "Je peux lui parler.",
-      "humeur": "solennel"
+      "humeur": "solennel",
+      "interlocuteur": "assiatou",
+      "geste": "",
+      "plan": "epaule"
     },
     {
       "dit": "assiatou",
       "texte": "Parle-lui. Puis reviens écouter ceux qui restent quand les envoyés repartent.",
       "humeur": "solennel",
-      "geste": ""
+      "geste": "",
+      "interlocuteur": "kame",
+      "plan": "rapproche",
+      "cadrage": 0.1
     },
     {
       "dit": "assiatou",
       "texte": "On ne jure pas à un inconnu. Surtout quand il arrive les mains vides et la bouche pleine de promesses.",
       "humeur": "doute",
-      "geste": ""
+      "geste": "",
+      "interlocuteur": "kame",
+      "plan": "rapproche",
+      "cadrage": 0.1
     },
     {
       "cinematique": false
