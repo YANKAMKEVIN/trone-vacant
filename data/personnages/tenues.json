@@ -60,7 +60,7 @@
 
     "messager": {"corps": "modou", "etoffes": {"1": "5a4a80", "2": "e4d8c0", "3": "6e5c94", "4": "c9a25c"}},
     "pelerin": {"corps": "yao", "etoffes": {"0": "6a5038", "2": "a88a60", "3": "4a3828"}},
-    "mere_kossa": {"corps": "mariam", "etoffes": {"1": "2f7a6a"}},
+    "mere_kossa": {"corps": "awa", "etoffes": {"0": "5a7a4a", "1": "e4e0c0", "2": "8aa060", "4": "3a5230"}},
     "novice": {"corps": "awa", "etoffes": {"0": "efe6d0", "1": "e0d4b8", "2": "3a5f9a"}},
     "cheffe_kossa": {"corps": "fatou", "etoffes": {"1": "9a5e2a", "3": "3c6a3a", "4": "2f5a34", "5": "26482a"}},
     "pileuse": {"corps": "fatou", "etoffes": {"3": "2f6f5a", "5": "1d4a3c", "4": "e6b04a"}},

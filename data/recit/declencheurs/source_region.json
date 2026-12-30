@@ -83,7 +83,7 @@
     {"id": "enfant_soir", "personnage": "villageois", "position": [92.6, 52], "orientation_deg": 40, "si": "ch4.etape=rempart", "corps": "enfant_place"},
     {"id": "porteur", "personnage": "porteur_eau", "corps": "batelier", "position": [-33.6, -42], "orientation_deg": -30, "si": "!ch4.etape"},
     {"id": "cheffe", "personnage": "cheffe_kossa", "corps": "cheffe_kossa", "position": [87.2, 56.4], "orientation_deg": 40, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
-    {"id": "mere_malade", "personnage": "mere_kossa", "corps": "mere_kossa", "position": [82.8, 71.2], "orientation_deg": 80, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
+    {"id": "mere_malade", "personnage": "mere_kossa", "corps": "mere_kossa", "position": [82.8, 71.2], "orientation_deg": -100, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "adjo", "personnage": "adjo", "corps": "vieille_remedes", "position": [111.6, 80.2], "orientation_deg": -120, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "malade", "personnage": "villageois", "corps": "jeune_ekok", "position": [113.8, 65.4], "orientation_deg": -90, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "pecheur_kossa", "personnage": "pecheur_kossa", "corps": "pecheur", "position": [89.8, 87], "orientation_deg": 130, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"},

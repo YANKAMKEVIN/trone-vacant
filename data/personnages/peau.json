@@ -160,7 +160,7 @@
     "mere_aya": {"masque": "res://assets/personnages/mere_aya/mere_aya_peau.png", "mesuree": "674636", "correction": 0.6, "cible": "cacao", "masque_visage": "res://assets/personnages/mere_aya/mere_aya_visage_peau.png"},
     "messager": {"masque": "res://assets/personnages/modou/modou_peau.png", "mesuree": "894d2f", "correction": 0.6, "cible": "acajou"},
     "pelerin": {"masque": "res://assets/personnages/yao/yao_peau.png", "mesuree": "834b2e", "correction": 0.6, "cible": "ebene"},
-    "mere_kossa": {"masque": "res://assets/personnages/mariam/mariam_peau.png", "mesuree": "bb6945", "correction": 0.6, "cible": "acajou"},
+    "mere_kossa": {"masque": "res://assets/personnages/awa/awa_peau.png", "mesuree": "a55e3a", "correction": 0.6, "cible": "acajou"},
     "novice": {"masque": "res://assets/personnages/awa/awa_peau.png", "mesuree": "a55e3a", "correction": 0.6, "cible": "cacao"},
     "cheffe_kossa": {"masque": "res://assets/personnages/fatou/fatou_peau.png", "mesuree": "905532", "correction": 0.6, "cible": "cacao"},
     "jeune_kelenga": {"masque": "res://assets/personnages/modou/modou_peau.png", "mesuree": "894d2f", "correction": 0.6, "cible": "cacao"},

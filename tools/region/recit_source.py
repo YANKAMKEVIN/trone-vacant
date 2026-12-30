@@ -37,7 +37,7 @@ ACTORS = {
 SICK, OPEN = "ch4.etape=fievre_kossa | ch4.etape=digue", "recit.ch4_03_kossa & !recit.ch4_05_rempart"
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
 CROWD = {
-    "porteur": ("porteur_eau", "batelier", [-33.6, -42], -30, "!ch4.etape"), "cheffe": ("cheffe_kossa", "cheffe_kossa", [87.2, 56.4], 40, "ch4.etape=kossa | " + SICK), "mere_malade": ("mere_kossa", "mere_kossa", [82.8, 71.2], 80, "ch4.etape=kossa | " + SICK),
+    "porteur": ("porteur_eau", "batelier", [-33.6, -42], -30, "!ch4.etape"), "cheffe": ("cheffe_kossa", "cheffe_kossa", [87.2, 56.4], 40, "ch4.etape=kossa | " + SICK), "mere_malade": ("mere_kossa", "mere_kossa", [82.8, 71.2], -100, "ch4.etape=kossa | " + SICK),
     "adjo": ("adjo", "vieille_remedes", [111.6, 80.2], -120, "ch4.etape=kossa | " + SICK), "malade": ("villageois", "jeune_ekok", [113.8, 65.4], -90, "ch4.etape=kossa | " + SICK), "pecheur_kossa": ("pecheur_kossa", "pecheur", [89.8, 87], 130, OPEN),
     "semeuse": ("femme_riz", "pecheuse", [104.4, 87], 170, OPEN), "guerisseuse_kossa": ("guerisseuse_kossa", "guerisseuse", [90.4, 46.6], 40, OPEN),
 }
