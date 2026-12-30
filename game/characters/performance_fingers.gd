@@ -1,7 +1,7 @@
 extends RefCounted
 ## Une prise souple : flexion des phalanges vers la paume, après le contact du poignet.
 ## Les angles sont des degrés propres au geste ; les os absents ne sont pas inventés.
-static func apply(skel: Skeleton3D, angles: Dictionary, targets: Dictionary = {}, weight: float = 1.) -> Dictionary:
+static func apply(skel: Skeleton3D, angles: Dictionary, targets: Dictionary = {}, weight: float = 1., contact_factors: Dictionary = {}) -> Dictionary:
  var points := {}
  for side: String in ["Left", "Right"]:
   var thumb: Array=angles.get("_pouce_"+side,[])
@@ -30,7 +30,7 @@ static func apply(skel: Skeleton3D, angles: Dictionary, targets: Dictionary = {}
    for finger: String in pads:
     if not targets.has(side+"_"+finger):continue
     var solver:=preload("res://game/characters/performance_finger_contact.gd")
-    solver.solve(skel,side,finger,pads[finger],targets[side+"_"+finger],weight)
+    solver.solve(skel,side,finger,pads[finger],targets[side+"_"+finger],weight*float(contact_factors.get(side,1.)))
     points[side+"_"+finger]=solver._point(skel,pads[finger])
 
   var tip := DialoguePose.bone_of(skel,side+"HandIndex4")

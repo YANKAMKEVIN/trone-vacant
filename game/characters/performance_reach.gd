@@ -5,7 +5,7 @@ extends RefCounted
 
 
 ## [param tucked] : coude collé au corps (main posée sur son propre flanc) au lieu d'être sorti.
-static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, weight: float, tucked: bool = false) -> float:
+static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, weight: float, tucked: bool = false, elbow_pole: Vector3 = Vector3.INF) -> float:
 	var ids: Array[int] = []
 	for part: String in ["Arm", "ForeArm", "Hand"]:
 		ids.append(DialoguePose.bone_of(skel, side + part))
@@ -22,6 +22,7 @@ static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, 
 	var distance := clampf(a.distance_to(target), absf(upper - lower) + 0.001, upper + lower - 0.001)
 	var out := -1.0 if side == "Left" else 1.0
 	var pole := frame.global_basis.orthonormalized() * (Vector3(out * 0.2, -1.0, 0.35) if tucked else Vector3(out, -0.3, -0.15))
+	if elbow_pole.is_finite() and elbow_pole.length_squared()>.001: pole=frame.global_basis.orthonormalized()*elbow_pole
 	var bend := (pole - forward * pole.dot(forward)).normalized()
 	if bend.length_squared() < 0.01:
 		bend = forward.cross(Vector3.UP).normalized()
@@ -42,7 +43,7 @@ static func arm(skel: Skeleton3D, frame: Node3D, side: String, target: Vector3, 
 
 ## Deux paumes se rejoignent sans étirer les bras ; doigts parallèles pour une prise côte à côte.
 static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Skeleton3D,
-		hand: String, weight: float, parallel_fingers: bool = false, tucked: bool = false, surface_shift: Vector3 = Vector3.ZERO) -> float:
+		hand: String, weight: float, parallel_fingers: bool = false, tucked: bool = false, surface_shift: Vector3 = Vector3.ZERO, elbow_pole: Vector3 = Vector3.INF) -> float:
 	if weight <= 0.0 or not is_instance_valid(partner): return INF
 	var own := palm(skel, side + "Hand", false)
 	var other := palm(partner, hand)
@@ -56,7 +57,7 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 	var basis := turn * world * skel.get_bone_global_pose(bone).basis
 	var goal: Vector3 = (other.center as Vector3) + surface_shift
 	var wanted: Vector3 = goal - turn * (own.center - own.wrist)
-	arm(skel, frame, side, wanted, weight, tucked)
+	arm(skel, frame, side, wanted, weight, tucked, elbow_pole)
 	var pose := skel.get_bone_global_pose(bone)
 	var current := (world * pose.basis).orthonormalized().get_rotation_quaternion()
 	pose.basis = world.inverse() * Basis(current.slerp(basis.orthonormalized().get_rotation_quaternion(), weight))
@@ -68,14 +69,15 @@ static func hold_hand(skel: Skeleton3D, frame: Node3D, side: String, partner: Sk
 ## Poser la paume sur une dalle, sans tirer le bras ni faire traverser la pierre aux doigts.
 static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
 		target: Vector3, weight: float, straight_fingers: bool = false, surface_normal: Vector3 = Vector3.UP,
-		finger_direction: Vector3 = Vector3.INF) -> float:
+		finger_direction: Vector3 = Vector3.INF, elbow_pole: Vector3 = Vector3.INF, straight_blend: float = 1.) -> float:
 	if weight <= 0.0: return INF
+	var digit_weight:=weight*clampf(straight_blend,0.,1.)
 	if straight_fingers:
 		for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
 			for joint in range(1, 4):
 				var digit := DialoguePose.bone_of(skel, side + "Hand" + finger + str(joint))
 				if digit >= 0:
-					skel.set_bone_pose_rotation(digit, skel.get_bone_pose_rotation(digit).slerp(skel.get_bone_rest(digit).basis.get_rotation_quaternion(), weight))
+					skel.set_bone_pose_rotation(digit, skel.get_bone_pose_rotation(digit).slerp(skel.get_bone_rest(digit).basis.get_rotation_quaternion(), digit_weight))
 	var own := palm(skel, side + "Hand", false)
 	if own.is_empty(): return INF
 	var normal := surface_normal.normalized()
@@ -92,12 +94,12 @@ static func touch_surface(skel: Skeleton3D, frame: Node3D, side: String,
 	var bone := DialoguePose.bone_of(skel, side + "Hand")
 	var world := skel.global_basis
 	var basis := turn * world * skel.get_bone_global_pose(bone).basis
-	arm(skel, frame, side, wanted, weight)
+	arm(skel, frame, side, wanted, weight, false, elbow_pole)
 	var pose := skel.get_bone_global_pose(bone)
 	var current := (world * pose.basis).orthonormalized().get_rotation_quaternion()
 	pose.basis = world.inverse() * Basis(current.slerp(basis.orthonormalized().get_rotation_quaternion(), weight))
 	skel.set_bone_global_pose(bone, pose)
-	if straight_fingers: preload("res://game/characters/performance_palm.gd").lift_thumb(skel, side, weight)
+	if straight_fingers: preload("res://game/characters/performance_palm.gd").lift_thumb(skel, side, digit_weight)
 	var actual := palm(skel, side + "Hand", false)
 	return (actual.center as Vector3).distance_to(target)
 

@@ -6,6 +6,7 @@ static func make(place: Place, data: Dictionary) -> Dictionary:
 		"coude_serre":bool(data.get("coude_serre",false)),
 		"doigts_etendus":bool(data.get("doigts_etendus",false)),
 		"direction_doigts":_vector(data.get("direction_doigts",[])),
+		"pole_coude":_vector(data.get("pole_coude",[])),
 		"normale":_vector(data.get("normale",[0,1,0])), "paume_sol":bool(data.get("paume_sol",false))}
 	result["doigts"]={}
 	for finger: String in data.get("doigts",{}):result.doigts[finger]=make(place,data.doigts[finger])

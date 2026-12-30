@@ -150,21 +150,28 @@ func _process_modification_with_delta(delta: float) -> void:
 			if bone >= 0:
 				last_lying[name_] = (skel.global_transform * skel.get_bone_global_pose(bone)).origin.y - frame.global_position.y
 	for side: String in open_palms: PerformanceReach.offer(skel, frame, side)
+	var contact_factors:Dictionary={}
 	for side: String in contacts:
+		var factor:float=clampf(float(angles.get("_contact_"+side,[1.,0,0])[0]),0.,1.)
+		contact_factors[side]=factor
+		var strength:=contact_weight*factor
+		if strength<=0.:
+			last_contact_error.erase(side)
+			continue
 		var target := _target(contacts[side])+_hand_shift(side)
 		if target != Vector3.INF:
 			if bool(contacts[side].get("paume_sol", false)) or bool(contacts[side].get("paume_surface", false)):
-				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, contact_weight,
-					bool(contacts[side].get("doigts_etendus", false)), contacts[side].get("normale", Vector3.UP), contacts[side].get("direction_doigts", Vector3.INF))
+				last_contact_error[side] = PerformanceReach.touch_surface(skel, frame, side, target, strength,
+					bool(contacts[side].get("doigts_etendus", false)), contacts[side].get("normale", Vector3.UP), _contact_vector(side,"direction_doigts"),_contact_vector(side,"pole_coude"),float(angles.get("_doigts_etendus_"+side,[1.,0,0])[0]))
 			elif bool(contacts[side].get("paume", false)):
-				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), contact_weight, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)), _hand_shift(side))
+				last_contact_error[side] = PerformanceReach.hold_hand(skel, frame, side, contacts[side].skeleton, str(contacts[side].os), strength, bool(contacts[side].get("doigts_paralleles",false)), bool(contacts[side].get("coude_serre",false)), _hand_shift(side),_contact_vector(side,"pole_coude"))
 			else:
-				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, contact_weight, bool(contacts[side].get("coude_serre", false)))
+				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, strength, bool(contacts[side].get("coude_serre", false)),_contact_vector(side,"pole_coude"))
 	var finger_targets: Dictionary={}
 	for side: String in contacts:
 		for finger: String in contacts[side].get("doigts",{}):
 			finger_targets[side+"_"+finger]=_target(contacts[side].doigts[finger])+_hand_shift(side)
-	last_fingers = preload("res://game/characters/performance_fingers.gd").apply(skel, angles, finger_targets, contact_weight)
+	last_fingers = preload("res://game/characters/performance_fingers.gd").apply(skel, angles, finger_targets, contact_weight,contact_factors)
 	var wanted := _target(focus)
 	if wanted != Vector3.INF:
 		focus_point = wanted if focus_point == Vector3.INF else focus_point.lerp(wanted, 1.0 - exp(-5.0 * delta))
@@ -230,3 +237,8 @@ func _target(binding: Dictionary) -> Vector3:
 func _exit_tree() -> void:
 	if _cloth!=null:_cloth.release()
 	if _cloth_ngono!=null:_cloth_ngono.release()
+
+
+func _contact_vector(side:String,key:String) -> Vector3:
+	var values:Array=angles.get("_"+key+"_"+side,[])
+	return Vector3(values[0],values[1],values[2]) if values.size()==3 else contacts[side].get(key,Vector3.INF)
