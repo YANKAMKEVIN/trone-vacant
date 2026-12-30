@@ -148,3 +148,7 @@ C4 2D natif minimisé terminé sur `ed1d15a8` : **95,501 s réelles**, progressi
 ## Kossa — cadrage du vrai départ (`a21f0423`)
 
 Le parcours continu avait révélé Sika coupée à l’entrée. Un simple éloignement a été rejeté à la revue : mère / enfant trop petits, visage sous le bouton d’historique. Le recentrage optionnel garde maintenant les trois visages au-dessus des contrôles, avec les points du patient couché ; les plans non déclarés restent inchangés. **51 tests / 1 733 assertions**, 144,879 s, 13 980 fichiers figés sans dérive ; deux natifs complets de 638 images, vus depuis le départ éloigné. [Comparaison et limites](../qa/captures/campagne-2026-12-24/reprise18-cadrage-kossa/REVUE.md). Nouveau C4 continu sur `a21f0423` lancé ; pas encore validé. Sœur / tisane ensuite, même branche et aucune fusion.
+
+### Parcours continu C4 après recentrage — a21f0423
+
+Terminé en 422,088 s réelles : 92 repères, 19 620 images, 13 980 fichiers figés sans dérive. Sauvegarde finale strictement identique à ed1d15a8, temps compris ; enveloppe et état reconstruits. Revue ciblée : Sika reste dans le cadre dès la première réplique de la mère. Sept textures GPU historiques signalées à la fermeture, non corrigées. [Preuves et limites](../qa/captures/campagne-2026-12-24/reprise18-continuite-a21/REVUE.md). Le prototype du soin de la sœur reste hors production tant que les contacts ne sont pas crédibles.
