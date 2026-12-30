@@ -27,3 +27,10 @@ func test_existing_or_invalid_tracks_remain_unchanged():
  var ordinary:=_spec();ordinary.erase("rythme_approche");var before:=ordinary.duplicate(true)
  Clock.prepare(ordinary,ordinary.heros.sika);assert_eq(ordinary,before)
  assert_almost_eq(Clock.at(ordinary,3.),3.,.0001)
+
+func test_the_patients_eyes_follow_the_same_clock_as_the_healing_light():
+ var spec:=_spec();spec.temoins={"patient":{"debut_yeux":2.,"duree_yeux":1.2},"ordinary":{"yeux_fermes":.8}}
+ Clock.prepare(spec,spec.heros.sika)
+ assert_almost_eq(float(spec.temoins.patient.debut_yeux),3.,.0001)
+ assert_almost_eq(float(spec.temoins.patient.duree_yeux),1.2,.0001)
+ assert_eq(spec.temoins.ordinary,{"yeux_fermes":.8})

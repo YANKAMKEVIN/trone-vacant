@@ -27,6 +27,11 @@ static func prepare(spec:Dictionary,frames:Array) -> void:
   for phase:Dictionary in phases:
    for key:String in ["temps","debut","fin","disparait"]:
     if phase.has(key):phase[key]=at(spec,float(phase[key]))
+ for witness:Dictionary in spec.get("temoins",{}).values():
+  if not witness.has("debut_yeux"):continue
+  var start:=float(witness.debut_yeux)
+  witness.debut_yeux=at(spec,start)
+  if witness.has("duree_yeux"):witness.duree_yeux=at(spec,start+float(witness.duree_yeux))-at(spec,start)
  spec.duree=at(spec,float(spec.duree))
 
 static func at(spec:Dictionary,time:float) -> float:
