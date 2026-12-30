@@ -1,0 +1,21 @@
+import sys,subprocess,tarfile,json,hashlib,time,shutil,os
+from pathlib import Path
+root=Path.cwd();copy=Path('/private/tmp/codex-kossa-mother-play');commit=subprocess.check_output(['git','rev-parse','c3a837ac'],text=True).strip()
+manifest=json.loads((copy/'build/source-c3a837ac.json').read_text())['sources']
+assert all(hashlib.sha256((copy/f).read_bytes()).hexdigest()==h for f,h in manifest.items())
+(copy/'build/source-c3-continuity.json').write_text(json.dumps({'commit':commit,'sources':manifest},indent=2))
+b=copy/'build/reprise18_continuite';s=(b/'recorder.gd').read_text().replace('codex-reprise18-954-films','codex-reprise18-c3a-films').replace('954c766e','c3a837ac').replace('codex-reprise18-a21-films','codex-reprise18-c3a-films').replace('a21f0423','c3a837ac').replace('current="chapitre3_region"','current="chapitre4_region"');(b/'recorder.gd').write_text(s)
+assert 'var folder:=\"/private/tmp/codex-reprise18-c3a-films\"' in (b/'recorder.gd').read_text()
+sys.path.insert(0,str(root/'tools/qa'));from campaign_audit import isolated_profile
+out=root/'build/qa-campagne/reprise18/continuite-c3a-ch4';out.mkdir(parents=True,exist_ok=False)
+slot='qa_session_reprise_c3_c3a';origin=root/'build/qa-campagne/reprise18/continuite-1cb-ch3-headless/chapitre3_region-save.json'
+with isolated_profile(copy):
+ cfg=copy/'override.cfg';original=cfg.read_text();qa_name='CodexCampaignQA_C3A_'+str(os.getpid());userdata=Path.home()/'Library/Application Support'/qa_name;assert not userdata.exists();userdata.mkdir();shutil.copy2(origin,userdata/(slot+'.json'));cfg.write_text(original.replace('CodexCampaignQA_'+str(os.getpid()),qa_name)+'\n[display]\nwindow/size/mode=1\n')
+ try:
+  start=time.monotonic()
+  with (out/'film.log').open('w') as log:
+   p=subprocess.run(['nice','-n','10','/opt/homebrew/bin/godot','--path',str(copy),'--audio-driver','Dummy','--resolution','1170x540','--disable-vsync','--disable-render-loop','--fixed-fps','24','-s','res://build/reprise18_continuite/run.gd','--','--bot=chapitre4_region','--reprendre='+slot,'--langue=fr','--cadence-film=24','--limite-film=6800','--sortie='+str(out)],stdout=log,stderr=subprocess.STDOUT,timeout=1000)
+  bad=[f for f,h in manifest.items() if hashlib.sha256((copy/f).read_bytes()).hexdigest()!=h];v={'code':p.returncode,'secondes_reelles':time.monotonic()-start,'source':commit,'fichiers_figes':len(manifest),'derive':bad,'origine_sauvegarde':'vraie fin QA C3 sur 1cb6938d','sauvegarde_sha256':hashlib.sha256(origin.read_bytes()).hexdigest(),'audio':'Dummy','controle_natif_minimise':True};(out/'execution.json').write_text(json.dumps(v,indent=2));print(v,flush=True)
+  from check_session import check
+  check(out);assert p.returncode==0 and not bad
+ finally:cfg.write_text(original)
