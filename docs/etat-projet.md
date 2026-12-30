@@ -1,5 +1,9 @@
 # État du projet
 
+### 30 décembre — Aya et la demi-clé
+
+La rencontre au Bassin est jouée : Sika rejoint Aya, le cordon et une seule moitié de clé suivent les vrais os, l’avertissement garde l’objet visible au-dessus du panneau, puis son premier mot reçoit un contrechamp. Retrait hors champ, pas de simulation de tissu annoncée. Textes, effets, âge de Sika et règles préservés. Anciens points de reprise / mouvements réduits / 2D couverts. 10 tests / 255 assertions verts, haut 4 / 193 (recoupement) ; deux formats natifs figés, relus ; C3/C4 3D et C3 2D complets verts. Fermeture GUT haut : 8 instances / 2 ressources, non attribuées. [Preuves et critique](qa/captures/campagne-2026-12-24/reprise18-aya-cle/REVUE.md). Le nouveau parcours natif continu reste à exécuter sur le commit livré avant de valider le raccord de voyage.
+
 ### 30 décembre — continuité de la Source et raccord des gestes
 
 La continuité C3 → C4 sur `93ea335f` est terminée : 13 670 fichiers figés sans dérive, deux parcours verts, 179 repères, 634,265 s réelles ; deux sauvegardes reconstruites, l’équipe de Sika conservée lors du retour à Kamé. Fermeture native : 7 textures, non corrigée. Revue ciblée, sans note 18 acquise : Kossa et le tombeau gardent des actions seulement décrites ; les appuis couchés de Ndèye restent à isoler et corriger. [Preuves](qa/captures/campagne-2026-12-24/reprise18-continuite-93ea/REVUE.md).

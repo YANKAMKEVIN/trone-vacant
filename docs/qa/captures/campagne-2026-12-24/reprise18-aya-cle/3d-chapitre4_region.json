@@ -1,0 +1,18 @@
+{
+  "source": "6e6c393cf69d0969a15c21302d20feb1df7420e2",
+  "dimension": "3d",
+  "parcours": "chapitre4_region",
+  "mode": "headless",
+  "audio": "Dummy",
+  "cadence_fixe": 60,
+  "code": 0,
+  "delai_depasse": false,
+  "progression_reussie": true,
+  "ok": true,
+  "captures": [],
+  "erreurs": [],
+  "secondes_reelles": 56.92,
+  "revue_visuelle": "non_applicable",
+  "essai_humain": false,
+  "son_ecoute": false
+}

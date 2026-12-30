@@ -1,0 +1,594 @@
+{
+  "acteurs_sha256": "4f06df5fc50eb8b3068a780ea64156469f90b885c38577a8618c4defef81f9bf",
+  "base": "6e6c393c + candidat rencontre Aya",
+  "code_sha256": {
+    "attache": "7fe12235ec8678f14ce4df097bbf5bfe9ae1a007d5a8fcb4327a6c41f2f5f023",
+    "heros": "8dabd890e76b202e5dbfd5290b1af4da1644bb2c51af63f85e92d7295a16a44d",
+    "objets": "fd1b04bc499c5bd2131929647a67916ceef3e0dfda9d99a0576ffc0f16c908e9",
+    "pendentif": "faf423563333e4cf4482b190caf62e31d571cc589c795f28b086857c1f46ab57",
+    "rythme": "83eb336fed273cb0093e98f89283e400fd9f349a53fc514cf4eb2f60473ecf84",
+    "scene": "f2520d8be5ef9cffa1537d6491f847b5dd3d6a0e10607d5f8225cbd1c189a34b"
+  },
+  "fin_dialogues": true,
+  "images": 755,
+  "interpretation_sha256": "67bf8def45952335d9dd02e9b0f87254a021739a52a91689675b27758d6cac52",
+  "lieu_sha256": "1b3326cb074da02768b8a4f5e07bc21be3a056bf84316ebe8224c69516bbc5cc",
+  "mesures": [
+    {
+      "cle": "(-45.23973, 30.69905, -85.67735)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0487938448786736,
+      "image": 240,
+      "main": "(-45.26763, 30.81674, -85.6752)",
+      "phase": 0,
+      "temps": 0.458333333333333,
+      "visible": false
+    },
+    {
+      "cle": "(-45.17729, 30.70317, -85.55936)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0437294617295265,
+      "image": 252,
+      "main": "(-45.2119, 30.81148, -85.55726)",
+      "phase": 0,
+      "temps": 0.958333333333333,
+      "visible": false
+    },
+    {
+      "cle": "(-45.01992, 30.89174, -85.24464)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0436396300792694,
+      "image": 264,
+      "main": "(-45.05698, 30.96964, -85.25338)",
+      "phase": 0,
+      "temps": 1.45833333333333,
+      "visible": false
+    },
+    {
+      "cle": "(-44.99059, 30.9656, -85.19335)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452248156070709,
+      "image": 276,
+      "main": "(-45.02659, 31.03654, -85.20468)",
+      "phase": 1,
+      "temps": 1.95833333333333,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97757, 31.00252, -85.17312)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452243983745575,
+      "image": 288,
+      "main": "(-45.01454, 31.07152, -85.18631)",
+      "phase": 1,
+      "temps": 2.45833333333333,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 300,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 2.95833333333333,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 312,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.45833333333333,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 324,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 336,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 348,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 360,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 372,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 384,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 396,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 408,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 420,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 432,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 444,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 456,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 468,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 480,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 492,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "cle": "(-44.97633, 31.00628, -85.17126)",
+      "contact_erreur": {
+        "Right": 0.0331880338490009
+      },
+      "ecart_pince": 0.0452186428010464,
+      "image": 504,
+      "main": "(-45.01339, 31.07508, -85.18462)",
+      "phase": 1,
+      "temps": 3.8,
+      "visible": true
+    },
+    {
+      "image": 516,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-44.98689, 30.97569, -85.18746)",
+      "contact_erreur": {
+        "Right": 1e99999
+      },
+      "ecart_pince": 0.0452210195362568,
+      "image": 516,
+      "main": "(-45.02316, 31.04611, -85.19931)",
+      "phase": 0,
+      "temps": 0.5,
+      "visible": true
+    },
+    {
+      "image": 528,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.00916, 30.91687, -85.22532)",
+      "contact_erreur": {
+        "Right": 1e99999
+      },
+      "ecart_pince": 0.0442491695284843,
+      "image": 528,
+      "main": "(-45.04575, 30.99217, -85.2349)",
+      "phase": 0,
+      "temps": 1.0,
+      "visible": true
+    },
+    {
+      "image": 540,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.23972, 30.69951, -85.69747)",
+      "contact_erreur": {
+        "Right": 1e99999
+      },
+      "ecart_pince": 0.0487953349947929,
+      "image": 540,
+      "main": "(-45.26763, 30.81713, -85.69065)",
+      "phase": 1,
+      "temps": 1.5,
+      "visible": false
+    },
+    {
+      "image": 552,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.23973, 30.70065, -85.65038)",
+      "contact_erreur": {
+        "Right": 1e99999
+      },
+      "ecart_pince": 0.0487937442958355,
+      "image": 552,
+      "main": "(-45.26763, 30.81799, -85.6545)",
+      "phase": 1,
+      "temps": 2.0,
+      "visible": false
+    },
+    {
+      "image": 564,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.23972, 30.71879, -85.57619)",
+      "contact_erreur": {
+        "Right": 1e99999
+      },
+      "ecart_pince": 0.0487938672304153,
+      "image": 564,
+      "main": "(-45.26763, 30.83249, -85.59766)",
+      "phase": 1,
+      "temps": 2.5,
+      "visible": false
+    },
+    {
+      "image": 576,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.22863, 30.72374, -85.56403)",
+      "ecart_pince": 0.0485644787549973,
+      "image": 576,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 588,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.20792, 30.7009, -85.55453)",
+      "ecart_pince": 0.0495216175913811,
+      "image": 588,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 600,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.20692, 30.68878, -85.55164)",
+      "ecart_pince": 0.0483349002897739,
+      "image": 600,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 612,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.22644, 30.69068, -85.54866)",
+      "ecart_pince": 0.0493081919848919,
+      "image": 612,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 624,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.26873, 30.70175, -85.55121)",
+      "ecart_pince": 0.051165871322155,
+      "image": 624,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 636,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.32269, 30.72173, -85.54677)",
+      "ecart_pince": 0.0526704043149948,
+      "image": 636,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 648,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.35009, 30.68984, -85.56548)",
+      "ecart_pince": 0.0516833104193211,
+      "image": 648,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 660,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.31574, 30.67098, -85.56345)",
+      "ecart_pince": 0.0488259792327881,
+      "image": 660,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 672,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.31492, 30.69826, -85.56928)",
+      "ecart_pince": 0.0496713481843472,
+      "image": 672,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 684,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.30255, 30.72063, -85.59344)",
+      "ecart_pince": 0.0504276975989342,
+      "image": 684,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 696,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.25575, 30.73186, -85.60075)",
+      "ecart_pince": 0.050386693328619,
+      "image": 696,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 708,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.15499, 30.70637, -85.56624)",
+      "ecart_pince": 0.0479588508605957,
+      "image": 708,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 720,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.19444, 30.71952, -85.56947)",
+      "ecart_pince": 0.0483797453343868,
+      "image": 720,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 732,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.28827, 30.72439, -85.57651)",
+      "ecart_pince": 0.0510251186788082,
+      "image": 732,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    },
+    {
+      "image": 744,
+      "temps": 3.8
+    },
+    {
+      "cle": "(-45.34777, 30.72845, -85.58878)",
+      "ecart_pince": 0.0511408634483814,
+      "image": 744,
+      "phase": 1,
+      "temps": 2.8,
+      "visible": false
+    }
+  ],
+  "raccord": {
+    "etape": "bassin",
+    "position": "(-45.0, 30.0, -85.0)",
+    "scene": "ch3_02_cle",
+    "texte": "Va. Sœur Ahou t'attend au terrain d'exercice. Une Veilleuse doit savoir tenir un bâton."
+  },
+  "reperes": [
+    {
+      "image": 1,
+      "texte": "Approche. L'eau ne mord pas, même ici."
+    },
+    {
+      "image": 321,
+      "texte": "C'est tout ce que tu avais quand tu es arrivée. Garde-la sous ta tunique, et ne la montre à personne."
+    },
+    {
+      "image": 413,
+      "texte": "… Pourquoi ?"
+    },
+    {
+      "image": 572,
+      "texte": "(Elle sourit, soulagée d'entendre sa voix.) Parce que certaines choses se gardent mieux quand on ne les montre pas."
+    },
+    {
+      "image": 664,
+      "texte": "Va. Sœur Ahou t'attend au terrain d'exercice. Une Veilleuse doit savoir tenir un bâton."
+    }
+  ],
+  "spec": {
+    "etape": "bassin",
+    "fin": "Va. Sœur Ahou",
+    "id": "approche",
+    "moment": "matin",
+    "point": [
+      -45,
+      -81
+    ],
+    "scene": "ch3_02_cle",
+    "yaw": 0.0
+  }
+}

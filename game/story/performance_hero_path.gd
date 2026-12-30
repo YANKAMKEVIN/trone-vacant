@@ -18,6 +18,7 @@ static func prepare(place: Place, spec: Dictionary) -> void:
 	for frame: Dictionary in frames:
 		if bool(frame.get("depuis_joueur", false)): frame.position = first.position.duplicate()
 		if bool(frame.get("vers_deplacement", false)): frame.yaw = bearing
+	preload("res://game/story/performance_walk_timing.gd").prepare(spec, frames)
 	var around: Dictionary = spec.get("contourne_heros", spec.get("contourne_decor", {}))
 	if around.is_empty(): return
 	var body := StagingCast.find(place, place.story.cast, str(around.get("acteur", "")))

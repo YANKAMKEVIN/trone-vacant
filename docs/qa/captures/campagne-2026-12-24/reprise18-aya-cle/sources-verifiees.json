@@ -1,0 +1,18 @@
+{
+  "base": "6e6c393cf69d0969a15c21302d20feb1df7420e2",
+  "fichiers_figes": 13682,
+  "derive": [],
+  "candidat": {
+    "data/recit/declencheurs/source_region.json": "4f06df5fc50eb8b3068a780ea64156469f90b885c38577a8618c4defef81f9bf",
+    "data/recit/interpretation_3d.json": "67bf8def45952335d9dd02e9b0f87254a021739a52a91689675b27758d6cac52",
+    "data/recit/scenes/ch3_02_cle.json": "f2520d8be5ef9cffa1537d6491f847b5dd3d6a0e10607d5f8225cbd1c189a34b",
+    "game/story/performance_hero_path.gd": "8dabd890e76b202e5dbfd5290b1af4da1644bb2c51af63f85e92d7295a16a44d",
+    "game/story/performance_objects.gd": "fd1b04bc499c5bd2131929647a67916ceef3e0dfda9d99a0576ffc0f16c908e9",
+    "game/story/performance_pendant.gd": "faf423563333e4cf4482b190caf62e31d571cc589c795f28b086857c1f46ab57",
+    "game/story/performance_pendant_attachment.gd": "7fe12235ec8678f14ce4df097bbf5bfe9ae1a007d5a8fcb4327a6c41f2f5f023",
+    "game/story/performance_walk_timing.gd": "83eb336fed273cb0093e98f89283e400fd9f349a53fc514cf4eb2f60473ecf84",
+    "tools/region/recit_source.py": "a46ec5545c9c9a3aa70a959b8cae1cef71453cbd438798dbcfd62f8b8a229f5b",
+    "tests/integration/test_aya_key_reference.gd": "c2faa63be70992922f173f007761bec81ae8f679fac634f6a1737e4a46e128b7",
+    "tests/unit/test_performance_walk_timing.gd": "b68bdcf7ab99649f10dae703a1f35fe8ab3ba50790303523f6a00cd22190d829"
+  }
+}

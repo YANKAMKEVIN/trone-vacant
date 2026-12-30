@@ -65314,6 +65314,614 @@
           "champ": 45
         }
       ]
+    },
+    "aya_cle_approche": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.7,
+      "debut_heros_courant": true,
+      "rythme_marche": {
+        "vitesse": 1.2
+      },
+      "repos_fixe": {
+        "sika": 0
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -45,
+              -81
+            ],
+            "yaw": 0,
+            "pose": ""
+          },
+          {
+            "temps": 0.35,
+            "position": [
+              -45,
+              -81
+            ],
+            "yaw": 0,
+            "pose": "",
+            "depuis_joueur": true,
+            "vers_deplacement": true
+          },
+          {
+            "temps": 3.35,
+            "position": [
+              -45,
+              -85.0
+            ],
+            "yaw": 0,
+            "pose": "",
+            "vers_deplacement": true
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              -45,
+              -85.0
+            ],
+            "yaw": 0,
+            "pose": ""
+          }
+        ]
+      },
+      "regards_heros": {
+        "sika": {
+          "acteur": "mere_aya",
+          "os": "Head"
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.7,
+          "de": [
+            -40.8,
+            2.7,
+            -82.1
+          ],
+          "regard": [
+            -45,
+            1.0,
+            -83.3
+          ],
+          "champ": 52
+        }
+      ],
+      "inserts": {
+        "aya_reponse": {
+          "point": [
+            -45,
+            1.25,
+            -85.7
+          ],
+          "de": [
+            -43.8,
+            1.25,
+            -84.5
+          ],
+          "champ": 38
+        }
+      }
+    },
+    "aya_cle_soulever": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.8,
+      "repos_fixe": {
+        "sika": 0,
+        "mere_aya": 0
+      },
+      "pieds_au_sol": {
+        "mere_aya": true
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -45,
+              -85.0
+            ],
+            "yaw": 0,
+            "pose": ""
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              -45,
+              -85.0
+            ],
+            "yaw": 0,
+            "pose": ""
+          }
+        ]
+      },
+      "regards_heros": {
+        "sika": {
+          "acteur": "mere_aya",
+          "os": "Head"
+        }
+      },
+      "acteurs": {
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "pencher",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "prendre",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "soulever",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "soulever",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tendresse"
+          }
+        ]
+      },
+      "contacts": {
+        "mere_aya": {
+          "Right": {
+            "acteur": "sika",
+            "os": "Spine2",
+            "decalage": [
+              0,
+              0.03,
+              -0.12
+            ],
+            "coude_serre": true
+          }
+        }
+      },
+      "poses": {
+        "pencher": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ]
+        },
+        "prendre": {
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            14,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            65,
+            55,
+            30
+          ],
+          "_pouce_Right": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right_Index": [
+            45,
+            55,
+            20
+          ]
+        },
+        "soulever": {
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            14,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            65,
+            55,
+            30
+          ],
+          "_pouce_Right": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0,
+            0.09,
+            -0.03
+          ],
+          "_prise_Right_Index": [
+            45,
+            55,
+            20
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.7,
+          "de": [
+            -43.1,
+            1.8,
+            -83.9
+          ],
+          "regard": [
+            -45,
+            1.05,
+            -85.25
+          ],
+          "champ": 42
+        },
+        {
+          "duree": 2.1,
+          "de": [
+            -44.15,
+            1.45,
+            -84.65
+          ],
+          "regard": [
+            -45,
+            1.07,
+            -85.18
+          ],
+          "champ": 45
+        }
+      ],
+      "objets": {
+        "cle_sika_aya": [
+          {
+            "temps": 0,
+            "type": "pendentif",
+            "acteur": "mere_aya",
+            "enfant": "sika",
+            "visible": false
+          },
+          {
+            "temps": 1.7,
+            "visible": true
+          }
+        ]
+      },
+      "inserts": {
+        "aya_cle_relation": {
+          "point": [
+            -45,
+            1.15,
+            -85.27
+          ],
+          "de": [
+            -43.35,
+            1.6,
+            -84.2
+          ],
+          "champ": 43
+        },
+        "aya_reponse": {
+          "point": [
+            -45,
+            1.25,
+            -85.7
+          ],
+          "de": [
+            -43.8,
+            1.25,
+            -84.5
+          ],
+          "champ": 38
+        }
+      }
+    },
+    "aya_cle_reposer": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.8,
+      "repos_fixe": {
+        "sika": 0,
+        "mere_aya": 0
+      },
+      "pieds_au_sol": {
+        "mere_aya": true
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -45,
+              -85.0
+            ],
+            "yaw": 0,
+            "pose": ""
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -45,
+              -85.0
+            ],
+            "yaw": 0,
+            "pose": ""
+          }
+        ]
+      },
+      "regards_heros": {
+        "sika": {
+          "acteur": "mere_aya",
+          "os": "Head"
+        }
+      },
+      "acteurs": {
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "soulever",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "prendre",
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "pencher",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "tendresse"
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -45,
+              -85.6
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "humeur": "tendresse"
+          }
+        ]
+      },
+      "contacts": {
+        "mere_aya": {
+          "Right": {
+            "acteur": "sika",
+            "os": "Spine2",
+            "decalage": [
+              0,
+              0.03,
+              -0.12
+            ],
+            "coude_serre": true
+          }
+        }
+      },
+      "poses": {
+        "pencher": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            12,
+            0,
+            0
+          ]
+        },
+        "prendre": {
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            14,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            65,
+            55,
+            30
+          ],
+          "_pouce_Right": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right_Index": [
+            45,
+            55,
+            20
+          ]
+        },
+        "soulever": {
+          "Spine": [
+            14,
+            0,
+            0
+          ],
+          "Spine2": [
+            14,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            65,
+            55,
+            30
+          ],
+          "_pouce_Right": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0,
+            0.09,
+            -0.03
+          ],
+          "_prise_Right_Index": [
+            45,
+            55,
+            20
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 2.8,
+          "de": [
+            -43.8,
+            1.35,
+            -84.5
+          ],
+          "regard": [
+            -45,
+            1.55,
+            -85.7
+          ],
+          "champ": 35
+        }
+      ],
+      "objets": {
+        "cle_sika_aya": [
+          {
+            "temps": 0,
+            "type": "pendentif",
+            "acteur": "mere_aya",
+            "enfant": "sika",
+            "visible": true
+          },
+          {
+            "temps": 1.1,
+            "visible": false
+          }
+        ]
+      },
+      "inserts": {
+        "aya_cle_relation": {
+          "point": [
+            -45,
+            1.15,
+            -85.27
+          ],
+          "de": [
+            -43.35,
+            1.6,
+            -84.2
+          ],
+          "champ": 43
+        },
+        "aya_reponse": {
+          "point": [
+            -45,
+            1.25,
+            -85.7
+          ],
+          "de": [
+            -43.8,
+            1.25,
+            -84.5
+          ],
+          "champ": 38
+        }
+      },
+      "libere_heros_apres": true,
+      "libere_acteurs_apres": true
     }
   },
   "distribution": {
@@ -65541,7 +66149,8 @@
     "ch3_04_gorge": "gorge_groupe_depart",
     "ch3_04_soin": "gorge_groupe_soin",
     "ch14_palais_03_porte": "porte_mains",
-    "ch14_palais_06_couronnement": "couronnement_fete"
+    "ch14_palais_06_couronnement": "couronnement_fete",
+    "ch3_02_cle": "aya_cle_approche"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
@@ -65602,6 +66211,17 @@
         "apres": "couronnement_sekou_approche",
         "avant": "couronnement_sekou_retrait",
         "prise": "couronnement_sekou_approche"
+      }
+    ],
+    "ch3_02_cle": [
+      {
+        "anciens_tableaux": [
+          "",
+          "aya_cle_approche"
+        ],
+        "apres": "aya_cle_soulever",
+        "avant": "aya_cle_reposer",
+        "prise": "aya_cle_soulever"
       }
     ]
   }

@@ -11,24 +11,56 @@
       "texte": "Approche. L'eau ne mord pas, même ici."
     },
     {
-      "dit": "mere_aya",
-      "texte": "(Elle soulève le cordon au cou de Sika. Au bout, la moitié d'une clé de bronze.)"
+      "evenement": "jeu_scene",
+      "id": "aya_cle_approche"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "aya_cle_soulever",
+      "didascalie_montree": true
     },
     {
       "dit": "mere_aya",
-      "texte": "C'est tout ce que tu avais quand tu es arrivée. Garde-la sous ta tunique, et ne la montre à personne."
+      "texte": "(Elle soulève le cordon au cou de Sika. Au bout, la moitié d'une clé de bronze.)",
+      "plan": "insert",
+      "objet": "aya_cle_relation",
+      "interlocuteur": "sika",
+      "geste": ""
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "C'est tout ce que tu avais quand tu es arrivée. Garde-la sous ta tunique, et ne la montre à personne.",
+      "plan": "insert",
+      "objet": "aya_cle_relation",
+      "interlocuteur": "sika",
+      "geste": ""
     },
     {
       "dit": "sika",
-      "texte": "… Pourquoi ?"
+      "texte": "… Pourquoi ?",
+      "plan": "rapproche",
+      "interlocuteur": "mere_aya",
+      "geste": ""
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "aya_cle_reposer"
     },
     {
       "dit": "mere_aya",
-      "texte": "(Elle sourit, soulagée d'entendre sa voix.) Parce que certaines choses se gardent mieux quand on ne les montre pas."
+      "texte": "(Elle sourit, soulagée d'entendre sa voix.) Parce que certaines choses se gardent mieux quand on ne les montre pas.",
+      "humeur": "tendresse",
+      "interlocuteur": "sika",
+      "geste": "",
+      "plan": "insert",
+      "objet": "aya_reponse"
     },
     {
       "dit": "mere_aya",
-      "texte": "Va. Sœur Ahou t'attend au terrain d'exercice. Une Veilleuse doit savoir tenir un bâton."
+      "texte": "Va. Sœur Ahou t'attend au terrain d'exercice. Une Veilleuse doit savoir tenir un bâton.",
+      "plan": "insert",
+      "objet": "aya_reponse",
+      "geste": ""
     },
     {
       "cinematique": false

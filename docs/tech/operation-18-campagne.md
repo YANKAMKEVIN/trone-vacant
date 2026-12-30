@@ -87,3 +87,11 @@ Défaut reproduit dans le prototype Aya / clé : la suppression du premier table
 C3 → C4 terminé sans réinitialisation : 13 670 sources / assets figés sans dérive, progression verte, 179 repères, 634,265 s réelles. Deux sauvegardes reconstruites ; Sika niveau 7, équipe conservée après le retour à Kamé. Le départ direct QA ne sème pas le drapeau de demi-clé : ne pas assimiler cette absence à une perte de sauvegarde. Fermeture native : 7 textures, non corrigée. [Revue ciblée et données](../qa/captures/campagne-2026-12-24/reprise18-continuite-93ea/REVUE.md).
 
 Ndèye confirme son nouveau portrait dans le parcours. Le film a aussi reproduit le manque de contact Aya / clé (lot en cours), les soins de Kossa seulement décrits et le tombeau sans lambeau visible / départ joué. Les appuis couchés de Ndèye requièrent une mesure du dos et des vêtements : enveloppe Spine jusqu’à −7,61 cm, semelles au moins à +3,15 / +5,24 cm. Ne pas modifier ce tableau avant d’isoler les vrais contacts et de protéger le premier soin déjà réalisé. Aucun de ces segments n’acquiert une note 18 par la seule progression verte.
+
+## Source — Aya / demi-clé jouée
+
+La rencontre intègre l’approche adaptée au vrai départ, le corps d’Aya vers l’enfant, une seule moitié de clé et son cordon, le premier mot en contrechamp, une réaction puis un retrait monté hors champ. Textes / effets narratifs préservés, didascalie conservée pour 2D et mouvements réduits. Reprises anciennes et caméra de réponse restaurées.
+
+10 tests / 255 assertions en 10,775 s ; haut 4 / 193 en 10,561 s (recoupement), verts. Contacts de peau mesurés à 2,48–2,52 mm, aucune intersection aux moments testés. Deux formats natifs figés, 755 images chacun / 24 Hz, sans son. GUT haut ferme avec 8 instances / 2 ressources non attribuées ; journaux natifs ciblés propres. C3 3D 51,97 s, C4 3D 56,92 s, C3 2D 9,16 s, verts. [Revue et limites](../qa/captures/campagne-2026-12-24/reprise18-aya-cle/REVUE.md).
+
+L’idle reste incliné et le sourire stylisé. La remise de la clé est traitée par montage, sans simulation de tissu revendiquée. Prochaine vérification : parcours natif continu sur le commit livré, avec véritable voyage vers Ahou ; ensuite appuis couchés de Ndèye, réveil, puis Kossa / tombeau. Aucun passage automatique à 18/20.
