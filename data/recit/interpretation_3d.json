@@ -68487,7 +68487,7 @@
             0
           ],
           "Neck": [
-            0,
+            18,
             0,
             0
           ],
@@ -68612,7 +68612,7 @@
             0
           ],
           "Neck": [
-            0,
+            20,
             -8,
             0
           ],
@@ -68685,6 +68685,1232 @@
             "hauteur": 0.156
           }
         ]
+      }
+    },
+    "kossa_mere_ecoute": {
+      "duree": 3.0,
+      "persistant": false,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "appoint": 0.25,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              84.6,
+              71.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              84.6,
+              71.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "souffle": 0.12,
+            "depuis_joueur": true,
+            "vers_acteur": "fils_kossa"
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              84.6,
+              71.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "souffle": 0.12,
+            "depuis_joueur": true,
+            "vers_acteur": "fils_kossa"
+          }
+        ]
+      },
+      "acteurs": {
+        "fils_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 3,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          }
+        ],
+        "mere_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "inquietude",
+            "regard": "fils_kossa",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 3,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "inquietude",
+            "regard": "fils_kossa",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            18,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "inquietude": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Neck": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -4
+          ],
+          "RightArm": [
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "temoins": {
+        "fils_kossa": {
+          "yeux_fermes": 0.8,
+          "humeur": "tristesse",
+          "duree_yeux": 0.01
+        }
+      },
+      "repos_fixe": {
+        "fils_kossa": 0,
+        "mere_kossa": 0
+      },
+      "objets": {
+        "natte_fils_kossa": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              83.5,
+              0,
+              70.1
+            ],
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "hauteur": 0.156
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.0,
+          "de": [
+            83.7,
+            2.65,
+            73.6
+          ],
+          "regard": [
+            83.5,
+            0.45,
+            70.8
+          ],
+          "champ": 48
+        }
+      ],
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "libere_heros_apres": true,
+      "expressions_progressives": true,
+      "compagnons_temoins": {
+        "regard": "fils_kossa",
+        "humeur": "tristesse",
+        "expression": 0.35,
+        "pose": {
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "Spine": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "inserts": {
+        "lit_fils_kossa": {
+          "point": [
+            83.5,
+            0.4,
+            70.45
+          ],
+          "de": [
+            83.7,
+            2.65,
+            73.6
+          ],
+          "champ": 48
+        }
+      }
+    },
+    "kossa_soin_enfant": {
+      "duree": 14.7,
+      "persistant": false,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "appoint": 0.25,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0.0,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 0
+          },
+          {
+            "temps": 0.35,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 0,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 1,
+            "cap_contour": 1
+          },
+          {
+            "temps": 1.05,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 1,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 2,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.75,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 2,
+            "cap_contour": 3
+          },
+          {
+            "temps": 2.1,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 3,
+            "cap_contour": 3
+          },
+          {
+            "temps": 2.45,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 3,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 4,
+            "cap_contour": 4
+          },
+          {
+            "temps": 3.15,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 4
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "canalise",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 6.0,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "canalise",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 6.800000000000001,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "canalise",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 10.0,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "canalise",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 10.9,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "canalise",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 11.7,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "canalise",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 13.2,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 14.7,
+            "position": [
+              84.05,
+              70.55
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "fils_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          }
+        ]
+      },
+      "acteurs": {
+        "fils_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 8.8,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 10.7,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "reveil",
+            "regard": "",
+            "humeur": "repos",
+            "expression": 0.2,
+            "souffle": 0.12
+          },
+          {
+            "temps": 14.7,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "reveil",
+            "regard": "",
+            "humeur": "repos",
+            "expression": 0.2,
+            "souffle": 0.12
+          }
+        ],
+        "mere_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "inquietude",
+            "regard": "fils_kossa",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "inquietude",
+            "regard": "fils_kossa",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 9.5,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "inquietude",
+            "regard": "fils_kossa",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 10.5,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "soulagement",
+            "regard": "sika",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "souffle": 0.12
+          },
+          {
+            "temps": 14.7,
+            "position": [
+              82.8,
+              71.2
+            ],
+            "yaw": -90,
+            "pose": "soulagement",
+            "regard": "sika",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "souffle": 0.12
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            18,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "inquietude": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Neck": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            16,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -35,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -4
+          ],
+          "RightArm": [
+            0,
+            0,
+            4
+          ]
+        },
+        "reveil": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            20,
+            -8,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "soulagement": {
+          "Spine": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -4
+          ],
+          "RightArm": [
+            0,
+            0,
+            4
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ]
+        },
+        "canalise": {
+          "Spine": [
+            35,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -15,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -15,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            30,
+            0,
+            0
+          ],
+          "RightLeg": [
+            30,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -20,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -20,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -55,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -55,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            25,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            30,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "temoins": {
+        "fils_kossa": {
+          "yeux_fermes": 0,
+          "humeur": "tristesse",
+          "duree_yeux": 1.6,
+          "debut_yeux": 8.8
+        }
+      },
+      "repos_fixe": {
+        "fils_kossa": 0,
+        "mere_kossa": 0
+      },
+      "objets": {
+        "natte_fils_kossa": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              83.5,
+              0,
+              70.1
+            ],
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "hauteur": 0.156
+          }
+        ],
+        "canal_Left": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "fils_kossa",
+              "os": "Head",
+              "decalage": [
+                0,
+                0.105,
+                0.1
+              ]
+            },
+            "debut": 6.800000000000001,
+            "fin": 9.7,
+            "reste": 0,
+            "lumiere": 0.08,
+            "portee": 0.3,
+            "energie": 1,
+            "filaments": 1,
+            "epaisseur": 0.0025,
+            "rayon_max": 0.045,
+            "couleurs": [
+              "e9bd67",
+              "38e6dc",
+              "ffd98a"
+            ],
+            "couleur_lumiere": "ffe0a0",
+            "depuis": {
+              "acteur": "sika",
+              "os": "LeftHand"
+            },
+            "epaisseur_canal": 0.008,
+            "couleur_canal": "f2cf89"
+          }
+        ],
+        "canal_Right": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "fils_kossa",
+              "os": "Spine2",
+              "decalage": [
+                0,
+                0.105,
+                0
+              ]
+            },
+            "debut": 6.800000000000001,
+            "fin": 9.7,
+            "reste": 0,
+            "lumiere": 0.08,
+            "portee": 0.3,
+            "energie": 1,
+            "filaments": 1,
+            "epaisseur": 0.0025,
+            "rayon_max": 0.045,
+            "couleurs": [
+              "e9bd67",
+              "38e6dc",
+              "ffd98a"
+            ],
+            "couleur_lumiere": "ffe0a0",
+            "depuis": {
+              "acteur": "sika",
+              "os": "RightHand"
+            },
+            "epaisseur_canal": 0.008,
+            "couleur_canal": "9af3df"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.15,
+          "de": [
+            84,
+            2.65,
+            73.6
+          ],
+          "regard": [
+            83.6,
+            0.65,
+            70.6
+          ],
+          "champ": 48
+        },
+        {
+          "duree": 11.55,
+          "de": [
+            84,
+            2.65,
+            73.6
+          ],
+          "regard": [
+            83.6,
+            0.65,
+            70.6
+          ],
+          "champ": 43
+        }
+      ],
+      "libere_heros_apres": true,
+      "expressions_progressives": true,
+      "contacts_heros": {
+        "sika": {
+          "Left": {
+            "acteur": "fils_kossa",
+            "os": "Head",
+            "decalage": [
+              0.2,
+              0.78,
+              0.13
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              -1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              0,
+              -0.1,
+              1
+            ]
+          },
+          "Right": {
+            "acteur": "fils_kossa",
+            "os": "Spine2",
+            "decalage": [
+              0.2,
+              0.78,
+              0
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              -1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              0,
+              -0.1,
+              -1
+            ]
+          }
+        }
+      },
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "restaure_avant": [
+        "kossa_mere_ecoute"
+      ],
+      "contourne_zone": {
+        "centre": [
+          83.15,
+          70.55
+        ],
+        "taille": [
+          1.6,
+          2.3
+        ]
+      },
+      "rythme_approche": {
+        "dernier": 9,
+        "vitesse": 1.4,
+        "rotation_deg_s": 160
+      },
+      "compagnons_temoins": {
+        "regard": "fils_kossa",
+        "humeur": "tristesse",
+        "expression": 0.35,
+        "pose": {
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "Spine": [
+            3,
+            0,
+            0
+          ]
+        }
       }
     }
   },
@@ -68926,7 +70152,8 @@
     "ch14_palais_03_porte": "porte_mains",
     "ch14_palais_06_couronnement": "couronnement_fete",
     "ch3_02_cle": "aya_cle_approche",
-    "ch4_03_malade_2": "kossa_adjo_ecoute"
+    "ch4_03_malade_2": "kossa_adjo_ecoute",
+    "ch4_03_malade_1": "kossa_mere_ecoute"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",

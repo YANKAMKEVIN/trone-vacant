@@ -32,6 +32,7 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	elif not take.playing:
 		return
 	_show(entry, spec, strength, at)
+	preload("res://game/story/performance_heal_thread.gd").update(take,entry,spec,strength,at)
 
 
 ## Une nouvelle pose de la soigneuse termine aussi la lueur de son geste précédent.
