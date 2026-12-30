@@ -110,3 +110,8 @@ La revue native a ensuite révélé le pied de Tano sur la main libre : placemen
 Le lot conserve une limite artistique explicite : basculement encore raide et chevilles à affiner ; pas de note 18/20. [Preuves, tests et critique](../qa/captures/campagne-2026-12-24/reprise18-ndeye-appuis/REVUE.md). [Brief de ressource précis](../art/brief-ndeye-chute-recuperation.md). Après la validation ciblée, vérifier la continuité réelle sur le commit livré, puis poursuivre le réveil et les soins de Kossa / le tombeau.
 
 Validation du lot : `8c056175` puis `1de4c75c`. **55 tests / 1 420 assertions**, 67,353 s ; géométrie basse et haute **4 / 370** chacune (recoupement), 24,612 / 35,795 s, journaux finaux propres. Deux captures natives silencieuses figées : chute 260 images, soin/récupération/dialogue/fuite 653, arrêts QA volontaires. Les six sources de production correspondent au runtime livré ; WIP coiffure et onze imports intacts. Les captures ne remplacent pas le parcours réel sur `1de4c75c`.
+
+
+### Complément de revue — arrivée de Tano (`1185cb7b`)
+
+Le témoin passait dans Sika pendant sa course : 11,2 cm entre racines / 409 traversées d’arêtes à 4 s, reproduits avant correction. Trajet extérieur, rotation puis agenouillement raccordés ; zéro traversée aux douze instants contrôlés, distance minimale 63,8 cm. **56 tests / 1 469 assertions**, 69,107 s, puis contrôle de main densifié **4 / 386**, 14,427 s, verts. Capture native construite 260 images, 13 782 fichiers figés sans dérive, revue comparative. [Preuves](../qa/captures/campagne-2026-12-24/reprise18-tano-trajet/REVUE.md). Parcours continu C3 → C4 lancé sur `1185cb7b` ; résultat en attente. La didascalie de chute après le geste reste à reprendre ; aucune note 18.

@@ -1,0 +1,66 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_22391] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_gorge_witness_path.gd
+[0m* test_tano_runs_around_sika_before_kneeling_by_ndeye
+TANO_SIKA_PATH 3.4 distance 2.1385669708252 crossings 0
+TANO_SIKA_PATH 3.55 distance 1.61277902126312 crossings 0
+TANO_SIKA_PATH 3.7 distance 1.03350293636322 crossings 0
+[31m    [Failed]:  [0m[0.45719486474991] expected to be >= than [0.6]:  le témoin contourne le volume de Sika
+      at line 36
+TANO_SIKA_PATH 3.85 distance 0.45719486474991 crossings 0
+[31m    [Failed]:  [0m[0.11198309063911] expected to be >= than [0.6]:  le témoin contourne le volume de Sika
+      at line 36
+[31m    [Failed]:  [0m[409] expected to equal [0]:  aucune traversée des vrais corps pendant la course
+      at line 37
+TANO_SIKA_PATH 4.0 distance 0.11198309063911 crossings 409
+[31m    [Failed]:  [0m[0.50123870372772] expected to be >= than [0.6]:  le témoin contourne le volume de Sika
+      at line 36
+[31m    [Failed]:  [0m[50] expected to equal [0]:  aucune traversée des vrais corps pendant la course
+      at line 37
+TANO_SIKA_PATH 4.15 distance 0.50123870372772 crossings 50
+TANO_SIKA_PATH 4.3 distance 0.75459945201874 crossings 0
+TANO_SIKA_PATH 4.45 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 4.6 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 4.75 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 4.9 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 5.1 distance 0.80777299404144 crossings 0
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_gorge_witness_path.gd
+[0m- test_tano_runs_around_sika_before_kneeling_by_ndeye
+[31m    [Failed]:  [0m[0.45719486474991] expected to be >= than [0.6]:  le témoin contourne le volume de Sika
+          at line 36
+[31m    [Failed]:  [0m[0.11198309063911] expected to be >= than [0.6]:  le témoin contourne le volume de Sika
+          at line 36
+[31m    [Failed]:  [0m[409] expected to equal [0]:  aucune traversée des vrais corps pendant la course
+          at line 37
+[31m    [Failed]:  [0m[0.50123870372772] expected to be >= than [0.6]:  le témoin contourne le volume de Sika
+          at line 36
+[31m    [Failed]:  [0m[50] expected to equal [0]:  aucune traversée des vrais corps pendant la course
+          at line 37
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           44/49
+Time              3.819s
+
+
+[31m---- 1 failing tests ----
+[0m

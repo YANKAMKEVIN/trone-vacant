@@ -28,6 +28,6 @@ Les anciennes assertions de main/tête exclusivement au sol ont été remplacée
 
 Les images conservées couvrent réception, contournement de la tête, appui final, retrait de Sika, paume au sol, assise, dialogue réel et fuite. Les séquences complètes restent dans `/private/tmp/codex-ndeye-fall-final-v5/` et `/private/tmp/codex-ndeye-support-final-v4/`. Ces captures sont construites ; la continuité réelle de campagne doit encore être revue sur le commit livré.
 
-**Autre défaut révélé par cette revue** : la trajectoire d’arrivée de Tano passe trop près de Sika et son corps se superpose à l’enfant vers l’image 98. Ce lot corrige l’appui de Ndèye et le pied sur sa main ; la trajectoire du témoin nécessite une correction distincte.
+**Autre défaut révélé par cette revue** : la trajectoire d’arrivée de Tano passe trop près de Sika et son corps se superpose à l’enfant vers l’image 98. Ce lot corrige l’appui de Ndèye et le pied sur sa main ; la trajectoire du témoin a ensuite reçu une correction distincte dans `1185cb7b`, avec régression rouge puis verte et preuve native : voir `../reprise18-tano-trajet/REVUE.md`.
 
 **Limites visibles conservées** : chute encore trop raide par moments (notamment le basculement avant réception), jambes/chevilles à affiner artistiquement, expressions stylisées et blancs trop présents dans l’image. Le contrôle de contact ne suffit pas à valider l’anatomie ou le poids du mouvement. Aucun 18/20 n’est attribué. La demande précise de ressource se trouve dans `docs/art/brief-ndeye-chute-recuperation.md`.

@@ -1,0 +1,9 @@
+{
+  "base": "a4aecc9b76fdca64c19dff083a1e13575132a8d4",
+  "figes": 13782,
+  "derive": [],
+  "candidat": {
+    "data/recit/interpretation_3d.json": "5ac69f271de2a0e4120e4fa80df903da90fc69947f3cca07c72c0d5b2d8f634c",
+    "tests/integration/test_gorge_witness_path.gd": "73e883d5d4be8c4781d3a02765c2d1953b96a95ce75438ccce738ed0fe8f73b1"
+  }
+}

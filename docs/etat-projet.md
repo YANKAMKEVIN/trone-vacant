@@ -1,5 +1,10 @@
 # État du projet
 
+### 30 décembre — Tano contourne Sika
+
+`1185cb7b` corrige une traversée réelle du corps de l’enfant pendant l’arrivée du témoin : régression rouge (409 arêtes), puis zéro traversée sur le trajet corrigé. **56 tests / 1 469 assertions**, puis main densifiée **4 / 386**, verts ; preuve native figée relue. [Revue](qa/captures/campagne-2026-12-24/reprise18-tano-trajet/REVUE.md). C3 → C4 en continu depuis la vraie fin QA de C2 lancé sur ce commit, non encore terminé. Didascalie de chute et limites artistiques encore ouvertes. `main` revérifié distant : `c1c889a6`, aucun nouvel apport depuis le contrôle précédent.
+
+
 ### 30 décembre — premier Soin, appuis de Ndèye et place de Tano
 
 Correction des vrais appuis du dos équipé et des pieds ; main libre sous la nuque puis au sol pour le relevé ; arrêt du contact droit avec le chien après la morsure. La revue native a aussi révélé le pied de Tano sur cette main : nouveau placement rapproché, raccordé à la fuite et aux deux retours. Contrôles de contact livrés séparément dans `8c056175`, poses/appuis dans `1de4c75c`. **55 tests / 1 420 assertions** verts ; basses et hautes qualités **4 / 370** chacune, journaux propres. Deux captures natives figées, relues, arrêts QA volontaires. Choix, gains, texte et identités préservés. [Preuves et validation](qa/captures/campagne-2026-12-24/reprise18-ndeye-appuis/REVUE.md). La chute reste raide par moments ; [brief d’animation](art/brief-ndeye-chute-recuperation.md). Aucune note 18 acquise. Continuité de campagne sur le commit du lot encore à vérifier.

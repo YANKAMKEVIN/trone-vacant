@@ -1,0 +1,86 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_22625] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_gorge_lying_reference.gd
+[0m* test_the_whole_torso_and_both_feet_have_real_support
+NDEYE_LYING gorge_soin_contact 1.2 torse 0.00416469573975 pieds { "mixamorig_LeftUpLeg": 0.07490205764771, "mixamorig_RightUpLeg": 0.07783079147339, "mixamorig_LeftLeg": 0.08397436141968, "mixamorig_LeftToeBase": 0.00447273254395, "mixamorig_LeftFoot": 0.00547647476196, "mixamorig_RightLeg": 0.08576965332031, "mixamorig_RightFoot": 0.00356864929199, "mixamorig_RightToeBase": 0.00124311447144 }
+NDEYE_LYING gorge_soin_contact 4.6 torse 0.00381231307983 pieds { "mixamorig_LeftUpLeg": 0.07490205764771, "mixamorig_RightUpLeg": 0.07783079147339, "mixamorig_LeftLeg": 0.08397436141968, "mixamorig_LeftToeBase": 0.00447273254395, "mixamorig_LeftFoot": 0.00547647476196, "mixamorig_RightLeg": 0.08576965332031, "mixamorig_RightFoot": 0.00356864929199, "mixamorig_RightToeBase": 0.00124311447144 }
+NDEYE_LYING gorge_soin_contact 8.0 torse 0.00386190414429 pieds { "mixamorig_LeftUpLeg": 0.07490205764771, "mixamorig_RightUpLeg": 0.07783079147339, "mixamorig_LeftLeg": 0.08397436141968, "mixamorig_LeftToeBase": 0.00447273254395, "mixamorig_LeftFoot": 0.00547647476196, "mixamorig_RightLeg": 0.08576965332031, "mixamorig_RightFoot": 0.00356864929199, "mixamorig_RightToeBase": 0.00124311447144 }
+* test_the_free_hand_supports_the_occiput_without_crossing_the_head_or_floor
+NDEYE_OCCIPUT 1.2 gap 0.00627157693575 separation -0.00121212005615 bras 0.00068712234497
+NDEYE_OCCIPUT 4.6 gap 0.00558357507208 separation 0.00017976760864 bras 0.00068759918213
+NDEYE_OCCIPUT 6.2 gap 0.00565321210332 separation 0.0001425743103 bras 0.00068521499634
+NDEYE_OCCIPUT 8.0 gap 0.00578682094116 separation -0.00003719329834 bras 0.00068950653076
+* test_fall_and_recovery_keep_the_visible_body_and_free_arm_above_the_terrain
+NDEYE_TRANSITION gorge_dernier_chien 3.3 { "Spine": 0.6007513999939, "LeftArm": 0.6349835395813, "LeftForeArm": 0.60652637481689, "LeftHand": 0.54786539077759 }
+NDEYE_TRANSITION gorge_dernier_chien 3.46 { "Spine": 0.44556856155396, "LeftArm": 0.50038528442383, "LeftForeArm": 0.4972996711731, "LeftHand": 0.56827545166016 }
+NDEYE_TRANSITION gorge_dernier_chien 3.62 { "Spine": 0.30284118652344, "LeftArm": 0.465989112854, "LeftForeArm": 0.51050186157227, "LeftHand": 0.62350940704346 }
+NDEYE_TRANSITION gorge_dernier_chien 3.8 { "Spine": 0.21269464492798, "LeftArm": 0.25169134140015, "LeftForeArm": 0.26209831237793, "LeftHand": 0.32071256637573 }
+NDEYE_TRANSITION gorge_dernier_chien 3.95 { "Spine": 0.00397634506226, "LeftArm": 0.01754379272461, "LeftForeArm": 0.00597906112671, "LeftHand": 0.00055599212646 }
+NDEYE_TRANSITION gorge_dernier_chien 4.05 { "Spine": 0.00399351119995, "LeftArm": 0.08076620101929, "LeftForeArm": 0.03515625, "LeftHand": 0.02055358886719 }
+NDEYE_TRANSITION gorge_dernier_chien 4.15 { "Spine": 0.00398921966553, "LeftArm": 0.0820894241333, "LeftForeArm": 0.05360460281372, "LeftHand": 0.04055786132812 }
+NDEYE_TRANSITION gorge_dernier_chien 4.3 { "Spine": 0.00396251678467, "LeftArm": 0.09104108810425, "LeftForeArm": 0.06765556335449, "LeftHand": 0.03353357315063 }
+NDEYE_TRANSITION gorge_dernier_chien 4.5 { "Spine": 0.00391626358032, "LeftArm": 0.10420942306519, "LeftForeArm": 0.06329679489136, "LeftHand": 0.0078558921814 }
+NDEYE_TRANSITION gorge_dernier_chien 4.65 { "Spine": 0.0038537979126, "LeftArm": 0.1096625328064, "LeftForeArm": 0.07179927825928, "LeftHand": 0.00068759918213 }
+NDEYE_TRANSITION gorge_dernier_chien 4.75 { "Spine": 0.00377941131592, "LeftArm": 0.1200590133667, "LeftForeArm": 0.0749659538269, "LeftHand": 0.0006856918335 }
+NDEYE_TRANSITION gorge_dernier_chien 4.85 { "Spine": 0.00369787216187, "LeftArm": 0.10088062286377, "LeftForeArm": 0.07003545761108, "LeftHand": 0.0006856918335 }
+NDEYE_TRANSITION gorge_dernier_chien 4.95 { "Spine": 0.00361680984497, "LeftArm": 0.03967475891113, "LeftForeArm": 0.02773952484131, "LeftHand": 0.00068712234497 }
+NDEYE_TRANSITION gorge_dernier_chien 5.05 { "Spine": 0.00354146957397, "LeftArm": 0.03317403793335, "LeftForeArm": 0.0270881652832, "LeftHand": 0.0006856918335 }
+NDEYE_TRANSITION gorge_dernier_chien 5.15 { "Spine": 0.0034761428833, "LeftArm": 0.03733015060425, "LeftForeArm": 0.01814651489258, "LeftHand": 0.00068616867065 }
+NDEYE_TRANSITION gorge_dernier_chien 5.25 { "Spine": 0.00342702865601, "LeftArm": 0.03029918670654, "LeftForeArm": 0.00816965103149, "LeftHand": 0.00069046020508 }
+NDEYE_TRANSITION gorge_dernier_chien 8.4 { "Spine": 0.00339698791504, "LeftArm": 0.03028249740601, "LeftForeArm": 0.00818061828613, "LeftHand": 0.00069046020508 }
+NDEYE_TRANSITION gorge_premier_soin 0.0 { "Spine": 0.00422191619873, "LeftArm": 0.02964353561401, "LeftForeArm": 0.00808811187744, "LeftHand": 0.00069284439087 }
+NDEYE_TRANSITION gorge_premier_soin 0.075 { "Spine": 0.00375175476074, "LeftArm": 0.0382022857666, "LeftForeArm": 0.02343034744263, "LeftHand": 0.00068998336792 }
+NDEYE_TRANSITION gorge_premier_soin 0.15 { "Spine": 0.00378704071045, "LeftArm": 0.03950929641724, "LeftForeArm": 0.02772808074951, "LeftHand": 0.00069427490234 }
+NDEYE_TRANSITION gorge_premier_soin 0.225 { "Spine": 0.00381469726562, "LeftArm": 0.13340330123901, "LeftForeArm": 0.07717418670654, "LeftHand": 0.00068998336792 }
+NDEYE_TRANSITION gorge_premier_soin 0.3 { "Spine": 0.00383281707764, "LeftArm": 0.10965633392334, "LeftForeArm": 0.07180500030518, "LeftHand": 0.00069427490234 }
+NDEYE_TRANSITION gorge_premier_soin 0.4 { "Spine": 0.0038423538208, "LeftArm": 0.09625339508057, "LeftForeArm": 0.05817222595215, "LeftHand": 0.00956344604492 }
+NDEYE_TRANSITION gorge_premier_soin 0.5 { "Spine": 0.00383949279785, "LeftArm": 0.09183931350708, "LeftForeArm": 0.07074689865112, "LeftHand": 0.03151750564575 }
+NDEYE_TRANSITION gorge_premier_soin 0.6 { "Spine": 0.00382518768311, "LeftArm": 0.08196020126343, "LeftForeArm": 0.05360174179077, "LeftHand": 0.04055261611938 }
+NDEYE_TRANSITION gorge_premier_soin 0.8 { "Spine": 0.05038738250732, "LeftArm": 0.13601875305176, "LeftForeArm": 0.04595994949341, "LeftHand": 0.03018283843994 }
+NDEYE_TRANSITION gorge_premier_soin 1.0 { "Spine": 0.0345253944397, "LeftArm": 0.12936115264893, "LeftForeArm": 0.02557706832886, "LeftHand": 0.01092576980591 }
+NDEYE_TRANSITION gorge_premier_soin 1.2 { "Spine": 0.06083250045776, "LeftArm": 0.1456241607666, "LeftForeArm": 0.02413034439087, "LeftHand": 0.00562524795532 }
+NDEYE_TRANSITION gorge_premier_soin 1.8 { "Spine": 0.09965515136719, "LeftArm": 0.16638278961182, "LeftForeArm": 0.02084541320801, "LeftHand": 0.00055170059204 }
+NDEYE_TRANSITION gorge_premier_soin 2.4 { "Spine": 0.13430738449097, "LeftArm": 0.16967058181763, "LeftForeArm": 0.02307415008545, "LeftHand": 0.00055408477783 }
+NDEYE_TRANSITION gorge_premier_soin 3.0 { "Spine": 0.20068264007568, "LeftArm": 0.22037124633789, "LeftForeArm": 0.02834463119507, "LeftHand": 0.00055694580078 }
+* test_tano_never_steps_on_the_patients_free_hand
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 3.95 2.07082720422381
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.4 0.84242278370618
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.65 0.4390063579138
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.7 0.24697341828325
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 4.85 0.30514848510739
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 5.0 0.16975030787816
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 5.15 0.29732661028969
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 5.25 0.41758958606318
+NDEYE_TANO_CLEARANCE gorge_dernier_chien 8.4 0.30442204282235
+NDEYE_TANO_CLEARANCE gorge_soin_contact 1.2 0.35206465356508
+NDEYE_TANO_CLEARANCE gorge_soin_contact 8.0 0.3520718699156
+NDEYE_TANO_CLEARANCE gorge_premier_soin 0.0 0.35206579634012
+NDEYE_TANO_CLEARANCE gorge_premier_soin 1.2 0.69622639806113
+NDEYE_TANO_CLEARANCE gorge_premier_soin 2.4 0.69859482190266
+NDEYE_TANO_CLEARANCE gorge_premier_soin 3.0 0.69805241920391
+[1m4/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 4
+Passing Tests         4
+Asserts             386
+Time              14.427s
+
+
+[32m---- All tests passed! ----
+[0m

@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_22447] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_gorge_witness_path.gd
+[0m* test_tano_runs_around_sika_before_kneeling_by_ndeye
+TANO_SIKA_PATH 3.4 distance 1.95601236820221 crossings 0
+TANO_SIKA_PATH 3.55 distance 1.45330846309662 crossings 0
+TANO_SIKA_PATH 3.7 distance 1.11839687824249 crossings 0
+TANO_SIKA_PATH 3.85 distance 1.03945696353912 crossings 0
+TANO_SIKA_PATH 4.0 distance 1.05948305130005 crossings 0
+TANO_SIKA_PATH 4.15 distance 0.93507361412048 crossings 0
+TANO_SIKA_PATH 4.3 distance 0.70425289869308 crossings 0
+TANO_SIKA_PATH 4.45 distance 0.63829362392426 crossings 0
+TANO_SIKA_PATH 4.6 distance 0.76271414756775 crossings 0
+TANO_SIKA_PATH 4.75 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 4.9 distance 0.80777299404144 crossings 0
+TANO_SIKA_PATH 5.1 distance 0.80777299404144 crossings 0
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests         1
+Asserts              49
+Time              3.646s
+
+
+[32m---- All tests passed! ----
+[0m
