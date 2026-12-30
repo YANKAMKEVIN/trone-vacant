@@ -1,0 +1,95 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Terre"]
+albedo_color = Color(0.34, 0.13, 0.055, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Bord"]
+albedo_color = Color(0.68, 0.4, 0.18, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="Infusion"]
+albedo_color = Color(0.17, 0.12, 0.032, 1)
+roughness = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Feuille"]
+albedo_color = Color(0.14, 0.27, 0.07, 1)
+roughness = 0.7
+cull_mode = 2
+
+[sub_resource type="CylinderMesh" id="Coupe"]
+material = SubResource("Terre")
+top_radius = 0.12
+bottom_radius = 0.066
+height = 0.07
+radial_segments = 32
+cap_top = false
+
+[sub_resource type="TorusMesh" id="Levre"]
+material = SubResource("Bord")
+inner_radius = 0.113
+outer_radius = 0.127
+rings = 32
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="Liquide"]
+material = SubResource("Infusion")
+top_radius = 0.116
+bottom_radius = 0.116
+height = 0.001
+radial_segments = 32
+
+[sub_resource type="SphereMesh" id="Pied"]
+material = SubResource("Terre")
+radius = 0.068
+height = 0.014
+radial_segments = 24
+rings = 8
+
+[sub_resource type="SphereMesh" id="Limbe"]
+material = SubResource("Feuille")
+radius = 0.01
+height = 0.0015
+radial_segments = 12
+rings = 4
+
+[sub_resource type="TorusMesh" id="Trait"]
+material = SubResource("Bord")
+inner_radius = 0.091
+outer_radius = 0.094
+rings = 32
+ring_segments = 6
+
+[node name="TisaneNim" type="Node3D"]
+
+[node name="Coupe" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0)
+mesh = SubResource("Coupe")
+
+[node name="Pied" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.007, 0)
+mesh = SubResource("Pied")
+
+[node name="Levre" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.077, 0)
+mesh = SubResource("Levre")
+
+[node name="Trait" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0)
+mesh = SubResource("Trait")
+
+[node name="Infusion" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.072, 0)
+mesh = SubResource("Liquide")
+
+[node name="Feuille1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.02, 0.073, 0.015)
+rotation = Vector3(0, 0.4, 0)
+scale = Vector3(1.7, 1, 0.6)
+mesh = SubResource("Limbe")
+
+[node name="Feuille2" type="MeshInstance3D" parent="."]
+position = Vector3(0.015, 0.073, -0.02)
+rotation = Vector3(0, -0.7, 0)
+scale = Vector3(1.7, 1, 0.6)
+mesh = SubResource("Limbe")

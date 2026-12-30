@@ -32,6 +32,7 @@ static func resolve(spec: Dictionary, flags: Dictionary, place: Place = null) ->
 				else: hands[side]["acteur"] = named(target, flags)
 
 	preload("res://game/story/performance_observers.gd").prepare(spec,place)
+	preload("res://game/story/performance_witness_clearance.gd").prepare(spec,place)
 
 
 static func named(key: String, flags: Dictionary) -> String:

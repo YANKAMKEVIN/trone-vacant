@@ -70090,12 +70090,30 @@
           {
             "type": "accessoire",
             "temps": 0,
-            "modele": "res://assets/decor/interieurs/coussin_natte.glb",
-            "hauteur": 0.092,
+            "modele": "res://assets/decor/recit/coussin_chevet.tscn",
+            "hauteur": 0.0668,
             "point": [
-              112.49,
-              0,
+              112.515,
+              0.0252,
               65.43
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "tisane_soeur_kossa": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/recit/tisane_nim.tscn",
+            "hauteur": 0.09,
+            "point": [
+              111.45,
+              0,
+              65.95
             ],
             "rotation_deg": [
               0,
@@ -70191,7 +70209,7 @@
             8
           ],
           "LeftForeArm": [
-            -15,
+            -30,
             0,
             0
           ],
@@ -70235,11 +70253,11 @@
           {
             "type": "accessoire",
             "temps": 0,
-            "modele": "res://assets/decor/interieurs/coussin_natte.glb",
-            "hauteur": 0.092,
+            "modele": "res://assets/decor/recit/coussin_chevet.tscn",
+            "hauteur": 0.0668,
             "point": [
-              112.49,
-              0,
+              112.515,
+              0.0252,
               65.43
             ],
             "rotation_deg": [
@@ -70248,7 +70266,1279 @@
               0
             ]
           }
+        ],
+        "tisane_soeur_kossa": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/recit/tisane_nim.tscn",
+            "hauteur": 0.09,
+            "point": [
+              111.45,
+              0,
+              65.95
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
         ]
+      }
+    },
+    "kossa_soin_soeur": {
+      "duree": 14.7,
+      "persistant": false,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0.0,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 0
+          },
+          {
+            "temps": 0.35,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 0,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 1,
+            "cap_contour": 1
+          },
+          {
+            "temps": 1.05,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 1,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.4,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 2,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.75,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 2,
+            "cap_contour": 3
+          },
+          {
+            "temps": 2.1,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 3,
+            "cap_contour": 3
+          },
+          {
+            "temps": 2.45,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 3,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 4,
+            "cap_contour": 4
+          },
+          {
+            "temps": 3.15,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "noeud_contour": 4
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "soigne",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 6.0,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 6.800000000000001,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 10.0,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 10.9,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "soigne",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 11.7,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -90,
+            "pose": "retrait",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 12.1,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -135,
+            "pose": "retrait",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 12.8,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -135,
+            "pose": "appui_genou",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 13.8,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -135,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          },
+          {
+            "temps": 14.7,
+            "position": [
+              112.0,
+              65.5
+            ],
+            "yaw": -135,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tendresse",
+            "expression": 0.35
+          }
+        ]
+      },
+      "acteurs": {
+        "soeur_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              112.5,
+              64.9
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.1,
+            "position": [
+              112.5,
+              64.9
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 9.4,
+            "position": [
+              112.5,
+              64.9
+            ],
+            "yaw": 0,
+            "pose": "reveillee",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 14.7,
+            "position": [
+              112.5,
+              64.9
+            ],
+            "yaw": 0,
+            "pose": "reveillee",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": 70,
+            "pose": "inquietude",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.15,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": 70,
+            "pose": "inquietude",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 9.4,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": 70,
+            "pose": "inquietude",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "soeur_kossa",
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": 70,
+            "pose": "soulagement",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "sika",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 14.7,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": 70,
+            "pose": "soulagement",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "sika",
+            "humeur": "tendresse",
+            "expression": 0.3
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            20,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "soigne": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            65,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            15,
+            0,
+            -8
+          ],
+          "RightArm": [
+            15,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -25,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            0,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ]
+        },
+        "inquietude": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ]
+        },
+        "soulagement": {
+          "Spine": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -5,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -5,
+            0,
+            0
+          ]
+        },
+        "retrait": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            0
+          ],
+          "RightArm": [
+            0,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -45,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -45,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ]
+        },
+        "appui_genou": {
+          "LeftUpLeg": [
+            -65,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            90,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            105,
+            0,
+            0
+          ],
+          "RightFoot": [
+            25,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ],
+          "RightArm": [
+            8,
+            0,
+            20
+          ],
+          "RightForeArm": [
+            -70,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            0,
+            1,
+            0
+          ]
+        },
+        "reveillee": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            20,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        }
+      },
+      "temoins": {
+        "soeur_kossa": {
+          "yeux_fermes": 0,
+          "debut_yeux": 8.1,
+          "duree_yeux": 1.3,
+          "humeur": "tristesse"
+        }
+      },
+      "repos_fixe": {
+        "soeur_kossa": 0,
+        "sika": 0
+      },
+      "objets": {
+        "natte_soeur_kossa": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "hauteur": 0.216,
+            "point": [
+              112.5,
+              0,
+              64.9
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "coussin_soeur_kossa": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/recit/coussin_chevet.tscn",
+            "hauteur": 0.0668,
+            "point": [
+              112.515,
+              0.0252,
+              65.43
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "tisane_soeur_kossa": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/recit/tisane_nim.tscn",
+            "hauteur": 0.09,
+            "point": [
+              111.45,
+              0,
+              65.95
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.15,
+          "de": [
+            115.2,
+            2.6,
+            68.3
+          ],
+          "regard": [
+            112.6,
+            0.7,
+            65.0
+          ],
+          "champ": 48,
+          "inclure": [
+            "sika",
+            "villageois"
+          ],
+          "inclure_points": [
+            [
+              112.5,
+              0.1,
+              65.55
+            ],
+            [
+              112.5,
+              0.1,
+              64.1
+            ]
+          ]
+        },
+        {
+          "duree": 1.2,
+          "de": [
+            111.2,
+            0.6,
+            66.4
+          ],
+          "regard": [
+            111.45,
+            0.055,
+            65.95
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 6.2,
+          "de": [
+            113.1,
+            2.3,
+            68
+          ],
+          "regard": [
+            112.5,
+            0.6,
+            65.3
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 4.149999999999999,
+          "de": [
+            113.4,
+            2.5,
+            68.8
+          ],
+          "regard": [
+            112.8,
+            0.85,
+            65
+          ],
+          "champ": 48
+        }
+      ],
+      "libere_heros_apres": true,
+      "expressions_progressives": true,
+      "contacts_heros": {
+        "sika": {
+          "Left": {
+            "acteur": "soeur_kossa",
+            "os": "Head",
+            "decalage": [
+              -0.09,
+              0.108,
+              0.12
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              0,
+              -0.1,
+              1
+            ]
+          },
+          "Right": {
+            "acteur": "soeur_kossa",
+            "os": "Head",
+            "decalage": [
+              -0.09,
+              0.112,
+              0.22
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              0,
+              -0.1,
+              -1
+            ]
+          }
+        }
+      },
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "contourne_zone": {
+        "centre": [
+          112.5,
+          64.9
+        ],
+        "taille": [
+          1.4,
+          2.7
+        ],
+        "arrivee": [
+          111.78,
+          65.5
+        ],
+        "acteurs": [
+          "villageois",
+          "ndeye",
+          "tano"
+        ],
+        "marge_acteurs": 0.65
+      },
+      "rythme_approche": {
+        "dernier": 9,
+        "vitesse": 1.4,
+        "rotation_deg_s": 160
+      },
+      "compagnons_temoins": {
+        "regard": "soeur_kossa",
+        "humeur": "tristesse",
+        "expression": 0.35,
+        "pose": {
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "Spine": [
+            3,
+            0,
+            0
+          ]
+        },
+        "maintien": true
+      },
+      "restaure_avant": [
+        "kossa_soeur_ecoute"
+      ],
+      "appoint": 0.28
+    },
+    "kossa_soeur_ecoute": {
+      "duree": 1.1,
+      "debut_acteurs_courant": true,
+      "acteurs": {
+        "villageois": [
+          {
+            "temps": 0,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": -160,
+            "pose": "inquietude",
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35,
+            "souffle": 0.1
+          },
+          {
+            "temps": 1.1,
+            "position": [
+              113.8,
+              65.4
+            ],
+            "yaw": -160,
+            "pose": "inquietude",
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35,
+            "souffle": 0.1
+          }
+        ]
+      },
+      "poses": {
+        "inquietude": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -20,
+            0,
+            0
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.1,
+          "de": [
+            115.2,
+            2.6,
+            68.3
+          ],
+          "regard": [
+            112.8,
+            0.7,
+            65.0
+          ],
+          "champ": 48,
+          "inclure": [
+            "sika",
+            "villageois"
+          ],
+          "inclure_points": [
+            [
+              112.5,
+              0.1,
+              65.55
+            ],
+            [
+              112.5,
+              0.1,
+              64.1
+            ]
+          ]
+        }
+      ],
+      "inserts": {
+        "lit_soeur_kossa": {
+          "point": [
+            112.5,
+            0.16,
+            65.1
+          ],
+          "hauteur": 0.2,
+          "de": [
+            115.2,
+            2.6,
+            68.3
+          ],
+          "regard_camera": [
+            112.8,
+            0.7,
+            65.0
+          ],
+          "champ": 48,
+          "inclure": [
+            "sika",
+            "villageois"
+          ],
+          "inclure_points": [
+            [
+              112.5,
+              0.1,
+              65.55
+            ],
+            [
+              112.5,
+              0.1,
+              64.1
+            ]
+          ]
+        }
+      },
+      "degage_temoin": {
+        "acteur": "tano",
+        "centre": [
+          112.0,
+          65.5
+        ],
+        "rayon": 1.0,
+        "vers": [
+          111.1,
+          67.1
+        ],
+        "duree": 2.4,
+        "regard": "soeur_kossa"
       }
     }
   },
@@ -70502,7 +71792,8 @@
     "ch14_palais_06_couronnement": "couronnement_fete",
     "ch3_02_cle": "aya_cle_approche",
     "ch4_03_malade_2": "kossa_adjo_ecoute",
-    "ch4_03_malade_1": "kossa_mere_ecoute"
+    "ch4_03_malade_1": "kossa_mere_ecoute",
+    "ch4_03_malade_3": "kossa_soeur_ecoute"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
