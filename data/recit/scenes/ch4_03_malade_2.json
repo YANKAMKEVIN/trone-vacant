@@ -1,11 +1,22 @@
 {
-  "_doc": "Chapitre 4, étape 3 : un malade de Kossa (quête courte). Soigner les trois avant la digue : Ndèye +3, et Kossa se souviendra de Sika (dossier 02, section 8). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 4, étape 3 : un malade de Kossa (quête courte). Soigner les trois avant la digue : Ndèye +3, et Kossa se souviendra de Sika (dossier 02, section 8). [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; soin joué en 3D, description conservée dans l’historique, en 2D et au passage rapide.",
   "id": "ch4_03_malade_2",
   "lieu": "kossa",
   "etapes": [
     {
+      "evenement": "jeu_scene",
+      "id": "kossa_adjo_ecoute"
+    },
+    {
       "dit": "adjo",
-      "texte": "Laisse les petits d'abord, ma fille. Moi, j'ai assez vécu."
+      "texte": "Laisse les petits d'abord, ma fille. Moi, j'ai assez vécu.",
+      "plan": "rapproche",
+      "interlocuteur": "sika"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "kossa_soin_adjo",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",

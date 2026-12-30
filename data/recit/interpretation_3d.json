@@ -67390,6 +67390,1054 @@
       },
       "libere_heros_apres": true,
       "libere_acteurs_apres": true
+    },
+    "kossa_soin_adjo": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 10.6,
+      "debut_heros_courant": true,
+      "libere_heros_apres": true,
+      "expressions_progressives": true,
+      "appoint": 0.25,
+      "pieds_au_sol": {
+        "adjo": true
+      },
+      "repos_fixe": {
+        "adjo": 0,
+        "sika": 0
+      },
+      "compagnons_temoins": {
+        "regard": "adjo",
+        "humeur": "tendresse",
+        "expression": 0.35,
+        "duree_reaction": 1.2,
+        "pose": {
+          "Spine": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "contourne_heros": {
+        "acteur": "adjo",
+        "distance": 1,
+        "arriere": 1.3,
+        "marge_finale": 0
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "depuis_joueur": true,
+            "cap_lateral": true
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "point_lateral": true,
+            "cap_lateral": true
+          },
+          {
+            "temps": 1.05,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "point_lateral": true,
+            "cap_derriere": true
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "point_derriere": true,
+            "cap_derriere": true
+          },
+          {
+            "temps": 2.05,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "point_derriere": true,
+            "cap_approche": true
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "point_approche": true,
+            "cap_approche": true
+          },
+          {
+            "temps": 2.85,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "point_approche": true,
+            "cap_final": true
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4,
+            "cap_final": true
+          },
+          {
+            "temps": 3.95,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 4.55,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "soigne",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 5.2,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 7.7,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 8.5,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "soigne",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 9.5,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          },
+          {
+            "temps": 10.6,
+            "position": [
+              111.6,
+              79.7
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.4
+          }
+        ]
+      },
+      "acteurs": {
+        "adjo": [
+          {
+            "temps": 0,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "fatiguee",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35
+          },
+          {
+            "temps": 2.9,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "fatiguee",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35
+          },
+          {
+            "temps": 4.6,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "offre",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "offre",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "surprise",
+            "expression": 0.5
+          },
+          {
+            "temps": 7.25,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "rire",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "joie",
+            "expression": 0.5
+          },
+          {
+            "temps": 7.7,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "offre",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "joie",
+            "expression": 0.48
+          },
+          {
+            "temps": 8.6,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "offre",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "joie",
+            "expression": 0.45
+          },
+          {
+            "temps": 9.7,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "joie",
+            "expression": 0.4
+          },
+          {
+            "temps": 10.6,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "joie",
+            "expression": 0.35
+          }
+        ],
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "temoin_soin",
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "souffle": 0.12
+          },
+          {
+            "temps": 8.5,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "temoin_soin",
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.35,
+            "souffle": 0.12
+          },
+          {
+            "temps": 9.3,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "souvenir_mere",
+            "regard": "tano",
+            "humeur": "tristesse",
+            "expression": 0.42,
+            "souffle": 0.12
+          },
+          {
+            "temps": 10.6,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "souvenir_mere",
+            "regard": "tano",
+            "humeur": "tristesse",
+            "expression": 0.42,
+            "souffle": 0.12
+          }
+        ]
+      },
+      "poses": {
+        "fatiguee": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ]
+        },
+        "offre": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            5,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -20,
+            0,
+            -12
+          ],
+          "RightArm": [
+            -20,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "soigne": {
+          "Spine": [
+            10,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -25,
+            0,
+            -9
+          ],
+          "RightArm": [
+            -25,
+            0,
+            9
+          ],
+          "LeftForeArm": [
+            -90,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -90,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            25,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            35,
+            0,
+            0
+          ]
+        },
+        "rire": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            1,
+            0,
+            0
+          ],
+          "Head": [
+            -4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -20,
+            0,
+            -12
+          ],
+          "RightArm": [
+            -20,
+            0,
+            12
+          ],
+          "LeftForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "Neck": [
+            -3,
+            0,
+            0
+          ]
+        },
+        "temoin_soin": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ]
+        },
+        "souvenir_mere": {
+          "Spine": [
+            1,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "contacts_heros": {
+        "sika": {
+          "Left": {
+            "acteur": "adjo",
+            "os": "RightHand",
+            "vers": "RightHandIndex1",
+            "part": 0.55,
+            "decalage": [
+              -0.0063,
+              0.016,
+              0.029
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              0,
+              0,
+              1
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              -1,
+              -0.2,
+              -0.1
+            ]
+          },
+          "Right": {
+            "acteur": "adjo",
+            "os": "LeftHand",
+            "vers": "LeftHandIndex1",
+            "part": 0.55,
+            "decalage": [
+              -0.004,
+              0.022,
+              0.031
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              0,
+              0,
+              1
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              1,
+              -0.2,
+              -0.1
+            ]
+          }
+        }
+      },
+      "objets": {
+        "lueur_Left": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "adjo",
+              "os": "RightHand",
+              "vers": "RightHandIndex1",
+              "part": 0.55,
+              "decalage": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "debut": 5.3,
+            "fin": 7.3,
+            "reste": 0,
+            "lumiere": 0.15,
+            "portee": 0.3,
+            "energie": 1,
+            "filaments": 2,
+            "epaisseur": 0.0025,
+            "rayon_max": 0.07,
+            "couleurs": [
+              "e9bd67",
+              "38e6dc",
+              "ffd98a"
+            ],
+            "couleur_lumiere": "ffe0a0"
+          }
+        ],
+        "lueur_Right": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "adjo",
+              "os": "LeftHand",
+              "vers": "LeftHandIndex1",
+              "part": 0.55,
+              "decalage": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "debut": 5.3,
+            "fin": 7.3,
+            "reste": 0,
+            "lumiere": 0.15,
+            "portee": 0.3,
+            "energie": 1,
+            "filaments": 2,
+            "epaisseur": 0.0025,
+            "rayon_max": 0.07,
+            "couleurs": [
+              "e9bd67",
+              "38e6dc",
+              "ffd98a"
+            ],
+            "couleur_lumiere": "ffe0a0"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 4.0,
+          "de": [
+            114.1,
+            1.65,
+            78.6
+          ],
+          "regard": [
+            111.1,
+            1.0,
+            79.8
+          ],
+          "champ": 48
+        },
+        {
+          "duree": 4.5,
+          "de": [
+            113.25,
+            1.5,
+            79.85
+          ],
+          "regard": [
+            111.6,
+            1.08,
+            79.9
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 2.1,
+          "de": [
+            113.5,
+            1.6,
+            79.2
+          ],
+          "regard": [
+            111.6,
+            1.25,
+            79.9
+          ],
+          "champ": 44
+        }
+      ],
+      "paumes_ouvertes": {
+        "adjo": [
+          "Left",
+          "Right"
+        ]
+      },
+      "debut_acteurs_courant": true,
+      "restaure_avant": [
+        "kossa_adjo_ecoute"
+      ],
+      "rythme_approche": {
+        "dernier": 9,
+        "vitesse": 1.6,
+        "rotation_deg_s": 180
+      }
+    },
+    "kossa_adjo_ecoute": {
+      "actif": false,
+      "lieux": {
+        "source_region": {
+          "actif": true
+        }
+      },
+      "duree": 2.4,
+      "debut_acteurs_courant": true,
+      "appoint": 0.25,
+      "acteurs": {
+        "ndeye": [
+          {
+            "temps": 0,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "doute",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "doute",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              110.2,
+              81.7
+            ],
+            "yaw": -43,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "doute",
+            "expression": 0.3
+          }
+        ],
+        "tano": [
+          {
+            "temps": 0,
+            "position": [
+              108.9,
+              82.2
+            ],
+            "yaw": -53.5,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "doute",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              108.9,
+              82.2
+            ],
+            "yaw": -53.5,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "doute",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              108.9,
+              82.2
+            ],
+            "yaw": -53.5,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "adjo",
+            "humeur": "doute",
+            "expression": 0.3
+          }
+        ],
+        "adjo": [
+          {
+            "temps": 0,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 55,
+            "pose": "fatiguee",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              111.6,
+              80.2
+            ],
+            "yaw": 55,
+            "pose": "fatiguee",
+            "souffle": 0.14,
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.35
+          }
+        ]
+      },
+      "poses": {
+        "fatiguee": {
+          "Spine": [
+            12,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ]
+        }
+      },
+      "pieds_au_sol": {
+        "adjo": true
+      },
+      "plans": [
+        {
+          "duree": 2.4,
+          "de": [
+            114.1,
+            1.65,
+            78.6
+          ],
+          "regard": [
+            111.1,
+            1.0,
+            79.8
+          ],
+          "champ": 48
+        }
+      ],
+      "debut_heros_courant": true,
+      "libere_heros_apres": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 0.9,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": true,
+            "vers_acteur": "adjo"
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              109.8,
+              78.8
+            ],
+            "yaw": 0,
+            "pose": "",
+            "regard": "adjo",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": true,
+            "vers_acteur": "adjo"
+          }
+        ]
+      }
     }
   },
   "distribution": {
@@ -67618,7 +68666,8 @@
     "ch3_04_soin": "gorge_groupe_soin",
     "ch14_palais_03_porte": "porte_mains",
     "ch14_palais_06_couronnement": "couronnement_fete",
-    "ch3_02_cle": "aya_cle_approche"
+    "ch3_02_cle": "aya_cle_approche",
+    "ch4_03_malade_2": "kossa_adjo_ecoute"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",

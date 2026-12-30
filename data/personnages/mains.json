@@ -280,6 +280,47 @@
      "pouce_releve_deg": 0
     }
    }
+  },
+  "vieille_remedes": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      0.031795,
+      0.024018,
+      0.018044
+     ],
+     "normale": [
+      -0.119051,
+      0.039684,
+      -0.992095
+     ],
+     "doigts": [
+      0.013707,
+      0.999171,
+      0.038322
+     ],
+     "pouce_releve_deg": 15
+    },
+    "Right": {
+     "centre_m": [
+      -0.032911,
+      0.009663,
+      0.018149
+     ],
+     "normale": [
+      0.09919,
+      0.079352,
+      -0.9919
+     ],
+     "doigts": [
+      -0.012953,
+      0.996834,
+      0.078451
+     ],
+     "pouce_releve_deg": 15
+    }
+   },
+   "_doc": "Paumes mesurées sur le GLB Ahou existant pour ce rôle seulement ; les autres corps Ahou gardent leur réglage."
   }
  }
 }

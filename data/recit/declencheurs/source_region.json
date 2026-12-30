@@ -49,6 +49,10 @@
     {"id": "nim", "position": [112.4, 15.4], "recit": "ch4_q_nim_cueillette", "verbe": "PRENDRE", "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.nim=en_cours", "rayon": 1.8},
     {"id": "pirogue", "position": [117.4, 14.8], "recit": "ch4_q_pirogue_trouvee", "verbe": "EXAMINER", "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.pirogue=en_cours", "rayon": 1.8}
   ],
+  "compagnons": [
+    {"id": "ndeye", "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
+    {"id": "tano", "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"}
+  ],
   "acteurs": [
     {"id": "ndeye_reveil", "personnage": "ndeye", "position": [-60, -32.4], "orientation_deg": -129, "si": "ch3.etape=reve|ch3.etape=bassin"},
     {"id": "ahou_exercice", "personnage": "ahou", "position": [-43, -40.6], "orientation_deg": 180, "si": "ch3.etape=exercice|ch3.etape=gorge"},
@@ -84,7 +88,7 @@
     {"id": "porteur", "personnage": "porteur_eau", "corps": "batelier", "position": [-33.6, -42], "orientation_deg": -30, "si": "!ch4.etape"},
     {"id": "cheffe", "personnage": "cheffe_kossa", "corps": "cheffe_kossa", "position": [87.2, 56.4], "orientation_deg": 40, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "mere_malade", "personnage": "mere_kossa", "corps": "mere_kossa", "position": [82.8, 71.2], "orientation_deg": -100, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
-    {"id": "adjo", "personnage": "adjo", "corps": "vieille_remedes", "position": [111.6, 80.2], "orientation_deg": -120, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
+    {"id": "adjo", "personnage": "adjo", "corps": "vieille_remedes", "position": [111.6, 80.2], "orientation_deg": 55, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "malade", "personnage": "villageois", "corps": "jeune_ekok", "position": [113.8, 65.4], "orientation_deg": -90, "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"},
     {"id": "pecheur_kossa", "personnage": "pecheur_kossa", "corps": "pecheur", "position": [89.8, 87], "orientation_deg": 130, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"},
     {"id": "semeuse", "personnage": "femme_riz", "corps": "pecheuse", "position": [104.4, 87], "orientation_deg": 170, "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart"},

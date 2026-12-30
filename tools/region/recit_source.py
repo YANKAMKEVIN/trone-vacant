@@ -35,10 +35,11 @@ ACTORS = {
     "cheffe_soir": (K, "cheffe_soir", [94.4, 50.6], 0, A("cheffe_kossa")), "soldat_1": (K, "soldat_1", [99, 55], 180, (A("garde_essomba") | {"combat": "soldats_kossa"})), "soldat_2": (K, "soldat_2", [101, 57], 190, (A("lancier_casque") | {"combat": "soldats_kossa", "personnage": "soldat_lance_b"})), "enfant_soir": (K, "enfant", [92.6, 52], 40, A("enfant_place")),
 }
 SICK, OPEN = "ch4.etape=fievre_kossa | ch4.etape=digue", "recit.ch4_03_kossa & !recit.ch4_05_rempart"
+COMPANIONS = [{'id': 'ndeye', 'si': 'ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue'}, {'id': 'tano', 'si': 'ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue'}]
 # Ces gens n'avaient pas de corps dans les petits lieux : on parlait à une place vide.
 CROWD = {
     "porteur": ("porteur_eau", "batelier", [-33.6, -42], -30, "!ch4.etape"), "cheffe": ("cheffe_kossa", "cheffe_kossa", [87.2, 56.4], 40, "ch4.etape=kossa | " + SICK), "mere_malade": ("mere_kossa", "mere_kossa", [82.8, 71.2], -100, "ch4.etape=kossa | " + SICK),
-    "adjo": ("adjo", "vieille_remedes", [111.6, 80.2], -120, "ch4.etape=kossa | " + SICK), "malade": ("villageois", "jeune_ekok", [113.8, 65.4], -90, "ch4.etape=kossa | " + SICK), "pecheur_kossa": ("pecheur_kossa", "pecheur", [89.8, 87], 130, OPEN),
+    "adjo": ("adjo", "vieille_remedes", [111.6, 80.2], 55, "ch4.etape=kossa | " + SICK), "malade": ("villageois", "jeune_ekok", [113.8, 65.4], -90, "ch4.etape=kossa | " + SICK), "pecheur_kossa": ("pecheur_kossa", "pecheur", [89.8, 87], 130, OPEN),
     "semeuse": ("femme_riz", "pecheuse", [104.4, 87], 170, OPEN), "guerisseuse_kossa": ("guerisseuse_kossa", "guerisseuse", [90.4, 46.6], 40, OPEN),
 }
 NORTH, SOUTH, EAST, WEST = (0, 180), (180, 0), (90, 90), (-90, -90)
@@ -89,7 +90,7 @@ def stealth():
 
 
 if __name__ == "__main__":
-    pose(source.PLACE, "recit_source", "chapitres 3 et 4", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, extras={"ndeye_rempart": ("ndeye", [92.9, 50.5], 235, "ch4.etape=rempart"), "tano_rempart": ("tano", [91.6, 50.9], 240, "ch4.etape=rempart")}, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("chiens_retour", "varans_1", "belvedere_singes"), trial_if="chapitre4.fini & !ch4.etape",
+    pose(source.PLACE, "recit_source", "chapitres 3 et 4", TRIGGERS, ACTORS, FIGHTS, LINES, PEOPLE, crowd=CROWD, companions=COMPANIONS, extras={"ndeye_rempart": ("ndeye", [92.9, 50.5], 235, "ch4.etape=rempart"), "tano_rempart": ("tano", [91.6, 50.9], 240, "ch4.etape=rempart")}, sounds=SOUNDS, herds=HERDS, slides=SLIDES, trial=("chiens_retour", "varans_1", "belvedere_singes"), trial_if="chapitre4.fini & !ch4.etape",
          folk_if={"novice": "!ch3.etape=fouille & !ch4.etape=siege", "enfant_a": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "enfant_b": "!ch3.etape=fouille & !ch4.etape=siege & !ch3.etape=mensonge", "pelerin": "!ch3.etape=fouille & !ch4.etape=siege", "kossa_riz": "!ch4.etape", "enfant_k": "!ch4.etape=rempart"})
     write("data/recit/discretion/source_region.json", {"_doc": "Écrit par tools/region/recit_source.py : la Cour fouillée (chapitre 3) dans la région. Valeurs [D].", "passages": stealth()}, 1)
     DRY = "kossa.digue_reparee | !ch4.etape"
