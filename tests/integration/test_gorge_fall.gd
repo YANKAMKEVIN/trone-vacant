@@ -45,7 +45,7 @@ func test_ndeye_lies_on_the_ground_after_the_bite() -> void:
 	for name_: String in heights:
 		lowest = minf(lowest, float(heights[name_]))
 		if name_ in LOW: assert_lt(float(heights[name_]), .5, name_ + " repose près du sol")
-	assert_almost_eq(lowest, .06, .02, "l’épaisseur du corps reste hors du sol")
+	assert_between(lowest, .04, .16, "les repères osseux restent au-dessus de leur surface skinnée, contrôlée séparément")
 	assert_between(float(heights.Hips),.04,.25,"le bassin est soutenu, pas suspendu")
 	assert_between(float(heights.Head),.04,.25,"la tête repose sans entrer dans le sol")
 	place.free()
@@ -58,7 +58,7 @@ func test_her_knees_give_way_before_the_ground_and_she_rises_from_her_back() -> 
 	for key: Dictionary in fall:
 		var pose := str(key.get("pose", ""))
 		if pose != "" and (order.is_empty() or order[order.size() - 1] != pose): order.append(pose)
-	assert_eq(order.slice(order.size() - 4), ["mordue", "flechit", "a_terre", "tombee"] as Array[String])
+	assert_eq(order, ["bras_garde", "mordue", "flechit", "a_terre", "couchee_bascule", "tombee_main_libre", "tombee_ecarte", "tombee_main_nuque", "tombee_coude_pose", "tombee"] as Array[String])
 	var poses: Dictionary = takes.gorge_dernier_chien.poses
 	assert_gt(float(poses.flechit.LeftLeg[0]), 80.0, "les genoux plient, elle ne tombe pas d'un bloc")
 	var heal: Dictionary = takes.gorge_premier_soin

@@ -8626,7 +8626,62 @@
             "souffle": 0.2
           },
           {
+            "temps": 3.8,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "couchee_bascule",
+            "souffle": 0.2,
+            "contact": 0
+          },
+          {
             "temps": 3.95,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_main_libre",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 4.15,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_ecarte",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 4.65,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_main_nuque",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 4.95,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_coude_pose",
+            "souffle": 0.2,
+            "contact": 1
+          },
+          {
+            "temps": 5.25,
             "position": [
               -97.75,
               96.95
@@ -8683,8 +8738,8 @@
           {
             "temps": 4.4,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -151.5,
             "pose": "",
@@ -8694,8 +8749,8 @@
           {
             "temps": 4.7,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -51.7,
             "pose": "",
@@ -8705,8 +8760,8 @@
           {
             "temps": 5.5,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -51.7,
             "pose": "genou",
@@ -8716,8 +8771,8 @@
           {
             "temps": 8.4,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -51.7,
             "pose": "genou",
@@ -8742,7 +8797,17 @@
               96.85
             ],
             "paume_sol": true,
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "direction_doigts": [
+              -0.743145,
+              0,
+              0.669131
+            ],
+            "pole_coude": [
+              -1,
+              0.04,
+              -0.15
+            ]
           }
         }
       },
@@ -8846,6 +8911,16 @@
             -10,
             0,
             0
+          ],
+          "_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            1,
+            0,
+            0
           ]
         },
         "mordue": {
@@ -8891,6 +8966,16 @@
           ],
           "LeftForeArm": [
             -60,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            1,
             0,
             0
           ]
@@ -8953,6 +9038,16 @@
           ],
           "RightForeArm": [
             -40,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
             0,
             0
           ]
@@ -9022,6 +9117,16 @@
             -60,
             0,
             0
+          ],
+          "_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
           ]
         },
         "tombee": {
@@ -9056,7 +9161,7 @@
             0
           ],
           "LeftUpLeg": [
-            0,
+            5.2,
             0,
             0
           ],
@@ -9066,22 +9171,22 @@
             0
           ],
           "RightUpLeg": [
-            -8,
+            1.2,
             0,
             8
           ],
           "RightLeg": [
-            15,
+            12,
             0,
             0
           ],
           "LeftArm": [
-            10,
             0,
-            -10
+            0,
+            -30
           ],
           "LeftForeArm": [
-            -15,
+            -110,
             0,
             0
           ],
@@ -9099,6 +9204,46 @@
             1,
             0,
             0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.39796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            -1,
+            0.04,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
           ]
         },
         "alerte": {
@@ -9198,6 +9343,591 @@
             -20,
             0,
             0
+          ]
+        },
+        "tombee_main_libre": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            10,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
+          ]
+        },
+        "tombee_ecarte": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            10,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.167,
+            0.04,
+            -0.186
+          ],
+          "_pole_coude_Left": [
+            0,
+            1,
+            0
+          ],
+          "_direction_doigts_Left": [
+            -0.669131,
+            0,
+            -0.743145
+          ]
+        },
+        "tombee_main_nuque": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -110,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.47796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            0,
+            1,
+            0
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
+          ]
+        },
+        "tombee_coude_pose": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -110,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.47796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            -1,
+            0.04,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
+          ]
+        },
+        "couchee_bascule": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -80,
+            0,
+            -12
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            10,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
           ]
         }
       },
@@ -9673,6 +10403,45 @@
             "humeur": "tristesse"
           },
           {
+            "temps": 0.15,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_coude_pose",
+            "souffle": 0.1,
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tristesse"
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_main_nuque",
+            "souffle": 0.1,
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tristesse"
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              -97.75,
+              96.95
+            ],
+            "yaw": -48.0,
+            "pose": "tombee_ecarte",
+            "souffle": 0.1,
+            "contact": 1,
+            "regard": "sika",
+            "humeur": "tristesse"
+          },
+          {
             "temps": 1.2,
             "position": [
               -97.75,
@@ -9742,8 +10511,8 @@
           {
             "temps": 0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_recul",
@@ -9755,8 +10524,8 @@
           {
             "temps": 4.8,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_recul",
@@ -9864,7 +10633,7 @@
             0
           ],
           "LeftUpLeg": [
-            0,
+            5.2,
             0,
             0
           ],
@@ -9874,22 +10643,22 @@
             0
           ],
           "RightUpLeg": [
-            -8,
+            1.2,
             0,
             8
           ],
           "RightLeg": [
-            15,
+            12,
             0,
             0
           ],
           "LeftArm": [
-            10,
             0,
-            -10
+            0,
+            -30
           ],
           "LeftForeArm": [
-            -15,
+            -110,
             0,
             0
           ],
@@ -9907,6 +10676,46 @@
             1,
             0,
             0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.39796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            -1,
+            0.04,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
           ]
         },
         "coude": {
@@ -9974,6 +10783,36 @@
             1,
             0,
             0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
           ]
         },
         "agenouillee": {
@@ -10289,6 +11128,36 @@
             1,
             0,
             0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
           ]
         },
         "assise_bras": {
@@ -10510,6 +11379,36 @@
             1,
             0,
             0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
           ]
         },
         "assise_lache": {
@@ -10587,6 +11486,504 @@
             1,
             0,
             0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
+          ]
+        },
+        "tombee_main_libre": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            10,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0
+          ],
+          "_pole_coude_Left": [
+            -1,
+            -0.3,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            0.743145,
+            0,
+            -0.669131
+          ]
+        },
+        "tombee_ecarte": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            10,
+            0,
+            -10
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.167,
+            0.04,
+            -0.186
+          ],
+          "_pole_coude_Left": [
+            0,
+            1,
+            0
+          ],
+          "_direction_doigts_Left": [
+            -0.669131,
+            0,
+            -0.743145
+          ]
+        },
+        "tombee_main_nuque": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -110,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.47796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            0,
+            1,
+            0
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
+          ]
+        },
+        "tombee_coude_pose": {
+          "_sol": [
+            1,
+            0.06,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Spine2": [
+            0,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            5.2,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            1.2,
+            0,
+            8
+          ],
+          "RightLeg": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -110,
+            0,
+            0
+          ],
+          "RightArm": [
+            -45,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -135,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.47796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            -1,
+            0.04,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
           ]
         }
       },
@@ -10599,7 +11996,17 @@
               96.85
             ],
             "paume_sol": true,
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "direction_doigts": [
+              -0.743145,
+              0,
+              0.669131
+            ],
+            "pole_coude": [
+              -1,
+              0.04,
+              -0.15
+            ]
           }
         },
         "tano": {
@@ -10962,8 +12369,8 @@
           {
             "temps": 0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_soutien",
@@ -10975,8 +12382,8 @@
           {
             "temps": 0.8,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_soutien",
@@ -10988,8 +12395,8 @@
           {
             "temps": 2.8,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_recul",
@@ -11001,8 +12408,8 @@
           {
             "temps": 3.5,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -90.0,
             "pose": "genou",
@@ -11014,8 +12421,8 @@
           {
             "temps": 5.1,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "genou",
@@ -11027,8 +12434,8 @@
           {
             "temps": 8.6,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "genou",
@@ -11867,8 +13274,8 @@
           {
             "temps": 0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "genou",
@@ -11878,8 +13285,8 @@
           {
             "temps": 1.4,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "",
@@ -11889,8 +13296,8 @@
           {
             "temps": 2.0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": 146.3,
             "pose": "",
@@ -12514,8 +13921,8 @@
           {
             "temps": 0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "genou",
@@ -12525,8 +13932,8 @@
           {
             "temps": 1.6,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "",
@@ -12536,8 +13943,8 @@
           {
             "temps": 10.0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -172.0,
             "pose": "",
@@ -61534,8 +62941,8 @@
           {
             "temps": 0,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou",
@@ -61547,8 +62954,8 @@
           {
             "temps": 5.6,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou",
@@ -61560,8 +62967,8 @@
           {
             "temps": 6.6,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_recul",
@@ -61573,8 +62980,8 @@
           {
             "temps": 12.6,
             "position": [
-              -98.7,
-              97.7
+              -98.9,
+              97.45
             ],
             "yaw": -59.7,
             "pose": "genou_recul",
@@ -61682,7 +63089,7 @@
             0
           ],
           "LeftUpLeg": [
-            0,
+            5.2,
             0,
             0
           ],
@@ -61692,22 +63099,22 @@
             0
           ],
           "RightUpLeg": [
-            -8,
+            1.2,
             0,
             8
           ],
           "RightLeg": [
-            15,
+            12,
             0,
             0
           ],
           "LeftArm": [
-            10,
             0,
-            -10
+            0,
+            -30
           ],
           "LeftForeArm": [
-            -15,
+            -110,
             0,
             0
           ],
@@ -61725,6 +63132,46 @@
             1,
             0,
             0
+          ],
+          "LeftFoot": [
+            84.8,
+            0,
+            0
+          ],
+          "RightFoot": [
+            76.8,
+            0,
+            0
+          ],
+          "_contact_Left": [
+            1,
+            0,
+            0
+          ],
+          "_contact_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_etendus_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            -0.39796,
+            0.044922,
+            0.53306
+          ],
+          "_pole_coude_Left": [
+            -1,
+            0.04,
+            -0.15
+          ],
+          "_direction_doigts_Left": [
+            -0.743145,
+            0,
+            0.669131
           ]
         },
         "coude": {
@@ -62191,7 +63638,17 @@
               96.85
             ],
             "paume_sol": true,
-            "doigts_etendus": true
+            "doigts_etendus": true,
+            "direction_doigts": [
+              -0.743145,
+              0,
+              0.669131
+            ],
+            "pole_coude": [
+              -1,
+              0.04,
+              -0.15
+            ]
           }
         },
         "tano": {

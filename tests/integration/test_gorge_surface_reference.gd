@@ -1,5 +1,5 @@
 extends GutTest
-## Le premier soin garde la surprise de Sika, mais ses vrais pieds et le crâne de Ndèye portent.
+## Le premier soin garde la surprise de Sika, avec des appuis mesurés sur les vrais maillages.
 const Lower := preload("res://tests/helpers/lower_body_surface_probe.gd")
 const Feet := preload("res://tests/helpers/foot_support_probe.gd")
 const Surface := preload("res://tests/helpers/skin_contact_probe.gd")
@@ -41,16 +41,17 @@ func test_real_kneeling_soles_and_skull_are_supported_without_cloth_under_the_fl
  feet.texture_path="res://assets/personnages/alma/alma_0.jpg";take.hero.model.skeleton.add_child(feet)
  var legs:=Lower.new();legs.model=take.actors.ndeye.model;legs.place=place;take.actors.ndeye.model.skeleton.add_child(legs)
  var head:=Surface.new();head.model=take.actors.ndeye.model;head.region="Head";take.actors.ndeye.model.skeleton.add_child(head)
+ var hand:=Surface.new();hand.model=take.actors.ndeye.model;hand.side="Left";take.actors.ndeye.model.skeleton.add_child(hand)
  var rows: Array=[]
  for phase: String in ["contact","retrait"]:
   var times: Array=[4.6,5.3,6.2,8.]
   if phase=="retrait":
    take.settle();take=_take(place,"gorge_premier_soin")
-   for probe: Node in [robe,feet,head,legs]:probe.get_parent().move_child(probe,probe.get_parent().get_child_count()-1)
+   for probe: Node in [robe,feet,head,legs,hand]:probe.get_parent().move_child(probe,probe.get_parent().get_child_count()-1)
    times=[.1,.6,1.2,2.4,3.3,4.8]
   for at: float in times:
    take._apply(at);await wait_process_frames(3)
-   robe.requested=true;feet.requested=true;head.requested=true;legs.requested=true
+   robe.requested=true;feet.requested=true;head.requested=true;legs.requested=true;hand.requested=true
    for frame in 8:
     await wait_process_frames(1)
     if not robe.requested and not feet.requested and not head.requested and not legs.requested:break
@@ -66,7 +67,16 @@ func test_real_kneeling_soles_and_skull_are_supported_without_cloth_under_the_fl
    var skull:=INF
    for point: Vector3 in head.points:
     var local:=place.to_local(point);skull=minf(skull,local.y-place.layout.ground_y(local.x,local.z))
-   if phase=="contact":assert_between(skull,-.003,.035,"arrière de tête posé sans flotter")
+   if phase=="contact":
+    # La main libre remplace désormais le terrain sous la nuque : contrôler le vrai contact.
+    var lowest:=Vector3(0,INF,0)
+    var top:=-INF
+    for point:Vector3 in head.points:
+     if point.y<lowest.y:lowest=point
+    for point:Vector3 in hand.points:top=maxf(top,point.y)
+    var gap:=preload("res://tests/helpers/triangle_nearest.gd").nearest(lowest,preload("res://tests/helpers/triangle_nearest.gd").build(hand.triangles),hand.triangles)
+    assert_lt(sqrt(float(gap.distance)),.008,"nuque réellement soutenue par la main")
+    assert_lte(top-lowest.y,.003,"main sous le crâne")
    rows.append({"phase":phase,"time":at,"robe":robe.result.duplicate(true),"feet":feet.result.duplicate(true),"skull_minimum":skull,"patient_legs":legs.result.duplicate(true)})
  print("GORGE_SURFACE_REFERENCE ",JSON.stringify(rows))
  var path:=OS.get_environment("TV_QA_GORGE_SURFACES")
