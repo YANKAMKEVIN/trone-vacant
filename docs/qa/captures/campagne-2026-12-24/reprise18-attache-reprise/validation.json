@@ -1,0 +1,16 @@
+{
+  "base_jeu": "954c766e",
+  "base_branche": "86300ac8b274bdbeb7edc3f885a9de0a8c53cf24",
+  "code_identique_entre_bases": true,
+  "candidat": {
+    "game/story/performance_prop.gd": "2c961c8ca6f8052f661e5fd6aa35bb59f7c4305eab55b8a85bfc6afd7595b502",
+    "tests/integration/test_performance_prop_handoff.gd": "46cb6734d66a158298508c44570ab5547d7ce86602879a59f1ffe09dad829fe0"
+  },
+  "tests": 4,
+  "assertions": 14,
+  "secondes": 3.45,
+  "headless": true,
+  "audio": "Dummy",
+  "fichiers_figes": 14032,
+  "derive": []
+}

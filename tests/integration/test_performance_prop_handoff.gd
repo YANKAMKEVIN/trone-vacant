@@ -38,3 +38,17 @@ func test_distinct_patient_mats_keep_their_own_owner():
  var mat:Node3D=first.objects.natte_fils_kossa.node;var other:Node3D=second.objects.natte_rempart.node
  assert_ne(mat,other);first.queue_free();await wait_process_frames(4)
  assert_false(is_instance_valid(mat));assert_true(is_instance_valid(other))
+func test_a_restore_that_leaves_then_returns_to_one_hand_keeps_the_same_object():
+ var place:=await _place();var old:=_take(place)
+ var phase:={"temps":0,"modele":"res://assets/personnages/variantes/acc_calebasse.glb","acteur":"sika","os":"RightHand","hauteur":.075}
+ Prop.update(old,"tissu_aube",[phase],0)
+ var cloth:Node3D=old.objects.tissu_aube.node;var identity:=cloth.get_instance_id()
+ var restored:=_take(place);Prop.update(restored,"tissu_aube",[{"temps":0,"modele":phase.modele,"point":[4.2,.012,3.5],"hauteur":.075}],0)
+ var current:=_take(place);Prop.update(current,"tissu_aube",[phase],0)
+ await wait_process_frames(4)
+ assert_true(is_instance_valid(cloth),"l'attache libérée de l'ancienne pose ne détruit pas la nouvelle")
+ if not is_instance_valid(cloth):return
+ assert_eq(cloth.get_instance_id(),identity)
+ assert_true(cloth.get_parent() is BoneAttachment3D)
+ assert_false(cloth.get_parent().is_queued_for_deletion())
+ assert_eq(current.objects.tissu_aube.node,cloth)

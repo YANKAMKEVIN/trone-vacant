@@ -39,6 +39,10 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		var bone := DialoguePose.bone_of(skeleton, str(phase.get("os", "RightHand"))) if skeleton != null else -1
 		if bone < 0: return
 		var holder := skeleton.get_node_or_null("Porte_" + key) as BoneAttachment3D
+		# Une reprise peut quitter puis retrouver cette main dans la même image.
+		if holder != null and holder.is_queued_for_deletion():
+			holder.name += "_Liberation"
+			holder = null
 		# Même main, nouveau geste : l'objet reste sur son attache (la quitter la libérerait).
 		if item.get_parent() != null and item.get_parent() != holder: item.get_parent().remove_child(item)
 		if holder == null:
