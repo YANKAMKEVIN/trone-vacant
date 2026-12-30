@@ -161,3 +161,6 @@ La patiente existe avant/après le soin et au rechargement, sur natte / coussin 
 ## Kossa — soin de la sœur (`954c766e`)
 
 Tisane au chevet, approche adaptée aux témoins réels, contacts stabilisés, ouverture des yeux, pivot avant remontée et repos final cohérent. Quête / texte / 2D / reprises préservés. **51 tests / 3 247 assertions**, 170,267 s ; 14 032 fichiers figés sans dérive. Revue du film et deux formats natifs, plus arrivée nord avec recul conditionnel de Tano. [Preuves et limites](../qa/captures/campagne-2026-12-24/reprise18-soeur/REVUE.md). Des avertissements de fermeture restent à attribuer ; parcours continu source 954 en cours. Prochain lot : tissu et départ d’Aya, sans dévoiler l’identité de la pèlerine. Aucune note 18 déduite des tests.
+
+
+C4 continu terminé sur `954c766e` : **364,533 s réelles / 2 461,350 s simulées, 91 repères, 19 696 images**, 14 032 fichiers sans dérive. État final identique à a21 hors temps +9,535 s, enveloppe et état relus. C4 2D natif : 40 sauvegardes relues, aucune erreur de script / matériau. Sept textures GPU historiques à la fermeture du continu. [Preuves et critique](../qa/captures/campagne-2026-12-24/reprise18-continuite-954/REVUE.md). Le tissu et le départ d’Aya sont absents des plans actuels : prochain lot, sans toucher aux prises de gravure du chapitre 12.

@@ -1,5 +1,10 @@
 # État du projet
 
+### 30 décembre — soin de la sœur vérifié en continuité
+
+C4 complet sur `954c766e` : **364,533 s réelles, 91 repères, 19 696 images**, 14 032 fichiers figés sans dérive. Sauvegarde reconstruite, état identique à `a21f0423` hors temps +9,535 s ; sept textures GPU historiques à la fermeture. C4 2D natif : **40 sauvegardes relues**, journal propre. [Revue ciblée](qa/captures/campagne-2026-12-24/reprise18-continuite-954/REVUE.md). Les défauts du tombeau sont confirmés : tissu et départ d’Aya seulement décrits, prochain lot en préparation.
+
+
 ### 30 décembre — sœur de Kossa : soin joué, validation continue en cours
 
 `954c766e`, avec `c896a3f5` (sonde de contacts incluant les blendshapes) et `dd91852a` (contournement depuis les vrais témoins). Tisane, mains, réveil, retrait et récupération ; Tano dégage l’appui si nécessaire. **51 tests / 3 247 assertions**, 14 032 fichiers figés sans dérive. Deux formats natifs de 645 images et une arrivée nord de 667 images. [Film, preuves et critique](qa/captures/campagne-2026-12-24/reprise18-soeur/REVUE.md). Fermeture étroite / nord : ressources encore utilisées, attribution en cours. Parcours continu C4 lancé sur la même source ; aucun 18/20 revendiqué.
