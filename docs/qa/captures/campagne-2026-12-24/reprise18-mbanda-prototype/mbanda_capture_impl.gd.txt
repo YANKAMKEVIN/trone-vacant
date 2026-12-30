@@ -1,0 +1,29 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var state:=Boot.debug_state("chapitre6_region")
+ state.flags.merge({"ch6.etape":"soins","deblocage.voie.soin":true,"recit.ch6_00_raccord":true,"recit.ch6_01_reve":true,"recit.ch6_02_patrouille":true},true)
+ state.position=Vector3(9,0,8.4);state.position.y=RoomLayout.load_place(state.place).ground_y(9,8.4)
+ ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false);place.story._set_exploring(false)
+ for i in 12:await tree.process_frame
+ if place.story.runner!=null:push_error("QA_UNEXPECTED_STORY");tree.quit(1);return
+ place.story.runner=StoryRunner.new(StoryCatalog.shared().scene("ch6_03_soins"),state.flags)
+ place.story.scene_started.emit("ch6_03_soins")
+ var first:Dictionary=place.story.runner.start()
+ place.story.cast.refresh()
+ await ScenePerformance.play(place.story,"mbanda_patient_brule",true)
+ var out:="/private/tmp/mbanda-care-v13-1170";DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/forge/recorder.gd").new();recorder.folder=out;recorder.limit=800;tree.root.add_child(recorder)
+ await ScenePerformance.play(place.story,"mbanda_soin_bras")
+ first=first.merged({"plan":"insert","objet":"bras_mbanda","geste":"","interlocuteur":"patient_mbanda"},true)
+ place.story._present(first)
+ for i in 96:await recorder.frame_rendered
+ place.story._end(false)
+ for i in 24:await recorder.frame_rendered
+ recorder.set_process(false)
+ FileAccess.open(out.path_join("scene.json"),FileAccess.WRITE).store_string(JSON.stringify({"images":recorder.frames,"prototype":true,"audio":false,"scene":"mbanda_soin_bras","controle_rendu":place.player.is_physics_processing(),"positions":{"sika":place.player.position}},"  "))
+ place.queue_free();recorder.queue_free()
+ for i in 24:await tree.process_frame
+ tree.quit()

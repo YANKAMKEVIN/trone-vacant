@@ -1,0 +1,10 @@
+{
+  "audio": false,
+  "controle_rendu": true,
+  "images": 379,
+  "positions": {
+    "sika": "(10.95, 1.6, 9.35)"
+  },
+  "prototype": true,
+  "scene": "mbanda_soin_bras"
+}

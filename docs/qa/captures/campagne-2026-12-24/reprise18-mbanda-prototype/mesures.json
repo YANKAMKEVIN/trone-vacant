@@ -1,0 +1,29 @@
+{
+  "source_base": "25d072213a14c2937dabd8fd17c547597962bd2d",
+  "prototype_hors_runtime": true,
+  "fichier_modifie": "data/recit/interpretation_3d.json",
+  "sha256_candidate": "8c46656c2c1db7db3815cc4d0f8ad42861891cf6fadc022bff3410e4ea916937",
+  "instants": [
+    3.9,
+    4.0,
+    4.1,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    6.9,
+    7.0
+  ],
+  "ecart_paume_surface_m": {
+    "Left": {
+      "min": 0.00199932765419157,
+      "max": 0.00199998317175246
+    },
+    "Right": {
+      "min": 0.00200035069062364,
+      "max": 0.00200144273151156
+    }
+  },
+  "limite": "Mesure manuelle de pose après remise à zéro du clip ; pas une preuve de contact de tous les doigts, ni une traversée réelle du chapitre."
+}

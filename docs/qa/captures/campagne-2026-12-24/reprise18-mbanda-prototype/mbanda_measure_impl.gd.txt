@@ -1,0 +1,54 @@
+extends RefCounted
+const SurfaceProbe=preload("res://tests/helpers/skin_contact_probe.gd")
+const Closest=preload("res://tests/helpers/triangle_nearest.gd")
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true)
+ var state:=Boot.debug_state("chapitre6_region")
+ state.flags.merge({"ch6.etape":"soins","recit.ch6_00_raccord":true,"recit.ch6_01_reve":true,"recit.ch6_02_patrouille":true},true)
+ state.position=Vector3(9,0,8.4);state.position.y=RoomLayout.load_place(state.place).ground_y(9,8.4)
+ ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false);place.player.set_physics_process(false)
+ for i in 12:await tree.process_frame
+ if place.story.runner!=null:place.story._end(false)
+ place.story.runner=StoryRunner.new(StoryCatalog.shared().scene("ch6_03_soins"),state.flags)
+ place.story.cast.refresh()
+ await ScenePerformance.play(place.story,"mbanda_patient_brule",true)
+ ScenePerformance.play(place.story,"mbanda_soin_bras")
+ var take:ScenePerformance
+ for child in place.get_children():
+  if child is ScenePerformance and child.id=="mbanda_soin_bras":take=child
+ take.set_process(false)
+ var model:CharacterModel=take.actors.patient_mbanda.model
+ var target=SurfaceProbe.new();target.model=model;target.region="LeftForeArm";target.triangle_region="LeftForeArm";model.skeleton.add_child(target)
+ for t in [3.9,4.,4.1,4.5,5.,5.5,6.,6.5,6.9,7.]:
+  take._apply(t);model.player.advance(0.)
+  place.player.model.tree.advance(0.)
+  (take.actors.patient_mbanda.pose as PerformancePose)._process_modification_with_delta(0.)
+  (take.hero.pose as PerformancePose)._process_modification_with_delta(0.)
+  target.requested=true;target._process_modification_with_delta(0.)
+  var data:={"temps":t,"erreurs":take.hero.pose.last_contact_error,"patient_tete":take.actors.patient_mbanda.pose.last_face,"triangles":target.triangles.size(),"recalage":target.rest_error}
+  if not target.triangles.is_empty():
+   var nearest:=Closest.build(target.triangles)
+   for side in ["Left","Right"]:
+    var palm:=PerformanceReach.palm(place.player.model.skeleton,side+"Hand",false)
+    data[side]={"cible":take.hero.pose._target(take.hero.pose.contacts[side]),"paume":palm.center,"ecart_peau":sqrt(float(Closest.nearest(palm.center,nearest,target.triangles).distance))}
+  if t==4.:
+   var calibration:={}
+   for side in ["Left","Right"]:
+    var current:Vector3=take.hero.pose._target(take.hero.pose.contacts[side])
+    var base:Vector3=current-(take.hero.pose.contacts[side].decalage as Vector3)
+    var top:=Vector3.INF;var normal:=Vector3.UP
+    for triangle:Array in target.triangles:
+     var hit:Variant=Geometry3D.segment_intersects_triangle(base+Vector3.UP*.4,base-Vector3.UP*.4,triangle[0],triangle[1],triangle[2])
+     if hit!=null and (top==Vector3.INF or (hit as Vector3).y>top.y):
+      top=hit;normal=((triangle[1] as Vector3)-(triangle[0] as Vector3)).cross((triangle[2] as Vector3)-(triangle[0] as Vector3)).normalized()
+      if normal.y<0.:normal=-normal
+    if top!=Vector3.INF:
+     var shift:=top+normal*.002-base
+     calibration[side]={"decalage":[shift.x,shift.y,shift.z],"normale":[normal.x,normal.y,normal.z]}
+   FileAccess.open("/private/tmp/mbanda-ray-contacts-v8.json",FileAccess.WRITE).store_string(JSON.stringify(calibration,"  "))
+  print(JSON.stringify(data))
+ take.settle();place.story._end(false);place.queue_free()
+ for i in 24:await tree.process_frame
+ tree.quit()
