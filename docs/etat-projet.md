@@ -1,5 +1,19 @@
 # État du projet
 
+### 30 décembre — sœur de Kossa au repos
+
+`28828f8c` : patiente distincte du frère, couchage / coussin, repos avant/après guérison et au rechargement, sans effet de quête ajouté. **11 tests / 194 assertions**, 9,706 s ; 14 015 fichiers figés sans dérive. Appui réel de tête contrôlé à moins de 6 mm, sans traversée du coussin. Deux états natifs minimisés / muets relus. [Preuves et critique](qa/captures/campagne-2026-12-24/reprise18-soeur-repos/REVUE.md). Le soin joué / la tisane restent en prototype ; le repos seul ne vaut pas scène terminée.
+
+
+### 30 décembre — fils de Kossa incarné, cadrage vérifié dans le vrai parcours
+
+`ed1d15a8` : enfant au repos avant/après le soin et au rechargement, approche contournant la natte, canalisation depuis les paumes, réveil synchronisé et réaction sobre de la mère. **47 tests / 1 052 assertions**, deux formats natifs de 604 images, C4 2D natif / 41 sauvegardes relues. [Preuves](qa/captures/campagne-2026-12-24/reprise18-enfant/REVUE.md).
+
+La première traversée révélait Sika coupée lors de la réplique de la mère. `a21f0423` recentre les plans concernés depuis les vraies arrivées : **51 tests / 1 733 assertions**, deux formats de 638 images. [Comparaison](qa/captures/campagne-2026-12-24/reprise18-cadrage-kossa/REVUE.md). Nouveau C4 continu terminé : **422,088 s réelles, 92 repères, 19 620 images**, 13 980 fichiers figés sans dérive ; état final strictement identique au parcours précédent, temps compris. Sika reste dans le cadre. [Revue et sauvegarde](qa/captures/campagne-2026-12-24/reprise18-continuite-a21/REVUE.md). Sept textures GPU historiques signalées à la fermeture, non corrigées.
+
+Prochain lot en prototype : sœur malade / tisane / mains sur le front. Le tombeau puis les chapitres suivants restent à reprendre. Matières et animations encore génériques par endroits ; aucun 18/20 global revendiqué.
+
+
 ### 30 décembre — soin d’Adjo, contacts et témoins
 
 `7ccec2d7` joue le soin avec mains mesurées, approche adaptée au vrai départ, lueur douce et retrait ; Ndèye / Tano se placent en retrait et la réplique finale garde le bon corps et son regard. Choix, gains, statistiques, textes, 2D, mouvements réduits et reprises conservés. **25 tests / 644 assertions**, haute qualité **4 / 517** (recoupement), verts. Deux formats natifs de 533 images, vidéo silencieuse de 22,208 s relue ; fermeture étroite 4 objets / 1 ressource encore ouverte. [Preuves et critique](qa/captures/campagne-2026-12-24/reprise18-adjo/REVUE.md). C4 continu depuis la vraie fin QA C3 terminé : 321,161 s, 93 repères, 13 863 fichiers sans dérive, état final identique à C6 hors temps +8,5 s ; C4 2D natif 35,603 s / 40 sauvegardes relues, vert. [Parcours et critique](qa/captures/campagne-2026-12-24/reprise18-continuite-7c/REVUE.md). Les pivots / l’idle et le rire demandent encore du travail artistique ; les deux autres malades et le tombeau restent à reprendre.

@@ -1,0 +1,20 @@
+{
+  "audio": false,
+  "etats": [
+    {
+      "guerie": false,
+      "pose_unique": 1,
+      "premiere_image": 0,
+      "prise": "kossa_soeur_fievre",
+      "yeux_fermes": 0.9
+    },
+    {
+      "guerie": true,
+      "pose_unique": 1,
+      "premiere_image": 60,
+      "prise": "kossa_soeur_repos",
+      "yeux_fermes": 0.0
+    }
+  ],
+  "images": 120
+}

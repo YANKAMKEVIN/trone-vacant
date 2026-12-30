@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_34353] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_sister_rest.gd
+[0m* test_feverish_and_recovering_patients_rest_without_quest_effects
+* test_save_reload_restores_the_same_patient_and_mat_without_replaying_dialogue
+* test_story_can_take_the_patient_and_mat_then_return_them_to_rest
+* test_departure_hides_the_patient_and_disables_his_collision
+* test_the_additional_patient_is_3d_only_and_does_not_replace_the_existing_brother
+* test_the_real_head_rests_on_the_existing_cushion_without_crossing_it
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_child_rest.gd
+[0m* test_feverish_and_recovering_children_rest_without_quest_effects
+* test_save_reload_restores_the_same_child_and_mat_without_replaying_dialogue
+* test_story_can_take_the_patient_and_mat_then_return_them_to_rest
+* test_departure_hides_the_patient_and_disables_his_collision
+* test_the_additional_patient_is_3d_only_and_does_not_replace_the_existing_brother
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               2
+Tests                11
+Passing Tests        11
+Asserts             194
+Time              9.706s
+
+
+[32m---- All tests passed! ----
+[0m

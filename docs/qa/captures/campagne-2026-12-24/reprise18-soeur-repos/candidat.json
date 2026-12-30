@@ -1,0 +1,11 @@
+{
+  "base": "84b6e22a5d173b6c7660cb5745dc9287a77b611b",
+  "candidate": {
+    "data/recit/interpretation_3d.json": "28281edd89a09aea80cd9b986bd21334f03ed76d84d943cdc52e742c87e67659",
+    "data/recit/personnages.json": "4c69d672292ccc4b35be05a1a1c68a90b715e40c942d698314b03874cf1d7091",
+    "data/i18n/en/recit/personnages.json": "85c955b37fb04956ae29bfc3e1fbb31b54f6d4ac72971891453e49d2006041c6",
+    "tests/integration/test_kossa_sister_rest.gd": "7d7b48b96b8f6f362753609c0aeb25f273ed99db2089c91239c7154e64631366"
+  },
+  "fichiers_figes": 14015,
+  "derive": []
+}

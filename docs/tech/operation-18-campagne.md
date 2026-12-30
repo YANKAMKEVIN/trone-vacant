@@ -152,3 +152,7 @@ Le parcours continu avait révélé Sika coupée à l’entrée. Un simple éloi
 ### Parcours continu C4 après recentrage — a21f0423
 
 Terminé en 422,088 s réelles : 92 repères, 19 620 images, 13 980 fichiers figés sans dérive. Sauvegarde finale strictement identique à ed1d15a8, temps compris ; enveloppe et état reconstruits. Revue ciblée : Sika reste dans le cadre dès la première réplique de la mère. Sept textures GPU historiques signalées à la fermeture, non corrigées. [Preuves et limites](../qa/captures/campagne-2026-12-24/reprise18-continuite-a21/REVUE.md). Le prototype du soin de la sœur reste hors production tant que les contacts ne sont pas crédibles.
+
+### Sœur de Kossa — repos persistant
+
+La patiente existe avant/après le soin et au rechargement, sur natte / coussin existants ; les drapeaux et récompenses sont inchangés. **11 tests / 194 assertions**, 9,706 s ; 14 015 fichiers figés sans dérive. Appui de tête réel à moins de 6 mm et aucune traversée avec le coussin, deux états natifs relus. [Preuves et critique](../qa/captures/campagne-2026-12-24/reprise18-soeur-repos/REVUE.md). Le soin joué / la tisane restent en prototype ; ne pas confondre ce repos validé avec la scène complète.
