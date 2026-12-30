@@ -19,6 +19,11 @@ static func _find(place: Place, key: String) -> ScenePerformance:
 	return null
 
 static func _play(holder: WeakRef, entry: Dictionary) -> void:
+	# Certaines poses reprennent un acteur que le récit vient de libérer en différé.
+	if bool(entry.get("apres_nettoyage",false)):
+		var pending_cast := holder.get_ref() as StoryCast
+		if pending_cast == null or not pending_cast.is_inside_tree(): return
+		await pending_cast.get_tree().process_frame
 	var cast := holder.get_ref() as StoryCast
 	if cast == null or not cast.is_inside_tree(): return
 	var key := str(entry.prise)

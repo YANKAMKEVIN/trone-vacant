@@ -189,7 +189,19 @@
  "herbes": {
   "pied": "2f4a22",
   "pointe": "a8c068",
-  "verte": "6a9440"
+  "verte": "6a9440",
+  "vides": [
+   {
+    "centre": [
+     83.5,
+     70.1
+    ],
+    "taille": [
+     2.8,
+     3.5
+    ]
+   }
+  ]
  },
  "nappes": [
   {
@@ -25171,7 +25183,10 @@
  "zones": [],
  "torches": [],
  "dialogue_lumiere": {
-  "energie": {"rapproche": 0.85, "gros_plan": 1.15},
+  "energie": {
+   "rapproche": 0.85,
+   "gros_plan": 1.15
+  },
   "couleur": "fff0df"
  }
 }

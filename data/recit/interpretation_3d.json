@@ -68438,6 +68438,254 @@
           }
         ]
       }
+    },
+    "kossa_enfant_fievre": {
+      "duree": 0.1,
+      "persistant": true,
+      "cede_au_recit": true,
+      "collisions_corps": true,
+      "acteurs": {
+        "fils_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          },
+          {
+            "temps": 0.1,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "tristesse",
+            "expression": 0.4,
+            "souffle": 0.12
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        }
+      },
+      "temoins": {
+        "fils_kossa": {
+          "yeux_fermes": 0.8,
+          "humeur": "tristesse",
+          "duree_yeux": 0.01
+        }
+      },
+      "repos_fixe": {
+        "fils_kossa": 0
+      },
+      "objets": {
+        "natte_fils_kossa": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              83.5,
+              0,
+              70.1
+            ],
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "hauteur": 0.156
+          }
+        ]
+      }
+    },
+    "kossa_enfant_repos": {
+      "duree": 0.1,
+      "persistant": true,
+      "cede_au_recit": true,
+      "collisions_corps": true,
+      "acteurs": {
+        "fils_kossa": [
+          {
+            "temps": 0,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "repos",
+            "expression": 0.2,
+            "souffle": 0.12
+          },
+          {
+            "temps": 0.1,
+            "position": [
+              83.5,
+              70.15
+            ],
+            "yaw": 0,
+            "pose": "couche",
+            "regard": "",
+            "humeur": "repos",
+            "expression": 0.2,
+            "souffle": 0.12
+          }
+        ]
+      },
+      "poses": {
+        "couche": {
+          "_sol": [
+            1,
+            0.09,
+            0
+          ],
+          "Hips": [
+            -90,
+            0,
+            0
+          ],
+          "Neck": [
+            0,
+            -8,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            0,
+            0,
+            -6
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            6
+          ],
+          "LeftLeg": [
+            14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            5,
+            0,
+            -8
+          ],
+          "RightArm": [
+            5,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -15,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        }
+      },
+      "temoins": {
+        "fils_kossa": {
+          "humeur": "repos"
+        }
+      },
+      "repos_fixe": {
+        "fils_kossa": 0
+      },
+      "objets": {
+        "natte_fils_kossa": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+            "temps": 0,
+            "point": [
+              83.5,
+              0,
+              70.1
+            ],
+            "rotation_deg": [
+              0,
+              180,
+              0
+            ],
+            "hauteur": 0.156
+          }
+        ]
+      }
     }
   },
   "distribution": {
@@ -68644,6 +68892,17 @@
         "orientation_deg": 0,
         "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
         "pendant": "ch4_07_ewane"
+      },
+      {
+        "id": "fils_kossa",
+        "personnage": "fils_kossa",
+        "corps": "enfant_bleu",
+        "position": [
+          83.5,
+          70.15
+        ],
+        "orientation_deg": 0,
+        "si": "ch4.etape=kossa | ch4.etape=fievre_kossa | ch4.etape=digue"
       }
     ],
     "portes_veilleuses": [
@@ -68706,6 +68965,20 @@
         "si": "recit.ch14_04_porte & ch14.etonde=tombee",
         "prise": "porte_corps",
         "sauf_scene": "ch14_04_porte"
+      }
+    ],
+    "source_region": [
+      {
+        "si": "ch4.etape=kossa & !kossa.malade_1 | ch4.etape=fievre_kossa & !kossa.malade_1 | ch4.etape=digue & !kossa.malade_1",
+        "prise": "kossa_enfant_fievre",
+        "sauf_scene": "ch4_03_malade_1",
+        "apres_nettoyage": true
+      },
+      {
+        "si": "ch4.etape=kossa & kossa.malade_1 | ch4.etape=fievre_kossa & kossa.malade_1 | ch4.etape=digue & kossa.malade_1",
+        "prise": "kossa_enfant_repos",
+        "sauf_scene": "ch4_03_malade_1",
+        "apres_nettoyage": true
       }
     ]
   },

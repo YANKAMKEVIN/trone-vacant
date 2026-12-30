@@ -4,7 +4,9 @@ extends RefCounted
 static func release_previous(place: Place, spec: Dictionary) -> void:
  for who: String in spec.get("acteurs", {}):
   for node: Node in place.get_children():
-   if node is ScenePerformance and node.actors.has(who): _release(node, who, false)
+   if node is ScenePerformance and node.actors.has(who):
+    _release(node, who, false)
+    if node.actors.is_empty() and bool(node.spec.get("cede_au_recit",false)): node.queue_free()
 
 static func release_all(take: ScenePerformance, deferred: bool = false) -> void:
  for who: String in take.actors.keys(): _release(take, who, deferred)
