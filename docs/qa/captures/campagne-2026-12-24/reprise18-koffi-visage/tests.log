@@ -1,0 +1,83 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_45746] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_face_life.gd
+[0m* test_every_hd_face_has_sane_marks
+* test_projected_marks_stay_on_the_face
+* test_moods_match_the_staging
+* test_eyes_blink_and_open_again
+* test_the_mouth_moves_only_while_words_are_written
+* test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it
+* test_bodies_without_an_hd_face_keep_their_look
+* test_eyes_turn_toward_the_person_and_ignore_what_is_behind
+* test_a_one_piece_body_finds_its_face_from_its_head_bone
+* test_headgear_rests_on_the_skull_above_the_eyes
+* test_a_body_taken_off_the_scene_asks_nothing_of_the_world
+[34m[ExpectedError][0m
+* test_a_tableau_can_hold_the_lids_closed_without_a_blink_reopening_them
+* test_koffi_keeps_a_restrained_mouth_without_flattening_joy_or_other_faces
+[1m13/13 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/integration/test_staged_hero_locomotion.gd
+[0m* test_a_staged_care_cancels_the_old_braking_clip_and_speed_in_every_mode
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               3
+Tests                31
+Passing Tests        31
+Asserts             444
+Time              11.494s
+
+
+[32m---- All tests passed! ----
+[0m

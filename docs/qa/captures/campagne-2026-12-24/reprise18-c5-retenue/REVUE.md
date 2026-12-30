@@ -17,7 +17,7 @@ Comparaisons : [Kamé avant](avant-002480.jpg) / [après](1170-002480.jpg) ; [Ko
 - Sauvegardes des deux formats **strictement identiques au témoin c3a**, temps joué compris. Textes, choix, effets et déplacements canoniques identiques ; seules les métadonnées de mise en scène changent.
 - **C5 2D complet, voie justice** sur le candidat fdc : **52,982 s réelles / 461,4 s simulées**, **55 sauvegardes relues**, aucune erreur de script / matériau, sources sans dérive. [Exécution](2d-execution.json), [journal](2d-moteur.log). Le dernier cadrage, ignoré par la 2D, ne change pas ces textes ou effets.
 - Données / traduction : **2 131 données valides**, **5 037 textes anglais complets**. Le cadrage final a aussi été vérifié dans le parcours natif, sans changement de code partagé.
-- La traversée 3D de tout le C5 depuis la vraie sauvegarde QA de fin C4 tourne séparément sur `fdc42833`. Aucun succès de ce parcours complet n’est déduit du parcours ciblé.
+- La traversée 3D de tout le C5 depuis la vraie fin C4 est terminée sur `fdc42833` : progression réussie / sauvegarde reconstruite, **film global refusé à cause du timeout Metal**. [Bilan distinct](../reprise18-continuite-fdc/REVUE.md).
 
 ## Contrôle QA exclu
 

@@ -1,0 +1,28 @@
+{
+  "audio": false,
+  "construite": true,
+  "etape": "soir",
+  "images": 486,
+  "reperes": [
+    {
+      "image": 1,
+      "texte": "Baisse ta capuche, voyageur. … Non. Remets-la."
+    },
+    {
+      "image": 98,
+      "texte": "Tu as les yeux de ta mère, et ici les murs ont des oreilles de la Lance."
+    },
+    {
+      "image": 195,
+      "texte": "Tu vas me livrer ?"
+    },
+    {
+      "image": 292,
+      "texte": "Je vais faire ce que je fais depuis sept ans : rien qui fasse brûler ce pays. Repars avant la lune."
+    },
+    {
+      "image": 389,
+      "texte": "(Koffi. L'aîné de la maison du Grenier. Il a choisi Essomba, ou Essomba l'a choisi.)"
+    }
+  ]
+}

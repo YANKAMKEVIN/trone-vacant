@@ -1,0 +1,16 @@
+{
+  "faits": {
+    "chapitre5_fini": true,
+    "cle": true,
+    "enveloppe": true,
+    "heros": "kame",
+    "justice": true,
+    "lieu": "savanes_region",
+    "nafi": true,
+    "niveau_sika": 13,
+    "province": true,
+    "sika_conservee": true,
+    "vent": true
+  },
+  "ok": true
+}

@@ -2986,3 +2986,8 @@ C4 continu `c3a837ac` clos : **417,690 s**, 90 repères / 19 831 images, sources
 
 
 C5 `fdc42833` / cadrage étroit `1b6f914a` : regard de Kamé plus droit face à Assiatou, jeu de Koffi retenu, coiffe cadrée avec le vrai panneau. Aucun texte / effet / choix changé ; sauvegardes ciblées strictement identiques avant/après. **33 tests / 197 assertions**, natifs ciblés en deux formats ; C5 2D justice terminé, **55 sauvegardes relues**. Revue complète 3D sur la vraie fin QA C4 en cours, non déclarée terminée. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-c5-retenue/REVUE.md). Sourire de Koffi / entrée de Kamé encore perfectibles ; capuche manquante décrite dans un brief. Même branche / PR #431, sans fusion.
+
+
+C5 continu `fdc42833` terminé depuis la vraie fin QA C4 : **74 repères / 30 146 images**, progression justice et sauvegarde reconstruite, clé / équipe Sika conservées. **Film global refusé**, un timeout Metal dans le recorder ; le succès du bot ne vaut pas validation visuelle. [Bilan explicite](qa/captures/campagne-2026-12-24/reprise18-continuite-fdc/REVUE.md). `3e8c8d0c` renforce l’admission des journaux et l’isolation des compilations, 24 tests Python QA ; incident de compilation sans profil signalé et contrôle exclu. Correction faciale de Koffi en cours de validation, aucune note 18.
+
+C5 : correction locale du sourire de Koffi livrée (`35f0f3ce`), 31 tests / 444 assertions verts. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-koffi-visage/REVUE.md).

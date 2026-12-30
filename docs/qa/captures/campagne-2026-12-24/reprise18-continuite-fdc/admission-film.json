@@ -1,0 +1,9 @@
+{
+  "source": "fdc42833483fbf04002ff234bf7936dd7b3e70bd",
+  "progression_ok": true,
+  "film_admis": false,
+  "raison": "ERROR: timeout waiting for fence",
+  "compteur_timeout": 1,
+  "fermeture_textures_gpu": 7,
+  "verificateur_corrige": "3e8c8d0c"
+}
