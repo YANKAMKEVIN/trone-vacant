@@ -33,6 +33,13 @@ class SessionCheckTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.check(log='WARNING: Combat « kouassi » introuvable dans ce lieu : la scène reprend.')
 
+    def test_a_graphics_timeout_rejects_the_film_even_after_bot_success(self):
+        with self.assertRaisesRegex(AssertionError, 'journal|moteur'):
+            self.check(log='ERROR: timeout waiting for fence\n   at: wait (drivers/metal/rendering_device_driver_metal3.cpp:54)')
+
+    def test_cleanup_warning_does_not_hide_the_functional_result(self):
+        self.check(log='WARNING: 7 RIDs of type "Texture" were leaked.')
+
     def test_headless_control_cannot_validate_native_film(self):
         with self.assertRaisesRegex(AssertionError, 'sans rendu'):
             self.check(controle_headless=True)

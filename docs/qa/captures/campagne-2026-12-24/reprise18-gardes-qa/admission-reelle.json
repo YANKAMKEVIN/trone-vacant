@@ -1,0 +1,13 @@
+{
+  "c4_c3a837ac": {
+    "admis": true
+  },
+  "c5_fdc42833": {
+    "progression_ok": true,
+    "film_admis": false,
+    "raison": "ERROR: timeout waiting for fence"
+  },
+  "test_regression_timeout_rouge_avant": true,
+  "profil_compilation_omis": "controle exclu et signal\u00e9",
+  "smoke_lanceur_isole": "compile_probe.py : QA_SCRIPT_COMPILED"
+}
