@@ -71,6 +71,7 @@ func run() -> void:
 	place.story.subtitle.hide_now()
 	place.story.cast.refresh()
 	if place.followers != null: place.followers.refresh(false)
+	preload("res://game/story/performance_group_frame.gd").prepare(place,spec)
 	_insert_marks()
 	for who: String in spec.get("acteurs", {}):
 		var body := StagingCast.find(place, place.story.cast, who)
@@ -354,7 +355,7 @@ func _insert_marks() -> void:
 		marker.set_meta("size", Vector3(.4, float(entry.get("hauteur", .1)), .4))
 		marker.set_meta("geste_insert", true)
 		if entry.has("de"):
-			marker.set_meta("camera_insert", {"oeil":place.to_global(_world(entry.de)), "vise":place.to_global(_world(entry.point)), "fov":float(entry.get("champ", 43))})
+			marker.set_meta("camera_insert", {"oeil":place.to_global(_world(entry.de)), "vise":place.to_global(_world(entry.get("regard_camera",entry.point))), "fov":float(entry.get("champ", 43))})
 		marks.add_child(marker)
 
 

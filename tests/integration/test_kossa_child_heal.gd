@@ -9,15 +9,15 @@ func before_each():
  Settings.values.set_switch("mouvements_reduits",false)
 func after_each():
  HeroNames.flags=names;Settings.values.set_switch("mouvements_reduits",reduced)
-func _director(size:Vector2i=Vector2i.ZERO) -> StoryDirector:
+func _director(size:Vector2i=Vector2i.ZERO,start:Vector2=Vector2(84.6,71.8)) -> StoryDirector:
  var state:=Boot.debug_state("chapitre4_region")
  state.flags.merge({"ch4.etape":"fievre_kossa","recit.ch4_03_kossa":true,"deblocage.voie.soin":true,"kossa.soignes":2,"kossa.malade_2":true,"kossa.malade_3":true,"allegeance.ndeye":0},true)
- state.position=Vector3(84.6,0,71.8);state.position.y=RoomLayout.load_place(state.place).ground_y(state.position.x,state.position.z)
+ state.position=Vector3(start.x,0,start.y);state.position.y=RoomLayout.load_place(state.place).ground_y(state.position.x,state.position.z)
  ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
  var place:=Place.create(state);place.shots_enabled=true
  if size==Vector2i.ZERO:add_child_autofree(place)
  else:
-  var view:=SubViewport.new();view.size=size;view.own_world_3d=true;add_child_autofree(view);view.add_child(place)
+  var view:=SubViewport.new();view.size=size*2;view.own_world_3d=true;add_child_autofree(view);view.add_child(place)
  place.story.set_process(false);place.story.set_physics_process(false);place.player.set_physics_process(false)
  await wait_process_frames(6)
  if place.story.runner!=null:place.story._end(false)
@@ -141,7 +141,27 @@ func test_ndeyes_real_face_stays_visible_above_the_dialogue_panel_in_both_format
   _outcome(d)
   assert_eq(str(d.staging.shot.get("qui","")),"ndeye");assert_eq(str(d.staging.shot.get("plan","")),"rapproche")
   var camera:=d.place.get_viewport().get_camera_3d()
-  var face:=d.staging._face("ndeye");var pixel:=camera.unproject_position(face)
+  var face:=d.staging._face("ndeye");var pixel:=camera.unproject_position(face)*.5
   assert_false(camera.is_position_behind(face));assert_between(pixel.x,12.,size.x-12.)
-  assert_between(pixel.y,12.,d.panel.box.get_global_rect().position.y-12.,"le vrai visage du locuteur passe au-dessus du vrai panneau")
+  assert_between(pixel.y,12.,d.panel.box.get_global_rect().position.y*.5-12.,"le vrai visage du locuteur passe au-dessus du vrai panneau")
   d._end(false);d.place.free();await wait_process_frames(4)
+
+func test_the_entry_insert_keeps_real_faces_inside_from_different_arrivals():
+ for size:Vector2i in [Vector2i(1170,540),Vector2i(960,540)]:
+  for start:Vector2 in [Vector2(84.6,71.8),Vector2(85.7,72.8),Vector2(81,71),Vector2(86,71.6),Vector2(82,71.6),Vector2(84,73.6),Vector2(84,69.6)]:
+   var d:=await _director(size,start);d.play(SCENE)
+   var entry:ScenePerformance
+   for child:Node in d.place.get_children():
+    if child is ScenePerformance and child.id=="kossa_mere_ecoute":entry=child;break
+   assert_not_null(entry)
+   if entry==null:return
+   entry.settle();await wait_process_frames(8)
+   assert_eq(str(d.runner.current().get("dit","")),"mere_kossa")
+   var camera:=d.place.get_viewport().get_camera_3d()
+   for who:String in ["sika","mere_kossa","fils_kossa"]:
+    var face:=d.staging._face(who)
+    for offset:Vector3 in [Vector3.ZERO,Vector3.UP*.15,Vector3.DOWN*.15,Vector3.RIGHT*.15,Vector3.LEFT*.15]:
+     var point:=face+offset;var pixel:=camera.unproject_position(point)*.5
+     assert_false(camera.is_position_behind(point));assert_between(pixel.x,8.,size.x-8.,"visage entier : "+who+" depuis "+str(start))
+     assert_between(pixel.y,8.,minf(d.panel.box.get_global_rect().position.y,d.panel.history_button.get_global_rect().position.y)*.5-8.)
+   d._end(false);d.place.free();await wait_process_frames(4)
