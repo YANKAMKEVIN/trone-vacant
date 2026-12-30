@@ -1,0 +1,202 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_43125] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_skin_contact_morphs.gd
+[0m* test_relative_and_normalized_morphs_match_the_displayed_skinned_vertices
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/test_performance_zone_path.gd
+[0m* test_routes_from_both_sides_and_behind_keep_every_segment_outside_the_patient_and_mother
+* test_direct_route_does_not_add_a_detour
+* test_waypoints_and_headings_follow_the_route_without_changing_later_gestures
+* test_an_arrival_inside_the_safety_margin_walks_out_without_teleporting
+* test_a_standing_witness_is_an_obstacle_from_several_arrivals
+* test_the_last_care_step_is_kept_separate_from_the_safety_margin
+* test_longer_routes_add_turns_without_truncating_the_path_or_later_gesture
+* test_an_occupied_destination_never_becomes_a_fake_clear_direct_route
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_sister_heal.gd
+[0m* test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+* test_skipping_keeps_the_unseen_caption_then_applies_rewards_once
+* test_reduced_motion_preserves_the_caption_and_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_quest
+* test_old_index_only_resume_does_not_replay_the_new_heal
+* test_a_heal_before_the_third_patient_keeps_its_original_consequences
+* test_canonical_witnesses_are_visible_without_recruitment_or_stat_changes
+* test_source_guests_leave_before_the_existing_rempart_cast
+* test_resume_after_the_shown_heal_does_not_repeat_the_gesture_or_reward
+* test_ndeyes_real_face_stays_visible_above_the_dialogue_panel_in_both_formats
+* test_the_entry_insert_keeps_real_faces_inside_from_different_arrivals
+* test_the_bed_cushion_and_infusion_return_once_after_the_dialogue
+* test_tano_yields_only_when_close_to_the_care_and_walks_backwards_without_a_quest_effect
+[1m13/13 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_sister_rest.gd
+[0m* test_feverish_and_recovering_patients_rest_without_quest_effects
+* test_save_reload_restores_the_same_patient_and_mat_without_replaying_dialogue
+* test_story_can_take_the_patient_and_mat_then_return_them_to_rest
+* test_departure_hides_the_patient_and_disables_his_collision
+* test_the_additional_patient_is_3d_only_and_does_not_replace_the_existing_brother
+* test_the_real_head_rests_on_the_existing_cushion_without_crossing_it
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_child_heal.gd
+[0m* test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+* test_skipping_keeps_the_unseen_caption_then_applies_rewards_once
+* test_reduced_motion_preserves_the_caption_and_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_quest
+* test_old_index_only_resume_does_not_replay_the_new_heal
+* test_a_heal_before_the_third_patient_keeps_its_original_consequences
+* test_canonical_witnesses_are_visible_without_recruitment_or_stat_changes
+* test_source_guests_leave_before_the_existing_rempart_cast
+* test_resume_after_the_shown_heal_does_not_repeat_the_gesture_or_reward
+* test_magic_uses_the_published_palms_without_stretching_arms_or_claiming_a_physical_touch
+* test_no_magic_is_created_before_the_existing_healing_unlock
+* test_ndeyes_real_face_stays_visible_above_the_dialogue_panel_in_both_formats
+* test_the_entry_insert_keeps_real_faces_inside_from_different_arrivals
+[1m13/13 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_adjo_contact.gd
+[0m* test_real_palm_skin_touches_without_crossing_including_approach_and_release
+ADJO_PALM 6.38686442985814 Left peau 0.00309367244511 croisements 0/0
+ADJO_PALM 6.38686442985814 Right peau 0.00239728533287 croisements 0/0
+ADJO_PALM 7.48686442985814 Left peau 0.00310428109505 croisements 0/0
+ADJO_PALM 7.48686442985814 Right peau 0.00240281153853 croisements 0/0
+ADJO_PALM 7.98686442985814 Left peau 0.00319453708004 croisements 0/0
+ADJO_PALM 7.98686442985814 Right peau 0.00260786335317 croisements 0/0
+ADJO_PALM 8.18686442985814 Left peau 0.00325047268342 croisements 0/0
+ADJO_PALM 8.18686442985814 Right peau 0.0026779305561 croisements 0/0
+ADJO_PALM 8.43686442985814 Left peau 0.00329325752837 croisements 0/0
+ADJO_PALM 8.43686442985814 Right peau 0.0027079638051 croisements 0/0
+ADJO_PALM 8.63686442985814 Left peau 0.00321255183762 croisements 0/0
+ADJO_PALM 8.63686442985814 Right peau 0.00260303408735 croisements 0/0
+ADJO_PALM 8.88686442985814 Left peau 0.0031172396884 croisements 0/0
+ADJO_PALM 8.88686442985814 Right peau 0.00236525602442 croisements 0/0
+* test_the_approach_avoids_the_patient_from_both_sides_and_behind
+* test_witnesses_walk_to_their_observation_places_without_crossing_the_other_bodies
+* test_walking_follows_the_actual_motion_without_backward_steps_or_excessive_speed
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m* test_played_robe_keeps_its_surface_above_the_ground
+* test_skipped_robe_keeps_its_surface_above_the_ground
+* test_reduced_robe_keeps_its_surface_above_the_ground
+* test_restored_robe_keeps_its_surface_above_the_ground
+* test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_sister_geometry.gd
+[0m* test_real_bodies_and_palms_remain_credible_from_four_arrivals
+Graphismes : niveau haut (Mac15,3)
+SISTER_CONTACTS (114.1, 66.2) [{"bas_du_corps":-0.00799155235290527,"crossings":[],"cue":0.525,"palms":{}},{"bas_du_corps":-0.00512027740478516,"crossings":[],"cue":1.225,"palms":{}},{"bas_du_corps":-0.00571393966674805,"crossings":[],"cue":1.925,"palms":{}},{"bas_du_corps":-0.000813484191894531,"crossings":[],"cue":2.625,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.15,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.2,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.6,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.8,"palms":{"Left":0.00663263531871986,"Right":0.00399700595472224}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":8.2,"palms":{"Left":0.00664148188200828,"Right":0.00399209276316895}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.0,"palms":{"Left":0.00662980008161483,"Right":0.00399721756503575}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.9,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":11.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.1,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":12.3,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.5,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.8,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":13.2,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":13.8,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":14.7,"palms":{}}]
+Graphismes : niveau haut (Mac15,3)
+SISTER_CONTACTS (110.7, 65.0) [{"bas_du_corps":-0.00160253047943115,"crossings":[],"cue":0.525,"palms":{}},{"bas_du_corps":-0.000543594360351562,"crossings":[],"cue":1.225,"palms":{}},{"bas_du_corps":-0.00049436092376709,"crossings":[],"cue":1.925,"palms":{}},{"bas_du_corps":-0.000525116920471191,"crossings":[],"cue":2.625,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.15,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.2,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.6,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.8,"palms":{"Left":0.00663937894879801,"Right":0.00400007298123452}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":8.2,"palms":{"Left":0.00663501701241591,"Right":0.00399436238455554}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.0,"palms":{"Left":0.00663518314518941,"Right":0.00399457390722817}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.9,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":11.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.1,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":12.3,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.5,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.8,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":13.2,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":13.8,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":14.7,"palms":{}}]
+Graphismes : niveau haut (Mac15,3)
+SISTER_CONTACTS (112.6, 63.1) [{"bas_du_corps":-0.0034717321395874,"crossings":[],"cue":0.525,"palms":{}},{"bas_du_corps":-0.00575411319732666,"crossings":[],"cue":1.225,"palms":{}},{"bas_du_corps":-0.000331401824951172,"crossings":[],"cue":1.925,"palms":{}},{"bas_du_corps":-0.000506401062011719,"crossings":[],"cue":2.625,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.15,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.2,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.6,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.8,"palms":{"Left":0.00663308891000845,"Right":0.00399742893662742}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":8.2,"palms":{"Left":0.00663467678363829,"Right":0.00399508684304038}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.0,"palms":{"Left":0.00663388275723378,"Right":0.00398944753314778}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.9,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":11.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.1,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":12.3,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.5,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.8,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":13.2,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":13.8,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":14.7,"palms":{}}]
+Graphismes : niveau haut (Mac15,3)
+SISTER_CONTACTS (112.6, 66.9) [{"bas_du_corps":0.00108504295349121,"crossings":[],"cue":0.525,"palms":{}},{"bas_du_corps":-0.00601160526275635,"crossings":[],"cue":1.225,"palms":{}},{"bas_du_corps":-0.000813484191894531,"crossings":[],"cue":1.925,"palms":{}},{"bas_du_corps":-0.000478982925415039,"crossings":[],"cue":2.625,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.15,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":3.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.2,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":5.6,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":6.8,"palms":{"Left":0.00663586353337716,"Right":0.00399732313846574}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":8.2,"palms":{"Left":0.0066354707150265,"Right":0.00399573696796609}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.0,"palms":{"Left":0.00664028627481913,"Right":0.00399531403457338}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.4,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":10.9,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":11.7,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.0,"palms":{}},{"bas_du_corps":0.00380337238311768,"crossings":[],"cue":12.1,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":12.3,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.5,"palms":{}},{"bas_du_corps":0.000999927520751953,"crossings":[],"cue":12.8,"palms":{}},{"bas_du_corps":0.0010000467300415,"crossings":[],"cue":13.2,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":13.8,"palms":{}},{"bas_du_corps":-0.00052642822265625,"crossings":[],"cue":14.7,"palms":{}}]
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_tomb_discovery.gd
+[0m* test_the_discovery_and_arrival_keep_one_real_cloth_and_no_extra_actor
+Graphismes : niveau haut (Mac15,3)
+* test_skipping_the_arrival_reaches_the_same_line_on_the_same_appuis
+Graphismes : niveau haut (Mac15,3)
+* test_reduced_motion_preserves_the_discovery_text_and_object
+Graphismes : niveau haut (Mac15,3)
+* test_2d_preserves_all_discovery_and_identity_lines
+Graphismes : niveau haut (Mac15,3)
+* test_the_real_pickup_keeps_the_body_out_of_the_stone_and_cloth_above_ground
+Graphismes : niveau haut (Mac15,3)
+* test_the_exchange_keeps_real_bodies_separate_and_transfers_one_cloth
+Graphismes : niveau haut (Mac15,3)
+* test_authentic_pre_animation_checkpoints_restore_the_right_phase_without_replaying_it
+Graphismes : niveau haut (Mac15,3)
+* test_a_checkpoint_before_the_departure_restores_the_holding_tableau
+Graphismes : niveau haut (Mac15,3)
+* test_a_played_cloth_does_not_change_the_shared_source_mesh
+Graphismes : niveau haut (Mac15,3)
+* test_the_transfer_never_exposes_the_new_bone_attachment_before_its_modifier
+Graphismes : niveau haut (Mac15,3)
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_chapter4_story.gd
+[0m* test_sika_is_never_called_alma
+* test_every_awaited_stage_is_set_by_a_scene
+* test_chapter_three_leads_into_chapter_four
+* test_the_chest_choice_records_curiosity_or_respect
+* test_ewane_is_spared_or_handed_over
+* test_the_departure_closes_part_one
+* test_chapter_parts_add_to_the_place_files_once
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/test_ch12_staging.gd
+[0m* test_every_reworked_scene_frames_its_speakers
+* test_those_who_speak_have_a_body
+* test_the_written_gestures_are_played
+* test_bakary_and_the_messenger_arrive
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_performance_prop_handoff.gd
+[0m* test_transferred_mat_survives_the_previous_take_and_leaves_with_its_current_owner
+KOSSA_MAT_BOUNDS [P: (-0.625, 0.0, -1.17), S: (1.25, 0.24, 2.34)]
+* test_untransferred_mat_leaves_with_its_original_take
+* test_distinct_patient_mats_keep_their_own_owner
+* test_a_restore_that_leaves_then_returns_to_one_hand_keeps_the_same_object
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_staged_hero_locomotion.gd
+[0m* test_a_staged_care_cancels_the_old_braking_clip_and_speed_in_every_mode
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_aya_key_reference.gd
+[0m* test_one_half_key_stays_owned_through_lift_hold_release_and_scene_end
+* test_old_saved_lines_restore_the_matching_tableau_including_reduced_motion
+* test_the_cord_is_supported_by_real_hand_skin_and_the_hand_does_not_cross_sika
+AYA_CORD_SKIN 1.7 distance 0.00253350829292
+AYA_CORD_SKIN 2.1 distance 0.00252022833039
+AYA_CORD_SKIN 2.6 distance 0.00251715683131
+AYA_CORD_SKIN 3.8 distance 0.00251715683131
+AYA_RELEASE_SKIN 0.0 distance 0.00251715683131
+AYA_RELEASE_SKIN 0.4 distance 0.00251878079431
+AYA_RELEASE_SKIN 0.8 distance 0.00252009841099
+* test_ayas_reply_and_the_key_remain_above_the_real_panel_in_two_formats
+[1m4/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts              14
+Tests                81
+Passing Tests        81
+Asserts            3926
+Time              255.165s
+
+
+[32m---- All tests passed! ----
+[0m

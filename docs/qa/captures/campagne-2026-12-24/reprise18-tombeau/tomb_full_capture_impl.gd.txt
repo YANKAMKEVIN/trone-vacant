@@ -1,0 +1,33 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var state:=Boot.debug_state("chapitre4_region");state.place="portes_veilleuses";state.moment="soir";state.position=Vector3(3.4,0,4.)
+ state.flags.merge({"ch4.etape":"tombeau","recit.ch4_06_soir":true},true);ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place);place.story.set_process(false);place.story.set_physics_process(false);place.player.set_physics_process(false)
+ for i in 12:await tree.process_frame
+ if place.story.runner!=null:place.story._end(false)
+ var out:="/private/tmp/tombeau-echange-complet-v28";DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/forge/recorder.gd").new();recorder.folder=out;recorder.limit=1500;tree.root.add_child(recorder)
+ place.story.play("ch4_06_tombeau");place.story.set_process(true)
+ var line:="";var since:=0;var marks:Array=[];var done:=false
+ while recorder.frames<1450 and not done:
+  await recorder.frame_rendered
+  if place.story.runner==null:
+   done=bool(state.flags.get("ch4.tombeau",false));break
+  if place.story.runner.current_kind()!="dit":continue
+  var text:=str(place.story.runner.current().get("texte",""))
+  if text!=line:line=text;since=recorder.frames;marks.append({"image":since,"texte":text})
+  if recorder.frames-since>=96:
+   if text.begins_with("(Aya reprend"):place.story._next()
+   else:place.story._next()
+ recorder.set_process(false)
+ FileAccess.open(out.path_join("scene.json"),FileAccess.WRITE).store_string(JSON.stringify({"images":recorder.frames,"reperes":marks,"depart_et_transition":done,"historique_depart":place.story.log.entries.any(func(entry:Dictionary)->bool:return str(entry.get("texte","")).begins_with("(Aya reprend")),"audio":false,"construite":true},"  "))
+ if place.story.runner!=null:place.story._end(false)
+ place.queue_free();recorder.queue_free()
+ for i in 24:await tree.process_frame
+ _stop_audio(tree.root)
+ for i in 12:await tree.process_frame
+ tree.quit(0 if done else 1)
+func _stop_audio(node:Node):
+ if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:node.stop();node.stream=null
+ for child in node.get_children():_stop_audio(child)

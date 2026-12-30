@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_43023] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tomb_discovery.gd
+[0m* test_the_discovery_and_arrival_keep_one_real_cloth_and_no_extra_actor
+Graphismes : niveau haut (Mac15,3)
+* test_skipping_the_arrival_reaches_the_same_line_on_the_same_appuis
+Graphismes : niveau haut (Mac15,3)
+* test_reduced_motion_preserves_the_discovery_text_and_object
+Graphismes : niveau haut (Mac15,3)
+* test_2d_preserves_all_discovery_and_identity_lines
+Graphismes : niveau haut (Mac15,3)
+* test_the_real_pickup_keeps_the_body_out_of_the_stone_and_cloth_above_ground
+Graphismes : niveau haut (Mac15,3)
+* test_the_exchange_keeps_real_bodies_separate_and_transfers_one_cloth
+Graphismes : niveau haut (Mac15,3)
+* test_authentic_pre_animation_checkpoints_restore_the_right_phase_without_replaying_it
+Graphismes : niveau haut (Mac15,3)
+* test_a_checkpoint_before_the_departure_restores_the_holding_tableau
+Graphismes : niveau haut (Mac15,3)
+* test_a_played_cloth_does_not_change_the_shared_source_mesh
+Graphismes : niveau haut (Mac15,3)
+* test_the_transfer_never_exposes_the_new_bone_attachment_before_its_modifier
+Graphismes : niveau haut (Mac15,3)
+[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_chapter4_story.gd
+[0m* test_sika_is_never_called_alma
+* test_every_awaited_stage_is_set_by_a_scene
+* test_chapter_three_leads_into_chapter_four
+* test_the_chest_choice_records_curiosity_or_respect
+* test_ewane_is_spared_or_handed_over
+* test_the_departure_closes_part_one
+* test_chapter_parts_add_to_the_place_files_once
+[1m7/7 passed.
+[0m[4m
+
+res://tests/unit/test_ch12_staging.gd
+[0m* test_every_reworked_scene_frames_its_speakers
+* test_those_who_speak_have_a_body
+* test_the_written_gestures_are_played
+* test_bakary_and_the_messenger_arrive
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_performance_prop_handoff.gd
+[0m* test_transferred_mat_survives_the_previous_take_and_leaves_with_its_current_owner
+KOSSA_MAT_BOUNDS [P: (-0.625, 0.0, -1.17), S: (1.25, 0.24, 2.34)]
+* test_untransferred_mat_leaves_with_its_original_take
+* test_distinct_patient_mats_keep_their_own_owner
+* test_a_restore_that_leaves_then_returns_to_one_hand_keeps_the_same_object
+[1m4/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               4
+Tests                25
+Passing Tests        25
+Asserts             459
+Time              44.774s
+
+
+[32m---- All tests passed! ----
+[0m

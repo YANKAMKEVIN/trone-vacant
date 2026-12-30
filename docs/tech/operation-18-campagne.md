@@ -164,3 +164,10 @@ Tisane au chevet, approche adaptée aux témoins réels, contacts stabilisés, o
 
 
 C4 continu terminé sur `954c766e` : **364,533 s réelles / 2 461,350 s simulées, 91 repères, 19 696 images**, 14 032 fichiers sans dérive. État final identique à a21 hors temps +9,535 s, enveloppe et état relus. C4 2D natif : 40 sauvegardes relues, aucune erreur de script / matériau. Sept textures GPU historiques à la fermeture du continu. [Preuves et critique](../qa/captures/campagne-2026-12-24/reprise18-continuite-954/REVUE.md). Le tissu et le départ d’Aya sont absents des plans actuels : prochain lot, sans toucher aux prises de gravure du chapitre 12.
+
+
+## Tombeau C4 — tissu visible et départ d’Aya (`c3a837ac`)
+
+Accessoire original indigo / or pâle (`989dcc45`), portage depuis les paumes réelles / deux coins distincts / correction locale par instance (`57390c4f`), puis découverte, ramassage, arrivée, dialogue, transmission et départ (`c3a837ac`). Le film a révélé une image de transfert incorrecte malgré un test de repère vert : les transformations des maillages sont désormais publiées avant le rendu. Anciennes reprises, geste passé, mouvements réduits et 2D conservent leurs descriptions / conséquences. Mystère du nom préservé ; prises de gravure C12 inchangées.
+
+**25 tests / 459 assertions** ciblés, puis **81 / 3 926** élargis, 14 038 fichiers figés sans dérive. Deux natifs construits, **1 288 images** chacun, 1170×540 / 960×540 ; film silencieux revu par échantillonnage et transfert contrôlé sur les images consécutives. [Preuves, défaut rejeté et critique](../qa/captures/campagne-2026-12-24/reprise18-tombeau/REVUE.md), [fonctionnement réutilisable](etoffes-interpretees.md). Continuité C4 et 2D complètes lancées sur le commit livré, pas encore validées. Une première capture continue utilisait un ancien dossier : conducteur interrompu / corrigé, exécution exclue des résultats. Tissu encore lisse, doigts stylisés, Vision / terre du tombeau à mieux matérialiser ; aucun 18/20 automatique. Suite : conclure cette validation puis revue actuelle du C5, avant de corriger les défauts réellement reproduits.

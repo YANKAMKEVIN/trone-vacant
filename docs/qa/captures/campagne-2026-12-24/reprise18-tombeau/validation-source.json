@@ -1,0 +1,31 @@
+{
+  "commit": "c3a837acf347471a28b9cf55c07f339fad1787f2",
+  "base": "954c766e",
+  "fichiers": 14038,
+  "candidats": {
+    "data/recit/interpretation_3d.json": "66c484089c0759f3bf46579b55e541be93a34b9d96feecb8b2bf208c9652aadf",
+    "data/recit/scenes/ch4_06_tombeau.json": "c6629eaabdb86b250a19506fe20fb686a6c132fb458582f94afb9c21e0cd1d73",
+    "assets/decor/recit/lambeau_aube.tscn": "d77a2eddb50c8edd4019840987aad5ef15d9629bba430f885e765ef4f3667c96",
+    "tools/assets/lambeau_aube.gd": "b50a18d800383983abe5d28191bd25aa67502c9192982ee287412fe9eafe2d78",
+    "docs/droits/registre.md": "d52c8d1153e7e91b6df588f5788ae40e90a66e32a21c2afbde0e4ee12654528a",
+    "tests/integration/test_tomb_discovery.gd": "b8818b46cc34a727805156ca7f251752c30011973af0ce759f023b9376c56764",
+    "game/story/performance_prop.gd": "f8fa30a3e0e68d2e5b097c26472eb0437895238c58901b25291fa1bbd912c049",
+    "game/story/performance_fabric_attachment.gd": "c2f8593b194003e72c3decd58dc3ecd1c6e7b0b7578546e96bee3a08ff9481b6",
+    "game/story/performance_binding.gd": "dd8a68be7f13994027dcdea2b24e9ef1672c7c06556dd72a5fd2776ac76a0151",
+    "tests/integration/test_performance_prop_handoff.gd": "46cb6734d66a158298508c44570ab5547d7ce86602879a59f1ffe09dad829fe0",
+    "game/characters/performance_pose.gd": "ac7c5d8ee21dea55f9c574d4dc2f39285b13226ec2449f5ec65bf81022cb32d3",
+    "game/story/performance_resume_phase.gd": "9aceca7eef941797c525cfe65f9229aa8c24c89acd9e18b448912dc78af4fa20",
+    "game/story/performance_fabric_surface.gd": "3849c4d4b6abc6ffcbf9591050b12139b892773999590389f583adc84804c903",
+    "data/personnages/mains.json": "e3ca11fd0bf1a23c2f55a55688ba9d88331a130251e36644b2d26430fee7d1a5",
+    "tests/helpers/skin_intersections.gd": "22c3c04645625c935065c52caf6226a1f7ef496b24fb694a0ec0bb2be4ef56ef",
+    "game/story/performance_objects.gd": "eea38802d6a0d8a545608c17dd7bfdb52edc416e39ad9c2d82083f2def2e86cf",
+    "game/story/performance_hero_base.gd": "c6c668b444a4304acd8400879f54a375d5bddf69089ffb11aa0ace7e9596388e",
+    "game/story/scene_performance.gd": "8ab16ce61dd0001fd8f0bdad06547f38856d218a968d5b859266bddb2e057c6f",
+    "tests/fixtures/recit/ch4_06_tombeau_954c.json": "7efcda6e622b5e53f4decbcaeefa1fc0d15b4410bbb6d5ef7f43a9f9777c2660",
+    "data/i18n/regles.json": "fbd549e80db88290a5f5a0de03c47e206e5d41f66adf3a8b1b35ad59aac35d30",
+    "tools/test_i18n_animation_bindings.py": "57ea8ec9f5455a6a01941e61d4a003ae192fd37d4f00606501731effbf45068d"
+  },
+  "verification_candidats_commit": true,
+  "changements_non_documentes": [],
+  "manifest_sha256": "ca39fa065975b632ff6148b2c66330e653c6f539dfa54ab44e4cdc685a7d4a76"
+}

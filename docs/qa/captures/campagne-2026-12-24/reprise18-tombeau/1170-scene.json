@@ -1,0 +1,37 @@
+{
+  "audio": false,
+  "construite": true,
+  "depart_et_transition": true,
+  "historique_depart": true,
+  "images": 1288,
+  "reperes": [
+    {
+      "image": 29,
+      "texte": "(La Vision s'ouvre. Sous la pierre, la terre a été creusée, puis refermée, il y a longtemps : un tombeau sans nom.)"
+    },
+    {
+      "image": 126,
+      "texte": "(Dans la terre, un lambeau de tissu indigo, brodé d'or pâle.)"
+    },
+    {
+      "image": 515,
+      "texte": "(Elle est venue sans bruit.) Une pèlerine, morte en arrivant. C'est elle qui t'a portée jusqu'ici."
+    },
+    {
+      "image": 612,
+      "texte": "Comment s'appelait-elle ?"
+    },
+    {
+      "image": 709,
+      "texte": "Je ne sais pas."
+    },
+    {
+      "image": 806,
+      "texte": "Elle m'a portée jusqu'ici, et personne ne sait son nom ?"
+    },
+    {
+      "image": 903,
+      "texte": "Elle savait le tien. C'était assez pour elle."
+    }
+  ]
+}

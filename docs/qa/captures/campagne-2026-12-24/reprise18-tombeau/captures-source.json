@@ -1,0 +1,28 @@
+{
+  "source": "c3a837acf347471a28b9cf55c07f339fad1787f2",
+  "construite": true,
+  "audio": "Dummy",
+  "volume_systeme_modifie": false,
+  "profil_qa_isole": true,
+  "fenetre_minimisee_des_creation": true,
+  "fps": 24,
+  "images_par_format": 1288,
+  "formats": [
+    [
+      1170,
+      540
+    ],
+    [
+      960,
+      540
+    ]
+  ],
+  "fichiers_source": 14038,
+  "derive": [],
+  "conducteurs": {
+    "tomb_full_capture.gd.txt": "60695864c5b48947c5f17d4f118838cc88d5a3c69e8d36bdf0b0503045c37838",
+    "tomb_full_capture_impl.gd.txt": "28e92ac137ef0797ad137d4ed40193298ba4ab95df4866756a7880fd4549598b",
+    "tomb_full_capture_narrow.gd.txt": "7d6f34ca5a271367beb0b35e8321bc4178118ac625a68736d753f6f0d4aa7eab",
+    "tomb_full_capture_narrow_impl.gd.txt": "f3db81d920b0c85e5a0163b9f8a06193d9c25cfc943d7c6167b0952fc183e45e"
+  }
+}

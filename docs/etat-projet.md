@@ -2973,3 +2973,10 @@ Comparaisons natives avant / orientation seule / cadrage 24° rejeté / cadrage 
 Couronnement construit canonique : **1 531 images / 63,792 s**, sans alerte détectée, natifs 260 / 1200 et fenêtres 8 / 10 / 48 / 50 / 52 s relus. Orientation des mains conservée au premier lien et aux derniers mots ; retrait et état final couverts par les tests. Balcon et panorama encore trop sommaires, finesse de la couronne / des doigts non aboutie ; ce banc n’est pas une nouvelle traversée depuis le siège.
 
 Parcours palais sur **76567ee9**, **13 140 fichiers Git** et assets / cache indépendants, zéro dérive : **1 293,89 s jouées / 130,47 s réelles**, terminé sans problème du bot. Session / enveloppe / reconstruction GameState valides, **payload final intégralement identique à 88f886e9**. Extrait Ngono → serment → salle du trône : 2 798 images ; natifs 2736 / 2785 relus, mains et cadre corrigés confirmés dans le vrai enchaînement. Sept textures GPU à la fermeture. Preuves `reference-serment-paumes/continuite-76567ee9.json` et natifs couronnement. Fenêtres minimisées, Dummy, MP4 sans son ; cadence fixe non assimilée à la fluidité humaine. Aucun 18/20.
+
+
+### Reprise 18 — tombeau C4 et transmission du tissu
+
+Jeu `c3a837ac`, accessoire `989dcc45`, système `57390c4f`. Découverte / ramassage / arrivée / remise du même lambeau / départ d’Aya désormais visibles. Dialogue cadré avec le panneau réel ; descriptions préservées en 2D et gestes non vus. Reprises anciennes et effets canoniques conservés. Une image fautive du transfert trouvée dans le film a été corrigée jusque dans les transformations rendues, sans assimiler les tests de repère à une validation visuelle.
+
+**25 tests / 459 assertions** ciblés, puis **81 / 3 926** élargis, 14 038 fichiers sans dérive ; deux natifs construits de 1 288 images, film muet et images critiques relus. C4 continu / 2D complets en cours sur ce commit. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-tombeau/REVUE.md). Tissage, expressions et perception de la terre / Vision restent à affiner ; aucune note 18 revendiquée. Même branche / PR #431, aucune fusion, WIP coiffure et onze imports audio préservés.
