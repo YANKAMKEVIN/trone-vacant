@@ -29,7 +29,7 @@
       "geste": "",
       "interlocuteur": "kame",
       "plan": "rapproche",
-      "cadrage": 0.1
+      "cadrage": 0.0
     },
     {
       "dit": "kame",
@@ -46,7 +46,7 @@
       "geste": "",
       "interlocuteur": "kame",
       "plan": "rapproche",
-      "cadrage": 0.1
+      "cadrage": 0.0
     },
     {
       "dit": "kame",
@@ -63,7 +63,7 @@
       "geste": "",
       "interlocuteur": "kame",
       "plan": "rapproche",
-      "cadrage": 0.1
+      "cadrage": 0.0
     },
     {
       "dit": "assiatou",
@@ -72,7 +72,7 @@
       "geste": "",
       "interlocuteur": "kame",
       "plan": "rapproche",
-      "cadrage": 0.1
+      "cadrage": 0.0
     },
     {
       "cinematique": false
