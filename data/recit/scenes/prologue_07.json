@@ -71,7 +71,10 @@
       "dit": "nale",
       "texte": "Une moitié pour toi, une moitié pour elle. Tant que vous les portez, vous ne serez jamais vraiment séparés.",
       "humeur": "tendresse",
-      "geste": ""
+      "geste": "",
+      "plan": "rapproche",
+      "interlocuteur": "kame",
+      "cadrage": 0.15
     },
     {
       "evenement": "jeu_scene",

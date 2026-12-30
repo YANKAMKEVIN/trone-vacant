@@ -1,0 +1,344 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_13680] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/restart18/hands_before_test.gd
+[0m* test_both_choices_touch_real_skin_and_clear_it_through_approach_and_release
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.05
+      at line 40
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.05
+      at line 41
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.1
+      at line 40
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.1
+      at line 41
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.15
+      at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.15
+      at line 41
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.2
+      at line 40
+[31m    [Failed]:  [0m[9] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.2
+      at line 41
+[31m    [Failed]:  [0m[9] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.25
+      at line 40
+[31m    [Failed]:  [0m[11] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.25
+      at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.3
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.3
+      at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.35
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.35
+      at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.4
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.4
+      at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.45
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.45
+      at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.5
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.5
+      at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.55
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.55
+      at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.6
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.6
+      at line 41
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.65
+      at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.65
+      at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.7
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.7
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.75
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.75
+      at line 41
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.8
+      at line 40
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.8
+      at line 41
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.85
+      at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.85
+      at line 41
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.9
+      at line 41
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.95
+      at line 40
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de la main vers Kamé : nale / 2.0
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.15
+      at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.15
+      at line 41
+[31m    [Failed]:  [0m[7] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.2
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.2
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.25
+      at line 40
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.25
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.3
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.3
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.35
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.35
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.4
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.4
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.45
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.45
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.5
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.5
+      at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.55
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.55
+      at line 41
+[31m    [Failed]:  [0m[11] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.6
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.6
+      at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.65
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.65
+      at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.7
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.7
+      at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.75
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.75
+      at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.8
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.8
+      at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.85
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.85
+      at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.9
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.9
+      at line 41
+[31m    [Failed]:  [0m[14] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.95
+      at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.95
+      at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : alma / 2.0
+      at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : alma / 2.0
+      at line 41
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de la main vers Kamé : alma / 2.05
+      at line 40
+[31m    [Failed]:  [0m[7] expected to equal [0]:  arêtes de Kamé vers la main : alma / 2.05
+      at line 41
+[31m    [Failed]:  [0m[14] expected to equal [0]:  arêtes de la main vers Kamé : alma / 2.1
+      at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : alma / 2.1
+      at line 41
+PROLOGUE_HAND_SKIN [{"ecart_paume":0.000826506641356203,"points":21,"qui":"nale","temps":1.4},{"ecart_paume":0.000910101804510911,"points":21,"qui":"nale","temps":1.45},{"ecart_paume":0.00113767810024955,"points":21,"qui":"nale","temps":1.5},{"ecart_paume":0.00118109772718123,"points":21,"qui":"nale","temps":1.55},{"ecart_paume":0.000230791724526994,"points":21,"qui":"nale","temps":1.6},{"ecart_paume":0.00000984948720059937,"points":23,"qui":"nale","temps":1.65},{"ecart_paume":0.000261250333409874,"points":25,"qui":"nale","temps":1.7},{"ecart_paume":0.00105221614855886,"points":25,"qui":"nale","temps":1.75},{"ecart_paume":0.00119065493641313,"points":22,"qui":"nale","temps":1.8},{"ecart_paume":0.000338266184533885,"points":19,"qui":"nale","temps":1.85},{"ecart_paume":0.00394184963677295,"points":14,"qui":"alma","temps":1.4},{"ecart_paume":0.00395273258460836,"points":14,"qui":"alma","temps":1.45},{"ecart_paume":0.00386612945729525,"points":14,"qui":"alma","temps":1.5},{"ecart_paume":0.0038605212219984,"points":14,"qui":"alma","temps":1.55},{"ecart_paume":0.00389544708698194,"points":14,"qui":"alma","temps":1.6},{"ecart_paume":0.00378660059215621,"points":14,"qui":"alma","temps":1.65},{"ecart_paume":0.00374152736628989,"points":14,"qui":"alma","temps":1.7},{"ecart_paume":0.00375283142915882,"points":14,"qui":"alma","temps":1.75},{"ecart_paume":0.00353380964912236,"points":14,"qui":"alma","temps":1.8},{"ecart_paume":0.00340927870789348,"points":14,"qui":"alma","temps":1.85}]
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/restart18/hands_before_test.gd
+[0m- test_both_choices_touch_real_skin_and_clear_it_through_approach_and_release
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.05
+          at line 40
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.05
+          at line 41
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.1
+          at line 40
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.1
+          at line 41
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.15
+          at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.15
+          at line 41
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.2
+          at line 40
+[31m    [Failed]:  [0m[9] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.2
+          at line 41
+[31m    [Failed]:  [0m[9] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.25
+          at line 40
+[31m    [Failed]:  [0m[11] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.25
+          at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.3
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.3
+          at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.35
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.35
+          at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.4
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.4
+          at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.45
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.45
+          at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.5
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.5
+          at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.55
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.55
+          at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.6
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.6
+          at line 41
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.65
+          at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.65
+          at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.7
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.7
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.75
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.75
+          at line 41
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.8
+          at line 40
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.8
+          at line 41
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.85
+          at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.85
+          at line 41
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de Kamé vers la main : nale / 1.9
+          at line 41
+[31m    [Failed]:  [0m[2] expected to equal [0]:  arêtes de la main vers Kamé : nale / 1.95
+          at line 40
+[31m    [Failed]:  [0m[1] expected to equal [0]:  arêtes de la main vers Kamé : nale / 2.0
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.15
+          at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.15
+          at line 41
+[31m    [Failed]:  [0m[7] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.2
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.2
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.25
+          at line 40
+[31m    [Failed]:  [0m[3] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.25
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.3
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.3
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.35
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.35
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.4
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.4
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.45
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.45
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.5
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.5
+          at line 41
+[31m    [Failed]:  [0m[8] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.55
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.55
+          at line 41
+[31m    [Failed]:  [0m[11] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.6
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.6
+          at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.65
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.65
+          at line 41
+[31m    [Failed]:  [0m[12] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.7
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.7
+          at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.75
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.75
+          at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.8
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.8
+          at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.85
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.85
+          at line 41
+[31m    [Failed]:  [0m[15] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.9
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.9
+          at line 41
+[31m    [Failed]:  [0m[14] expected to equal [0]:  arêtes de la main vers Kamé : alma / 1.95
+          at line 40
+[31m    [Failed]:  [0m[5] expected to equal [0]:  arêtes de Kamé vers la main : alma / 1.95
+          at line 41
+[31m    [Failed]:  [0m[13] expected to equal [0]:  arêtes de la main vers Kamé : alma / 2.0
+          at line 40
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de Kamé vers la main : alma / 2.0
+          at line 41
+[31m    [Failed]:  [0m[6] expected to equal [0]:  arêtes de la main vers Kamé : alma / 2.05
+          at line 40
+[31m    [Failed]:  [0m[7] expected to equal [0]:  arêtes de Kamé vers la main : alma / 2.05
+          at line 41
+[31m    [Failed]:  [0m[14] expected to equal [0]:  arêtes de la main vers Kamé : alma / 2.1
+          at line 40
+[31m    [Failed]:  [0m[4] expected to equal [0]:  arêtes de Kamé vers la main : alma / 2.1
+          at line 41
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           250/327
+Time              7.539s
+
+
+Ran Tests matching "test_both_choices_touch_real_skin"
+[31m---- 1 failing tests ----
+[0m

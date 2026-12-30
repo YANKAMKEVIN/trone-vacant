@@ -100,8 +100,8 @@ func _on_line(step: Dictionary) -> void:
 		return
 	var plan := str(step.get("plan", ""))
 	if introduced and plan.is_empty(): plan = "rapproche"
-	var move := cut.choice(who, not partner.is_empty()) if choosing and plan.is_empty() else \
-		cut.next_line(who, mood, not partner.is_empty(), plan)
+	var move := DialogueLens.line_move(cut.choice(who, not partner.is_empty()) if choosing and plan.is_empty() else \
+		cut.next_line(who, mood, not partner.is_empty(), plan), step)
 	for talking: String in _talk_until.keys():
 		if talking != who or silent:
 			_talk_until.erase(talking)
@@ -208,7 +208,7 @@ func _film(who: String, partner: String, move: Dictionary, object: String = "", 
 					kind = "rapproche"
 		side = DialogueFrame.side_of(face, other, _current_eye())
 		pose = DialogueFrame.frame(kind, face, other, side, settings.get("plans", {}))
-		pose = _unblocked(pose, face, kind, other, side)
+		pose = DialogueLens.line_frame(_unblocked(pose, face, kind, other, side), face, other, kind, move)
 	if bool(move.get("garde", false)) and not shot.is_empty() and camera != null and camera.current and (kind != DialogueCut.INSERT or str(shot.get("objet", "")) == object):
 		return
 	if _external_cut: move = move.merged({"coupe":true}, true)

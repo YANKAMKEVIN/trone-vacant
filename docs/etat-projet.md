@@ -3,11 +3,13 @@
 _Mis à jour le 2026-12-30._
 
 
-## Opération 18/20 — campagne entière relancée
+## Opération 18/20 — premier lot du prologue
 
-Programme courant : `docs/tech/operation-18-campagne.md`. Le contrôle des 24 parcours / variantes est en cours sur 5d6cbaac ; revue native du prologue actuel effectuée par échantillons, puis fenêtres ciblées en cours. Aucun 18/20 acquis. Accueil de Sika et mains du prologue en finition séparée.
+Aya a maintenant son vrai corps 3D à sa première prise de parole, après l’appel de Fatou ; deux visages au-dessus du panneau, sans changer l’héroïne ni la 2D. Mains de Nalé / Alma : base stable, doigts préparés, approche et retrait dégagés ; 66 poses mesurées, zéro traversée d’arête détectée dans les deux sens. Le raccord de la clé cadre Nalé, avec toute sa tête dans le 16:9. Durées, positions finales, textes, choix et effets conservés.
 
-Un échec C12 est identifié comme défaut du conducteur : après le geste du tombeau, il renvoyait Kamé vers le point déjà utilisé, malgré le déplacement réel de la mise en scène. Reprise d’un point d’attente corrigée, sans modifier objectifs / attentes / récit. **19 tests / 74 assertions verts**, chapitre 12 direct candidat complet **25,18 s**, contrôle sur commit figé à suivre. Premier GUT incomplet après indentation rejeté, aucune fausse suite verte revendiquée. Preuves `reprise18-conducteur-tombeau/`. Même branche / PR #431, aucune fusion, headless / Dummy, WIP tiers préservés.
+Cible **68 tests / 856 assertions**, haut **7 / 471**, verts ; prologue 2D complet **7,85 s**. Films construits des deux mains et d’Aya revus ; continuité du nouveau lot encore à exécuter. Preuves `reprise18-prologue-famille/`. Limites : expressions / doigts stylisés, faiblesse de Nalé et épuisement de Fatou à reprendre en contexte ; ouverture / arrivée d’Aya non animées, blancs forts aux Portes, sept textures à la fermeture. Aucun 18/20 acquis.
+
+Toute la campagne : premier contrôle **23/24 parcours verts sur 5d6cbaac**, sources inchangées ; seul échec, conducteur C12 revenant dans la pierre après le geste. Correction **e1dba4fb**, 19 tests / 74 assertions, puis C12 complet sur **13 549 fichiers figés sans dérive**, **23,58 s**, vert. Rapport initial rouge conservé. Programme `docs/tech/operation-18-campagne.md`, preuves `reprise18-etat-initial/` et `reprise18-conducteur-tombeau/`. Même branche / PR #431, sans fusion ; headless / Dummy, natifs minimisés / muets, WIP tiers préservés.
 
 ## Antichambre / Ngono — finition de la prise et des appuis
 

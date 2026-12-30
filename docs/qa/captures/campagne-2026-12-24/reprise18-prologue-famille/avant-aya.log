@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_13688] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/restart18/aya_before_test.gd
+[0m* test_aya_is_an_exclusively_3d_actor_for_this_prologue_scene
+[31m    [Failed]:  [0mMère Aya existe quand sa scène commence
+      at line 33
+* test_the_named_speaker_has_her_real_face_above_the_panel_in_both_formats
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+      at line 45
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+      at line 45
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+      at line 45
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+      at line 45
+[1m0/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/restart18/aya_before_test.gd
+[0m- test_aya_is_an_exclusively_3d_actor_for_this_prologue_scene
+[31m    [Failed]:  [0mMère Aya existe quand sa scène commence
+          at line 33
+- test_the_named_speaker_has_her_real_face_above_the_panel_in_both_formats
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+          at line 45
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+          at line 45
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+          at line 45
+[31m    [Failed]:  [0mla voix n’est pas remplacée par une caméra sur l’enfant
+          at line 45
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests      none
+Failing Tests         2
+Asserts            5/10
+Time              1.829s
+
+
+[31m---- 2 failing tests ----
+[0m

@@ -62,12 +62,23 @@ func refresh() -> void:
 		var stays := not after.is_empty() and StoryScene.holds(after, director.place.state.flags)
 		var here := not body in _fighting and (stays or (StoryScene.holds(str(member.si), director.place.state.flags) \
 			and (during.is_empty() or during == scene_id)))
+		here = here and _speaker_has_entered(str(member.get("depuis_locuteur", "")))
 		body.visible = here
 		body.process_mode = Node.PROCESS_MODE_INHERIT if here else Node.PROCESS_MODE_DISABLED
 		(body.get_node("Collision") as CollisionShape3D).disabled = not here
 		if member.get("pose") != null:
 			(member.pose as WorkPose).gesture = str(member.gesture)
 	preload("res://game/story/performance_aftermath.gd").refresh(self)
+
+
+## Une entrée après une voix d'appel se déduit de la scène, sans nouveau drapeau sauvegardé.
+func _speaker_has_entered(speaker: String) -> bool:
+	if speaker.is_empty(): return true
+	if director.runner == null: return false
+	for index in director.runner.scene.steps.size():
+		if str(director.runner.scene.steps[index].get("dit", "")) == speaker:
+			return director.runner.index >= index
+	return false
 
 
 ## Vrai si le personnage [param who] (modèle) est posé et visible dans le lieu : ses
@@ -115,6 +126,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	body.add_child(collider)
 	add_child(body)
 	members.append({"si": str(data.get("si_3d", data.get("si", ""))), "pendant": str(data.get("pendant", "")),
+		"depuis_locuteur": str(data.get("depuis_locuteur", "")),
 		"si_apres": str(data.get("si_3d_apres", "")), "body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
 
 

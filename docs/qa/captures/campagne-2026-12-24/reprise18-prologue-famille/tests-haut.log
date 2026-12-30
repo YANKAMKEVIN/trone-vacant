@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_13647] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_prologue_hand_choice.gd
+[0m* test_each_choice_keeps_its_flag_and_plays_only_its_hand
+* test_hand_reaches_the_real_child_then_releases_control_without_persistent_tableau
+* test_skip_and_reduced_motion_release_the_short_gesture_at_the_same_position
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_prologue_hand_surfaces.gd
+[0m* test_both_choices_touch_real_skin_and_clear_it_through_approach_and_release
+Graphismes : niveau haut (Mac15,3)
+PROLOGUE_HAND_SKIN [{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.4},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.45},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.5},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.55},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.6},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.65},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.7},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.75},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.8},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.85},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.4},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.45},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.5},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.55},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.6},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.65},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.7},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.75},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.8},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.85}]
+* test_after_either_choice_nales_real_face_keeps_priority_over_the_witness
+Graphismes : niveau haut (Mac15,3)
+NALE_AFTER_HAND_HEAD nale (1920, 1080) (871.3527, 184.9148) (1134.645, 573.9196)
+NALE_AFTER_HAND_HEAD nale (2340, 1080) (1081.11, 184.7266) (1344.691, 573.7491)
+NALE_AFTER_HAND_HEAD alma (1920, 1080) (782.8008, 190.3147) (1028.916, 568.7359)
+NALE_AFTER_HAND_HEAD alma (2340, 1080) (992.6304, 190.3763) (1238.579, 568.8635)
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_prologue_aya_reference.gd
+[0m* test_aya_is_an_exclusively_3d_actor_for_this_prologue_scene
+Graphismes : niveau haut (Mac15,3)
+* test_the_named_speaker_has_her_real_face_above_the_panel_in_both_formats
+Graphismes : niveau haut (Mac15,3)
+AYA_CHILD_HEAD (1920, 1080) Comment t'appelles-tu (1362.393, 228.26) (1549.602, 390.7274) panel 773.200012207031
+AYA_CHILD_HEAD (1920, 1080) Comment t'appelles-tu (397.301, 441.4469) (562.305, 578.7166) panel 773.200012207031
+AYA_CHILD_HEAD (1920, 1080) tu t'appelleras Sika (1362.385, 228.2391) (1549.621, 390.5823) panel 773.200012207031
+AYA_CHILD_HEAD (1920, 1080) tu t'appelleras Sika (397.4437, 441.3758) (562.4341, 578.6591) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) Comment t'appelles-tu (1572.389, 228.2401) (1759.626, 390.5841) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) Comment t'appelles-tu (607.4363, 441.379) (772.4278, 578.6631) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) tu t'appelleras Sika (1572.256, 228.2648) (1759.36, 390.9662) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) tu t'appelleras Sika (607.2126, 441.4965) (772.2073, 578.7027) panel 773.200012207031
+[1m2/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               3
+Tests                 7
+Passing Tests         7
+Asserts             471
+Time              17.833s
+
+
+[32m---- All tests passed! ----
+[0m

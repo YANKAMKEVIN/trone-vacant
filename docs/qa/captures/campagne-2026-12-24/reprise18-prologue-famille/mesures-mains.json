@@ -1,0 +1,22 @@
+{
+  "normal": {
+    "nale": {
+      "ecart_paume_max": 0.00311014820389257,
+      "points_contact_min": 3
+    },
+    "alma": {
+      "ecart_paume_max": 0.0020420594585571,
+      "points_contact_min": 2
+    }
+  },
+  "haut": {
+    "nale": {
+      "ecart_paume_max": 0.00311014820389257,
+      "points_contact_min": 3
+    },
+    "alma": {
+      "ecart_paume_max": 0.0020420594585571,
+      "points_contact_min": 2
+    }
+  }
+}

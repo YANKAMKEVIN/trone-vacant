@@ -1553,6 +1553,16 @@
             -30,
             0,
             0
+          ],
+          "_offset_contact_Right": [
+            -0.016109,
+            0.038238,
+            0.033713
+          ],
+          "_prise_Right": [
+            30,
+            21,
+            12
           ]
         },
         "main_enfant": {
@@ -1565,6 +1575,33 @@
             -90,
             0,
             0
+          ]
+        },
+        "survol": {
+          "Spine2": [
+            18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -70,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            -0.016109,
+            0.108238,
+            0.033713
+          ],
+          "_prise_Right": [
+            30,
+            21,
+            12
           ]
         }
       },
@@ -1589,13 +1626,25 @@
               -5
             ],
             "yaw": 180,
-            "pose": "tendre",
+            "pose": "survol",
             "contact": 0,
             "humeur": "tendresse",
             "regard": "kame"
           },
           {
-            "temps": 1.3,
+            "temps": 1.08,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "survol",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 1.4,
             "position": [
               0,
               -5
@@ -1607,13 +1656,25 @@
             "regard": "kame"
           },
           {
-            "temps": 2.0,
+            "temps": 1.85,
             "position": [
               0,
               -5
             ],
             "yaw": 180,
             "pose": "tendre",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.15,
+            "position": [
+              0,
+              -5
+            ],
+            "yaw": 180,
+            "pose": "survol",
             "contact": 1,
             "humeur": "tendresse",
             "regard": "kame"
@@ -1625,7 +1686,7 @@
               -5
             ],
             "yaw": 180,
-            "pose": "tendre",
+            "pose": "survol",
             "contact": 0,
             "humeur": "tendresse",
             "regard": "kame"
@@ -1676,16 +1737,16 @@
         {
           "duree": 2.5,
           "de": [
-            1.8,
-            1.6,
-            -4.9
+            -1.8,
+            1.45,
+            -6.7
           ],
           "regard": [
-            -0.1,
-            1.05,
-            -4.5
+            -0.18,
+            1.13,
+            -4.8
           ],
-          "champ": 47
+          "champ": 48
         }
       ],
       "temoins": {
@@ -1693,6 +1754,10 @@
           "humeur": "tristesse",
           "regard": "nale"
         }
+      },
+      "repos_fixe": {
+        "nale": 0,
+        "kame": 0
       }
     },
     "kame_main_alma": {
@@ -1714,6 +1779,16 @@
             -30,
             0,
             0
+          ],
+          "_offset_contact_Left": [
+            -0.008255,
+            0.040151,
+            0.008739
+          ],
+          "_prise_Left": [
+            15,
+            10.5,
+            6
           ]
         },
         "main_enfant": {
@@ -1726,6 +1801,33 @@
             -65,
             0,
             0
+          ]
+        },
+        "survol": {
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -30,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0.14174499999999998,
+            0.12015100000000001,
+            0.008739
+          ],
+          "_prise_Left": [
+            15,
+            10.5,
+            6
           ]
         }
       },
@@ -1750,13 +1852,25 @@
               -3.6
             ],
             "yaw": 90,
-            "pose": "tendre",
+            "pose": "survol",
             "contact": 0,
             "humeur": "tendresse",
             "regard": "kame"
           },
           {
-            "temps": 1.3,
+            "temps": 1.08,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "survol",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 1.4,
             "position": [
               1.1,
               -3.6
@@ -1768,13 +1882,25 @@
             "regard": "kame"
           },
           {
-            "temps": 2.0,
+            "temps": 1.85,
             "position": [
               1.1,
               -3.6
             ],
             "yaw": 90,
             "pose": "tendre",
+            "contact": 1,
+            "humeur": "tendresse",
+            "regard": "kame"
+          },
+          {
+            "temps": 2.15,
+            "position": [
+              1.1,
+              -3.6
+            ],
+            "yaw": 90,
+            "pose": "survol",
             "contact": 1,
             "humeur": "tendresse",
             "regard": "kame"
@@ -1786,7 +1912,7 @@
               -3.6
             ],
             "yaw": 90,
-            "pose": "tendre",
+            "pose": "survol",
             "contact": 0,
             "humeur": "tendresse",
             "regard": "kame"
@@ -1854,6 +1980,10 @@
           "humeur": "tristesse",
           "regard": "alma"
         }
+      },
+      "repos_fixe": {
+        "alma": 0,
+        "kame": 0
       }
     },
     "cles_aube_transmission": {
@@ -65390,6 +65520,20 @@
         "orientation_deg": 0,
         "si": "ch4.etape=siege & combat.siege_1 & combat.siege_2",
         "pendant": "ch4_07_ewane"
+      }
+    ],
+    "portes_veilleuses": [
+      {
+        "id": "aya_accueil_prologue",
+        "personnage": "mere_aya",
+        "position": [
+          0.45,
+          -7.0
+        ],
+        "orientation_deg": 165,
+        "pendant": "prologue_09",
+        "si": "!prologue.fini",
+        "depuis_locuteur": "mere_aya"
       }
     ]
   },

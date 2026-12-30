@@ -11,6 +11,19 @@ const PANEL_MARGIN := 0.06
 const FACE_SHOT_MAX := 5.0
 
 
+## Une composition locale doit être appliquée même après une réplique tenue.
+static func line_move(move: Dictionary, step: Dictionary) -> Dictionary:
+	if not step.has("cadrage"): return move
+	return move.merged({"cadrage": clampf(float(step.cadrage), 0.0, 0.45), "garde": false}, true)
+
+
+## Le cadrage par réplique conserve l'œil et le champ : seuls les sujets remontent ou descendent.
+static func line_frame(pose: Dictionary, face: Vector3, other: Vector3, kind: String, move: Dictionary) -> Dictionary:
+	if not move.has("cadrage"): return pose
+	var subject := (face + other) * 0.5 if kind == "large" else face
+	return pose.merged({"vise": DialogueFrame.aim_for(pose.oeil, subject, float(pose.fov), float(move.cadrage))}, true)
+
+
 ## Pose entre [param a] et [param b] à l'avancement [param k] (0 à 1) : œil, visée et champ.
 static func blend(a: Dictionary, b: Dictionary, k: float) -> Dictionary:
 	var at := ShotPlan.pose(a.oeil, a.vise, b.oeil, b.vise, k)

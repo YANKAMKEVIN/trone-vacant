@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_13573] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/restart18/hand_after_before.gd
+[0m* test_after_either_choice_nales_real_face_keeps_priority_over_the_witness
+NALE_AFTER_HAND_HEAD nale (1920, 1080) (748.8248, 207.7009) (891.8176, 397.8388)
+[31m    [Failed]:  [0m[190.137878417969] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+      at line 86
+NALE_AFTER_HAND_HEAD nale (2340, 1080) (955.9125, 208.0999) (1098.639, 397.7845)
+[31m    [Failed]:  [0m[189.684509277344] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+      at line 86
+NALE_AFTER_HAND_HEAD alma (1920, 1080) (1303.248, 208.2879) (1455.993, 396.9809)
+[31m    [Failed]:  [0m[188.692962646484] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+      at line 86
+NALE_AFTER_HAND_HEAD alma (2340, 1080) (1511.17, 209.1285) (1663.223, 397.8579)
+[31m    [Failed]:  [0m[188.729415893555] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+      at line 86
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/restart18/hand_after_before.gd
+[0m- test_after_either_choice_nales_real_face_keeps_priority_over_the_witness
+[31m    [Failed]:  [0m[190.137878417969] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+          at line 86
+[31m    [Failed]:  [0m[189.684509277344] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+          at line 86
+[31m    [Failed]:  [0m[188.692962646484] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+          at line 86
+[31m    [Failed]:  [0m[188.729415893555] expected to be > than [194.4]:  celle qui confie la clé n’est pas une petite figure derrière Fatou
+          at line 86
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           28/32
+Time              2.196s
+
+
+Ran Tests matching "test_after_either_choice_nales_real_face"
+[31m---- 1 failing tests ----
+[0m

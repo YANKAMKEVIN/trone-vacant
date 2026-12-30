@@ -1,0 +1,24 @@
+{
+  "base": "e1dba4fb + candidat prologue",
+  "fichiers": {
+    "distribution": "63311880c07756e3dafed88395199e926324371b50201237e6405b3c0f171dd2",
+    "interpretation": "57bdc05fdedd1489cbc964046ede2ed90a0f3786a6246374760bcd6b9bd6f460",
+    "scene": "0e18c58f8b11e6b0bd1426617898f07e4b2731c3a1da8f6b81c85577c92dd797"
+  },
+  "fin_dialogues": true,
+  "images": 383,
+  "reperes": [
+    {
+      "image": 1,
+      "texte": "Ouvrez… je vous en prie… ouvrez."
+    },
+    {
+      "image": 140,
+      "texte": "Comment t'appelles-tu, petite ?"
+    },
+    {
+      "image": 292,
+      "texte": "Ce n'est rien. Alors, pour l'instant, tu t'appelleras Sika."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_13629] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_prologue.gd
+[0m* test_arrival_scene_plays_and_shows_the_place_name
+* test_place_step_requests_the_travel
+[33m    --- Awaiting signal done or 6.0s  ---
+[0m* test_courtyard_has_people_to_talk_to
+* test_garden_scene_fights_the_soldiers_then_resumes
+[33m    --- Awaiting signal resolved or 60.0s  ---
+[0m* test_missing_fight_resumes_the_scene
+WARNING: Combat « personne » introuvable dans ce lieu : la scène reprend.
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] start (res://game/story/story_battle.gd:31)
+         [1] test_missing_fight_resumes_the_scene (res://tests/integration/test_prologue.gd:96)
+         [2] _place (res://tests/integration/test_prologue.gd:18)
+         [3] _end_wait (res://addons/gut/awaiter.gd:126)
+         [4] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+[34m[ExpectedError][0mExpected push_warning error containing 'introuvable'.  
+* test_title_closes_the_prologue
+* test_corridor_guard_catches_and_hideout_is_offered
+* test_passages_sleep_outside_the_prologue
+* test_cast_follows_the_story
+* test_corridor_guard_has_its_model
+* test_the_gate_handoff_plays_alma_and_restores_kames_party
+[33m    --- Awaiting signal done or 6.0s  ---
+[0m[1m11/11 passed.
+[0m[4m
+
+res://tests/integration/test_prologue_staging.gd
+[0m* test_found_children_and_nale_have_their_bodies_only_after_the_discovery
+* test_essomba_walks_to_the_door_and_resumes_from_his_saved_position
+* test_the_king_falls_offscreen_without_any_strike_being_played
+* test_a_saved_tableau_restores_without_replaying_the_film_or_the_dialogue
+* test_the_guard_is_filmed_without_a_duplicate_and_disappears_after_the_fight
+* test_nales_last_words_are_restrained_and_her_last_breath_precedes_the_announcement
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_prologue_hand_choice.gd
+[0m* test_each_choice_keeps_its_flag_and_plays_only_its_hand
+* test_hand_reaches_the_real_child_then_releases_control_without_persistent_tableau
+* test_skip_and_reduced_motion_release_the_short_gesture_at_the_same_position
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_prologue_hand_surfaces.gd
+[0m* test_both_choices_touch_real_skin_and_clear_it_through_approach_and_release
+PROLOGUE_HAND_SKIN [{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.4},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.45},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.5},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.55},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.6},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.65},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.7},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.75},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.8},{"ecart_paume":0.00311014820389257,"points":3,"qui":"nale","temps":1.85},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.4},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.45},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.5},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.55},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.6},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.65},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.7},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.75},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.8},{"ecart_paume":0.0020420594585571,"points":2,"qui":"alma","temps":1.85}]
+* test_after_either_choice_nales_real_face_keeps_priority_over_the_witness
+NALE_AFTER_HAND_HEAD nale (1920, 1080) (859.3774, 183.6964) (1136.786, 570.6175)
+NALE_AFTER_HAND_HEAD nale (2340, 1080) (1068.885, 183.6448) (1346.77, 570.4426)
+NALE_AFTER_HAND_HEAD alma (1920, 1080) (792.1877, 190.1724) (1044.087, 567.3525)
+NALE_AFTER_HAND_HEAD alma (2340, 1080) (1002.594, 190.1325) (1254.723, 567.2223)
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_prologue_aya_reference.gd
+[0m* test_aya_is_an_exclusively_3d_actor_for_this_prologue_scene
+* test_the_named_speaker_has_her_real_face_above_the_panel_in_both_formats
+AYA_CHILD_HEAD (1920, 1080) Comment t'appelles-tu (1365.188, 225.8059) (1554.18, 384.9667) panel 773.200012207031
+AYA_CHILD_HEAD (1920, 1080) Comment t'appelles-tu (399.5968, 439.4912) (564.7127, 577.9198) panel 773.200012207031
+AYA_CHILD_HEAD (1920, 1080) tu t'appelleras Sika (1365.455, 225.4844) (1554.593, 384.653) panel 773.200012207031
+AYA_CHILD_HEAD (1920, 1080) tu t'appelleras Sika (399.6227, 439.0843) (564.8519, 577.527) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) Comment t'appelles-tu (1575.37, 225.5824) (1764.468, 384.7436) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) Comment t'appelles-tu (609.9441, 439.17) (775.0587, 577.5775) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) tu t'appelleras Sika (1575.569, 225.3754) (1764.755, 384.5539) panel 773.200012207031
+AYA_CHILD_HEAD (2340, 1080) tu t'appelleras Sika (610.0914, 439.1126) (775.1823, 577.5947) panel 773.200012207031
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_story_actor_blocking.gd
+[0m* test_new_dialogue_actors_face_their_partner_and_leave_the_arrival_clear
+* test_the_fleuve_confession_leaves_space_for_the_arriving_companions
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_story_cast_battle.gd
+[0m* test_tidiane_yields_to_his_training_body_while_sekou_keeps_watching
+* test_fatou_yields_to_her_ally_body_while_alma_remains_at_the_gate
+* test_source_training_profiles_yield_their_actual_story_bodies
+* test_adult_tidiane_yields_during_the_commandment_exercise
+* test_both_perspectives_of_the_twins_duel_have_one_body_per_opponent
+* test_yande_yields_to_the_scout_encounter
+* test_capital_commanders_yield_to_their_siege_profiles
+* test_yande_has_a_body_for_her_meeting_and_bakary_replies
+* test_fleuve_confession_and_assault_have_their_speaking_bodies
+* test_the_chapter12_messenger_is_present_only_for_his_report
+* test_aya_is_present_for_the_pardon_but_absent_from_the_chapter4_chamber
+[1m11/11 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/integration/test_scene_performance.gd
+[0m* test_reloading_the_judgment_restores_massambas_wounded_body_without_replaying_victory
+* test_skip_and_full_playback_leave_the_same_reunion_tableau
+* test_reduced_motion_settles_without_a_camera_or_a_wait
+* test_defeated_massamba_keeps_his_posture_during_the_choice
+* test_assiatous_crouch_lowers_the_body_without_lifting_the_supporting_foot
+* test_the_rooftop_has_a_savannah_below_it_instead_of_an_empty_horizon
+* test_composed_shots_keep_the_performed_faces_inside_the_image
+* test_the_wounded_hands_stay_in_front_of_the_body_instead_of_behind_his_back
+* test_the_ceremony_keeps_its_cast_without_workers_crossing_the_portraits
+* test_resuming_after_the_victory_does_not_replay_the_guards_arrival
+* test_reunion_contacts_reach_the_child_without_stretching_the_arms
+* test_the_walk_clock_follows_the_movement_instead_of_sliding_at_constant_pace
+* test_the_wounded_portrait_tracks_the_actual_face_and_keeps_both_hands_in_frame
+* test_the_first_after_battle_frame_does_not_restore_a_healthy_body
+[1m14/14 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               9
+Tests                68
+Passing Tests        68
+Asserts             856
+Time              57.959s
+
+
+[32m---- All tests passed! ----
+[0m

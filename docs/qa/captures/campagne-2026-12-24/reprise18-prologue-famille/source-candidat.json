@@ -1,0 +1,21 @@
+{
+  "base": "e1dba4fb",
+  "statut": "candidat prologue, avant commit ; sources pertinentes inchangées depuis les dernières captures de main v4",
+  "fichiers": {
+    "data/recit/interpretation_3d.json": "4eb0d8fb7c487d04f2697f6991230b04c727c289ce63d532af43c1307021fa93",
+    "data/recit/scenes/prologue_07.json": "02727dcb6cf9f6d53831670634a9883f5434a06814fa0dd2da4873f707dfdcaf",
+    "data/recit/scenes/prologue_09.json": "0e18c58f8b11e6b0bd1426617898f07e4b2731c3a1da8f6b81c85577c92dd797",
+    "game/story/story_cast.gd": "63311880c07756e3dafed88395199e926324371b50201237e6405b3c0f171dd2",
+    "game/story/dialogue_lens.gd": "c214b876af1fb8b97551e22f78341200e625d139e7b3976795cca6394e2ae85a",
+    "game/story/dialogue_staging.gd": "ea84b3093a0772aa6fa1b1722e77c9c7be725bad8ee5ba6699a8ab8cc2bf4ae0",
+    "game/story/scene_performance.gd": "b2d466a02b8ef83440538d355439288961c674dd9f41fe2ca7eebfa6aa2d9962",
+    "game/characters/performance_pose.gd": "df77f5442d1e4c0c0a34f5c08061a9703fb85df99a94329ee6ad3a957b1c46d6",
+    "game/characters/performance_reach.gd": "8af48b716e12f0b454d29c534ae18cea73199aefe8467d0cd85905cec6193847",
+    "game/characters/performance_fingers.gd": "9d5911cc74e7f86f1fb38f955f03985d63dffe29cd0f2371bd3ae4e1b15b6b01",
+    "data/personnages/mains.json": "f4cc093effa1950cbd5265500ed003fbe94b6aec5cdf810cffbb1a03248942e8",
+    "data/personnages/modeles.json": "5f77785adac4d7b1ac152ed4c1881e14dcdea1936adeee441ddc9a9a5b822790"
+  },
+  "histoire_choix_effets_inchanges": true,
+  "audio": "Dummy",
+  "capture_minimisee_des_creation": true
+}
