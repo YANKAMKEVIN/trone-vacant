@@ -1,0 +1,20 @@
+{
+  "source": "5d6cbaac39a09835ad9796625e90d2d30b407df0",
+  "dimension": "3d",
+  "parcours": "chapitre12_capitale",
+  "mode": "headless",
+  "audio": "Dummy",
+  "cadence_fixe": 60,
+  "code": 1,
+  "delai_depasse": false,
+  "progression_reussie": false,
+  "ok": false,
+  "captures": [],
+  "erreurs": [
+    "BOT ÉCHEC {\"cinematiques\":[\"carton_chapitre12\"],\"flags\":[\"prologue.fini\",\"chapitre1.fini\",\"chapitre2.fini\",\"chapitre3.fini\",\"chapitre4.fini\",\"chapitre5.fini\",\"chapitre6.fini\",\"chapitre7.fini\",\"chapitre8.fini\",\"chapitre9.fini\",\"chapitre10.fini\",\"deblocage.lance\",\"deblocage.sabre\",\"deblocage.masse\",\"deblocage.changer\",\"deblocage.defendre\",\"deblocage.objets\",\"deblocage.feu\",\"deblocage.vent\",\"deblocage.foudre\",\"deblocage.eau\",\"deblocage.maitrise\",\"deblocage.maitrise.voies\",\"deblocage.assaut\",\"deblocage.commandement\",\"deblocage.garde_lointaine\",\"deblocage.voie.soin\",\"deblocage.voie.vision\",\"deblocage.voie.rempart\",\"deblocage.voie.voile\",\"deblocage.voie.appel\",\"deblocage.voie.lien\",\"deblocage.etreinte\",\"nafi.compagne\",\"ndeye.compagne\",\"coumba.compagne\",\"yande.compagne\",\"heros\",\"ch7.choix\",\"allegeance.ndeye\",\"ch11.etape\",\"chapitre11.fini\",\"alma.nommee\",\"equipe.commune\",\"deblocage.voie.foudre\",\"deblocage.liee.lance_d_orage\",\"deblocage.liee.braise_de_vie\",\"objectif\",\"region.gue\",\"region.capitale\",\"cinematique.carton\",\"region.gue.rallume\",\"aide.marcher\",\"aide.courir\",\"aide.courir_ch1\",\"aide.examiner\",\"aide.partir\",\"ch12.etape\",\"recit.ch12_00_depart\",\"eclairage\",\"voyage.carte\",\"recit.ch12_01_camp\",\"ch12.aya\",\"recit.ch12_aya_01_portes\",\"recit.ch12_aya_02_chambre\",\"deblocage.liee.source_des_veilleuses\",\"unite.veilleuses\",\"recit.ch12_aya_03_tombeau\"],\"heros\":\"kame\",\"modele\":\"res://assets/personnages/kame_adulte/kame_adulte.glb\",\"ok\":false,\"places\":[\"gue_region\",\"portes_veilleuses\",\"chambre_aya\",\"portes_veilleuses\"],\"position\":[4.71439218521118,2.57827687263489],\"problems\":[\"parcours STUCK au point 0 de portes_veilleuses\",\"parcours inachevé : étape 5 sur 15 (portes_veilleuses)\",\"drapeau absent : ch12.etape=fin\",\"drapeau absent : combat.patrouille_faubourg\",\"drapeau absent : ch12.awa=faite\",\"drapeau absent : awa.rejoint\",\"drapeau absent : deblocage.liee.lame_fantome\",\"drapeau absent : lettres.ebongue\",\"drapeau absent : combat.geoles\",\"drapeau absent : deblocage.liee.brume_du_fleuve\",\"drapeau absent : ch12.mariam=faite\",\"drapeau absent : mariam.liberee\",\"drapeau absent : bakary.change_de_camp\",\"drapeau absent : chapitre12.fini\",\"drapeau absent : ch12.pierre=faite\",\"drapeau absent : deblocage.liee.muraille_d_ekondo\",\"drapeau absent : ch12.orage=faite\",\"drapeau absent : deblocage.liee.oeil_de_l_orage\",\"drapeau absent : ch12.fauve=faite\",\"drapeau absent : deblocage.liee.fauve_de_braise\",\"drapeau absent : ch12.buffle=faite\",\"drapeau absent : deblocage.liee.pas_du_buffle\"],\"route\":\"portes_veilleuses\",\"scenes\":[\"ch12_00_depart\",\"ch12_carte\",\"ch12_aya_03_tombeau\"],\"seconds\":20.88,\"status\":\"STUCK\"}"
+  ],
+  "secondes_reelles": 5.36,
+  "revue_visuelle": "non_applicable",
+  "essai_humain": false,
+  "son_ecoute": false
+}

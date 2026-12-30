@@ -1,0 +1,10 @@
+{
+  "base": "1ed05c56",
+  "statut": "candidat non committ\u00e9 au moment du premier contr\u00f4le",
+  "fichiers": {
+    "core/bot/bot_route.gd": "ed7b8f7ee0566ce58dbd8ef82dbcf2edfca7783e290f2ac1a06171a3edafd40b",
+    "game/bot/bot_driver.gd": "db59b98fb41d404856e234a35230296edf7ed8c9e062191fd41b9fcbd8bbea79",
+    "tests/unit/test_bot_route.gd": "0ede74564ec207cae7b396674730ca2c1cd3dc4e2225b1cfe2ea8f63f0737d73"
+  },
+  "narration_et_attentes_modifiees": false
+}

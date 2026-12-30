@@ -135,6 +135,13 @@ func on_travel() -> void:
 	_since_progress = 0.0
 
 
+## Une mise en scène a déplacé le héros pendant l’action déjà déclenchée à ce point.
+## Ne pas le renvoyer vers ce point ; une conversation immobile garde sa pause.
+func after_scene(before: Vector2, after: Vector2) -> void:
+	if is_holding() and before.distance_to(after) > arrive_radius:
+		on_travel()
+
+
 ## Arrivé, ou en marche vers le tout dernier point (une scène du récit peut l'arrêter juste avant).
 func at_end() -> bool:
 	return status == Status.ARRIVED or (status == Status.RUNNING and index >= waypoints.size() - 1)

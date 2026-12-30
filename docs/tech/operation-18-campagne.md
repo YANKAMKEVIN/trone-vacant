@@ -1,0 +1,40 @@
+# Opération 18/20 — reprise de toute la campagne
+
+Reprise autorisée le 30 décembre 2026. Même branche `codex/kelenga-arrivee-tribut`, PR #431, aucune fusion. Base de code : `5d6cbaac` ; documentation de livraison : `1ed05c56`. `origin/main` vérifié : `c1c889a6`, aucun nouvel apport distant depuis le lot Ngono. WIP coiffure et onze imports audio préservés.
+
+## Méthode et condition de sortie
+
+Chaque chapitre passe par une séquence jouée, une revue native, un registre de défauts reproduits, des correctifs avec tests et preuves, puis une reprise continue identifiée. Les anciennes critiques ne sont pas assimilées à des défauts actuels. Histoire, choix, identités, statistiques et fins conservés ; gros changements narratifs proposés séparément. Audio réservé à Kevin ; tests headless / Dummy, natifs minimisés / Dummy, volume système et sauvegarde personnelle préservés.
+
+La grille reste : progression / confiance, UI / UX, DA / caméra, animation / combat, récit / émotion, chacun sur quatre points. Aucun score n’est déduit des tests. Un défaut majeur visible empêche de conclure à 18. Le jugement exige aussi une validation humaine du plaisir ; tactile, fluidité matérielle et son ne sont pas revendiqués par le banc.
+
+## Registre de progression
+
+| Segment | Prochain périmètre à revoir | État au départ de cette reprise |
+|---|---|---|
+| Prologue | Première minute, famille, mort de Nalé, mains / clé, pouvoir, séparation, accueil de Sika | Film continu courant en relecture ; Mère Aya absente du casting 3D et mains traversantes reproduites |
+| 1 — Monts | Refuge, lance, entraînement, aveu, Cercle, épreuve et ellipse | Preuves historiques ; nouvelle revue continue requise |
+| 2 — Guerrier | Ramata / Ngando, lettre, apprentis, Tidiane et départ | Nouvelle revue continue requise |
+| 3 — Source | Rêve, premier soin, choix et ellipse | Premier soin livré / revu ; vérifier le reste de l’ensemble |
+| 4 — Vallée | Digue, maladie, attaque et conséquences visibles | Reprendre les films après les modèles récents |
+| 5 — Savanes | Arrivée / tribut / Assiatou, conseil, Massamba, puits et rêve | Nombreuses corrections antérieures ; aucune note 18 acquise |
+| 6 — Lacs | Découverte, infiltration, Ébène, trahison et sortie | Revue actuelle des raccords / regards / actions |
+| 7 — Collines | Bilé / apprenti, soufflet, registre, choix et serment | Reproduire les limites de contacts / outils / feux |
+| 8 — Racines | Camp, Kassoum / Yandé, Zoa et conséquences | Revoir la lisibilité et le retour au contrôle |
+| 9 — Fleuve | Akwa / Ékwalla, crue, funérailles et passage | Revoir les scènes avec les corps et décors actuels |
+| 10 — Terres | Tamo, Bilong, crêtes, vision et serment | Soin de référence livré ; reste du chapitre à réexaminer |
+| 11 — Gué | Duel, retrouvailles, clé, Kouassi et nuit | Revoir mains / eau / corps et transitions en contexte |
+| 12 — Ralliement | Camp, rapports, Mariam / Aya, rassemblement | Revoir les réactions / accessoires et menus de voyage |
+| 13 — Chambre | Infiltration, preuve, frères et sortie | Vérifier les gestes / objets et conséquences des loyautés |
+| 14 — Siège | Brèche, pertes, être cher et accès au palais | Revue actuelle des réactions / armes et scènes de deuil |
+| Palais / fins | Ngono, serment des jumeaux, Essomba, couronnement, exil, prix fort | Ngono / Essomba livrés avec limites artistiques ; fins à reprendre ensemble |
+| Transversal | Menus, combat humain simulé par commandes, objectif / reprise, accessibilité et sauvegardes | Contrôle fonctionnel des 24 parcours / variantes lancé ; ne remplace pas l’essai humain |
+
+## Premier lot — prologue, constats effectivement reproduits
+
+Film continu de référence `5d6cbaac`, 4 435 images à 8 images/s (simulation 24), profil QA isolé et muet : progression complète jusqu’aux premières répliques des Monts. Les 80 premières secondes correspondent à l’introduction, incluse. La cadence réduite ne permet pas de noter la fluidité d’une attaque rapide.
+
+- Vers 520–525 s, Mère Aya parle mais n’existe pas dans `StoryCatalog.actors` ni la distribution exclusivement 3D des Portes. Le moteur filme Alma à sa place et laisse une partie de Fatou coupée sur le bord. Ajouter le corps canonique disponible, cadrer et relire le vrai dialogue.
+- Les choix de main utilisent des repères osseux proches, mais la mesure indépendante de peau trouve des traversées : Nalé 8–14 croisements, Alma 9–12 aux trois instants contrôlés. Les repères ne suffisent donc pas. Corriger sans changer choix / conséquence / durée, puis contrôler approche et retrait.
+
+Les limites de fermeture du lot précédent (textures / ObjectDB), les expressions stylisées et l’animation de chute restent ouvertes. Le dernier lot Ngono n’est pas assimilé à une validation artistique de toute la campagne.

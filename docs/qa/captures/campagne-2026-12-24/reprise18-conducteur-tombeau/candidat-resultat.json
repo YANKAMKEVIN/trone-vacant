@@ -1,0 +1,18 @@
+{
+  "source": "1ed05c56abfdcdc323570b68ed6d3770298b356b",
+  "dimension": "3d",
+  "parcours": "chapitre12_capitale",
+  "mode": "headless",
+  "audio": "Dummy",
+  "cadence_fixe": 60,
+  "code": 0,
+  "delai_depasse": false,
+  "progression_reussie": true,
+  "ok": true,
+  "captures": [],
+  "erreurs": [],
+  "secondes_reelles": 25.18,
+  "revue_visuelle": "non_applicable",
+  "essai_humain": false,
+  "son_ecoute": false
+}

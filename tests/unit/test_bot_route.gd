@@ -155,3 +155,31 @@ func test_fleuve_first_travel_can_finish_on_entering_the_itondo_trigger() -> voi
 		assert_eq(route.steer(Vector2(0, 52.9), DT).length(), 1.0)
 		assert_true(route.at_end(), "la scène peut voyager dès l’entrée du rayon, sans retour sur la piste")
 		assert_true(route.await_travel)
+
+
+func test_a_short_scene_move_consumes_its_already_triggered_waypoint() -> void:
+	var route:=_route([{"position":[3,4.2],"attendre":2.5},[0,6.6]],{"arrive_radius":.5})
+	route.steer(Vector2(3,4.2),DT)
+	assert_true(route.is_holding())
+	route.after_scene(Vector2(3,4.2),Vector2(4.85,2.45))
+	assert_eq(route.index,1,"le geste du tombeau est joué ; ne pas remarcher dans la pierre")
+	assert_eq(route.status,BotRoute.Status.RUNNING)
+	assert_gt(route.steer(Vector2(4.85,2.45),DT).dot((Vector2(0,6.6)-Vector2(4.85,2.45)).normalized()),.99)
+	route.after_scene(Vector2(3,4.2),Vector2(4.85,2.45))
+	assert_eq(route.index,1,"pas de double consommation au raccord")
+
+
+func test_an_unmoved_conversation_keeps_its_pause_and_next_action() -> void:
+	var route:=_route([{"position":[3,4.2],"attendre":2.5},[0,6.6]],{"arrive_radius":.5})
+	route.steer(Vector2(3,4.2),DT)
+	route.after_scene(Vector2(3,4.2),Vector2(3.1,4.2))
+	assert_eq(route.index,0)
+	assert_true(route.is_holding())
+	assert_eq(route.steer(Vector2(3.1,4.2),DT),Vector2.ZERO)
+
+
+func test_a_scene_before_reaching_a_waypoint_does_not_skip_it() -> void:
+	var route:=_route([[3,4.2],[0,6.6]])
+	route.after_scene(Vector2.ZERO,Vector2(2,2))
+	assert_eq(route.index,0)
+	assert_eq(route.status,BotRoute.Status.RUNNING)

@@ -37,6 +37,8 @@ var _last_place_id: int = 0
 ## Déplacement d'une image à l'autre au-delà duquel le héros n'a pas marché (m).
 const JUMP_M: float = 12.0
 var _last_at := Vector2.INF
+var _story_controlled := false
+var _before_story := Vector2.ZERO
 
 
 func setup(route_id: String, target: Place) -> void:
@@ -69,9 +71,15 @@ func _physics_process(delta: float) -> void:
 		return
 	if not route.rest_planned() and BotCare.heal(place.state.party, place.state.flags):
 		Saves.save_now()
+	var before_story := Vector2(place.player.global_position.x, place.player.global_position.z)
 	if _drive_story():
+		if not _story_controlled: _before_story = before_story
+		_story_controlled = true
 		return
 	var at := Vector2(place.player.global_position.x, place.player.global_position.z)
+	if _story_controlled:
+		route.after_scene(_before_story, at)
+		_story_controlled = false
 	# Racines-chemins : le héros est ailleurs dans le même lieu, la pause d'avant est finie.
 	if _last_at != Vector2.INF and at.distance_to(_last_at) > JUMP_M:
 		route.on_travel()

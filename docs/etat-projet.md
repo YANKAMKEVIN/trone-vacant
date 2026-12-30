@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-30._
 
 
+## Opération 18/20 — campagne entière relancée
+
+Programme courant : `docs/tech/operation-18-campagne.md`. Le contrôle des 24 parcours / variantes est en cours sur 5d6cbaac ; revue native du prologue actuel effectuée par échantillons, puis fenêtres ciblées en cours. Aucun 18/20 acquis. Accueil de Sika et mains du prologue en finition séparée.
+
+Un échec C12 est identifié comme défaut du conducteur : après le geste du tombeau, il renvoyait Kamé vers le point déjà utilisé, malgré le déplacement réel de la mise en scène. Reprise d’un point d’attente corrigée, sans modifier objectifs / attentes / récit. **19 tests / 74 assertions verts**, chapitre 12 direct candidat complet **25,18 s**, contrôle sur commit figé à suivre. Premier GUT incomplet après indentation rejeté, aucune fausse suite verte revendiquée. Preuves `reprise18-conducteur-tombeau/`. Même branche / PR #431, aucune fusion, headless / Dummy, WIP tiers préservés.
+
 ## Antichambre / Ngono — finition de la prise et des appuis
 
 Intervention en course, lame sous l’épaule, pas tardif de Kamé, recul animé d’Ebongué ; raccord d’Essomba conservé. Châle dédié ajusté, vrais pieds / crâne / main libre près du tapis, main droite tenue sans traversées aux instants contrôlés. Approche au-dessus puis descente, visage au-dessus du vrai panneau aux deux formats et immobilité des corps après leur mort. Histoire et gains conservés.
