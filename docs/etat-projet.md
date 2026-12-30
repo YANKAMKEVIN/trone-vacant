@@ -1,5 +1,10 @@
 # État du projet
 
+### 30 décembre — sœur de Kossa : soin joué, validation continue en cours
+
+`954c766e`, avec `c896a3f5` (sonde de contacts incluant les blendshapes) et `dd91852a` (contournement depuis les vrais témoins). Tisane, mains, réveil, retrait et récupération ; Tano dégage l’appui si nécessaire. **51 tests / 3 247 assertions**, 14 032 fichiers figés sans dérive. Deux formats natifs de 645 images et une arrivée nord de 667 images. [Film, preuves et critique](qa/captures/campagne-2026-12-24/reprise18-soeur/REVUE.md). Fermeture étroite / nord : ressources encore utilisées, attribution en cours. Parcours continu C4 lancé sur la même source ; aucun 18/20 revendiqué.
+
+
 ### 30 décembre — sœur de Kossa au repos
 
 `28828f8c` : patiente distincte du frère, couchage / coussin, repos avant/après guérison et au rechargement, sans effet de quête ajouté. **11 tests / 194 assertions**, 9,706 s ; 14 015 fichiers figés sans dérive. Appui réel de tête contrôlé à moins de 6 mm, sans traversée du coussin. Deux états natifs minimisés / muets relus. [Preuves et critique](qa/captures/campagne-2026-12-24/reprise18-soeur-repos/REVUE.md). Le soin joué / la tisane restent en prototype ; le repos seul ne vaut pas scène terminée.

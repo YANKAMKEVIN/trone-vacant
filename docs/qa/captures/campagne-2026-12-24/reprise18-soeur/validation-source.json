@@ -1,0 +1,14 @@
+{
+  "commit": "954c766ede0424e74bae8ddaa6e6eeab2286a2f2",
+  "base": "276b616c2745971807669265684c225243b3d0e4",
+  "fichiers_figes": 14032,
+  "liste_identique_au_commit": true,
+  "candidat_identique_au_commit": true,
+  "base_verifiee_git_avant_execution": true,
+  "derive": [],
+  "tests": 51,
+  "assertions": 3247,
+  "secondes_gut": 170.267,
+  "audio": "Dummy",
+  "headless": true
+}

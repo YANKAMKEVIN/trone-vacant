@@ -1,0 +1,49 @@
+{
+  "allegeance_ndeye": 3,
+  "audio": false,
+  "construite": true,
+  "hero_modele": "res://assets/personnages/alma_adulte/soin/alma_adulte.glb",
+  "image_controle": 597,
+  "image_premiere_replique": 27,
+  "image_replique": 525,
+  "images": 645,
+  "physique_heros": true,
+  "projection_virtuelle": [
+    1920.0,
+    1080.0
+  ],
+  "replique_suivante": "Tous. Tu les as tous soignés. (Elle détourne les yeux.) Ma mère aurait aimé te connaître.",
+  "scene_complete": true,
+  "soignes": 3,
+  "taille_capture": [
+    960.0,
+    540.0
+  ],
+  "tous_soignes": true,
+  "visage_ndeye_capture": [
+    483.393249511719,
+    197.490753173828
+  ],
+  "visage_ndeye_dialogue_virtuel": [
+    966.786499023438,
+    394.981506347656
+  ],
+  "visage_ndeye_retour_controle": [
+    1401.13586425781,
+    552.235473632812
+  ],
+  "visages_entree_capture": {
+    "sika": [
+      610.469421386719,
+      217.802856445312
+    ],
+    "soeur_kossa": [
+      460.278533935547,
+      268.677124023438
+    ],
+    "villageois": [
+      624.2890625,
+      124.074974060059
+    ]
+  }
+}

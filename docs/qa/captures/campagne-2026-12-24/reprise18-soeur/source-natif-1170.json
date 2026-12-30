@@ -1,0 +1,28 @@
+{
+  "dossier": "/private/tmp/kossa-sister-971ff65c55-1170",
+  "base": "276b616c2745971807669265684c225243b3d0e4",
+  "candidate": {
+    "game/story/performance_dynamic_cast.gd": "4c90856c3da82db990f246e4a6f82302cce1d2a5c23b57c95828fad6699b63d4",
+    "game/story/performance_witness_clearance.gd": "b2941b544fbf905057b038eded32922d8d04c4b918828e5735de5deddca689a7",
+    "game/story/scene_performance.gd": "013f9f8c4289c41c2ddd0d6b1b570cb66db6f0ad8e4530f95deeb619319d0d7e",
+    "data/recit/interpretation_3d.json": "71c59451c458784776781ba63046015ba3502e5264eb6eb6978774dde56c2e9d",
+    "data/recit/scenes/ch4_03_malade_3.json": "2737b65ab4b16dc6d43fda063f80d550d76f7a58a5074299f8e6479dd2dfd5d6",
+    "docs/droits/registre.md": "61a3e302e7e69326d3e9690064018a4f2e0d11ac2caf6347a7b90f7546b667a6",
+    "game/story/performance_hero_path.gd": "9f35e867c278db538cc40c5f0e66bfc754e575e6ca29199cd3ca84c2bc9230db",
+    "game/story/performance_zone_path.gd": "df8d7c2bb670dd6ffbeca75e934c55fc03539c6354b4b14229d30a4ede7a165e",
+    "game/story/performance_zone_cast.gd": "579565a350346a37a0e7b1abbfc951caa3604ec541d1753f80f9d268e0dedeef",
+    "tests/unit/test_performance_zone_path.gd": "67c97f0b7eb1792767b4d8497d1b09b4ad2793eb8625dce7f861a5906a6cc94b",
+    "tests/integration/test_kossa_sister_heal.gd": "49790a8244328c7adab0f9e7b647272bc8b90640f3223c5ef18ca646c5634097",
+    "tests/integration/test_kossa_sister_geometry.gd": "c600ff4d7635313a45215f39d8a1d28cbfe64a057f851469bf957dbfef5d55d6",
+    "assets/decor/recit/tisane_nim.tscn": "188b956cafb9f85fecabd12f8212cb156c962b1748340e65df2b1a0a02c504d2",
+    "tests/helpers/skin_contact_probe.gd": "c9fea1ba8be0f2636e42dc2130138dadf3dfbdb846c41b30ac0dbc5a5e971a4b",
+    "tests/unit/test_skin_contact_morphs.gd": "25f8653cecb739865982f84b7d9dbedca6689e4cdfd861daa44d92869b359d9c",
+    "assets/decor/recit/coussin_chevet.tscn": "370743b127ab50e6011d138890accf131331147c08935cd16bdf8ecd4753d1e3",
+    "tools/assets/coussin_chevet.gd": "8fa7c612ed47456ddaeb2982cab6ff28550d569296dc0ba2740daf115185c0ba"
+  },
+  "fichiers_figes": 14032,
+  "derive": [],
+  "code": 0,
+  "audio": "Dummy",
+  "minimise_des_creation": true
+}
