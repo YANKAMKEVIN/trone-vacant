@@ -28,7 +28,7 @@ La grille reste : progression / confiance, UI / UX, DA / caméra, animation / co
 | 13 — Chambre | Infiltration, preuve, frères et sortie | Vérifier les gestes / objets et conséquences des loyautés |
 | 14 — Siège | Brèche, pertes, être cher et accès au palais | Revue actuelle des réactions / armes et scènes de deuil |
 | Palais / fins | Ngono, serment des jumeaux, Essomba, couronnement, exil, prix fort | Ngono / Essomba livrés avec limites artistiques ; fins à reprendre ensemble |
-| Transversal | Menus, combat humain simulé par commandes, objectif / reprise, accessibilité et sauvegardes | Contrôle fonctionnel des 24 parcours / variantes lancé ; ne remplace pas l’essai humain |
+| Transversal | Menus, combat humain simulé par commandes, objectif / reprise, accessibilité et sauvegardes | 24 parcours / variantes exécutés : 23 verts, rouge C12 du conducteur corrigé et rejoué sur e1dba4fb ; ne remplace pas l’essai humain |
 
 ## Premier lot — prologue, constats effectivement reproduits
 
@@ -38,3 +38,10 @@ Film continu de référence `5d6cbaac`, 4 435 images à 8 images/s (simulation 2
 - Les choix de main utilisent des repères osseux proches, mais la mesure indépendante de peau trouve des traversées : Nalé 8–14 croisements, Alma 9–12 aux trois instants contrôlés. Les repères ne suffisent donc pas. Corriger sans changer choix / conséquence / durée, puis contrôler approche et retrait.
 
 Les limites de fermeture du lot précédent (textures / ObjectDB), les expressions stylisées et l’animation de chute restent ouvertes. Le dernier lot Ngono n’est pas assimilé à une validation artistique de toute la campagne.
+
+
+## État fonctionnel du redémarrage
+
+Les 24 départs / variantes du manifeste ont été exécutés sur `5d6cbaac` : **23 réussites / un échec**, en 1 182,36 s réelles, sources inchangées après les parcours. Ce sont des départs QA indépendants ; aucune traversée d’un seul tenant de la campagne n’est déduite. Le seul échec concerne le conducteur après le tombeau d’Aya au chapitre 12 : geste déjà réussi, mais retour insistant vers son ancien point. Correction séparée **e1dba4fb**, 19 tests / 74 assertions, puis C12 complet sur 13 549 fichiers figés, **23,58 s**, vert. Les résultats bruts antérieurs sont conservés dans `reprise18-etat-initial/`.
+
+La qualité artistique reste à revoir chapitre par chapitre. Ce contrôle ne juge ni plaisir du combat, ni émotion sonore, ni fluidité réelle sur téléphone.

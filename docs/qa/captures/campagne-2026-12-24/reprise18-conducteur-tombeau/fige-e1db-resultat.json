@@ -1,0 +1,21 @@
+{
+  "source": "e1dba4fb36030b39100325f5e6f3464867076678",
+  "dimension": "3d",
+  "parcours": "chapitre12_capitale",
+  "mode": "headless",
+  "audio": "Dummy",
+  "cadence_fixe": 60,
+  "code": 0,
+  "delai_depasse": false,
+  "progression_reussie": true,
+  "ok": true,
+  "captures": [],
+  "erreurs": [],
+  "secondes_reelles": 23.58,
+  "revue_visuelle": "non_applicable",
+  "essai_humain": false,
+  "son_ecoute": false,
+  "fichiers_figes": 13549,
+  "derive": [],
+  "manifest_sha256": "4e95da6ae31a91b3e3e4a9b676b82e4d8fed6ef09aa23b3a5057db672a31fda9"
+}
