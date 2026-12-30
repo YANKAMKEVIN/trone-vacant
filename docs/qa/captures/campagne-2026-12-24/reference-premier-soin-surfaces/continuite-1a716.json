@@ -1,0 +1,53 @@
+{
+  "commit": "1a716b24b06b568cc0f7b1896eddc646b4214532",
+  "fichiers_figes": 13490,
+  "manifest_sha256": "7640d6845b4e420fd19aa601d16943530c8568a3201dd49eab1e10b03dae9b0d",
+  "derive": [],
+  "depart": {
+    "commit": "8439758c5c485143a908176d8ff9ca23a7d11880",
+    "sauvegarde": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/film-ch2-b3f55892/chapitre2_region-save.json",
+    "sha256": "b72f58fcb50b733c35c4b74e461fbdc37b22976a5653289e52d97571b64f6195",
+    "sources_figees": "../source-reference-843.json"
+  },
+  "session_terminee": true,
+  "session_secondes": 1809.54999999868,
+  "bot_secondes": 1795.18,
+  "secondes_reelles": 112.57,
+  "audio": "Dummy",
+  "capture": {
+    "arret": "premier choix, avant décision ; le parcours continue sans enregistrement",
+    "fin_scene": false,
+    "images": 648,
+    "reperes": [
+      {
+        "image": 307,
+        "texte": "Sika… Qu'est-ce que… Tes mains…"
+      }
+    ],
+    "source": "sauvegarde QA réelle fin C2 ; 1a716b24"
+  },
+  "sauvegarde_reference": "8439758c5c485143a908176d8ff9ca23a7d11880",
+  "sauvegarde_identique_octet_pour_octet": true,
+  "sauvegarde_sha256": "1df111977d93a94050aac776a4e4704d432ad4a8178c4ec58623718ea1c3a929",
+  "validations_enveloppe_reconstruction": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-1a716/chapitre3_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-gorge/continuite-reference-843/chapitre3_region-save.json",
+      "valide": true
+    }
+  ],
+  "limites": [
+    "7 textures à la fermeture native",
+    "premier essai du conducteur rejeté : script build/session_clean.gd absent ; aucune erreur du jeu déduite",
+    "films à cadence imposée ; pas de validation humaine, mobile ou audio"
+  ]
+}
