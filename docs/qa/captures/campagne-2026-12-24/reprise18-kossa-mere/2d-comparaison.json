@@ -1,0 +1,17 @@
+{
+  "1cb-2d-ch4-baseline": {
+    "erreurs_materiau": 94,
+    "erreurs_script": 0,
+    "progression_reussie": true
+  },
+  "c6-2d-chapitre4": {
+    "erreurs_materiau": 94,
+    "erreurs_script": 0,
+    "progression_reussie": true
+  },
+  "c6-2d-native": {
+    "erreurs_materiau": 0,
+    "erreurs_script": 0,
+    "progression_reussie": true
+  }
+}

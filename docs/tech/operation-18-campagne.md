@@ -126,3 +126,8 @@ La continuité native **1185cb7b** est terminée : C3 → C4, 173 repères, **61
 Le dernier raccord narratif est vérifié séparément en C3 continu **headless 1cb6938d**, vraie fin C2 : **122,537 s**, 78 repères, 13 799 fichiers sans dérive, état hors temps identique, delta −21,536667 s (texte et cadences différentes). Vérification fonctionnelle distincte d’un film, enveloppe/GameState relus. Le premier post-traitement appelait le mauvais vérificateur de film ; les champs de cadence nominale 24 du conducteur ne décrivent pas un rendu, absent, moteur headless lancé à 60. [Détails et limites](../qa/captures/campagne-2026-12-24/reprise18-chute-narration/REVUE.md).
 
 La revue actuelle reproduit les soins de Kossa seulement décrits, une mère portée par le modèle enfant de Mariam, et le tissu / départ au tombeau absent. Priorités suivantes : cohérence adulte de la mère, puis un soin réellement incarné ; les ressources de chute restent demandées séparément. Aucune note 18 acquise.
+
+
+## Kossa — mère adulte et garde-fou QA
+
+`c6be6809` : corps adulte, texture existante compatible, peau acajou conservée, regard vers Sika ; comparatif natif construit relu. 54 tests / 4 576 assertions, puis C4 complet depuis la vraie fin C3 : 84,367 s, 94 repères, sauvegarde reconstruite, 13 839 fichiers sans dérive. Les soins restent à jouer. En 2D, 94 erreurs de matériau sans rendu identiques avant/après ; parcours natif minimisé 36,662 s sans ces erreurs. Le banc QA refuse maintenant les erreurs moteur génériques, avec régression dédiée (11 tests Python verts). [Preuves, journaux et limites](../qa/captures/campagne-2026-12-24/reprise18-kossa-mere/REVUE.md). Prochain lot : Adjo, contact et réaction réellement visibles.

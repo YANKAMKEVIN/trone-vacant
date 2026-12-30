@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "controles": {
+    "terminee": true,
+    "aucune_suite": true,
+    "bot_vert": true,
+    "aucun_saut": true,
+    "headless_explicite": true,
+    "vitesses_normales": true,
+    "reperes_complets": true,
+    "journal_sans_erreur": true
+  },
+  "reperes": 94,
+  "aucun_film": true
+}

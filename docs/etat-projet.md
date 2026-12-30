@@ -1,5 +1,9 @@
 # État du projet
 
+### 30 décembre — mère de Kossa adulte, contrôle QA plus strict
+
+`c6be6809` remplace le corps enfant agrandi par un adulte compatible, peau / tenue raccordées et regard vers Sika. Comparatif natif relu ; 54 tests / 4 576 assertions verts. C4 complet depuis la vraie fin QA C3 : 84,367 s, 94 repères, sauvegarde reconstruite, aucune dérive. La 2D native minimisée passe sans erreur de matériau ; les 94 erreurs headless se reproduisent aussi avant correction. Le banc refuse désormais ces faux résultats verts. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-kossa-mere/REVUE.md). Prochaine priorité : soin d’Adjo incarné ; le fils malade et plusieurs gestes restent absents. Aucune note 18 revendiquée.
+
 ### 30 décembre — premier soin vérifié en continuité, raccord de chute corrigé
 
 **1cb6938d** : la chute montrée enchaîne sur l’appel de Tano, avec texte canonique conservé pour l’historique, la 2D, les passages rapides, les mouvements réduits et les anciennes reprises. **61 tests / 1 501 assertions**, capture du vrai panneau et C3 2D (11,16 s) verts. [Preuves](qa/captures/campagne-2026-12-24/reprise18-chute-narration/REVUE.md).

@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 84.3670767499134,
+  "source": "c6be6809f67d46834b03a6e520ddd3f323b86ca4",
+  "fichiers_figes": 13839,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C3 sur 1cb6938d",
+  "sauvegarde_sha256": "56f1bc7a942981ebc13aeeb787ce309b4a084c72a6fc85bbbd03d00f8c52a06f",
+  "cadence_moteur": 24,
+  "aucun_film": true
+}

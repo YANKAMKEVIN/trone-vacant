@@ -1,0 +1,136 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_23803] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_mother_adult.gd
+[0m* test_the_mother_uses_an_adult_body_independently_of_the_heroes_ellipses
+* test_the_outfit_and_skin_mask_belong_to_the_same_adult_body
+* test_the_adult_role_loads_with_its_existing_gestures_and_keeps_mariam_unchanged
+* test_the_mother_faces_the_calling_side_instead_of_showing_her_back
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_character_model.gd
+[0m* test_unknown_character_has_no_body
+* test_every_declared_model_loads_and_idles
+* test_every_model_has_its_height
+* test_every_declared_clip_plays
+* test_battle_figure_uses_the_model_when_there_is_one
+* test_beast_strikes_once_then_rests
+* test_every_battle_figure_has_its_model
+* test_beasts_of_the_bestiary_have_body_and_portrait
+* test_larger_variant_scales_the_beast_body
+* test_beasts_face_the_same_way
+* test_beasts_leap_forward_and_keep_their_hocks
+* test_chain_bodies_strike_forward
+* test_winged_bodies_flap_and_dive
+* test_nothing_on_the_skull_hangs_from_an_arm
+* test_recent_companions_use_their_existing_body_instead_of_a_capsule
+[1m15/15 passed.
+[0m[4m
+
+res://tests/integration/test_model_detail.gd
+[0m* test_tier_says_which_version_to_load
+* test_s21_always_loads_the_declared_model
+* test_high_tier_loads_each_detailed_version_or_falls_back
+* test_detailed_versions_play_the_same_clips
+* test_light_body_records_its_file
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_character_age.gd
+[0m* test_children_until_their_own_jump
+* test_other_characters_do_not_age
+* test_heroes_and_heights
+* test_default_flags_are_the_current_game
+* test_age_data_is_consistent
+* test_every_chapter_start_has_the_right_age
+* test_game_keeps_the_child_until_the_adult_model_exists
+* test_tidiane_grows_at_kames_ellipse_without_becoming_a_playable_hero
+* test_mariam_grows_after_the_ellipse_without_a_written_age
+[1m9/9 passed.
+[0m[4m
+
+res://tests/unit/test_model_variants.gd
+[0m* test_high_path_sits_next_to_the_model
+* test_high_tier_loads_the_detailed_version_when_it_exists
+* test_high_tier_falls_back_to_the_light_version
+* test_light_tier_never_loads_the_detailed_version
+* test_no_double_suffix
+* test_default_lookup_uses_the_resource_loader
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/deux_d/test_figures_identite_2d.gd
+[0m* test_every_painted_figure_was_compared_to_its_model
+* test_the_adult_hero_matches_his_model
+* test_figures_without_model_really_have_none
+* test_conduit_pilot_is_declared_without_a_3d_model
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/deux_d/test_echelle_personnages_2d.gd
+[0m* test_no_painted_place_makes_characters_tiny
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_village_life.gd
+[0m* test_kossa_bystanders_clear_the_arena_and_return_after_the_fight
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+* test_every_villager_has_a_body_a_known_gesture_and_flat_ground
+Graphismes : niveau haut (Mac15,3)
+* test_day_and_night_differ_and_the_tier_caps_the_crowd
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+[33m    5 Orphans[0m
+[33m        * [Personnages:<Node3D#1579960767821>(story_cast.gd)]
+        * [Meteo:<Node3D#1569038801097>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#1719966642053>(climate_weather.gd)]
+        * [Personnages:<Node3D#1729076673426>(story_cast.gd)][0m
+* test_a_child_follows_then_goes_home
+Graphismes : niveau haut (Mac15,3)
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#1879098538870>(story_cast.gd)][0m
+* test_sail_bird_leaves_and_comes_back
+Graphismes : niveau haut (Mac15,3)
+* test_borrowed_bodies_wear_their_own_cloth
+Graphismes : niveau haut (Mac15,3)
+* test_a_grazing_zebu_lowers_its_head
+Graphismes : niveau haut (Mac15,3)
+* test_the_pestle_goes_through_both_hands
+[33m    --- Awaiting 40 idle frames  ---
+[0mGraphismes : niveau haut (Mac15,3)
+* test_activities_change_in_place_after_the_well_and_the_liberation
+Graphismes : niveau haut (Mac15,3)
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#2068580416331>(story_cast.gd)][0m
+* test_the_dry_well_has_no_pumping_sound_until_its_crystal_returns
+Graphismes : niveau haut (Mac15,3)
+[33m    1 Orphans[0m
+[33m        * [Personnages:<Node3D#2235144616782>(story_cast.gd)][0m
+[33m1 orphans[0m
+[1m10/10 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               8
+Tests                54
+Passing Tests        54
+Asserts            4576
+Time              7.468s
+
+
+[32m---- All tests passed! ----
+[0m

@@ -1,0 +1,14 @@
+{
+  "base": "bbf5d9d05cbd36e5e33bfed8792c677764527513",
+  "figes": 13839,
+  "derive": [],
+  "candidat": {
+    "data/personnages/modeles.json": "c0fdd31535fa0e9afeb7e70e89a8d97067766673d8d182c3e6990d4b2a1ba32b",
+    "data/personnages/peau.json": "8cc8289540335ad6f6dab8778afe6a75d0434da3ba20b5141c789f915be295b5",
+    "data/personnages/tenues.json": "76e40444a5efc1636f6e7e656cfd01fdc709c57c98c99808fe97a75c9cd32a0e",
+    "assets/personnages/variantes/mere_kossa.jpg": "234da6db85cddf38dbfa2bd9eb3f725aecba0cda160bf784d2e15b0565aa50fd",
+    "data/recit/declencheurs/source_region.json": "750e8d2bd03c7206ff09cb96ac7106729d3bf27fa19539103c5449b3eeab03b2",
+    "tools/region/recit_source.py": "3fea296b0da4db1469facb0ea10c96f80530f6b96d6d76eaba4bf7b8a31d6b9d",
+    "tests/integration/test_kossa_mother_adult.gd": "811f55d0ca035e626464600c8ead9b82511b6362fba4d3622319f0cb0890bfaa"
+  }
+}

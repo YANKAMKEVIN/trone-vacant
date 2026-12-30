@@ -1,0 +1,13 @@
+{
+  "arret": "première réplique avant le soin",
+  "audio": false,
+  "construite": true,
+  "finie": false,
+  "hero_modele": "res://assets/personnages/alma_adulte/soin/alma_adulte.glb",
+  "heros_adulte": true,
+  "images": 144,
+  "mere_modele": "res://assets/personnages/awa/awa.glb",
+  "mere_taille": 1.66,
+  "recit": "ch4_03_malade_1",
+  "texte": "Mon fils ne boit plus depuis hier. Il brûle."
+}
