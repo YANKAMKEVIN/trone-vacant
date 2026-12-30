@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "resultats": [
+    {
+      "cle": true,
+      "enveloppe": true,
+      "lieu": "monts_region",
+      "phase": "prologue",
+      "progression": true
+    },
+    {
+      "cle": true,
+      "enveloppe": true,
+      "lieu": "monts_region",
+      "phase": "chapitre1_region",
+      "progression": true
+    },
+    {
+      "cle": true,
+      "enveloppe": true,
+      "lieu": "source_region",
+      "phase": "chapitre2_region",
+      "progression": true
+    }
+  ]
+}

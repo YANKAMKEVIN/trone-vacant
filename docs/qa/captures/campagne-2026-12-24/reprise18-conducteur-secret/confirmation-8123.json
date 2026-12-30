@@ -1,0 +1,21 @@
+{
+  "source": "8123b471a8bb14edd298e10270421d82a51a2d32",
+  "dimension": "3d",
+  "parcours": "chapitre10_region",
+  "mode": "headless",
+  "audio": "Dummy",
+  "cadence_fixe": 60,
+  "code": 0,
+  "delai_depasse": false,
+  "progression_reussie": true,
+  "ok": true,
+  "captures": [],
+  "erreurs": [],
+  "secondes_reelles": 108.3,
+  "revue_visuelle": "non_applicable",
+  "essai_humain": false,
+  "son_ecoute": false,
+  "fichiers_figes": 13609,
+  "derive": [],
+  "manifest_sha256": "7815179b020bbf7f1117f6a9e8945e41eeb78c2f7d0b294900fc91d836b1a1e9"
+}

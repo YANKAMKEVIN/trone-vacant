@@ -53,3 +53,13 @@ La qualité artistique reste à revoir chapitre par chapitre. Ce contrôle ne ju
 ## Conducteur C10
 
 Point du secret trop près du bord de son rayon après le retrait animé de la Pierre. Marge de trajet corrigée dans le manifeste et son générateur ; exigences conservées. Régression unitaire reproduite, **20 tests / 79 assertions** verts, puis C10 complet **87,89 s** vert avec secret et trois feux. Preuves `reprise18-conducteur-secret/` ; confirmation figée à exécuter.
+
+## Second contrôle de campagne clos
+
+`1548593a`, 24 parcours indépendants en 1 271,785 s réelles : **23 verts / C10 rouge**, 13 578 fichiers sans dérive. C12 corrigé passe. Rapport brut `reprise18-controle-1548/`. C10 seul rejoué après correctif sur **8123b471**, 13 609 fichiers sans dérive, **108,30 s**, vert avec secret et trois feux. Il ne s’agit pas de 24 parcours réexécutés sur un même nouveau commit. Les trois sauvegardes de la continuité prologue → C1 → C2 ont été décodées par SaveEnvelope puis reconstruites par GameState ; clés et progression présentes.
+
+## Revue du Cercle : prototype rejeté
+
+Dans C1 à 750 s, l’insert de l’inscription vise la face vide de la stèle. Un axe rapproché a été essayé ; un texte géométrique projeté sur la pierre a été généré, mais reste typographique et masqué par les losanges / veine. **Prototype rejeté**, aucune modification de cette scène livrée ; fabrication et vues conservées localement dans `build/reprise18/rejected-inscription/` et `/private/tmp/codex-inscription-v3/`. Ressource à produire : véritable gravure enfantine sur une face dégagée, avec caméra de lecture dédiée puis raccord à « Père… ». Ne pas confondre ajout de géométrie et qualité artistique. Revue espacée C1 complétée par les images 500/550/600/650/700/750/800/850 s ; ce n’est toujours pas une revue du film image par image.
+
+Demandes artistiques précises préparées : `docs/art/brief-monts-objets-emotion.md` (gravure enfantine dédiée, puis bol et couverture avec contacts réels, budgets et preuves Godot). Ces ressources manquantes ne bloquent pas la revue des autres séquences.

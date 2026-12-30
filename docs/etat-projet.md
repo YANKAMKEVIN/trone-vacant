@@ -5,7 +5,7 @@ _Mis à jour le 2026-12-30._
 
 ## Opération 18/20 — continuité et refuge
 
-Premier réglage local du refuge : blancs de Sékou atténués, ambiance chaude conservée ; C1 complet **20,07 s**, vert, trois vues natives relues avec le panneau réel. Peau encore orange et bol / couverture seulement décrits : scène non terminée. Preuves `reprise18-refuge-lumiere/`. Second contrôle de campagne : omission de quêtes du conducteur C10 en diagnostic, aucune exigence retirée.
+Premier réglage local du refuge : blancs de Sékou atténués, ambiance chaude conservée ; C1 complet **20,07 s**, vert, trois vues natives relues avec le panneau réel. Peau encore orange et bol / couverture seulement décrits : scène non terminée. Preuves `reprise18-refuge-lumiere/`. Second contrôle `1548593a` clos : **23/24**, C10 seul rouge. Marge d’approche du secret corrigée dans **8123b471** ; confirmation figée C10 **108,30 s**, 13 609 fichiers sans dérive, vert avec secret et trois feux. Aucune exigence retirée. Trois sauvegardes continues reconstruites, clés et progression intactes.
 
 ## Opération 18/20 — premier lot du prologue
 
