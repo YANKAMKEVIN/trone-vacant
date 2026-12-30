@@ -38,10 +38,20 @@ func _process_modification_with_delta(_delta: float):
    var weights: PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
    var indices: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
    if vertices.is_empty() or joints.is_empty():continue
+   var morphs:Array=[];var total:=0.;var normalized:=false
+   if mesh.mesh is ArrayMesh and mesh.mesh.get_blend_shape_count()>0:
+    normalized=(mesh.mesh as ArrayMesh).blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED
+    var shapes:Array=(mesh.mesh as ArrayMesh).surface_get_blend_shape_arrays(surface)
+    for index in mesh.mesh.get_blend_shape_count():
+     var value:=mesh.get_blend_shape_value(index)
+     if absf(value)<.000001:continue
+     morphs.append({"weight":value,"vertices":shapes[index][Mesh.ARRAY_VERTEX]});total+=value
    var influences:=int(joints.size()/vertices.size())
    var world: Array[Vector3]=[]
    var labels: Array[String]=[]
    for v in vertices.size():
+    var source:=vertices[v]*(1.-total) if normalized else vertices[v]
+    for morph:Dictionary in morphs:source+=(morph.vertices as PackedVector3Array)[v]*float(morph.weight)
     var current:=Vector3.ZERO
     var original:=Vector3.ZERO
     var largest:=-1.
@@ -55,7 +65,7 @@ func _process_modification_with_delta(_delta: float):
       missing_bindings+=1
       continue
      var part:=skeleton.get_bone_global_pose(bone)*skin.get_bind_pose(bind)
-     current+=(part*vertices[v])*weights[slot]
+     current+=(part*source)*weights[slot]
      original+=(skeleton.get_bone_global_rest(bone)*skin.get_bind_pose(bind)*vertices[v])*weights[slot]
      if weights[slot]>largest:
       largest=weights[slot]
