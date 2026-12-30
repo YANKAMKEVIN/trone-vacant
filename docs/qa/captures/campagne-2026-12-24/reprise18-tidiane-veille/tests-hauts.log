@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_16566] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tidiane_evening_reference.gd
+[0m* test_both_memories_keep_tidiane_and_his_whole_head_readable
+Graphismes : niveau haut (Mac15,3)
+TIDIANE_HEAD (1920, 1080) (804.5132, 256.4713) (1091.605, 616.2568) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (816.7444, 236.8817) (1104.637, 598.4693) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (828.8876, 225.5774) (1118.904, 589.5336) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (810.7607, 257.1423) (1095.886, 617.4119) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (816.4581, 236.3464) (1104.397, 597.9919) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (828.969, 225.5202) (1118.987, 589.5046) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1020.485, 257.3291) (1305.88, 617.5284) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1026.653, 236.4068) (1314.588, 598.0496) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1039.013, 225.5854) (1328.998, 589.5711) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1020.956, 257.2105) (1306.139, 617.506) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1025.796, 235.6734) (1313.74, 597.3715) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1038.948, 225.486) (1328.978, 589.4865) panel 773.200012207031
+* test_saved_confidences_keep_their_body_in_reduced_motion
+Graphismes : niveau haut (Mac15,3)
+TIDIANE_HEAD (1920, 1080) (778.5909, 244.5237) (1049.032, 597.1874) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (989.0214, 244.4644) (1259.42, 596.9984) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (779.2163, 244.9106) (1049.694, 597.5582) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (988.9461, 244.7858) (1259.424, 597.457) panel 773.200012207031
+[1m2/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         2
+Asserts             168
+Time              12.609s
+
+
+[32m---- All tests passed! ----
+[0m

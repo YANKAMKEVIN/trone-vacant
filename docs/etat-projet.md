@@ -3,6 +3,10 @@
 _Mis à jour le 2026-12-30._
 
 
+## Opération 18/20 — confidences de Tidiane
+
+Les trois corps de dialogue regardent maintenant Kamé ; celui de veille conserve le même point / orientation après la dernière confidence. Portraits des questions et du doute, souvenirs de Nalé / Alma et indices conservés. Cible **25 tests / 414 assertions**, haut **2 / 168** verts ; sauvegardes et mouvements réduits dans deux formats. C2 3D **41,24 s**, 2D **12,06 s** verts. Film construit de 710 images revu, continuité figée encore requise. Preuves `reprise18-tidiane-veille/`. Forge : essais non retenus, contact existant conservé. Aucun 18/20 attribué.
+
 ## Opération 18/20 — continuité et refuge
 
 Premier réglage local du refuge : blancs de Sékou atténués, ambiance chaude conservée ; C1 complet **20,07 s**, vert, trois vues natives relues avec le panneau réel. Peau encore orange et bol / couverture seulement décrits : scène non terminée. Preuves `reprise18-refuge-lumiere/`. Second contrôle `1548593a` clos : **23/24**, C10 seul rouge. Marge d’approche du secret corrigée dans **8123b471** ; confirmation figée C10 **108,30 s**, 13 609 fichiers sans dérive, vert avec secret et trois feux. Aucune exigence retirée. Trois sauvegardes continues reconstruites, clés et progression intactes.

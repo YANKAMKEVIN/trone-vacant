@@ -1,0 +1,92 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_16564] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tidiane_evening_reference.gd
+[0m* test_both_memories_keep_tidiane_and_his_whole_head_readable
+TIDIANE_HEAD (1920, 1080) (807.8972, 257.6628) (1092.186, 616.6511) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (818.7044, 247.1237) (1103.212, 606.9858) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (822.5151, 229.8505) (1110.443, 591.136) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (813.1036, 257.4115) (1095.493, 616.9981) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (818.9241, 247.4513) (1103.399, 607.2471) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (821.3439, 229.3478) (1109.245, 590.7181) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1022.11, 257.2478) (1304.634, 616.5726) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1028.597, 247.6473) (1313.049, 607.4361) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1031.882, 229.8943) (1319.782, 591.2085) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1021.953, 256.5961) (1304.362, 616.2604) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1028.134, 247.0396) (1312.851, 606.9618) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (1032.171, 229.83) (1320.303, 591.1962) panel 773.200012207031
+* test_saved_confidences_keep_their_body_in_reduced_motion
+TIDIANE_HEAD (1920, 1080) (783.5188, 245.9031) (1054.129, 597.3225) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (993.5955, 245.976) (1264.228, 597.4371) panel 773.200012207031
+TIDIANE_HEAD (1920, 1080) (783.1295, 245.4591) (1053.583, 596.4545) panel 773.200012207031
+TIDIANE_HEAD (2340, 1080) (993.5296, 245.9512) (1264.153, 597.4182) panel 773.200012207031
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/integration/test_monts_alert_staging.gd
+[0m* test_the_arrival_precedes_the_alarm_without_changing_the_two_answers
+* test_tidiane_runs_with_his_adult_body_and_the_hero_then_rejoins_the_conversation
+* test_the_group_is_spaced_whether_or_not_optional_training_was_done
+* test_resuming_the_alarm_restores_the_group_without_repeating_the_approach_or_joining_tidiane
+* test_reduced_motion_releases_kame_at_the_same_position
+* test_the_legacy_school_keeps_its_positions_and_has_no_regional_take
+[1m6/6 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               3
+Tests                25
+Passing Tests        25
+Asserts             414
+Time              18.943s
+
+
+[32m---- All tests passed! ----
+[0m

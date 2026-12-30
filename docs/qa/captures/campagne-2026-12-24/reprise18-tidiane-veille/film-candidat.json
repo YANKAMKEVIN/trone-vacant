@@ -1,0 +1,43 @@
+{
+  "base": "3e56791f + candidat Tidiane",
+  "fichiers": {
+    "declencheurs": "3b526d327ee8f4441fd11fb6cc7c4ece0e2ee5142b29140088c9029ce95f0c07",
+    "distribution": "63311880c07756e3dafed88395199e926324371b50201237e6405b3c0f171dd2",
+    "interpretation": "4eb0d8fb7c487d04f2697f6991230b04c727c289ce63d532af43c1307021fa93",
+    "lieu": "786a00b91805f67a42dafff6d5003e0cf89cee83cc8878442a86b0ada502b826",
+    "scene": "8b3f3b379838a03d1c66dcec2cde9d581d7eb77cb12d67bb89f4b68274dc4739",
+    "scene3": "2cd6d6163f6325248159d2fe7dabae5211b29a9632194ff923ddecd32bf1b38e"
+  },
+  "fin_dialogues": true,
+  "images": 710,
+  "reperes": [
+    {
+      "image": 1,
+      "texte": "Tu te souviens de ta mère, toi ? Même un peu ?"
+    },
+    {
+      "image": 93,
+      "texte": "Sa main. C'est ça qui me revient : sa main dans la mienne."
+    },
+    {
+      "image": 185,
+      "texte": "Moi, rien. Sékou dit qu'on m'a trouvé devant la porte. Comme toi, en somme."
+    },
+    {
+      "image": 280,
+      "texte": "Ce charbon sent comme… je ne sais pas. Comme quelque chose que j'ai oublié."
+    },
+    {
+      "image": 372,
+      "texte": "Laisse. Ça me passe toujours."
+    },
+    {
+      "image": 467,
+      "texte": "Si quelqu'un venait te dire d'où je viens, tu voudrais savoir ?"
+    },
+    {
+      "image": 559,
+      "texte": "Moi non. Enfin… je ne crois pas."
+    }
+  ]
+}

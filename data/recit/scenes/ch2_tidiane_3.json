@@ -5,11 +5,21 @@
   "etapes": [
     {
       "dit": "tidiane",
-      "texte": "Si quelqu'un venait te dire d'où je viens, tu voudrais savoir ?"
+      "texte": "Si quelqu'un venait te dire d'où je viens, tu voudrais savoir ?",
+      "plan": "gros_plan",
+      "interlocuteur": "kame",
+      "cadrage": 0.15,
+      "humeur": "question",
+      "geste": ""
     },
     {
       "dit": "tidiane",
-      "texte": "Moi non. Enfin… je ne crois pas."
+      "texte": "Moi non. Enfin… je ne crois pas.",
+      "plan": "gros_plan",
+      "interlocuteur": "kame",
+      "cadrage": 0.15,
+      "humeur": "doute",
+      "geste": ""
     },
     {
       "pose": {

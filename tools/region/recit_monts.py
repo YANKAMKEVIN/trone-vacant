@@ -11,7 +11,7 @@ TRIGGERS = {
     "montee": (S, "montee", [0, 141], {}), "porte_ecole": (S, "porte_ecole", [0, 46], {"rayon": 3.0}), "retour": (S, "retour", [0, 141], {}), "porte_ecole_ch2": (S, "porte_ecole_ch2", [0, 46], {"rayon": 3.0}),
     **{n: (R, n, [0, 21], HEART) for n in ("berger", "aveu", "marchand", "ramata", "ngando", "veille", "depart")},
     "saut": (R, "saut", [27, -15.4], {**AUTO, "rayon": 4.0}), "sentier_foret": (R, "sentier_foret", [-22, 16.6], {"rayon": 3.0}), "porte_refuge": (R, "porte_refuge", [-15.4, 4], {"rayon": 1.5}),
-    "ela_veille": (R, "ela_veille", [9, 13], NEAR), "tidiane_1": (R, "tidiane_1", [-9, 14], NEAR), "tidiane_2": (R, "tidiane_2", [-9, 14], NEAR), "tidiane_3": (R, "tidiane_3", [-9, 14], NEAR), "sekou_veille": (R, "sekou_veille", [-3.6, 3.6], NEAR),
+    "ela_veille": (R, "ela_veille", [9, 13], NEAR), "tidiane_1": (R, "tidiane_1", [-9, 14], {**NEAR, "orientation_deg": -90}), "tidiane_2": (R, "tidiane_2", [-9, 14], {**NEAR, "orientation_deg": -90}), "tidiane_3": (R, "tidiane_3", [-9, 14], {**NEAR, "orientation_deg": -90}), "sekou_veille": (R, "sekou_veille", [-3.6, 3.6], NEAR),
     "lecons": (C, "lecons", [35.6, 12.6], {**AUTO, "rayon": 5.0}), "maitrise": (C, "maitrise", [35.6, 12.6], {**AUTO, "rayon": 5.0}),
     "cercle": (K, "arrivee", [0, -51.4], {**AUTO, "rayon": 5.0}), "veine": (K, "veine", [0, -62], NEAR), "inscription": (K, "inscription", [4.8, -69], NEAR), "commandement": (K, "commandement", [0, -51.4], {**AUTO, "rayon": 5.0}),
     "foret": (F, "foret", [-36, 19.6], {**AUTO, "rayon": 5.0}), "retour_foret": (F, "retour", [-111.8, 3], {"rayon": 3.0}), "epreuve": (F, "epreuve", [-36, 19.6], {**AUTO, "rayon": 5.0}), "clairiere": (F, "clairiere", [-103, 27.4], {"rayon": 3.0}),
@@ -22,7 +22,7 @@ TRIGGERS = {
 ACTORS = {
     "sekou_ecole": (R, "sekou_ecole", [-3, 13], 160, {}), "berger": (R, "berger", [2, 14], 170, {}), "marchand": (R, "marchand", [3, 16], 190, {}), "sekou_soir": (R, "sekou_soir", [-3, 17], 160, {}), "tidiane_soir": (R, "tidiane_soir", [2.4, 20], 200, {}),
     "sekou_falaise": (R, "sekou_falaise", [31.4, -18.4], -40, {}), "ramata_ecole": (R, "ramata_ecole", [3.4, 16], 190, {}), "ngando_ecole": (R, "ngando_ecole", [3.4, 16], 190, {}), "ela_aidee": (R, "ela_aidee", [9.6, 11.8], 190, {}), "boue_veille": (R, "boue_veille", [11, 12.6], 200, {}),
-    "tidiane_veille": (R, "tidiane_veille", [-10, 13], 130, {}), "sekou_depart": (R, "sekou_depart", [-3, 14], 160, {}), "ela_depart": (R, "ela_depart", [3, 13.4], 190, {}), "boue_depart": (R, "boue_depart", [4.6, 14.4], 200, {}), "ngando_depart": (R, "ngando_depart", [1, 12.6], 180, {}),
+    "tidiane_veille": (R, "tidiane_veille", [-9, 14], -90, {}), "sekou_depart": (R, "sekou_depart", [-3, 14], 160, {}), "ela_depart": (R, "ela_depart", [3, 13.4], 190, {}), "boue_depart": (R, "boue_depart", [4.6, 14.4], 200, {}), "ngando_depart": (R, "ngando_depart", [1, 12.6], 180, {}),
     "tidiane_depart": (R, "tidiane_depart", [-17, 20], -120, {}), "sekou_cour": (C, "sekou_cour", [38.6, 15.4], 60, {}), "tidiane_cour": (C, "tidiane_cour", [43, 12.6], -90, {}), "sekou_ch2": (C, "sekou_ch2", [38.6, 15.4], 60, {}),
     "sekou_cercle": (K, "sekou_ch2", [-4, -56.6], -140, {}), "ela_cercle": (K, "ela_ch2", [3.4, -56.4], 200, {}), "boue_cercle": (K, "boue_ch2", [4.8, -57.4], 200, {}), "tidiane_cercle": (K, "tidiane_ch2", [0, -66], 180, {}),
     "tidiane_foret": (F, "tidiane_foret", [-34, 17.4], -90, {}), "ramata_cretes": (H, "ramata", [88, -111.4], 160, {}), "ngando_forge": (G, "ngando_forge", [-80.4, -76.4], -45, {"corps": "ngando"}),

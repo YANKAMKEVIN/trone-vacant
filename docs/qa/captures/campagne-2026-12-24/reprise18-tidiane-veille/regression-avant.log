@@ -1,0 +1,110 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_16291] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tidiane_evening_reference.gd
+[0m* test_both_memories_keep_tidiane_and_his_whole_head_readable
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 49
+TIDIANE_HEAD (1920, 1080) (685.6673, 322.5128) (816.4679, 490.8834) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 59
+TIDIANE_HEAD (1920, 1080) (695.6104, 314.7994) (824.2632, 483.5515) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 61
+TIDIANE_HEAD (1920, 1080) (860.8179, 146.5352) (1175.768, 500.5972) panel 773.200012207031
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+      at line 65
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 49
+TIDIANE_HEAD (1920, 1080) (683.3637, 323.7227) (812.0046, 492.5264) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 59
+TIDIANE_HEAD (1920, 1080) (695.2807, 315.2126) (823.675, 483.9426) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 61
+TIDIANE_HEAD (1920, 1080) (860.5886, 147.8233) (1174.276, 501.3804) panel 773.200012207031
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+      at line 65
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 49
+TIDIANE_HEAD (2340, 1080) (893.4518, 323.821) (1022.495, 492.6321) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 59
+TIDIANE_HEAD (2340, 1080) (905.5008, 314.9369) (1034.268, 483.6748) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 61
+TIDIANE_HEAD (2340, 1080) (1069.918, 147.5871) (1385.174, 501.2763) panel 773.200012207031
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+      at line 65
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 49
+TIDIANE_HEAD (2340, 1080) (893.5007, 323.8106) (1022.083, 492.6392) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 59
+TIDIANE_HEAD (2340, 1080) (905.4078, 314.9902) (1033.74, 483.7309) panel 773.200012207031
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+      at line 61
+TIDIANE_HEAD (2340, 1080) (1069.537, 147.558) (1385.581, 501.3386) panel 773.200012207031
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+      at line 65
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_tidiane_evening_reference.gd
+[0m- test_both_memories_keep_tidiane_and_his_whole_head_readable
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 49
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 59
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 61
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+          at line 65
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 49
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 59
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 61
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+          at line 65
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 49
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 59
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 61
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+          at line 65
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 49
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 59
+[31m    [Failed]:  [0m[0.0] expected to be > than [0.9]:  le buste s’adresse à Kamé, sans torsion extrême du cou
+          at line 61
+[31m    [Failed]:  [0m[1.41421353816986] expected to be < than [0.01]:  pas de saut entre l’acteur de dialogue et celui de veille
+          at line 65
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           104/120
+Time              5.604s
+
+
+[31m---- 1 failing tests ----
+[0m

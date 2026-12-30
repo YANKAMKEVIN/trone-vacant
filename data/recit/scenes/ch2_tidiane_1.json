@@ -5,7 +5,12 @@
   "etapes": [
     {
       "dit": "tidiane",
-      "texte": "Tu te souviens de ta mère, toi ? Même un peu ?"
+      "texte": "Tu te souviens de ta mère, toi ? Même un peu ?",
+      "plan": "gros_plan",
+      "interlocuteur": "kame",
+      "cadrage": 0.15,
+      "humeur": "question",
+      "geste": ""
     },
     {
       "aller": "souvenir_nale",
@@ -50,7 +55,12 @@
     },
     {
       "dit": "tidiane",
-      "texte": "Moi, rien. Sékou dit qu'on m'a trouvé devant la porte. Comme toi, en somme."
+      "texte": "Moi, rien. Sékou dit qu'on m'a trouvé devant la porte. Comme toi, en somme.",
+      "plan": "gros_plan",
+      "interlocuteur": "kame",
+      "cadrage": 0.15,
+      "humeur": "doute",
+      "geste": ""
     },
     {
       "pose": {
