@@ -1,0 +1,16 @@
+{
+  "commit_code": "a21f0423",
+  "capture_base": "ed1d15a8dd1bb9b91a8c7454b7537e9ee1ff3ad1",
+  "jeu_identique": {
+    "game/story/scene_performance.gd": true,
+    "game/story/performance_group_frame.gd": true,
+    "game/story/performance_heal.gd": true,
+    "game/story/performance_heal_thread.gd": true,
+    "game/story/performance_hero_path.gd": true,
+    "game/story/performance_approach_timing.gd": true,
+    "game/story/performance_zone_path.gd": true,
+    "data/recit/interpretation_3d.json": true,
+    "data/recit/scenes/ch4_03_malade_1.json": true
+  },
+  "note": "Les tests ont \u00e9t\u00e9 enrichis apr\u00e8s le banc large ; le banc 960 et la suite finale partent du commit complet."
+}

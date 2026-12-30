@@ -1,0 +1,22 @@
+{
+  "base": "ed1d15a8dd1bb9b91a8c7454b7537e9ee1ff3ad1",
+  "candidat": {
+    "game/story/scene_performance.gd": "89fbe07c656691c14e9086fd6cc303022f1cc205030aa0e51866ff9d914508a4",
+    "game/story/performance_group_frame.gd": "018eea990c70e6ade979457b671e645380ff4fa0152dc039e9332483791f13c5",
+    "tests/unit/test_performance_group_frame.gd": "40ce69a9caec57acc5869e4479c589f15f6a1aa29db3ca809616530b515fc32c",
+    "game/story/performance_heal.gd": "9cbab94927480953edb0e142c11f713af9d323c3a3ec9f747f1c3f6cb634c6d5",
+    "game/story/performance_heal_thread.gd": "93e0ef9cbc7c7647e49c0279f84a6dad42276b84aabceadce23df7c5854ae0eb",
+    "game/story/performance_hero_path.gd": "954ef50f817b4d07cb82c0ff1f017d3d338838b1b34e59b531cf2e1bfb32e1df",
+    "game/story/performance_approach_timing.gd": "da2a40c3d80c13376bd07c98295a0f9ca931795e1a5ddec2fe36d89b950d4358",
+    "tests/unit/test_performance_approach_timing.gd": "6cab9a801ca7f8f208116397b16c09eaee87d8f9668adb8b4a57cc52a48ab31e",
+    "game/story/performance_zone_path.gd": "76aaf3fe4fbb72773afc83f4792d11c1a0ff171ba2af76e7cb372164d2bc28bc",
+    "data/recit/interpretation_3d.json": "2aa7b18d6a190c4efe12591c1d187a792419e734111886f6f9610bcf34621994",
+    "data/recit/scenes/ch4_03_malade_1.json": "a4610b8fa85d976bebb7da2f883a41f9b1320642cdd4b33e60c1b53456794598",
+    "tests/integration/test_kossa_child_heal.gd": "059dea220ea7346c920c8264734836117b36b7dbeebc568ab7d1bd7cd3684deb",
+    "tests/integration/test_kossa_child_geometry.gd": "f8603208243970ff61a9f0de2fbc997f0edd38693dff46b4365a16ae857f24eb",
+    "tests/unit/test_performance_zone_path.gd": "7a03a3468659979581ae096180915ab57b27256fb6d5e8c4292cfb87bb8d4d41"
+  },
+  "fichiers_figes": 13927,
+  "derive": [],
+  "code": 0
+}
