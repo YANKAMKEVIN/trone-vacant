@@ -36,6 +36,8 @@ var last_gaze_error: float = INF
 var grounded: bool = false
 var ground_contacts: Array[Dictionary] = []
 var last_ground_points: Array[Vector3] = []
+var _carry_idle:Dictionary={}
+var carry_targets:Dictionary={}
 
 
 static func attach(model: CharacterModel) -> PerformancePose:
@@ -88,6 +90,17 @@ func _process_modification_with_delta(delta: float) -> void:
 				ground_contacts.append({"os":bone, "point":rest.affine_inverse() * sole})
 		height = frame.global_position.y
 	var to_skel := skel.global_basis.orthonormalized().inverse() * frame.global_basis.orthonormalized()
+	# Une main chargée garde son portage ; les jambes et le buste conservent la marche.
+	for side:String in ["Left","Right"]:
+		if float(angles.get("_portage_"+side,[0,0,0])[0])<=0.:continue
+		for part:String in ["Shoulder","Arm","ForeArm","Hand"]:
+			var bone:=DialoguePose.bone_of(skel,side+part)
+			if bone<0:continue
+			if not _carry_idle.has(bone):_carry_idle[bone]=skel.get_bone_pose(bone)
+			var held:Transform3D=_carry_idle[bone]
+			skel.set_bone_pose_position(bone,held.origin)
+			skel.set_bone_pose_rotation(bone,held.basis.get_rotation_quaternion())
+			skel.set_bone_pose_scale(bone,held.basis.get_scale())
 	# Prendre tous les repères avant les retouches : sinon une rotation du buste entraîne
 	# deux fois celle des bras dans les chaînes hiérarchiques.
 	var turns: Array = []
@@ -168,6 +181,14 @@ func _process_modification_with_delta(delta: float) -> void:
 			else:
 				last_contact_error[side] = PerformanceReach.arm(skel, frame, side, target, strength, bool(contacts[side].get("coude_serre", false)),_contact_vector(side,"pole_coude"))
 	var finger_targets: Dictionary={}
+	for side:String in carry_targets:
+		var strength:=float(angles.get("_portage_"+side,[0,0,0])[0])
+		if strength<=0.:continue
+		var point:Array=carry_targets[side]
+		var offset:Array=angles.get("_offset_portage_"+side,[0,0,0])
+		var local:=Vector3(point[0]+offset[0],point[1]+offset[1],point[2]+offset[2])
+		var target:=frame.global_position+frame.global_basis.orthonormalized()*local
+		PerformanceReach.arm(skel,frame,side,target,strength)
 	for side: String in contacts:
 		for finger: String in contacts[side].get("doigts",{}):
 			finger_targets[side+"_"+finger]=_target(contacts[side].doigts[finger])+_hand_shift(side)
@@ -212,6 +233,9 @@ func _feet_y(skel: Skeleton3D, feet: Array) -> float:
 
 func _target(binding: Dictionary) -> Vector3:
 	if binding.get("point") is Vector3: return binding.point
+	if is_instance_valid(binding.get("node")):
+		var marker:=binding.node as Node3D
+		return (marker.get_meta("contact_fixe_monde",marker.global_position) as Vector3)+(binding.get("decalage",Vector3.ZERO) as Vector3)
 	var skel := binding.get("skeleton") as Skeleton3D
 	if not is_instance_valid(skel):
 		return Vector3.INF

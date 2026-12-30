@@ -16,6 +16,11 @@ static func update(take: ScenePerformance, at: float) -> void:
    continue
   if str(phases[0].get("type", "")) in OWNERS:
    (load(OWNERS[str(phases[0].type)]) as GDScript).update(take, key, phases, at)
+   if bool(phases[0].get("appuis_tissu",false)) and take.objects.has(key):
+    var entry:Dictionary=take.objects[key];var phase:Dictionary=phases[maxi(0,int(entry.get("phase",0)))]
+    var root:=entry.get("node") as Node3D
+    if is_instance_valid(root) and not phase.has("acteur"):
+     preload("res://game/story/performance_fabric_surface.gd").update(root,root.global_transform,{},take.place,null,"")
    continue
   if str(phases[0].get("type", "")) == "lettre":
    preload("res://game/story/performance_letter.gd").update(take, key, phases, at)

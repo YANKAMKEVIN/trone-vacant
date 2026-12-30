@@ -31,6 +31,12 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	if int(entry.phase) == index: return
 	entry.phase = index
 	var phase: Dictionary = phases[index]
+	var had_world := item.is_inside_tree()
+	var before := item.global_transform if had_world else Transform3D.IDENTITY
+	for marker:Marker3D in item.find_children("*","Marker3D",true,false):
+		if bool(phase.get("fige_contact",false)) and marker.name==str(phase.get("repere_tissu","Prise")):
+			marker.set_meta("contact_fixe_monde",marker.global_position)
+		elif marker.has_meta("contact_fixe_monde"):marker.remove_meta("contact_fixe_monde")
 	var turn: Array = phase.get("rotation_deg", [0, 0, 0])
 	item.rotation = Vector3(deg_to_rad(turn[0]), deg_to_rad(turn[1]), deg_to_rad(turn[2]))
 	if phase.has("acteur"):
@@ -71,7 +77,18 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		var offset: Array = phase.get("decalage", [0, 0, 0])
 		item.global_position = holder.global_position + (body.frame as Node3D).global_basis.orthonormalized() * Vector3(offset[0], offset[1], offset[2])
 		item.global_basis = (body.frame as Node3D).global_basis.orthonormalized() * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle")))
+		if bool(phase.get("prise_tissu",false)):
+			preload("res://game/story/performance_fabric_attachment.gd").bind(item,skeleton,str(phase.get("os","RightHand")),take.place,str(phase.get("repere_tissu","Prise")))
+			# Le modificateur du nouveau squelette peut attendre l’image suivante.
+			# Jusque-là, conserver le vrai tissu, pas la pose brute de son os.
+			if had_world:
+				item.global_transform = before
+				for mesh:MeshInstance3D in item.find_children("*","MeshInstance3D",true,false): mesh.force_update_transform()
 		return
+	item.top_level = false
+	item.remove_meta("tissu_lateral_monde")
+	item.remove_meta("tissu_main")
+	if item.has_meta("tissu_surfaces_base"):preload("res://game/story/performance_fabric_surface.gd").reset(item)
 	if item.get_parent() != null: item.get_parent().remove_child(item)
 	take.add_child(item)
 	var p: Array = phase.point

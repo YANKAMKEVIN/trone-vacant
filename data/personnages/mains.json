@@ -321,6 +321,29 @@
     }
    },
    "_doc": "Paumes mesurées sur le GLB Ahou existant pour ce rôle seulement ; les autres corps Ahou gardent leur réglage."
+  },
+  "mere_aya": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      0.03157,
+      0.016618,
+      0.01698
+     ],
+     "normale": [
+      -0.119051,
+      0.039684,
+      -0.992095
+     ],
+     "doigts": [
+      0.013703,
+      0.999171,
+      0.038323
+     ],
+     "pouce_releve_deg": 0,
+     "contacts_surface_seulement": true
+    }
+   }
   }
  }
 }

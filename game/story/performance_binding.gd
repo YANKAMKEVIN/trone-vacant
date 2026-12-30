@@ -7,9 +7,19 @@ static func make(place: Place, data: Dictionary) -> Dictionary:
 		"doigts_etendus":bool(data.get("doigts_etendus",false)),
 		"direction_doigts":_vector(data.get("direction_doigts",[])),
 		"pole_coude":_vector(data.get("pole_coude",[])),
-		"normale":_vector(data.get("normale",[0,1,0])), "paume_sol":bool(data.get("paume_sol",false))}
+		"normale":_vector(data.get("normale",[0,1,0])), "paume_sol":bool(data.get("paume_sol",false)),
+		"paume_surface":bool(data.get("paume_surface",false))}
 	result["doigts"]={}
 	for finger: String in data.get("doigts",{}):result.doigts[finger]=make(place,data.doigts[finger])
+	if data.has("objet"):
+		for node:Node in place.get_children():
+			if not node is ScenePerformance or not node.objects.has(str(data.objet)):continue
+			var item:=node.objects[str(data.objet)].get("node") as Node3D
+			if not is_instance_valid(item):continue
+			result.node=item.find_child(str(data.get("repere_objet","Prise")),true,false)
+			result.decalage=_vector(data.get("decalage",[0,0,0]))
+			return result
+		return result
 	if data.has("point"):
 		var p: Array = data.point
 		result.point = place.to_global(Vector3(p[0],place.layout.ground_y(p[0],p[2])+float(p[1]),p[2]))
