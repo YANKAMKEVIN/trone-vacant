@@ -1,0 +1,289 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_11300] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_tamo_narration.gd
+[0m* test_a_fully_seen_care_goes_to_recovery_then_the_original_words
+* test_manually_passing_the_care_keeps_its_description
+* test_reduced_motion_keeps_the_complete_care_description
+* test_the_non_3d_host_keeps_the_same_canonical_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_narration.gd
+[0m* test_natural_eye_closing_goes_to_quiet_withdrawal_and_keeps_history
+* test_skip_keeps_the_unseen_gesture_description
+* test_reduced_motion_keeps_the_description
+* test_non_3d_keeps_the_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_witnesses.gd
+[0m* test_visible_companions_watch_the_actual_king_and_keep_their_own_bodies
+* test_reduced_motion_and_reload_keep_the_attention_without_an_extra_body
+* test_a_lone_hero_does_not_invent_companions
+* test_attention_begins_at_the_last_breath_and_akissi_does_not_snap_at_the_next_gesture
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_staged_hero_locomotion.gd
+[0m* test_a_staged_care_cancels_the_old_braking_clip_and_speed_in_every_mode
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_staged_light_ownership.gd
+[0m* test_skin_sync_does_not_add_a_second_fill_to_the_real_performance_camera
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_reference_composition.gd
+[0m* test_care_recovery_and_first_words_keep_the_same_axis_and_readable_faces
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_narration.gd
+[0m* test_the_shown_first_heal_goes_to_the_hands_reaction_and_keeps_history
+* test_skip_keeps_the_unseen_gesture_description
+* test_reduced_motion_keeps_the_description
+* test_non_3d_keeps_the_description
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_heal_composition.gd
+[0m* test_the_contact_shots_keep_sikas_face_and_both_real_palms_in_frame
+* test_the_next_real_dialogue_keeps_the_three_faces_above_its_panel
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_hand_support.gd
+[0m* test_ndeyes_supporting_palm_and_fingers_rest_above_the_real_ground
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_kame_model.gd
+[0m* test_model_has_the_three_animations
+* test_kame_is_a_twelve_year_old
+* test_strides_in_data_match_the_model
+* test_feet_do_not_slide_when_walking
+* test_feet_do_not_slide_when_running
+* test_feet_do_not_slide_at_half_walk
+* test_lean_follows_turns_and_stays_bounded
+* test_body_leans_forward_to_start_and_back_to_stop
+[1m8/8 passed.
+[0m[4m
+
+res://tests/unit/test_locomotion.gd
+[0m* test_weights_sum_to_one_and_follow_speed
+* test_natural_speeds_come_from_strides
+* test_phase_advances_with_distance_travelled
+* test_phase_rests_when_idle
+* test_walk_and_run_share_the_same_pose_at_a_phase
+* test_smooth_curve
+* test_motor_speeds_match_the_animations
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_skin_contact.gd
+[0m* test_distance_to_a_triangle_handles_its_face_edges_and_degenerate_case
+* test_the_real_palms_touch_the_clothing_without_burying_fingers_in_it
+TAMO_SKIN false Left {"contact_signed_minimum":-0.00200883555226028,"minimum":0.000114094687284185,"palm_contacts":9,"palm_minimum":0.000767257510972069,"signed_minimum":-0.00200883555226028,"triangles":2440,"worst_group":"mixamorig_LeftHandPinky3","worst_point":"(113.304, 7.484581, 51.10324)","worst_surface":"(113.3046, 7.481326, 51.10028)"}
+TAMO_SKIN false Right {"contact_signed_minimum":-0.0018586345249787,"minimum":0.000652239506721237,"palm_contacts":4,"palm_minimum":0.00345957658550343,"signed_minimum":-0.0018586345249787,"triangles":2446,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(113.2339, 7.480841, 51.18188)","worst_surface":"(113.232, 7.480466, 51.18188)"}
+TAMO_SKIN true Left {"contact_signed_minimum":-0.00230664177797735,"minimum":0.000206929746663381,"palm_contacts":9,"palm_minimum":0.000206929746663381,"signed_minimum":-0.00230664177797735,"triangles":2430,"worst_group":"mixamorig_LeftHandPinky3","worst_point":"(113.3033, 7.485111, 51.10269)","worst_surface":"(113.3036, 7.482205, 51.09948)"}
+TAMO_SKIN true Right {"contact_signed_minimum":-0.00188114505726844,"minimum":0.000888443858185966,"palm_contacts":3,"palm_minimum":0.0035387180079094,"signed_minimum":-0.00188114505726844,"triangles":2439,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(113.2338, 7.480905, 51.18241)","worst_surface":"(113.2318, 7.480524, 51.18241)"}
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_posed_eye_gaze.gd
+[0m* test_hd_eyes_keep_the_partner_when_the_head_turns_in_a_dialogue
+[33m    --- Awaiting 90 physics frames  ---
+[0mPOSED_EYE alma_adulte 106 0.00380220054649
+* test_projected_eyes_use_the_same_performed_head_as_the_face_painting
+[33m    --- Awaiting 90 physics frames  ---
+[0mPOSED_EYE alma 104 0.00491437781602
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_face_life.gd
+[0m* test_every_hd_face_has_sane_marks
+* test_projected_marks_stay_on_the_face
+* test_moods_match_the_staging
+* test_eyes_blink_and_open_again
+* test_the_mouth_moves_only_while_words_are_written
+* test_a_mood_settles_then_leaves_and_two_twins_do_not_share_it
+* test_bodies_without_an_hd_face_keep_their_look
+* test_eyes_turn_toward_the_person_and_ignore_what_is_behind
+* test_a_one_piece_body_finds_its_face_from_its_head_bone
+* test_headgear_rests_on_the_skull_above_the_eyes
+* test_a_body_taken_off_the_scene_asks_nothing_of_the_world
+[34m[ExpectedError][0m
+* test_a_tableau_can_hold_the_lids_closed_without_a_blink_reopening_them
+[1m12/12 passed.
+[0m[4m
+
+res://tests/integration/test_battle_gaze.gd
+[0m* test_human_fighters_get_a_combat_gaze_distinct_from_dialogue
+* test_watching_the_enemy_in_front_needs_almost_no_turn
+* test_bystanders_turn_their_head_towards_the_actor
+* test_a_fallen_fighter_lets_go_of_his_gaze
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_battle_gaze_rules.gd
+[0m* test_everyone_follows_the_actor_who_keeps_his_clip
+* test_actor_may_look_at_his_first_standing_target
+* test_idle_watches_the_nearest_standing_threat
+* test_fallen_actor_falls_back_to_idle_and_lone_side_looks_nowhere
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_care_attention.gd
+[0m* test_sika_watches_the_wound_during_care_then_the_partner_when_standing
+TAMO_HEAD_CLEARANCE false 21914 181 1184 0.03290222585201
+TAMO_ATTENTION false 25.4082524860287 (113.2319, 7.572213, 51.07708)
+[33m    --- Awaiting 40 physics frames  ---
+[0mTAMO_HEAD_CLEARANCE true 21914 182 1193 0.05001517757773
+TAMO_ATTENTION true 25.3850913145531 (113.2319, 7.572267, 51.07742)
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_reduced_heal_anchor.gd
+[0m* test_reduced_skipped_and_restored_heals_follow_the_performed_wound
+HEAL_ANCHOR reduit 0.0
+HEAL_ANCHOR passe 0.0
+HEAL_ANCHOR repris 0.0
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_akissi_last_gesture.gd
+[0m* test_the_gesture_is_between_kames_last_words_and_the_silent_death_line
+* test_contact_and_closed_eyes_restore_over_the_existing_tableau
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"contact_signed_minimum":-0.00291311135515571,"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+* test_played_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"contact_signed_minimum":-0.00291311135515571,"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+* test_skipped_gesture_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"contact_signed_minimum":-0.00291311135515571,"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+* test_reduced_motion_keeps_the_same_real_surface_contact
+AKISSI_EYE_SKIN 0.00408375263214 (-2.021065, 0.129625, -0.913791)
+AKISSI_EYE_SKIN 0.00335151446052 (-2.007452, 0.138702, -0.849377)
+AKISSI_LID_FINGERTIP 0 0.00408375263214
+AKISSI_LID_FINGERTIP 1 0.00335151446052
+AKISSI_FACE_SURFACE {"contact_signed_minimum":-0.00291311135515571,"minimum":0.000168135194634688,"palm_contacts":0,"palm_minimum":0.0172909795857576,"signed_minimum":-0.00291311135515571,"triangles":15775,"worst_group":"mixamorig_LeftHandIndex3","worst_point":"(-2.008021, 0.132643, -0.910319)","worst_surface":"(-2.009797, 0.13461, -0.911528)"} hand points 866
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_face_lid_holds.gd
+[0m* test_releasing_the_older_take_keeps_the_newer_eyes_closed
+* test_releasing_the_newer_take_returns_to_the_live_older_value
+* test_duplicate_claim_and_unknown_release_do_not_change_a_reused_face
+* test_a_destroyed_owner_cannot_leave_eyes_locked
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_opening_composition.gd
+[0m* test_the_opening_keeps_akissis_performed_head_and_the_kings_face_inside_cinema_bars
+ESSOMBA_OPENING (1920, 1080) 0.05 (1148.222, 158.7147)
+ESSOMBA_OPENING (1920, 1080) 0.6 (1133.46, 176.1449)
+ESSOMBA_OPENING (1920, 1080) 1.4 (1147.274, 175.0116)
+ESSOMBA_OPENING (1920, 1080) 3.2 (1149.195, 175.455)
+ESSOMBA_OPENING (2340, 1080) 0.05 (1358.222, 158.7147)
+ESSOMBA_OPENING (2340, 1080) 0.6 (1343.486, 176.1461)
+ESSOMBA_OPENING (2340, 1080) 1.4 (1357.294, 175.0162)
+ESSOMBA_OPENING (2340, 1080) 3.2 (1359.197, 175.4554)
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_pose_thumb_open.gd
+[0m* test_the_real_thumb_opens_away_from_the_palm_without_moving_the_wrist
+* test_a_rig_without_a_thumb_does_not_invent_one
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_reference_emotional_beats.gd
+[0m* test_relief_follows_the_care_and_stays_restrained
+* test_the_last_breath_stops_before_the_closed_eyes_are_held
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_silent_recovery.gd
+[0m* test_recovery_keeps_the_same_dead_king_and_releases_the_hand_in_all_resume_modes
+ESSOMBA_RECOVERY_TORSO skip 0.3005063533783 -> 0.13771304488182
+ESSOMBA_RECOVERY_TORSO reduced 0.3005063533783 -> 0.13771304488182
+ESSOMBA_RECOVERY_TORSO restore 0.3005063533783 -> 0.13771304488182
+* test_the_final_shared_frame_keeps_both_witnesses_heads_and_the_kings_face_visible
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_foot_support.gd
+[0m* test_played_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT played 0 {"error":"","frame":5294,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT played 1 {"error":"","frame":5294,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_skipped_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT skip 0 {"error":"","frame":5327,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT skip 1 {"error":"","frame":5327,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_reduced_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT reduced 0 {"error":"","frame":5363,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT reduced 1 {"error":"","frame":5363,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_restored_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT restore 0 {"error":"","frame":5394,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT restore 1 {"error":"","frame":5394,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_the_whole_descent_and_recovery_keep_shoes_out_of_the_ground
+* test_sika_keeps_her_hands_clear_of_the_real_head_before_reaching_the_wound
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_cloth_surface.gd
+[0m* test_played_robe_keeps_its_surface_above_the_ground
+* test_skipped_robe_keeps_its_surface_above_the_ground
+* test_reduced_robe_keeps_its_surface_above_the_ground
+* test_restored_robe_keeps_its_surface_above_the_ground
+* test_intermediate_cloth_shapes_stay_clear_during_descent_and_recovery
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_triangle_nearest.gd
+[0m* test_curved_surfaces_edges_vertices_and_degenerate_triangles_match_exhaustive_search
+* test_equal_distances_keep_the_first_original_triangle_for_its_normal
+* test_empty_input_is_explicitly_missing
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_akissi_gesture_motion.gd
+[0m* test_the_real_approach_and_recovery_keep_support_and_clear_the_face
+AKISSI_MOTION_SUPPORT {"instants":81,"minimum_m":{"Left":0.000569750147406012,"Right":0.0000990320113487542}}
+AKISSI_MOTION_SURFACES [{"minimum":0.0306717848469162,"phase":"fermeture","signed":0.0306625030934811,"time":1.85},{"minimum":0.0174583111818422,"phase":"fermeture","signed":0.0174581166356802,"time":1.9},{"minimum":0.000508426320229733,"phase":"fermeture","signed":-0.00204030144959688,"time":2.0},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.05},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.1},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.2},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.25},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.3},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.4},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.5},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.6},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.7},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.75},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.8},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":2.9},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.0},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.1},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.2},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.3},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.4},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.5},{"minimum":0.000168135194634688,"phase":"fermeture","signed":-0.00291311135515571,"time":3.6},{"minimum":0.000517997957353949,"phase":"retrait","signed":-0.00270356377586722,"time":0.05},{"minimum":0.00301258229557819,"phase":"retrait","signed":0.00299413898028433,"time":0.1},{"minimum":0.0118524553217888,"phase":"retrait","signed":0.0118208155035973,"time":0.15},{"minimum":0.0232925402544148,"phase":"retrait","signed":0.0232306532561779,"time":0.2},{"minimum":0.0414930455639482,"phase":"retrait","signed":0.0396723374724388,"time":0.3},{"minimum":0.0441991020964711,"phase":"retrait","signed":0.0418659932911396,"time":0.35},{"minimum":0.0405200842594651,"phase":"retrait","signed":0.0396181643009186,"time":0.4},{"minimum":0.0446897917773387,"phase":"retrait","signed":0.0394921377301216,"time":0.5},{"minimum":0.102312505298805,"phase":"retrait","signed":0.102103337645531,"time":0.6},{"minimum":0.108902955662174,"phase":"retrait","signed":0.1088832244277,"time":0.65},{"minimum":0.109446655370853,"phase":"retrait","signed":0.109427578747272,"time":0.7},{"minimum":0.113888322429327,"phase":"retrait","signed":0.113708510994911,"time":0.8}]
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts              28
+Tests                94
+Passing Tests        94
+Asserts            3015
+Time              102.862s
+
+
+[32m---- All tests passed! ----
+[0m

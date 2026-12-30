@@ -1,0 +1,48 @@
+{
+  "commit": "5d6cbaac39a09835ad9796625e90d2d30b407df0",
+  "totaux": {
+    "Scripts": 89,
+    "Tests": 516,
+    "Passing Tests": 516,
+    "Asserts": 14283
+  },
+  "lots": [
+    {
+      "Scripts": 30,
+      "Tests": 212,
+      "Passing Tests": 212,
+      "Asserts": 7120,
+      "Time": 142.792,
+      "batch": 1,
+      "log_sha256": "50b216cbe43a2822750ada28305c6b0648dc38055ba70fbeaae7f8dd421cbd43"
+    },
+    {
+      "Scripts": 30,
+      "Tests": 205,
+      "Passing Tests": 205,
+      "Asserts": 4098,
+      "Time": 77.986,
+      "batch": 2,
+      "log_sha256": "27ba6c27a22e88612f3d662abd45ce78c55e8f31c9305d2c10a74ea42eb4c52c"
+    },
+    {
+      "Scripts": 28,
+      "Tests": 94,
+      "Passing Tests": 94,
+      "Asserts": 3015,
+      "Time": 102.862,
+      "batch": 3,
+      "log_sha256": "e4c2119d047495cb68ee54c38dac4ca857f5e04aa6927f39c221cfb40bfa469d"
+    },
+    {
+      "Scripts": 1,
+      "Tests": 5,
+      "Passing Tests": 5,
+      "Asserts": 50,
+      "Time": 3.835,
+      "batch": 4,
+      "log_sha256": "fd51c9d84d9624fff89395801adca9e358010f2fa7b386e108081cfbb013f8b1"
+    }
+  ],
+  "execution": "quatre processus distincts ; test battle_outcome_shot original isol\u00e9"
+}

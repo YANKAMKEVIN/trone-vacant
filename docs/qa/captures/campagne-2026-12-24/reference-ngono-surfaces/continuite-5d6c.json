@@ -1,0 +1,121 @@
+{
+  "source": {
+    "commit": "5d6cbaac39a09835ad9796625e90d2d30b407df0",
+    "fichiers": 13528,
+    "manifest_sha256": "26b595b80c463d1b462f150cb68f65c37b0b28531fff6b682087466ae2392fdc",
+    "derive": []
+  },
+  "depart": {
+    "commit": "5d6cbaac39a09835ad9796625e90d2d30b407df0",
+    "sauvegarde": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-etonde-jure/continuite-v4/chapitre14_region-save.json",
+    "sha256": "ec57d9d6a97539e1caecb976b4118c02b5042506ec3c3020d7566d9b612a598b",
+    "sources_figees": "../source-reference-5d6c.json",
+    "assets_figes": true
+  },
+  "session_terminee": true,
+  "session_secondes": 1301.73333333248,
+  "secondes_bot": 1295.59,
+  "secondes_reelles": 98.89,
+  "problemes_bot": [],
+  "audio": "Dummy",
+  "capture": {
+    "source_ref": "sediment://file_0000000017e09210a331e29e0f2d7dd2",
+    "path": "/private/tmp/ngono-continuite-5d6c.mp4",
+    "images": 2796,
+    "dimensions": [
+      1170,
+      540
+    ],
+    "fps_imposes": 24,
+    "audio": false,
+    "reperes": [
+      {
+        "image": 38,
+        "texte": "Majesté, la plaine est perdue. Il reste une seule façon de sauver ce palais : vous le leur rendez, et moi je le leur rends avec vous."
+      },
+      {
+        "image": 270,
+        "texte": "Tu parles comme un homme qui a déjà choisi."
+      },
+      {
+        "image": 421,
+        "texte": "(Le poignard sort de sa manche.) J'ai choisi il y a longtemps. Je choisis toujours le côté qui gagne."
+      },
+      {
+        "image": 647,
+        "texte": "(Elle se jette entre son fils et la lame. Le poignard entre sous son épaule.) Non."
+      },
+      {
+        "image": 720,
+        "texte": "(À la porte, trop tard d'un pas.) Ngono !"
+      },
+      {
+        "image": 894,
+        "texte": "(Au sol, la main de son fils dans la sienne.) La sage-femme ne s'est pas trompée. Je l'ai payée. Tout ce que tu as, c'est moi qui te l'ai donné."
+      },
+      {
+        "image": 1076,
+        "texte": "Je n'ai jamais rien voulu de ce que tu m'as donné."
+      },
+      {
+        "image": 1191,
+        "texte": "(Elle ne demande pas pardon. Elle ferme les yeux.)"
+      },
+      {
+        "image": 1507,
+        "texte": "(Elle s'avance, la voix égale.) C'est vrai. J'étais dans la maison de la sage-femme quand l'argent est arrivé. Je l'ai su toute ma vie et je n'ai rien dit."
+      },
+      {
+        "image": 1725,
+        "texte": "(À Alma.) Le papier que tu tenais, la nuit où je vous ai laissés partir. Je savais déjà ce qu'il disait."
+      },
+      {
+        "image": 1992,
+        "texte": "(Elle se range derrière Essomba.) Mais c'est lui que je suis. Quoi qu'il arrive dans cette salle."
+      },
+      {
+        "image": 2125,
+        "texte": "(Sans se retourner.) La salle du trône. Venez-y, puisque vous êtes venus jusqu'ici."
+      },
+      {
+        "image": 2457,
+        "texte": "(Elle prend la main de son frère.) La dernière fois qu'on s'est tenu la main devant cette salle, on avait douze ans."
+      },
+      {
+        "image": 2615,
+        "texte": "Cette fois, personne ne la lâche."
+      },
+      {
+        "image": 2761,
+        "texte": "(Debout au pied de l'estrade, sous le rai de la verrière.) Vous êtes entrés par la porte du fleuve. Comme des voleurs. Comme la nuit où vous êtes sortis."
+      }
+    ]
+  },
+  "reference_sauvegarde": "415ff4673ee102e2472d500326f9b91348eb9121",
+  "payload_identique_hors_temps": true,
+  "delta_play_time_s": -0.08333333335031057,
+  "precision_temps": "écart de cinq pas de simulation de 1/60 s ; cause exacte non attribuée",
+  "sauvegarde_sha256": "f6baf616d9f00ff85ea7c8d29759ff238107313dba5039e30bd93d9716e7bd66",
+  "enveloppes_reconstructions": [
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-ngono/continuite-reference-5d6c/chapitre14_palais_region-save.json",
+      "valide": true
+    },
+    {
+      "ecarts_reconstruction": [],
+      "enveloppe": true,
+      "erreur": "",
+      "path": "/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reference-essomba/continuite-reference-415f/chapitre14_palais_region-save.json",
+      "valide": true
+    }
+  ],
+  "sauvegarde_personnelle_utilisee": false,
+  "volume_systeme_modifie": false,
+  "limites": [
+    "7 textures GPU à la fermeture native",
+    "cadence imposée, aucune validation humaine de fluidité sur mobile ou du son"
+  ]
+}
