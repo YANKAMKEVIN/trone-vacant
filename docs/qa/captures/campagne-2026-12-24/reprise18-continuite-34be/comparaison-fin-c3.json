@@ -1,0 +1,14 @@
+{
+  "references": [
+    "1fae3b37 / fin C3",
+    "34be896b / fin C3"
+  ],
+  "seule_difference": [
+    "play_time"
+  ],
+  "delta_temps_s": 11.154999999837855,
+  "flags_identiques": true,
+  "equipe_identique": true,
+  "equipes_rangees_identiques": true,
+  "position_identique": true
+}

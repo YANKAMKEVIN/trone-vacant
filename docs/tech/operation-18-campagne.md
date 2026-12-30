@@ -95,3 +95,7 @@ La rencontre intègre l’approche adaptée au vrai départ, le corps d’Aya ve
 10 tests / 255 assertions en 10,775 s ; haut 4 / 193 en 10,561 s (recoupement), verts. Contacts de peau mesurés à 2,48–2,52 mm, aucune intersection aux moments testés. Deux formats natifs figés, 755 images chacun / 24 Hz, sans son. GUT haut ferme avec 8 instances / 2 ressources non attribuées ; journaux natifs ciblés propres. C3 3D 51,97 s, C4 3D 56,92 s, C3 2D 9,16 s, verts. [Revue et limites](../qa/captures/campagne-2026-12-24/reprise18-aya-cle/REVUE.md).
 
 L’idle reste incliné et le sourire stylisé. La remise de la clé est traitée par montage, sans simulation de tissu revendiquée. Prochaine vérification : parcours natif continu sur le commit livré, avec véritable voyage vers Ahou ; ensuite appuis couchés de Ndèye, réveil, puis Kossa / tombeau. Aucun passage automatique à 18/20.
+
+## Aya — raccord contrôlé sur `34be896b`
+
+La nouvelle continuité depuis la vraie sauvegarde QA de fin C2 est terminée : C3 → C4 verts, 13 730 fichiers figés sans dérive, 173 repères, 592,217 s réelles. Demi-clé et équipe de Sika conservées dans les deux sauvegardes reconstruites ; fin C3 identique à `1fae3b37` hors temps +11,155 s. Revue native ciblée du Bassin jusqu’au retour à l’exploration puis à Ahou : raccord confirmé. Fermeture 7 textures, non corrigée. [Preuves](../qa/captures/campagne-2026-12-24/reprise18-continuite-34be/REVUE.md). Les appuis couchés de Ndèye restent au stade de recherche ; aucun prototype rejeté n’a été intégré au jeu.
