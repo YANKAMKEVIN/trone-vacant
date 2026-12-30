@@ -2993,3 +2993,5 @@ C5 continu `fdc42833` terminé depuis la vraie fin QA C4 : **74 repères / 30 14
 C5 : correction locale du sourire de Koffi livrée (`35f0f3ce`), 31 tests / 444 assertions verts. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-koffi-visage/REVUE.md).
 
 C6 — pagaie de Ndèye livrée dans `25d07221`, contacts / coque / eau et récupération revus, **20 tests / 499 assertions**, deux formats natifs. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-chenal-pagaie/REVUE.md). Témoin continu C6 142 terminé, 109 repères ; prochain lot : soin de Mbanda.
+
+C6 continu sur `25d07221` validé fonctionnellement et pagaie revue dans le parcours : 451,004 s, 109 repères, sauvegarde binaire identique au témoin. [Preuves](qa/captures/campagne-2026-12-24/reprise18-continuite-25d-c6/REVUE.md). Soin de Mbanda en prototype séparé ; aucune fusion.
