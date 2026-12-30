@@ -33,6 +33,8 @@ var _next_dart: float = 0.0
 ## x : paupières, y : sourcils, z : colère, w : bouche ; et le sourire à part.
 var now := Vector4.ZERO
 var smile: float = 0.0
+## Correction du repos peint de ce visage seulement ; les humeurs restent expressives.
+var smile_rest: float = 0.0
 var _mood: Dictionary = {}
 var _clock: float = 0.0
 var _next_blink: float = 1.0
@@ -74,6 +76,7 @@ static func attach(model: Node, path: String) -> FaceLife:
 	material.set_shader_parameter("sourcils_v", Vector2(brows[0], brows[1]))
 	var life := FaceLife.new()
 	life.name = NODE_NAME
+	life.smile_rest = clampf(float(marks.get("repos_sourire", 0.0)), -0.6, 0.6)
 	life.mesh = face
 	life.projected = flat
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
@@ -222,7 +225,7 @@ func advance(delta: float) -> void:
 	now.y = lerpf(now.y, float(_mood.get("sourcils", 0.0)), ease_)
 	now.z = lerpf(now.z, float(_mood.get("colere", 0.0)), ease_)
 	now.w = lerpf(now.w, _mouth(), clampf(delta * 22.0, 0.0, 1.0))
-	smile = lerpf(smile, float(_mood.get("sourire", 0.0)), ease_)
+	smile = lerpf(smile, clampf(smile_rest + float(_mood.get("sourire", 0.0)), -1.0, 1.0), ease_)
 	mesh.set_instance_shader_parameter("mimique", now)
 	mesh.set_instance_shader_parameter("sourire", smile)
 

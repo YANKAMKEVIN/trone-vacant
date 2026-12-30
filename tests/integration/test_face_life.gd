@@ -170,3 +170,19 @@ func test_a_tableau_can_hold_the_lids_closed_without_a_blink_reopening_them() ->
 		life.advance(1.0 / 60.0)
 		least = minf(least, life.now.x)
 	assert_lt(least, .05, "le verrou retiré, le visage retrouve ses clignements")
+
+
+func test_koffi_keeps_a_restrained_mouth_without_flattening_joy_or_other_faces() -> void:
+	var koffi:=_face("koffi")
+	var other:=_face("berger")
+	koffi.feel("");other.feel("")
+	koffi.advance(.25);other.advance(.25)
+	assert_lt(koffi.smile,-.2,"le repos peint ne conserve pas le sourire pendant l'avertissement")
+	assert_almost_eq(other.smile,0.,.001,"aucune correction générale des autres visages")
+	assert_almost_eq(float(koffi.mesh.get_instance_shader_parameter("sourire")),koffi.smile,.001)
+	koffi.feel("joie");other.feel("joie")
+	koffi.advance(.25);other.advance(.25)
+	assert_gt(koffi.smile,.1,"la joie reste un sourire, pas une bouche figée")
+	assert_gt(other.smile,koffi.smile,"la correction appartient au modèle, pas au matériau partagé")
+	koffi.feel("peur");koffi.advance(.25)
+	assert_between(koffi.smile,-1.,-.3,"la bouche reste bornée pendant la parole inquiète")
