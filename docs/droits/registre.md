@@ -253,3 +253,5 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 **Tisane de Kossa (30/12).** `assets/decor/recit/tisane_nim.tscn` : coupe de terre, rebord, infusion et feuilles stylisées assemblés à partir des maillages primitifs de Godot, écrits pour ce jeu. Création originale, aucune source ou texture externe, aucune licence tierce. Les feuilles restent un signe visuel de tisane, pas une planche botanique.
 
 **Appui-tête de Kossa (30/12).** `assets/decor/recit/coussin_chevet.tscn` : volume rembourré et couture construits par `tools/assets/coussin_chevet.gd`, géométrie et matériau originaux pour ce jeu, sans source ou texture externe. Aucune licence tierce.
+
+- `assets/decor/recit/lambeau_aube.tscn` : maillage et broderie géométrique originaux, créés par Codex pour Trône Vacant via `tools/assets/lambeau_aube.gd`, le 30 décembre 2026. Aucune texture ou géométrie tierce.
