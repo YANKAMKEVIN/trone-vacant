@@ -25,6 +25,10 @@ static func prepare(place: Place, spec: Dictionary) -> void:
 				var point := place.to_local((body.frame as Node3D).global_position)
 				frame.yaw = _bearing(Vector2(point.x-float(frame.position[0]),point.z-float(frame.position[1])),float(frame.yaw))
 	preload("res://game/story/performance_walk_timing.gd").prepare(spec, frames)
+	if spec.has("contourne_zone"):
+		preload("res://game/story/performance_zone_path.gd").prepare(spec,frames)
+		preload("res://game/story/performance_approach_timing.gd").prepare(spec,frames)
+		return
 	var around: Dictionary = spec.get("contourne_heros", spec.get("contourne_decor", {}))
 	if around.is_empty(): return
 	var body := StagingCast.find(place, place.story.cast, str(around.get("acteur", "")))
