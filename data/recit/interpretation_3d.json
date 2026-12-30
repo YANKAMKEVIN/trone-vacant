@@ -21844,7 +21844,7 @@
             0
           ],
           "RightArm": [
-            -55,
+            -30,
             0,
             12
           ],
@@ -21862,6 +21862,36 @@
             -50,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.1,
+            0,
+            -0.05
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.03,
+            -0.12
           ]
         },
         "n_tire": {
@@ -21906,7 +21936,7 @@
             0
           ],
           "RightArm": [
-            -8,
+            15,
             0,
             12
           ],
@@ -21924,6 +21954,36 @@
             -82,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.01,
+            0,
+            0.2
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.02,
+            0.15
           ]
         },
         "n_repos": {
@@ -21963,7 +22023,7 @@
             0
           ],
           "RightArm": [
-            -22,
+            8,
             0,
             10
           ],
@@ -21981,6 +22041,36 @@
             -58,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.25,
+            0.15
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.05,
+            0.1
           ]
         },
         "s_couchee": {
@@ -22181,7 +22271,35 @@
       ],
       "restaure_avant": [
         "chenal_pose"
-      ]
+      ],
+      "objets": {
+        "pagaie_ndeye": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.335,
+            "acteur": "ndeye_pirogue",
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
+          }
+        ]
+      },
+      "portage_mains": {
+        "ndeye_pirogue": {
+          "Left": [
+            -0.05,
+            1.55,
+            -0.4
+          ],
+          "Right": [
+            0.58,
+            1.0,
+            -0.4
+          ]
+        }
+      }
     },
     "chenal_rive": {
       "actif": false,
@@ -22344,7 +22462,7 @@
             0
           ],
           "RightArm": [
-            -55,
+            -30,
             0,
             12
           ],
@@ -22362,6 +22480,36 @@
             -50,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.1,
+            0,
+            -0.05
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.03,
+            -0.12
           ]
         },
         "n_tire": {
@@ -22406,7 +22554,7 @@
             0
           ],
           "RightArm": [
-            -8,
+            15,
             0,
             12
           ],
@@ -22424,6 +22572,36 @@
             -82,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.01,
+            0,
+            0.2
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.02,
+            0.15
           ]
         },
         "n_repos": {
@@ -22463,7 +22641,7 @@
             0
           ],
           "RightArm": [
-            -22,
+            8,
             0,
             10
           ],
@@ -22481,6 +22659,36 @@
             -58,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.25,
+            0.15
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.05,
+            0.1
           ]
         },
         "s_couchee": {
@@ -22623,7 +22831,35 @@
           ],
           "champ": 44
         }
-      ]
+      ],
+      "objets": {
+        "pagaie_ndeye": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.335,
+            "acteur": "ndeye_pirogue",
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
+          }
+        ]
+      },
+      "portage_mains": {
+        "ndeye_pirogue": {
+          "Left": [
+            -0.05,
+            1.55,
+            -0.4
+          ],
+          "Right": [
+            0.58,
+            1.0,
+            -0.4
+          ]
+        }
+      }
     },
     "serment_place": {
       "actif": false,

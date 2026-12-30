@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Bois"]
+albedo_color = Color(0.24, 0.095, 0.038, 1)
+roughness = 0.72
+
+[sub_resource type="CylinderMesh" id="Hampe"]
+material = SubResource("Bois")
+top_radius = 0.018
+bottom_radius = 0.021
+height = 1.72
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="Pale"]
+material = SubResource("Bois")
+radius = 0.145
+height = 0.66
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereMesh" id="Pommeau"]
+material = SubResource("Bois")
+radius = 0.027
+height = 0.05
+radial_segments = 16
+rings = 8
+
+[node name="PagaieBois" type="Node3D"]
+
+[node name="Prise" type="Marker3D" parent="."]
+
+[node name="Hampe" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.74, 0)
+mesh = SubResource("Hampe")
+
+[node name="Pale" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.86, 0)
+scale = Vector3(1, 1, 0.13)
+mesh = SubResource("Pale")
+
+[node name="Pommeau" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.12, 0)
+mesh = SubResource("Pommeau")

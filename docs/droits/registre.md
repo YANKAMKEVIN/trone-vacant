@@ -255,3 +255,7 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 **Appui-tête de Kossa (30/12).** `assets/decor/recit/coussin_chevet.tscn` : volume rembourré et couture construits par `tools/assets/coussin_chevet.gd`, géométrie et matériau originaux pour ce jeu, sans source ou texture externe. Aucune licence tierce.
 
 - `assets/decor/recit/lambeau_aube.tscn` : maillage et broderie géométrique originaux, créés par Codex pour Trône Vacant via `tools/assets/lambeau_aube.gd`, le 30 décembre 2026. Aucune texture ou géométrie tierce.
+
+- `assets/decor/recit/pagaie_bois.tscn` : accessoire original créé pour Trône Vacant (géométrie Godot, bois mat, aucune ressource externe), 30 décembre 2026. Deux paumes guidant une hampe rigide ; aucune arme ni statistique de Ndèye modifiée.
+
+- `assets/decor/lacs/pirogue_chenal.glb` : variante de notre pirogue de roseaux, sans la perche statique du chenal ; générateur original `tools/assets/pirogue_chenal.py`, source originale `tools/blender/brume_lacs.py`. Coque et couleurs conservées ; aucune ressource externe ajoutée.

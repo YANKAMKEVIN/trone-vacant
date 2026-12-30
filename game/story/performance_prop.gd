@@ -31,6 +31,9 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	if int(entry.phase) == index: return
 	entry.phase = index
 	var phase: Dictionary = phases[index]
+	if not bool(phase.get("prise_deux_mains", false)):
+		if item.has_meta("attache_deux_mains"):
+			(load("res://game/story/performance_two_hand_prop.gd") as GDScript).release(item)
 	var had_world := item.is_inside_tree()
 	var before := item.global_transform if had_world else Transform3D.IDENTITY
 	for marker:Marker3D in item.find_children("*","Marker3D",true,false):
@@ -77,6 +80,8 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		var offset: Array = phase.get("decalage", [0, 0, 0])
 		item.global_position = holder.global_position + (body.frame as Node3D).global_basis.orthonormalized() * Vector3(offset[0], offset[1], offset[2])
 		item.global_basis = (body.frame as Node3D).global_basis.orthonormalized() * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle")))
+		if bool(phase.get("prise_deux_mains", false)):
+			(load("res://game/story/performance_two_hand_prop.gd") as GDScript).bind(item, skeleton, body.frame, float(phase.get("rayon_hampe", .018)))
 		if bool(phase.get("prise_tissu",false)):
 			preload("res://game/story/performance_fabric_attachment.gd").bind(item,skeleton,str(phase.get("os","RightHand")),take.place,str(phase.get("repere_tissu","Prise")))
 			# Le modificateur du nouveau squelette peut attendre l’image suivante.
