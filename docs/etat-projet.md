@@ -1,5 +1,9 @@
 # État du projet
 
+### 30 décembre — soin d’Adjo, contacts et témoins
+
+`7ccec2d7` joue le soin avec mains mesurées, approche adaptée au vrai départ, lueur douce et retrait ; Ndèye / Tano se placent en retrait et la réplique finale garde le bon corps et son regard. Choix, gains, statistiques, textes, 2D, mouvements réduits et reprises conservés. **25 tests / 644 assertions**, haute qualité **4 / 517** (recoupement), verts. Deux formats natifs de 533 images, vidéo silencieuse de 22,208 s relue ; fermeture étroite 4 objets / 1 ressource encore ouverte. [Preuves et critique](qa/captures/campagne-2026-12-24/reprise18-adjo/REVUE.md). C4 continu depuis la vraie fin QA C3 terminé : 321,161 s, 93 repères, 13 863 fichiers sans dérive, état final identique à C6 hors temps +8,5 s ; C4 2D natif 35,603 s / 40 sauvegardes relues, vert. [Parcours et critique](qa/captures/campagne-2026-12-24/reprise18-continuite-7c/REVUE.md). Les pivots / l’idle et le rire demandent encore du travail artistique ; les deux autres malades et le tombeau restent à reprendre.
+
 ### 30 décembre — mère de Kossa adulte, contrôle QA plus strict
 
 `c6be6809` remplace le corps enfant agrandi par un adulte compatible, peau / tenue raccordées et regard vers Sika. Comparatif natif relu ; 54 tests / 4 576 assertions verts. C4 complet depuis la vraie fin QA C3 : 84,367 s, 94 repères, sauvegarde reconstruite, aucune dérive. La 2D native minimisée passe sans erreur de matériau ; les 94 erreurs headless se reproduisent aussi avant correction. Le banc refuse désormais ces faux résultats verts. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-kossa-mere/REVUE.md). Prochaine priorité : soin d’Adjo incarné ; le fils malade et plusieurs gestes restent absents. Aucune note 18 revendiquée.

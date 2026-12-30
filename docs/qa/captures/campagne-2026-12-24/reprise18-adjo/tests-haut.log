@@ -1,0 +1,51 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_26594] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_adjo_contact.gd
+[0m* test_real_palm_skin_touches_without_crossing_including_approach_and_release
+Graphismes : niveau haut (Mac15,3)
+ADJO_PALM 6.38686442985814 Left peau 0.00310723425504 croisements 0/0
+ADJO_PALM 6.38686442985814 Right peau 0.00239958785437 croisements 0/0
+ADJO_PALM 7.48686442985814 Left peau 0.00311562261107 croisements 0/0
+ADJO_PALM 7.48686442985814 Right peau 0.00238577541764 croisements 0/0
+ADJO_PALM 7.98686442985814 Left peau 0.00321527020973 croisements 0/0
+ADJO_PALM 7.98686442985814 Right peau 0.00257285123248 croisements 0/0
+ADJO_PALM 8.18686442985814 Left peau 0.00326325849497 croisements 0/0
+ADJO_PALM 8.18686442985814 Right peau 0.00264522928318 croisements 0/0
+ADJO_PALM 8.43686442985814 Left peau 0.00329290373724 croisements 0/0
+ADJO_PALM 8.43686442985814 Right peau 0.00267778706029 croisements 0/0
+ADJO_PALM 8.63686442985814 Left peau 0.00319802819512 croisements 0/0
+ADJO_PALM 8.63686442985814 Right peau 0.00258710969687 croisements 0/0
+ADJO_PALM 8.88686442985814 Left peau 0.00310266107457 croisements 0/0
+ADJO_PALM 8.88686442985814 Right peau 0.00237375849758 croisements 0/0
+* test_the_approach_avoids_the_patient_from_both_sides_and_behind
+Graphismes : niveau haut (Mac15,3)
+* test_witnesses_walk_to_their_observation_places_without_crossing_the_other_bodies
+Graphismes : niveau haut (Mac15,3)
+* test_walking_follows_the_actual_motion_without_backward_steps_or_excessive_speed
+Graphismes : niveau haut (Mac15,3)
+[1m4/4 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 4
+Passing Tests         4
+Asserts             517
+Time              57.618s
+
+
+[32m---- All tests passed! ----
+[0m

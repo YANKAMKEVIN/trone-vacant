@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_26400] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_kossa_adjo_narration.gd
+[0m* test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+[31m    [Failed]:  [0mtémoins et malade libérés à la fin de la scène
+      at line 48
+* test_skipping_keeps_the_unseen_caption_then_applies_rewards_once
+* test_reduced_motion_preserves_the_caption_and_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_quest
+* test_old_index_only_resume_does_not_replay_the_new_heal
+* test_a_heal_before_the_third_patient_keeps_its_original_consequences
+* test_canonical_witnesses_are_visible_without_recruitment_or_stat_changes
+* test_source_guests_leave_before_the_existing_rempart_cast
+* test_resume_after_the_shown_heal_does_not_repeat_the_gesture_or_reward
+[1m8/9 passed.
+[0m[4m
+
+res://tests/integration/test_kossa_adjo_contact.gd
+[0m* test_real_palm_skin_touches_without_crossing_including_approach_and_release
+ADJO_PALM 6.38686442985814 Left peau 0.00309389322031 croisements 0/0
+ADJO_PALM 6.38686442985814 Right peau 0.00239703226955 croisements 0/0
+ADJO_PALM 7.48686442985814 Left peau 0.00309323084744 croisements 0/0
+ADJO_PALM 7.48686442985814 Right peau 0.00240004832097 croisements 0/0
+ADJO_PALM 7.98686442985814 Left peau 0.0031925735909 croisements 0/0
+ADJO_PALM 7.98686442985814 Right peau 0.00260371602277 croisements 0/0
+ADJO_PALM 8.18686442985814 Left peau 0.00325003937831 croisements 0/0
+ADJO_PALM 8.18686442985814 Right peau 0.00267839011548 croisements 0/0
+ADJO_PALM 8.43686442985814 Left peau 0.00328724218917 croisements 0/0
+ADJO_PALM 8.43686442985814 Right peau 0.00270543805716 croisements 0/0
+ADJO_PALM 8.63686442985814 Left peau 0.00321146254176 croisements 0/0
+ADJO_PALM 8.63686442985814 Right peau 0.00259590648185 croisements 0/0
+ADJO_PALM 8.88686442985814 Left peau 0.00311288909436 croisements 0/0
+ADJO_PALM 8.88686442985814 Right peau 0.00236824889007 croisements 0/0
+* test_the_approach_avoids_the_patient_from_both_sides_and_behind
+* test_witnesses_walk_to_their_observation_places_without_crossing_the_other_bodies
+* test_walking_follows_the_actual_motion_without_backward_steps_or_excessive_speed
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_performance_fingers_rest.gd
+[0m* test_absent_or_zero_rest_keeps_the_existing_fingers
+* test_full_rest_uses_the_real_rest_rotation_on_one_side_only
+* test_partial_rest_blends_smoothly_instead_of_snapping
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/test_performance_palm.gd
+[0m* test_wrist_and_index_define_a_rest_palm_without_a_thumb
+* test_the_fallback_rotates_with_the_hand_and_matches_the_thumb_reference
+* test_a_rig_without_an_index_does_not_fabricate_a_palm
+* test_essombas_coincident_knuckle_uses_the_measured_skin_surface
+* test_the_measured_surface_stays_with_the_modified_hand_during_reading
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_kossa_adjo_narration.gd
+[0m- test_the_shown_heal_keeps_history_and_reaches_the_same_reward_and_witness_line
+[31m    [Failed]:  [0mtémoins et malade libérés à la fin de la scène
+          at line 48
+
+Totals
+------
+Scripts               4
+Tests                21
+Passing Tests        20
+Failing Tests         1
+Asserts           612/613
+Time              42.16s
+
+
+[31m---- 1 failing tests ----
+[0m

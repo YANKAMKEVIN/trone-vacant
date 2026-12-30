@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_26368] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_performance_approach_timing.gd
+[0m* test_walking_retimes_the_gesture_light_and_camera_together
+* test_turns_use_the_shortest_angle_and_stationary_segments_do_not_wait
+* test_existing_or_invalid_tracks_remain_unchanged
+[1m3/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 3
+Passing Tests         3
+Asserts              16
+Time              0.465s
+
+
+[32m---- All tests passed! ----
+[0m

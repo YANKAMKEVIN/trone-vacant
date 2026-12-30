@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 321.16072783386335,
+  "source": "7ccec2d75eb5ec98ef03430efb2b6a7fde4fcbee",
+  "fichiers_figes": 13863,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C3 sur 1cb6938d",
+  "sauvegarde_sha256": "56f1bc7a942981ebc13aeeb787ce309b4a084c72a6fc85bbbd03d00f8c52a06f",
+  "audio": "Dummy",
+  "controle_natif_minimise": true
+}

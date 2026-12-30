@@ -1,0 +1,44 @@
+{
+  "commit_runtime": "7ccec2d75eb5ec98ef03430efb2b6a7fde4fcbee",
+  "candidats_capture_identiques_au_commit": {
+    "data/personnages/mains.json": true,
+    "data/recit/interpretation_3d.json": true,
+    "data/recit/scenes/ch4_03_malade_2.json": true,
+    "data/recit/declencheurs/source_region.json": true,
+    "tools/region/recit_source.py": true,
+    "tests/integration/test_kossa_adjo_narration.gd": true,
+    "tests/integration/test_kossa_adjo_contact.gd": true
+  },
+  "images_par_format": 533,
+  "simulation_fps": 24,
+  "video_secondes": 22.208333333333332,
+  "video_audio": false,
+  "reperes_images": {
+    "replique_adjo": 58,
+    "replique_ndeye": 413,
+    "retour_controle": 485
+  },
+  "revue_video": {
+    "vue_ensemble_secondes": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22
+    ],
+    "fenetre_marche": [
+      8,
+      10.5
+    ],
+    "fps_echantillonnage_marche": 4,
+    "revue_humaine_temps_reel": false
+  },
+  "continuite_c4": "terminee sur 7ccec2d7 : 321,161 s, 93 repères, état hors temps identique à C6"
+}

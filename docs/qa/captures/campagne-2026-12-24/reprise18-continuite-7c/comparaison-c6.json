@@ -1,0 +1,10 @@
+{
+  "differences": [
+    {
+      "champ": ".play_time",
+      "nouveau": 7949.283333302688,
+      "reference_c6": 7940.783333302812
+    }
+  ],
+  "hors_temps_identique": true
+}

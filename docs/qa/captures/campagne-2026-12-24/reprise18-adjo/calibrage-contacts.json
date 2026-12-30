@@ -1,0 +1,1018 @@
+{
+  "candidats": [
+    {
+      "croisements": 4,
+      "croisements_inverses": 5,
+      "peau_paume": 0.000305976785042227,
+      "shift": [
+        -0.00630000047385693,
+        0.0,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 4,
+      "croisements_inverses": 9,
+      "peau_paume": 0.00218771661789906,
+      "shift": [
+        0.00169999990612268,
+        0.0,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 7,
+      "peau_paume": 0.000958813914482762,
+      "shift": [
+        0.00970000028610229,
+        0.0,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 6,
+      "croisements_inverses": 7,
+      "peau_paume": 0.00151052558969228,
+      "shift": [
+        0.0177000015974045,
+        0.0,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 2,
+      "croisements_inverses": 8,
+      "peau_paume": 0.000616903500839462,
+      "shift": [
+        0.0257000010460615,
+        0.0,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 5,
+      "peau_paume": 0.000574017078065434,
+      "shift": [
+        -0.00630000047385693,
+        0.00400000018998981,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 4,
+      "croisements_inverses": 9,
+      "peau_paume": 0.00182083476571428,
+      "shift": [
+        0.00169999990612268,
+        0.00400000018998981,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 6,
+      "croisements_inverses": 8,
+      "peau_paume": 0.0000506800738084073,
+      "shift": [
+        0.00970000028610229,
+        0.00400000018998981,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 4,
+      "croisements_inverses": 4,
+      "peau_paume": 0.00096925668236727,
+      "shift": [
+        0.0177000015974045,
+        0.00400000018998981,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 5,
+      "croisements_inverses": 8,
+      "peau_paume": 0.00286771817417952,
+      "shift": [
+        0.0257000010460615,
+        0.00400000018998981,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 2,
+      "peau_paume": 0.00237078822007417,
+      "shift": [
+        -0.00630000047385693,
+        0.00800000037997961,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 3,
+      "peau_paume": 0.0025807323038485,
+      "shift": [
+        0.00169999990612268,
+        0.00800000037997961,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 6,
+      "peau_paume": 0.000682405495514536,
+      "shift": [
+        0.00970000028610229,
+        0.00800000037997961,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 6,
+      "croisements_inverses": 5,
+      "peau_paume": 0.00443509539883218,
+      "shift": [
+        0.0177000015974045,
+        0.00800000037997961,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 8,
+      "croisements_inverses": 4,
+      "peau_paume": 0.000350244033823772,
+      "shift": [
+        0.0257000010460615,
+        0.00800000037997961,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 1,
+      "peau_paume": 0.000627806824817826,
+      "shift": [
+        -0.00630000047385693,
+        0.0120000001043081,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 3,
+      "peau_paume": 0.000528361607333528,
+      "shift": [
+        0.00169999990612268,
+        0.0120000001043081,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 4,
+      "peau_paume": 0.00303309710710398,
+      "shift": [
+        0.00970000028610229,
+        0.0120000001043081,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 4,
+      "croisements_inverses": 5,
+      "peau_paume": 0.00255761921359057,
+      "shift": [
+        0.0177000015974045,
+        0.0120000001043081,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 1,
+      "peau_paume": 0.000037388412063432,
+      "shift": [
+        0.0257000010460615,
+        0.0120000001043081,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00310869493539084,
+      "shift": [
+        -0.00630000047385693,
+        0.0160000007599592,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00131485682648661,
+      "shift": [
+        0.00169999990612268,
+        0.0160000007599592,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 1,
+      "peau_paume": 0.00133082645394856,
+      "shift": [
+        0.00970000028610229,
+        0.0160000007599592,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 2,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00045656510490429,
+      "shift": [
+        0.0177000015974045,
+        0.0160000007599592,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 2,
+      "peau_paume": 0.00214603803832884,
+      "shift": [
+        0.0257000010460615,
+        0.0160000007599592,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00684152315342535,
+      "shift": [
+        -0.00630000047385693,
+        0.0199999995529652,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00370840779797244,
+      "shift": [
+        0.00169999990612268,
+        0.0199999995529652,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 2,
+      "croisements_inverses": 0,
+      "peau_paume": 0.000782357443836471,
+      "shift": [
+        0.00970000028610229,
+        0.0199999995529652,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.000156722816749046,
+      "shift": [
+        0.0177000015974045,
+        0.0199999995529652,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.000268578397079483,
+      "shift": [
+        0.0257000010460615,
+        0.0199999995529652,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.011349167374371,
+      "shift": [
+        -0.00630000047385693,
+        0.025000000372529,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0075318668986673,
+      "shift": [
+        0.00169999990612268,
+        0.025000000372529,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0034366934553826,
+      "shift": [
+        0.00970000028610229,
+        0.025000000372529,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00440945096015767,
+      "shift": [
+        0.0177000015974045,
+        0.025000000372529,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00462598953126723,
+      "shift": [
+        0.0257000010460615,
+        0.025000000372529,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0157858552061734,
+      "shift": [
+        -0.00630000047385693,
+        0.0299999993294477,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0113245570487388,
+      "shift": [
+        0.00169999990612268,
+        0.0299999993294477,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00802124078007814,
+      "shift": [
+        0.00970000028610229,
+        0.0299999993294477,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00900639118288504,
+      "shift": [
+        0.0177000015974045,
+        0.0299999993294477,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00926207671251511,
+      "shift": [
+        0.0257000010460615,
+        0.0299999993294477,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0196857540173839,
+      "shift": [
+        -0.00630000047385693,
+        0.0350000001490116,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0152377450788648,
+      "shift": [
+        0.00169999990612268,
+        0.0350000001490116,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0128304948042972,
+      "shift": [
+        0.00970000028610229,
+        0.0350000001490116,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0136212482341756,
+      "shift": [
+        0.0177000015974045,
+        0.0350000001490116,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.0139452330569668,
+      "shift": [
+        0.0257000010460615,
+        0.0350000001490116,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    {
+      "croisements": 16,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000781072656053233,
+      "shift": [
+        -0.0280000008642673,
+        -0.0130000002682209,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 15,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000144582341934361,
+      "shift": [
+        -0.0199999995529652,
+        -0.0130000002682209,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 18,
+      "croisements_inverses": 17,
+      "peau_paume": 0.00134233649145446,
+      "shift": [
+        -0.0120000001043081,
+        -0.0130000002682209,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 16,
+      "croisements_inverses": 13,
+      "peau_paume": 0.000664700907571784,
+      "shift": [
+        -0.00399999972432852,
+        -0.0130000002682209,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 11,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000982238018452438,
+      "shift": [
+        0.00400000065565109,
+        -0.0130000002682209,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 10,
+      "croisements_inverses": 10,
+      "peau_paume": 0.00043423197476658,
+      "shift": [
+        -0.0280000008642673,
+        -0.00899999961256981,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 11,
+      "croisements_inverses": 11,
+      "peau_paume": 0.0000157283997559267,
+      "shift": [
+        -0.0199999995529652,
+        -0.00899999961256981,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 13,
+      "croisements_inverses": 20,
+      "peau_paume": 0.000151493386482569,
+      "shift": [
+        -0.0120000001043081,
+        -0.00899999961256981,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 11,
+      "croisements_inverses": 15,
+      "peau_paume": 0.00046173160399529,
+      "shift": [
+        -0.00399999972432852,
+        -0.00899999961256981,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 13,
+      "croisements_inverses": 12,
+      "peau_paume": 0.0019244376196392,
+      "shift": [
+        0.00400000065565109,
+        -0.00899999961256981,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 9,
+      "croisements_inverses": 10,
+      "peau_paume": 0.00111264093697307,
+      "shift": [
+        -0.0280000008642673,
+        -0.00499999988824129,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 10,
+      "croisements_inverses": 10,
+      "peau_paume": 0.0014761610802238,
+      "shift": [
+        -0.0199999995529652,
+        -0.00499999988824129,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 9,
+      "croisements_inverses": 13,
+      "peau_paume": 0.00014644898822893,
+      "shift": [
+        -0.0120000001043081,
+        -0.00499999988824129,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 8,
+      "croisements_inverses": 10,
+      "peau_paume": 0.00152755913016531,
+      "shift": [
+        -0.00399999972432852,
+        -0.00499999988824129,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 9,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000662900082344909,
+      "shift": [
+        0.00400000065565109,
+        -0.00499999988824129,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 7,
+      "croisements_inverses": 11,
+      "peau_paume": 0.00175378094405299,
+      "shift": [
+        -0.0280000008642673,
+        -0.00100000016391277,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 10,
+      "croisements_inverses": 12,
+      "peau_paume": 0.0018693627074015,
+      "shift": [
+        -0.0199999995529652,
+        -0.00100000016391277,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 8,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000110262084459566,
+      "shift": [
+        -0.0120000001043081,
+        -0.00100000016391277,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 8,
+      "croisements_inverses": 12,
+      "peau_paume": 0.000911628971689316,
+      "shift": [
+        -0.00399999972432852,
+        -0.00100000016391277,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 5,
+      "croisements_inverses": 9,
+      "peau_paume": 0.000246245767690171,
+      "shift": [
+        0.00400000065565109,
+        -0.00100000016391277,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 12,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000722295174696583,
+      "shift": [
+        -0.0280000008642673,
+        0.00300000049173832,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 10,
+      "croisements_inverses": 12,
+      "peau_paume": 0.00136065773439741,
+      "shift": [
+        -0.0199999995529652,
+        0.00300000049173832,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 10,
+      "croisements_inverses": 10,
+      "peau_paume": 0.000282313371461157,
+      "shift": [
+        -0.0120000001043081,
+        0.00300000049173832,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 7,
+      "croisements_inverses": 9,
+      "peau_paume": 0.0000596351545450131,
+      "shift": [
+        -0.00399999972432852,
+        0.00300000049173832,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 5,
+      "peau_paume": 0.000864812908959967,
+      "shift": [
+        0.00400000065565109,
+        0.00300000049173832,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 12,
+      "croisements_inverses": 9,
+      "peau_paume": 0.00253403980609476,
+      "shift": [
+        -0.0280000008642673,
+        0.00699999928474426,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 10,
+      "croisements_inverses": 9,
+      "peau_paume": 0.000858283572410188,
+      "shift": [
+        -0.0199999995529652,
+        0.00699999928474426,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 6,
+      "croisements_inverses": 8,
+      "peau_paume": 0.000266728913977254,
+      "shift": [
+        -0.0120000001043081,
+        0.00699999928474426,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 8,
+      "peau_paume": 0.0000215910369847649,
+      "shift": [
+        -0.00399999972432852,
+        0.00699999928474426,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 5,
+      "croisements_inverses": 3,
+      "peau_paume": 0.000568467543325442,
+      "shift": [
+        0.00400000065565109,
+        0.00699999928474426,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 12,
+      "croisements_inverses": 7,
+      "peau_paume": 0.00245795675046782,
+      "shift": [
+        -0.0280000008642673,
+        0.0120000001043081,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 8,
+      "croisements_inverses": 7,
+      "peau_paume": 0.000271892949013362,
+      "shift": [
+        -0.0199999995529652,
+        0.0120000001043081,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 5,
+      "croisements_inverses": 7,
+      "peau_paume": 0.000676450274858393,
+      "shift": [
+        -0.0120000001043081,
+        0.0120000001043081,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 2,
+      "croisements_inverses": 7,
+      "peau_paume": 0.000715585155922386,
+      "shift": [
+        -0.00399999972432852,
+        0.0120000001043081,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 4,
+      "peau_paume": 0.00188583260601441,
+      "shift": [
+        0.00400000065565109,
+        0.0120000001043081,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 4,
+      "peau_paume": 0.000547887814155716,
+      "shift": [
+        -0.0280000008642673,
+        0.0169999990612268,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 3,
+      "croisements_inverses": 6,
+      "peau_paume": 0.000728113321631289,
+      "shift": [
+        -0.0199999995529652,
+        0.0169999990612268,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 6,
+      "peau_paume": 0.00157783304524875,
+      "shift": [
+        -0.0120000001043081,
+        0.0169999990612268,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00139392347458347,
+      "shift": [
+        -0.00399999972432852,
+        0.0169999990612268,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 1,
+      "peau_paume": 0.0021835020667617,
+      "shift": [
+        0.00400000065565109,
+        0.0169999990612268,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 1,
+      "peau_paume": 0.00167420928309899,
+      "shift": [
+        -0.0280000008642673,
+        0.0219999998807907,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 3,
+      "peau_paume": 0.000222629468200498,
+      "shift": [
+        -0.0199999995529652,
+        0.0219999998807907,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 1,
+      "croisements_inverses": 1,
+      "peau_paume": 0.000654142768906263,
+      "shift": [
+        -0.0120000001043081,
+        0.0219999998807907,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00234589227358259,
+      "shift": [
+        -0.00399999972432852,
+        0.0219999998807907,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    },
+    {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.000423587091706611,
+      "shift": [
+        0.00400000065565109,
+        0.0219999998807907,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    }
+  ],
+  "retenus": {
+    "Left": {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00310869493539084,
+      "shift": [
+        -0.00630000047385693,
+        0.0160000007599592,
+        0.028999999165535
+      ],
+      "side": "Left"
+    },
+    "Right": {
+      "croisements": 0,
+      "croisements_inverses": 0,
+      "peau_paume": 0.00234589227358259,
+      "shift": [
+        -0.00399999972432852,
+        0.0219999998807907,
+        0.0309999994933605
+      ],
+      "side": "Right"
+    }
+  }
+}

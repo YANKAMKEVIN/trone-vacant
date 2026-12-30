@@ -1,0 +1,142 @@
+[
+  {
+    "choix": [],
+    "image": 6134,
+    "lieu": "source_region",
+    "qui": "adjo",
+    "scene": "ch4_03_malade_2",
+    "seconde": 253.11,
+    "seconde_film": 255.54,
+    "texte": "Laisse les petits d'abord, ma fille. Moi, j'ai assez vécu."
+  },
+  {
+    "choix": [],
+    "image": 6883,
+    "lieu": "source_region",
+    "qui": "villageois",
+    "scene": "ch4_03_malade_3",
+    "seconde": 284.29,
+    "seconde_film": 286.75,
+    "texte": "Ma sœur ne se réveille pas. Elle a pris l'eau des rizières."
+  },
+  {
+    "choix": [],
+    "image": 7010,
+    "lieu": "source_region",
+    "qui": "sika",
+    "scene": "ch4_03_malade_3",
+    "seconde": 289.59,
+    "seconde_film": 292.04,
+    "texte": "(Une tisane de nim, les mains sur le front. La sœur ouvre les yeux.)"
+  },
+  {
+    "choix": [],
+    "image": 7516,
+    "lieu": "source_region",
+    "qui": "mere_kossa",
+    "scene": "ch4_03_malade_1",
+    "seconde": 310.69,
+    "seconde_film": 313.13,
+    "texte": "Mon fils ne boit plus depuis hier. Il brûle."
+  },
+  {
+    "choix": [],
+    "image": 7622,
+    "lieu": "source_region",
+    "qui": "sika",
+    "scene": "ch4_03_malade_1",
+    "seconde": 315.11,
+    "seconde_film": 317.54,
+    "texte": "(Les mains de Sika s'allument. La fièvre recule, comme une marée.)"
+  },
+  {
+    "choix": [],
+    "image": 7759,
+    "lieu": "source_region",
+    "qui": "ndeye",
+    "scene": "ch4_03_malade_1",
+    "seconde": 320.81,
+    "seconde_film": 323.25,
+    "texte": "Tous. Tu les as tous soignés. (Elle détourne les yeux.) Ma mère aurait aimé te connaître."
+  },
+  {
+    "choix": [],
+    "image": 29184,
+    "lieu": "portes_veilleuses",
+    "qui": "sika",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1203.76,
+    "seconde_film": 1215.96,
+    "texte": "(La Vision s'ouvre. Sous la pierre, la terre a été creusée, puis refermée, il y a longtemps : un tombeau sans nom.)"
+  },
+  {
+    "choix": [],
+    "image": 29390,
+    "lieu": "portes_veilleuses",
+    "qui": "sika",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1212.34,
+    "seconde_film": 1224.54,
+    "texte": "(Dans la terre, un lambeau de tissu indigo, brodé d'or pâle.)"
+  },
+  {
+    "choix": [],
+    "image": 29520,
+    "lieu": "portes_veilleuses",
+    "qui": "mere_aya",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1217.76,
+    "seconde_film": 1229.96,
+    "texte": "(Elle est venue sans bruit.) Une pèlerine, morte en arrivant. C'est elle qui t'a portée jusqu'ici."
+  },
+  {
+    "choix": [],
+    "image": 29702,
+    "lieu": "portes_veilleuses",
+    "qui": "sika",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1225.34,
+    "seconde_film": 1237.54,
+    "texte": "Comment s'appelait-elle ?"
+  },
+  {
+    "choix": [],
+    "image": 29781,
+    "lieu": "portes_veilleuses",
+    "qui": "mere_aya",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1228.64,
+    "seconde_film": 1240.83,
+    "texte": "Je ne sais pas."
+  },
+  {
+    "choix": [],
+    "image": 29854,
+    "lieu": "portes_veilleuses",
+    "qui": "sika",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1231.67,
+    "seconde_film": 1243.88,
+    "texte": "Elle m'a portée jusqu'ici, et personne ne sait son nom ?"
+  },
+  {
+    "choix": [],
+    "image": 29977,
+    "lieu": "portes_veilleuses",
+    "qui": "mere_aya",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1236.79,
+    "seconde_film": 1249.0,
+    "texte": "Elle savait le tien. C'était assez pour elle."
+  },
+  {
+    "choix": [],
+    "image": 30084,
+    "lieu": "portes_veilleuses",
+    "qui": "sika",
+    "scene": "ch4_06_tombeau",
+    "seconde": 1241.26,
+    "seconde_film": 1253.46,
+    "texte": "(Aya reprend le tissu, doucement, et s'en va vers le Bassin. Sa chambre reste vide.)"
+  }
+]

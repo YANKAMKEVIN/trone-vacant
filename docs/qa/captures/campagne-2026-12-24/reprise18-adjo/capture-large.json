@@ -1,0 +1,15 @@
+{
+  "allegeance_ndeye": 3,
+  "audio": false,
+  "construite": true,
+  "hero_modele": "res://assets/personnages/alma_adulte/soin/alma_adulte.glb",
+  "image_controle": 485,
+  "image_premiere_replique": 58,
+  "image_replique": 413,
+  "images": 533,
+  "physique_heros": true,
+  "replique_suivante": "Tous. Tu les as tous soignés. (Elle détourne les yeux.) Ma mère aurait aimé te connaître.",
+  "scene_complete": true,
+  "soignes": 3,
+  "tous_soignes": true
+}

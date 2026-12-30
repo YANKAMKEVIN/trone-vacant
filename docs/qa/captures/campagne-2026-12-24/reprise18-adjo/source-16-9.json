@@ -1,0 +1,15 @@
+{
+  "base": "7ccec2d75eb5ec98ef03430efb2b6a7fde4fcbee",
+  "candidat": {
+    "data/personnages/mains.json": "b06b5b5400e02f4df7deacc27f1dc99e0ae923ea4b00ad7a7c146881420f4641",
+    "data/recit/interpretation_3d.json": "75d7206008c7323dad956434175ca1051fb8f19fd2ba58002a08e480b8fc632e",
+    "data/recit/scenes/ch4_03_malade_2.json": "61766c816c2ef947bd1228896b3a2fc337ddea6fd5fe9a9ffd119739b6b7fb77",
+    "data/recit/declencheurs/source_region.json": "2b1ca5497a148a61e930aaa2ea177e374194ec62352ff8b5351f9101917f5e1f",
+    "tools/region/recit_source.py": "a8f897fd846eb1ed5f7487bc6b8adc68fa698a702bc50aa94315cdf7bc4864d4",
+    "tests/integration/test_kossa_adjo_narration.gd": "0d90165bf99053e6897bb757cb510b22bf5d07bafe59ab7a1c74b722e4fc7a0c",
+    "tests/integration/test_kossa_adjo_contact.gd": "203532bf4deb4234f613f80263682868f17e903742bbeebe2156a1644c64ae48"
+  },
+  "fichiers_figes": 13863,
+  "derive": [],
+  "code": 0
+}
