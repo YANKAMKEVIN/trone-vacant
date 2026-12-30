@@ -50,7 +50,7 @@
     {"id": "pirogue", "position": [117.4, 14.8], "recit": "ch4_q_pirogue_trouvee", "verbe": "EXAMINER", "si": "recit.ch4_03_kossa & !recit.ch4_05_rempart & quete.pirogue=en_cours", "rayon": 1.8}
   ],
   "acteurs": [
-    {"id": "ndeye_reveil", "personnage": "ndeye", "position": [-60, -32.4], "orientation_deg": 60, "si": "ch3.etape=reve|ch3.etape=bassin"},
+    {"id": "ndeye_reveil", "personnage": "ndeye", "position": [-60, -32.4], "orientation_deg": -129, "si": "ch3.etape=reve|ch3.etape=bassin"},
     {"id": "ahou_exercice", "personnage": "ahou", "position": [-43, -40.6], "orientation_deg": 180, "si": "ch3.etape=exercice|ch3.etape=gorge"},
     {"id": "ndeye_exercice", "personnage": "ndeye", "position": [-47.4, -40], "orientation_deg": 180, "si": "ch3.etape=exercice"},
     {"id": "tano_exercice", "personnage": "tano", "position": [-40, -39], "orientation_deg": 200, "si": "ch3.etape=exercice|ch3.etape=gorge"},

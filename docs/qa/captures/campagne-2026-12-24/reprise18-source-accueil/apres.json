@@ -1,0 +1,30 @@
+{
+  "base": "1fae3b37 + candidat Source",
+  "fichiers": {
+    "declencheurs": "c02ba532ec362a3a099d9bd26ce70e434085dd92b3729654c59b99f0aead028c",
+    "distribution": "63311880c07756e3dafed88395199e926324371b50201237e6405b3c0f171dd2",
+    "interpretation": "4eb0d8fb7c487d04f2697f6991230b04c727c289ce63d532af43c1307021fa93",
+    "lieu": "1b3326cb074da02768b8a4f5e07bc21be3a056bf84316ebe8224c69516bbc5cc",
+    "scene": "a72d26ef2611504414663b8ebc40046bbebfbb1e90ec5d1b18dd6e9fbd7831a1"
+  },
+  "fin_dialogues": true,
+  "images": 538,
+  "reperes": [
+    {
+      "image": 171,
+      "texte": "(Elle se réveille en sursaut, la main serrée sur le cordon à son cou.)"
+    },
+    {
+      "image": 263,
+      "texte": "Encore ce rêve ? Tu as crié. Trois semaines que tu es là, et tu ne parles qu'en dormant."
+    },
+    {
+      "image": 355,
+      "texte": "Bon. Je parlerai pour deux, j'ai l'habitude. Moi, c'est Ndèye, je te l'ai déjà dit dix fois."
+    },
+    {
+      "image": 447,
+      "texte": "Mère Aya te demande. Au Bassin ! Personne n'y va jamais, nous les novices. Tu as de la chance… ou des ennuis."
+    }
+  ]
+}

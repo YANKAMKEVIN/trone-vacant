@@ -197,6 +197,7 @@ def main():
         "lointain": {"origine": [0, 0], "altitude": -4, "cap_deg": 0, "reperes": False},
         "size": {"width": SIZE, "depth": SIZE, "height": 70.0}, "spawn": {"position": [-58, 26, -30], "yaw": -1.57},
         "palette": base["palette"], "surfaces": base["surfaces"], "region": PLACE, "sol": "res://assets/decor/source/textures/source_sol.png",
+        "dialogue_lumiere": {"energie": {"rapproche": .85, "gros_plan": 1.15}, "couleur": "fff0df"},
         "matieres": {**{k: f"res://assets/decor/{v}.jpg" for k, v in (("herbe", "hautes_terres/textures/herbe_altitude"), ("laterite", "hautes_terres/textures/terre_grise"), ("strates", "hautes_terres/textures/roche_ardoise"))}, "herbe_teinte": "c8dca4", "terre_teinte": "d2cdb4", "roche_teinte": "d8dcc4"},
         "herbes": {"pied": "2f4a22", "pointe": "a8c068", "verte": "6a9440"},
         "nappes": [{"id": "vallee", "centre": [60, 40], "taille": [180, 222], "y": 0, "yaw_deg": 0, "opacite": .8, "couleur": "86a894", "fond": "34584c"},

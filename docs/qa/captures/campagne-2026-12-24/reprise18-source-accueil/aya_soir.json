@@ -1,0 +1,29 @@
+{
+  "acteurs_sha256": "c02ba532ec362a3a099d9bd26ce70e434085dd92b3729654c59b99f0aead028c",
+  "base": "1fae3b37 + candidat Source",
+  "fin_dialogues": true,
+  "images": 184,
+  "lieu_sha256": "1b3326cb074da02768b8a4f5e07bc21be3a056bf84316ebe8224c69516bbc5cc",
+  "reperes": [
+    {
+      "image": 1,
+      "texte": "C'est moi qu'ils cherchaient ?"
+    },
+    {
+      "image": 93,
+      "texte": "Ils cherchaient une voleuse. Dors, maintenant."
+    }
+  ],
+  "spec": {
+    "etape": "mensonge",
+    "fin": "Ils cherchaient une voleuse.",
+    "id": "aya_soir",
+    "moment": "soir",
+    "point": [
+      -54.2,
+      -30.8
+    ],
+    "scene": "ch3_07_mensonge",
+    "yaw": 1.570796
+  }
+}

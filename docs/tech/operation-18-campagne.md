@@ -67,3 +67,13 @@ Demandes artistiques précises préparées : `docs/art/brief-monts-objets-emotio
 ## Chapitre 2 — confidences de Tidiane
 
 Bustes des trois interactions orientés vers Kamé ; corps de veille aligné au dernier dialogue, supprimant le saut de 1,414 m. Portraits / doute lisibles pour les indices 1 et 3, plan plus large conservé sur le charbon ; textes / deux souvenirs / indices inchangés. **25 tests / 414 assertions** normaux, **2 / 168** hauts verts ; reprises sérialisées et mouvements réduits, deux formats. C2 3D **41,24 s**, 2D **12,06 s**, verts. Film construit des trois confidences revu, continuité figée à suivre. Preuves `reprise18-tidiane-veille/`. Essais de forge non retenus ; aucun 18 automatique.
+
+## Continuité du lot Tidiane
+
+**1fae3b37** figé, **13 634 fichiers sans dérive**, reprise du point QA de fin C1 (`1548593a`) puis C2 → C3 sans réinitialisation, **549,605 s réelles**, deux phases vertes, 163 repères, vitesse normale et aucune cinématique passée. Question / doute de Tidiane revus en contexte. Fin C2 identique à la précédente hors temps joué +0,141667 s ; reconstruction des enveloppes à compléter. Preuves `reprise18-continuite-1fae/`. C3 à relire aux moments critiques.
+
+## Chapitre 3 — accueil à la Source
+
+Ndèye orientée vers Sika au lieu de parler par-dessus l’épaule, clef locale de portrait plus douce / moins jaune ; scènes et conséquences inchangées. **24 tests / 12 924 assertions** normaux, **1 / 22** haut verts ; C3 3D **45,10 s**, C4 3D **54,95 s**, C3 2D **8,56 s**, verts. Vues d’accueil, Bassin, soir / nuit relues ; candidats à confirmer en continuité. Preuves `reprise18-source-accueil/`. Deux sauvegardes de la continuité `1fae3b37` reconstruites, niveaux / clés intacts.
+
+Prochain défaut reproduit en contexte C3 : le texte dit qu’Aya soulève le cordon alors qu’elle reste à environ 4,6 m de Sika. Traiter approche, demi-clé, contact, retrait et reprise, sans modifier l’histoire. Le réveil reste une autre scène à incarner ; il n’est pas assimilé à un geste terminé.

@@ -1,0 +1,9 @@
+{
+  "reference": "1548593a / continuité prologue-C1-C2",
+  "nouveau": "1fae3b37 / reprise fin C1",
+  "champs_differents": [
+    "play_time"
+  ],
+  "ecart_temps_jeu": 0.14166666666778838,
+  "autres_champs_identiques": true
+}

@@ -25169,5 +25169,9 @@
   ]
  },
  "zones": [],
- "torches": []
+ "torches": [],
+ "dialogue_lumiere": {
+  "energie": {"rapproche": 0.85, "gros_plan": 1.15},
+  "couleur": "fff0df"
+ }
 }

@@ -1,0 +1,225 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_17258] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_source_welcome_reference.gd
+[0m* test_ndeye_faces_the_child_and_keeps_her_portrait_clear_of_the_real_panel
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_ahou_lesson_staging.gd
+[0m* test_the_lesson_waits_until_sika_is_close_to_the_teacher_in_the_region
+* test_the_real_group_gathers_without_overlap_and_the_hero_is_released
+* test_the_new_tableau_survives_an_envelope_without_replaying_or_winning_a_duel
+* test_the_cameras_are_above_the_ground_and_include_the_teacher
+* test_reduced_motion_and_legacy_room_keep_control_and_original_duels
+* test_the_original_three_fights_and_instruction_are_preserved
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_chapitre3.gd
+[0m* test_places_are_in_the_source_climate
+Graphismes : niveau haut (Mac15,3)
+* test_sika_wakes_from_the_dream_in_the_novices_yard
+Graphismes : niveau haut (Mac15,3)
+* test_the_first_heal_opens_the_soin_way
+[33m    --- Awaiting 1 idle frames  ---
+[0mWARNING: Plan d'insert : objet « chute » inconnu dans gorge_echos
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] _next (res://game/story/story_director.gd:220)
+         [10] _present (res://game/story/story_director.gd:263)
+         [11] _next (res://game/story/story_director.gd:220)
+         [12] resume (res://game/story/story_director.gd:194)
+         [13] _on_resolved (res://game/story/story_battle.gd:80)
+         [14] _on_finished (res://game/battle/encounter_field.gd:278)
+         [15] _run (res://game/battle/battle_scene.gd:189)
+         [16] _wait (res://game/battle/battle_scene.gd:331)
+         [17] wait_span (res://game/battle/partition_play.gd:141)
+WARNING: Plan d'insert : objet « appel » inconnu dans gorge_echos
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] tap (res://game/story/dialogue_panel.gd:254)
+         [6] test_the_first_heal_opens_the_soin_way (res://tests/integration/test_chapitre3.gd:92)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+WARNING: Plan d'insert : objet « soin » inconnu dans gorge_echos
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] resume (res://game/story/story_director.gd:194)
+         [6] route (res://game/story/story_event_router.gd:27)
+         [7] _on_event (res://game/story/story_director.gd:273)
+         [8] _present (res://game/story/story_director.gd:268)
+         [9] _next (res://game/story/story_director.gd:220)
+         [10] resume (res://game/story/story_director.gd:194)
+         [11] _dream (res://game/story/story_event_router.gd:95)
+         [12] play (res://game/story/story_dream.gd:86)
+WARNING: Plan d'insert : objet « mains » inconnu dans gorge_echos
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] _present (res://game/story/story_director.gd:260)
+         [6] _next (res://game/story/story_director.gd:220)
+         [7] resume (res://game/story/story_director.gd:194)
+         [8] route (res://game/story/story_event_router.gd:27)
+         [9] _on_event (res://game/story/story_director.gd:273)
+         [10] _present (res://game/story/story_director.gd:268)
+         [11] _next (res://game/story/story_director.gd:220)
+         [12] tap (res://game/story/dialogue_panel.gd:254)
+         [13] test_the_first_heal_opens_the_soin_way (res://tests/integration/test_chapitre3.gd:92)
+         [14] _end_wait (res://addons/gut/awaiter.gd:126)
+         [15] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+WARNING: Plan d'insert : objet « cachette » inconnu dans gorge_echos
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] _present (res://game/story/story_director.gd:243)
+         [4] _next (res://game/story/story_director.gd:220)
+         [5] tap (res://game/story/dialogue_panel.gd:254)
+         [6] test_the_first_heal_opens_the_soin_way (res://tests/integration/test_chapitre3.gd:92)
+         [7] _end_wait (res://addons/gut/awaiter.gd:126)
+         [8] _on_tree_process_frame (res://addons/gut/awaiter.gd:68)
+Graphismes : niveau haut (Mac15,3)
+* test_training_against_ahou_does_not_reload
+[33m    --- Awaiting signal resolved or 120.0s  ---
+[0mGraphismes : niveau haut (Mac15,3)
+* test_the_yard_is_searched_with_a_guard_and_hiding_spots
+Graphismes : niveau haut (Mac15,3)
+* test_seven_years_raise_sika_to_level_seven
+Graphismes : niveau haut (Mac15,3)
+* test_nothing_solid_on_a_passage_point
+Graphismes : niveau haut (Mac15,3)
+* test_battle_slots_are_clear
+Graphismes : niveau haut (Mac15,3)
+* test_places_fit_every_tier_budget
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+[33m    43 Orphans[0m
+[33m        * [Meteo:<Node3D#4157478014084>(climate_weather.gd)]
+        * [Meteo:<Node3D#4072350420204>(climate_weather.gd)]
+        * [Meteo:<Node3D#4035725757716>(climate_weather.gd)] + 6
+        * [Meteo:<Node3D#3971905228192>(climate_weather.gd)] + 6
+        * [Meteo:<Node3D#4119712501313>(climate_weather.gd)]
+        * [Personnages:<Node3D#4013361729193>(story_cast.gd)]
+        * [Meteo:<Node3D#4167544344255>(climate_weather.gd)]
+        * [Personnages:<Node3D#4078893534953>(story_cast.gd)]
+        * [Meteo:<Node3D#4044483464961>(climate_weather.gd)] + 5
+        * [Meteo:<Node3D#4044382801678>(climate_weather.gd)]
+        * [Personnages:<Node3D#4042537307925>(story_cast.gd)]
+        * [Personnages:<Node3D#4164121792322>(story_cast.gd)]
+        * [Meteo:<Node3D#3983095631734>(climate_weather.gd)]
+        * [Personnages:<Node3D#3979958292348>(story_cast.gd)]
+        * [Meteo:<Node3D#4081846325182>(climate_weather.gd)]
+        * [Meteo:<Node3D#4167443681227>(climate_weather.gd)]
+        * [Meteo:<Node3D#4081745661901>(climate_weather.gd)]
+        * [Meteo:<Node3D#3983196295236>(climate_weather.gd)] + 5
+        * [Meteo:<Node3D#4129426509905>(climate_weather.gd)]
+        * [Personnages:<Node3D#4126356279425>(story_cast.gd)]
+        * [Meteo:<Node3D#4129325846662>(climate_weather.gd)][0m
+[33m43 orphans[0m
+[1m9/9 passed.
+[0m[4m
+
+res://tests/integration/test_chapitre4.gd
+[0m* test_places_are_in_the_source_climate
+Graphismes : niveau haut (Mac15,3)
+* test_kossa_is_a_marsh_until_the_dike_is_mended
+Graphismes : niveau haut (Mac15,3)
+* test_every_place_is_dressed
+Graphismes : niveau haut (Mac15,3)
+* test_the_marsh_is_a_traced_route
+Graphismes : niveau haut (Mac15,3)
+* test_nothing_solid_on_a_passage_point
+Graphismes : niveau haut (Mac15,3)
+* test_battle_slots_are_clear
+Graphismes : niveau haut (Mac15,3)
+* test_chapter_four_fights_stand_on_flat_trails
+Graphismes : niveau haut (Mac15,3)
+* test_places_fit_every_tier_budget
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+[33m    12 Orphans[0m
+[33m        * [Personnages:<Node3D#5329148447710>(story_cast.gd)]
+        * [Meteo:<Node3D#5303529638899>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#5252208135495>(climate_weather.gd)]
+        * [Meteo:<Node3D#5260663852907>(climate_weather.gd)]
+        * [Meteo:<Node3D#5260764516552>(climate_weather.gd)]
+        * [Personnages:<Node3D#5310139863265>(story_cast.gd)]
+        * [Meteo:<Node3D#5313428197721>(climate_weather.gd)] + 1
+        * [Personnages:<Node3D#5258751250937>(story_cast.gd)]
+        * [Meteo:<Node3D#5313595979006>(climate_weather.gd)] + 1[0m
+[33m12 orphans[0m
+[1m8/8 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               4
+Tests                24
+Passing Tests        24
+Asserts           12924
+Time              80.71s
+
+
+[32m---- All tests passed! ----
+[0m

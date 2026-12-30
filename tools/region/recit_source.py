@@ -26,7 +26,7 @@ TRIGGERS = {
 }
 A = lambda who: {"corps": who}
 ACTORS = {
-    "ndeye_reveil": (R, "ndeye_reveil", [-60, -32.4], 60, {}), "ahou_exercice": (R, "ahou_exercice", [-43, -40.6], 180, {}), "ndeye_exercice": (R, "ndeye_exercice", [-47.4, -40], 180, {}), "tano_exercice": (R, "tano_exercice", [-40, -39], 200, {}), "ndeye_gorge": (R, "ndeye_gorge", [-56, -17], 130, {}),
+    "ndeye_reveil": (R, "ndeye_reveil", [-60, -32.4], -129, {}), "ahou_exercice": (R, "ahou_exercice", [-43, -40.6], 180, {}), "ndeye_exercice": (R, "ndeye_exercice", [-47.4, -40], 180, {}), "tano_exercice": (R, "tano_exercice", [-40, -39], 200, {}), "ndeye_gorge": (R, "ndeye_gorge", [-56, -17], 130, {}),
     "owona_porte": (R, "owona_porte", [-39.4, -18], 60, {}), "aya_porte": (R, "aya_porte", [-41.6, -20], 60, A("mere_aya")), "aya_soir": (R, "aya_soir", [-55, -30.8], -90, A("mere_aya")), "aya_cour": (R, "aya_cour", [-52, -20.6], 100, A("mere_aya")),
     "aya_bassin": (B, "aya_bassin", [-45, -85.6], 0, A("mere_aya")), "aya_maitrise": (B4, "aya_bassin", [-45, -85.6], 180, A("mere_aya")), "ndeye_bassin": (B4, "ndeye_bassin", [-47.4, -80.6], 160, {}), "tano_bassin": (B4, "tano_bassin", [-42.8, -80.4], 200, {}), "messager_bassin": (B4, "messager_bassin", [-41, -82.6], 220, A("messager")),
     **{f"{n}_depart": (R4, f"{n}_depart", at, turn, A(body) if body else {}) for n, at, turn, body in (("aya", [-46.6, -25], 10, "mere_aya"), ("ndeye", [-43.2, -24], -10, ""), ("tano", [-47.6, -22.6], 60, ""), ("ahou", [-42.2, -22], -60, ""), ("nene", [-43.6, -20.4], -140, "nene"))},

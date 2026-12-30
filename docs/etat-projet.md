@@ -3,6 +3,12 @@
 _Mis à jour le 2026-12-30._
 
 
+## Opération 18/20 — accueil à la Source
+
+Buste de Ndèye orienté vers Sika, portraits plus doux ; vues de jour, soir et nuit contrôlées. Cible **24 tests / 12 924 assertions**, haut **1 / 22**, verts ; C3/C4 3D **45,10 / 54,95 s**, C3 2D **8,56 s** verts. Preuves `reprise18-source-accueil/`. Le réveil et la prise du cordon par Aya restent à incarner : environ 4,6 m entre les corps, aucun contact réel. Aucun 18/20 acquis.
+
+Continuité **1fae3b37** depuis le point QA de fin C1 : C2 → C3 verts, **13 634 fichiers sans dérive**, 163 repères, **549,605 s réelles** ; fin C2 identique hors temps +0,141667 s. Deux sauvegardes reconstruites, clés intactes, Sika niveau 3 puis 7. Preuves `reprise18-continuite-1fae/`.
+
 ## Opération 18/20 — confidences de Tidiane
 
 Les trois corps de dialogue regardent maintenant Kamé ; celui de veille conserve le même point / orientation après la dernière confidence. Portraits des questions et du doute, souvenirs de Nalé / Alma et indices conservés. Cible **25 tests / 414 assertions**, haut **2 / 168** verts ; sauvegardes et mouvements réduits dans deux formats. C2 3D **41,24 s**, 2D **12,06 s** verts. Film construit de 710 images revu, continuité figée encore requise. Preuves `reprise18-tidiane-veille/`. Forge : essais non retenus, contact existant conservé. Aucun 18/20 attribué.
