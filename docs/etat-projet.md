@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — banc de budget C6 stabilisé
+
+Le témoin reproduit 62 orphelins ; attendre les attaches différées et les destructions supprime le signalement. **7 tests / 1 843 assertions** inchangés, headless / Dummy / profils QA isolés. [Comparaison](qa/captures/campagne-2026-12-24/reprise18-c6-budget-qa/REVUE.md). Aucun changement de runtime. Soin de Mbanda encore en validation visuelle ; aucune note 18 revendiquée.
+
 ### 30 décembre — soin de la sœur vérifié en continuité
 
 C4 complet sur `954c766e` : **364,533 s réelles, 91 repères, 19 696 images**, 14 032 fichiers figés sans dérive. Sauvegarde reconstruite, état identique à `a21f0423` hors temps +9,535 s ; sept textures GPU historiques à la fermeture. C4 2D natif : **40 sauvegardes relues**, journal propre. [Revue ciblée](qa/captures/campagne-2026-12-24/reprise18-continuite-954/REVUE.md). Les défauts du tombeau sont confirmés : tissu et départ d’Aya seulement décrits, prochain lot en préparation.

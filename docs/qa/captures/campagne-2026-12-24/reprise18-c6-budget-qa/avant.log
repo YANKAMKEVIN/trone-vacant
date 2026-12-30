@@ -1,0 +1,93 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_57958] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_chapitre6.gd
+[0m* test_places_are_in_the_mist_lakes
+Graphismes : niveau haut (Mac15,3)
+* test_places_are_on_the_map
+Graphismes : niveau haut (Mac15,3)
+* test_every_place_is_dressed
+Graphismes : niveau haut (Mac15,3)
+* test_every_route_is_traced_and_pays
+Graphismes : niveau haut (Mac15,3)
+* test_fight_clearings_are_flat_and_clear
+Graphismes : niveau haut (Mac15,3)
+* test_places_fit_every_tier_budget
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+[33m    62 Orphans[0m
+[33m        * [Meteo:<Node3D#1286057495313>(climate_weather.gd)]
+        * [Personnages:<Node3D#1292801936168>(story_cast.gd)]
+        * [Meteo:<Node3D#1429083261829>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#1221230332808>(climate_weather.gd)] + 8
+        * [Meteo:<Node3D#1359810137043>(climate_weather.gd)]
+        * [Personnages:<Node3D#1366353251423>(story_cast.gd)]
+        * [Meteo:<Node3D#1398498397564>(climate_weather.gd)] + 8
+        * [Meteo:<Node3D#1254482775531>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#1325181963779>(climate_weather.gd)]
+        * [Personnages:<Node3D#1227890888219>(story_cast.gd)]
+        * [Personnages:<Node3D#1435777371772>(story_cast.gd)]
+        * [Meteo:<Node3D#1368584621718>(climate_weather.gd)]
+        * [Meteo:<Node3D#1231112113842>(climate_weather.gd)]
+        * [Meteo:<Node3D#1294882311862>(climate_weather.gd)]
+        * [Meteo:<Node3D#1294982975160>(climate_weather.gd)]
+        * [Meteo:<Node3D#1231212777154>(climate_weather.gd)] + 6
+        * [Meteo:<Node3D#1438763716307>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#1438595944203>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#1368483958553>(climate_weather.gd)]
+        * [Personnages:<Node3D#1261478874943>(story_cast.gd)]
+        * [Personnages:<Node3D#1331725078347>(story_cast.gd)]
+        * [Meteo:<Node3D#1264029011834>(climate_weather.gd)] + 1
+        * [Meteo:<Node3D#1263861239713>(climate_weather.gd)] + 1
+        * [Personnages:<Node3D#1405158952920>(story_cast.gd)]
+        * [Meteo:<Node3D#1336238149644>(climate_weather.gd)]
+        * [Meteo:<Node3D#1336338812997>(climate_weather.gd)]
+        * [Meteo:<Node3D#1410745766099>(climate_weather.gd)]
+        * [Meteo:<Node3D#1410846429396>(climate_weather.gd)] + 6[0m
+* test_owona_has_one_body_during_each_version_of_his_lake_battle
+Graphismes : niveau haut (Mac15,3)
+[1m7/7 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 7
+Passing Tests         7
+Asserts            1843
+Time              16.989s
+
+
+[32m---- All tests passed! ----
+[0m

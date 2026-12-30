@@ -1,0 +1,64 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_58794] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_chapitre6.gd
+[0m* test_places_are_in_the_mist_lakes
+Graphismes : niveau haut (Mac15,3)
+* test_places_are_on_the_map
+Graphismes : niveau haut (Mac15,3)
+* test_every_place_is_dressed
+Graphismes : niveau haut (Mac15,3)
+* test_every_route_is_traced_and_pays
+Graphismes : niveau haut (Mac15,3)
+* test_fight_clearings_are_flat_and_clear
+Graphismes : niveau haut (Mac15,3)
+* test_places_fit_every_tier_budget
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau bas (Mac15,3)
+Graphismes : niveau moyen (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+Graphismes : niveau haut (Mac15,3)
+* test_owona_has_one_body_during_each_version_of_his_lake_battle
+Graphismes : niveau haut (Mac15,3)
+[1m7/7 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 7
+Passing Tests         7
+Asserts            1843
+Time              13.871s
+
+
+[32m---- All tests passed! ----
+[0m

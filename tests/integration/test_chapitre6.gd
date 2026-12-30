@@ -97,12 +97,15 @@ func test_places_fit_every_tier_budget() -> void:
 		state.place = id
 		var place := Place.create(state)
 		add_child_autofree(place)
+		await wait_process_frames(3)  # Distribution et météo : attendre leur attache différée avant mesure.
 		for tier in Graphics.tiers.order:
 			Graphics.apply(tier)
 			Graphics.apply_to_scene(place)
+			await wait_process_frames(2)
 			var stats := SceneStats.collect(place)
 			assert_eq(budget.overruns(tier, stats), [] as Array[String], "%s, %s : %s" % [id, tier, stats])
 		place.free()
+		await wait_process_frames(2)
 
 
 func test_owona_has_one_body_during_each_version_of_his_lake_battle() -> void:
