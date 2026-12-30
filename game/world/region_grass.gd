@@ -30,9 +30,10 @@ var _thin: ArrayMesh
 var _stalk: ArrayMesh
 var _clumps := FastNoiseLite.new()
 var _tier: String = ""
+var bare_areas: Array = []
 
 
-## [param look] : couleurs des touffes propres au lieu (`herbes` : `pied`, `pointe`, `verte`).
+## [param look] : couleurs des touffes propres au lieu (`herbes` : `pied`, `pointe`, `verte`) et rectangles sans plantes (`vides`).
 func setup(region: RegionMap, soil_map: Image, player: Node3D, look: Dictionary = {}) -> void:
 	name = "Herbes"
 	map = region
@@ -42,7 +43,9 @@ func setup(region: RegionMap, soil_map: Image, player: Node3D, look: Dictionary 
 	_clumps.frequency = 0.045
 	grass = ShaderMaterial.new()
 	grass.shader = SHADER
+	bare_areas = look.get("vides", []).duplicate(true)
 	for key: String in look:
+		if key == "vides": continue
 		grass.set_shader_parameter(key, Color(str(look[key])))
 	mil = ShaderMaterial.new()
 	mil.shader = SHADER
@@ -136,6 +139,7 @@ func _sow(key: Vector2i) -> Array[Node]:
 		var thick := _clumps.get_noise_2dv(p) * 0.9 + 0.62
 		if g.r + g.g * 2.0 + g.b * 1.3 > 0.35 or g.a < 0.72 or thick < luck or _steep(p):
 			continue
+		if _bare(p): continue
 		# Au bord des chemins et des nappes, l'herbe est rase ; au cœur, elle monte à la taille.
 		var tall := lerpf(0.2, 1.05, pow(clampf(thick * 0.8 + luck * 0.35 - g.r * 1.6, 0.0, 1.0), 1.35))
 		tufts.append(_stand(p, turn, Vector3(1.0, tall, 1.0) * lerpf(0.85, 1.25, luck)))
@@ -147,13 +151,26 @@ func _sow(key: Vector2i) -> Array[Node]:
 			k += 1
 			if posmod(row, MIL_GAP) == 0 or ground(p).g < 0.6 or ground(p).a < 0.8:
 				continue
-			stalks.append(_stand(p, rng.randf() * TAU, Vector3.ONE * rng.randf_range(0.82, 1.12)))
+			# Garder les mêmes tirages hors de la zone dégagée.
+			var stalk := _stand(p, rng.randf() * TAU, Vector3.ONE * rng.randf_range(0.82, 1.12))
+			if not _bare(p): stalks.append(stalk)
 		row += 1
 	var out: Array[Node] = []
 	for lot: Array in [[tufts, _tuft, grass], [stalks, _stalk, mil]]:
 		if not (lot[0] as Array).is_empty():
 			out.append(_field(lot[0], lot[1], lot[2], corner))
 	return out
+
+
+## Rectangles du lieu laissés nus pour une natte ou un passage, dans le repère X/Z de Godot.
+func _bare(p: Vector2) -> bool:
+	for area: Dictionary in bare_areas:
+		var center: Array = area.get("centre", [])
+		var size: Array = area.get("taille", [])
+		if center.size()!=2 or size.size()!=2 or float(size[0])<=0. or float(size[1])<=0.: continue
+		var local := (p-Vector2(center[0],center[1])).rotated(deg_to_rad(float(area.get("yaw_deg",0.))))
+		if absf(local.x)<=float(size[0])*.5 and absf(local.y)<=float(size[1])*.5: return true
+	return false
 
 
 ## Usure, champ, sable et lumière du sol en [param p] (carte `sol` du lieu).
