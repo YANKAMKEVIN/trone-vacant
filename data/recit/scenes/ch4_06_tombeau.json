@@ -1,5 +1,5 @@
 {
-  "_doc": "Chapitre 4, étape 6 : Vision hors combat. Sous la pierre, un tombeau sans nom et un lambeau de tissu indigo brodé d'or pâle (maison de l'Aube). Mère Aya : « Elle savait le tien. » (textes clés du dossier 02). Elle ne dit jamais « Alma ». [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "_doc": "Chapitre 4, étape 6 : Vision hors combat. Sous la pierre, un tombeau sans nom et un lambeau de tissu indigo brodé d'or pâle (maison de l'Aube). Mère Aya : « Elle savait le tien. » (textes clés du dossier 02). Elle ne dit jamais « Alma ». [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les didascalies restent disponibles dans l’historique et les variantes non vues. Découverte, ramassage, arrivée, transmission du tissu et départ d’Aya montrés en 3D. Répliques et conséquences inchangées.",
   "id": "ch4_06_tombeau",
   "lieu": "portes_veilleuses",
   "etapes": [
@@ -7,12 +7,24 @@
       "cinematique": true
     },
     {
-      "dit": "sika",
-      "texte": "(La Vision s'ouvre. Sous la pierre, la terre a été creusée, puis refermée, il y a longtemps : un tombeau sans nom.)"
+      "evenement": "jeu_scene",
+      "id": "tombeau_decouverte"
     },
     {
       "dit": "sika",
-      "texte": "(Dans la terre, un lambeau de tissu indigo, brodé d'or pâle.)"
+      "texte": "(La Vision s'ouvre. Sous la pierre, la terre a été creusée, puis refermée, il y a longtemps : un tombeau sans nom.)",
+      "plan": "insert",
+      "objet": "tombeau_sans_nom"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Dans la terre, un lambeau de tissu indigo, brodé d'or pâle.)",
+      "plan": "insert",
+      "objet": "tissu_aube"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "tombeau_tissu_soulever"
     },
     {
       "cinematique": false
@@ -22,24 +34,54 @@
       "ton": "progres"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "tombeau_aya_arrivee"
+    },
+    {
       "dit": "mere_aya",
-      "texte": "(Elle est venue sans bruit.) Une pèlerine, morte en arrivant. C'est elle qui t'a portée jusqu'ici."
+      "texte": "(Elle est venue sans bruit.) Une pèlerine, morte en arrivant. C'est elle qui t'a portée jusqu'ici.",
+      "plan": "insert",
+      "interlocuteur": "sika",
+      "humeur": "tristesse",
+      "action_montree_par": "tombeau_aya_arrivee",
+      "objet": "aya_dialogue"
     },
     {
       "dit": "sika",
-      "texte": "Comment s'appelait-elle ?"
+      "texte": "Comment s'appelait-elle ?",
+      "plan": "insert",
+      "interlocuteur": "mere_aya",
+      "humeur": "tristesse",
+      "objet": "sika_dialogue"
     },
     {
       "dit": "mere_aya",
-      "texte": "Je ne sais pas."
+      "texte": "Je ne sais pas.",
+      "plan": "insert",
+      "interlocuteur": "sika",
+      "humeur": "tristesse",
+      "objet": "aya_dialogue"
     },
     {
       "dit": "sika",
-      "texte": "Elle m'a portée jusqu'ici, et personne ne sait son nom ?"
+      "texte": "Elle m'a portée jusqu'ici, et personne ne sait son nom ?",
+      "plan": "insert",
+      "interlocuteur": "mere_aya",
+      "humeur": "tristesse",
+      "objet": "sika_dialogue"
     },
     {
       "dit": "mere_aya",
-      "texte": "Elle savait le tien. C'était assez pour elle."
+      "texte": "Elle savait le tien. C'était assez pour elle.",
+      "plan": "insert",
+      "interlocuteur": "sika",
+      "humeur": "tristesse",
+      "objet": "aya_dialogue"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "tombeau_aya_depart",
+      "didascalie_montree": true
     },
     {
       "dit": "sika",

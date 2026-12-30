@@ -23,6 +23,12 @@ class AnimationBindingTranslations(unittest.TestCase):
                   "", self.rules, texts, [])
         self.assertEqual(texts, ["LeftHand"])
 
+    def test_cloth_markers_are_technical_but_visible_text_is_translated(self):
+        texts = []
+        i18n.walk({"repere_tissu": "PriseReception", "repere_objet": "Prise",
+                   "texte": "PriseReception"}, "", self.rules, texts, [])
+        self.assertEqual(texts, ["PriseReception"])
+
     def test_cloth_shape_identifiers_are_excluded_only_in_the_technical_file(self):
         self.assertTrue(self.rules.file_excluded("personnages/tissu_soin_sika.json"))
         self.assertTrue(self.rules.file_excluded("personnages/tissu_chale_ngono.json"))

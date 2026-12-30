@@ -71540,6 +71540,2216 @@
         "duree": 2.4,
         "regard": "soeur_kossa"
       }
+    },
+    "tombeau_decouverte": {
+      "actif": false,
+      "lieux": {
+        "portes_veilleuses": {
+          "actif": true
+        }
+      },
+      "appoint": 0.25,
+      "duree": 1.2,
+      "objets": {
+        "tissu_aube": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/lambeau_aube.tscn",
+            "temps": 0,
+            "point": [
+              4.223032420545578,
+              0.005,
+              3.700278804906845
+            ],
+            "hauteur": 0.075,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "appuis_tissu": true
+          }
+        ]
+      },
+      "inserts": {
+        "tombeau_sans_nom": {
+          "point": [
+            4.35,
+            0.25,
+            3.1
+          ],
+          "de": [
+            4.8,
+            1.4,
+            5.1
+          ],
+          "regard_camera": [
+            4.35,
+            0.28,
+            3.25
+          ],
+          "champ": 40
+        },
+        "tissu_aube": {
+          "point": [
+            4.223032420545578,
+            0.04,
+            3.700278804906845
+          ],
+          "de": [
+            4.95,
+            0.85,
+            4.35
+          ],
+          "regard_camera": [
+            4.22,
+            0.045,
+            3.5
+          ],
+          "champ": 35
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.2,
+          "de": [
+            4.8,
+            1.4,
+            5.1
+          ],
+          "regard": [
+            4.35,
+            0.28,
+            3.25
+          ],
+          "champ": 40
+        }
+      ]
+    },
+    "tombeau_aya_arrivee": {
+      "actif": false,
+      "lieux": {
+        "portes_veilleuses": {
+          "actif": true
+        }
+      },
+      "appoint": 0.25,
+      "duree": 4.2,
+      "debut_acteurs_courant": true,
+      "acteurs": {
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              -1.0,
+              3.8
+            ],
+            "yaw": -90,
+            "pose": "",
+            "souffle": 0.15,
+            "humeur": "tristesse",
+            "expression": 0.25
+          },
+          {
+            "temps": 0.35,
+            "position": [
+              -1.0,
+              3.8
+            ],
+            "yaw": -90,
+            "pose": "",
+            "souffle": 0.15
+          },
+          {
+            "temps": 3.7,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -90,
+            "pose": "",
+            "souffle": 0.15
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -120,
+            "pose": "",
+            "souffle": 0.15,
+            "regard": "sika",
+            "humeur": "tristesse",
+            "expression": 0.4
+          }
+        ]
+      },
+      "objets": {
+        "tissu_aube": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/lambeau_aube.tscn",
+            "temps": 0,
+            "point": [
+              4.223032420545578,
+              0.005,
+              3.700278804906845
+            ],
+            "hauteur": 0.075,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "acteur": "sika",
+            "os": "RightHand",
+            "prise_tissu": true
+          }
+        ]
+      },
+      "inserts": {
+        "tissu_aube": {
+          "point": [
+            4.223032420545578,
+            0.04,
+            3.700278804906845
+          ],
+          "de": [
+            4.8,
+            1.4,
+            4.7
+          ],
+          "champ": 35
+        },
+        "aya_dialogue": {
+          "point": [
+            3.25,
+            1.25,
+            3.3
+          ],
+          "de": [
+            4.1,
+            1.6,
+            4.85
+          ],
+          "champ": 44
+        },
+        "sika_dialogue": {
+          "point": [
+            3.5,
+            1.25,
+            3.35
+          ],
+          "de": [
+            2.6,
+            1.6,
+            4.95
+          ],
+          "champ": 44
+        }
+      },
+      "plans": [
+        {
+          "duree": 4.2,
+          "de": [
+            5.4,
+            2.15,
+            6.6
+          ],
+          "regard": [
+            2.9,
+            0.85,
+            3.45
+          ],
+          "champ": 43
+        }
+      ],
+      "debut_heros_courant": true,
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "porte_tissu",
+            "souffle": 0.1,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 3.3,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "porte_tissu",
+            "souffle": 0.1,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 4.2,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": 88,
+            "pose": "porte_tissu",
+            "souffle": 0.1,
+            "depuis_joueur": true,
+            "regard": "mere_aya"
+          }
+        ]
+      },
+      "repos_fixe": {
+        "sika": 0
+      },
+      "poses": {
+        "porte_tissu": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -80,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        }
+      },
+      "restaure_avant": [
+        "tombeau_tissu_soulever"
+      ],
+      "contacts_heros": {
+        "sika": {
+          "Right": {
+            "point": [
+              4.040081,
+              0.041436,
+              3.558459
+            ],
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "rotation_max_deg": 38,
+            "paume_surface": true,
+            "pole_coude": [
+              1,
+              -0.3,
+              -0.15
+            ]
+          }
+        }
+      }
+    },
+    "tombeau_aya_depart": {
+      "actif": false,
+      "lieux": {
+        "portes_veilleuses": {
+          "actif": true
+        }
+      },
+      "appoint": 0.25,
+      "duree": 12.0,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "repos_fixe": {
+        "sika": 0,
+        "mere_aya": 0
+      },
+      "poses": {
+        "porte_tissu": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -80,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "recoit": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -32,
+            0,
+            -8
+          ],
+          "LeftForeArm": [
+            -55,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ]
+        },
+        "offre": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            -40,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -45,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "porte_tissu_aya": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -10,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -80,
+            0,
+            0
+          ],
+          "LeftHand": [
+            0,
+            0,
+            -10
+          ],
+          "LeftHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "LeftHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "LeftHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "LeftHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "LeftHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "LeftHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ]
+        },
+        "retire_main": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            10,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -95,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "prepare_recoit": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "LeftArm": [
+            10,
+            0,
+            -30
+          ],
+          "LeftForeArm": [
+            -110,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            0.1,
+            0.33
+          ]
+        }
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": 88,
+            "pose": "porte_tissu",
+            "souffle": 0.1,
+            "depuis_joueur": true,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": 88,
+            "pose": "offre",
+            "souffle": 0.1,
+            "depuis_joueur": true,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": 88,
+            "pose": "offre",
+            "souffle": 0.1,
+            "depuis_joueur": true,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              3.75,
+              3.45
+            ],
+            "yaw": 88,
+            "pose": "retire_main",
+            "regard": "mere_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              3.85,
+              3.5
+            ],
+            "yaw": 88,
+            "pose": "retire_main",
+            "regard": "mere_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              3.95,
+              3.55
+            ],
+            "yaw": 88,
+            "pose": "retire_main",
+            "regard": "mere_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              3.95,
+              3.55
+            ],
+            "yaw": 88,
+            "pose": "",
+            "souffle": 0.1,
+            "regard": "mere_aya"
+          },
+          {
+            "temps": 12,
+            "position": [
+              3.95,
+              3.55
+            ],
+            "yaw": 0,
+            "pose": "",
+            "souffle": 0.1,
+            "regard": "mere_aya"
+          }
+        ]
+      },
+      "acteurs": {
+        "mere_aya": [
+          {
+            "temps": 0,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -90,
+            "pose": "",
+            "souffle": 0.1,
+            "regard": "sika"
+          },
+          {
+            "temps": 0.6,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -90,
+            "pose": "prepare_recoit",
+            "contact": 0,
+            "regard": "sika",
+            "souffle": 0.1
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -90,
+            "pose": "recoit",
+            "souffle": 0.1,
+            "regard": "sika",
+            "contact": 1
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -90,
+            "pose": "recoit",
+            "souffle": 0.1,
+            "regard": "sika",
+            "contact": 1
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": -90,
+            "pose": "porte_tissu_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              3.08,
+              3.35
+            ],
+            "yaw": 78,
+            "pose": "porte_tissu_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 5.8,
+            "position": [
+              0.8,
+              3.0
+            ],
+            "yaw": 78,
+            "pose": "porte_tissu_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              0.8,
+              3.0
+            ],
+            "yaw": 2.5,
+            "pose": "porte_tissu_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 11.5,
+            "position": [
+              0.5,
+              -3.3
+            ],
+            "yaw": 2.5,
+            "pose": "porte_tissu_aya",
+            "souffle": 0.1
+          },
+          {
+            "temps": 12,
+            "position": [
+              0.5,
+              -3.3
+            ],
+            "yaw": 2.5,
+            "pose": "porte_tissu_aya",
+            "souffle": 0.1
+          }
+        ]
+      },
+      "contacts": {
+        "mere_aya": {
+          "Left": {
+            "objet": "tissu_aube",
+            "repere_objet": "PriseReception",
+            "paume_sol": true,
+            "normale": [
+              0.53,
+              0,
+              -0.848
+            ],
+            "direction_doigts": [
+              0.9,
+              -0.04,
+              0.43
+            ],
+            "decalage": [
+              0.00477,
+              0,
+              -0.007632
+            ],
+            "paume_surface": true,
+            "doigts_etendus": true
+          }
+        }
+      },
+      "objets": {
+        "tissu_aube": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/lambeau_aube.tscn",
+            "temps": 0,
+            "point": [
+              4.223032420545578,
+              0.005,
+              3.700278804906845
+            ],
+            "hauteur": 0.075,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "acteur": "sika",
+            "os": "RightHand",
+            "prise_tissu": true
+          },
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/lambeau_aube.tscn",
+            "temps": 2.8,
+            "point": [
+              4.223032420545578,
+              0.005,
+              3.700278804906845
+            ],
+            "hauteur": 0.075,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "acteur": "mere_aya",
+            "os": "LeftHand",
+            "prise_tissu": true,
+            "repere_tissu": "PriseReception",
+            "fige_contact": true
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.8,
+          "de": [
+            3.5,
+            1.9,
+            5.9
+          ],
+          "regard": [
+            3.4,
+            1.15,
+            3.4
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 8.2,
+          "de": [
+            4.8,
+            2.4,
+            5.8
+          ],
+          "regard": [
+            1.8,
+            0.85,
+            1.0
+          ],
+          "champ": 48
+        }
+      ],
+      "contacts_heros": {
+        "sika": {
+          "Right": {
+            "point": [
+              4.040081,
+              0.041436,
+              3.558459
+            ],
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "rotation_max_deg": 38,
+            "paume_surface": true,
+            "pole_coude": [
+              1,
+              -0.3,
+              -0.15
+            ]
+          }
+        }
+      },
+      "allures_inversees": {
+        "sika": true
+      },
+      "portage_mains": {
+        "mere_aya": {
+          "Left": [
+            -0.25,
+            1.2,
+            -0.28
+          ]
+        }
+      },
+      "restaure_avant": [
+        "tombeau_tissu_soulever",
+        "tombeau_aya_arrivee"
+      ]
+    },
+    "tombeau_tissu_soulever": {
+      "actif": false,
+      "lieux": {
+        "portes_veilleuses": {
+          "actif": true
+        }
+      },
+      "appoint": 0.25,
+      "duree": 8.0,
+      "debut_heros_courant": true,
+      "repos_fixe": {
+        "sika": 0
+      },
+      "poses": {
+        "ramasse": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            120,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -45,
+            0,
+            -12
+          ],
+          "RightArm": [
+            15,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -50,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            0,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ]
+        },
+        "retrait": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            60,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            0,
+            0,
+            0
+          ],
+          "RightArm": [
+            -35,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -45,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.3,
+            0.5,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "appui": {
+          "LeftUpLeg": [
+            -65,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            90,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            0,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            0,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            105,
+            0,
+            0
+          ],
+          "RightFoot": [
+            25,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            60,
+            0,
+            0
+          ],
+          "Head": [
+            8,
+            0,
+            0
+          ],
+          "RightArm": [
+            -35,
+            0,
+            8
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            0,
+            1,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.3,
+            0.85,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "porte_tissu": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -80,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.3,
+            0.5,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "decolle": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -16,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -16,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.052,
+            0
+          ],
+          "Spine": [
+            80,
+            0,
+            0
+          ],
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -45,
+            0,
+            -12
+          ],
+          "RightArm": [
+            15,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -50,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -25,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            0,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "Spine2": [
+            8,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_robe_tamo": [
+            1,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.3,
+            0.5,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "porte_eleve": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "RightArm": [
+            -10,
+            0,
+            30
+          ],
+          "RightForeArm": [
+            -80,
+            0,
+            0
+          ],
+          "RightHand": [
+            0,
+            0,
+            -10
+          ],
+          "RightHandIndex1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandIndex2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandIndex3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandMiddle2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandMiddle3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandRing2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandRing3": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky1": [
+            10,
+            0,
+            0
+          ],
+          "RightHandPinky2": [
+            15,
+            0,
+            0
+          ],
+          "RightHandPinky3": [
+            10,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.25,
+            0.9,
+            0.4
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              3.4,
+              4
+            ],
+            "yaw": -26.5,
+            "pose": "",
+            "souffle": 0.1,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.3,
+            "position": [
+              3.4,
+              4
+            ],
+            "yaw": -26.5,
+            "pose": "",
+            "souffle": 0.1,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 1.1,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -26.5,
+            "pose": "",
+            "souffle": 0.1
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "",
+            "souffle": 0.1
+          },
+          {
+            "temps": 2.7,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "ramasse",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 3.5,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "ramasse",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 4.3,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "decolle",
+            "contact": 1,
+            "souffle": 0.1
+          },
+          {
+            "temps": 4.7,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "decolle",
+            "contact": 1,
+            "souffle": 0.1
+          },
+          {
+            "temps": 5.3,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "retrait",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 5.8,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "retrait",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 6.5,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "appui",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 7.0,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "porte_eleve",
+            "contact": 1,
+            "souffle": 0.1
+          },
+          {
+            "temps": 7.5,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "porte_tissu",
+            "souffle": 0.1
+          },
+          {
+            "temps": 8,
+            "position": [
+              3.65,
+              3.4
+            ],
+            "yaw": -90,
+            "pose": "porte_tissu",
+            "souffle": 0.1
+          }
+        ]
+      },
+      "contacts_heros": {
+        "sika": {
+          "Right": {
+            "point": [
+              4.040081,
+              0.045154826834797906,
+              3.558459
+            ],
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "rotation_max_deg": 38,
+            "paume_surface": true,
+            "pole_coude": [
+              1,
+              -0.3,
+              -0.15
+            ]
+          }
+        }
+      },
+      "objets": {
+        "tissu_aube": [
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/lambeau_aube.tscn",
+            "temps": 0,
+            "point": [
+              4.223032420545578,
+              0.005,
+              3.700278804906845
+            ],
+            "hauteur": 0.075,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "appuis_tissu": true
+          },
+          {
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/lambeau_aube.tscn",
+            "temps": 3.5,
+            "point": [
+              4.223032420545578,
+              0.005,
+              3.700278804906845
+            ],
+            "hauteur": 0.075,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "acteur": "sika",
+            "os": "RightHand",
+            "prise_tissu": true
+          }
+        ]
+      },
+      "inserts": {
+        "tissu_aube": {
+          "point": [
+            4.0,
+            1.15,
+            3.55
+          ],
+          "de": [
+            4.8,
+            1.4,
+            4.7
+          ],
+          "champ": 35
+        }
+      },
+      "plans": [
+        {
+          "duree": 1.5,
+          "de": [
+            4.8,
+            1.4,
+            5.1
+          ],
+          "regard": [
+            4.05,
+            0.5,
+            3.3
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 3.0,
+          "de": [
+            5.25,
+            0.75,
+            3.95
+          ],
+          "regard": [
+            4.22,
+            0.18,
+            3.7
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 3.5,
+          "de": [
+            4.8,
+            2.1,
+            5.5
+          ],
+          "regard": [
+            3.85,
+            0.85,
+            3.35
+          ],
+          "champ": 43
+        }
+      ],
+      "regards_heros": {
+        "sika": {
+          "objet": "tissu_aube",
+          "repere_objet": "Prise"
+        }
+      }
     }
   },
   "distribution": {
@@ -71793,7 +74003,8 @@
     "ch3_02_cle": "aya_cle_approche",
     "ch4_03_malade_2": "kossa_adjo_ecoute",
     "ch4_03_malade_1": "kossa_mere_ecoute",
-    "ch4_03_malade_3": "kossa_soeur_ecoute"
+    "ch4_03_malade_3": "kossa_soeur_ecoute",
+    "ch4_06_tombeau": "tombeau_decouverte"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
@@ -71891,6 +74102,39 @@
         "apres": "aya_cle_soulever",
         "avant": "aya_cle_reposer",
         "prise": "aya_cle_soulever"
+      }
+    ],
+    "ch4_06_tombeau": [
+      {
+        "anciens_tableaux": [
+          "",
+          "tombeau_decouverte"
+        ],
+        "apres": "tombeau_tissu_soulever",
+        "avant": "tombeau_aya_arrivee",
+        "prise": "tombeau_tissu_soulever",
+        "inclut_avant": true
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "tombeau_decouverte"
+        ],
+        "apres": "tombeau_aya_arrivee",
+        "avant": "tombeau_aya_depart",
+        "prise": "tombeau_aya_arrivee",
+        "inclut_avant": true
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "tombeau_decouverte",
+          "tombeau_tissu_soulever",
+          "tombeau_aya_arrivee"
+        ],
+        "apres": "tombeau_aya_depart",
+        "avant_fin": true,
+        "prise": "tombeau_aya_depart"
       }
     ]
   }

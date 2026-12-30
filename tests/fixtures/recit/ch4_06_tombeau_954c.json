@@ -1,0 +1,65 @@
+{
+  "_doc": "Chapitre 4, étape 6 : Vision hors combat. Sous la pierre, un tombeau sans nom et un lambeau de tissu indigo brodé d'or pâle (maison de l'Aube). Mère Aya : « Elle savait le tien. » (textes clés du dossier 02). Elle ne dit jamais « Alma ». [D] répliques hors dossier 02 provisoires, à retravailler avec Kevin ; les gestes sont dits entre parenthèses en attendant la mise en scène.",
+  "id": "ch4_06_tombeau",
+  "lieu": "portes_veilleuses",
+  "etapes": [
+    {
+      "cinematique": true
+    },
+    {
+      "dit": "sika",
+      "texte": "(La Vision s'ouvre. Sous la pierre, la terre a été creusée, puis refermée, il y a longtemps : un tombeau sans nom.)"
+    },
+    {
+      "dit": "sika",
+      "texte": "(Dans la terre, un lambeau de tissu indigo, brodé d'or pâle.)"
+    },
+    {
+      "cinematique": false
+    },
+    {
+      "notification": "Vision : un tombeau sans nom",
+      "ton": "progres"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "(Elle est venue sans bruit.) Une pèlerine, morte en arrivant. C'est elle qui t'a portée jusqu'ici."
+    },
+    {
+      "dit": "sika",
+      "texte": "Comment s'appelait-elle ?"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Je ne sais pas."
+    },
+    {
+      "dit": "sika",
+      "texte": "Elle m'a portée jusqu'ici, et personne ne sait son nom ?"
+    },
+    {
+      "dit": "mere_aya",
+      "texte": "Elle savait le tien. C'était assez pour elle."
+    },
+    {
+      "dit": "sika",
+      "texte": "(Aya reprend le tissu, doucement, et s'en va vers le Bassin. Sa chambre reste vide.)"
+    },
+    {
+      "pose": {
+        "ch4.tombeau": true,
+        "ch4.etape": "chambre"
+      }
+    },
+    {
+      "lieu": "chambre_aya",
+      "moment": "nuit",
+      "eclairage": "",
+      "position": [
+        0.0,
+        2.6
+      ],
+      "orientation": 0.0
+    }
+  ]
+}
