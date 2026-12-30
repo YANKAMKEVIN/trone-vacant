@@ -49,6 +49,7 @@ static func prepare(place: Place, spec: Dictionary) -> void:
 		if bool(frame.get("cap_derriere", false)): frame.yaw = _bearing(behind - lateral, bearing)
 		if bool(frame.get("cap_arrivee", false)): frame.yaw = _bearing(end - behind, bearing)
 
+	preload("res://game/story/performance_approach_timing.gd").prepare(spec,frames)
 
 static func _bearing(direction: Vector2, fallback: float) -> float:
 	return rad_to_deg(atan2(-direction.x, -direction.y)) if direction.length() > .01 else fallback
