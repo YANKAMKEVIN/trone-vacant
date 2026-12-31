@@ -1,0 +1,22 @@
+import sys,subprocess,json,hashlib,time
+from pathlib import Path
+repo=Path.cwd();copy=Path('/private/tmp/codex-adjo-prototype-play');sys.path.insert(0,str(repo/'tools/qa'))
+from campaign_audit import isolated_profile
+from compile_probe import compile_probe
+width=int(sys.argv[1]) if len(sys.argv)>1 else 1170
+assert width in [1170,960]
+meta=json.loads((copy/'build/source-mbanda-final.json').read_text());manifest=meta['sources']
+def drift():return [p for p,sha in manifest.items() if not (copy/p).is_file() or hashlib.sha256((copy/p).read_bytes()).hexdigest()!=sha]
+assert not drift(),'Manifest périmé AVANT capture : '+str(drift())
+print(compile_probe(copy,'res://build/reprise18/mbanda_capture_impl.gd')['ok'],flush=True)
+logpath=Path('/private/tmp/mbanda-complete-'+str(width)+'.log');start=time.monotonic()
+with isolated_profile(copy):
+ cfg=copy/'override.cfg';old=cfg.read_text();cfg.write_text(old+'\n[display]\nwindow/size/mode=1\n')
+ try:
+  with logpath.open('w') as stream:
+   args=['nice','-n','10','/opt/homebrew/bin/godot','--path',str(copy),'--audio-driver','Dummy','--resolution',str(width)+'x540','--disable-vsync','--disable-render-loop','--fixed-fps','24','-s','res://build/reprise18/mbanda_capture.gd']
+   if width==960:args+=['--','--qa-960']
+   p=subprocess.run(args,stdout=stream,stderr=subprocess.STDOUT,timeout=240)
+  bad=drift();log=logpath.read_text();result={'source':meta['commit'],'files':len(manifest),'derive_avant':[],'derive_apres':bad,'code':p.returncode,'secondes_reelles':time.monotonic()-start,'audio':'Dummy','profil_isole':True,'fenetre_minimisee_des_creation':True,'resolution':[width,540]};Path('/private/tmp/mbanda-complete-'+str(width)+'-execution.json').write_text(json.dumps(result,indent=2));print(result,flush=True)
+  assert p.returncode==0 and not bad and not any(tag in log for tag in ['SCRIPT ERROR','ERROR:','WARNING:'])
+ finally:cfg.write_text(old)

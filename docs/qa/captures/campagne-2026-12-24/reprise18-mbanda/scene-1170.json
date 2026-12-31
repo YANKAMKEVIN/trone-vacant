@@ -1,0 +1,70 @@
+{
+  "achevement_naturel": true,
+  "audio": false,
+  "cameras": [
+    {
+      "camera_combat_active": true,
+      "frame": 1405
+    },
+    {
+      "camera_combat_active": true,
+      "frame": 1417
+    },
+    {
+      "camera_combat_active": true,
+      "frame": 1447
+    },
+    {
+      "camera_combat_active": true,
+      "frame": 1507
+    }
+  ],
+  "canonique_soin_et_linge": true,
+  "combat_apres_voyage_simule": true,
+  "controle_rendu": true,
+  "deplacement_region_non_joue": true,
+  "dialogues": [
+    {
+      "dit": "bintou",
+      "frame": 491,
+      "texte": "(Une femme lui tend un linge mouillé sans qu'elle le demande.) Le suivant a moins mal. Prends celui-là d'abord."
+    },
+    {
+      "dit": "sika",
+      "frame": 619,
+      "texte": "(La Vision s'ouvre toute seule : une ombre de peur se tient derrière cette femme, comme quelqu'un qui écoute.)"
+    },
+    {
+      "dit": "batelier",
+      "frame": 747,
+      "texte": "(Au bord de l'eau, les bateliers chantent.) Quand le roi souffla la brume, les pillards ne virent que l'eau…"
+    },
+    {
+      "dit": "ndeye",
+      "frame": 875,
+      "texte": "Une chanson sur un roi qui cache tout le monde dans le brouillard. J'aime bien ce roi."
+    },
+    {
+      "dit": "sadio",
+      "frame": 1003,
+      "texte": "(Un garçon d'une dizaine d'années file entre les cases, vers les rizières, un pli serré contre lui.)"
+    },
+    {
+      "dit": "bintou",
+      "frame": 1131,
+      "texte": "Sadio ? … Sadio !"
+    },
+    {
+      "dit": "ndeye",
+      "frame": 1259,
+      "texte": "Une patrouille sort par le même chemin. Elle le suit."
+    }
+  ],
+  "images": 2259,
+  "patient_tete_hauteur": 0.178878307342529,
+  "soins_terminee": true,
+  "voyage": {
+    "demande": true,
+    "frame": 1387
+  }
+}

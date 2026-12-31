@@ -1,0 +1,17 @@
+{
+  "audio": "Dummy",
+  "brume": true,
+  "chapitre6_fini": true,
+  "enveloppe_valide": true,
+  "equipes": [
+    "kame"
+  ],
+  "justice_C5": true,
+  "owona_repeche": true,
+  "place": "lacs_region",
+  "profil_isole": true,
+  "reconstruction_Godot": true,
+  "serment_jure": true,
+  "source": "60c24efe",
+  "version": 8
+}

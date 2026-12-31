@@ -1,0 +1,52 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var state:=Boot.debug_state("chapitre6_region")
+ state.flags.merge({"region.lacs":true,"ch6.etape":"soins","deblocage.voie.soin":true,"recit.ch6_00_raccord":true,"recit.ch6_01_reve":true,"recit.ch6_02_patrouille":true},true)
+ state.position=Vector3(9,0,8.4);state.position.y=RoomLayout.load_place(state.place).ground_y(9,8.4)
+ ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false);place.story._set_exploring(false)
+ for i in 12:await tree.process_frame
+ if place.story.runner!=null:push_error("QA_UNEXPECTED_STORY");tree.quit(1);return
+ var width:=960 if "--qa-960" in OS.get_cmdline_user_args() else 1170
+ var out:="/private/tmp/mbanda-complete-%d"%width;DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/forge/recorder.gd").new();recorder.folder=out;recorder.limit=3600;tree.root.add_child(recorder)
+ var events:Array=[];var travel:={"demande":false,"frame":-1}
+ var field:=place.get_node("Rencontres") as EncounterField
+ field.autoplay=true
+ field.on_defeat=func():push_error("QA_COMBAT_DEFEAT");tree.quit(1)
+ place.story.line_presented.connect(func(line:Dictionary):events.append({"frame":recorder.frames,"dit":line.get("dit",""),"texte":line.get("texte","")}))
+ place.travel_requested.connect(func(_step:Dictionary):
+  travel.demande=true;travel.frame=recorder.frames
+  field.engage(field.group("terrasse_1"),"normal"))
+ place.story.play("ch6_03_soins")
+ while recorder.frames<3000 and place.story.runner!=null:
+  await recorder.frame_rendered
+  if events.is_empty():continue
+  var since:int=recorder.frames-int(events.back().frame)
+  if since>=128:place.story._next()
+ var camera_checks:Array=[]
+ while recorder.frames<3500 and field.busy:
+  await recorder.frame_rendered
+  if field.battle_scene!=null:
+   var expected:=field.battle_scene.stage.camera
+   if recorder.frames-int(travel.frame) in [18,30,60,120]:camera_checks.append({"frame":recorder.frames,"camera_combat_active":tree.root.get_camera_3d()==expected})
+ var complete:=place.story.runner==null and not field.busy
+ for i in 24:await recorder.frame_rendered
+ recorder.set_process(false)
+ var rest:ScenePerformance
+ for node:Node in place.get_children():
+  if node is ScenePerformance and node.id=="mbanda_patient_repos":rest=node
+ if rest==null:push_error("QA_PATIENT_REST_MISSING");tree.quit(1);return
+ var patient:Dictionary=rest.actors.patient_mbanda
+ var patient_height:float=(patient.pose.last_points.Head as Vector3).y-(patient.body as Node3D).global_position.y
+ var result:={"images":recorder.frames,"canonique_soin_et_linge":true,"achevement_naturel":complete,"audio":false,"dialogues":events,"voyage":travel,"combat_apres_voyage_simule":true,"deplacement_region_non_joue":true,"cameras":camera_checks,"controle_rendu":place.player.is_physics_processing(),"patient_tete_hauteur":patient_height,"soins_terminee":bool(state.flags.get("recit.ch6_03_soins",false))}
+ FileAccess.open(out.path_join("scene.json"),FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
+ var valid:=complete and patient_height<.7 and not camera_checks.is_empty()
+ for check:Dictionary in camera_checks:valid=valid and bool(check.camera_combat_active)
+ print("QA_MBANDA_RESULT ",JSON.stringify(result))
+ if not valid:push_error("QA_MBANDA_INCOMPLETE_OR_CAMERA_LOST")
+ place.queue_free();recorder.queue_free()
+ for i in 24:await tree.process_frame
+ tree.quit(0 if valid else 1)

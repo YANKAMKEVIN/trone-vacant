@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — soin de Mbanda livré et raccord caméra vérifié
+
+Le dialogue complet et la remise du linge s’achèvent naturellement ; patient couché, contrôle rendu et caméra du combat suivant conservée, dans les deux formats 1170/960. Source `e0e0df08`, 2 259 images par capture, journaux propres et 12 348 sources non documentaires sans dérive. **42 tests / 474 assertions**, 7 scripts, 55,478 s. [Film, critique et limites](qa/captures/campagne-2026-12-24/reprise18-mbanda/REVUE.md). Le témoin continu 60c préserve toutes les conséquences hors temps +11,461667 s, mais révèle les défauts de regard et de caméra corrigés ensuite ; il reste refusé artistiquement. Le nouveau parcours C6→C7 est en cours, sans fenêtre ni son ; aucune note 18 revendiquée.
+
 ### 31 décembre — marque du soin ajustée aux deux corps
 
 La marque suit maintenant les surfaces légères et détaillées du patient, avec origine physique conservée et contrôle signé. **34 tests / 441 assertions** caméra / dialogue / soin passent ; l’avertissement d’insert absent est intentionnel dans son test. Les accessoires sont régénérés à empreinte constante. [Contrat](tech/soin-mbanda.md). Revue native finale et raccord au combat à confirmer, aucun 18/20 automatique.
