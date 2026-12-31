@@ -1,0 +1,497 @@
+{
+  "arene_construite": true,
+  "audio": false,
+  "combat_reel_acheve": true,
+  "images": 144,
+  "resultat": {
+    "bestiaire": {
+      "owona_brume": []
+    },
+    "decisions": [
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "chercheur_lacs"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "crochet_du_traqueur",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "frapper_perche",
+        "kind": "technique",
+        "targets": [
+          "chercheur_lacs"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "aile_de_brume",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "chercheur_lacs",
+        "id": "frapper_garde",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "chercheur_lacs"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "frapper_garde",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "vision",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "frapper_perche",
+        "kind": "technique",
+        "targets": [
+          "chercheur_lacs"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "coup_du_traqueur",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "remous",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "sika",
+        "id": "frapper_baton",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "crochet_du_traqueur",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "",
+        "kind": "defendre",
+        "targets": []
+      },
+      {
+        "actor": "ndeye",
+        "id": "",
+        "kind": "defendre",
+        "targets": []
+      },
+      {
+        "actor": "owona_brume",
+        "id": "frapper_garde",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "coup_du_traqueur",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "coumba",
+        "id": "baume",
+        "kind": "objet",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "baume",
+        "kind": "objet",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "remous",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "ndeye",
+        "id": "",
+        "kind": "defendre",
+        "targets": []
+      },
+      {
+        "actor": "owona_brume",
+        "id": "frapper_garde",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "baume",
+        "kind": "objet",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "baume",
+        "kind": "objet",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "crochet_du_traqueur",
+        "kind": "technique",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "",
+        "kind": "defendre",
+        "targets": []
+      },
+      {
+        "actor": "coumba",
+        "id": "remous",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "owona_brume",
+        "id": "coup_du_traqueur",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "ndeye",
+        "id": "baume",
+        "kind": "objet",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "frapper_baton",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "coumba",
+        "id": "frapper_perche",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "frapper_garde",
+        "kind": "technique",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "",
+        "kind": "defendre",
+        "targets": []
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "taillade",
+        "kind": "technique",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "sel_de_reveil",
+        "kind": "objet",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "coup_du_traqueur",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "coumba",
+        "id": "remous",
+        "kind": "technique",
+        "targets": []
+      },
+      {
+        "actor": "ndeye",
+        "id": "",
+        "kind": "defendre",
+        "targets": []
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "taillade",
+        "kind": "technique",
+        "targets": [
+          "coumba"
+        ]
+      },
+      {
+        "actor": "ndeye",
+        "id": "frapper_arc",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "frapper_baton",
+        "kind": "technique",
+        "targets": [
+          "owona_brume"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "taillade",
+        "kind": "technique",
+        "targets": [
+          "ndeye"
+        ]
+      },
+      {
+        "actor": "sika",
+        "id": "soin",
+        "kind": "technique",
+        "targets": [
+          "sika"
+        ]
+      },
+      {
+        "actor": "owona_brume",
+        "id": "coup_du_traqueur",
+        "kind": "technique",
+        "targets": []
+      }
+    ],
+    "difficulte": "normale",
+    "ennemis": [
+      {
+        "id": "owona_brume",
+        "vaincu": false
+      },
+      {
+        "id": "chercheur_lacs",
+        "vaincu": true
+      }
+    ],
+    "entrainement": false,
+    "equipe": [
+      {
+        "id": "sika",
+        "pv": 0,
+        "pv_max": 432
+      },
+      {
+        "id": "ndeye",
+        "pv": 0,
+        "pv_max": 404
+      },
+      {
+        "id": "coumba",
+        "pv": 0,
+        "pv_max": 465
+      }
+    ],
+    "experience": 0,
+    "objets": {
+      "baume": 0,
+      "remede": 2.0,
+      "sel_de_reveil": 0,
+      "tonique": 1.0
+    },
+    "rendus": [],
+    "resultat": "defaite",
+    "tombes": [
+      "sika",
+      "ndeye",
+      "coumba"
+    ],
+    "tours": 59
+  }
+}

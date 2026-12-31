@@ -1,0 +1,19 @@
+# C7 — nouveau témoin continu pour la revue
+
+Source `e0e0df08`, 12 348 fichiers non documentaires figés sans dérive. Reprise de la vraie fin QA C6 sur e0e, issue de la chaîne C5→C6→C7. Aucun état de debug construit pour cette traversée. Profil isolé, fenêtre minimisée dès création, Dummy, volume système intact.
+
+**488,136 s réelles / 4 496,4 s simulées**, 81 repères, **35 976 images** enregistrées à 8 Hz, moteur à 24 Hz, vitesse 1. Code zéro et journal propre. [Exécution](execution.json), [journal](film.log), [session](session.json), [recorder](capture.json). Admission fonctionnelle par `check_session.py` réussie : la revue artistique reste distincte. Sauvegarde finale identique à la chaîne headless hors temps −17,503333 s : [différence](differences-vs-headless.json).
+
+## Première revue — arrivée / Abena / Kalla
+
+Extrait absolu 270–410 s revu toutes les dix secondes : menace de Bilé, retour au groupe, échange avec Abena, demande de l'apprenti, départ aux mines et premier combat. Cette grille ne permet ni de valider la gifle entre ses échantillons, ni d'inférer la fluidité à 8 Hz.
+
+Trois défauts visibles refusés :
+
+1. [Kamé sur le foyer](abena-foyer.jpg), à l'arrivée du soir. La redirection régionale lui donne `[10,9]`, dans le vrai collider du foyer `[9.5,9]`. Ce n'est pas un défaut d'image basse cadence.
+2. [La réplique de l'apprenti filme Kamé](apprenti-cadre-kame.jpg) : aucun acteur `apprenti` n'est posé pour `ch7.etape=soir`. Son corps existe pourtant lors de l'arrivée et au serment.
+3. [Ouverture de Kalla obstruée](kalla-masque.jpg) : un wagon domine le plan large, le mineur reste marginal.
+
+L'éclairage chaud et la silhouette industrielle caractérisent mieux cette province que Mbanda. En revanche, la lame / le chiffon d'Abena sont encore décrits sans geste visible ; l'apprenti ne cache pas sa main, la première ouverture est trop distante et les figurants peuvent distraire. Ne pas transformer la réussite du parcours en note artistique.
+
+Première correction en cours : arrivée hors du foyer, apprenti présent le soir et cadrage des vrais interlocuteurs. Le reste du film attend une revue plus dense, notamment coup de Bilé, main soignée, forge, registre et serment. Aucun 18/20.
