@@ -38,3 +38,4 @@ func test_crest_stops_offer_the_actual_quest_buttons_in_order() -> void:
 		assert_not_null(place.story.runner)
 		if place.story.runner != null: assert_eq(place.story.runner.scene.id, str(row[1]))
 		place.free()
+		await wait_physics_frames(4)
