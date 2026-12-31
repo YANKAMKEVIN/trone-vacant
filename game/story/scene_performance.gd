@@ -179,7 +179,7 @@ func settle() -> void:
 	playing = false
 	beat = -1
 	# Une réplique a pu prendre la caméra pendant la prise : on ne la lui retire pas.
-	var held := camera == null or camera.current or get_viewport() == null or get_viewport().get_camera_3d() == null
+	var held := (camera != null and camera.current) or (get_viewport() != null and get_viewport().get_camera_3d() == null)
 	if camera != null:
 		camera.queue_free()
 		camera = null

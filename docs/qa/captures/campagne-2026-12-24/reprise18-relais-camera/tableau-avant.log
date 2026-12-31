@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_63223] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_dialogue_battle_camera_handoff.gd
+[0m* test_a_battle_started_during_dialogue_exit_keeps_its_camera
+* test_exploration_camera_returns_after_the_battle
+* test_a_late_patient_tableau_does_not_replace_the_battle_camera
+[31m    [Failed]:  [0m[Camera:<Camera3D#1114896342910>] expected to equal [@Camera3D@1682:<Camera3D#1195158547354>]:  un tableau sans caméra ne possède pas celle du combat
+      at line 39
+[1m2/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_dialogue_battle_camera_handoff.gd
+[0m- test_a_late_patient_tableau_does_not_replace_the_battle_camera
+[31m    [Failed]:  [0m[Camera:<Camera3D#1114896342910>] expected to equal [@Camera3D@1682:<Camera3D#1195158547354>]:  un tableau sans caméra ne possède pas celle du combat
+          at line 39
+
+Totals
+------
+Scripts               1
+Tests                 3
+Passing Tests         2
+Failing Tests         1
+Asserts           11/12
+Time              2.546s
+
+
+[31m---- 1 failing tests ----
+[0m

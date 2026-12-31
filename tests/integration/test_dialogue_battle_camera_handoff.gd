@@ -24,12 +24,19 @@ func test_a_battle_started_during_dialogue_exit_keeps_its_camera():
  # Le banc vérifie le relais de caméra, puis retire le combat avant son simulateur différé.
  field.remove_child(field.battle_scene)
  field._on_finished({"resultat":"fuite"},field.group("terrasse_1"))
- await wait_process_frames(6)
+ await wait_physics_frames(4)
 func test_exploration_camera_returns_after_the_battle():
  var field:=await _start();field.place.story.staging._process(.7)
  var group:=field.group("terrasse_1")
  field.remove_child(field.battle_scene)
  field._on_finished({"resultat":"fuite"},group)
- await wait_process_frames(3)
+ await wait_physics_frames(4)
  assert_null(field.battle_scene)
  assert_true(field.place.camera_rig.camera.current)
+func test_a_late_patient_tableau_does_not_replace_the_battle_camera():
+ var field:=await _start();var battle_camera:=field.battle_scene.stage.camera
+ ScenePerformance.play(field.place.story,"mbanda_patient_repos",true)
+ assert_eq(field.get_viewport().get_camera_3d(),battle_camera,"un tableau sans caméra ne possède pas celle du combat")
+ field.remove_child(field.battle_scene)
+ field._on_finished({"resultat":"fuite"},field.group("terrasse_1"))
+ await wait_physics_frames(4)

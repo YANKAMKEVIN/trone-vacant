@@ -1,0 +1,114 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_63306] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_dialogue_battle_camera_handoff.gd
+[0m* test_a_battle_started_during_dialogue_exit_keeps_its_camera
+* test_exploration_camera_returns_after_the_battle
+* test_a_late_patient_tableau_does_not_replace_the_battle_camera
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:109)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/integration/test_battle_camera_travel.gd
+[0m* test_attack_camera_stays_in_front_of_a_wall_during_the_glide
+* test_scout_and_defender_stay_visible_during_the_close_double_strike
+[33m    --- Awaiting 0.5 seconds  ---
+[0m[33m    --- Awaiting 0.5 seconds  ---
+[0m* test_colossus_remains_in_frame_through_its_retreat_from_abena
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_mbanda_care.gd
+[0m* test_shown_care_and_cloth_keep_words_and_do_not_change_party
+* test_skip_and_reduced_keep_unseen_descriptions
+* test_2d_keeps_both_descriptions_without_3d_takes
+* test_old_caption_resume_restores_patient_without_replaying_care
+* test_saved_cloth_restores_same_tableau_without_repeating_a_reward
+* test_patient_remains_lying_after_scene_and_reload_without_duplicate_cloth
+* test_legacy_place_keeps_caption_and_its_original_camera_without_missing_insert
+* test_real_scene_completion_keeps_patient_lying_before_control_returns
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_mbanda_contact.gd
+[0m* test_two_palms_reach_actual_forearm_skin_and_release_before_standing
+* test_cloth_is_reached_before_ownership_changes_and_has_one_instance
+* test_burn_patch_follows_light_and_detailed_skin_instead_of_floating
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0mGraphismes : niveau haut (Mac15,3)
+* test_an_arrival_from_the_opposite_side_does_not_cross_the_patient
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_performance_visualized.gd
+[0m* test_natural_take_goes_to_choice_and_keeps_history
+* test_manual_skip_keeps_the_unseen_description
+* test_reduced_motion_keeps_description_and_choice
+* test_2d_keeps_description_without_performance
+* test_missing_take_does_not_consume_description
+* test_real_choice_uses_the_cache_camera_without_a_stale_spoken_line
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_performance_consecutive.gd
+[0m* test_a_hero_only_take_can_handoff_while_its_finish_signal_is_emitting
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               7
+Tests                42
+Passing Tests        42
+Asserts             474
+Time              55.478s
+
+
+[32m---- All tests passed! ----
+[0m
