@@ -52,6 +52,7 @@ CROWD = {
     # L'intendant garde en récit le corps qu'il a au combat du Colosse (`combattants.json`).
     "bile": ("bile", "garde_essomba", [-2.6, 28.6], 10, "ch7.etape=descente"),
     "apprenti": ("apprenti", "mineur", [-4.6, 27.6], 60, "ch7.etape=descente"),
+    "apprenti_soir": ("apprenti", "mineur", [14.0, 10.0], -100, "ch7.etape=soir"),
     "garde_bile": ("garde_lance", "lancier_casque", [-0.2, 27.4], -10, "ch7.etape=descente"),
     "doyen_place": ("tchakounte", "tchakounte", [4.4, 27.0], -40, "ch7.etape=descente"),
     "doyen_nuit": ("tchakounte", "tchakounte", [-4.4, -9.8], 0, "ch7.etape=nuit"),
@@ -116,7 +117,7 @@ if __name__ == "__main__":
         "_doc": "Le chapitre 7 dans la région ([RegionStory]), écrit par tools/region/recit_collines.py ; mêmes champs que savanes_recit.json. La foudre captive (turquoise) dort tant que le gibet est debout ; les forges, elles, ne s'éteignent jamais. eau.cede : le gibet tombe. Valeurs [D].",
         "region": collines.PLACE, "drapeau": "region.collines", "chapitre_max": 7,
         "arrivees": {"piste_scories": [[[0, 31], [0, 141]], [[0, -28.5], [0, 48]]],
-                     "sombe": [[[6, 4.6], [10, 9]], [[0, -6], [0, -6], True], [[2.5, 4], [3, 10]], [[0, 17], [0, 36]], [[-17, -3], [-32, 2]], [[17, -3], [32, 2]], [[0, -17], [0, -25]]],
+                     "sombe": [[[6, 4.6], [12, 10]], [[0, -6], [0, -6], True], [[2.5, 4], [3, 10]], [[0, 17], [0, 36]], [[-17, -3], [-32, 2]], [[17, -3], [32, 2]], [[0, -17], [0, -25]]],
                      "mines_pente": [[[0, -29.5], [59, 3]], [[0, 29.5], [CX, CZ - 3]]],
                      "crete_paratonnerres": [[[29.5, 0], [-38, 3]]],
                      "grand_fourneau": [[[0, 13.5], [0, -73]], [[-8.6, -9], [-9.6, -97]], [[0, -9.6], [0, -98]]]},

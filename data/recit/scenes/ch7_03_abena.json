@@ -8,7 +8,13 @@
     },
     {
       "dit": "abena",
-      "texte": "Mon père a appris la forge à un petit prince, autrefois. Seydou. Il disait que ce garçon tenait le marteau comme une main qu'on serre. Le jour où Modou est venu commander des lames, mon père lui a demandé où était son frère."
+      "texte": "Mon père a appris la forge à un petit prince, autrefois. Seydou. Il disait que ce garçon tenait le marteau comme une main qu'on serre. Le jour où Modou est venu commander des lames, mon père lui a demandé où était son frère.",
+      "plans_lieux": {
+        "collines_region": {
+          "plan": "rapproche",
+          "interlocuteur": "kame"
+        }
+      }
     },
     {
       "dit": "kame",
@@ -56,7 +62,13 @@
     },
     {
       "dit": "apprenti",
-      "texte": "(Il cache sa main sous sa chemise.) Bilé me l'a tenue sur l'enclume. Ça ne se referme pas."
+      "texte": "(Il cache sa main sous sa chemise.) Bilé me l'a tenue sur l'enclume. Ça ne se referme pas.",
+      "plans_lieux": {
+        "collines_region": {
+          "plan": "rapproche",
+          "interlocuteur": "kame"
+        }
+      }
     },
     {
       "dit": "abena",

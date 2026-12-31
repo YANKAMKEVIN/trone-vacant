@@ -8,7 +8,13 @@
     },
     {
       "dit": "kalla",
-      "texte": "Le puits du nord s'est effondré ce matin. Six hommes dessous. L'air ne tiendra pas jusqu'au soir."
+      "texte": "Le puits du nord s'est effondré ce matin. Six hommes dessous. L'air ne tiendra pas jusqu'au soir.",
+      "plans_lieux": {
+        "collines_region": {
+          "plan": "rapproche",
+          "interlocuteur": "kame"
+        }
+      }
     },
     {
       "dit": "kalla",

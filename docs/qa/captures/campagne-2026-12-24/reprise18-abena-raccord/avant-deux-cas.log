@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_64562] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_abena_first_meeting.gd
+[0m* test_evening_arrival_is_outside_the_actual_hearth_and_building_colliders
+[31m    [Failed]:  [0marrivée hors de foyer
+      at line 37
+* test_first_abena_line_and_injured_apprentice_frame_their_actual_speakers
+[31m    [Failed]:  [0m["large"] expected to equal ["rapproche"]:  la rencontre ne débute pas sur une vue du foyer
+      at line 45
+[31m    [Failed]:  [0mle locuteur blessé existe réellement dans la scène du soir
+      at line 47
+[31m    [Failed]:  [0m["abena"] expected to equal ["apprenti"]:  sa réplique ne filme plus Kamé
+      at line 55
+[1m0/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_abena_first_meeting.gd
+[0m- test_evening_arrival_is_outside_the_actual_hearth_and_building_colliders
+[31m    [Failed]:  [0marrivée hors de foyer
+          at line 37
+- test_first_abena_line_and_injured_apprentice_frame_their_actual_speakers
+[31m    [Failed]:  [0m["large"] expected to equal ["rapproche"]:  la rencontre ne débute pas sur une vue du foyer
+          at line 45
+[31m    [Failed]:  [0mle locuteur blessé existe réellement dans la scène du soir
+          at line 47
+[31m    [Failed]:  [0m["abena"] expected to equal ["apprenti"]:  sa réplique ne filme plus Kamé
+          at line 55
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests      none
+Failing Tests         2
+Asserts           188/192
+Time              3.482s
+
+
+[31m---- 2 failing tests ----
+[0m
