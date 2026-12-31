@@ -2,11 +2,15 @@ extends GutTest
 const Fixture=preload("res://tests/helpers/mbanda_fixture.gd")
 const SurfaceProbe=preload("res://tests/helpers/skin_contact_probe.gd")
 const Closest=preload("res://tests/helpers/triangle_nearest.gd")
+var tier:String
+var overrides:Dictionary
 var flags:Dictionary
 var reduced:bool
 func before_each():
+ tier=Graphics.tier;overrides=Graphics.overrides.duplicate(true)
  flags=HeroNames.flags;reduced=Settings.values.switch("mouvements_reduits");Settings.values.set_switch("mouvements_reduits",false)
 func after_each():
+ Graphics.tier=tier;Graphics.overrides=overrides
  HeroNames.flags=flags;Settings.values.set_switch("mouvements_reduits",reduced)
 func test_two_palms_reach_actual_forearm_skin_and_release_before_standing():
  var d:StoryDirector=await Fixture.create(self);d.play(Fixture.SCENE)
@@ -45,7 +49,10 @@ func test_cloth_is_reached_before_ownership_changes_and_has_one_instance():
   if node is ScenePerformance and node.objects.has("linge_mbanda"):count+=1
  assert_eq(count,1,"un seul vrai linge")
  take.settle();d._end(false)
-func test_burn_patch_follows_actual_skinned_surface_instead_of_floating():
+func test_burn_patch_follows_light_and_detailed_skin_instead_of_floating():
+ for graphics:String in ["moyen","haut"]:await _burn_patch_case(graphics)
+func _burn_patch_case(graphics:String):
+ Graphics.setup(graphics)
  var d:StoryDirector=await Fixture.create(self);d.play(Fixture.SCENE)
  var take:ScenePerformance=Fixture.find(d,Fixture.CARE);take.set_process(false);take._apply(0.)
  var probe=SurfaceProbe.new();probe.model=take.actors.patient_mbanda.model;probe.region="LeftForeArm";probe.triangle_region="LeftForeArm";probe.model.skeleton.add_child(probe)

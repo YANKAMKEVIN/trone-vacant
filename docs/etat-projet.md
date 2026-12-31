@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — marque du soin ajustée aux deux corps
+
+La marque suit maintenant les surfaces légères et détaillées du patient, avec origine physique conservée et contrôle signé. **34 tests / 441 assertions** caméra / dialogue / soin passent ; l’avertissement d’insert absent est intentionnel dans son test. Les accessoires sont régénérés à empreinte constante. [Contrat](tech/soin-mbanda.md). Revue native finale et raccord au combat à confirmer, aucun 18/20 automatique.
+
 ### 31 décembre — relais dialogue / combat corrigé
 
 Le continu C6 a exposé un retour tardif de dialogue qui réactivait la caméra d’exploration en plein combat. L’entrée en combat suspend maintenant ce retour. **2 tests / 9 assertions**, comparaison avant/après propre ; [preuve et limites](qa/captures/campagne-2026-12-24/reprise18-relais-camera/REVUE.md). La marque du soin doit encore être ajustée au modèle détaillé ; validation native finale en cours. Aucun 18/20 déclaré.

@@ -74121,10 +74121,12 @@
             "type": "accessoire",
             "modele": "res://assets/decor/recit/brulure_mbanda.tscn",
             "point": [
-              10.9650001525879,
-              0.214823007583618,
-              9.6917896270752
-            ]
+              11.5,
+              0,
+              9.3
+            ],
+            "detail_graphique": true,
+            "conserver_origine": true
           }
         ]
       },
@@ -74590,10 +74592,12 @@
             "type": "accessoire",
             "modele": "res://assets/decor/recit/brulure_mbanda.tscn",
             "point": [
-              10.9650001525879,
-              0.214823007583618,
-              9.6917896270752
-            ]
+              11.5,
+              0,
+              9.3
+            ],
+            "detail_graphique": true,
+            "conserver_origine": true
           }
         ],
         "linge_mbanda": [
@@ -75651,10 +75655,12 @@
             "type": "accessoire",
             "modele": "res://assets/decor/recit/brulure_mbanda.tscn",
             "point": [
-              10.9650001525879,
-              0.214823007583618,
-              9.6917896270752
-            ]
+              11.5,
+              0,
+              9.3
+            ],
+            "detail_graphique": true,
+            "conserver_origine": true
           }
         ]
       },

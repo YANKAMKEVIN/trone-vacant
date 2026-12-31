@@ -128,11 +128,13 @@ static func _build(spec: Dictionary) -> Node3D:
 		held.set_meta("echelle", float(spec.get("echelle", 1.0)))
 		return held
 	var path := str(spec.get("modele", ""))
+	if bool(spec.get("detail_graphique", false)): path = CharacterModel.resolve(path)
 	if not ResourceLoader.exists(path): return null
 	var model := (load(path) as PackedScene).instantiate() as Node3D
 	var box := PropPlacer.bounds(model)
 	var factor := float(spec.get("hauteur", box.size.y)) / maxf(box.size.y, .001)
-	model.position = -Vector3(box.get_center().x, box.position.y, box.get_center().z)
+	if not bool(spec.get("conserver_origine", false)):
+		model.position = -Vector3(box.get_center().x, box.position.y, box.get_center().z)
 	var root := Node3D.new()
 	root.name = "Accessoire"
 	root.add_child(model)
