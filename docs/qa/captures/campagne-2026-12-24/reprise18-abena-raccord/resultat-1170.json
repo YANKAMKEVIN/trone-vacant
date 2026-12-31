@@ -1,0 +1,157 @@
+{
+  "abena_terminee": true,
+  "audio": false,
+  "controle_rendu": true,
+  "demandes_voyage": [
+    {
+      "eclairage": "",
+      "lieu": "mines_pente",
+      "moment": "jour",
+      "orientation": 3.14,
+      "position": [
+        0.0,
+        -29.5
+      ]
+    },
+    {}
+  ],
+  "depart_construit": true,
+  "dialogues": [
+    {
+      "dit": "abena",
+      "frame": 0,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "Mon père a appris la forge à un petit prince, autrefois. Seydou. Il disait que ce garçon tenait le marteau comme une main qu'on serre. Le jour où Modou est venu commander des lames, mon père lui a demandé où était son frère."
+    },
+    {
+      "dit": "kame",
+      "frame": 128,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "Et Modou a répondu ?"
+    },
+    {
+      "dit": "abena",
+      "frame": 256,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "Il a fait dresser ce gibet. Le lendemain, mon père était dessus."
+    },
+    {
+      "dit": "kame",
+      "frame": 384,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "Seydou était mon frère, lui aussi. Modou paiera pour les deux."
+    },
+    {
+      "dit": "abena",
+      "frame": 512,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "Tout le monde dit ça, ici. Personne ne rallume la forge de mon père."
+    },
+    {
+      "dit": "abena",
+      "frame": 640,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "(Elle déroule un chiffon : une lame courte, inachevée.) La lame de Seydou. Il la forgeait ici, enfant. Pour la finir, il faut du minerai des crêtes, celui que la foudre a cuit."
+    },
+    {
+      "dit": "apprenti",
+      "frame": 768,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "(Il cache sa main sous sa chemise.) Bilé me l'a tenue sur l'enclume. Ça ne se referme pas."
+    },
+    {
+      "dit": "abena",
+      "frame": 896,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "L'herbe de cendre, sur la crête, après l'orage. Il n'y a qu'elle pour refermer ça."
+    },
+    {
+      "dit": "abena",
+      "frame": 1024,
+      "heros_position": [
+        12.0,
+        6.00031232833862,
+        10.0
+      ],
+      "scene": "ch7_03_abena",
+      "texte": "Et si tu descends dans la mine profonde : le soufflet gravé de la forge commune y est resté quand la Lance a muré les galeries. Sans lui, plus de grand feu."
+    },
+    {
+      "dit": "kalla",
+      "frame": 1282,
+      "heros_position": [
+        59.0,
+        5.60031223297119,
+        3.0
+      ],
+      "scene": "ch7_04_mines",
+      "texte": "Le puits du nord s'est effondré ce matin. Six hommes dessous. L'air ne tiendra pas jusqu'au soir."
+    },
+    {
+      "dit": "kalla",
+      "frame": 1410,
+      "heros_position": [
+        59.0,
+        5.60031223297119,
+        3.0
+      ],
+      "scene": "ch7_04_mines",
+      "texte": "Bilé dit que le quota passe avant. Moi, je dis que je casse tout s'ils meurent."
+    },
+    {
+      "dit": "kame",
+      "frame": 1538,
+      "heros_position": [
+        59.0,
+        5.60031223297119,
+        3.0
+      ],
+      "scene": "ch7_04_mines",
+      "texte": "Montre-moi le chemin. On les sort."
+    }
+  ],
+  "images": 1690,
+  "kalla_terminee": true,
+  "scenes_canoniques_achevees": true,
+  "voyage_boot_non_joue": true
+}

@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — C7 relu, premiers raccords corrigés
+
+Mbanda est livré ; Owona garde maintenant son corps et sa peinture pendant ses trois combats (**6 tests / 35 assertions**, deux natifs construits propres). Le [C6→C7 sans réinitialisation](qa/captures/campagne-2026-12-24/reprise18-continuite-e0e-c6-c7/REVUE.md) réussit, puis le [C7 natif e0e](qa/captures/campagne-2026-12-24/reprise18-continuite-e0e-ch7/REVUE.md) termine : 488,136 s réelles, 81 repères / 35 976 images, journal propre. Revue partielle révèle foyer / apprenti absent / Kalla masqué. `2342311f` les corrige : **17 tests / 253 assertions**, deux natifs construits complets 1170/960 de 1 690 images, vraie physique, contrôle rendu, sources sans dérive. [Film et limites](qa/captures/campagne-2026-12-24/reprise18-abena-raccord/REVUE.md). Visage blessé trop souriant, gestes de lame et de main, forge / registre / serment restent ouverts ; aucun 18/20. Nouveau contrôle et continu sur 234 en cours.
+
 ### 31 décembre — soin de Mbanda livré et raccord caméra vérifié
 
 Le dialogue complet et la remise du linge s’achèvent naturellement ; patient couché, contrôle rendu et caméra du combat suivant conservée, dans les deux formats 1170/960. Source `e0e0df08`, 2 259 images par capture, journaux propres et 12 348 sources non documentaires sans dérive. **42 tests / 474 assertions**, 7 scripts, 55,478 s. [Film, critique et limites](qa/captures/campagne-2026-12-24/reprise18-mbanda/REVUE.md). Le témoin continu 60c préserve toutes les conséquences hors temps +11,461667 s, mais révèle les défauts de regard et de caméra corrigés ensuite ; il reste refusé artistiquement. Le nouveau parcours C6→C7 est en cours, sans fenêtre ni son ; aucune note 18 revendiquée.
