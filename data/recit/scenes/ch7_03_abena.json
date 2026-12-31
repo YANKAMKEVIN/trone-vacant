@@ -66,7 +66,9 @@
       "plans_lieux": {
         "collines_region": {
           "plan": "rapproche",
-          "interlocuteur": "kame"
+          "interlocuteur": "kame",
+          "humeur": "tristesse",
+          "geste": ""
         }
       }
     },

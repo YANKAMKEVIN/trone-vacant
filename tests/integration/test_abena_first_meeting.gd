@@ -55,6 +55,7 @@ func test_first_abena_line_and_injured_apprentice_frame_their_actual_speakers() 
 	assert_not_null(d.runner, "le banc s’arrête sur la réplique réelle de l’apprenti")
 	if d.runner != null: assert_eq(str(d.runner.current().get("dit", "")), "apprenti")
 	assert_eq(str(d.staging.shot.get("qui", "")), "apprenti", "sa réplique ne filme plus Kamé")
+	assert_eq(str(d.staging._moods.get("apprenti", "")), "tristesse", "la blessure ne se raconte pas avec une humeur joyeuse")
 	d._end(false) # banc de cadrage partiel, pas une fin de chapitre revendiquée
 	d.place.queue_free()
 	await wait_physics_frames(4)
@@ -68,6 +69,19 @@ func test_kallas_request_starts_on_his_face_instead_of_the_foreground_wagon() ->
 	assert_eq(str(d.staging.shot.get("plan", "")), "rapproche")
 	var speaker := StagingCast.find(d.place, d.cast, "kalla")
 	assert_false(speaker.is_empty())
+	d._end(false)
+	d.place.queue_free()
+	await wait_physics_frames(4)
+
+
+func test_the_same_apprentice_is_present_and_framed_when_the_herb_is_returned() -> void:
+	var d := await _director(Vector2(0, -6), "forge")
+	d.host.state.flags["objet.herbe_cendre"] = true
+	d.play("ch7_07_forge")
+	await wait_process_frames(3)
+	assert_false(StagingCast.find(d.place, d.cast, "apprenti").is_empty())
+	assert_eq(str(d.staging.shot.get("qui", "")), "apprenti", "la main soulagée n'est pas racontée sur Kamé")
+	assert_eq(str(d.staging._moods.get("apprenti", "")), "tendresse")
 	d._end(false)
 	d.place.queue_free()
 	await wait_physics_frames(4)

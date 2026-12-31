@@ -12,7 +12,15 @@
     },
     {
       "dit": "apprenti",
-      "texte": "(Abena presse l'herbe sur sa main.) Ça… ça ne brûle plus."
+      "texte": "(Abena presse l'herbe sur sa main.) Ça… ça ne brûle plus.",
+      "plans_lieux": {
+        "collines_region": {
+          "plan": "rapproche",
+          "interlocuteur": "abena",
+          "humeur": "tendresse",
+          "geste": ""
+        }
+      }
     },
     {
       "evenement": "acte",

@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_65454] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_abena_first_meeting.gd
+[0m* test_evening_arrival_is_outside_the_actual_hearth_and_building_colliders
+* test_first_abena_line_and_injured_apprentice_frame_their_actual_speakers
+* test_kallas_request_starts_on_his_face_instead_of_the_foreground_wagon
+* test_the_same_apprentice_is_present_and_framed_when_the_herb_is_returned
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_region_story.gd
+[0m* test_a_game_begun_before_keeps_its_places
+* test_travels_lead_to_the_matching_spot
+* test_other_places_are_untouched
+* test_same_hour_in_the_region_is_walked
+* test_the_oath_is_sworn_by_night
+* test_an_interrupted_scene_resumes_in_the_region
+* test_machines_die_with_the_tribute_and_wake_after_the_tower
+* test_a_new_chapter_five_enters_the_region_but_an_old_save_is_not_migrated
+* test_the_forest_oath_follows_the_burnt_edge_at_once
+* test_the_sap_fades_until_the_spring_is_freed
+* test_the_prologue_enters_the_new_monts_without_migrating_older_saves
+* test_seven_years_force_a_fade_even_when_the_morning_is_unchanged
+[1m12/12 passed.
+[0m[4m
+
+res://tests/unit/test_collines_memory_continuity.gd
+[0m* test_second_chance_remembers_the_new_oath_without_repeating_the_gallows_action
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_collines_quest_approaches.gd
+[0m* test_crest_stops_offer_the_actual_quest_buttons_in_order
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               4
+Tests                18
+Passing Tests        18
+Asserts             258
+Time              3.924s
+
+
+[32m---- All tests passed! ----
+[0m

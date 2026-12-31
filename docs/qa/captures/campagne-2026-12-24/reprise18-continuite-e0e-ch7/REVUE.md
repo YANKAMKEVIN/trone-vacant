@@ -17,3 +17,7 @@ Trois défauts visibles refusés :
 L'éclairage chaud et la silhouette industrielle caractérisent mieux cette province que Mbanda. En revanche, la lame / le chiffon d'Abena sont encore décrits sans geste visible ; l'apprenti ne cache pas sa main, la première ouverture est trop distante et les figurants peuvent distraire. Ne pas transformer la réussite du parcours en note artistique.
 
 Première correction en cours : arrivée hors du foyer, apprenti présent le soir et cadrage des vrais interlocuteurs. Le reste du film attend une revue plus dense, notamment coup de Bilé, main soignée, forge, registre et serment. Aucun 18/20.
+
+## Deuxième fenêtre revue — retour à la forge
+
+Extrait absolu 2 545–2 645 s, revu à 0 / 10 / 20 / 30 / 40 / 50 s pour l'instant : fin du combat de crête, main soulagée, soufflet, lame finie et débat du quota. Le premier plan de soin filme encore Kamé : le même défaut d'acteur absent existe aussi pendant `ch7.etape=forge`. Soufflet et lame sont décrits sans objet manipulé, le quota reste un échange statique. Correction du corps de l'apprenti au retour et de son humeur blessée préparée séparément ; les contacts du soin et de la forge restent à réaliser. Cette fenêtre n'est pas entièrement relue et ne valide pas ses gestes.

@@ -53,6 +53,7 @@ CROWD = {
     "bile": ("bile", "garde_essomba", [-2.6, 28.6], 10, "ch7.etape=descente"),
     "apprenti": ("apprenti", "mineur", [-4.6, 27.6], 60, "ch7.etape=descente"),
     "apprenti_soir": ("apprenti", "mineur", [14.0, 10.0], -100, "ch7.etape=soir"),
+    "apprenti_forge": ("apprenti", "mineur", [1.4, -9.6], 160, "ch7.etape=forge"),
     "garde_bile": ("garde_lance", "lancier_casque", [-0.2, 27.4], -10, "ch7.etape=descente"),
     "doyen_place": ("tchakounte", "tchakounte", [4.4, 27.0], -40, "ch7.etape=descente"),
     "doyen_nuit": ("tchakounte", "tchakounte", [-4.4, -9.8], 0, "ch7.etape=nuit"),

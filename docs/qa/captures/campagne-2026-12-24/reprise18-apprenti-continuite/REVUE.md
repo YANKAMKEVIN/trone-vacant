@@ -1,0 +1,5 @@
+# Apprenti — continuité soir / retour à la forge
+
+Le lot précédent rétablissait le corps au soir ; la revue du vrai C7 montre le même manque lors de `ch7_07_forge`. Un acteur `apprenti_forge`, même rôle / même corps `mineur`, est placé près de la forge commune pendant la phase correspondante. Le générateur régional garde cette distribution. Sa réplique de soulagement est cadrée sur lui avec Abena comme partenaire. Le soir, la réplique de blessure prend une humeur de tristesse retenue et supprime le geste de conversation générique ; le soulagement utilise la tendresse. Tout reste local à la 3D régionale.
+
+**18 tests / 258 assertions**, quatre scripts, 3,924 s, journal propre : [tests](tests-18.log). Les deux moments retrouvent le vrai locuteur et son humeur, anciennes régions / mémoire narrative / quêtes restent couverts. Capture native à faire avant d'affirmer que l'expression est convaincante. Le simple cadrage ne joue pas encore la pression de l'herbe sur la main : la didascalie reste conservée, aucun geste marqué comme vu et aucun effet narratif changé. Aucun 18/20.
