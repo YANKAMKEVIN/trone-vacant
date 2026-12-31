@@ -1,0 +1,14 @@
+from pathlib import Path
+import subprocess,sys
+r=Path.cwd();sys.path.insert(0,str(r/'tools/qa'))
+from campaign_audit import isolated_profile
+copy=Path('/private/tmp/codex-adjo-prototype-play')
+from compile_probe import compile_probe
+print(compile_probe(copy,'res://build/apprenti_contact/native.gd')['ok'],flush=True)
+with isolated_profile(copy):
+ cfg=copy/"override.cfg";original=cfg.read_text();cfg.write_text(original+"\n[display]\nwindow/size/mode=1\n")
+ with Path('/private/tmp/apprenti-contact-v5-native.log').open('w') as stream:
+  p=subprocess.run(['/opt/homebrew/bin/godot','--path',str(copy),'--audio-driver','Dummy','--resolution','1170x540','--fixed-fps','24','-s','res://build/apprenti_contact/native_run.gd'],stdout=stream,stderr=subprocess.STDOUT,timeout=100)
+ cfg.write_text(original)
+ log=Path('/private/tmp/apprenti-contact-v5-native.log').read_text();print(log)
+ assert p.returncode==0 and 'SCRIPT ERROR' not in log and 'ERROR:' not in log

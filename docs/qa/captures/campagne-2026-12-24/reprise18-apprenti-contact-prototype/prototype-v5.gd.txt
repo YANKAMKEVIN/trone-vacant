@@ -1,0 +1,54 @@
+extends RefCounted
+const SurfaceProbe=preload("res://tests/helpers/skin_contact_probe.gd")
+const Closest=preload("res://tests/helpers/triangle_nearest.gd")
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var path:="/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reprise18/controle-28ab-v2-ch7/forge-entree-save.json"
+ var saved:=SaveEnvelope.unwrap(FileAccess.get_file_as_string(path))
+ if not saved.ok:push_error("QA_INVALID_SNAPSHOT");tree.quit(1);return
+ var state:=GameState.from_dict(saved.payload);state.flags.erase(StoryRunner.RESUME_FLAG);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=false;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false)
+ for i in 240:await tree.physics_frame
+ if place.story.runner!=null:place.story._end(false)
+ for i in 4:await tree.physics_frame
+ var take:=ScenePerformance.new();take.place=place;take.id="prototype_main_apprenti";take.instant=true
+ take.spec={"duree":4.,"acteurs":{
+ "apprenti":[{"temps":0,"position":[1.4,-9.6],"yaw":90,"pose":"presente","contact":1}],
+ "abena":[{"temps":0,"position":[.7,-9.6],"yaw":-90,"pose":"penche","contact":1}]},
+ "poses":{"presente":{"Spine":[4,0,0]},"penche":{"Spine":[8,0,0]}},
+ "pieds_au_sol":{"apprenti":true,"abena":true},
+ "contacts":{"apprenti":{"Left":{"point":[1.15,1.1,-9.6],"paume_surface":true,"normale":[0,1,0],"doigts_etendus":true,"direction_doigts":[-1,0,0]}},
+ "abena":{"Right":{"point":[1.15,1.165,-9.6],"paume_surface":true,"normale":[0,-1,0],"doigts_etendus":true,"direction_doigts":[1,0,0]}}}}
+ place.add_child(take);await take.run()
+ for i in 12:await tree.process_frame
+ var probes:={}
+ for who:String in ["apprenti","abena"]:
+  if not take.actors.has(who):push_error("QA_ACTOR_MISSING "+who);tree.quit(1);return
+  var probe=SurfaceProbe.new();probe.model=take.actors[who].model;probe.region="LeftHand" if who=="apprenti" else "RightHand";probe.triangle_region=probe.region
+  probe.model.skeleton.add_child(probe);probes[who]=probe;probe.requested=true
+ for i in 4:await tree.process_frame
+ var result:={"prototype_hors_runtime":true,"depart":"vraie reprise de forge 28ab","objets_absents":["herbe"],"approche_non_jouee":true,"mesures":{}}
+ for who:String in ["apprenti","abena"]:
+  var actor:Dictionary=take.actors[who];var pose:PerformancePose=actor.pose
+  var palm:=PerformanceReach.palm(actor.model.skeleton,"LeftHand" if who=="apprenti" else "RightHand")
+  var points:Dictionary={}
+  for key:String in pose.last_points:
+   var p:Vector3=pose.last_points[key];points[key]=[p.x,p.y,p.z]
+  result.mesures[who]={"triangles":probes[who].triangles.size(),"ecart_ik":pose.last_contact_error,"ecart_pieds":pose.last_foot_error,"paume":[palm.center.x,palm.center.y,palm.center.z],"os":points}
+ var doctor:=PerformanceReach.palm(take.actors.abena.model.skeleton,"RightHand")
+ var triangles:Array=probes.apprenti.triangles
+ result.distance_centre_paume_peau=sqrt(float(Closest.nearest(doctor.center,Closest.build(triangles),triangles).distance))
+ FileAccess.open("/private/tmp/apprenti-contact-v5-mesures.json",FileAccess.WRITE).store_string(JSON.stringify(result,"  "));print("QA_PROTO ",JSON.stringify(result.mesures))
+ var camera:=Camera3D.new();place.add_child(camera);camera.fov=30.;camera.current=true
+ for i in 3:
+  camera.global_position=[Vector3(2.4,7.8,-7.4),Vector3(1.05,8.0,-9.1),Vector3(-.2,7.5,-8.7)][i]
+  camera.look_at(Vector3(1.1,7.08,-9.6))
+  for j in 6:await tree.process_frame
+  await RenderingServer.frame_post_draw
+  tree.root.get_texture().get_image().save_png("/private/tmp/apprenti-contact-v5-%d.png"%i)
+ camera.current=false
+ probes.clear();take=null;camera=null
+ place.queue_free()
+ for i in 60:await tree.physics_frame
+ tree.quit()

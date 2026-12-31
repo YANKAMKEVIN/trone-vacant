@@ -204,3 +204,7 @@ C7 — [continu 234](../qa/captures/campagne-2026-12-24/reprise18-continuite-234
 ### 31 décembre — fermeture du contrôle continu Mbanda
 
 [C6 final](../qa/captures/campagne-2026-12-24/reprise18-continuite-3bce-c6/REVUE.md) : 427,265 s, 108 repères / 27 845 images, reprise C5 réelle, source 3bce sans dérive, sauvegarde strictement identique à 60c et reconstruite. Soin / linge / regards / relais combat / Owona relus dans le parcours. C6 complet 2D sur runtime identique 28ab : 35,588 s, bot réussi, journal propre. Les limites de doigts, visages, éclairage, passants et poteau restent consignées. Le prochain lot C7 travaille le soin de la main : première mesure de prototype refusée malgré une IK correcte, car le centre de paume ne prouve pas le contact de peau. Aucun prototype intégré sans revue native.
+
+### C7 — contact de soin : diagnostic visuel conservé
+
+[Prototype hors jeu refusé](../qa/captures/campagne-2026-12-24/reprise18-apprenti-contact-prototype/REVUE.md) : les centres osseux convergent mais la peau se traverse ; la variante doigts étendus produit une main trop verticale. Aucun geste ajouté au jeu. Les captures, mesures et prochaine procédure de calibration sont conservées pour reprendre sans confondre convergence numérique et contact crédible. La reprise réelle de forge, les conséquences et les corrections d’identité / humeur déjà livrées restent intactes.
