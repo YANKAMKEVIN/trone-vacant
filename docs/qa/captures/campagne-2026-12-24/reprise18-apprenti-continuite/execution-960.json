@@ -1,0 +1,15 @@
+{
+  "source": "3bce94b55aeac4fe92d4d9d62914966f63d85a3e",
+  "files": 12349,
+  "derive_avant": [],
+  "derive_apres": [],
+  "code": 0,
+  "secondes_reelles": 37.82278729183599,
+  "audio": "Dummy",
+  "profil_isole": true,
+  "fenetre_minimisee_des_creation": true,
+  "resolution": [
+    960,
+    540
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 483.2046512500383,
+  "source": "2342311f9122af3b2b6897886934d90b0f74d5d8",
+  "fichiers_figes": 12349,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C6 sur e0e0df08, issue de la cha\u00eene C5-C6-C7 headless",
+  "sauvegarde_sha256": "62f39c232db8b3c66139671002307038452f85564b0bb63e3a7eb92d37c648fb",
+  "audio": "Dummy",
+  "controle_natif_minimise": true
+}

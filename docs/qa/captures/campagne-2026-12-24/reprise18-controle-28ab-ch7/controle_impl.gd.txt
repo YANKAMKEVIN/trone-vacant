@@ -1,0 +1,8 @@
+extends "res://build/session_clean.gd"
+var sink:Node
+func run(target:SceneTree)->void:
+ sink=load("res://build/c7_checkpoint/sink.gd").new();target.root.add_child(sink)
+ await super.run(target)
+func _added(node:Node)->void:
+ super._added(node)
+ if node is StoryDirector:sink.watch(node,folder)

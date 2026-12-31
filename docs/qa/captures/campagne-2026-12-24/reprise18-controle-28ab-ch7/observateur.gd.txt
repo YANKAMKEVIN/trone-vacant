@@ -1,0 +1,15 @@
+extends Node
+var folder:String
+var captured:=false
+func watch(d:StoryDirector,out:String)->void:
+ folder=out
+ d.ready.connect(_wire.bind(weakref(d)),CONNECT_ONE_SHOT)
+func _wire(holder:WeakRef)->void:
+ var d:=holder.get_ref() as StoryDirector
+ if d!=null:d.line_presented.connect(_line.bind(holder))
+func _line(_step:Dictionary,holder:WeakRef)->void:
+ var d:=holder.get_ref() as StoryDirector
+ if captured or d==null or d.runner==null or d.runner.scene.id!="ch7_07_forge":return
+ captured=true;d.place.capture(d.host.state)
+ DirAccess.make_dir_recursive_absolute(folder)
+ FileAccess.open(folder.path_join("forge-entree-save.json"),FileAccess.WRITE).store_string(SaveEnvelope.wrap(d.host.state.to_dict(),SaveMigrations.CURRENT))

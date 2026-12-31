@@ -1,0 +1,19 @@
+{
+  "audio": "Dummy",
+  "chapitre7_fini": true,
+  "choix": "lame_felee",
+  "enveloppe_valide": true,
+  "equipes": [
+    "sika"
+  ],
+  "gibet": "decroche",
+  "lame": true,
+  "main": "finie",
+  "place": "collines_region",
+  "profil_isole": true,
+  "reconstruction_Godot": true,
+  "serment": "jure",
+  "soufflet": "rendu",
+  "source": "2342311f",
+  "version": 8
+}
