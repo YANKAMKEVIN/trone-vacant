@@ -206,6 +206,8 @@ func _physics_process(delta: float) -> void:
 
 ## Lance le combat du groupe [param g] avec [param opening] (avantage, normal, embuscade).
 func engage(g: Dictionary, opening: String) -> void:
+	# Un retour de dialogue ne doit pas rendre l’exploration après l’entrée en combat.
+	if place.story != null and place.story.staging != null: place.story.staging.suspend_camera()
 	busy = true
 	_set_exploring(false)
 	for figure: Node3D in g["figures"]:

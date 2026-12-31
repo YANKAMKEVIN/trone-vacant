@@ -1,5 +1,9 @@
 # État du projet
 
+### 31 décembre — relais dialogue / combat corrigé
+
+Le continu C6 a exposé un retour tardif de dialogue qui réactivait la caméra d’exploration en plein combat. L’entrée en combat suspend maintenant ce retour. **2 tests / 9 assertions**, comparaison avant/après propre ; [preuve et limites](qa/captures/campagne-2026-12-24/reprise18-relais-camera/REVUE.md). La marque du soin doit encore être ajustée au modèle détaillé ; validation native finale en cours. Aucun 18/20 déclaré.
+
 ### 31 décembre — regards de Mbanda rendus au dialogue
 
 Le continu `60c24efe` montre Ndèye encore tournée vers le malade pendant l’alerte sur Sadio. La remise du linge libère désormais les deux témoins pour leurs répliques ; le patient reste couché. **12 tests / 252 assertions** ciblés, journal propre, y compris vrai achèvement et pose publiée sur huit images. Le cadrage du combat suivant présente un défaut de relais, reproduit séparément ; correction en validation. Aucun 18/20 acquis.

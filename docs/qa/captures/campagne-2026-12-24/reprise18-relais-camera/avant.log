@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_62572] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_dialogue_battle_camera_handoff.gd
+[0m* test_a_battle_started_during_dialogue_exit_keeps_its_camera
+[31m    [Failed]:  [0m[Camera:<Camera3D#584316886912>] expected to equal [@Camera3D@496:<Camera3D#681020763108>]:  le retour tardif du dialogue ne vole pas la caméra de combat
+      at line 22
+[31m    [Failed] [0m
+      at line 23
+* test_exploration_camera_returns_after_the_battle
+[1m1/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_dialogue_battle_camera_handoff.gd
+[0m- test_a_battle_started_during_dialogue_exit_keeps_its_camera
+[31m    [Failed]:  [0m[Camera:<Camera3D#584316886912>] expected to equal [@Camera3D@496:<Camera3D#681020763108>]:  le retour tardif du dialogue ne vole pas la caméra de combat
+          at line 22
+[31m    [Failed]:  [0m
+          at line 23
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         1
+Failing Tests         1
+Asserts             7/9
+Time              1.944s
+
+
+[31m---- 1 failing tests ----
+[0m
