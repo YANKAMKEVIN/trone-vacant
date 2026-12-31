@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_64134] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_named_fighter_figures.gd
+[0m* test_ndeye_in_the_twins_duel_uses_her_painted_figure
+* test_named_fighters_with_delivered_models_have_real_3d_bodies
+* test_training_and_scout_aliases_use_the_existing_2d_identity
+* test_scout_alias_uses_yandes_delivered_model_and_keeps_her_painting
+* test_allied_bakary_keeps_bakarys_identity_in_both_dimensions
+* test_owona_keeps_his_story_body_and_painting_in_all_three_fight_profiles
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona : même homme avant / pendant / après le combat
+      at line 81
+[31m    [Failed]:  [0m["res://assets/personnages/capitaine_essomba/capitaine_essomba.glb"] expected to equal ["res://assets/personnages/kouassi/kouassi.glb"]:  
+      at line 82
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona : sa peinture livrée
+      at line 86
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_lacs : même homme avant / pendant / après le combat
+      at line 81
+[31m    [Failed]:  [0m["res://assets/personnages/capitaine_essomba/capitaine_essomba.glb"] expected to equal ["res://assets/personnages/kouassi/kouassi.glb"]:  
+      at line 82
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_lacs : sa peinture livrée
+      at line 86
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_brume : même homme avant / pendant / après le combat
+      at line 81
+[31m    [Failed]:  [0m["res://assets/personnages/capitaine_essomba/capitaine_essomba.glb"] expected to equal ["res://assets/personnages/kouassi/kouassi.glb"]:  
+      at line 82
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_brume : sa peinture livrée
+      at line 86
+[1m5/6 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_named_fighter_figures.gd
+[0m- test_owona_keeps_his_story_body_and_painting_in_all_three_fight_profiles
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona : même homme avant / pendant / après le combat
+          at line 81
+[31m    [Failed]:  [0m["res://assets/personnages/capitaine_essomba/capitaine_essomba.glb"] expected to equal ["res://assets/personnages/kouassi/kouassi.glb"]:  
+          at line 82
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona : sa peinture livrée
+          at line 86
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_lacs : même homme avant / pendant / après le combat
+          at line 81
+[31m    [Failed]:  [0m["res://assets/personnages/capitaine_essomba/capitaine_essomba.glb"] expected to equal ["res://assets/personnages/kouassi/kouassi.glb"]:  
+          at line 82
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_lacs : sa peinture livrée
+          at line 86
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_brume : même homme avant / pendant / après le combat
+          at line 81
+[31m    [Failed]:  [0m["res://assets/personnages/capitaine_essomba/capitaine_essomba.glb"] expected to equal ["res://assets/personnages/kouassi/kouassi.glb"]:  
+          at line 82
+[31m    [Failed]:  [0m["capitaine_essomba"] expected to equal ["owona"]:  owona_brume : sa peinture livrée
+          at line 86
+
+Totals
+------
+Scripts               1
+Tests                 6
+Passing Tests         5
+Failing Tests         1
+Asserts           26/35
+Time              1.016s
+
+
+[31m---- 1 failing tests ----
+[0m

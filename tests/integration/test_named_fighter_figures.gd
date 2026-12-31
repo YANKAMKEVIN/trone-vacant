@@ -65,3 +65,22 @@ func test_allied_bakary_keeps_bakarys_identity_in_both_dimensions() -> void:
 	autofree(painted)
 	var sprite := painted.find_child("Peint", true, false) as Sprite3D
 	assert_eq(str(sprite.get_meta("figure", "")), "bakary", "même identité qu'en adversaire")
+
+
+func test_owona_keeps_his_story_body_and_painting_in_all_three_fight_profiles() -> void:
+	var stage := BattleStage2D.new()
+	autofree(stage)
+	for id: String in ["owona", "owona_lacs", "owona_brume"]:
+		var profile: Dictionary = BattleCatalog.shared().fighters[id]
+		var actor := Combatant.from_profile(id, profile, Combatant.ENEMY, 0)
+		var body := BattleFigure.make(actor, profile)
+		add_child_autofree(body)
+		var model := body.get_child(0) as CharacterModel
+		assert_not_null(model, id + " : corps du Traqueur, pas une capsule")
+		if model != null:
+			assert_eq(model.id, "owona", id + " : même homme avant / pendant / après le combat")
+			assert_eq(model.model_path, CharacterModel.resolve(str(CharacterModel.entry_of("owona").model)))
+		var painted := stage._make_figure(actor, profile)
+		autofree(painted)
+		var sprite := painted.find_child("Peint", true, false) as Sprite3D
+		assert_eq(str(sprite.get_meta("figure", "")), "owona", id + " : sa peinture livrée")
