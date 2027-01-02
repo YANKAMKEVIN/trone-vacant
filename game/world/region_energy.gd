@@ -120,6 +120,13 @@ func _settle() -> void:
 		_glow(value > 0.5)
 
 
+## Les halos reconstruits à une nouvelle heure gardent l'état des machines, sans relancer la vague.
+func refresh_lighting() -> void:
+	var on := RegionStory.energy(story, place.state.flags) > 0.5
+	if wave >= 0.0 or _hold > 0.0: on = _lit
+	_glow(on)
+
+
 ## Halos peints au sol ([VillageGlow]) : éteints avec les machines, plus larges de lumière une fois les
 ## cristaux revenus. On règle les enfants : le nœud lui-même appartient au niveau de graphismes.
 func _glow(on: bool) -> void:

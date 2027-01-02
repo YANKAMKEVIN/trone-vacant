@@ -45,7 +45,8 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 		d.resume_later()
 		return
 	if event == "carton":
-		await d.card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)), _dreams_next(d))
+		await d.card.play(str(step.get("texte", "")), float(step.get("duree", StoryCard.DEFAULT_S)), _dreams_next(d),
+			preload("res://game/story/scene_moment_3d.gd").callback(d,step))
 		d.resume()
 		return
 	if event == "motion":

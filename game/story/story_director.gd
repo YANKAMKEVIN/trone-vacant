@@ -171,6 +171,7 @@ func play(scene_id: String) -> bool:
 	set_meta("prises_vues", {})
 	scene_started.emit(scene_id)
 	var first := runner.start()
+	preload("res://game/story/scene_moment_3d.gd").restore(self)
 	ScenePerformance.restore(self, scene_id)
 	CastWalk3D.restore(self, scene_id)
 	bars.set_shown(runner.cinematic)

@@ -13,7 +13,8 @@
     {
       "evenement": "carton",
       "texte": "La nuit, au camp rebelle.",
-      "duree": 2.5
+      "duree": 2.5,
+      "moment_3d": "nuit"
     },
     {
       "dit": "piroguier",

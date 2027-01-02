@@ -33,12 +33,13 @@ func _ready() -> void:
 
 ## Montre [param text] pendant [param seconds] secondes, puis émet [signal done].
 ## Avec [param keep], seul le texte s'efface : le noir tient jusqu'à ce qu'un rêve le recouvre.
-func play(text: String, seconds: float = DEFAULT_S, keep: bool = false) -> void:
+func play(text: String, seconds: float = DEFAULT_S, keep: bool = false, at_black: Callable = Callable()) -> void:
 	line.text = text
 	line.modulate.a = 1.0
 	visible = true
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, FADE_S)
+	if at_black.is_valid(): tween.tween_callback(at_black)
 	tween.tween_interval(maxf(0.1, seconds))
 	tween.tween_property(line if keep else self, "modulate:a", 0.0, FADE_S)
 	await tween.finished
