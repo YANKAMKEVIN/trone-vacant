@@ -1,0 +1,94 @@
+{
+  "_doc": "Correctifs mesurés du seul tissu d’Étondè pendant l’agenouillement ; repos conservé, deux formes actives au plus.",
+  "prefixe": "RobeEtonde_",
+  "descente": [
+    {
+      "t": 0,
+      "forme": ""
+    },
+    {
+      "t": 0.0625,
+      "forme": ""
+    },
+    {
+      "t": 0.125,
+      "forme": ""
+    },
+    {
+      "t": 0.1875,
+      "forme": ""
+    },
+    {
+      "t": 0.25,
+      "forme": ""
+    },
+    {
+      "t": 0.3125,
+      "forme": ""
+    },
+    {
+      "t": 0.375,
+      "forme": ""
+    },
+    {
+      "t": 0.4375,
+      "forme": ""
+    },
+    {
+      "t": 0.5,
+      "forme": "RobeEtonde_d08"
+    },
+    {
+      "t": 0.5625,
+      "forme": "RobeEtonde_d09"
+    },
+    {
+      "t": 0.625,
+      "forme": "RobeEtonde_d10"
+    },
+    {
+      "t": 0.6875,
+      "forme": "RobeEtonde_d11"
+    },
+    {
+      "t": 0.75,
+      "forme": "RobeEtonde_d12"
+    },
+    {
+      "t": 0.8125,
+      "forme": "RobeEtonde_d13"
+    },
+    {
+      "t": 0.875,
+      "forme": "RobeEtonde_d14"
+    },
+    {
+      "t": 0.9375,
+      "forme": "RobeEtonde_d15"
+    },
+    {
+      "t": 1.0,
+      "forme": "RobeEtonde_d16"
+    }
+  ],
+  "appui": [
+    {
+      "t": 0,
+      "forme": ""
+    },
+    {
+      "t": 1,
+      "forme": "RobeEtonde_d16"
+    }
+  ],
+  "releve": [
+    {
+      "t": 0,
+      "forme": ""
+    },
+    {
+      "t": 1,
+      "forme": "RobeEtonde_d16"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "selection_sha256": "933ac6ba64930bb0d663d8c076f3b3711eed0a5f129f1ce050646c87d36335d6",
+  "sample_sha256": {
+    "d01": "2c1ccad0ccc1a410ce2c366aca32c11be4048dba60e07d98ffc9bb78a836be72",
+    "d02": "edc09551e377a5ba9d4688b128e85fd3c541573d223bd74b34058709d647ebbe",
+    "d03": "1086885e85ea9dddbf62f5f7694491e8358f4bb9da31cc4598128a75518266cb",
+    "d04": "33e1dea0ec4664cd8c614fb267199641158a1242b48b19120a4765d85c1120f9",
+    "d05": "3d5cfdc11847402b4200af32e6770d563da2acde0b126336e61f5339be715f13",
+    "d06": "fae59116d4f24316c4ca0b7cd2dd0c4e9c5e0f5ff6db2883fafec3c07c9b09a2",
+    "d07": "bd16a5abb67be85b1904c0c9fda429546fddbd7cf52a30fcdef2c5e6a25f032e",
+    "d08": "a43038d9115aa12d9b4205c42e31303d8bd1a1f874ca80ead6ab2d89801b5a26",
+    "d09": "20b65e3c68788b8239f2c04e925d06b6b701aa35afedf6cbaf070dd5cfe060b3",
+    "d10": "d40342a0612ca97e6953ef8917055698b10ba27de7b4bc7903e2ed47205ce249",
+    "d11": "37f18edabc67b764dcfec4f29aaadba8ca9d3d4458216b577e59f81b4e52cdbd",
+    "d12": "5c06e17f60526f62de6c65ea9c8bca3f14181bfb1895a9a51d7230437425b7ac",
+    "d13": "9e3d0eb8cbe4f25fd355431ae4b42bd364be3f51d58237eea335e58ee2ee5d3e",
+    "d14": "a96dfe3d7221dfad0299049f5275fd9c457104d24bd3ea19fb802d5b31b1d0f3",
+    "d15": "04c4a0a3cefd98de964da03d97f4ee5b68c9fb1bc89756f72dc8d49872048aae",
+    "d16": "53b7227d68e5a504daa70d24d2fef5c6ad4488a4b9a861a2d49aa965af82cc68"
+  },
+  "source_sha256": "6b89a71b337473873c18c204df47a686e28338f42172a12880d8cc3a2886fff6",
+  "capture_base_commit": "66c3c70622af033dba6747c7191e3e7a590d4101",
+  "candidate_interpretation_sha256": "15dcc86d7f5b6e49e9e3aae33b44a89e66fdf13140d088c9ac012201c0096198",
+  "method": "projection douce du seul tissu sur le vrai sol ; aucune simulation",
+  "margin_m": 0.004,
+  "smoothing_m": 0.008,
+  "samples": {
+    "d01": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.2449705600738501,
+      "cloth_after_min": 0.2449705600738501,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d02": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.22727251052856,
+      "cloth_after_min": 0.22727251052856,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d03": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.20446133613586004,
+      "cloth_after_min": 0.20446133613586004,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d04": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.17677545547484996,
+      "cloth_after_min": 0.17677545547484996,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d05": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.14524292945861994,
+      "cloth_after_min": 0.14524292945861994,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d06": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.11071729660034002,
+      "cloth_after_min": 0.11071729660034002,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d07": {
+      "modified_vertices": 0,
+      "cloth_before_min": 0.07409620285034002,
+      "cloth_after_min": 0.07409620285034002,
+      "max_lift": 0.0,
+      "protected_drift": 0.0
+    },
+    "d08": {
+      "modified_vertices": 20,
+      "cloth_before_min": 0.03633332252501997,
+      "cloth_after_min": 0.036472647762783916,
+      "max_lift": 0.0001393252377640264,
+      "protected_drift": 0.0
+    },
+    "d09": {
+      "modified_vertices": 98,
+      "cloth_before_min": -0.0015890598297099157,
+      "cloth_after_min": 0.007229120132128397,
+      "max_lift": 0.00881817996183842,
+      "protected_drift": 0.0
+    },
+    "d10": {
+      "modified_vertices": 586,
+      "cloth_before_min": -0.03868460655212003,
+      "cloth_after_min": 0.004038444561953014,
+      "max_lift": 0.04272305111407295,
+      "protected_drift": 0.0
+    },
+    "d11": {
+      "modified_vertices": 1056,
+      "cloth_before_min": -0.07008516788482999,
+      "cloth_after_min": 0.004000760714839124,
+      "max_lift": 0.0740859285996691,
+      "protected_drift": 0.0
+    },
+    "d12": {
+      "modified_vertices": 1433,
+      "cloth_before_min": -0.09620869159697998,
+      "cloth_after_min": 0.00400002904550778,
+      "max_lift": 0.10020872064248779,
+      "protected_drift": 0.0
+    },
+    "d13": {
+      "modified_vertices": 1706,
+      "cloth_before_min": -0.11522781848907004,
+      "cloth_after_min": 0.00400000269520584,
+      "max_lift": 0.119227821184276,
+      "protected_drift": 0.0
+    },
+    "d14": {
+      "modified_vertices": 1822,
+      "cloth_before_min": -0.12666273117065008,
+      "cloth_after_min": 0.004000000645397295,
+      "max_lift": 0.1306627318160473,
+      "protected_drift": 0.0
+    },
+    "d15": {
+      "modified_vertices": 1730,
+      "cloth_before_min": -0.13022720813751,
+      "cloth_after_min": 0.004000000413354909,
+      "max_lift": 0.1342272085508648,
+      "protected_drift": 0.0
+    },
+    "d16": {
+      "modified_vertices": 1401,
+      "cloth_before_min": -0.12583875656127996,
+      "cloth_after_min": 0.004000000715415064,
+      "max_lift": 0.12983875727669494,
+      "protected_drift": 0.0
+    }
+  },
+  "godot_duplicate_seams": 1655,
+  "morph_names": [
+    "RobeEtonde_d08",
+    "RobeEtonde_d09",
+    "RobeEtonde_d10",
+    "RobeEtonde_d11",
+    "RobeEtonde_d12",
+    "RobeEtonde_d13",
+    "RobeEtonde_d14",
+    "RobeEtonde_d15",
+    "RobeEtonde_d16"
+  ],
+  "textures_reused": [
+    "assets/personnages/etonde/etonde_0.jpg",
+    "assets/personnages/etonde/etonde_visage.jpg"
+  ]
+}

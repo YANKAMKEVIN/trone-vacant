@@ -1,0 +1,18 @@
+{
+  "source_sha256": "6b89a71b337473873c18c204df47a686e28338f42172a12880d8cc3a2886fff6",
+  "target_sha256": "0fa50112a63e30bdcc856e97a43396c407f684a13c8cf0f12b48d00400ae10c8",
+  "base_arrays_identical": 10,
+  "triangles_unchanged": 25528,
+  "animations_identical": 3,
+  "nodes_identical": 68,
+  "original_textures_identical": [
+    {
+      "path": "assets/personnages/etonde/etonde_0.jpg",
+      "sha256": "002cac128324b54f0645fc99ccd2dd96a3e34d58c7f36a4040c7ea86a2719fe5"
+    },
+    {
+      "path": "assets/personnages/etonde/etonde_visage.jpg",
+      "sha256": "d8167dd153d3d59822a69d1941b3eafc003d544b58579a8c6957614da1113e5c"
+    }
+  ]
+}
