@@ -2,7 +2,7 @@
 
 Prise `sombe_soin_apprenti`, dans `ch7_07_forge`, uniquement dans `collines_region` et seulement lorsque l'herbe a réellement été obtenue. La 2D et l'ancien lieu `sombe` conservent la didascalie. Aucun changement de texte canonique, de choix de forge, de statistiques ou de récompenses : deux remèdes et 80 Cauris après la réplique.
 
-Abena contourne le blessé, rejoint son côté libre, approche l'herbe, presse puis retire sa main. Le blessé présente sa paume, regarde le geste puis Abena. Kamé se décale pendant le soin. Un insert en hauteur montre les mains sans panneau ; la réplique de soulagement revient sur le vrai visage de l'apprenti avec le panneau réel.
+Abena se tourne avant de marcher et rejoint le côté libre du blessé, approche l'herbe, presse puis retire sa main. Le blessé présente sa paume, regarde le geste puis Abena. Kamé se décale pendant le soin. Un insert en hauteur montre les mains sans panneau ; la réplique de soulagement revient sur le vrai visage de l'apprenti avec le panneau réel.
 
 ## Contacts et objet
 
