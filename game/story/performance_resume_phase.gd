@@ -4,6 +4,7 @@ extends RefCounted
 static func choose(key: String, data: Dictionary, runner: StoryRunner) -> String:
 	if runner == null:return key
 	for phase: Dictionary in data.get(runner.scene.id,[]):
+		if not StoryScene.holds(str(phase.get("si","")),runner.flags):continue
 		if not key in phase.get("anciens_tableaux",[]):continue
 		var start := _event(runner.scene,str(phase.get("apres","")))
 		var end := _event(runner.scene,str(phase.get("avant","")))

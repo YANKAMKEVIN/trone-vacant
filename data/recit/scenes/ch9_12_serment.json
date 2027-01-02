@@ -12,8 +12,15 @@
       "si": "serment.grand_fleuve=refuse"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "fleuve_serment_etonde",
+      "didascalie_montree": true
+    },
+    {
       "dit": "etonde",
-      "texte": "(À genoux.) J'ai vendu ton nom pour mes îles. Prends ma parole. Elle vaut moins qu'avant, mais c'est tout ce que j'ai."
+      "texte": "(À genoux.) J'ai vendu ton nom pour mes îles. Prends ma parole. Elle vaut moins qu'avant, mais c'est tout ce que j'ai.",
+      "plan": "insert",
+      "objet": "serment"
     },
     {
       "notification": "Le Grand Fleuve jure fidélité",
@@ -35,8 +42,15 @@
       "etiquette": "refus"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "fleuve_serment_refus",
+      "didascalie_montree": true
+    },
+    {
       "dit": "etonde",
-      "texte": "(Elle baisse la tête.) Tu as chassé Modou. Le fleuve, lui, a encore peur."
+      "texte": "(Elle baisse la tête.) Tu as chassé Modou. Le fleuve, lui, a encore peur.",
+      "plan": "insert",
+      "objet": "serment"
     },
     {
       "etiquette": "ekwalla"

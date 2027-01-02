@@ -82800,6 +82800,653 @@
           "champ": 43
         }
       }
+    },
+    "fleuve_serment_etonde": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 6.0,
+      "appoint": 0.25,
+      "poses": {
+        "repos": {
+          "_robe_etonde": [
+            0,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ]
+        },
+        "intention": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ],
+          "_robe_etonde": [
+            0,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ]
+        },
+        "agenouillement": {
+          "LeftUpLeg": [
+            -35,
+            0,
+            4
+          ],
+          "LeftLeg": [
+            128,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            38,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -35,
+            0,
+            -4
+          ],
+          "RightLeg": [
+            128,
+            0,
+            0
+          ],
+          "RightFoot": [
+            38,
+            0,
+            0
+          ],
+          "_sol": [
+            1,
+            0.05,
+            0
+          ],
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "Spine2": [
+            3,
+            0,
+            0
+          ],
+          "Head": [
+            12,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -10,
+            0,
+            -4
+          ],
+          "RightArm": [
+            -10,
+            0,
+            4
+          ],
+          "LeftForeArm": [
+            -22,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -22,
+            0,
+            0
+          ],
+          "_robe_etonde": [
+            1,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ]
+        },
+        "retenue": {
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "repos",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.55,
+            "regard": "kame"
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "repos",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.55,
+            "regard": "kame"
+          },
+          {
+            "temps": 3.0999999999999996,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "intention",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.55,
+            "regard": "kame"
+          },
+          {
+            "temps": 5.3,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "agenouillement",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.55,
+            "regard": "kame"
+          },
+          {
+            "temps": 6.0,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "agenouillement",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.55,
+            "regard": "kame"
+          }
+        ]
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              -5,
+              2
+            ],
+            "yaw": 0,
+            "pose": "retenue",
+            "regard": "etonde",
+            "depuis_joueur": true,
+            "souffle": 0.1
+          },
+          {
+            "temps": 0.65,
+            "position": [
+              -5,
+              2
+            ],
+            "yaw": 0,
+            "pose": "retenue",
+            "regard": "etonde",
+            "depuis_joueur": true,
+            "vers_acteur": "etonde",
+            "souffle": 0.1
+          },
+          {
+            "temps": 6.0,
+            "position": [
+              -5,
+              2
+            ],
+            "yaw": 0,
+            "pose": "retenue",
+            "regard": "etonde",
+            "depuis_joueur": true,
+            "vers_acteur": "etonde",
+            "souffle": 0.1
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "etonde": true,
+        "tidiane_guerrier": true,
+        "nafi": true
+      },
+      "repos_fixe": {
+        "etonde": 0,
+        "tidiane_guerrier": 0,
+        "nafi": 0
+      },
+      "debut_acteurs_courant": true,
+      "plans": [
+        {
+          "duree": 2.4,
+          "de": [
+            -3.9,
+            1.75,
+            0.9
+          ],
+          "regard": [
+            -5,
+            1.5,
+            2
+          ],
+          "champ": 34,
+          "inclure": [
+            "kame"
+          ],
+          "distance_max": 2.5
+        },
+        {
+          "duree": 3.6,
+          "de": [
+            -2.8,
+            1.9,
+            3.8
+          ],
+          "regard": [
+            -5,
+            0.8,
+            0.6
+          ],
+          "champ": 42,
+          "inclure": [
+            "etonde"
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "serment": {
+          "de": [
+            -2.8,
+            1.8,
+            3.8
+          ],
+          "point": [
+            -5,
+            0.8,
+            0.6
+          ],
+          "champ": 42,
+          "inclure": [
+            "etonde"
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "debut_heros_courant": true,
+      "compagnons_temoins": {
+        "regard": "etonde",
+        "humeur": "tristesse",
+        "expression": 0.4,
+        "maintien": true,
+        "pose": {
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        }
+      },
+      "degage_temoins": [
+        {
+          "acteur": "tidiane_guerrier",
+          "centre": [
+            -5,
+            0.6
+          ],
+          "rayon": 1.8,
+          "vers": [
+            -6.3,
+            1.2
+          ],
+          "duree": 2.4,
+          "regard": "etonde"
+        },
+        {
+          "acteur": "nafi",
+          "centre": [
+            -5,
+            0.6
+          ],
+          "rayon": 1.4,
+          "vers": [
+            -3.6,
+            1.2
+          ],
+          "duree": 2.4,
+          "regard": "etonde"
+        }
+      ]
+    },
+    "fleuve_serment_refus": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 4.4,
+      "appoint": 0.25,
+      "poses": {
+        "repos": {},
+        "refus": {
+          "Head": [
+            22,
+            0,
+            0
+          ],
+          "Spine": [
+            7,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "retenue": {
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "repos",
+            "souffle": 0.15,
+            "humeur": "tristesse",
+            "expression": 0.5,
+            "regard": "kame"
+          },
+          {
+            "temps": 2.4,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "repos",
+            "souffle": 0.15,
+            "humeur": "tristesse",
+            "expression": 0.5,
+            "regard": "kame"
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "refus",
+            "souffle": 0.15,
+            "humeur": "tristesse",
+            "expression": 0.5,
+            "regard": "kame"
+          }
+        ]
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              -5,
+              2
+            ],
+            "yaw": 0,
+            "pose": "retenue",
+            "regard": "etonde",
+            "depuis_joueur": true,
+            "souffle": 0.1
+          },
+          {
+            "temps": 0.65,
+            "position": [
+              -5,
+              2
+            ],
+            "yaw": 0,
+            "pose": "retenue",
+            "regard": "etonde",
+            "depuis_joueur": true,
+            "vers_acteur": "etonde",
+            "souffle": 0.1
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              -5,
+              2
+            ],
+            "yaw": 0,
+            "pose": "retenue",
+            "regard": "etonde",
+            "depuis_joueur": true,
+            "vers_acteur": "etonde",
+            "souffle": 0.1
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "etonde": true,
+        "tidiane_guerrier": true,
+        "nafi": true
+      },
+      "repos_fixe": {
+        "etonde": 0,
+        "tidiane_guerrier": 0,
+        "nafi": 0
+      },
+      "debut_acteurs_courant": true,
+      "plans": [
+        {
+          "duree": 2.4,
+          "de": [
+            -3.9,
+            1.75,
+            0.9
+          ],
+          "regard": [
+            -5,
+            1.5,
+            2
+          ],
+          "champ": 34,
+          "inclure": [
+            "kame"
+          ],
+          "distance_max": 2.5
+        },
+        {
+          "duree": 2.0,
+          "de": [
+            -2.8,
+            1.9,
+            3.8
+          ],
+          "regard": [
+            -5,
+            1.3,
+            0.6
+          ],
+          "champ": 42,
+          "inclure": [
+            "etonde"
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "serment": {
+          "de": [
+            -2.8,
+            1.8,
+            3.8
+          ],
+          "point": [
+            -5,
+            1.3,
+            0.6
+          ],
+          "champ": 42,
+          "inclure": [
+            "etonde"
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "debut_heros_courant": true,
+      "compagnons_temoins": {
+        "regard": "etonde",
+        "humeur": "tristesse",
+        "expression": 0.4,
+        "maintien": true,
+        "pose": {
+          "Head": [
+            4,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -8,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -8,
+            0,
+            0
+          ]
+        }
+      },
+      "degage_temoins": [
+        {
+          "acteur": "tidiane_guerrier",
+          "centre": [
+            -5,
+            0.6
+          ],
+          "rayon": 1.8,
+          "vers": [
+            -6.3,
+            1.2
+          ],
+          "duree": 2.4,
+          "regard": "etonde"
+        },
+        {
+          "acteur": "nafi",
+          "centre": [
+            -5,
+            0.6
+          ],
+          "rayon": 1.4,
+          "vers": [
+            -3.6,
+            1.2
+          ],
+          "duree": 2.4,
+          "regard": "etonde"
+        }
+      ]
     }
   },
   "distribution": {
@@ -83412,6 +84059,26 @@
         "apres": "fleuve_funerailles_larmes",
         "prise": "fleuve_funerailles_larmes",
         "avant_fin": true
+      }
+    ],
+    "ch9_12_serment": [
+      {
+        "anciens_tableaux": [
+          ""
+        ],
+        "apres": "fleuve_serment_etonde",
+        "avant_fin": true,
+        "prise": "fleuve_serment_etonde",
+        "si": "serment.grand_fleuve=jure"
+      },
+      {
+        "anciens_tableaux": [
+          ""
+        ],
+        "apres": "fleuve_serment_refus",
+        "avant_fin": true,
+        "prise": "fleuve_serment_refus",
+        "si": "serment.grand_fleuve=refuse"
       }
     ]
   }

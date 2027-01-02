@@ -10,6 +10,7 @@ var breath: float = 0.0
 var clock: float = 0.0
 ## Écart osseux historique, ou pénétration résiduelle en mode `_appuis_surface`.
 var last_foot_error: float = 0.0
+var _cloth_etonde: RefCounted
 var _cloth_ngono: RefCounted
 var _cloth: RefCounted
 var _surface_feet: RefCounted
@@ -74,6 +75,9 @@ func _process_modification_with_delta(delta: float) -> void:
 	if angles.has("_robe_tamo") or _cloth!=null:
 		if _cloth==null:_cloth=preload("res://game/characters/performance_cloth.gd").new(frame,self)
 		_cloth.apply(angles.get("_robe_tamo",[0,0,0]))
+	if angles.has("_robe_etonde") or _cloth_etonde!=null:
+		if _cloth_etonde==null:_cloth_etonde=preload("res://game/characters/performance_cloth.gd").new(frame,self,"res://data/personnages/tissu_serment_etonde.json")
+		_cloth_etonde.apply(angles.get("_robe_etonde",[0,0,0]))
 	if angles.has("_chale_ngono") or _cloth_ngono!=null:
 		if _cloth_ngono==null:_cloth_ngono=preload("res://game/characters/performance_cloth.gd").new(frame,self,"res://data/personnages/tissu_chale_ngono.json")
 		_cloth_ngono.apply(angles.get("_chale_ngono",[0,0,0]))
@@ -275,6 +279,7 @@ func _target(binding: Dictionary) -> Vector3:
 
 func _exit_tree() -> void:
 	if _cloth!=null:_cloth.release()
+	if _cloth_etonde!=null:_cloth_etonde.release()
 	if _cloth_ngono!=null:_cloth_ngono.release()
 
 
