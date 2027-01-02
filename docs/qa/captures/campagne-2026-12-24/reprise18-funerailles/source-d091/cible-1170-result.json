@@ -1,0 +1,86 @@
+{
+  "audio": false,
+  "dialogues": [
+    {
+      "corps": [
+        {
+          "ecran": "(1332.827, 377.7442)",
+          "id": "kame",
+          "position": "(0.0, 1.52, 15.0)"
+        },
+        {
+          "ecran": "(1404.299, 379.3392)",
+          "id": "tidiane",
+          "position": "(-0.849999, 1.5, 13.6)"
+        },
+        {
+          "ecran": "(1399.537, 383.8462)",
+          "id": "nafi",
+          "position": "(0.849999, 1.5, 12.2)"
+        },
+        {
+          "ecran": "(2103.508, 387.9387)",
+          "id": "etonde",
+          "position": "(-5.0, 1.5, 0.6)"
+        },
+        {
+          "ecran": "(1173.624, 410.2396)",
+          "id": "ekwalla",
+          "position": "(23.4, 1.5, -7.8)"
+        },
+        {
+          "ecran": "(923.813, 258.9647)",
+          "id": "villageois",
+          "position": "(47.0, -0.45, -47.0)"
+        }
+      ],
+      "dit": "ekwalla",
+      "frame": 264,
+      "texte": "(Il chante, seul et lentement, le chant des piroguiers.)"
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(2042.523, 348.6615)",
+          "id": "kame",
+          "position": "(0.0, 1.52, 15.0)"
+        },
+        {
+          "ecran": "(2170.872, 338.3895)",
+          "id": "tidiane",
+          "position": "(-0.849999, 1.5, 13.6)"
+        },
+        {
+          "ecran": "(1770.759, 324.744)",
+          "id": "nafi",
+          "position": "(0.849999, 1.5, 12.2)"
+        },
+        {
+          "ecran": "(1178.925, 468.3629)",
+          "id": "etonde",
+          "position": "(-5.0, 1.5, 0.6)"
+        },
+        {
+          "ecran": "(-3509.891, 364.0861)",
+          "id": "ekwalla",
+          "position": "(23.4, 1.5, -7.8)"
+        },
+        {
+          "ecran": "(86860.55, 3014.5)",
+          "id": "villageois",
+          "position": "(45.9447, 0.36, -43.06252)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 601,
+      "texte": "(Elle pleure devant tout le monde.)"
+    }
+  ],
+  "images": 675,
+  "origine": "checkpoint post-combat C9 a36 ; phase serment, Vannes reprises, matin et position reconstruits explicitement pour cette capture ciblée",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "scene_terminee": true,
+  "source": "d091ea25117431585a869c8483cfc2bb0811ea18"
+}

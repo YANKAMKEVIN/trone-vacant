@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_43508] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+Graphismes : niveau haut (Mac15,3)
+[4m
+
+res://tests/integration/test_fleuve_funeral.gd
+[0m* test_same_funeral_boat_keeps_its_dressing_and_linear_motion_then_restores_its_home
+* test_actual_return_boats_carry_their_eight_real_passengers_without_accumulating_offsets
+* test_children_return_only_when_the_existing_vannes_choice_allows_it
+* test_reduced_motion_and_completed_reload_do_not_replay_the_departure_or_rewards
+* test_old_canonical_lines_keep_their_anchors_and_restore_the_correct_tableau
+* test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing_the_hull
+* test_mourning_faces_remain_above_the_real_dialogue_panel
+* test_rower_grips_touch_real_skin_without_cutting_the_fingers
+[1m8/8 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 8
+Passing Tests         8
+Asserts             511
+Time              11.682s
+
+
+[32m---- All tests passed! ----
+[0m

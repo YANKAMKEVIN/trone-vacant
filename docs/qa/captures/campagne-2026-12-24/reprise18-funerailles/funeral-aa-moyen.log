@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_45143] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+Graphismes : niveau moyen (Mac15,3)
+[4m
+
+res://tests/integration/test_fleuve_funeral.gd
+[0m* test_same_funeral_boat_keeps_its_dressing_and_linear_motion_then_restores_its_home
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_actual_return_boats_carry_their_eight_real_passengers_without_accumulating_offsets
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_children_return_only_when_the_existing_vannes_choice_allows_it
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_reduced_motion_and_completed_reload_do_not_replay_the_departure_or_rewards
+Graphismes : niveau moyen (Mac15,3)
+* test_old_canonical_lines_keep_their_anchors_and_restore_the_correct_tableau
+Graphismes : niveau moyen (Mac15,3)
+* test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing_the_hull
+Graphismes : niveau moyen (Mac15,3)
+* test_mourning_faces_remain_above_the_real_dialogue_panel
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_rower_grips_touch_real_skin_without_cutting_the_fingers
+Graphismes : niveau moyen (Mac15,3)
+* test_ekwallas_feet_do_not_pivot_without_a_step_while_he_watches_the_departure
+Graphismes : niveau moyen (Mac15,3)
+* test_grips_restore_the_same_real_skin_pose_without_sampling_the_animation_start
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[1m10/10 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                10
+Passing Tests        10
+Asserts             628
+Time              21.734s
+
+
+[32m---- All tests passed! ----
+[0m

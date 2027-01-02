@@ -1,0 +1,376 @@
+[
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000323355197906494,
+    "pale_y": 0.398445963859558,
+    "paumes": {
+      "Left": 0.0180014614015818,
+      "Right": 0.0149454399943352
+    },
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000348687171936035,
+    "pale_y": 0.332971215248108,
+    "paumes": {
+      "Left": 0.0179998949170113,
+      "Right": 0.0160976909101009
+    },
+    "temps": 0.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000278651714324951,
+    "pale_y": 0.276846170425415,
+    "paumes": {
+      "Left": 0.0180015191435814,
+      "Right": 0.0180000513792038
+    },
+    "temps": 1.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000250339508056641,
+    "pale_y": 0.276846170425415,
+    "paumes": {
+      "Left": 0.0179989635944366,
+      "Right": 0.0179978292435408
+    },
+    "temps": 1.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000309944152832031,
+    "pale_y": 0.332977294921875,
+    "paumes": {
+      "Left": 0.0180036053061485,
+      "Right": 0.0160944536328316
+    },
+    "temps": 2.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000323355197906494,
+    "pale_y": 0.398445963859558,
+    "paumes": {
+      "Left": 0.0180014614015818,
+      "Right": 0.0149454399943352
+    },
+    "temps": 2.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000348687171936035,
+    "pale_y": 0.332971215248108,
+    "paumes": {
+      "Left": 0.0179998949170113,
+      "Right": 0.0160976909101009
+    },
+    "temps": 3.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000250339508056641,
+    "pale_y": 0.276846170425415,
+    "paumes": {
+      "Left": 0.0179989635944366,
+      "Right": 0.0179978292435408
+    },
+    "temps": 3.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000250339508056641,
+    "pale_y": 0.276846170425415,
+    "paumes": {
+      "Left": 0.0179989635944366,
+      "Right": 0.0179978292435408
+    },
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000348687171936035,
+    "pale_y": 0.332971215248108,
+    "paumes": {
+      "Left": 0.0179998949170113,
+      "Right": 0.0160976909101009
+    },
+    "temps": 4.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000323355197906494,
+    "pale_y": 0.398445963859558,
+    "paumes": {
+      "Left": 0.0180014614015818,
+      "Right": 0.0149454399943352
+    },
+    "temps": 5.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000309944152832031,
+    "pale_y": 0.332977294921875,
+    "paumes": {
+      "Left": 0.0180036053061485,
+      "Right": 0.0160944536328316
+    },
+    "temps": 5.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000278651714324951,
+    "pale_y": 0.276846170425415,
+    "paumes": {
+      "Left": 0.0180015191435814,
+      "Right": 0.0180000513792038
+    },
+    "temps": 6.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000278651714324951,
+    "pale_y": 0.276846170425415,
+    "paumes": {
+      "Left": 0.0180015191435814,
+      "Right": 0.0180000513792038
+    },
+    "temps": 6.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000309944152832031,
+    "pale_y": 0.332977294921875,
+    "paumes": {
+      "Left": 0.0180036053061485,
+      "Right": 0.0160944536328316
+    },
+    "temps": 7.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000323355197906494,
+    "pale_y": 0.398445963859558,
+    "paumes": {
+      "Left": 0.0180014614015818,
+      "Right": 0.0149454399943352
+    },
+    "temps": 7.5
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000286102294921875,
+    "pale_y": 0.27297842502594,
+    "paumes": {
+      "Left": 0.0180018153041601,
+      "Right": 0.0180014688521624
+    },
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000387430191040039,
+    "pale_y": 0.287026166915894,
+    "paumes": {
+      "Left": 0.0180013403296471,
+      "Right": 0.0130086597055197
+    },
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000709295272827148,
+    "pale_y": 0.243733525276184,
+    "paumes": {
+      "Left": 0.0179988499730825,
+      "Right": 0.0145957246422768
+    },
+    "temps": 0.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000530481338500977,
+    "pale_y": 0.187192559242249,
+    "paumes": {
+      "Left": 0.0180036425590515,
+      "Right": 0.0175341032445431
+    },
+    "temps": 1.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.0000019073486328125,
+    "pale_y": 0.187198042869568,
+    "paumes": {
+      "Left": 0.0180037748068571,
+      "Right": 0.0175337828695774
+    },
+    "temps": 1.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000348687171936035,
+    "pale_y": 0.243733525276184,
+    "paumes": {
+      "Left": 0.0179988499730825,
+      "Right": 0.0145957246422768
+    },
+    "temps": 2.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000473856925964355,
+    "pale_y": 0.287020921707153,
+    "paumes": {
+      "Left": 0.0179993659257889,
+      "Right": 0.0130115663632751
+    },
+    "temps": 2.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000709295272827148,
+    "pale_y": 0.243733525276184,
+    "paumes": {
+      "Left": 0.0179988499730825,
+      "Right": 0.0145957246422768
+    },
+    "temps": 3.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.0000019073486328125,
+    "pale_y": 0.187198042869568,
+    "paumes": {
+      "Left": 0.0180037748068571,
+      "Right": 0.0175337828695774
+    },
+    "temps": 3.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.0000019073486328125,
+    "pale_y": 0.187198042869568,
+    "paumes": {
+      "Left": 0.0180037748068571,
+      "Right": 0.0175337828695774
+    },
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000709295272827148,
+    "pale_y": 0.243733525276184,
+    "paumes": {
+      "Left": 0.0179988499730825,
+      "Right": 0.0145957246422768
+    },
+    "temps": 4.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000387430191040039,
+    "pale_y": 0.287026166915894,
+    "paumes": {
+      "Left": 0.0180013403296471,
+      "Right": 0.0130086597055197
+    },
+    "temps": 5.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000348687171936035,
+    "pale_y": 0.243733525276184,
+    "paumes": {
+      "Left": 0.0179988499730825,
+      "Right": 0.0145957246422768
+    },
+    "temps": 5.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000530481338500977,
+    "pale_y": 0.187192559242249,
+    "paumes": {
+      "Left": 0.0180036425590515,
+      "Right": 0.0175341032445431
+    },
+    "temps": 6.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000530481338500977,
+    "pale_y": 0.187192559242249,
+    "paumes": {
+      "Left": 0.0180036425590515,
+      "Right": 0.0175341032445431
+    },
+    "temps": 6.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000348687171936035,
+    "pale_y": 0.243733525276184,
+    "paumes": {
+      "Left": 0.0179988499730825,
+      "Right": 0.0145957246422768
+    },
+    "temps": 7.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000387430191040039,
+    "pale_y": 0.287026166915894,
+    "paumes": {
+      "Left": 0.0180013403296471,
+      "Right": 0.0130086597055197
+    },
+    "temps": 7.5
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements_coque": 0,
+    "erreur_os": 0.00000369548797607422,
+    "pale_y": 0.178279995918274,
+    "paumes": {
+      "Left": 0.0179965775460005,
+      "Right": 0.0176703855395317
+    },
+    "temps": 8.0
+  }
+]

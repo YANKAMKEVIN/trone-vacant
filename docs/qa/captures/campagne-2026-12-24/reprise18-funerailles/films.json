@@ -1,0 +1,36 @@
+{
+  "cible": {
+    "path": "/private/tmp/funeral1170-d091.mp4",
+    "source_ref": "sediment://file_00000000ba68924382e7af6008f09440",
+    "sha256": "088b66180d008eae4553a04e3ada65f83bddcda118e9a069baed8dccbeffefb4",
+    "source": "d091ea25117431585a869c8483cfc2bb0811ea18",
+    "duree": 28.125,
+    "fps_force": 24,
+    "audio": false
+  },
+  "continu_d091": {
+    "path": "/private/tmp/fleuve-d091ea25-continu.mp4",
+    "source_ref": "sediment://file_00000000ce489210b0319f4f323a3f6b",
+    "sha256": "c9ffd06a9510627991efdca070ec4e8f4d7f33e639ca6401b7029f69d57f2fd1",
+    "source": "d091ea25117431585a869c8483cfc2bb0811ea18",
+    "duree": 153,
+    "fps_force": 4,
+    "audio": false
+  },
+  "cible_finale_66c3": {
+    "source": "66c3c70622af033dba6747c7191e3e7a590d4101",
+    "path": "/private/tmp/funeral1170-66c3.mp4",
+    "sha256": "32f8895b08d417383c7370022332335b8ee943db001b0fb41764b23718931c4a",
+    "source_ref": "sediment://file_00000000619c91f499ee730893b866f8",
+    "revue": "0–28 s à 0,5 i/s, pages épuisées ; pas une mesure de fluidité réelle"
+  },
+  "continu_final_66c3": {
+    "source": "66c3c70622af033dba6747c7191e3e7a590d4101",
+    "path": "/private/tmp/fleuve-66c3c706-continu.mp4",
+    "sha256": "62b3ba41d231d67446d9903aac5ea27ab7bf3b6d3c35991506c04d718f4311ad",
+    "source_ref": "sediment://file_000000009864921083326012865d08be",
+    "images": 612,
+    "fps": 4,
+    "revue": "120–153 s à 0,25 i/s, pages épuisées ; seuls rive, aveu et funérailles sont enregistrés"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "fps_film": 4,
+  "fps_simulation": 24,
+  "images": 612,
+  "rendus_parcours": 23564,
+  "reste_parcours_rendu_non_enregistre": true,
+  "segments": [
+    {
+      "derniere_image": 136,
+      "derniere_image_moteur": 73565,
+      "premiere_image": 0,
+      "premiere_image_moteur": 72749,
+      "scene": "ch9_08_embuscade"
+    },
+    {
+      "derniere_image": 483,
+      "derniere_image_moteur": 75647,
+      "premiere_image": 137,
+      "premiere_image_moteur": 73571,
+      "scene": "ch9_09_aveu"
+    },
+    {
+      "derniere_image": 611,
+      "derniere_image_moteur": 138491,
+      "premiere_image": 484,
+      "premiere_image_moteur": 137729,
+      "scene": "ch9_12_funerailles"
+    }
+  ],
+  "source": "66c3c70622af033dba6747c7191e3e7a590d4101"
+}

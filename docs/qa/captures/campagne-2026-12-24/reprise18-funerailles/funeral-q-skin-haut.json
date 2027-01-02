@@ -1,0 +1,22 @@
+{
+  "source": "a6474d47921beeb3de06b75ab3de8e0bffd18b50",
+  "patch_QA": {
+    "game/story/performance_decor.gd": "e28617adbad5b6178ca873a465a6b05545b877f2d5d2568fc3041c1ebb199ca1",
+    "game/story/performance_decor_dressing.gd": "05f13befa4c1b376eb02ee66b448637e232e495ed5db5fe0724fdb7285f5d189",
+    "data/recit/interpretation_3d.json": "332768a16e8be7df94603642ec41050d716b5dd1df13e0971564766009d49823",
+    "data/recit/scenes/ch9_12_funerailles.json": "d87edbab4a07bd55f23186882fe8199c692a58b41c096e8424950a69c0705e03",
+    "data/lieux/fleuve_region.json": "be0ae0bbe1aadb6be9da28eb0b15b69d9ea97f07233ad55fdf6d38d571c1422d",
+    "game/story/performance_decor_drift.gd": "b2a3eb998ea0f0f509bdbe9557795ec62de2e8f96fdb064e58fce1047e744573",
+    "game/story/performance_two_hand_prop.gd": "fc57864831a35a712660655fc5e9a0c822c9730908101e847e75187574b9edec",
+    "game/story/performance_prop.gd": "9679b772af94f2ffb84a7f39c0376e8f789baeda54d9e6c6d476df9735a5f0f3",
+    "game/characters/performance_pose.gd": "ba4259da985602e45fe1a2e28e5d8f9eec7e4a7d0fc1a558aaad61fd6c24b459",
+    "game/characters/performance_palm.gd": "263b257fbb4c1ebaec2b18eff214a3ca872fb3038841c071a164730b9014d25e",
+    "game/story/scene_performance.gd": "8dc776b25747f2964ba9c6eaf0c4ea87e1d1cc5ae9f51d16b190eac337feadef",
+    "tests/integration/test_fleuve_funeral.gd": "bba0ee1a85f4c618dc9ad33e006fcad96e6e1e4ddd4cdf6e704f427965ad60c1"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 16.03860520897433,
+  "headless": true,
+  "audio": "Dummy"
+}

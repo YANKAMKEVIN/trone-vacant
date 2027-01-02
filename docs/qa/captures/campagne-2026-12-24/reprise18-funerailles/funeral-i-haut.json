@@ -1,0 +1,17 @@
+{
+  "source": "a6474d47921beeb3de06b75ab3de8e0bffd18b50",
+  "patch_QA": {
+    "game/story/performance_decor.gd": "e28617adbad5b6178ca873a465a6b05545b877f2d5d2568fc3041c1ebb199ca1",
+    "game/story/performance_decor_dressing.gd": "05f13befa4c1b376eb02ee66b448637e232e495ed5db5fe0724fdb7285f5d189",
+    "data/recit/interpretation_3d.json": "710461d109820532258237d304ac9b5a1aa58ad4b3b23676b1783bdb91863aca",
+    "data/recit/scenes/ch9_12_funerailles.json": "98dd8f32177bcc54b17cb4bc02fbe00111b323a4078da2bd76ee72d67660c42d",
+    "data/lieux/fleuve_region.json": "be0ae0bbe1aadb6be9da28eb0b15b69d9ea97f07233ad55fdf6d38d571c1422d",
+    "game/story/performance_decor_drift.gd": "b2a3eb998ea0f0f509bdbe9557795ec62de2e8f96fdb064e58fce1047e744573",
+    "tests/integration/test_fleuve_funeral.gd": "c98dda79a9fb81ef2eb8d5facad785d03b08db177a1e3a236433c499ded00a80"
+  },
+  "derive": [],
+  "code": 1,
+  "secondes_reelles": 20.933365958277136,
+  "headless": true,
+  "audio": "Dummy"
+}

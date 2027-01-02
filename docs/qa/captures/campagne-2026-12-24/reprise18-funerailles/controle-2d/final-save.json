@@ -1,0 +1,314 @@
+{
+	"format": "trone-vacant",
+	"version": 8,
+	"checksum": "403fd85c",
+	"payload": {
+		"bestiaire": {
+			"combat": {
+				"archer_fleuve": {
+					"faiblesses": [
+						"foudre"
+					],
+					"vaincus": 11.0,
+					"vus": 7.0
+				},
+				"crocodile": {
+					"faiblesses": [],
+					"vaincus": 9.0,
+					"vus": 5.0
+				},
+				"garde_modou": {
+					"faiblesses": [
+						"foudre"
+					],
+					"vaincus": 6.0,
+					"vus": 5.0
+				},
+				"garde_peage": {
+					"faiblesses": [],
+					"vaincus": 5.0,
+					"vus": 3.0
+				},
+				"grand_crocodile": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"grand_silure": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"harponneur": {
+					"faiblesses": [
+						"foudre"
+					],
+					"vaincus": 6.0,
+					"vus": 5.0
+				},
+				"hippopotame": {
+					"faiblesses": [],
+					"vaincus": 4.0,
+					"vus": 3.0
+				},
+				"modou": {
+					"faiblesses": [],
+					"vaincus": 1.0,
+					"vus": 1.0
+				},
+				"modou_embuscade": {
+					"faiblesses": [],
+					"vaincus": 0.0,
+					"vus": 1.0
+				},
+				"nuee_moustiques": {
+					"faiblesses": [],
+					"vaincus": 6.0,
+					"vus": 3.0
+				},
+				"treuil": {
+					"faiblesses": [],
+					"vaincus": 2.0,
+					"vus": 1.0
+				}
+			},
+			"faune": {}
+		},
+		"equipes": {
+			"kame": {
+				"actifs": [
+					"kame",
+					"tidiane_guerrier",
+					"nafi",
+					"abena"
+				],
+				"cauris": 510.0,
+				"chef": "kame",
+				"membres": {
+					"abena": {
+						"arme": "marteau",
+						"pv": 694.0,
+						"xp": 41580.0
+					},
+					"ekwalla": {
+						"xp": 41070.0
+					},
+					"kame": {
+						"arme": "lance",
+						"impregnation": "foudre",
+						"posture": "assaut",
+						"pv": 716.0,
+						"xp": 41580.0
+					},
+					"nafi": {
+						"arme": "fronde",
+						"pv": 448.0,
+						"xp": 41580.0
+					},
+					"tidiane_guerrier": {
+						"arme": "lance_courte",
+						"pv": 691.0,
+						"xp": 41580.0
+					}
+				},
+				"reserve": [
+					"ekwalla"
+				],
+				"sac": {
+					"baume": 4.0,
+					"feuilles_nim": 3.0,
+					"remede": 3.0,
+					"sel_de_reveil": 1.0,
+					"tonique": 2.0
+				}
+			}
+		},
+		"flags": {
+			"acte.grand_fleuve.briser_chaine": 5.0,
+			"acte.grand_fleuve.ekwalla_fierte": 4.0,
+			"acte.grand_fleuve.ekwalla_rejoint": 10.0,
+			"acte.grand_fleuve.filets": 3.0,
+			"acte.grand_fleuve.gardes_epargnes": 8.0,
+			"acte.grand_fleuve.mere_akwa": 2.0,
+			"acte.grand_fleuve.messager": 1.0,
+			"acte.grand_fleuve.modou_chasse": 9.0,
+			"acte.grand_fleuve.sel_ndjock": 7.0,
+			"acte.grand_fleuve.vannes_reprises": 6.0,
+			"aide.examiner": true,
+			"aide.foyer": true,
+			"aide.marcher": true,
+			"aide.recolte": true,
+			"allegeance.ekwalla": 18.0,
+			"allegeance.grand_fleuve.pecheurs": 96.0,
+			"allegeance.grand_fleuve.sauniers": 61.0,
+			"allegeance.yao": -25.0,
+			"ch10.etape": "sentier",
+			"ch7.choix": "lame_felee",
+			"ch9.akwa_escorte": true,
+			"ch9.ekwalla_parle": true,
+			"ch9.etape": "fin",
+			"ch9.filets": true,
+			"ch9.pa_eboa_mort": true,
+			"ch9.vannes_ouverte": true,
+			"chapitre1.fini": true,
+			"chapitre2.fini": true,
+			"chapitre3.fini": true,
+			"chapitre4.fini": true,
+			"chapitre5.fini": true,
+			"chapitre6.fini": true,
+			"chapitre7.fini": true,
+			"chapitre8.fini": true,
+			"chapitre9.fini": true,
+			"cinematique.carton": "chapitre10",
+			"combat.akwa": true,
+			"combat.crocos_berge": true,
+			"combat.embuscade": true,
+			"combat.grand_crocodile": true,
+			"combat.gue_epreuve": true,
+			"combat.hippos": true,
+			"combat.iles_berge": true,
+			"combat.mangrove_1": true,
+			"combat.mangrove_2": true,
+			"combat.modou_tour": true,
+			"combat.moustiques": true,
+			"combat.ponton_1": true,
+			"combat.ponton_2": true,
+			"combat.sel_ndjock": true,
+			"combat.silure_fleuve": true,
+			"combat.vannes": true,
+			"combat.vannes_1": true,
+			"combat.vannes_2": true,
+			"deblocage.assaut": true,
+			"deblocage.changer": true,
+			"deblocage.commandement": true,
+			"deblocage.defendre": true,
+			"deblocage.eau": true,
+			"deblocage.feu": true,
+			"deblocage.foudre": true,
+			"deblocage.lance": true,
+			"deblocage.maitrise": true,
+			"deblocage.masse": true,
+			"deblocage.objets": true,
+			"deblocage.sabre": true,
+			"deblocage.vent": true,
+			"eclairage": "",
+			"fleuve.choix": "briser_chaine",
+			"fleuve.sahko": "pardonne",
+			"fleuve.vannes": "reprises",
+			"heros": "sika",
+			"indice.grand_fleuve.digue": true,
+			"indice.grand_fleuve.enfants": true,
+			"indice.grand_fleuve.lanterne": true,
+			"indice.grand_fleuve.regard": true,
+			"issue.akwa": "victoire",
+			"issue.crocos_berge": "victoire",
+			"issue.embuscade": "victoire",
+			"issue.grand_crocodile": "victoire",
+			"issue.gue_epreuve": "victoire",
+			"issue.hippos": "victoire",
+			"issue.iles_berge": "victoire",
+			"issue.mangrove_1": "victoire",
+			"issue.mangrove_2": "victoire",
+			"issue.modou_tour": "victoire",
+			"issue.moustiques": "victoire",
+			"issue.ponton_1": "victoire",
+			"issue.ponton_2": "victoire",
+			"issue.sel_ndjock": "victoire",
+			"issue.silure_fleuve": "victoire",
+			"issue.vannes": "victoire",
+			"issue.vannes_1": "victoire",
+			"issue.vannes_2": "victoire",
+			"modou_vivant": true,
+			"objectif": "Parler à Ekwalla à l'embarcadère, puis à Mère Étondè",
+			"objet.collier_perles_eau": true,
+			"objet.harpon_ekwalla": true,
+			"objet.pains_de_sel": 5.0,
+			"peur.grand_fleuve.soupcon": true,
+			"premiere_trahison": true,
+			"prologue.fini": true,
+			"province.grand_fleuve": true,
+			"recit.ch9_01_piste": true,
+			"recit.ch9_01_vers_itondo": true,
+			"recit.ch9_02_festin": true,
+			"recit.ch9_03_passeur": true,
+			"recit.ch9_04_akwa": true,
+			"recit.ch9_04_mangrove": true,
+			"recit.ch9_04_pirogue_royale": true,
+			"recit.ch9_04_vers_iles": true,
+			"recit.ch9_05_fromager": true,
+			"recit.ch9_05_iles": true,
+			"recit.ch9_05_mere_akwa": true,
+			"recit.ch9_05_vers_gue": true,
+			"recit.ch9_06_epreuve": true,
+			"recit.ch9_06_gue": true,
+			"recit.ch9_06_silure": true,
+			"recit.ch9_06_vers_itondo": true,
+			"recit.ch9_07_dormir": true,
+			"recit.ch9_07_fleuve": true,
+			"recit.ch9_07_veillee": true,
+			"recit.ch9_08_embuscade": true,
+			"recit.ch9_09_aveu": true,
+			"recit.ch9_10_assaut": true,
+			"recit.ch9_10_depart": true,
+			"recit.ch9_10_tour": true,
+			"recit.ch9_11_tour": true,
+			"recit.ch9_12_ekwalla": true,
+			"recit.ch9_12_funerailles": true,
+			"recit.ch9_12_serment": true,
+			"recit.ch9_q_akwa": true,
+			"recit.ch9_q_ndjock": true,
+			"recit.ch9_q_sahko": true,
+			"recit.ch9_q_vannes": true,
+			"recit.ch9_q_vannes_digue": true,
+			"recit.ch9_q_vannes_glyphes": true,
+			"region.terres": true,
+			"rendu.ponton_1": true,
+			"rendu.ponton_2": true,
+			"rendu.sel_ndjock": true,
+			"secret.roi_09": true,
+			"serment.grand_fleuve": "jure",
+			"trouvaille.gue_hippopotames.pirogue": true,
+			"trouvaille.gue_hippopotames.rocher": true,
+			"trouvaille.iles_basses.filet": true,
+			"trouvaille.iles_basses.fromager": true,
+			"trouvaille.itondo.ponton_passeur": true,
+			"trouvaille.mangrove.racines": true
+		},
+		"moment": "matin",
+		"party": {
+			"actifs": [
+				"sika"
+			],
+			"cauris": 0.0,
+			"chef": "sika",
+			"membres": {
+				"sika": {
+					"arme": "baton"
+				}
+			},
+			"reserve": [],
+			"sac": {
+				"baume": 2.0
+			}
+		},
+		"place": "sentier_falaises",
+		"play_time": 913.5791666661798,
+		"position": [
+			0.8139534592628479,
+			0.0,
+			29.407407760620117
+		],
+		"recolte": {
+			"gue_hippopotames": [
+				"herbe_gue_1"
+			],
+			"iles_basses": [
+				"herbe_ile_1"
+			],
+			"mangrove": [
+				"herbe_mangrove_1"
+			]
+		},
+		"yaw": 0.0
+	}
+}

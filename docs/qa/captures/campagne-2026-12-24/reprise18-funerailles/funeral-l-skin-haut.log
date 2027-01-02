@@ -1,0 +1,177 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_43037] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+Graphismes : niveau haut (Mac15,3)
+[4m
+
+res://tests/integration/test_fleuve_funeral.gd
+[0m* test_same_funeral_boat_keeps_its_dressing_and_linear_motion_then_restores_its_home
+* test_actual_return_boats_carry_their_eight_real_passengers_without_accumulating_offsets
+* test_children_return_only_when_the_existing_vannes_choice_allows_it
+* test_reduced_motion_and_completed_reload_do_not_replay_the_departure_or_rewards
+* test_old_canonical_lines_keep_their_anchors_and_restore_the_correct_tableau
+* test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing_the_hull
+* test_mourning_faces_remain_above_the_real_dialogue_panel
+* test_rower_grips_touch_real_skin_without_cutting_the_fingers
+[31m    [Failed]:  [0m[50] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[40] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[44] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[40] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[76] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[74] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[72] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[75] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[48] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[53] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[56] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[53] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[57] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[46] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[52] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[31m    [Failed]:  [0m[46] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+      at line 181
+[1m7/8 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_boat_contact.gd
+[0m* test_push_touches_the_real_stern_before_the_canoe_moves
+* test_handoff_skip_and_reduced_keep_one_hull_and_restore_it
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_paddle.gd
+[0m* test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+[1m1/1 passed.
+[0m[4m
+
+res://tests/unit/test_chapter9_story.gd
+[0m* test_every_trigger_plays_a_known_scene_of_the_chapter
+* test_placed_fights_use_chapter9_encounters
+* test_the_betrayal_is_written_whatever_the_player_does
+* test_the_ambush_can_never_be_lost
+* test_the_choice_sets_the_flag_read_by_chapters_12_and_14
+* test_modou_always_lives
+* test_the_vannes_close_after_step_ten
+* test_no_alma_and_no_face_in_the_closing_dream
+* test_the_chapter_is_listed_and_starts_at_the_mud_track
+* test_spared_toll_guards_are_recorded
+* test_both_choices_are_played_by_the_bot
+[1m11/11 passed.
+[0m[4m
+
+res://tests/unit/test_ch9_staging.gd
+[0m* test_modou_has_a_body_in_both_scenes_and_yields_to_his_fighter
+* test_pa_eboa_dies_on_the_bank_before_a_floating_pirogue
+* test_modou_leaves_the_tower_by_the_river
+* test_the_feast_frames_those_who_speak
+* test_the_tower_shows_the_jump_the_lever_and_the_chain
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_story_checkpoint.gd
+[0m* test_inserted_staging_does_not_repeat_the_loyalty_gain_before_the_saved_line
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_checkpoint_after_payment_still_resumes_after_payment_when_steps_are_added
+* test_unmade_choice_is_still_a_choice_after_wording_and_order_change
+* test_rewritten_line_uses_its_successor_without_replaying_a_gain
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_main_checkpoint_after_showing_sika_does_not_repeat_four_points
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_qa_checkpoint_keeps_the_line_after_an_inserted_approach
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_french_checkpoint_resumes_the_same_line_in_english
+* test_unknown_legacy_scene_keeps_its_index_without_inventing_a_choice
+* test_identical_lines_keep_distinct_checkpoints_when_camera_metadata_changes
+[1m9/9 passed.
+[0m[4m
+
+res://tests/unit/test_i18n.gd
+[0m* test_french_is_the_source
+* test_data_and_code_in_english
+* test_identifiers_stay_french_in_stories
+* test_a_scene_hour_and_look_bone_are_not_translated_as_words
+* test_caches_follow_the_language
+* test_unknown_language_falls_back_to_french
+* test_first_language_from_phone
+* test_language_kept_in_player_settings
+* test_launch_option
+* test_every_static_var_is_classified
+* test_objective_kept_french_and_shown_translated
+* test_team_card_names_the_weapon_in_the_language
+* test_dialogue_aid_buttons_follow_the_language
+[1m13/13 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_fleuve_funeral.gd
+[0m- test_rower_grips_touch_real_skin_without_cutting_the_fingers
+[31m    [Failed]:  [0m[50] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[40] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[44] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[40] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[76] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[74] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[72] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[75] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[48] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[53] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[56] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[53] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[57] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[46] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[52] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+[31m    [Failed]:  [0m[46] expected to equal [0]:  la vraie peau ne coupe pas la hampe
+          at line 181
+
+Totals
+------
+Warnings              4
+
+Scripts               7
+Tests                49
+Passing Tests        48
+Failing Tests         1
+Asserts           1384/1400
+Time              19.599s
+
+
+[31m---- 1 failing tests ----
+[0m

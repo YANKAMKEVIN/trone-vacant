@@ -1,0 +1,364 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_45700] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+Graphismes : niveau moyen (Mac15,3)
+[4m
+
+res://tests/integration/test_fleuve_stab.gd
+[0m* test_the_real_spear_tip_reaches_pa_eboas_torso_before_the_fall
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_saved_caption_restores_the_stab_tableau_without_replaying_or_rewards
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m* test_the_real_skin_does_not_snap_back_upright_at_the_fall_clip_start
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_funeral.gd
+[0m* test_same_funeral_boat_keeps_its_dressing_and_linear_motion_then_restores_its_home
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_actual_return_boats_carry_their_eight_real_passengers_without_accumulating_offsets
+Graphismes : niveau moyen (Mac15,3)
+* test_children_return_only_when_the_existing_vannes_choice_allows_it
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_reduced_motion_and_completed_reload_do_not_replay_the_departure_or_rewards
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_old_canonical_lines_keep_their_anchors_and_restore_the_correct_tableau
+Graphismes : niveau moyen (Mac15,3)
+* test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing_the_hull
+Graphismes : niveau moyen (Mac15,3)
+* test_mourning_faces_remain_above_the_real_dialogue_panel
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_rower_grips_touch_real_skin_without_cutting_the_fingers
+Graphismes : niveau moyen (Mac15,3)
+* test_ekwallas_feet_do_not_pivot_without_a_step_while_he_watches_the_departure
+Graphismes : niveau moyen (Mac15,3)
+* test_grips_restore_the_same_real_skin_pose_without_sampling_the_animation_start
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[1m10/10 passed.
+[0m[4m
+
+res://tests/unit/test_performance_palm.gd
+[0m* test_wrist_and_index_define_a_rest_palm_without_a_thumb
+* test_the_fallback_rotates_with_the_hand_and_matches_the_thumb_reference
+* test_a_rig_without_an_index_does_not_fabricate_a_palm
+* test_essombas_coincident_knuckle_uses_the_measured_skin_surface
+* test_the_measured_surface_stays_with_the_modified_hand_during_reading
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_apprenti_care.gd
+[0m* test_herb_absent_does_not_play_or_award_care
+* test_measured_finger_pads_press_the_herb_before_reward
+[33m    --- Awaiting 12 idle frames  ---
+[0mAPPRENTI_PAD Index (2.474291, 7.106254, -9.588715) -> (2.472, 7.103, -9.59)
+APPRENTI_PAD Middle (2.464996, 7.103985, -9.605004) -> (2.465, 7.104, -9.605)
+APPRENTI_HERBE Index 0.00352003089261
+APPRENTI_HERBE Middle 0.00053372649589
+* test_skip_and_reduced_keep_caption_and_same_rewards_once
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_2d_and_legacy_keep_their_caption_and_rewards
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 16 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 16 idle frames  ---
+[0m* test_old_caption_checkpoint_does_not_replay_the_new_take
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 16 idle frames  ---
+[0m* test_saved_new_tableau_restores_one_herb_without_replaying_or_awarding
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_real_hand_surfaces_stay_clear_during_approach_press_and_withdrawal
+APPRENTI_CONTACT 2.2 0
+APPRENTI_CONTACT 2.25 0
+APPRENTI_CONTACT 2.3 0
+APPRENTI_CONTACT 2.375 0
+APPRENTI_CONTACT 2.4 0
+APPRENTI_CONTACT 2.5 0
+APPRENTI_CONTACT 2.5 0
+APPRENTI_CONTACT 2.6 0
+APPRENTI_CONTACT 2.625 0
+APPRENTI_CONTACT 2.7 0
+APPRENTI_CONTACT 2.75 0
+APPRENTI_CONTACT 2.8 0
+APPRENTI_CONTACT 2.875 0
+APPRENTI_CONTACT 2.9 0
+APPRENTI_CONTACT 3.0 0
+APPRENTI_CONTACT 3.0 0
+APPRENTI_CONTACT 3.125 0
+APPRENTI_CONTACT 3.25 0
+APPRENTI_CONTACT 3.375 0
+APPRENTI_CONTACT 3.5 0
+APPRENTI_CONTACT 3.625 0
+APPRENTI_CONTACT 3.75 0
+APPRENTI_CONTACT 3.875 0
+APPRENTI_CONTACT 4.0 0
+APPRENTI_CONTACT 4.125 0
+APPRENTI_CONTACT 4.25 0
+APPRENTI_CONTACT 4.375 0
+APPRENTI_CONTACT 4.5 0
+APPRENTI_CONTACT 4.625 0
+APPRENTI_CONTACT 4.75 0
+APPRENTI_CONTACT 4.875 0
+APPRENTI_CONTACT 5.0 0
+APPRENTI_CONTACT 5.125 0
+APPRENTI_CONTACT 5.25 0
+APPRENTI_CONTACT 5.375 0
+APPRENTI_CONTACT 5.5 0
+APPRENTI_CONTACT 5.625 0
+APPRENTI_CONTACT 5.75 0
+APPRENTI_CONTACT 5.875 0
+APPRENTI_CONTACT 6.0 0
+APPRENTI_CONTACT 6.125 0
+APPRENTI_CONTACT 6.25 0
+APPRENTI_CONTACT 6.375 0
+APPRENTI_CONTACT 6.5 0
+APPRENTI_CONTACT 6.625 0
+APPRENTI_CONTACT 6.75 0
+APPRENTI_CONTACT 6.875 0
+APPRENTI_CONTACT 7.0 0
+APPRENTI_CONTACT 7.125 0
+APPRENTI_CONTACT 7.25 0
+APPRENTI_CONTACT 7.375 0
+APPRENTI_CONTACT 7.5 0
+APPRENTI_CONTACT 7.625 0
+APPRENTI_CONTACT 7.75 0
+APPRENTI_CONTACT 7.875 0
+APPRENTI_CONTACT 8.0 0
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_confession.gd
+[0m* test_real_hand_and_body_do_not_intersect_the_same_knife_during_the_three_tableaux
+Graphismes : niveau moyen (Mac15,3)
+* test_belt_handoff_keeps_the_knife_in_place_without_stretching
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_kame_really_blocks_the_line_to_etonde_and_faces_remain_above_the_dialogue
+Graphismes : niveau moyen (Mac15,3)
+* test_legacy_reduced_and_saved_lines_restore_the_right_tableau_without_rewards
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m* test_index_only_legacy_saves_keep_the_three_canonical_lines
+Graphismes : niveau moyen (Mac15,3)
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_chapter9_story.gd
+[0m* test_every_trigger_plays_a_known_scene_of_the_chapter
+* test_placed_fights_use_chapter9_encounters
+* test_the_betrayal_is_written_whatever_the_player_does
+* test_the_ambush_can_never_be_lost
+* test_the_choice_sets_the_flag_read_by_chapters_12_and_14
+* test_modou_always_lives
+* test_the_vannes_close_after_step_ten
+* test_no_alma_and_no_face_in_the_closing_dream
+* test_the_chapter_is_listed_and_starts_at_the_mud_track
+* test_spared_toll_guards_are_recorded
+* test_both_choices_are_played_by_the_bot
+[1m11/11 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_pole_drop.gd
+[0m* test_released_pole_falls_from_the_hand_without_teleporting
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_restore_and_reduced_motion_put_the_pole_at_the_final_water_point
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m* test_the_dropped_pole_does_not_cut_through_the_real_body
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_real_finger_skin_holds_the_actual_wood_without_penetration
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_bank_fall.gd
+[0m* test_the_real_torso_and_head_do_not_sink_during_the_bank_fall
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m* test_skip_reduced_motion_and_restored_tableau_keep_the_supported_body_and_state
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_boat_contact.gd
+[0m* test_push_touches_the_real_stern_before_the_canoe_moves
+Graphismes : niveau moyen (Mac15,3)
+* test_handoff_skip_and_reduced_keep_one_hull_and_restore_it
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_paddle.gd
+[0m* test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_chenal_paddle.gd
+[0m* test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+* test_skip_reduced_motion_and_handoff_keep_one_paddle
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/test_ch9_staging.gd
+[0m* test_modou_has_a_body_in_both_scenes_and_yields_to_his_fighter
+* test_pa_eboa_dies_on_the_bank_before_a_floating_pirogue
+* test_modou_leaves_the_tower_by_the_river
+* test_the_feast_frames_those_who_speak
+* test_the_tower_shows_the_jump_the_lever_and_the_chain
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_i18n.gd
+[0m* test_french_is_the_source
+* test_data_and_code_in_english
+* test_identifiers_stay_french_in_stories
+* test_a_scene_hour_and_look_bone_are_not_translated_as_words
+* test_caches_follow_the_language
+* test_unknown_language_falls_back_to_french
+* test_first_language_from_phone
+* test_language_kept_in_player_settings
+* test_launch_option
+* test_every_static_var_is_classified
+* test_objective_kept_french_and_shown_translated
+* test_team_card_names_the_weapon_in_the_language
+* test_dialogue_aid_buttons_follow_the_language
+[1m13/13 passed.
+[0m[4m
+
+res://tests/unit/test_story_checkpoint.gd
+[0m* test_inserted_staging_does_not_repeat_the_loyalty_gain_before_the_saved_line
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_checkpoint_after_payment_still_resumes_after_payment_when_steps_are_added
+* test_unmade_choice_is_still_a_choice_after_wording_and_order_change
+* test_rewritten_line_uses_its_successor_without_replaying_a_gain
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_main_checkpoint_after_showing_sika_does_not_repeat_four_points
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_qa_checkpoint_keeps_the_line_after_an_inserted_approach
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_french_checkpoint_resumes_the_same_line_in_english
+* test_unknown_legacy_scene_keeps_its_index_without_inventing_a_choice
+* test_identical_lines_keep_distinct_checkpoints_when_camera_metadata_changes
+[1m9/9 passed.
+[0m[4m
+
+res://tests/integration/test_gorge_surface_reference.gd
+[0m* test_real_kneeling_soles_and_skull_are_supported_without_cloth_under_the_floor
+Graphismes : niveau moyen (Mac15,3)
+GORGE_MODELS res://assets/personnages/alma/alma.glb res://assets/personnages/ndeye/ndeye.glb
+GORGE_NECK_SUPPORT 4.6 {"contact_crane":"(-98.26174, 7.109654, 97.39522)","contact_main":"(-98.26501, 7.104765, 97.39462)","croisements":0,"hauteur_main":-0.0000462532043457031,"sommet_bas":0.00591347290417968,"surface":0.00591347290417968}
+GORGE_NECK_SUPPORT 5.3 {"contact_crane":"(-98.24658, 7.109313, 97.42149)","contact_main":"(-98.24592, 7.10431, 97.4233)","croisements":0,"hauteur_main":-0.000332355499267578,"sommet_bas":0.00601080094160777,"surface":0.00536095172365502}
+GORGE_NECK_SUPPORT 6.2 {"contact_crane":"(-98.24661, 7.109499, 97.42155)","contact_main":"(-98.24596, 7.104508, 97.42336)","croisements":0,"hauteur_main":-0.000305652618408203,"sommet_bas":0.00599120065896894,"surface":0.00534933223910487}
+GORGE_NECK_SUPPORT 8.0 {"contact_crane":"(-98.2466, 7.109401, 97.42155)","contact_main":"(-98.24594, 7.10445, 97.42334)","croisements":0,"hauteur_main":-0.000262737274169922,"sommet_bas":0.00595115453336816,"surface":0.00530680194829952}
+GORGE_SURFACE_REFERENCE [{"feet":{"error":"","frame":2825,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1594772338867,7.16056489944458,97.3029632568359],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7980880737305,7.5644588470459,97.5309219360352],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.109654426574707,"time":4.6},{"feet":{"error":"","frame":2831,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15788888931274,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7991943359375,7.5640115737915,97.5314712524414],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.104642391204834,"time":5.3},{"feet":{"error":"","frame":2837,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15798425674438,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7992477416992,7.56398296356201,97.5314559936523],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.104813575744629,"time":6.2},{"feet":{"error":"","frame":2843,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15792798995972,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"contact","robe":{"active_shapes":{},"bones":{"Head":[-97.7992172241211,7.56400012969971,97.5314636230469],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.10471248626709,"time":8.0},{"feet":{"error":"","frame":2849,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15748119354248,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7956695556641,7.56555461883545,97.5324172973633],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.110797882080078,"time":0.1},{"feet":{"error":"","frame":2855,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.1577453613281,7.15761089324951,97.3049774169922],"Hips":[-97.7632904052734,7.1847710609436,96.9627838134766],"LeftFoot":[-97.2578659057617,7.10695743560791,96.346305847168],"LeftLeg":[-97.5146331787109,7.23108100891113,96.5701370239258],"RightFoot":[-97.1358032226562,7.1047945022583,96.5032501220703],"RightLeg":[-97.3610916137695,7.24843835830688,96.7479782104492]},"group_minima":{"mixamorig_LeftFoot":0.00547647476196289,"mixamorig_LeftLeg":0.0839743614196777,"mixamorig_LeftToeBase":0.00447273254394531,"mixamorig_LeftUpLeg":0.0749020576477051,"mixamorig_RightFoot":0.00356864929199219,"mixamorig_RightLeg":0.0857696533203125,"mixamorig_RightToeBase":0.00124311447143555,"mixamorig_RightUpLeg":0.0778307914733887},"minimum":0.00124311447143555,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":32,"Right":34},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7525863647461,7.57890033721924,97.5439605712891],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.111110210418701,"time":0.6},{"feet":{"error":"","frame":2861,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.0826110839844,7.42590522766113,97.2373275756836],"Hips":[-97.7632904052734,7.14637899398804,96.9627838134766],"LeftFoot":[-97.2504806518555,7.11431646347046,96.3396606445312],"LeftLeg":[-97.5145645141602,7.20706176757812,96.5700759887695],"RightFoot":[-97.0552825927734,7.103919506073,96.5664901733398],"RightLeg":[-97.3253936767578,7.19872808456421,96.7885894775391]},"group_minima":{"mixamorig_LeftFoot":0.0523629188537598,"mixamorig_LeftLeg":0.0678248405456543,"mixamorig_LeftToeBase":0.202822208404541,"mixamorig_LeftUpLeg":0.0133509635925293,"mixamorig_RightFoot":0.0354213714599609,"mixamorig_RightLeg":0.0615034103393555,"mixamorig_RightToeBase":0.158654689788818,"mixamorig_RightUpLeg":0.016273021697998},"minimum":0.0133509635925293,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7526779174805,7.57888126373291,97.5439376831055],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.422589302062988,"time":1.2},{"feet":{"error":"","frame":2867,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-98.064582824707,7.57375621795654,97.0221405029297],"Hips":[-97.7632904052734,7.17350244522095,96.9627838134766],"LeftFoot":[-97.2555618286133,7.11261987686157,96.34423828125],"LeftLeg":[-97.519645690918,7.20536518096924,96.5746459960938],"RightFoot":[-97.0595550537109,7.103919506073,96.5703353881836],"RightLeg":[-97.3296661376953,7.19872760772705,96.7924423217773]},"group_minima":{"mixamorig_LeftFoot":0.0506668090820312,"mixamorig_LeftLeg":0.0661282539367676,"mixamorig_LeftToeBase":0.201126098632812,"mixamorig_LeftUpLeg":0.0113158226013184,"mixamorig_RightFoot":0.0354213714599609,"mixamorig_RightLeg":0.0615034103393555,"mixamorig_RightToeBase":0.158654689788818,"mixamorig_RightUpLeg":0.0215110778808594},"minimum":0.0113158226013184,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7526702880859,7.57888269424438,97.5439376831055],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.580803871154785,"time":2.4},{"feet":{"error":"","frame":2873,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-97.8516845703125,7.68578338623047,97.0294036865234],"Hips":[-97.7632904052734,7.18333387374878,96.9627838134766],"LeftFoot":[-97.2639999389648,7.1070237159729,96.3518295288086],"LeftLeg":[-97.5280838012695,7.19976902008057,96.5822448730469],"RightFoot":[-97.3662872314453,7.15319728851318,96.8465194702148],"RightLeg":[-97.4854125976562,7.48435688018799,96.9326705932617]},"group_minima":{"mixamorig_LeftFoot":0.000999927520751953,"mixamorig_LeftLeg":0.0690150260925293,"mixamorig_LeftToeBase":0.109896659851074,"mixamorig_LeftUpLeg":0.0231156349182129,"mixamorig_RightFoot":0.0511608123779297,"mixamorig_RightLeg":0.144405841827393,"mixamorig_RightToeBase":0.0577149391174316,"mixamorig_RightUpLeg":0.0901565551757812},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":8},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.752571105957,7.57890462875366,97.5439682006836],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.633294105529785,"time":3.3},{"feet":{"error":"","frame":2879,"missing_bindings":0,"rest_error":0.0000108316580735845,"sides":{"Left":{"contacts":0,"minimum":0.0155234336853027,"vertices":632},"Right":{"contacts":24,"minimum":0.000999927520751953,"vertices":730}}},"patient_legs":{"active_shapes":{},"bones":{"Head":[-97.8066024780273,7.68578433990479,96.8339080810547],"Hips":[-97.7597427368164,7.18333387374878,96.9343414306641],"LeftFoot":[-97.2659530639648,7.1070237159729,97.5497436523438],"LeftLeg":[-97.4364242553711,7.19976902008057,97.2435302734375],"RightFoot":[-97.7285614013672,7.15319728851318,97.3468322753906],"RightLeg":[-97.7880630493164,7.48435688018799,97.21240234375]},"group_minima":{"mixamorig_LeftFoot":0.000999927520751953,"mixamorig_LeftLeg":0.0690150260925293,"mixamorig_LeftToeBase":0.109896659851074,"mixamorig_LeftUpLeg":0.0231156349182129,"mixamorig_RightFoot":0.0511608123779297,"mixamorig_RightLeg":0.144405841827393,"mixamorig_RightToeBase":0.0577144622802734,"mixamorig_RightUpLeg":0.0901565551757812},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000367164611816406,"support_foot":{"Left":8},"vertices":3798},"phase":"retrait","robe":{"active_shapes":{},"bones":{"Head":[-97.7523880004883,7.57894277572632,97.5440139770508],"Hips":[-97.7078247070312,7.29078722000122,97.5492401123047],"LeftFoot":[-97.7098541259766,7.12433004379272,97.6159286499023],"LeftLeg":[-98.023681640625,7.15393733978271,97.5069808959961],"RightFoot":[-97.6659851074219,7.11088943481445,97.4387817382812],"RightLeg":[-97.9933853149414,7.15774393081665,97.3932037353516]},"group_minima":{"mixamorig_LeftFoot":0.06512451171875,"mixamorig_LeftLeg":0.00344514846801758,"mixamorig_LeftToeBase":0.0155234336853027,"mixamorig_LeftUpLeg":0.0758590698242188,"mixamorig_RightFoot":0.0404796600341797,"mixamorig_RightLeg":0.00673770904541016,"mixamorig_RightToeBase":0.000999927520751953,"mixamorig_RightUpLeg":0.0699105262756348},"minimum":0.000999927520751953,"missing_bindings":0,"rest_error":0.0000277714152616682,"support_foot":{"Right":24},"vertices":9466},"skull_minimum":0.681770801544189,"time":4.8}]
+* test_tanos_palms_rest_on_his_own_legs_instead_of_hanging_over_the_patient
+Graphismes : niveau moyen (Mac15,3)
+TANO_PALM_SURFACES [{"bone_error":0.00000799324698164128,"side":"Left","surface":{"contact_signed_minimum":0.00219917297363281,"intersections":{"crossings":0,"edges":512,"error":"","examples":[],"max_edge_plane_depth":0.0},"minimum":0.00411853106152817,"palm_contacts":4,"palm_minimum":0.00411853106152817,"signed_minimum":-0.0123648643493652,"triangles":8789,"worst_group":"mixamorig_LeftHand","worst_point":"(-98.72523, 7.612911, 97.26054)","worst_surface":"(-98.76089, 7.625276, 97.29865)"},"time":5.3},{"bone_error":0.0000019073486328125,"side":"Right","surface":{"contact_signed_minimum":0.0113082844763994,"intersections":{"crossings":0,"edges":656,"error":"","examples":[],"max_edge_plane_depth":0.0},"minimum":0.0116797315445599,"palm_contacts":1,"palm_minimum":0.0116797315445599,"signed_minimum":0.0113082844763994,"triangles":8905,"worst_group":"mixamorig_RightHand","worst_point":"(-98.8048, 7.638416, 97.6188)","worst_surface":"(-98.80818, 7.637778, 97.60764)"},"time":5.3},{"bone_error":0.00000875356636242941,"side":"Left","surface":{"contact_signed_minimum":0.0022130012512207,"intersections":{"crossings":0,"edges":512,"error":"","examples":[],"max_edge_plane_depth":0.0},"minimum":0.00411156593923884,"palm_contacts":4,"palm_minimum":0.00411156593923884,"signed_minimum":-0.0120244026184082,"triangles":8790,"worst_group":"mixamorig_LeftHand","worst_point":"(-98.72525, 7.612917, 97.26055)","worst_surface":"(-98.76147, 7.624942, 97.29874)"},"time":6.6},{"bone_error":0.00000832760269986466,"side":"Right","surface":{"contact_signed_minimum":0.011389272287488,"intersections":{"crossings":0,"edges":656,"error":"","examples":[],"max_edge_plane_depth":0.0},"minimum":0.0117617095365555,"palm_contacts":1,"palm_minimum":0.0117617095365555,"signed_minimum":0.011389272287488,"triangles":8903,"worst_group":"mixamorig_RightHand","worst_point":"(-98.80479, 7.638382, 97.6189)","worst_surface":"(-98.8082, 7.63774, 97.60767)"},"time":6.6},{"bone_error":0.00000238418579101562,"side":"Left","surface":{"contact_signed_minimum":0.0022130012512207,"intersections":{"crossings":0,"edges":512,"error":"","examples":[],"max_edge_plane_depth":0.0},"minimum":0.00411156593923884,"palm_contacts":4,"palm_minimum":0.00411156593923884,"signed_minimum":-0.0120229721069336,"triangles":8718,"worst_group":"mixamorig_LeftHand","worst_point":"(-98.72524, 7.612917, 97.26056)","worst_surface":"(-98.76147, 7.62494, 97.29874)"},"time":8.0},{"bone_error":0.00000143051147460938,"side":"Right","surface":{"contact_signed_minimum":0.0113995904102921,"intersections":{"crossings":0,"edges":656,"error":"","examples":[],"max_edge_plane_depth":0.0},"minimum":0.011771212556722,"palm_contacts":1,"palm_minimum":0.011771212556722,"signed_minimum":0.0113995904102921,"triangles":8801,"worst_group":"mixamorig_RightHand","worst_point":"(-98.80479, 7.638389, 97.61891)","worst_surface":"(-98.80821, 7.637746, 97.60767)"},"time":8.0}]
+* test_the_neck_support_remains_real_through_one_complete_breath
+Graphismes : niveau moyen (Mac15,3)
+[1m3/3 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_foot_support.gd
+[0m* test_played_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT played 0 {"error":"","frame":3251,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT played 1 {"error":"","frame":3251,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_skipped_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT skip 0 {"error":"","frame":3268,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT skip 1 {"error":"","frame":3268,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_reduced_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT reduced 0 {"error":"","frame":3284,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT reduced 1 {"error":"","frame":3284,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_restored_care_has_real_support_under_both_peoples_feet
+TAMO_FOOT_SUPPORT restore 0 {"error":"","frame":3300,"missing_bindings":0,"rest_error":0.0000109568836705876,"sides":{"Left":{"contacts":4,"minimum":0.00827789306640625,"vertices":456},"Right":{"contacts":12,"minimum":0.00180387496948242,"vertices":505}}}
+TAMO_FOOT_SUPPORT restore 1 {"error":"","frame":3300,"missing_bindings":0,"rest_error":0.00000776234628574457,"sides":{"Left":{"contacts":9,"minimum":0.00387287139892578,"vertices":695},"Right":{"contacts":13,"minimum":0.00162172317504883,"vertices":769}}}
+* test_the_whole_descent_and_recovery_keep_shoes_out_of_the_ground
+* test_sika_keeps_her_hands_clear_of_the_real_head_before_reaching_the_wound
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_ngono_reference.gd
+[0m* test_the_real_bodies_hold_the_hand_above_the_carpet_during_reading
+* test_lids_close_while_the_canonical_words_are_still_visible
+[33m    --- Awaiting 0.65 seconds  ---
+[0m[33m    --- Awaiting 0.7 seconds  ---
+[0m* test_reduced_motion_and_reload_restore_the_final_lids_without_replaying
+* test_fast_end_cancels_the_tween_without_touching_a_reused_face
+[33m    --- Awaiting 1.3 seconds  ---
+[0m* test_the_2d_story_keeps_the_same_words_without_a_3d_cue
+* test_both_fallen_bodies_remain_above_the_floor_after_the_stroke
+* test_a_checkpoint_from_another_scene_does_not_skip_the_eye_motion
+* test_a_played_fall_reaches_the_last_clip_frame_before_the_next_line
+* test_akissi_and_essomba_stay_in_the_shot_during_the_complete_crossing
+* test_the_threat_keeps_the_blade_up_and_away_from_ebongues_face
+[1m10/10 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_palace_performance.gd
+[0m* test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose
+* test_death_take_is_only_on_the_price_branch_before_the_last_words
+* test_saved_fall_restores_the_final_pose_without_a_second_film
+* test_skip_reduced_motion_and_full_take_agree_then_restore_control
+* test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              4
+
+Scripts              18
+Tests               103
+Passing Tests       103
+Asserts            4181
+Time              168.34s
+
+
+[32m---- All tests passed! ----
+[0m

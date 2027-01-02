@@ -1,0 +1,210 @@
+[
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1644,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00528322557089369,
+    "main": "Left",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1641,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.0052684547985041,
+    "main": "Left",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1638,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00461956767568923,
+    "main": "Left",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1646,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.0052714163013412,
+    "main": "Left",
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1767,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00336370651866087,
+    "main": "Right",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1761,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00535115811479255,
+    "main": "Right",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1758,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00560108051781063,
+    "main": "Right",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 1766,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00323139901495851,
+    "main": "Right",
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2036,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00453960514723326,
+    "main": "Left",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2040,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00453991948025082,
+    "main": "Left",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2037,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00454016768578341,
+    "main": "Left",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2035,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.0045414287368973,
+    "main": "Left",
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2066,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00188258909250965,
+    "main": "Right",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2047,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00188820675042096,
+    "main": "Right",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2050,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00188521537061196,
+    "main": "Right",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 2068,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00188525842748305,
+    "main": "Right",
+    "temps": 8.0
+  }
+]

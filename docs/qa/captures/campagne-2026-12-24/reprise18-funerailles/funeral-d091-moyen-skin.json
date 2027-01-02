@@ -1,0 +1,243 @@
+[
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 513,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.0100033000673388,
+    "main": "Left",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 513,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00534533833308544,
+    "main": "Left",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 513,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00944803215195076,
+    "main": "Left",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 513,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00534533833308544,
+    "main": "Left",
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 655,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00447325266272338,
+    "main": "Right",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 657,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00132986122015238,
+    "main": "Right",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 657,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00210609456331611,
+    "main": "Right",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_0_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 657,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00132986122015238,
+    "main": "Right",
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 779,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00265212240731565,
+    "main": "Left",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 1,
+      "edges": 779,
+      "error": "",
+      "examples": [
+        {
+          "a": "(53.21517, 1.573996, -52.36356)",
+          "b": "(53.20613, 1.594048, -52.37391)",
+          "edge_plane_depth": 0.00235783751122653,
+          "position": "(53.21111, 1.583014, -52.36822)"
+        }
+      ],
+      "max_edge_plane_depth": 0.00235783751122653
+    },
+    "ecart_peau_bois": 0.000589472085298676,
+    "main": "Left",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 2,
+      "edges": 779,
+      "error": "",
+      "examples": [
+        {
+          "a": "(52.74026, 1.574033, -50.6162)",
+          "b": "(52.72564, 1.584694, -50.62953)",
+          "edge_plane_depth": 0.00112051516771317,
+          "position": "(52.73612, 1.577054, -50.61998)"
+        },
+        {
+          "a": "(52.74026, 1.574033, -50.6162)",
+          "b": "(52.73014, 1.593041, -50.62748)",
+          "edge_plane_depth": 0.00112159235868603,
+          "position": "(52.73805, 1.578179, -50.61866)"
+        }
+      ],
+      "max_edge_plane_depth": 0.00112159235868603
+    },
+    "ecart_peau_bois": 0.000155104983631621,
+    "main": "Left",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 2,
+      "edges": 779,
+      "error": "",
+      "examples": [
+        {
+          "a": "(52.08454, 1.573996, -48.14481)",
+          "b": "(52.07055, 1.586069, -48.1576)",
+          "edge_plane_depth": 0.000609622860793024,
+          "position": "(52.08267, 1.575613, -48.14652)"
+        },
+        {
+          "a": "(52.08454, 1.573996, -48.14481)",
+          "b": "(52.0755, 1.594048, -48.15516)",
+          "edge_plane_depth": 0.00250146258622408,
+          "position": "(52.08037, 1.583252, -48.14959)"
+        }
+      ],
+      "max_edge_plane_depth": 0.00250146258622408
+    },
+    "ecart_peau_bois": 0.000589472085298676,
+    "main": "Left",
+    "temps": 8.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 821,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00474476885552389,
+    "main": "Right",
+    "temps": 0.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 822,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00321376358853844,
+    "main": "Right",
+    "temps": 1.25
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 823,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.000365419097517432,
+    "main": "Right",
+    "temps": 4.0
+  },
+  {
+    "acteur": "retour_1_3",
+    "croisements": {
+      "crossings": 0,
+      "edges": 822,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "ecart_peau_bois": 0.00321376358853844,
+    "main": "Right",
+    "temps": 8.0
+  }
+]

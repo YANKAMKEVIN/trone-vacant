@@ -1,0 +1,16 @@
+{
+  "source": "d091ea25117431585a869c8483cfc2bb0811ea18",
+  "patch_QA": {
+    "data/recit/interpretation_3d.json": "aab67d6b7a8e9bb7b89b600d0516c36942b4985ac3d8c961d1be846b317f9edc",
+    "tests/integration/test_fleuve_funeral.gd": "cb5089fb4705231fa5fa279c46aeabf2fd7009441f2bcbead8015c800f5cabb3",
+    "game/story/performance_prop.gd": "a3242d3e6422f792de881fbe76f2e4594da25d7a8d2ace7ba97e6fab48d19761",
+    "game/story/performance_two_hand_prop.gd": "32e294ead47fec6db06e60c36ccbda7a33690e5c3fca7e178692181c87870f09",
+    "assets/decor/recit/pagaie_prise_haute.tscn": "a0408964308e8a1407b1da7243bcecded835363d489a87493273922f75cffd0a"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 26.23455858277157,
+  "headless": true,
+  "audio": "Dummy",
+  "profil": "moyen"
+}
