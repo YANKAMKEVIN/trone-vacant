@@ -74,21 +74,22 @@ func test_four_real_arrivals_walk_around_the_child_and_mother_with_bounded_speed
     assert_false(preload("res://game/story/performance_zone_path.gd").blocked(a,b,box.position,box.end),"le trajet contourne les corps présents")
   take.settle();await Fixture.finish(self,d)
 func test_companions_after_four_seconds_of_dialogue_leave_the_care_and_child_camera_clear():
- var d:=await Fixture.create(self);d.play(Fixture.SCENE)
- await wait_physics_frames(240)
- d._next();var take:=Fixture.take(d);assert_not_null(take)
- if take==null:return
- take.set_process(false)
- var clock=preload("res://game/story/performance_approach_timing.gd")
- take._apply(clock.at(take.spec,5.4));await wait_process_frames(4)
- var target:Vector3=take.hero.pose._target(take.hero.pose.contacts.Left)
- _witness_rays(d,take.camera.global_position,target)
- take.time=float(take.spec.duree)-.001;take._process(.002);await wait_process_frames(4)
- assert_eq(str(d.runner.current().get("dit","")),"enfant_ekok")
- _witness_rays(d,d.staging.camera.global_position,target)
- var held:Array=take.actors.values().map(func(actor:Dictionary)->int:return actor.pose.get_instance_id())
- await Fixture.finish(self,d)
- for identity:int in held:assert_false(is_instance_id_valid(identity),"aucune pose de témoin après la scène")
+ for start:Vector2 in [Vector2(-4,9),Vector2(-6.3,9),Vector2(-8.5,10.4),Vector2(-6.8,12.4)]:
+  var d:=await Fixture.create(self,start);d.play(Fixture.SCENE)
+  await wait_physics_frames(240)
+  d._next();var take:=Fixture.take(d);assert_not_null(take)
+  if take==null:return
+  take.set_process(false)
+  var clock=preload("res://game/story/performance_approach_timing.gd")
+  take._apply(clock.at(take.spec,5.4));await wait_process_frames(4)
+  var target:Vector3=take.hero.pose._target(take.hero.pose.contacts.Left)
+  _witness_rays(d,take.camera.global_position,target)
+  take.time=float(take.spec.duree)-.001;take._process(.002);await wait_process_frames(4)
+  assert_eq(str(d.runner.current().get("dit","")),"enfant_ekok")
+  _witness_rays(d,d.staging.camera.global_position,target)
+  var held:Array=take.actors.values().map(func(actor:Dictionary)->int:return actor.pose.get_instance_id())
+  await Fixture.finish(self,d)
+  for identity:int in held:assert_false(is_instance_id_valid(identity),"aucune pose de témoin après la scène")
 func _witness_rays(d:StoryDirector,eye:Vector3,target:Vector3):
  for who:String in ["coumba","ndeye"]:
   var witness:=StagingCast.find(d.place,d.cast,who)
