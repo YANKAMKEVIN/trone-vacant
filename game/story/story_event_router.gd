@@ -24,6 +24,10 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 			seen[str(step.id)] = true
 			d.set_meta("prises_vues", seen)
 		if shown and bool(step.get("fin_au_noir", false)): d.card.hold()
+		if shown and step.has("cadre_sortie") and d.staging != null:
+			var frame: Dictionary = step.cadre_sortie
+			d.staging._film(str(frame.get("qui", d.place.player.hero)), str(frame.get("avec", "")), {"plan":str(frame.get("plan", "large")), "coupe":true})
+			d.staging._external_cut = true # La prochaine réplique coupe depuis ce plan tenu.
 		if shown and bool(step.get("didascalie_montree", false)): d.resume_visualized(true)
 		else: d.resume()
 		return

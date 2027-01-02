@@ -19,6 +19,8 @@ func test_the_caption_prepares_a_real_care_then_the_black_hides_the_exploration_
  assert_eq(str(take.actors.camp_blesse.model.id),"jeune_ekok")
  take.time=float(take.spec.duree)-.001;take._process(.002)
  assert_true(d.card.visible);assert_gte(d.card.modulate.a,.999,"le carton masque immédiatement le retour de caméra")
+ assert_true(d.staging.camera.current);assert_eq(str(d.staging.shot.get("plan","")),"large")
+ assert_eq(str(d.staging.shot.get("qui","")),"sika");assert_true(d.staging._external_cut,"la première rumeur garde une coupe franche")
  assert_eq(d.host.state.party.to_dict(),party)
  assert_eq(str(d.host.state.flags.get("ch8.etape","")),"camp")
  assert_almost_eq((StagingCast.find(d.place,d.cast,"camp_blesse").body as Node3D).position.x,112.9,.001)

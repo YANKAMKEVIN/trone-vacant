@@ -10,7 +10,12 @@
     {
       "evenement": "jeu_scene",
       "id": "ekok_soin_blesse",
-      "fin_au_noir": true
+      "fin_au_noir": true,
+      "cadre_sortie": {
+        "qui": "sika",
+        "avec": "camp_blesse",
+        "plan": "large"
+      }
     },
     {
       "cinematique": true
