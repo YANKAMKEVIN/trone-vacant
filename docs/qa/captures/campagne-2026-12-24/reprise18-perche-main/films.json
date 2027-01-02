@@ -1,0 +1,26 @@
+{
+  "prototype_1170": {
+    "path": "/private/tmp/rive-perche1170p.mp4",
+    "source_ref": "sediment://file_00000000510c9210a7aa08261c361504",
+    "sha256": "636c4dd87bfd694deac546307fea7f41dbacadf2f4b67bfaccdd23708d86b8d3",
+    "source": "93b6460b + correctif non committé identique au runtime de 5651f150",
+    "fps": 24,
+    "audio": false
+  },
+  "continu": {
+    "path": "/private/tmp/fleuve-5651f150-continu.mp4",
+    "source_ref": "sediment://file_00000000cebc9210826580fc5a3a208c",
+    "sha256": "423d3c72cb5fa8aa7b8fcb98bf6a57d7aaf3c85ca67ae32bb0655966ef5588cd",
+    "source": "5651f1504ac1dee82aa075d6b6e107513c897e32",
+    "fps": 4,
+    "audio": false
+  },
+  "cible_1170": {
+    "path": "/private/tmp/rive-perche1170-5651.mp4",
+    "source_ref": "sediment://file_0000000065749210bfdda5cb02a266df",
+    "sha256": "e3fd73e4ffa6fb7e716436a00826512fe8adf65282e982e8df3ab2d4e5d3d1db",
+    "source": "5651f1504ac1dee82aa075d6b6e107513c897e32",
+    "fps": 24,
+    "audio": false
+  }
+}

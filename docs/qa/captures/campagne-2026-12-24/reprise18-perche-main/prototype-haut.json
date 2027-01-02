@@ -1,0 +1,20 @@
+{
+  "source": "93b6460b16b3c433bb17db204a0afcdb5aaf5351",
+  "patch_non_committe": {
+    "data/recit/interpretation_3d.json": "176a5ac1a9109d180349644da53c488bbb85cdcf41f94883fe58b4d7d39f4144",
+    "game/story/performance_prop.gd": "9679b772af94f2ffb84a7f39c0376e8f789baeda54d9e6c6d476df9735a5f0f3",
+    "game/story/performance_prop_fall.gd": "4c1fbe1ae9b4c7e1050ce3c73e37e71320738ea6fc48862665c0d9185b43a456",
+    "game/story/performance_one_hand_prop.gd": "a1552bca5b0a5df2f4f33b9c93392557e4d29ad0addc27364582b0d2b3a40efa",
+    "tests/helpers/rigid_weapon_grip_probe.gd": "06d9a5ecd16c2a1c82c31b0a2527196dbb4b56edecaa814c0f906c064b49c8aa",
+    "tests/integration/test_fleuve_stab.gd": "f65639938ee842305cb92c7deb65ae46c1d09a86a91ad0ca338b5241d039fc30",
+    "game/characters/performance_pose.gd": "f11b65def7c2eec0d023a6088b307798ca4e1fbe5dd2c1bbdbfa2c2b57857a9e",
+    "game/characters/performance_clip_hands.gd": "dd5ae4d06edb63e247c8bbcb754335570a56413d0ca6181c5b8c8ed34653e62f",
+    "game/story/performance_clip.gd": "90ed9485a31890ecba3a901ae9ac796f7f75e68fd5a5c6f3054ee3bcb08609c4",
+    "game/story/scene_performance.gd": "24a1bc6a14f22e6ff5d8db671aa98055063a5bf2ac00a4e9e018bc4754106a86"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 22.8361014588736,
+  "headless": true,
+  "audio": "Dummy"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "deplacement_20ms": 0.0217932388186455,
+    "region": "Spine"
+  },
+  {
+    "deplacement_20ms": 0.0206340048462152,
+    "region": "Head"
+  },
+  {
+    "deplacement_20ms": 0.0193452350795269,
+    "region": "RightHand"
+  },
+  {
+    "deplacement_20ms": 0.0199863258749247,
+    "region": "RightForeArm"
+  }
+]

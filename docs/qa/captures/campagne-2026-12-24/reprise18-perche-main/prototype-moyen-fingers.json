@@ -1,0 +1,38 @@
+[
+  {
+    "ecart_peau_bois": 0.00109195126194626,
+    "intersections": {
+      "crossings": 0,
+      "edges": 564,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "minimum_radial": 0.0247694719582796,
+    "temps": 1.8
+  },
+  {
+    "ecart_peau_bois": 0.0011190624480538,
+    "intersections": {
+      "crossings": 0,
+      "edges": 564,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "minimum_radial": 0.0247898269444704,
+    "temps": 2.1
+  },
+  {
+    "ecart_peau_bois": 0.00141429933276594,
+    "intersections": {
+      "crossings": 0,
+      "edges": 564,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "minimum_radial": 0.0247205495834351,
+    "temps": 2.4
+  }
+]
