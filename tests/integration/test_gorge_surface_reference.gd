@@ -2,6 +2,7 @@ extends GutTest
 ## Le premier soin garde la surprise de Sika, avec des appuis mesurés sur les vrais maillages.
 const Lower := preload("res://tests/helpers/lower_body_surface_probe.gd")
 const Feet := preload("res://tests/helpers/foot_support_probe.gd")
+const Support=preload("res://tests/helpers/neck_support_surface.gd")
 const Surface := preload("res://tests/helpers/skin_contact_probe.gd")
 var names: Dictionary
 var reduced: bool
@@ -40,7 +41,7 @@ func test_real_kneeling_soles_and_skull_are_supported_without_cloth_under_the_fl
  var feet:=Feet.new();feet.model=take.hero.model;feet.place=place
  feet.texture_path="res://assets/personnages/alma/alma_0.jpg";take.hero.model.skeleton.add_child(feet)
  var legs:=Lower.new();legs.model=take.actors.ndeye.model;legs.place=place;take.actors.ndeye.model.skeleton.add_child(legs)
- var head:=Surface.new();head.model=take.actors.ndeye.model;head.region="Head";take.actors.ndeye.model.skeleton.add_child(head)
+ var head:=Surface.new();head.model=take.actors.ndeye.model;head.region="Head";head.triangle_region="Head";take.actors.ndeye.model.skeleton.add_child(head)
  var hand:=Surface.new();hand.model=take.actors.ndeye.model;hand.side="Left";take.actors.ndeye.model.skeleton.add_child(hand)
  var rows: Array=[]
  for phase: String in ["contact","retrait"]:
@@ -69,14 +70,11 @@ func test_real_kneeling_soles_and_skull_are_supported_without_cloth_under_the_fl
     var local:=place.to_local(point);skull=minf(skull,local.y-place.layout.ground_y(local.x,local.z))
    if phase=="contact":
     # La main libre remplace désormais le terrain sous la nuque : contrôler le vrai contact.
-    var lowest:=Vector3(0,INF,0)
-    var top:=-INF
-    for point:Vector3 in head.points:
-     if point.y<lowest.y:lowest=point
-    for point:Vector3 in hand.points:top=maxf(top,point.y)
-    var gap:=preload("res://tests/helpers/triangle_nearest.gd").nearest(lowest,preload("res://tests/helpers/triangle_nearest.gd").build(hand.triangles),hand.triangles)
-    assert_lt(sqrt(float(gap.distance)),.008,"nuque réellement soutenue par la main")
-    assert_lte(top-lowest.y,.003,"main sous le crâne")
+    var support:=Support.measure(head,hand)
+    assert_lt(float(support.surface),.008,"nuque réellement soutenue par la surface de la main")
+    assert_lte(float(support.hauteur_main),.003,"main sous le crâne")
+    assert_eq(int(support.croisements),0,"aucune traversée réelle de la nuque")
+    print("GORGE_NECK_SUPPORT ",at," ",JSON.stringify(support))
    rows.append({"phase":phase,"time":at,"robe":robe.result.duplicate(true),"feet":feet.result.duplicate(true),"skull_minimum":skull,"patient_legs":legs.result.duplicate(true)})
  print("GORGE_SURFACE_REFERENCE ",JSON.stringify(rows))
  var path:=OS.get_environment("TV_QA_GORGE_SURFACES")
@@ -111,4 +109,22 @@ func test_tanos_palms_rest_on_his_own_legs_instead_of_hanging_over_the_patient()
    assert_gte(float(report.contact_signed_minimum),-.003,"main du côté extérieur de la surface de contact")
    assert_eq(int(report.intersections.crossings),0,"aucune arête des doigts dans le corps")
  print("TANO_PALM_SURFACES ",JSON.stringify(reports))
+ take.settle();place.story._end(false);place.free();await wait_process_frames(3)
+
+func test_the_neck_support_remains_real_through_one_complete_breath():
+ var place:=await _place();var take:=_take(place,"gorge_soin_contact")
+ var model:CharacterModel=take.actors.ndeye.model
+ var head:=Surface.new();head.model=model;head.region="Head";head.triangle_region="Head";model.skeleton.add_child(head)
+ var hand:=Surface.new();hand.model=model;hand.side="Left";model.skeleton.add_child(hand)
+ var rows:Array=[]
+ for index in 29:
+  var clock:float=index*.1
+  take._apply(5.3);take.actors.ndeye.pose.clock=clock
+  await wait_process_frames(2);head.requested=true;hand.requested=true;await wait_process_frames(2)
+  var support:=Support.measure(head,hand);support.clock=clock;rows.append(support)
+  assert_lt(float(support.surface),.008,"même marge sur toute la respiration")
+  assert_lte(float(support.hauteur_main),.003,"la main reste sous la nuque")
+  assert_eq(int(support.croisements),0,"aucune traversée de peau")
+ var path:=OS.get_environment("TV_QA_GORGE_NECK_REPORT")
+ if not path.is_empty():FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(rows,"  "))
  take.settle();place.story._end(false);place.free();await wait_process_frames(3)
