@@ -14,6 +14,8 @@ var _cloth_ngono: RefCounted
 var _cloth: RefCounted
 var _surface_feet: RefCounted
 var last_surface_feet: Dictionary = {}
+var _surface_body: RefCounted
+var last_surface_body: Dictionary = {}
 var last_hip_drop: float = 0.0
 ## Hauteur de chaque appui d'un corps couché au-dessus du sol, après correction (mesure de test).
 var last_lying: Dictionary = {}
@@ -150,6 +152,16 @@ func _process_modification_with_delta(delta: float) -> void:
 			_surface_feet = preload("res://game/characters/performance_foot_surface.gd").new(skel, frame)
 		last_surface_feet = _surface_feet.measure()
 		var rise := float(last_surface_feet.lift)
+		if rise > 0.0:
+			skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) + parent_basis.inverse() * Vector3.UP * rise)
+			last_hip_drop -= rise
+	last_surface_body.clear()
+	var body_support: Array = angles.get("_appuis_corps", [])
+	if not body_support.is_empty() and float(body_support[0]) > 0.0:
+		if _surface_body == null:
+			_surface_body = preload("res://game/characters/performance_foot_surface.gd").new(skel, frame, "corps")
+		last_surface_body = _surface_body.measure()
+		var rise := float(last_surface_body.lift)
 		if rise > 0.0:
 			skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) + parent_basis.inverse() * Vector3.UP * rise)
 			last_hip_drop -= rise

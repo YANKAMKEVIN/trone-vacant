@@ -1,0 +1,9 @@
+# Appuis de la chute de Pa Eboa
+
+`capture_support_points.gd` est un script GUT d’atelier, à exécuter seulement dans une copie QA figée et un profil isolé **avant** Godot, en headless et avec le pilote audio Dummy. `TV_QA_TIER=haut` puis `TV_QA_TIER=moyen` choisissent les deux réglages. Le script écrit `/private/tmp/fleuve-support-<niveau>.json` ; son succès signifie que la collecte finit, pas que la scène est validée.
+
+Le script reconstruit uniquement la prise de rive, sans jouer le combat précédent ni prétendre constituer un parcours continu. `support_capture_probe.gd`, dérivé de l’outil du premier soin de Sika, relit la peau et les vêtements du corps entier après leurs modificateurs. À 21 instants de la chute, il conserve les quatre sommets les plus bas avec leurs vrais poids et points de liaison. Aucun masque de couleur ni sommet déplacé dans le modèle.
+
+Les deux réglages chargent ici le même fichier `sekou.glb`. Le lot conserve une enveloppe dédoublonnée de 31 points dans `appuis_surface.json`, sous `modeles.sekou.corps.berge`, avec l’empreinte de l’asset. Cette enveloppe est revérifiée après recalage de la vitesse sur le clip entier ; une nouvelle collecte peut retenir d’autres sommets minimaux et ne remplace pas automatiquement les données livrées. Le runtime conserve le mode `pieds` existant par défaut ; seul `_appuis_corps` active cette enveloppe. Il remonte le bassin seulement quand la peau mesurée passe sous le terrain, avec la marge existante de 1 mm.
+
+La validation indépendante reste `tests/integration/test_fleuve_bank_fall.gd` : maillages complets du buste et de la tête, 21 instants, deux réglages graphiques. Les captures natives vérifient ensuite la chute, son immobilité finale et le vrai panneau. Une nouvelle robe, animation ou retouche du mesh exige une nouvelle calibration et une nouvelle revue ; 31 points ne prouvent pas tous les contacts possibles de ce corps.

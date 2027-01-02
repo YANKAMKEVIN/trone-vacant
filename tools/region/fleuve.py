@@ -16,6 +16,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atelier  # noqa: E402
 import decor_fleuve as decor  # noqa: E402
+import fleuve_stage_clearance  # noqa: E402
 from forme import SIZE, X, Z, curve, near, noise, step  # noqa: E402
 from sol import Soil  # noqa: E402
 
@@ -152,6 +153,7 @@ def main():
         "props": [{"id": "foyer", "model": "res://assets/decor/chapitre1/foyer_pierre.glb", "position": [4.8, 0, 11.4], "yaw_deg": 0, "height": .5, "collider": "box"}],
         "trouvailles": atelier.finds(FINDS), "batisses": pieces, "semis_region": sows, "blocs": blocs, "hangings": [], "lueurs": LUEURS, "zones": [], "torches": [],
     }
+    fleuve_stage_clearance.apply(place)
     atelier.write(f"data/lieux/{PLACE}.json", place, 1)
     walk = lambda name, back=False, of=ROUTES: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(of[name][1])[::14]][::-1 if back else 1]
     ring = lambda *pts: [list(p) for p in pts]

@@ -1,5 +1,5 @@
 extends RefCounted
-## Enveloppe de vrais sommets skinnés : remonter le bassin seulement si un pied traverse le sol.
+## Enveloppe de vrais sommets skinnés : semelles par défaut, corps couché sur demande.
 const PATH := "res://data/personnages/appuis_surface.json"
 static var _data: Dictionary={}
 var _skel: Skeleton3D
@@ -10,7 +10,7 @@ var _bones: Array[int]=[]
 var _margin:=0.
 var _missing:=0
 
-func _init(skel: Skeleton3D,frame: Node3D) -> void:
+func _init(skel: Skeleton3D,frame: Node3D, group: String="pieds") -> void:
  _skel=skel;_frame=frame
  if _data.is_empty():_data=DataFile.load_dict(PATH,false)
  _margin=float(_data.get("marge_m",0.))
@@ -18,8 +18,8 @@ func _init(skel: Skeleton3D,frame: Node3D) -> void:
  if frame is KameModel:key=str(frame.player.get_meta("figure_originale",""))
  elif frame is CharacterModel:key=str(frame.entry.get("corps",frame.id))
  var entry: Dictionary=_data.get("modeles",{}).get(key,{})
- for side: String in entry.get("pieds",{}):
-  for point: Dictionary in entry.pieds[side]:
+ for side: String in entry.get(group,{}):
+  for point: Dictionary in entry[group][side]:
    var parts: Array=[]
    for part: Dictionary in point.liaisons:
     var bone:=skel.find_bone(str(part.os))

@@ -26098,7 +26098,8 @@
             ],
             "yaw": 180.0,
             "clip": "chute",
-            "clip_vitesse": 0.8
+            "clip_vitesse": 1.13,
+            "pose": "chute_appuyee"
           },
           {
             "temps": 5.2,
@@ -26108,8 +26109,9 @@
             ],
             "yaw": 180.0,
             "clip": "chute",
-            "clip_vitesse": 30.0,
-            "clip_fin": true
+            "clip_vitesse": 1.13,
+            "clip_fin": true,
+            "pose": "chute_appuyee"
           }
         ],
         "modou": [
@@ -27026,6 +27028,18 @@
             0,
             0
           ]
+        },
+        "chute_appuyee": {
+          "_sol": [
+            1,
+            0.12,
+            0
+          ],
+          "_appuis_corps": [
+            1,
+            0,
+            0
+          ]
         }
       },
       "pieds_au_sol": {
@@ -27106,16 +27120,16 @@
       "inserts": {
         "perche": {
           "point": [
-            -93.5,
-            0.16,
-            47.3
+            -94.0,
+            0.38,
+            48.0
           ],
           "de": [
-            -91.4,
-            1.44,
-            45.4
+            -90.8,
+            2.8,
+            48.6
           ],
-          "champ": 44
+          "champ": 52
         },
         "ekwalla": {
           "point": [
@@ -27135,30 +27149,35 @@
         {
           "duree": 1.6,
           "de": [
-            -92.0,
-            1.35,
-            44.3
+            -90.0,
+            2.4,
+            47.7
           ],
           "regard": [
             -94.2,
-            1.08,
-            48.6
+            1.1,
+            49.0
           ],
-          "champ": 50
+          "champ": 48
         },
         {
           "duree": 3.6,
           "de": [
-            -92.0,
-            1.5,
-            46.6
-          ],
-          "regard": [
-            -94.1,
-            0.45,
+            -90.7,
+            2.5,
             49.0
           ],
-          "champ": 46
+          "regard": [
+            -94.25,
+            1.05,
+            49.5
+          ],
+          "regard_fin": [
+            -94.1,
+            0.4,
+            48.9
+          ],
+          "champ": 48
         }
       ]
     },
