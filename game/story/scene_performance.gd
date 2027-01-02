@@ -209,7 +209,7 @@ func _apply(at: float) -> void:
 			preload("res://game/story/performance_expression.gd").apply(face,sample)
 			if pose.focus_point != Vector3.INF: face.look(pose.focus_point)
 		var walking := bool(sample.get("marche", false)) and at < float(spec.duree)
-		if not _clip(actor.model, sample):
+		if not _clip(actor.model, sample, pose):
 			var gait := str(spec.get("allures", {}).get(who, "walk"))
 			if not (actor.model as CharacterModel).entry.get("clips", {}).has(gait): gait = "walk"
 			(actor.model as CharacterModel).play(gait if walking else "idle")
@@ -258,8 +258,8 @@ func _apply(at: float) -> void:
 
 
 ## Réemploie un clip du dépôt au temps de la prise, sans le rejouer entre deux images.
-func _clip(model: CharacterModel, sample: Dictionary) -> bool:
-	return preload("res://game/story/performance_clip.gd").apply(model,sample)
+func _clip(model: CharacterModel, sample: Dictionary, pose: PerformancePose) -> bool:
+	return preload("res://game/story/performance_clip.gd").apply(model,sample,pose)
 
 
 func _focus(shot: Dictionary, k: float) -> Vector3:
@@ -328,6 +328,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
 		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
 		"clip_blend": maxf(0.,float(from.get("transition_clip",0.))),
+		"clip_hands": from.get("transition_mains",[]),
 		"clip_end": bool(to.get("clip_fin", false)) if u >= 1.0 else bool(from.get("clip_fin", false)),
 		"marche": speed > 0.1, "vitesse": speed}
 	if bool(spec.get("expressions_progressives",false)):

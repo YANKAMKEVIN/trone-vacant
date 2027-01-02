@@ -1,14 +1,18 @@
 extends RefCounted
 ## Lecture déterministe ; fondu initial optionnel depuis la pose de base précédente.
 const META := "interpretation_transition_clip"
-static func apply(model:CharacterModel,sample:Dictionary)->bool:
+static func apply(model:CharacterModel,sample:Dictionary,performed:PerformancePose)->bool:
  var player:=model.player;var usage:=str(sample.get("clip",""))
  if player==null:return false
  if usage.is_empty():
+  preload("res://game/characters/performance_clip_hands.gd").prepare(performed,sample,"")
   if player.has_meta(META):player.remove_meta(META)
   return false
  var clip:=CombatClips.LIBRARY+"/"+CombatClips.clip_of(usage)
- if not player.has_animation(clip):return false
+ if not player.has_animation(clip):
+  preload("res://game/characters/performance_clip_hands.gd").prepare(performed,sample,"")
+  return false
+ preload("res://game/characters/performance_clip_hands.gd").prepare(performed,sample,clip)
  var duration:=maxf(0.,float(sample.get("clip_blend",0.)))
  var elapsed:=float(sample.clip_time);var ending:=bool(sample.get("clip_end",false))
  var state:Dictionary=player.get_meta(META,{})

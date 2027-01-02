@@ -42,7 +42,8 @@ func test_the_real_spear_tip_reaches_pa_eboas_torso_before_the_fall():
  take.actors.modou.model.skeleton.add_child(grip)
  for at:float in [1.8,2.,2.15,2.3,2.5]:
   take._apply(at);receiver.requested=true;grip.requested=true;await wait_process_frames(3)
-  var tip:=mesh.global_transform*point
+  var tip:Vector3=(grip.report.mesh_transform as Transform3D)*point
+  assert_eq(receiver.frame,int(grip.report.frame),"pointe et peau dans la même image")
   var near=load("res://tests/helpers/triangle_nearest.gd");var search=near.build(receiver.triangles)
   var result:Dictionary=near.nearest(tip,search,receiver.triangles)
   var gap:=sqrt(float(result.distance));best=minf(best,gap)
@@ -95,17 +96,26 @@ func test_the_real_skin_does_not_snap_back_upright_at_the_fall_clip_start():
  if take==null:return
  take.set_process(false)
  var probes:Array=[]
- for region:String in ["Spine","Head"]:
+ for region:String in ["Spine","Head","RightHand","RightForeArm"]:
   var probe=load("res://tests/helpers/skin_contact_probe.gd").new();probe.model=take.actors.pa_eboa.model;probe.region=region
   probe.model.skeleton.add_child(probe);probes.append(probe)
  var before:Array=[];var rows:Array=[]
- take._apply(2.74)
+ # Le raccord suit la vraie préparation ; un saut depuis la création laisse la première pose du bind.
+ for frame in 66:
+  take._apply(frame/24.);await wait_process_frames(1)
+ take._apply(2.74);await wait_process_frames(2)
  for probe:Node in probes:probe.requested=true
- await wait_process_frames(3)
+ for i in 4:
+  await wait_process_frames(1)
+  if probes.all(func(probe:Node):return not probe.requested):break
+ for probe:Node in probes:assert_false(probe.requested)
  for probe:Node in probes:before.append(probe.points.duplicate())
- take._apply(2.76)
+ take._apply(2.76);await wait_process_frames(2)
  for probe:Node in probes:probe.requested=true
- await wait_process_frames(3)
+ for i in 4:
+  await wait_process_frames(1)
+  if probes.all(func(probe:Node):return not probe.requested):break
+ for probe:Node in probes:assert_false(probe.requested)
  for index in probes.size():
   var probe:Node=probes[index];var maximum:=0.
   assert_eq(probe.points.size(),before[index].size())

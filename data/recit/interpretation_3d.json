@@ -26442,13 +26442,23 @@
             "souffle": 0.2
           },
           {
-            "temps": 2.7,
+            "temps": 2.5,
             "position": [
               -94.0,
               48.7
             ],
             "yaw": 180.0,
             "pose": "touche",
+            "souffle": 0.2
+          },
+          {
+            "temps": 2.7,
+            "position": [
+              -94.0,
+              48.7
+            ],
+            "yaw": 180.0,
+            "pose": "lache_perche",
             "souffle": 0.2
           },
           {
@@ -26461,7 +26471,10 @@
             "clip": "chute",
             "clip_vitesse": 1.13,
             "pose": "chute_touche",
-            "transition_clip": 0.22
+            "transition_clip": 0.22,
+            "transition_mains": [
+              "Right"
+            ]
           },
           {
             "temps": 5.2,
@@ -27251,6 +27264,16 @@
             -64,
             0,
             0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
           ]
         },
         "touche": {
@@ -27270,14 +27293,29 @@
             0
           ],
           "RightArm": [
-            10,
+            -16,
             0,
-            30
+            8
           ],
           "LeftArm": [
             -10,
             0,
             -30
+          ],
+          "RightForeArm": [
+            -64,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
           ]
         },
         "genou": {
@@ -27699,6 +27737,48 @@
             0,
             -30
           ]
+        },
+        "lache_perche": {
+          "Spine": [
+            -8,
+            0,
+            0
+          ],
+          "Spine2": [
+            -4,
+            0,
+            0
+          ],
+          "Head": [
+            -10,
+            0,
+            0
+          ],
+          "RightArm": [
+            -16,
+            0,
+            8
+          ],
+          "LeftArm": [
+            -10,
+            0,
+            -30
+          ],
+          "RightForeArm": [
+            -64,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            0,
+            0,
+            0
+          ]
         }
       },
       "pieds_au_sol": {
@@ -27721,22 +27801,35 @@
             "arme": "perche",
             "temps": 0,
             "acteur": "pa_eboa",
-            "os": "RightHand"
+            "os": "RightHand",
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "rayon_hampe": 0.023,
+            "prise_une_main": true,
+            "prise_main_m": [
+              0,
+              0.065,
+              0.0545
+            ]
           },
           {
             "type": "accessoire",
             "arme": "perche",
             "temps": 2.5,
             "point": [
-              -93.5,
-              0.2,
-              47.3
+              -94.2,
+              0.264,
+              46.6
             ],
             "rotation_deg": [
               0,
               35,
               90
-            ]
+            ],
+            "chute_duree": 0.7
           }
         ],
         "pagaie": [
@@ -27909,6 +28002,13 @@
             0.05,
             1.7,
             -0.15
+          ]
+        },
+        "pa_eboa": {
+          "Right": [
+            0.43,
+            1.15,
+            -0.12
           ]
         }
       }

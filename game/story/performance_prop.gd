@@ -28,12 +28,17 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	var index := 0
 	for i in phases.size():
 		if float(phases[i].temps) <= at: index = i
-	if int(entry.phase) == index: return
+	if int(entry.phase) == index:
+		preload("res://game/story/performance_prop_fall.gd").update(entry, at)
+		return
+	entry.erase("chute")
 	entry.phase = index
 	var phase: Dictionary = phases[index]
 	if not bool(phase.get("prise_deux_mains", false)):
 		if item.has_meta("attache_deux_mains"):
 			(load("res://game/story/performance_two_hand_prop.gd") as GDScript).release(item)
+	if not bool(phase.get("prise_une_main",false)):
+		preload("res://game/story/performance_one_hand_prop.gd").release(item)
 	var had_world := item.is_inside_tree()
 	var before := item.global_transform if had_world else Transform3D.IDENTITY
 	for marker:Marker3D in item.find_children("*","Marker3D",true,false):
@@ -88,6 +93,8 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		item.global_basis = (body.frame as Node3D).global_basis.orthonormalized() * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle")))
 		if bool(phase.get("prise_deux_mains", false)):
 			(load("res://game/story/performance_two_hand_prop.gd") as GDScript).bind(item, skeleton, body.frame, float(phase.get("rayon_hampe", .018)))
+		if bool(phase.get("prise_une_main",false)):
+			preload("res://game/story/performance_one_hand_prop.gd").bind(item,skeleton,body.frame,str(phase.get("os","RightHand")).trim_suffix("Hand"),float(phase.get("rayon_hampe",.018)),phase.get("prise_main_m",[]))
 		if bool(phase.get("prise_tissu",false)):
 			preload("res://game/story/performance_fabric_attachment.gd").bind(item,skeleton,str(phase.get("os","RightHand")),take.place,str(phase.get("repere_tissu","Prise")))
 			# Le modificateur du nouveau squelette peut attendre l’image suivante.
@@ -102,9 +109,12 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 	if item.has_meta("tissu_surfaces_base"):preload("res://game/story/performance_fabric_surface.gd").reset(item)
 	if item.get_parent() != null: item.get_parent().remove_child(item)
 	take.add_child(item)
+	# La sortie d’une attache top_level peut modifier la rotation locale ; respecter la phase posée.
+	if float(phase.get("chute_duree",0.))>0.:item.rotation=Vector3(deg_to_rad(turn[0]),deg_to_rad(turn[1]),deg_to_rad(turn[2]))
 	var p: Array = phase.point
 	item.position = Vector3(p[0], take.place.layout.ground_y(p[0], p[2]) + float(p[1]), p[2])
 	item.scale = Vector3.ONE * float(item.get_meta("echelle"))
+	preload("res://game/story/performance_prop_fall.gd").start(entry, phase, before, had_world and not take.instant, at)
 
 
 ## Par identifiant : l'objet a pu être libéré avant la prise qui l'a posé.
