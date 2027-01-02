@@ -26,6 +26,7 @@ func cancel_for_scene(model: KameModel) -> void:
 	current.clear()
 	_fading.clear()
 	arrived_yaw = NAN
+	model.clear_travel_fx()
 	model.pose_clip(model.clip_playing, 0.0, 0.0)
 
 

@@ -209,8 +209,13 @@ func crouch(amount: float) -> void:
 	_pivot.rotation.x = pitch + amount * 1.1
 
 
-## Corps en vol plané ([param amount] de 0 à 1) : porté par le souffle d'Alma (un voile de vent
-## clair l'entoure) ; [param lean] : penché en avant (pose de remplacement, sans clip).
+## Libérer le voile de déplacement à une coupe de récit ; la course suivante le recrée.
+func clear_travel_fx() -> void:
+	if _wind != null:
+		_wind.free()
+		_wind = null
+
+
 ## Course du vent : les traits du souffle filent autour de lui, à ras des jambes.
 func rush(on: bool) -> void:
 	if _wind == null:
@@ -222,6 +227,7 @@ func rush(on: bool) -> void:
 		_wind.emitting = on
 
 
+## Corps en vol plané : porté par le souffle d’Alma ; lean incline le corps vers l’avant.
 func glide(amount: float, lean: bool = true) -> void:
 	if amount > 0.0 and _wind == null:
 		_wind = GlideWind.make()
