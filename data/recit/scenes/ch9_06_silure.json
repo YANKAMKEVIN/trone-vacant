@@ -9,7 +9,8 @@
     },
     {
       "evenement": "combat",
-      "groupe": "silure"
+      "groupe": "silure_fleuve",
+      "id": "silure"
     },
     {
       "dit": "ekwalla",

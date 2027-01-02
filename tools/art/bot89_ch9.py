@@ -10,7 +10,7 @@ def pos(lieu, x, y):
     return [round((x - o[0]) / e[0], 2), round((y - o[1]) / e[1], 2)]
 attendus = ["chapitre9.fini", "ch9.etape=fin", "premiere_trahison", "modou_vivant", "ch9.pa_eboa_mort", "deblocage.eau", "province.grand_fleuve",
     "combat.crocos_berge", "combat.moustiques", "combat.mangrove_1", "combat.mangrove_2", "combat.iles_berge", "combat.grand_crocodile",
-    "combat.hippos", "combat.gue_epreuve", "combat.embuscade", "fleuve.choix=briser_chaine", "fleuve.vannes=reprises",
+    "combat.hippos", "combat.silure_fleuve", "combat.gue_epreuve", "combat.embuscade", "fleuve.choix=briser_chaine", "fleuve.vannes=reprises",
     "combat.vannes_1", "combat.vannes_2", "combat.vannes", "combat.ponton_1", "combat.ponton_2", "combat.modou_tour", "serment.grand_fleuve=jure"]
 r = {"_doc": "Bot 2D : tout le chapitre 9 (Grand Fleuve), voie Briser la chaîne, depuis --depart=chapitre9_briser : piste du limon, Itôndo (festin, Akwa, Sahko, passeur), mangrove, îles basses, gué, veillée, embuscade, salines, vannes, péage (pontons), tour de la chaîne, serment. Mêmes choix que data/bot/chapitre9.json en 3D. Les points (mètres du récit) traversent les postes de combat : tools/art/bot89_ch9.py.",
  "depart": "chapitre9_briser", "position": pos("piste_limon", 571, 1630), "but": "chapitre9.fini", "delai_s": 1400, "attendus": attendus,

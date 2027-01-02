@@ -28,7 +28,7 @@
       "si": "ch9.etape=gue"
     },
     {
-      "id": "silure",
+      "id": "silure_fleuve",
       "rencontre": "ch9_silure",
       "regard_deg": 180.0,
       "terrain": {
@@ -42,7 +42,13 @@
           "hauteur": 4.4
         }
       },
-      "sur_demande": true
+      "sur_demande": true,
+      "victoire_legacy": {
+        "drapeau": "combat.silure",
+        "issue": "issue.silure",
+        "ennemi": "grand_silure",
+        "si": "ch9.filets"
+      }
     },
     {
       "id": "gue_epreuve",

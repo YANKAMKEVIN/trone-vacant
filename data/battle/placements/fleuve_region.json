@@ -10,7 +10,7 @@
     {"id": "iles_berge", "rencontre": "ch9_iles_berge", "regard_deg": 180.0, "terrain": {"centre": [-84.0, -52.3], "yaw_deg": 0.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=iles"},
     {"id": "grand_crocodile", "rencontre": "ch9_grand_crocodile", "regard_deg": 90.0, "terrain": {"centre": [-52.8, -79.7], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "si": "ch9.etape=iles"},
     {"id": "hippos", "rencontre": "ch9_hippos", "regard_deg": 90.0, "terrain": {"centre": [-23.8, -96.3], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "si": "ch9.etape=iles | ch9.etape=gue"},
-    {"id": "silure", "rencontre": "ch9_silure", "regard_deg": 90.0, "terrain": {"centre": [-24.0, -98.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
+    {"id": "silure_fleuve", "rencontre": "ch9_silure", "regard_deg": 90.0, "terrain": {"centre": [-24.0, -98.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true, "victoire_legacy": {"drapeau": "combat.silure", "issue": "issue.silure", "ennemi": "grand_silure", "si": "ch9.filets"}},
     {"id": "gue_epreuve", "rencontre": "ch9_gue_epreuve", "regard_deg": 90.0, "terrain": {"centre": [-3.0, -92.0], "yaw_deg": 90.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
     {"id": "embuscade", "rencontre": "ch9_embuscade", "regard_deg": 180.0, "terrain": {"centre": [-102.0, 70.0], "yaw_deg": 0.0, "camera": {"recul": 7.4, "hauteur": 4.4}}, "sur_demande": true},
     {"id": "sel_ndjock", "rencontre": "ch9_sel_ndjock", "regard_deg": 90.0, "terrain": {"centre": [80.0, 34.0], "yaw_deg": 90.0, "camera": {"recul": 6.8, "hauteur": 4.0}}, "sur_demande": true},

@@ -63,7 +63,7 @@ FIGHTS = {
     "crocos_berge": ("piste_limon", [18, 113], *NORTH), "moustiques": ("piste_limon", [-5, 85], *NORTH),
     "mangrove_1": ("mangrove", [-73, 9], *WEST), "mangrove_2": ("mangrove", [-95, -18], *NORTH), "racines": ("mangrove", [-114, -10], *WEST), "akwa": ("mangrove", [-114, -10], *WEST),
     "iles_berge": ("iles_basses", [-82, -51], *NORTH), "grand_crocodile": ("iles_basses", [-54, -81], *EAST),
-    "hippos": ("gue_hippopotames", [-24, -98], *EAST, {"si": "ch9.etape=iles | ch9.etape=gue"}), "silure": ("gue_hippopotames", [-24, -98], *EAST), "gue_epreuve": ("gue_hippopotames", [-3, -92], *EAST),
+    "hippos": ("gue_hippopotames", [-24, -98], *EAST, {"si": "ch9.etape=iles | ch9.etape=gue"}), "silure_fleuve": ("gue_hippopotames", [-24, -98], *EAST), "gue_epreuve": ("gue_hippopotames", [-3, -92], *EAST),
     "embuscade": ("ile_paletuviers", [-102, 70], *NORTH), "sel_ndjock": ("salines", [80, 34], *EAST),
     "ponton_1": ("peage_pointe", [87, 3], *NORTH, {"si": "fleuve.choix=briser_chaine & !ch9.etape=tour & !ch9.etape=serment"}), "ponton_2": ("peage_pointe", [90.6, -28], *NORTH), "cour_yao": ("peage_pointe", [91, -33], *NORTH), "modou_tour": ("tour_chaine", [111, -37], *EAST),
     "vannes_1": ("vannes", [117, 62], *SOUTH), "vannes_2": ("vannes", [121, 86], *SOUTH), "vannes": ("vannes", [100, 112], *WEST),
