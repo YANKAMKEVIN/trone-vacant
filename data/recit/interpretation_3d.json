@@ -77223,6 +77223,24 @@
             12.0
           ],
           "champ": 38
+        },
+        "jarres_gardees": {
+          "point": [
+            -20.8,
+            0.85,
+            1.0
+          ],
+          "de": [
+            -25,
+            1.8,
+            0.7
+          ],
+          "regard_camera": [
+            -20.8,
+            0.85,
+            1.0
+          ],
+          "champ": 48
         }
       },
       "objets": {
@@ -77296,6 +77314,36 @@
         "duree": 2.4,
         "regard": "enfant_ekok"
       }
+    },
+    "ekok_jarres": {
+      "actif": false,
+      "lieux": {
+        "foret_region": {
+          "actif": true
+        }
+      },
+      "duree": 0.1,
+      "inserts": {
+        "jarres_gardees": {
+          "point": [
+            -20.8,
+            0.85,
+            1.0
+          ],
+          "de": [
+            -25,
+            1.8,
+            0.7
+          ],
+          "regard_camera": [
+            -20.8,
+            0.85,
+            1.0
+          ],
+          "champ": 48
+        }
+      },
+      "plans": []
     }
   },
   "distribution": {
@@ -77565,7 +77613,8 @@
     "ch4_03_malade_3": "kossa_soeur_ecoute",
     "ch4_06_tombeau": "tombeau_decouverte",
     "ch6_03_soins": "mbanda_patient_brule",
-    "ch8_03_soir": "ekok_soin_enfant"
+    "ch8_03_soir": "ekok_soin_enfant",
+    "ch8_indice_jarres": "ekok_jarres"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",

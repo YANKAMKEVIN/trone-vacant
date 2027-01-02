@@ -75,7 +75,9 @@
     {"id": "clairiere_zoa", "personnage": "zoa", "corps": "capitaine_essomba", "position": [57.4, -112.2], "orientation_deg": 101, "si": "ch8.etape=montee & ch8.choix=paix"},
     {"id": "clairiere_kassoum", "personnage": "kassoum", "corps": "kassoum", "position": [50.4, -107.2], "orientation_deg": -54, "si": "ch8.etape=montee & ch8.choix=paix"},
     {"id": "clairiere_bakary", "personnage": "bakary", "corps": "bakary", "position": [54.6, -102.4], "orientation_deg": -13, "si": "ch8.etape=montee & ch8.choix=paix & acte.foret_racines.zoa_vaincu"},
-    {"id": "camp_blesse", "personnage": "jeune_rebelle", "corps": "jeune_ekok", "position": [113.8, -21.6], "orientation_deg": -120, "si": "ch8.pas>=5 & !ch8.pas>=8"}
+    {"id": "camp_blesse", "personnage": "jeune_rebelle", "corps": "jeune_ekok", "position": [113.8, -21.6], "orientation_deg": -120, "si": "ch8.pas>=5 & !ch8.pas>=8"},
+    {"id": "garde_eau_1", "personnage": "soldat_lance", "corps": "lancier_bandeau", "position": [-19.8, -1.7], "orientation_deg": -110, "arme": "lance", "geste": "garder_reserve", "geste_pendant_dialogue": true, "si": "ch8.pas>=3 & !ch8.pas>=10 & !ch8.source=liberee"},
+    {"id": "garde_eau_2", "personnage": "soldat_lance", "corps": "lancier_casque", "position": [-19.8, 4.1], "orientation_deg": -75, "arme": "lance", "geste": "garder_reserve", "geste_pendant_dialogue": true, "si": "ch8.pas>=3 & !ch8.pas>=10 & !ch8.source=liberee"}
   ],
   "en_marchant": [
     {"id": "for_entree", "position": [6, 128], "rayon": 6, "dit": "coumba", "texte": "Trois étages de feuilles. Le ciel, ici, il faut le mériter."},

@@ -32,7 +32,14 @@
     },
     {
       "dit": "sika",
-      "texte": "(Près des jarres, deux hommes armés veillent dans le noir, comme on garde de l'or.)"
+      "texte": "(Près des jarres, deux hommes armés veillent dans le noir, comme on garde de l'or.)",
+      "plans_lieux": {
+        "foret_region": {
+          "plan": "insert",
+          "objet": "jarres_gardees",
+          "coupe_camera": true
+        }
+      }
     },
     {
       "pose": {

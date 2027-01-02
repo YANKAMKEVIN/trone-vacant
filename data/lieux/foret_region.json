@@ -817,6 +817,45 @@
    "yaw_deg": 0,
    "height": 0.5,
    "collider": "box"
+  },
+  {
+   "id": "jarre_eau_1",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -21.2,
+    0,
+    0.3
+   ],
+   "yaw_deg": 20,
+   "height": 0.9,
+   "collider": "cylinder",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarre_eau_2",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -21.6,
+    0,
+    0.7
+   ],
+   "yaw_deg": 80,
+   "height": 0.8,
+   "collider": "cylinder",
+   "collider_scale": 0.8
+  },
+  {
+   "id": "jarre_eau_3",
+   "model": "res://assets/decor/prologue/jarre.glb",
+   "position": [
+    -21.0,
+    0,
+    2.2
+   ],
+   "yaw_deg": 140,
+   "height": 0.9,
+   "collider": "cylinder",
+   "collider_scale": 0.8
   }
  ],
  "trouvailles": [
@@ -15543,12 +15582,6 @@
      0.63
     ],
     [
-     -21.2,
-     3.2,
-     122,
-     1.29
-    ],
-    [
      84.8,
      10.8,
      27,
@@ -25383,12 +25416,6 @@
      0.87
     ],
     [
-     -21.3,
-     3.7,
-     333,
-     0.86
-    ],
-    [
      74.6,
      -0.1,
      199,
@@ -29269,12 +29296,6 @@
      38.6,
      37,
      1.06
-    ],
-    [
-     -21.1,
-     1.0,
-     289,
-     1.21
     ],
     [
      109.0,

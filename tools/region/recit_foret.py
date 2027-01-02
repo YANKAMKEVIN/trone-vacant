@@ -142,6 +142,12 @@ def main():
     triggers = [{**outil.merged(find(p, "declencheurs", n), at, ch), "id": key} for key, (p, n, at, ch) in TRIGGERS.items()] + OWN
     actors = [{**outil.merged(find(p, "acteurs", n), at, ch), "id": key, "orientation_deg": turn} for key, (p, n, at, turn, ch) in ACTORS.items()]
     actors += [{"id": k, "personnage": who, "corps": body, "position": at, "orientation_deg": turn, "si": si, **({"pendant": scene} if scene else {})} for k, (who, body, at, turn, si, scene) in CROWD.items()]
+    # L'indice décrit des hommes qui surveillent le village, pas la forêt.
+    actors += [{"id": f"garde_eau_{i}", "personnage": "soldat_lance", "corps": body,
+                "position": at, "orientation_deg": yaw, "arme": "lance", "geste": "garder_reserve", "geste_pendant_dialogue": True,
+                "si": "ch8.pas>=3 & !ch8.pas>=10 & !ch8.source=liberee"}
+               for i, body, at, yaw in [(1, "lancier_bandeau", [-19.8, -1.7], -110),
+                                        (2, "lancier_casque", [-19.8, 4.1], -75)]]
     lines = [{k: v for k, v in (("id", i), ("position", at), ("rayon", r), ("dit", who), ("texte", text), ("si", si)) if v != ""} for i, at, r, who, text, si in LINES]
     write("data/recit/declencheurs/foret_region.json",
           "Écrit par tools/region/recit_foret.py : le chapitre 8 posé dans la région, d'après les dix lieux d'origine. en_marchant : répliques de route [D].",

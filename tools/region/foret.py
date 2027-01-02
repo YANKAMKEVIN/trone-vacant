@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from forme import N, SIZE, X, Z, curve, near, noise, step  # noqa: E402
 from sol import Soil  # noqa: E402
 import decor_foret as decor  # noqa: E402
+import eau_foret  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 HERBE, CHEMIN, ROCHE, CHAMP, LIT = range(5)
@@ -197,7 +198,7 @@ def main():
         "trouvailles": [{"id": k, "position": [x, z], **({"cauris": v} if isinstance(v, int) else {"objet": v, "modele": "res://assets/decor/prologue/jarre.glb", "hauteur": .6, "yaw_deg": 20})} for k, x, z, v in FINDS],
         "batisses": pieces, "semis_region": sows, "blocs": blocs, "hangings": [], **water(), "lueurs": LUEURS, "zones": [], "torches": [],
     }
-    json.dump(place, open(os.path.join(ROOT, "data/lieux/foret_region.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(eau_foret.update(place), open(os.path.join(ROOT, "data/lieux/foret_region.json"), "w"), ensure_ascii=False, indent=1)
     walk = lambda name, back=False: [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in curve(ROUTES[name][1])[::14]][::-1 if back else 1]
     ring = lambda *pts: [list(p) for p in pts]
     steps = (walk("lisiere") + ring((0, 34), (2, 16), (10, 3), (20, 3), (32, 3)) + walk("couvert") + walk("racines_nord") + walk("clairiere", True) + walk("bois")

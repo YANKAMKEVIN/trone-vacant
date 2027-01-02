@@ -5,7 +5,14 @@
   "etapes": [
     {
       "dit": "sika",
-      "texte": "(Deux hommes armés devant trois jarres. Ils ne regardent pas la forêt. Ils regardent le village.)"
+      "texte": "(Deux hommes armés devant trois jarres. Ils ne regardent pas la forêt. Ils regardent le village.)",
+      "plans_lieux": {
+        "foret_region": {
+          "plan": "insert",
+          "objet": "jarres_gardees",
+          "coupe_camera": true
+        }
+      }
     },
     {
       "evenement": "indice",
