@@ -36,6 +36,14 @@ func test_identifiers_stay_french_in_stories() -> void:
 	assert_eq(VerbLabels.text("PARLER"), "TALK")
 
 
+func test_a_scene_hour_and_look_bone_are_not_translated_as_words() -> void:
+	var step := {"moment_3d": "nuit", "regard_os": "LeftHand", "texte": "nuit"}
+	I18n._walk(step, {"nuit": "night", "LeftHand": "Left hand"})
+	assert_eq(step.moment_3d, "nuit", "identifiant du climat, quelle que soit la langue du carton")
+	assert_eq(step.regard_os, "LeftHand", "le regard conserve le vrai nom de l'os")
+	assert_eq(step.texte, "night", "le mot affiché reste traduisible")
+
+
 func test_caches_follow_the_language() -> void:
 	assert_eq(str(PlayerSettings.data().langue.nom), "Langue")
 	I18n.set_language("en")
