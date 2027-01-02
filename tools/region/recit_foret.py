@@ -56,7 +56,7 @@ ACTORS = {
     "ma_ekobo": ("ekok", "ma_ekobo", [9.4, -14.4], -40, {"corps": "ma_ekobo"}),
     "bakary": ("ekok", "bakary", [-3.2, 30.4], 20, {}),
     "zoa": ("ekok", "zoa", [-1.2, 29.4], 5, {"corps": "capitaine_essomba", "si": "ch8.etape=lisiere"}),
-    "enfant": ("ekok", "enfant", [-6.6, 10.6], 120, {"corps": "enfant_bleu"}),
+    "enfant": ("ekok", "enfant", [-6.6, 10.6], -58, {"corps": "enfant_bleu"}),
     "yande": ("ekok", "yande", [5.0, 9.0], -100, {"corps": "yande"}),
     "femme_grenier": ("ekok", "femme_grenier", [16.6, -5.4], -60, {"corps": "pileuse"}),
     "kassoum": ("camp_rebelle", "kassoum", [117.5, -30.5], 132, {"corps": "kassoum"}),  # face à l'entrée du camp
@@ -69,7 +69,7 @@ CROWD = {
     "brulee_yande": ("yande", "yande", [-79, 109], -100, "ch8.etape=bakary", "ch8_12_bakary"),
     "ekok_lance_a": ("soldat_lance", "lancier_bandeau", [-6.4, 28.0], 40, "ch8.etape=lisiere", ""),
     "ekok_lance_b": ("soldat_lance", "lancier_casque", [3.6, 28.8], -30, "ch8.etape=lisiere", ""),
-    "mere": ("mere_ekok", "guerisseuse", [-7.8, 11.6], 130, "ch8.pas>=3 & !ch8.pas>=5", ""),
+    "mere": ("mere_ekok", "guerisseuse", [-7.8, 11.6], -50, "ch8.pas>=3 & !ch8.pas>=5", ""),
     "conseil_zoa": ("zoa", "capitaine_essomba", [-1.8, 4.2], 160, "ch8.etape=conseil", ""),
     "conseil_ekobo": ("ma_ekobo", "ma_ekobo", [4.4, 3.6], -150, "ch8.etape=conseil", ""),
     "conseil_ancien": ("ancien", "ancien_ekok", [-4.2, 6.2], 110, "ch8.etape=conseil", ""),

@@ -76248,6 +76248,1012 @@
         "abena": 0,
         "apprenti": 0
       }
+    },
+    "ekok_soin_enfant": {
+      "actif": false,
+      "lieux": {
+        "foret_region": {
+          "actif": true
+        }
+      },
+      "duree": 8.4,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "libere_heros_apres": true,
+      "libere_acteurs_apres": true,
+      "appoint": 0.25,
+      "repos_fixe": {
+        "sika": 0,
+        "enfant_ekok": 0,
+        "mere_ekok": 0
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "enfant_ekok": true
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": true,
+            "noeud_contour": 0
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 0,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.5,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 1,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.75,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 1,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 2,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.25,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 2,
+            "cap_contour": 3
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 3,
+            "cap_contour": 3
+          },
+          {
+            "temps": 1.75,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 3,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -4,
+              9
+            ],
+            "yaw": 120,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 4,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3,
+            "depuis_joueur": false,
+            "noeud_contour": 4
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "leve",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "leve",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "approche",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 4.5,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.6,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "soigne",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.1,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "retire_contact",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "mains_libres",
+            "contact": 1,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.8,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "retrait",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.4,
+            "position": [
+              -6.22,
+              10.364
+            ],
+            "yaw": 122,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          }
+        ]
+      },
+      "acteurs": {
+        "enfant_ekok": [
+          {
+            "temps": 0,
+            "position": [
+              -6.6,
+              10.6
+            ],
+            "yaw": -58,
+            "pose": "fatigue",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              -6.6,
+              10.6
+            ],
+            "yaw": -58,
+            "pose": "fatigue",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.4,
+            "position": [
+              -6.6,
+              10.6
+            ],
+            "yaw": -58,
+            "pose": "fatigue",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.4,
+            "position": [
+              -6.6,
+              10.6
+            ],
+            "yaw": -58,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse",
+            "expression": 0.3
+          }
+        ],
+        "mere_ekok": [
+          {
+            "temps": 0,
+            "position": [
+              -7.8,
+              11.6
+            ],
+            "yaw": -50,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.4,
+            "position": [
+              -7.8,
+              11.6
+            ],
+            "yaw": -50,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          }
+        ]
+      },
+      "contacts_heros": {
+        "sika": {
+          "Left": {
+            "acteur": "enfant_ekok",
+            "os": "Head",
+            "repere": "tete",
+            "decalage": [
+              0.04,
+              0.17,
+              0.15
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              -1,
+              0
+            ],
+            "direction_doigts": [
+              -0.848,
+              0,
+              0.53
+            ],
+            "doigts_etendus": true
+          },
+          "Right": {
+            "acteur": "enfant_ekok",
+            "os": "Head",
+            "repere": "tete",
+            "decalage": [
+              -0.04,
+              0.18,
+              0.17
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              -1,
+              0
+            ],
+            "direction_doigts": [
+              -0.9271505087178255,
+              0,
+              0.37469445443491334
+            ],
+            "doigts_etendus": true
+          }
+        }
+      },
+      "poses": {
+        "soigne": {
+          "Spine": [
+            15,
+            0,
+            0
+          ],
+          "Spine2": [
+            5,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            -12,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            12,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -30,
+            0,
+            -3
+          ],
+          "RightUpLeg": [
+            -30,
+            0,
+            3
+          ],
+          "LeftLeg": [
+            75,
+            0,
+            0
+          ],
+          "RightLeg": [
+            75,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -25,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -25,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "approche": {
+          "Spine": [
+            15,
+            0,
+            0
+          ],
+          "Spine2": [
+            5,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            -12,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            12,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -30,
+            0,
+            -3
+          ],
+          "RightUpLeg": [
+            -30,
+            0,
+            3
+          ],
+          "LeftLeg": [
+            75,
+            0,
+            0
+          ],
+          "RightLeg": [
+            75,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -25,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -25,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0.12,
+            0.1,
+            -0.04
+          ],
+          "_offset_contact_Right": [
+            0.12,
+            0.1,
+            -0.04
+          ]
+        },
+        "retrait": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -15,
+            0,
+            -10
+          ],
+          "RightArm": [
+            -15,
+            0,
+            10
+          ]
+        },
+        "fatigue": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "Head": [
+            0,
+            0,
+            0
+          ]
+        },
+        "leve": {
+          "Spine": [
+            15,
+            0,
+            0
+          ],
+          "Spine2": [
+            5,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            -12,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            12,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -30,
+            0,
+            -3
+          ],
+          "RightUpLeg": [
+            -30,
+            0,
+            3
+          ],
+          "LeftLeg": [
+            75,
+            0,
+            0
+          ],
+          "RightLeg": [
+            75,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -25,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -25,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0.2,
+            0.2,
+            -0.08
+          ],
+          "_offset_contact_Right": [
+            0.2,
+            0.2,
+            -0.08
+          ]
+        },
+        "retire_contact": {
+          "Spine": [
+            15,
+            0,
+            0
+          ],
+          "Spine2": [
+            5,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            -12,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            12,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -30,
+            0,
+            -3
+          ],
+          "RightUpLeg": [
+            -30,
+            0,
+            3
+          ],
+          "LeftLeg": [
+            75,
+            0,
+            0
+          ],
+          "RightLeg": [
+            75,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -25,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -25,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0.12,
+            0.12,
+            -0.04
+          ],
+          "_offset_contact_Right": [
+            0.12,
+            0.12,
+            -0.04
+          ]
+        },
+        "mains_libres": {
+          "Spine": [
+            15,
+            0,
+            0
+          ],
+          "Spine2": [
+            5,
+            0,
+            0
+          ],
+          "LeftShoulder": [
+            0,
+            -12,
+            0
+          ],
+          "RightShoulder": [
+            0,
+            12,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -30,
+            0,
+            -3
+          ],
+          "RightUpLeg": [
+            -30,
+            0,
+            3
+          ],
+          "LeftLeg": [
+            75,
+            0,
+            0
+          ],
+          "RightLeg": [
+            75,
+            0,
+            0
+          ],
+          "LeftFoot": [
+            -25,
+            0,
+            0
+          ],
+          "RightFoot": [
+            -25,
+            0,
+            0
+          ],
+          "_appuis_surface": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0.2,
+            0.18,
+            -0.08
+          ],
+          "_offset_contact_Right": [
+            0.2,
+            0.18,
+            -0.08
+          ]
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.5,
+          "de": [
+            -3.8,
+            1.65,
+            11.8
+          ],
+          "regard": [
+            -6.6,
+            0.9,
+            10.6
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 3.4,
+          "de": [
+            -5.0,
+            1.25,
+            11.9
+          ],
+          "regard": [
+            -6.55,
+            1.02,
+            10.5
+          ],
+          "champ": 38
+        },
+        {
+          "duree": 1.5,
+          "de": [
+            -3.8,
+            1.65,
+            11.8
+          ],
+          "regard": [
+            -6.6,
+            0.9,
+            10.6
+          ],
+          "champ": 43
+        }
+      ],
+      "inserts": {
+        "enfant_soigne": {
+          "point": [
+            -6.6,
+            0.95,
+            10.6
+          ],
+          "de": [
+            -4.0,
+            1.6,
+            12.0
+          ],
+          "champ": 38
+        }
+      },
+      "objets": {
+        "lueur_enfant": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "enfant_ekok",
+              "os": "Head",
+              "decalage": [
+                0.076,
+                0.14,
+                -0.047
+              ]
+            },
+            "debut": 4.55,
+            "fin": 6.3,
+            "reste": 0,
+            "lumiere": 0.08,
+            "filaments": 2,
+            "rayon_min": 0.012,
+            "rayon_max": 0.035,
+            "rotation": 0.1
+          }
+        ]
+      },
+      "compagnons_temoins": {
+        "regard": "enfant_ekok",
+        "humeur": "tendresse",
+        "expression": 0.25,
+        "duree_reaction": 1.2,
+        "pose": {
+          "Spine": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "contourne_zone": {
+        "centre": [
+          -6.6,
+          10.6
+        ],
+        "taille": [
+          0.6,
+          0.6
+        ],
+        "acteurs": [
+          "mere_ekok"
+        ],
+        "marge_acteurs": 0.6
+      },
+      "rythme_approche": {
+        "dernier": 9,
+        "vitesse": 1.4,
+        "rotation_deg_s": 160
+      }
     }
   },
   "distribution": {
@@ -76516,7 +77522,8 @@
     "ch4_03_malade_1": "kossa_mere_ecoute",
     "ch4_03_malade_3": "kossa_soeur_ecoute",
     "ch4_06_tombeau": "tombeau_decouverte",
-    "ch6_03_soins": "mbanda_patient_brule"
+    "ch6_03_soins": "mbanda_patient_brule",
+    "ch8_03_soir": "ekok_soin_enfant"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",

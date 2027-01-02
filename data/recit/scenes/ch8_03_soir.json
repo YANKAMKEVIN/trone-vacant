@@ -8,12 +8,23 @@
       "texte": "Toi, l'étrangère, on dit que tu as des mains de la Source. Mon fils brûle depuis trois jours."
     },
     {
+      "evenement": "jeu_scene",
+      "id": "ekok_soin_enfant",
+      "didascalie_montree": true
+    },
+    {
       "dit": "sika",
       "texte": "(L'enfant est sec comme une feuille. Elle pose les mains sur son front, et la Source répond, doucement.)"
     },
     {
       "dit": "enfant_ekok",
-      "texte": "… J'ai soif."
+      "texte": "… J'ai soif.",
+      "plans_lieux": {
+        "foret_region": {
+          "plan": "insert",
+          "objet": "enfant_soigne"
+        }
+      }
     },
     {
       "dit": "mere_ekok",
