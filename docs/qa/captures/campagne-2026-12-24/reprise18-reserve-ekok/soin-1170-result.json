@@ -1,0 +1,87 @@
+{
+  "apres": {
+    "actifs": [
+      "sika",
+      "ndeye",
+      "coumba"
+    ],
+    "cauris": 140,
+    "chef": "sika",
+    "membres": {
+      "coumba": {
+        "xp": 15158
+      },
+      "ndeye": {
+        "xp": 16428
+      },
+      "sika": {
+        "arme": "baton",
+        "xp": 18600
+      }
+    },
+    "reserve": [],
+    "sac": {
+      "remede": 6
+    }
+  },
+  "audio": false,
+  "avant": {
+    "actifs": [
+      "sika",
+      "ndeye",
+      "coumba"
+    ],
+    "cauris": 140,
+    "chef": "sika",
+    "membres": {
+      "coumba": {
+        "pv": 255,
+        "xp": 15158
+      },
+      "ndeye": {
+        "pv": 365,
+        "xp": 16428
+      },
+      "sika": {
+        "arme": "baton",
+        "pv": 320,
+        "xp": 18600
+      }
+    },
+    "reserve": [],
+    "sac": {
+      "remede": 6
+    }
+  },
+  "controle_rendu": true,
+  "dialogues": [
+    {
+      "dit": "mere_ekok",
+      "frame": 0,
+      "texte": "Toi, l'étrangère, on dit que tu as des mains de la Source. Mon fils brûle depuis trois jours."
+    },
+    {
+      "dit": "enfant_ekok",
+      "frame": 332,
+      "texte": "… J'ai soif."
+    },
+    {
+      "dit": "mere_ekok",
+      "frame": 429,
+      "texte": "Une demi-calebasse. Pas plus. L'eau est comptée, ici."
+    },
+    {
+      "dit": "sika",
+      "frame": 526,
+      "texte": "(Près des jarres, deux hommes armés veillent dans le noir, comme on garde de l'or.)"
+    }
+  ],
+  "images": 648,
+  "pas_final": 4.0,
+  "phase_finale": "couvert",
+  "province": true,
+  "quetes_non_rejouees": true,
+  "repris_debut_scene_pour_montrer_geste": true,
+  "snapshot_reel": true,
+  "source": "c0d4d02a753db782f7563a9bf5548685d999a3a7"
+}

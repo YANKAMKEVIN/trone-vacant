@@ -1,0 +1,13 @@
+{
+  "audio": false,
+  "images": 96,
+  "indice_obtenu": true,
+  "phase": 8,
+  "point_qa_construit_depuis_reprise_reelle": true,
+  "position_initiale": [
+    -19.4,
+    2,
+    1.2
+  ],
+  "source": "c0d4d02a753db782f7563a9bf5548685d999a3a7"
+}

@@ -1,0 +1,36 @@
+# C8 — trois jarres, deux hommes armés et un vrai regard sur les réserves
+
+Support `5e5a41e6`, scène `c0d4d02a753db782f7563a9bf5548685d999a3a7`, raccord du conducteur QA `3e7887b9`. Même branche et PR #431, aucune fusion. [Contrat technique](../../../../tech/reserve-ekok.md).
+
+La région continue n’avait ni les trois jarres d’eau ni leurs sentinelles. Les poteries réemploient le modèle du jeu ; elles ne donnent aucun loot. Deux profils de gardes distincts tiennent des lances attachées à leurs vrais squelettes et surveillent le village. La posture reste tenue pendant le dialogue et dès la reprise ; les travaux ordinaires conservent leur interruption habituelle. Les gardes quittent la réserve une fois la source libérée ou l’étape 10 atteinte. Aucun nouveau combat, choix, texte, récompense ou drapeau d’histoire.
+
+La dernière didascalie du soin et l’indice ultérieur coupent sur ces réserves au lieu de filmer Sika. La caméra est derrière les poteries, pour que le héros près du déclencheur ne les masque pas. Trois fougères qui traversaient les jarres sont retirées. Une jarre initialement sur le trajet existant a été décalée ; la distance au passage est contrôlée. Le générateur complet et son actualisation ciblée emploient la même fonction idempotente.
+
+## Contrôles
+
+- **19 tests / 2 119 assertions**, cinq scripts, **45,782 s moteur / 52,305 s réelles**, réussis, journal propre : [rapport](regressions.json), [journal](regressions.log). Soin, contacts, témoins, jarres, gardes, armes, indice, ancienne reprise, 2D et trajets régionaux. Les empreintes exécutées sur la copie précédente avec patch sont vérifiées contre c0d dans le rapport.
+- Dialogues ordinaires et distribution récit / combat : **40 tests / 213 assertions**, trois scripts, **17,624 s moteur / 24,485 s réelles**, réussis. Un avertissement intentionnel du test de repli sur objet absent est conservé : [rapport](dialogues-partages.json), [journal](dialogues-partages.log). Le lanceur strict rejetait cet avertissement ; l’admission relue n’ignore aucun autre message.
+- Raccord des deux branches depuis la vraie fin des Collines : **11 tests / 56 assertions**, 0,390 s moteur / 5,941 s réelles, journal propre : [rapport](raccord-paix.json), [journal](raccord-paix.log). Aucun départ debug, loyauté ou drapeau de progression injecté.
+- Données : **2 131 fichiers valides**, **1 955 fichiers de code ≤ 400 lignes**. Assets inchangés : 375,4 Mo + 43,2 Mo détaillés + 98,9 Mo 2D. Le WIP coiffure et les onze imports audio restent hors commits.
+
+Les premières assertions de cadrage mesuraient la caméra après un nombre fixe d’images de processus : en headless ce n’était pas la fin de la transition. Le banc attend désormais son vrai achèvement ; les inserts retenus imposent aussi une coupe locale, pour éviter de traverser les maisons. Le premier banc court avait signalé quatre objets / une ressource à la fermeture ; non reproduit en verbose puis dans les suites finales, sans attribuer ni annoncer une correction de fuite du jeu. Un banc de poses a par ailleurs déclenché une autre scène d’arrivée : ses images ne sont pas une preuve de l’indice et ont été refusées. Le banc statique a ensuite isolé ses déclencheurs. La vraie capture du soin conserve les déclencheurs du jeu.
+
+## Rendus ciblés sur c0d
+
+12 357 sources non documentaires figées, sans dérive. Profils QA isolés avant tout Godot, fenêtres minimisées dès création, pilote Dummy, films muets, volume système inchangé.
+
+Soin complet depuis la vraie reprise QA d’Ekok, rejoué au début en mémoire : **648 images / 27 s à 24 Hz**, **18,301 / 14,981 s réelles** en 1170×540 / 960×540. [Film](soin-reserve.mp4), [large](soin-1170-execution.json), [étroit](soin-960-execution.json), [plan final étroit](soin-960.jpg). Film relu aux secondes 0 / 4 / 8 / 12 / 16 / 20 / 24 ; les sujets, le soin et le panneau restent lisibles. La sauvegarde ciblée reste strictement identique à 1ed, enveloppe et temps compris : [comparaison](comparaison-soin-1ed-c0d.json).
+
+Indice depuis un point QA construit à l’étape 8 à partir de la reprise réelle du soin : **96 images / 4 s**, **9,910 / 9,592 s réelles**, deux formats propres. Ce n’est pas le parcours des quêtes précédentes. [Film](indice.mp4), [large](indice-1170-execution.json), [étroit](indice-960-execution.json), [conséquence](indice-960-result.json), [retour à l’exploration](controle-rendu-960.jpg). Revue 0 / 1 / 2 / 3 s et dernière image des deux formats : trois ouvertures de jarres dégagées, gardes levés, indice attribué, panneau fermé et caméra d’exploration rendue. Cadence fixe : aucune performance mobile ni fluidité humaine déduite.
+
+## Parcours en contexte
+
+La première route paix a été refusée après 10,85 s simulées : le conducteur essayait de suivre la forêt depuis les Collines, faute de raccord pour son identifiant alternatif. [Échec conservé](raccord-paix-refuse/session.json), source c0d, 6,956 s réelles ; aucun contournement par départ debug. `3e7887b9` ajoute le même départ réel « dormir » que la route bois, en conservant toutes les attentes finales spécifiques à la paix. Nouvelle route complète réussie : **158,443 s réelles / 3 996,683 s simulées, 104 repères**. [Reconstruction Godot v8](controle-paix-3e78/reconstruction.json), [session complète](controle-paix-3e78/session.json) et [exécution](controle-paix-3e78/execution.json) jointes. Contrôle fonctionnel headless, aucune revue native de la clairière revendiquée.
+
+Parcours natif du bois terminé sur **c0d** depuis la même vraie fin QA C7 : **231,827 s réelles / 3 303,300 s simulées**, **75 repères**, journal propre et 12 357 sources sans dérive. [Exécution](continuite-c0d/execution.json), [session](continuite-c0d/session.json), [reconstruction Godot v8](continuite-c0d/reconstruction.json). Sauvegarde finale strictement identique à 94, enveloppe et temps compris : [comparaison](continuite-c0d/comparaison-94.json).
+
+Parcours entier rendu à 8 Hz ; seuls soin / réserves dans `ch8_03_soir`, camp `ch8_05_blesses` et brefs raccords sont enregistrés : **629 images / 78,625 s**, [film](continuite-c0d/scenes-en-contexte.mp4), [segments](continuite-c0d/capture.json). L’indice optionnel n’est pas joué par cette route bois ; sa couverture est ciblée native et continue headless paix. Revue du film 0 / 10 / 20 / 30 / 40 / 50 / 60 / 70 s, puis chaque seconde 24–28 : soin conservé, trois jarres et gardes pendant la didascalie, raccord au lendemain et piroguier lisible. Le carton du camp reste suivi d’une lumière trop diurne ; défaut à traiter, pas une validation artistique globale. Aucune fluidité humaine déduite des 8 Hz.
+
+## Critique
+
+L’eau surveillée devient un fait visible, avec des proportions lisibles et un ancrage dans le vrai village. Les silhouettes restent simples, la pointe de lance approche le bord haut en format étroit et les passants distraient encore. Le carton / texte nocturne garde une lumière trop diurne : ce problème n’est pas corrigé ici. Les blessés du camp restent en texte. Le corps existant de l’enfant ne concorde toujours pas avec « mon fils » : [demande artistique précise](../../../../art/brief-enfant-ekok.md), aucune réécriture silencieuse ni asset prétendument livré. Aucun 18/20 automatique.

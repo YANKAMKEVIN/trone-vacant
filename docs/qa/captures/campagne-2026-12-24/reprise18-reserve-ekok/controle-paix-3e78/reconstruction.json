@@ -1,0 +1,14 @@
+{
+  "audio": "Dummy",
+  "chapitre8_fini": true,
+  "choix": "paix",
+  "enveloppe_valide": true,
+  "equipes": [
+    "sika"
+  ],
+  "place": "fleuve_region",
+  "profil_isole": true,
+  "reconstruction_Godot": true,
+  "source": "3e7887b95b66aaac70243db4ea0bce782a4a0503",
+  "version": 8
+}

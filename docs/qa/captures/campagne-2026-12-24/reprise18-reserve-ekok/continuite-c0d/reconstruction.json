@@ -1,0 +1,14 @@
+{
+  "audio": "Dummy",
+  "chapitre8_fini": true,
+  "choix": "bois",
+  "enveloppe_valide": true,
+  "equipes": [
+    "sika"
+  ],
+  "place": "fleuve_region",
+  "profil_isole": true,
+  "reconstruction_Godot": true,
+  "source": "c0d4d02a753db782f7563a9bf5548685d999a3a7",
+  "version": 8
+}

@@ -1,0 +1,27 @@
+{
+  "source": "4d7cf012490b80d8c94118ede800faf2cd7b1b74",
+  "patch_non_committe": {
+    "data/lieux/foret_region.json": "344ab838433649f5afa1ee02e0dcd39d9b1ffae1100a6feff567efd4af2de067",
+    "data/monde/gestes_habitants.json": "b774ac0ec25118a8e3ceb822f6997c6109002e1c4a43123e5bbab5389116fdbf",
+    "data/recit/declencheurs/foret_region.json": "b4337df3c75b8cc2193a59170edf63bfdbbaec57086fff8f7087f53da1d9821c",
+    "data/recit/interpretation_3d.json": "219a9792e1eec3a8a432e54f4c45b37dc4ff5d7da47f9c413e92af12ec8898ec",
+    "data/recit/scenes/ch8_03_soir.json": "030628b1feedcc20d820b104ac6bb17da8594c70f78f01c9e4f9775d19725474",
+    "data/recit/scenes/ch8_indice_jarres.json": "58f5e315a81e3550489ea4c2ba67e1fa54944220caba4492ec373a508a04662a",
+    "game/story/story_cast.gd": "b28ef9919c3c100cbd46c570ea94631bc0c08378057dbe7bf1460e3edfda112e",
+    "tools/region/foret.py": "760dbd1ac49f05c53709a9eaa05a2f0a1aa3b67d332400d87a9d960d0123ecfe",
+    "tools/region/recit_foret.py": "050658e810e14b710872c10de3fcf32d71bdd07141ff675d873a5ed3f94e845d",
+    "tools/region/eau_foret.py": "1033d2bd83a17b3241cf36be31ad45727cdfa066811e3383171efa80ba150e4f",
+    "tests/integration/test_ekok_water_reserve.gd": "f7d0c121aa4c9bcb4937f589db1e9e21feb874c7dbf6ff558e26d4a30b774177",
+    "game/characters/work_pose.gd": "17752400034a75ef97b50e91aa46ebfd44fd3007ab1013ab68c379d016b5ab04",
+    "game/story/dialogue_lens.gd": "4f1fa733d278dcda54a67ec8216717735d70daf6dfa4e997e7527dd1c21932ae",
+    "tests/unit/test_dialogue_cut.gd": "0487e9d7b489a5e271edadf24dce48ba05d09026996b57f3d5775d9e7aee7467"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 24.485191207844764,
+  "headless": true,
+  "audio": "Dummy",
+  "commit_equivalent_verifie": "c0d4d02a753db782f7563a9bf5548685d999a3a7",
+  "avertissement_attendu": "WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube",
+  "admission_revue": "Le lanceur strict rejetait cet avertissement intentionnel du test de repli sur objet absent. 40 tests et 213 assertions passent ; aucun autre avertissement ni erreur."
+}

@@ -1,0 +1,33 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var saved:=SaveEnvelope.unwrap(FileAccess.get_file_as_string("/private/tmp/codex-c3b-c8-scenes/enfant-entree-save.json"))
+ var state:=GameState.from_dict(saved.payload);state.flags.erase(StoryRunner.RESUME_FLAG);state.flags.merge({"ch8.pas":8,"ch8.etape":"nuit"},true);state.position=Vector3(-19.4,2,1.2);ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.triggers.clear();place.story.set_process(false);place.story.set_physics_process(false);place.player.set_physics_process(false)
+ for i in 12:await tree.process_frame
+ var width:=960 if "--qa-960" in OS.get_cmdline_user_args() else 1170
+ var out:="/private/tmp/ekok-water-clue-%d"%width;DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/ekok_water/recorder.gd").new();recorder.folder=out;recorder.limit=1500;tree.root.add_child(recorder)
+ assert(place.story.runner==null);place.story.play("ch8_indice_jarres")
+ var base:Array=WorkPose.data().gestes.garder_reserve.os.duplicate(true);var results:Array=[]
+ var variants:Array=[[]]
+ for variant:Array in variants:
+  WorkPose.data().gestes.garder_reserve.os=base.duplicate(true);WorkPose.data().gestes.garder_reserve.os.append_array(variant)
+  for i in 72:await recorder.frame_rendered
+  var guard:=StagingCast.find(place,place.story.cast,"garde_eau_1");var mesh:=guard.body.find_child("Arme_lance",true,false) as MeshInstance3D
+  results.append({"variante":variant,"image":recorder.frames-1,"axe":str(mesh.global_basis.y.normalized()),"main":str(mesh.global_position),"pose":str(guard.model.skeleton.find_child("Geste",true,false)),"geste_actif":guard.model.skeleton.find_child("Geste",true,false).gesture,"poids":guard.model.skeleton.find_child("Geste",true,false).weight,"influence":guard.model.skeleton.find_child("Geste",true,false).influence,"playing":guard.model.skeleton.find_child("Geste",true,false).get("_playing"),"os":guard.model.skeleton.get_bone_name(0),"colon":guard.model.skeleton.find_bone("mixamorig:Spine"),"underscore":guard.model.skeleton.find_bone("mixamorig_Spine")})
+ FileAccess.open(out.path_join("poses.json"),FileAccess.WRITE).store_string(JSON.stringify(results,"  "))
+ place.story._next()
+ for i in 24:await recorder.frame_rendered
+ var valid:bool=place.story.runner==null and bool(state.flags.get("indice.foret_racines.jarres_gardees",false))
+ FileAccess.open(out.path_join("result.json"),FileAccess.WRITE).store_string(JSON.stringify({"source":JSON.parse_string(FileAccess.get_file_as_string("res://build/source-mbanda-final.json")).commit,"point_qa_construit_depuis_reprise_reelle":true,"phase":8,"position_initiale":[-19.4,2,1.2],"images":recorder.frames,"indice_obtenu":valid,"audio":false},"  "))
+ SaveSystem.new(out.path_join("clue-after-save.json")).write(state.to_dict());recorder.set_process(false)
+ _stop_audio(tree.root);place.queue_free();recorder.queue_free()
+ for i in 240:await tree.physics_frame
+ _stop_audio(tree.root)
+ return 0 if valid else 1
+func _stop_audio(node:Node):
+ if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+  node.stop();node.stream=null
+ for child in node.get_children():_stop_audio(child)

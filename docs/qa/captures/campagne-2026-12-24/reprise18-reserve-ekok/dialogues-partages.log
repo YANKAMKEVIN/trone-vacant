@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_20717] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_dialogue_cut.gd
+[0m* test_mood_is_read_from_the_line_then_guessed_from_punctuation
+* test_every_mood_has_a_posture_and_strong_moods_exist
+* test_two_people_get_a_wide_shot_then_shot_reverse_shot_with_cuts
+* test_same_speaker_pushes_in_by_gliding
+* test_strong_mood_gets_a_close_up
+* test_a_wide_shot_returns_after_too_many_tight_ones
+* test_alone_or_forced_shots
+* test_frames_put_the_face_in_the_upper_part_of_the_image
+* test_over_the_shoulder_sits_behind_the_listener_on_the_kept_side
+* test_close_ups_are_closer_than_medium_shots
+* test_ahead_of_follows_the_facing_convention
+* test_a_local_cut_releases_a_held_shot_without_changing_the_default_transition
+[1m12/12 passed.
+[0m[4m
+
+res://tests/integration/test_dialogue_staging.gd
+[0m* test_first_line_is_a_wide_shot_then_reverse_shot_cuts_to_kame
+* test_speaker_face_is_framed_above_the_panel
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_alma_looks_at_kame_and_takes_her_mood
+* test_end_of_scene_returns_to_the_exploration_camera
+[33m    --- Awaiting 1.0 seconds  ---
+[0m* test_reduced_motion_cuts_instead_of_gliding
+* test_dialogue_pose_bows_the_head_forward
+[33m    --- Awaiting 1.5 seconds  ---
+[0m[33m    --- Awaiting 2.5 seconds  ---
+[0m* test_hidden_hero_is_never_taken_as_partner
+* test_tight_shot_gets_a_side_light_that_goes_out_with_the_scene
+* test_wide_shot_has_no_side_light
+* test_tight_shots_keep_the_face_when_the_listener_stands_behind
+* test_insert_line_films_the_prop_then_the_speaker_comes_back
+* test_insert_on_an_unknown_prop_falls_back_to_a_close_shot
+WARNING: Plan d'insert : objet « absent » inconnu dans appartements_aube
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] insert_pose (res://game/story/dialogue_lens.gd:111)
+         [1] _film (res://game/story/dialogue_staging.gd:196)
+         [2] _on_line (res://game/story/dialogue_staging.gd:113)
+         [3] test_insert_on_an_unknown_prop_falls_back_to_a_close_shot (res://tests/integration/test_dialogue_staging.gd:205)
+         [4] _place (res://tests/integration/test_dialogue_staging.gd:20)
+         [5] _end_wait (res://addons/gut/awaiter.gd:126)
+         [6] _on_tree_physics_frame (res://addons/gut/awaiter.gd:78)
+* test_held_dialogue_shot_reclaims_the_camera_after_a_battle
+* test_an_explicit_rest_gesture_stops_the_talk_clip_but_keeps_the_voice
+* test_the_previous_speaker_stops_gesturing_when_the_other_replies
+* test_a_silent_direction_stops_the_same_speakers_talk_gesture
+* test_finishing_a_dialogue_preserves_a_held_story_pose
+[1m17/17 passed.
+[0m[4m
+
+res://tests/integration/test_story_cast_battle.gd
+[0m* test_tidiane_yields_to_his_training_body_while_sekou_keeps_watching
+* test_fatou_yields_to_her_ally_body_while_alma_remains_at_the_gate
+* test_source_training_profiles_yield_their_actual_story_bodies
+* test_adult_tidiane_yields_during_the_commandment_exercise
+* test_both_perspectives_of_the_twins_duel_have_one_body_per_opponent
+* test_yande_yields_to_the_scout_encounter
+* test_capital_commanders_yield_to_their_siege_profiles
+* test_yande_has_a_body_for_her_meeting_and_bakary_replies
+* test_fleuve_confession_and_assault_have_their_speaking_bodies
+* test_the_chapter12_messenger_is_present_only_for_his_report
+* test_aya_is_present_for_the_pardon_but_absent_from_the_chapter4_chamber
+[1m11/11 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               3
+Tests                40
+Passing Tests        40
+Asserts             213
+Time              17.624s
+
+
+[32m---- All tests passed! ----
+[0m

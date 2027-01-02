@@ -1,0 +1,13 @@
+{
+  "source": "c0d4d02a753db782f7563a9bf5548685d999a3a7",
+  "patch_non_committe": {
+    "data/qa/transitions_campagne.json": "2028d5f6efaaca9d40bf167d82eeea47c5dbe5c342d83396d6c3827a403f005a",
+    "tests/unit/test_session_expectations.gd": "dfc18888d3c65155221edb79d99390415781babc21f67d4d3873f247f5bcef63"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 5.94125208305195,
+  "headless": true,
+  "audio": "Dummy",
+  "commit_equivalent_verifie": "3e7887b95b66aaac70243db4ea0bce782a4a0503"
+}

@@ -1,0 +1,33 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var saved:=SaveEnvelope.unwrap(FileAccess.get_file_as_string("/private/tmp/codex-c3b-c8-scenes/enfant-entree-save.json"))
+ if not saved.ok:push_error("QA_INVALID_SNAPSHOT");return 1
+ var state:=GameState.from_dict(saved.payload);state.flags.erase(StoryRunner.RESUME_FLAG);ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false)
+ for i in 12:await tree.process_frame
+ var width:=960 if "--qa-960" in OS.get_cmdline_user_args() else 1170
+ var out:="/private/tmp/ekok-water-final-%d"%width;DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/ekok_water/recorder.gd").new();recorder.folder=out;recorder.limit=2000;tree.root.add_child(recorder)
+ var ledger=load("res://build/ekok_water/ledger.gd").new();ledger.recorder=recorder;tree.root.add_child(ledger);place.story.line_presented.connect(ledger.line)
+ var before:=state.party.to_dict();place.story.play("ch8_03_soir");place.story.set_process(true)
+ while place.story.runner!=null and recorder.frames<1900:
+  await recorder.frame_rendered
+  if place.story.runner!=null and place.story.runner.current_kind()=="dit" and not place.story._waiting_event and not ledger.events.is_empty() and recorder.frames-int(ledger.events.back().frame)>96:place.story._next()
+ for i in 24:await recorder.frame_rendered
+ recorder.set_process(false)
+ var result:={"source":JSON.parse_string(FileAccess.get_file_as_string("res://build/source-mbanda-final.json")).commit,"snapshot_reel":true,"repris_debut_scene_pour_montrer_geste":true,"quetes_non_rejouees":true,"images":recorder.frames,"dialogues":ledger.events,"phase_finale":state.flags.get("ch8.etape",""),"pas_final":state.flags.get("ch8.pas",0),"province":state.flags.get("province.foret_racines",false),"controle_rendu":place.player.is_physics_processing(),"avant":before,"apres":state.party.to_dict(),"audio":false}
+ FileAccess.open(out.path_join("result.json"),FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
+ var written:=SaveSystem.new(out.path_join("care-after-save.json")).write(state.to_dict())
+ var valid:bool=result.phase_finale=="couvert" and int(result.pas_final)==4 and bool(result.province) and bool(result.controle_rendu) and written==OK
+ if not valid:push_error("QA_CARE_EKOK_OUTCOME_FAILED")
+ _stop_audio(tree.root);place.queue_free();ledger.queue_free();recorder.queue_free()
+ for i in 240:await tree.physics_frame
+ _stop_audio(tree.root)
+ for i in 12:await tree.process_frame
+ return 0 if valid else 1
+func _stop_audio(node:Node):
+ if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+  node.stop();node.stream=null
+ for child in node.get_children():_stop_audio(child)

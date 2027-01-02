@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_21423] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_session_expectations.gd
+[0m* test_continuous_choices_keep_the_exact_earned_relation_gain
+* test_direct_start_and_chapter_counters_remain_strict
+* test_resume_cannot_open_player_slots_or_reset_a_save
+* test_a_relation_initialized_by_the_arrival_is_not_counted_twice
+* test_resume_does_not_infer_a_debug_start_from_the_bot
+* test_brothers_follow_the_saved_loyalty_without_becoming_optional_assertions
+* test_the_price_keeps_the_actual_recruited_companion_and_still_requires_the_loss
+* test_movie_markers_use_the_actual_fixed_render_cadence
+* test_capture_options_keep_the_real_start_and_do_not_leak_qa_arguments
+* test_explicit_movie_deadline_is_bounded_and_keeps_default_on_invalid_input
+* test_both_forest_routes_keep_the_real_collines_departure_and_their_own_final_choice
+[1m11/11 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                11
+Passing Tests        11
+Asserts              56
+Time              0.39s
+
+
+[32m---- All tests passed! ----
+[0m
