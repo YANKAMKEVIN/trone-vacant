@@ -98,5 +98,29 @@
       "timeout_s": 120,
       "stuck_s": 6
     }
+  },
+  "chapitre8_region_paix": {
+    "si": "chapitre7.fini & !ch8.etape",
+    "route": {
+      "place": "collines_region",
+      "waypoints": [
+        [
+          5.8,
+          9
+        ],
+        [
+          7.8,
+          9
+        ]
+      ],
+      "agir": [
+        "dormir"
+      ],
+      "attendre_voyage": true,
+      "run": true,
+      "arrive_radius": 0.25,
+      "timeout_s": 120,
+      "stuck_s": 6
+    }
   }
 }

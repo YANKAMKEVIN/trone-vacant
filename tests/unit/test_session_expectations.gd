@@ -99,3 +99,19 @@ func test_explicit_movie_deadline_is_bounded_and_keeps_default_on_invalid_input(
 	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=0"])), 6000.0)
 	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=incorrect"])), 6000.0)
 	assert_eq(BOT.movie_limit(PackedStringArray(["--limite-film=999999"])), 14400.0)
+
+
+func test_both_forest_routes_keep_the_real_collines_departure_and_their_own_final_choice() -> void:
+	for id: String in ["chapitre8_region", "chapitre8_region_paix"]:
+		var journey := BotJourney.load_journey(id)
+		var size := journey.legs.size()
+		var flags := {"chapitre7.fini": true}
+		BOT.bridge(journey, id, flags, "collines_region")
+		assert_eq(journey.legs.size(), size + 1)
+		assert_eq(journey.current().place, "collines_region")
+		assert_has(journey.current().act_on, "dormir")
+		assert_eq(flags, {"chapitre7.fini": true}, "aucun départ debug ni drapeau C8 injecté")
+		assert_has(journey.expect_flags, "ch8.choix=" + ("paix" if id.ends_with("paix") else "bois"))
+		var arrived := BotJourney.load_journey(id)
+		BOT.bridge(arrived, id, {"chapitre7.fini": true, "ch8.etape": "lisiere"}, "foret_region")
+		assert_eq(arrived.legs.size(), size, "l'arrivée déjà jouée ne repart pas dormir")
