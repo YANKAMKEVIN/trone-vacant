@@ -1,0 +1,5084 @@
+[
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.328439712524414,
+      -0.0316321589052677,
+      0.0838584899902344
+    ],
+    "erreur_attache": 0.0,
+    "image": 376,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3131914138794,
+      77.2399749755859,
+      93.042594909668
+    ],
+    "temps": 0.0416666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.328629016876221,
+      -0.0320574715733528,
+      0.0836773067712784
+    ],
+    "deplacement": 0.00363090308383107,
+    "erreur_attache": 0.0,
+    "image": 377,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3261423110962,
+      77.4324645996094,
+      93.1440658569336
+    ],
+    "temps": 0.0833333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.328822284936905,
+      -0.0324842929840088,
+      0.0835162401199341
+    ],
+    "deplacement": 0.00550870038568974,
+    "erreur_attache": 0.000000238418579101562,
+    "image": 378,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3370876312256,
+      77.6234436035156,
+      93.2386474609375
+    ],
+    "temps": 0.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329011499881744,
+      -0.0329126268625259,
+      0.0833350345492363
+    ],
+    "deplacement": 0.00712959561496973,
+    "erreur_attache": 0.0,
+    "image": 379,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3451385498047,
+      77.8104705810547,
+      93.3322448730469
+    ],
+    "temps": 0.166666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329204767942429,
+      -0.0333374366164207,
+      0.0831779912114143
+    ],
+    "deplacement": 0.00842961017042398,
+    "erreur_attache": 0.0,
+    "image": 380,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3499526977539,
+      77.9925918579102,
+      93.4194412231445
+    ],
+    "temps": 0.208333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329389989376068,
+      -0.0337607339024544,
+      0.083020955324173
+    ],
+    "deplacement": 0.0094287097454071,
+    "erreur_attache": 0.0,
+    "image": 381,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3521451950073,
+      78.1688003540039,
+      93.499382019043
+    ],
+    "temps": 0.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.32957524061203,
+      -0.0341810137033463,
+      0.0828800201416016
+    ],
+    "deplacement": 0.010151837952435,
+    "erreur_attache": 0.0,
+    "image": 382,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3511896133423,
+      78.3376388549805,
+      93.5718383789062
+    ],
+    "temps": 0.291666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329758435487747,
+      -0.0345937423408031,
+      0.0827310383319855
+    ],
+    "deplacement": 0.01055773999542,
+    "erreur_attache": 0.0,
+    "image": 383,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3472194671631,
+      78.5002517700195,
+      93.6374359130859
+    ],
+    "temps": 0.333333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329935610294342,
+      -0.0349994227290154,
+      0.0826021879911423
+    ],
+    "deplacement": 0.0106782419607043,
+    "erreur_attache": 0.0,
+    "image": 384,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3399562835693,
+      78.6554489135742,
+      93.6943817138672
+    ],
+    "temps": 0.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330038338899612,
+      -0.0352410227060318,
+      0.0825136080384254
+    ],
+    "deplacement": 0.0104383444413543,
+    "erreur_attache": 0.0,
+    "image": 385,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3338632583618,
+      78.7424468994141,
+      93.7247619628906
+    ],
+    "temps": 0.416666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.33004030585289,
+      -0.0352390073239803,
+      0.0825216546654701
+    ],
+    "deplacement": 0.00985582266002893,
+    "erreur_attache": 0.0,
+    "image": 386,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3338775634766,
+      78.7445068359375,
+      93.7231292724609
+    ],
+    "temps": 0.458333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330040335655212,
+      -0.0352400168776512,
+      0.0825216621160507
+    ],
+    "deplacement": 0.00908166356384754,
+    "erreur_attache": 0.0,
+    "image": 387,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3339872360229,
+      78.7416305541992,
+      93.7247924804688
+    ],
+    "temps": 0.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330038279294968,
+      -0.0352390073239803,
+      0.0825297087430954
+    ],
+    "deplacement": 0.00800736807286739,
+    "erreur_attache": 0.0,
+    "image": 388,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.334135055542,
+      78.74267578125,
+      93.7245864868164
+    ],
+    "temps": 0.541666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330039292573929,
+      -0.0352390073239803,
+      0.0825136005878448
+    ],
+    "deplacement": 0.00664512068033218,
+    "erreur_attache": 0.0,
+    "image": 389,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3338079452515,
+      78.7420501708984,
+      93.7252502441406
+    ],
+    "temps": 0.583333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330039292573929,
+      -0.03523850440979,
+      0.0825216546654701
+    ],
+    "deplacement": 0.00496145337820053,
+    "erreur_attache": 0.0,
+    "image": 390,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3337850570679,
+      78.7410888671875,
+      93.7246856689453
+    ],
+    "temps": 0.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330041319131851,
+      -0.0352390073239803,
+      0.0825297087430954
+    ],
+    "deplacement": 0.00299889803864062,
+    "erreur_attache": 0.0,
+    "image": 391,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.3339929580688,
+      78.7421875,
+      93.7245101928711
+    ],
+    "temps": 0.666666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330054402351379,
+      -0.0352520942687988,
+      0.082594133913517
+    ],
+    "deplacement": 0.000718161871191114,
+    "erreur_attache": 0.0,
+    "image": 392,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.34352684021,
+      78.7753067016602,
+      93.7470474243164
+    ],
+    "temps": 0.708333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329955756664276,
+      -0.0347251109778881,
+      0.0859845504164696
+    ],
+    "deplacement": 0.00344046368263662,
+    "erreur_attache": 0.0,
+    "image": 393,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.2720108032227,
+      78.7846069335938,
+      93.3690948486328
+    ],
+    "temps": 0.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329694002866745,
+      -0.0333943106234074,
+      0.0939733758568764
+    ],
+    "deplacement": 0.00809957552701235,
+    "erreur_attache": 0.0,
+    "image": 394,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.102518081665,
+      78.8085098266602,
+      92.4805374145508
+    ],
+    "temps": 0.791666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329215854406357,
+      -0.0310749746859074,
+      0.10628679394722
+    ],
+    "deplacement": 0.0125372624024749,
+    "erreur_attache": 0.0,
+    "image": 395,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      11.8428144454956,
+      78.8526763916016,
+      91.1100845336914
+    ],
+    "temps": 0.833333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.328421592712402,
+      -0.0274817161262035,
+      0.122731529176235
+    ],
+    "deplacement": 0.0168548636138439,
+    "erreur_attache": 0.0,
+    "image": 396,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      11.4950342178345,
+      78.9208602905273,
+      89.2796096801758
+    ],
+    "temps": 0.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.327206552028656,
+      -0.0222380440682173,
+      0.143033772706985
+    ],
+    "deplacement": 0.0209971945732832,
+    "erreur_attache": 0.0,
+    "image": 397,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      11.0659666061401,
+      79.0250244140625,
+      87.0121765136719
+    ],
+    "temps": 0.916666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.325437873601913,
+      -0.0149171352386475,
+      0.166863337159157
+    ],
+    "deplacement": 0.0249893795698881,
+    "erreur_attache": 0.0,
+    "image": 398,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      10.56334400177,
+      79.1807022094727,
+      84.3296508789062
+    ],
+    "temps": 0.958333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.322977602481842,
+      -0.00508210388943553,
+      0.193753138184547
+    ],
+    "deplacement": 0.0287419036030769,
+    "erreur_attache": 0.0,
+    "image": 399,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      9.99609661102295,
+      79.3878936767578,
+      81.2696151733398
+    ],
+    "temps": 1.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.319706976413727,
+      0.00764807080850005,
+      0.223050862550735
+    ],
+    "deplacement": 0.0321116223931313,
+    "erreur_attache": 0.0,
+    "image": 400,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      9.37785339355469,
+      79.6599884033203,
+      77.8743896484375
+    ],
+    "temps": 1.04166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.315596789121628,
+      0.0235789101570845,
+      0.251527160406113
+    ],
+    "deplacement": 0.0328837633132935,
+    "erreur_attache": 0.0,
+    "image": 401,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      9.01249122619629,
+      81.5906143188477,
+      74.4494247436523
+    ],
+    "temps": 1.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.311507761478424,
+      0.0428005084395409,
+      0.272264271974564
+    ],
+    "deplacement": 0.0285757351666689,
+    "erreur_attache": 0.0,
+    "image": 402,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      10.1361331939697,
+      88.8804473876953,
+      71.3910751342773
+    ],
+    "temps": 1.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.305790960788727,
+      0.0639820620417595,
+      0.30301159620285
+    ],
+    "deplacement": 0.03776765614748,
+    "erreur_attache": 0.0,
+    "image": 403,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      10.1168212890625,
+      89.3857879638672,
+      67.2206268310547
+    ],
+    "temps": 1.16666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.298029631376266,
+      0.0885691419243813,
+      0.342142313718796
+    ],
+    "deplacement": 0.0468619018793106,
+    "erreur_attache": 0.0,
+    "image": 404,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      7.70487403869629,
+      83.7706756591797,
+      62.5233688354492
+    ],
+    "temps": 1.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.290424346923828,
+      0.115522362291813,
+      0.372849375009537
+    ],
+    "deplacement": 0.0415620245039463,
+    "erreur_attache": 0.0,
+    "image": 405,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      6.17345333099365,
+      81.9837951660156,
+      58.4027519226074
+    ],
+    "temps": 1.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.282829135656357,
+      0.142695531249046,
+      0.396856099367142
+    ],
+    "deplacement": 0.0370436646044254,
+    "erreur_attache": 0.0,
+    "image": 406,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      5.64938974380493,
+      82.5793533325195,
+      54.627498626709
+    ],
+    "temps": 1.29166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.275194644927979,
+      0.169793710112572,
+      0.41748046875
+    ],
+    "deplacement": 0.0348976477980614,
+    "erreur_attache": 0.0,
+    "image": 407,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      5.19734191894531,
+      83.1785659790039,
+      51.0858688354492
+    ],
+    "temps": 1.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.267783641815186,
+      0.19593708217144,
+      0.43464195728302
+    ],
+    "deplacement": 0.0321419909596443,
+    "erreur_attache": 0.0,
+    "image": 408,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      4.82382202148438,
+      83.7656021118164,
+      47.8331108093262
+    ],
+    "temps": 1.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.260825634002686,
+      0.220365107059479,
+      0.448517709970474
+    ],
+    "deplacement": 0.0289413314312696,
+    "erreur_attache": 0.0,
+    "image": 409,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      4.52542591094971,
+      84.3188171386719,
+      44.91162109375
+    ],
+    "temps": 1.41666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.254495799541473,
+      0.242465734481812,
+      0.459429860115051
+    ],
+    "deplacement": 0.0254488028585911,
+    "erreur_attache": 0.0,
+    "image": 410,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      4.29388093948364,
+      84.8212890625,
+      42.3500022888184
+    ],
+    "temps": 1.45833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.248951122164726,
+      0.261772394180298,
+      0.467740803956985
+    ],
+    "deplacement": 0.0217404123395681,
+    "erreur_attache": 0.0,
+    "image": 411,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      4.12436628341675,
+      85.2656555175781,
+      40.1623497009277
+    ],
+    "temps": 1.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.244274199008942,
+      0.277949869632721,
+      0.47388544678688
+    ],
+    "deplacement": 0.0179247837513685,
+    "erreur_attache": 0.0,
+    "image": 412,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      4.00303363800049,
+      85.6406555175781,
+      38.3633346557617
+    ],
+    "temps": 1.54166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.24057574570179,
+      0.29075101017952,
+      0.478226155042648
+    ],
+    "deplacement": 0.0140126403421164,
+    "erreur_attache": 0.0,
+    "image": 413,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.92143511772156,
+      85.9365386962891,
+      36.9569435119629
+    ],
+    "temps": 1.58333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.237910121679306,
+      0.29993724822998,
+      0.481052845716476
+    ],
+    "deplacement": 0.0099755609408021,
+    "erreur_attache": 0.0,
+    "image": 414,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.87044548988342,
+      86.1498641967773,
+      35.9564399719238
+    ],
+    "temps": 1.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236352816224098,
+      0.305300712585449,
+      0.48259100317955
+    ],
+    "deplacement": 0.00579026201739907,
+    "erreur_attache": 0.0,
+    "image": 415,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.84145593643188,
+      86.2733001708984,
+      35.3762855529785
+    ],
+    "temps": 1.66666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235951170325279,
+      0.306664228439331,
+      0.482961446046829
+    ],
+    "deplacement": 0.00152312905993313,
+    "erreur_attache": 0.0,
+    "image": 416,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.83409690856934,
+      86.3053665161133,
+      35.2292633056641
+    ],
+    "temps": 1.70833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235352203249931,
+      0.299223035573959,
+      0.479522705078125
+    ],
+    "deplacement": 0.00444349553436041,
+    "erreur_attache": 0.0,
+    "image": 417,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.7309033870697,
+      86.3543319702148,
+      36.0227890014648
+    ],
+    "temps": 1.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235823318362236,
+      0.299133449792862,
+      0.479667663574219
+    ],
+    "deplacement": 0.0166168734431267,
+    "erreur_attache": 0.0,
+    "image": 418,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.73260474205017,
+      86.3007431030273,
+      36.0402412414551
+    ],
+    "temps": 1.79166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236654847860336,
+      0.298955768346786,
+      0.479909330606461
+    ],
+    "deplacement": 0.0253559090197086,
+    "erreur_attache": 0.0,
+    "image": 419,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.73794269561768,
+      86.2085800170898,
+      36.072998046875
+    ],
+    "temps": 1.83333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.238160774111748,
+      0.298469543457031,
+      0.480561584234238
+    ],
+    "deplacement": 0.0339160449802876,
+    "erreur_attache": 0.0,
+    "image": 420,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.94763612747192,
+      86.1375274658203,
+      36.1253051757812
+    ],
+    "temps": 1.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.240710660815239,
+      0.296596676111221,
+      0.483058154582977
+    ],
+    "deplacement": 0.0435343012213707,
+    "erreur_attache": 0.0,
+    "image": 421,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      5.07622289657593,
+      86.3826217651367,
+      36.2695083618164
+    ],
+    "temps": 1.91666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.242307186126709,
+      0.293941617012024,
+      0.486037790775299
+    ],
+    "deplacement": 0.0498776100575924,
+    "erreur_attache": 0.0,
+    "image": 422,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      6.23922300338745,
+      86.7600479125977,
+      36.5229415893555
+    ],
+    "temps": 1.95833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.24315781891346,
+      0.291267424821854,
+      0.494598388671875
+    ],
+    "deplacement": 0.0598994605243206,
+    "erreur_attache": 0.0,
+    "image": 423,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      8.95250129699707,
+      87.9292755126953,
+      36.7819862365723
+    ],
+    "temps": 2.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.240904927253723,
+      0.299769908189774,
+      0.514763712882996
+    ],
+    "deplacement": 0.07338947057724,
+    "erreur_attache": 0.0,
+    "image": 424,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      13.5485401153564,
+      89.8978576660156,
+      36.0721244812012
+    ],
+    "temps": 2.04166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235687419772148,
+      0.324924468994141,
+      0.539849638938904
+    ],
+    "deplacement": 0.0807988420128822,
+    "erreur_attache": 0.0,
+    "image": 425,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      17.478099822998,
+      91.0077819824219,
+      33.8031921386719
+    ],
+    "temps": 2.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.234253942966461,
+      0.337957412004471,
+      0.548063933849335
+    ],
+    "deplacement": 0.0739205703139305,
+    "erreur_attache": 0.0,
+    "image": 426,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      18.366081237793,
+      90.839973449707,
+      32.6811790466309
+    ],
+    "temps": 2.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236335709691048,
+      0.346173495054245,
+      0.543344736099243
+    ],
+    "deplacement": 0.0719240829348564,
+    "erreur_attache": 0.0,
+    "image": 427,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      18.7695446014404,
+      90.23486328125,
+      32.1946830749512
+    ],
+    "temps": 2.16666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.241013646125793,
+      0.36162742972374,
+      0.53519481420517
+    ],
+    "deplacement": 0.0684157311916351,
+    "erreur_attache": 0.0,
+    "image": 428,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      18.2467346191406,
+      88.7166595458984,
+      30.9821224212646
+    ],
+    "temps": 2.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.250076562166214,
+      0.3469417989254,
+      0.523517608642578
+    ],
+    "deplacement": 0.0588556118309498,
+    "erreur_attache": 0.0,
+    "image": 429,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      16.6462936401367,
+      87.8563690185547,
+      32.3725814819336
+    ],
+    "temps": 2.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.261596739292145,
+      0.320353746414185,
+      0.508449971675873
+    ],
+    "deplacement": 0.0534983947873116,
+    "erreur_attache": 0.0,
+    "image": 430,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      14.0439758300781,
+      86.8767700195312,
+      34.6323432922363
+    ],
+    "temps": 2.29166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.282064080238342,
+      0.303850382566452,
+      0.491127461194992
+    ],
+    "deplacement": 0.0578690096735954,
+    "erreur_attache": 0.0,
+    "image": 431,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      12.1408243179321,
+      84.8136444091797,
+      35.6777954101562
+    ],
+    "temps": 2.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.303084075450897,
+      0.304945737123489,
+      0.478387206792831
+    ],
+    "deplacement": 0.0628293454647064,
+    "erreur_attache": 0.0,
+    "image": 432,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      11.9781560897827,
+      82.5150146484375,
+      35.3196716308594
+    ],
+    "temps": 2.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.314805567264557,
+      0.319783747196198,
+      0.47634169459343
+    ],
+    "deplacement": 0.0705563202500343,
+    "erreur_attache": 0.0,
+    "image": 433,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      13.2667627334595,
+      81.3311538696289,
+      33.803394317627
+    ],
+    "temps": 2.41666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.320773035287857,
+      0.336737841367722,
+      0.481326639652252
+    ],
+    "deplacement": 0.0713497549295425,
+    "erreur_attache": 0.0,
+    "image": 434,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      14.8742027282715,
+      80.9719085693359,
+      31.9204616546631
+    ],
+    "temps": 2.45833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.326935768127441,
+      0.354915797710419,
+      0.485006988048553
+    ],
+    "deplacement": 0.0671486854553223,
+    "erreur_attache": 0.0,
+    "image": 435,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      15.9250707626343,
+      80.3295135498047,
+      29.8191509246826
+    ],
+    "temps": 2.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.334425300359726,
+      0.370939433574677,
+      0.485006988048553
+    ],
+    "deplacement": 0.0592010691761971,
+    "erreur_attache": 0.0,
+    "image": 436,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      16.3672027587891,
+      79.4320755004883,
+      27.8198947906494
+    ],
+    "temps": 2.54166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.339190810918808,
+      0.381565123796463,
+      0.481672942638397
+    ],
+    "deplacement": 0.0521008782088757,
+    "erreur_attache": 0.0,
+    "image": 437,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      15.983941078186,
+      78.6977157592773,
+      26.3719120025635
+    ],
+    "temps": 2.58333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.339869290590286,
+      0.382264256477356,
+      0.477275848388672
+    ],
+    "deplacement": 0.0425657406449318,
+    "erreur_attache": 0.0,
+    "image": 438,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      15.2111768722534,
+      78.5657119750977,
+      25.9154644012451
+    ],
+    "temps": 2.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.337423115968704,
+      0.381650239229202,
+      0.476236999034882
+    ],
+    "deplacement": 0.0347079336643219,
+    "erreur_attache": 0.0,
+    "image": 439,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      14.5199556350708,
+      78.8183288574219,
+      25.6537303924561
+    ],
+    "temps": 2.66666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.335733950138092,
+      0.380003839731216,
+      0.478967040777206
+    ],
+    "deplacement": 0.0274166688323021,
+    "erreur_attache": 0.0,
+    "image": 440,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      14.3462333679199,
+      79.2588958740234,
+      25.4760990142822
+    ],
+    "temps": 2.70833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.333380401134491,
+      0.370655983686447,
+      0.479120045900345
+    ],
+    "deplacement": 0.0152784353122115,
+    "erreur_attache": 0.0,
+    "image": 441,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      14.1870489120483,
+      79.8219833374023,
+      26.2316284179688
+    ],
+    "temps": 2.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235978350043297,
+      0.306609362363815,
+      0.483082264661789
+    ],
+    "deplacement": 0.0651044771075249,
+    "erreur_attache": 0.0,
+    "image": 442,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.84739828109741,
+      86.3091125488281,
+      35.2372703552246
+    ],
+    "temps": 2.79166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235983371734619,
+      0.306603342294693,
+      0.483098357915878
+    ],
+    "deplacement": 0.000225606097956188,
+    "erreur_attache": 0.0,
+    "image": 443,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.85085153579712,
+      86.3105087280273,
+      35.2378730773926
+    ],
+    "temps": 2.83333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235987409949303,
+      0.30659881234169,
+      0.483122527599335
+    ],
+    "deplacement": 0.0000250872544711456,
+    "erreur_attache": 0.0,
+    "image": 444,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.85238814353943,
+      86.3105163574219,
+      35.2384948730469
+    ],
+    "temps": 2.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235986396670341,
+      0.306588739156723,
+      0.483130574226379
+    ],
+    "deplacement": 0.0000183504889719188,
+    "erreur_attache": 0.0,
+    "image": 445,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.85465836524963,
+      86.3118286132812,
+      35.2401428222656
+    ],
+    "temps": 2.91666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235990419983864,
+      0.306575149297714,
+      0.483146667480469
+    ],
+    "deplacement": 0.0000204762563953409,
+    "erreur_attache": 0.0,
+    "image": 446,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.85643315315247,
+      86.3128356933594,
+      35.2419662475586
+    ],
+    "temps": 2.95833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235993444919586,
+      0.306570112705231,
+      0.483170837163925
+    ],
+    "deplacement": 0.0000246403033088427,
+    "erreur_attache": 0.0,
+    "image": 447,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.85696363449097,
+      86.3123245239258,
+      35.2436332702637
+    ],
+    "temps": 3.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235994458198547,
+      0.306560039520264,
+      0.483195006847382
+    ],
+    "deplacement": 0.0000183938045665855,
+    "erreur_attache": 0.0,
+    "image": 448,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.85877180099487,
+      86.3131866455078,
+      35.2451248168945
+    ],
+    "temps": 3.04166666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236000493168831,
+      0.3065524995327,
+      0.483195006847382
+    ],
+    "deplacement": 0.000013918418517278,
+    "erreur_attache": 0.0,
+    "image": 449,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.86187696456909,
+      86.3143463134766,
+      35.2455406188965
+    ],
+    "temps": 3.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236004516482353,
+      0.306548476219177,
+      0.483211100101471
+    ],
+    "deplacement": 0.000016736916222726,
+    "erreur_attache": 0.0,
+    "image": 450,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.86300277709961,
+      86.3138122558594,
+      35.2470436096191
+    ],
+    "temps": 3.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236007541418076,
+      0.306543439626694,
+      0.483227223157883
+    ],
+    "deplacement": 0.0000169142822414869,
+    "erreur_attache": 0.0,
+    "image": 451,
+    "ordre_modificateurs": true,
+    "prise": "aveu_couteau",
+    "rotation_hanche": [
+      3.86374044418335,
+      86.3137817382812,
+      35.2477836608887
+    ],
+    "temps": 3.16666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235980361700058,
+      0.30659881234169,
+      0.48311448097229
+    ],
+    "erreur_attache": 0.0,
+    "image": 525,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85070514678955,
+      86.3108291625977,
+      35.2382316589355
+    ],
+    "temps": 0.0416666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235986396670341,
+      0.30658420920372,
+      0.48311448097229
+    ],
+    "deplacement": 0.0000175395725818817,
+    "erreur_attache": 0.0,
+    "image": 526,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85207939147949,
+      86.3107528686523,
+      35.241569519043
+    ],
+    "temps": 0.0833333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235994458198547,
+      0.306585222482681,
+      0.483138620853424
+    ],
+    "deplacement": 0.0000248367632593727,
+    "erreur_attache": 0.0,
+    "image": 527,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85535907745361,
+      86.3115844726562,
+      35.2406539916992
+    ],
+    "temps": 0.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235994458198547,
+      0.306577652692795,
+      0.48316279053688
+    ],
+    "deplacement": 0.0000239180299104191,
+    "erreur_attache": 0.0,
+    "image": 528,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85601043701172,
+      86.3116226196289,
+      35.242000579834
+    ],
+    "temps": 0.166666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235996469855309,
+      0.30656909942627,
+      0.48317888379097
+    ],
+    "deplacement": 0.0000176944504346466,
+    "erreur_attache": 0.0,
+    "image": 529,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85739350318909,
+      86.3118896484375,
+      35.24365234375
+    ],
+    "temps": 0.208333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236000493168831,
+      0.306557029485703,
+      0.483195006847382
+    ],
+    "deplacement": 0.000020191111616441,
+    "erreur_attache": 0.0,
+    "image": 530,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85940670967102,
+      86.3125,
+      35.245433807373
+    ],
+    "temps": 0.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236002504825592,
+      0.306547969579697,
+      0.483203053474426
+    ],
+    "deplacement": 0.0000119969799925457,
+    "erreur_attache": 0.0,
+    "image": 531,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86044883728027,
+      86.3131637573242,
+      35.2476501464844
+    ],
+    "temps": 0.291666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236004516482353,
+      0.306546449661255,
+      0.483235269784927
+    ],
+    "deplacement": 0.0000310503019136377,
+    "erreur_attache": 0.0,
+    "image": 532,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86169934272766,
+      86.3130111694336,
+      35.2473945617676
+    ],
+    "temps": 0.333333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236006528139114,
+      0.306538909673691,
+      0.483243316411972
+    ],
+    "deplacement": 0.0000111318759081769,
+    "erreur_attache": 0.0,
+    "image": 533,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86433482170105,
+      86.3140640258789,
+      35.2483673095703
+    ],
+    "temps": 0.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236006528139114,
+      0.306532859802246,
+      0.483251363039017
+    ],
+    "deplacement": 0.00000968167296377942,
+    "erreur_attache": 0.0,
+    "image": 534,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86535000801086,
+      86.3147811889648,
+      35.2490653991699
+    ],
+    "temps": 0.416666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236010551452637,
+      0.306525826454163,
+      0.483267486095428
+    ],
+    "deplacement": 0.0000175217373907799,
+    "erreur_attache": 0.0,
+    "image": 535,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86620759963989,
+      86.3147888183594,
+      35.2508697509766
+    ],
+    "temps": 0.458333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236016601324081,
+      0.306528329849243,
+      0.483275532722473
+    ],
+    "deplacement": 0.00000989077943813754,
+    "erreur_attache": 0.0,
+    "image": 536,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8673357963562,
+      86.3143463134766,
+      35.2500953674316
+    ],
+    "temps": 0.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236016601324081,
+      0.306525319814682,
+      0.483283579349518
+    ],
+    "deplacement": 0.00000823493792267982,
+    "erreur_attache": 0.0,
+    "image": 537,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86838579177856,
+      86.3153076171875,
+      35.2506637573242
+    ],
+    "temps": 0.541666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236018612980843,
+      0.306524306535721,
+      0.483291625976562
+    ],
+    "deplacement": 0.00000854324025567621,
+    "erreur_attache": 0.0,
+    "image": 538,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86873245239258,
+      86.3151702880859,
+      35.2505760192871
+    ],
+    "temps": 0.583333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236016601324081,
+      0.306518256664276,
+      0.483291625976562
+    ],
+    "deplacement": 0.0000095367431640625,
+    "erreur_attache": 0.0,
+    "image": 539,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86865234375,
+      86.3149185180664,
+      35.2513809204102
+    ],
+    "temps": 0.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236020624637604,
+      0.306519776582718,
+      0.483291625976562
+    ],
+    "deplacement": 0.00000224923633140861,
+    "erreur_attache": 0.0,
+    "image": 540,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86944770812988,
+      86.3151626586914,
+      35.2515983581543
+    ],
+    "temps": 0.666666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236016601324081,
+      0.306518256664276,
+      0.483291625976562
+    ],
+    "deplacement": 0.00000238418579101562,
+    "erreur_attache": 0.0,
+    "image": 541,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86911678314209,
+      86.3154296875,
+      35.2517700195312
+    ],
+    "temps": 0.708333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236016601324081,
+      0.306518256664276,
+      0.483291625976562
+    ],
+    "deplacement": 0.0000019073486328125,
+    "erreur_attache": 0.0,
+    "image": 542,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86915874481201,
+      86.3154830932617,
+      35.2515602111816
+    ],
+    "temps": 0.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.23601458966732,
+      0.306513726711273,
+      0.483291625976562
+    ],
+    "deplacement": 0.00000919690228329273,
+    "erreur_attache": 0.0,
+    "image": 543,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86817955970764,
+      86.3152160644531,
+      35.2524948120117
+    ],
+    "temps": 0.791666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236012578010559,
+      0.306519269943237,
+      0.483291625976562
+    ],
+    "deplacement": 0.00000603156604483956,
+    "erreur_attache": 0.0,
+    "image": 544,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86793804168701,
+      86.3153076171875,
+      35.2514762878418
+    ],
+    "temps": 0.833333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236010551452637,
+      0.306519269943237,
+      0.483283579349518
+    ],
+    "deplacement": 0.00000787864246376557,
+    "erreur_attache": 0.0,
+    "image": 545,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86755108833313,
+      86.3154830932617,
+      35.2516593933105
+    ],
+    "temps": 0.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236012578010559,
+      0.306525319814682,
+      0.483275532722473
+    ],
+    "deplacement": 0.00000983024983725045,
+    "erreur_attache": 0.0,
+    "image": 546,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86701631546021,
+      86.3147125244141,
+      35.2507247924805
+    ],
+    "temps": 0.916666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236012578010559,
+      0.306532859802246,
+      0.483259439468384
+    ],
+    "deplacement": 0.0000169595896295505,
+    "erreur_attache": 0.0,
+    "image": 547,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86582040786743,
+      86.3145294189453,
+      35.249828338623
+    ],
+    "temps": 0.958333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236004516482353,
+      0.306537389755249,
+      0.483251363039017
+    ],
+    "deplacement": 0.0000115257571451366,
+    "erreur_attache": 0.0,
+    "image": 548,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86514687538147,
+      86.3150177001953,
+      35.2482147216797
+    ],
+    "temps": 1.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236004516482353,
+      0.306542426347733,
+      0.483235269784927
+    ],
+    "deplacement": 0.0000159864939632826,
+    "erreur_attache": 0.0,
+    "image": 549,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8640604019165,
+      86.3142318725586,
+      35.2477073669434
+    ],
+    "temps": 1.04166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236006528139114,
+      0.306549489498138,
+      0.483227223157883
+    ],
+    "deplacement": 0.0000102962603705237,
+    "erreur_attache": 0.0,
+    "image": 550,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8615574836731,
+      86.3126831054688,
+      35.2468605041504
+    ],
+    "temps": 1.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236000493168831,
+      0.306549966335297,
+      0.483211100101471
+    ],
+    "deplacement": 0.0000180002080014674,
+    "erreur_attache": 0.0,
+    "image": 551,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85964441299438,
+      86.3126449584961,
+      35.2468338012695
+    ],
+    "temps": 1.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236000493168831,
+      0.306557536125183,
+      0.483186960220337
+    ],
+    "deplacement": 0.0000240554782067193,
+    "erreur_attache": 0.0,
+    "image": 552,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85844612121582,
+      86.3122406005859,
+      35.2456130981445
+    ],
+    "temps": 1.16666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235992431640625,
+      0.306570112705231,
+      0.483170837163925
+    ],
+    "deplacement": 0.0000209496556635713,
+    "erreur_attache": 0.0,
+    "image": 553,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85641860961914,
+      86.3115997314453,
+      35.2438125610352
+    ],
+    "temps": 1.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235994458198547,
+      0.306581199169159,
+      0.483154743909836
+    ],
+    "deplacement": 0.0000186531106010079,
+    "erreur_attache": 0.0,
+    "image": 554,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85609245300293,
+      86.3115539550781,
+      35.2411117553711
+    ],
+    "temps": 1.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235988408327103,
+      0.306585222482681,
+      0.483130574226379
+    ],
+    "deplacement": 0.0000243245376623236,
+    "erreur_attache": 0.0,
+    "image": 555,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85357785224915,
+      86.3110733032227,
+      35.2407302856445
+    ],
+    "temps": 1.29166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235986396670341,
+      0.306592255830765,
+      0.48311448097229
+    ],
+    "deplacement": 0.0000170864805113524,
+    "erreur_attache": 0.0,
+    "image": 556,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85175156593323,
+      86.3106155395508,
+      35.2390937805176
+    ],
+    "temps": 1.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235980361700058,
+      0.30660080909729,
+      0.483106404542923
+    ],
+    "deplacement": 0.0000188878075277898,
+    "erreur_attache": 0.0,
+    "image": 557,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85008502006531,
+      86.3104629516602,
+      35.2382850646973
+    ],
+    "temps": 1.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235978350043297,
+      0.306614398956299,
+      0.483082264661789
+    ],
+    "deplacement": 0.0000267634804913541,
+    "erreur_attache": 0.0,
+    "image": 558,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84695148468018,
+      86.3088836669922,
+      35.2364501953125
+    ],
+    "temps": 1.41666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235976338386536,
+      0.306620448827744,
+      0.483058094978333
+    ],
+    "deplacement": 0.0000238990105572157,
+    "erreur_attache": 0.0,
+    "image": 559,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84542369842529,
+      86.3083648681641,
+      35.2349433898926
+    ],
+    "temps": 1.45833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235970288515091,
+      0.306629002094269,
+      0.483050048351288
+    ],
+    "deplacement": 0.0000123633308248827,
+    "erreur_attache": 0.0,
+    "image": 560,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84323477745056,
+      86.3076705932617,
+      35.2341232299805
+    ],
+    "temps": 1.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235966265201569,
+      0.306636542081833,
+      0.483025878667831
+    ],
+    "deplacement": 0.000024652988940943,
+    "erreur_attache": 0.0,
+    "image": 561,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84147810935974,
+      86.3076095581055,
+      35.2324981689453
+    ],
+    "temps": 1.54166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235964253544807,
+      0.306644111871719,
+      0.483001708984375
+    ],
+    "deplacement": 0.0000242121077462798,
+    "erreur_attache": 0.0,
+    "image": 562,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83989119529724,
+      86.3070297241211,
+      35.2311630249023
+    ],
+    "temps": 1.58333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235964253544807,
+      0.306656688451767,
+      0.482985615730286
+    ],
+    "deplacement": 0.0000194570602616295,
+    "erreur_attache": 0.0,
+    "image": 563,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83822083473206,
+      86.3061752319336,
+      35.2293891906738
+    ],
+    "temps": 1.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235956192016602,
+      0.306658208370209,
+      0.482969522476196
+    ],
+    "deplacement": 0.0000180506649485324,
+    "erreur_attache": 0.0,
+    "image": 564,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83627223968506,
+      86.3063278198242,
+      35.2291984558105
+    ],
+    "temps": 1.66666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235956192016602,
+      0.306664735078812,
+      0.482953399419785
+    ],
+    "deplacement": 0.000016736916222726,
+    "erreur_attache": 0.0,
+    "image": 565,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8351891040802,
+      86.3060989379883,
+      35.2279663085938
+    ],
+    "temps": 1.70833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235952168703079,
+      0.306668251752853,
+      0.48294535279274
+    ],
+    "deplacement": 0.000016129857613123,
+    "erreur_attache": 0.0,
+    "image": 566,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83306550979614,
+      86.3053283691406,
+      35.2272758483887
+    ],
+    "temps": 1.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235950157046318,
+      0.306672275066376,
+      0.482929229736328
+    ],
+    "deplacement": 0.0000160308791237185,
+    "erreur_attache": 0.0,
+    "image": 567,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83240294456482,
+      86.3053894042969,
+      35.2264823913574
+    ],
+    "temps": 1.79166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235952168703079,
+      0.306683868169785,
+      0.482921183109283
+    ],
+    "deplacement": 0.000014281253243098,
+    "erreur_attache": 0.0,
+    "image": 568,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83150506019592,
+      86.3044052124023,
+      35.2245445251465
+    ],
+    "temps": 1.83333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235948145389557,
+      0.306686371564865,
+      0.482913136482239
+    ],
+    "deplacement": 0.00000964343507803278,
+    "erreur_attache": 0.0,
+    "image": 569,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.830411195755,
+      86.3045501708984,
+      35.2242279052734
+    ],
+    "temps": 1.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235948145389557,
+      0.306691408157349,
+      0.482897043228149
+    ],
+    "deplacement": 0.000016172092728084,
+    "erreur_attache": 0.0,
+    "image": 570,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82882022857666,
+      86.3036880493164,
+      35.2241706848145
+    ],
+    "temps": 1.91666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235944122076035,
+      0.306690901517868,
+      0.482888966798782
+    ],
+    "deplacement": 0.00000858306884765625,
+    "erreur_attache": 0.0,
+    "image": 571,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82870125770569,
+      86.3042907714844,
+      35.2240257263184
+    ],
+    "temps": 1.95833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235944122076035,
+      0.306698471307755,
+      0.482888966798782
+    ],
+    "deplacement": 0.00000739097595214844,
+    "erreur_attache": 0.0,
+    "image": 572,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82860088348389,
+      86.3041381835938,
+      35.2221298217773
+    ],
+    "temps": 2.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235944122076035,
+      0.306698977947235,
+      0.482880920171738
+    ],
+    "deplacement": 0.00000766284847486531,
+    "erreur_attache": 0.0,
+    "image": 573,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82832002639771,
+      86.3041610717773,
+      35.2216491699219
+    ],
+    "temps": 2.04166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235944122076035,
+      0.306694447994232,
+      0.482880920171738
+    ],
+    "deplacement": 0.00000452995300292969,
+    "erreur_attache": 0.0,
+    "image": 574,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82818651199341,
+      86.3041381835938,
+      35.2226676940918
+    ],
+    "temps": 2.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235944122076035,
+      0.306701481342316,
+      0.482888966798782
+    ],
+    "deplacement": 0.0000101376972452272,
+    "erreur_attache": 0.0,
+    "image": 575,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82821083068848,
+      86.3039703369141,
+      35.2215194702148
+    ],
+    "temps": 2.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235942110419273,
+      0.30669292807579,
+      0.482880920171738
+    ],
+    "deplacement": 0.0000112940970211639,
+    "erreur_attache": 0.0,
+    "image": 576,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82748770713806,
+      86.3035202026367,
+      35.2231025695801
+    ],
+    "temps": 2.16666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235946133732796,
+      0.306694447994232,
+      0.482888966798782
+    ],
+    "deplacement": 0.00000864904268382816,
+    "erreur_attache": 0.0,
+    "image": 577,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82852482795715,
+      86.3040084838867,
+      35.2225723266602
+    ],
+    "temps": 2.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235946133732796,
+      0.306696444749832,
+      0.482905089855194
+    ],
+    "deplacement": 0.0000155612651724368,
+    "erreur_attache": 0.0,
+    "image": 578,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82833576202393,
+      86.3031845092773,
+      35.2233085632324
+    ],
+    "temps": 2.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235948145389557,
+      0.30669492483139,
+      0.482905089855194
+    ],
+    "deplacement": 0.00000253442431130679,
+    "erreur_attache": 0.0,
+    "image": 579,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.82933735847473,
+      86.3035202026367,
+      35.2231712341309
+    ],
+    "temps": 2.29166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235948145389557,
+      0.306684374809265,
+      0.482913136482239
+    ],
+    "deplacement": 0.0000125888618640602,
+    "erreur_attache": 0.0,
+    "image": 580,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83077049255371,
+      86.3047790527344,
+      35.2246856689453
+    ],
+    "temps": 2.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235948145389557,
+      0.306680858135223,
+      0.482921183109283
+    ],
+    "deplacement": 0.00000854324025567621,
+    "erreur_attache": 0.0,
+    "image": 581,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83128190040588,
+      86.3048934936523,
+      35.2249526977539
+    ],
+    "temps": 2.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235952168703079,
+      0.30667781829834,
+      0.482937306165695
+    ],
+    "deplacement": 0.0000158436268975493,
+    "erreur_attache": 0.0,
+    "image": 582,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83291840553284,
+      86.3053207397461,
+      35.2254028320312
+    ],
+    "temps": 2.41666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.23595418035984,
+      0.306668251752853,
+      0.482953399419785
+    ],
+    "deplacement": 0.0000182713265530765,
+    "erreur_attache": 0.0,
+    "image": 583,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83314943313599,
+      86.3048248291016,
+      35.227668762207
+    ],
+    "temps": 2.45833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235956192016602,
+      0.306662231683731,
+      0.482961446046829
+    ],
+    "deplacement": 0.0000168199203471886,
+    "erreur_attache": 0.0,
+    "image": 584,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83513045310974,
+      86.305793762207,
+      35.2278938293457
+    ],
+    "temps": 2.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235958218574524,
+      0.306657195091248,
+      0.482969522476196
+    ],
+    "deplacement": 0.00000977225408860249,
+    "erreur_attache": 0.0,
+    "image": 585,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83735775947571,
+      86.3066024780273,
+      35.2287483215332
+    ],
+    "temps": 2.54166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235964253544807,
+      0.306649625301361,
+      0.482985615730286
+    ],
+    "deplacement": 0.0000184077052836074,
+    "erreur_attache": 0.0,
+    "image": 586,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.83867955207825,
+      86.3067321777344,
+      35.2303619384766
+    ],
+    "temps": 2.58333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235964253544807,
+      0.306638568639755,
+      0.483009785413742
+    ],
+    "deplacement": 0.0000253498492384097,
+    "erreur_attache": 0.0,
+    "image": 587,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84088635444641,
+      86.3076782226562,
+      35.2317695617676
+    ],
+    "temps": 2.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.23596827685833,
+      0.306637555360794,
+      0.483033925294876
+    ],
+    "deplacement": 0.0000235938041441841,
+    "erreur_attache": 0.0,
+    "image": 588,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84246063232422,
+      86.3078765869141,
+      35.2319488525391
+    ],
+    "temps": 2.66666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235970288515091,
+      0.306627988815308,
+      0.483050048351288
+    ],
+    "deplacement": 0.0000180333354364848,
+    "erreur_attache": 0.0,
+    "image": 589,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84407234191895,
+      86.3085479736328,
+      35.2336082458496
+    ],
+    "temps": 2.70833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235976338386536,
+      0.306609869003296,
+      0.483058094978333
+    ],
+    "deplacement": 0.0000202655792236328,
+    "erreur_attache": 0.0,
+    "image": 590,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8457887172699,
+      86.3089447021484,
+      35.2369728088379
+    ],
+    "temps": 2.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235980361700058,
+      0.306607365608215,
+      0.483082264661789
+    ],
+    "deplacement": 0.0000236899777519284,
+    "erreur_attache": 0.0,
+    "image": 591,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84731435775757,
+      86.3090972900391,
+      35.2374267578125
+    ],
+    "temps": 2.79166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235982373356819,
+      0.306598305702209,
+      0.483106404542923
+    ],
+    "deplacement": 0.0000250248667725828,
+    "erreur_attache": 0.0,
+    "image": 592,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.84975004196167,
+      86.3100357055664,
+      35.2391166687012
+    ],
+    "temps": 2.83333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235988408327103,
+      0.306594282388687,
+      0.483122527599335
+    ],
+    "deplacement": 0.0000243245376623236,
+    "erreur_attache": 0.0,
+    "image": 593,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8523051738739,
+      86.3105850219727,
+      35.2395477294922
+    ],
+    "temps": 2.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235986396670341,
+      0.30658420920372,
+      0.483138620853424
+    ],
+    "deplacement": 0.0000181213799805846,
+    "erreur_attache": 0.0,
+    "image": 594,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85352253913879,
+      86.311279296875,
+      35.2411499023438
+    ],
+    "temps": 2.91666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235990419983864,
+      0.306570112705231,
+      0.483154743909836
+    ],
+    "deplacement": 0.0000213727325899526,
+    "erreur_attache": 0.0,
+    "image": 595,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85565948486328,
+      86.3121032714844,
+      35.2430458068848
+    ],
+    "temps": 2.95833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.235996469855309,
+      0.306561052799225,
+      0.483170837163925
+    ],
+    "deplacement": 0.0000184185100806644,
+    "erreur_attache": 0.0,
+    "image": 596,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.85704970359802,
+      86.312370300293,
+      35.2447395324707
+    ],
+    "temps": 3.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236000493168831,
+      0.306560039520264,
+      0.483195006847382
+    ],
+    "deplacement": 0.000023597418476129,
+    "erreur_attache": 0.0,
+    "image": 597,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8594331741333,
+      86.3131713867188,
+      35.2445411682129
+    ],
+    "temps": 3.04166666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236000493168831,
+      0.306548982858658,
+      0.483211100101471
+    ],
+    "deplacement": 0.0000189058573596412,
+    "erreur_attache": 0.0,
+    "image": 598,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.8607861995697,
+      86.3132553100586,
+      35.246265411377
+    ],
+    "temps": 3.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236004516482353,
+      0.306548476219177,
+      0.483227223157883
+    ],
+    "deplacement": 0.0000163033691933379,
+    "erreur_attache": 0.0,
+    "image": 599,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86162495613098,
+      86.3128509521484,
+      35.2470359802246
+    ],
+    "temps": 3.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236008539795876,
+      0.306544959545135,
+      0.483235269784927
+    ],
+    "deplacement": 0.00000924928917811485,
+    "erreur_attache": 0.0,
+    "image": 600,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86462903022766,
+      86.3141860961914,
+      35.2468528747559
+    ],
+    "temps": 3.16666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236010551452637,
+      0.306542426347733,
+      0.483251363039017
+    ],
+    "deplacement": 0.0000158740949700586,
+    "erreur_attache": 0.0,
+    "image": 601,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86482262611389,
+      86.3139343261719,
+      35.2474250793457
+    ],
+    "temps": 3.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236012578010559,
+      0.306533873081207,
+      0.483267486095428
+    ],
+    "deplacement": 0.0000175865025084931,
+    "erreur_attache": 0.0,
+    "image": 602,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86584806442261,
+      86.3143615722656,
+      35.2493057250977
+    ],
+    "temps": 3.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236012578010559,
+      0.306526333093643,
+      0.483275532722473
+    ],
+    "deplacement": 0.0000106223433249397,
+    "erreur_attache": 0.0,
+    "image": 603,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86643934249878,
+      86.3143081665039,
+      35.2507781982422
+    ],
+    "temps": 3.29166666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236012578010559,
+      0.30652329325676,
+      0.483283579349518
+    ],
+    "deplacement": 0.00000828997508506291,
+    "erreur_attache": 0.0,
+    "image": 604,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86806726455688,
+      86.3152847290039,
+      35.250659942627
+    ],
+    "temps": 3.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236016601324081,
+      0.30652379989624,
+      0.483291625976562
+    ],
+    "deplacement": 0.00000854324025567621,
+    "erreur_attache": 0.0,
+    "image": 605,
+    "ordre_modificateurs": true,
+    "prise": "aveu_interposition",
+    "rotation_hanche": [
+      3.86839079856873,
+      86.3150863647461,
+      35.2505149841309
+    ],
+    "temps": 3.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236189737915993,
+      0.305878549814224,
+      0.483033925294876
+    ],
+    "erreur_attache": 0.0,
+    "image": 679,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      3.8859543800354,
+      86.3074417114258,
+      35.314338684082
+    ],
+    "temps": 0.0416666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.236791729927063,
+      0.303758531808853,
+      0.482824563980103
+    ],
+    "deplacement": 0.00221267575398088,
+    "erreur_attache": 0.0,
+    "image": 680,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      3.98751044273376,
+      86.3000946044922,
+      35.5399360656738
+    ],
+    "temps": 0.0833333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.237760126590729,
+      0.300341427326202,
+      0.482446044683456
+    ],
+    "deplacement": 0.00357328029349446,
+    "erreur_attache": 0.0,
+    "image": 681,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      4.15119123458862,
+      86.2888717651367,
+      35.9032363891602
+    ],
+    "temps": 0.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.239072799682617,
+      0.29569873213768,
+      0.481858164072037
+    ],
+    "deplacement": 0.00486023910343647,
+    "erreur_attache": 0.0,
+    "image": 682,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      4.37626457214355,
+      86.2796783447266,
+      36.3981399536133
+    ],
+    "temps": 0.166666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.2407156676054,
+      0.289920032024384,
+      0.481036722660065
+    ],
+    "deplacement": 0.00606386223807931,
+    "erreur_attache": 0.0,
+    "image": 683,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      4.65695142745972,
+      86.2711334228516,
+      37.0158767700195
+    ],
+    "temps": 0.208333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.242652475833893,
+      0.283061176538467,
+      0.47991731762886
+    ],
+    "deplacement": 0.00721472408622503,
+    "erreur_attache": 0.0,
+    "image": 684,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      4.99053764343262,
+      86.2704544067383,
+      37.7542915344238
+    ],
+    "temps": 0.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.244879201054573,
+      0.275213271379471,
+      0.478467732667923
+    ],
+    "deplacement": 0.00828476157039404,
+    "erreur_attache": 0.0,
+    "image": 685,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      5.37596750259399,
+      86.2796478271484,
+      38.6029396057129
+    ],
+    "temps": 0.291666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.247359603643417,
+      0.266449332237244,
+      0.476615488529205
+    ],
+    "deplacement": 0.00929384771734476,
+    "erreur_attache": 0.0,
+    "image": 686,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      5.81120538711548,
+      86.3072738647461,
+      39.558349609375
+    ],
+    "temps": 0.333333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.250073552131653,
+      0.256854385137558,
+      0.474312275648117
+    ],
+    "deplacement": 0.0102337822318077,
+    "erreur_attache": 0.0,
+    "image": 687,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      6.28795146942139,
+      86.3525085449219,
+      40.6163139343262
+    ],
+    "temps": 0.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.252988815307617,
+      0.246523573994637,
+      0.471509724855423
+    ],
+    "deplacement": 0.0110945077612996,
+    "erreur_attache": 0.0,
+    "image": 688,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      6.80499935150146,
+      86.4243011474609,
+      41.7685508728027
+    ],
+    "temps": 0.416666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.256093353033066,
+      0.235571146011353,
+      0.468167632818222
+    ],
+    "deplacement": 0.0118635892868042,
+    "erreur_attache": 0.0,
+    "image": 689,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      7.35779237747192,
+      86.524787902832,
+      43.0072174072266
+    ],
+    "temps": 0.458333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.259336799383163,
+      0.224103316664696,
+      0.464269876480103
+    ],
+    "deplacement": 0.0125382049009204,
+    "erreur_attache": 0.0,
+    "image": 690,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      7.93888854980469,
+      86.6591644287109,
+      44.3253288269043
+    ],
+    "temps": 0.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.262703061103821,
+      0.212256491184235,
+      0.459792256355286
+    ],
+    "deplacement": 0.0131072094663978,
+    "erreur_attache": 0.0,
+    "image": 691,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      8.54239749908447,
+      86.8294906616211,
+      45.7113456726074
+    ],
+    "temps": 0.541666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.266137778759003,
+      0.200158998370171,
+      0.454726755619049
+    ],
+    "deplacement": 0.0135562531650066,
+    "erreur_attache": 0.0,
+    "image": 692,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      9.15931987762451,
+      87.0379180908203,
+      47.1574478149414
+    ],
+    "temps": 0.583333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.269612729549408,
+      0.187949761748314,
+      0.449097543954849
+    ],
+    "deplacement": 0.0138844763860106,
+    "erreur_attache": 0.0,
+    "image": 693,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      9.78242969512939,
+      87.2870712280273,
+      48.650562286377
+    ],
+    "temps": 0.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.273077666759491,
+      0.175787344574928,
+      0.442977070808411
+    ],
+    "deplacement": 0.0140523938462138,
+    "erreur_attache": 0.0,
+    "image": 694,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      10.4043445587158,
+      87.5764999389648,
+      50.1738357543945
+    ],
+    "temps": 0.666666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.276506334543228,
+      0.163812667131424,
+      0.436413675546646
+    ],
+    "deplacement": 0.0140807796269655,
+    "erreur_attache": 0.0,
+    "image": 695,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      11.0143785476685,
+      87.9020309448242,
+      51.7148017883301
+    ],
+    "temps": 0.708333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.27983433008194,
+      0.152175217866898,
+      0.42947980761528
+    ],
+    "deplacement": 0.0139464596286416,
+    "erreur_attache": 0.0,
+    "image": 696,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      11.6023368835449,
+      88.2599487304688,
+      53.2553253173828
+    ],
+    "temps": 0.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.283041536808014,
+      0.141017943620682,
+      0.422328531742096
+    ],
+    "deplacement": 0.0136381769552827,
+    "erreur_attache": 0.0,
+    "image": 697,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.1627149581909,
+      88.6433715820312,
+      54.7771110534668
+    ],
+    "temps": 0.791666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.288684844970703,
+      0.128667786717415,
+      0.405779093503952
+    ],
+    "deplacement": 0.0214048810303211,
+    "erreur_attache": 0.0,
+    "image": 698,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      15.7989301681519,
+      95.2272644042969,
+      56.7963752746582
+    ],
+    "temps": 0.833333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.29427582025528,
+      0.118854396045208,
+      0.390083312988281
+    ],
+    "deplacement": 0.0193328820168972,
+    "erreur_attache": 0.0,
+    "image": 699,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      18.6444263458252,
+      101.128517150879,
+      58.8416137695312
+    ],
+    "temps": 0.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.298912465572357,
+      0.110887713730335,
+      0.377335041761398
+    ],
+    "deplacement": 0.0157324932515621,
+    "erreur_attache": 0.0,
+    "image": 700,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      20.3733654022217,
+      105.301856994629,
+      60.6886253356934
+    ],
+    "temps": 0.916666666666666,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.302808225154877,
+      0.104220628738403,
+      0.366559773683548
+    ],
+    "deplacement": 0.0132571831345558,
+    "erreur_attache": 0.0,
+    "image": 701,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      21.496301651001,
+      108.504737854004,
+      62.3363304138184
+    ],
+    "temps": 0.958333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.30604362487793,
+      0.0986593589186668,
+      0.357483774423599
+    ],
+    "deplacement": 0.0111243920400739,
+    "erreur_attache": 0.0,
+    "image": 702,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.2328605651855,
+      111.015602111816,
+      63.7713012695312
+    ],
+    "temps": 1.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.308652877807617,
+      0.0941243693232536,
+      0.350010365247726
+    ],
+    "deplacement": 0.00912315025925636,
+    "erreur_attache": 0.0,
+    "image": 703,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.7039756774902,
+      112.95645904541,
+      64.9722595214844
+    ],
+    "temps": 1.04166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.31066620349884,
+      0.0906015783548355,
+      0.344147592782974
+    ],
+    "deplacement": 0.00712884264066815,
+    "erreur_attache": 0.0,
+    "image": 704,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.9958553314209,
+      114.403747558594,
+      65.9211196899414
+    ],
+    "temps": 1.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.312079548835754,
+      0.0881030559539795,
+      0.33996793627739
+    ],
+    "deplacement": 0.00507198460400105,
+    "erreur_attache": 0.0,
+    "image": 705,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      23.1627998352051,
+      115.395202636719,
+      66.6012115478516
+    ],
+    "temps": 1.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.312888890504837,
+      0.0866585075855255,
+      0.337551981210709
+    ],
+    "deplacement": 0.00293477950617671,
+    "erreur_attache": 0.0,
+    "image": 706,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      23.2441349029541,
+      115.95295715332,
+      66.9964752197266
+    ],
+    "temps": 1.16666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.313023775815964,
+      0.0863026529550552,
+      0.336972147226334
+    ],
+    "deplacement": 0.000692770117893815,
+    "erreur_attache": 0.0,
+    "image": 707,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      23.2361526489258,
+      116.016181945801,
+      67.0748748779297
+    ],
+    "temps": 1.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.313194930553436,
+      0.0858033522963524,
+      0.336102396249771
+    ],
+    "deplacement": 0.00101144169457257,
+    "erreur_attache": 0.0,
+    "image": 708,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      23.1974124908447,
+      116.058441162109,
+      67.1769790649414
+    ],
+    "temps": 1.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.313595563173294,
+      0.0846275761723518,
+      0.334056854248047
+    ],
+    "deplacement": 0.00239478377625346,
+    "erreur_attache": 0.0,
+    "image": 709,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      23.1065654754639,
+      116.164695739746,
+      67.4207305908203
+    ],
+    "temps": 1.29166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.314205586910248,
+      0.0828166007995605,
+      0.33090803027153
+    ],
+    "deplacement": 0.00368236587382853,
+    "erreur_attache": 0.0,
+    "image": 710,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.9601173400879,
+      116.310371398926,
+      67.7937545776367
+    ],
+    "temps": 1.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.314994812011719,
+      0.0804157257080078,
+      0.326712310314178
+    ],
+    "deplacement": 0.0048984969034791,
+    "erreur_attache": 0.0,
+    "image": 711,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.7545394897461,
+      116.483406066895,
+      68.2905120849609
+    ],
+    "temps": 1.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.315933018922806,
+      0.07748082280159,
+      0.32158237695694
+    ],
+    "deplacement": 0.00598511938005686,
+    "erreur_attache": 0.0,
+    "image": 712,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.4869594573975,
+      116.655380249023,
+      68.895751953125
+    ],
+    "temps": 1.41666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.316981971263885,
+      0.0740440934896469,
+      0.315590769052505
+    ],
+    "deplacement": 0.00698683504015207,
+    "erreur_attache": 0.0,
+    "image": 713,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      22.148021697998,
+      116.788269042969,
+      69.5999221801758
+    ],
+    "temps": 1.45833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.318105399608612,
+      0.0701699778437614,
+      0.308817982673645
+    ],
+    "deplacement": 0.00788051262497902,
+    "erreur_attache": 0.0,
+    "image": 714,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      21.7384948730469,
+      116.862380981445,
+      70.3906631469727
+    ],
+    "temps": 1.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.319265067577362,
+      0.0658932030200958,
+      0.301376760005951
+    ],
+    "deplacement": 0.00866263452917337,
+    "erreur_attache": 0.0,
+    "image": 715,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      21.2531394958496,
+      116.832908630371,
+      71.2568893432617
+    ],
+    "temps": 1.54166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.320420682430267,
+      0.061264093965292,
+      0.29334768652916
+    ],
+    "deplacement": 0.00933813769370317,
+    "erreur_attache": 0.0,
+    "image": 716,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      20.6933937072754,
+      116.670448303223,
+      72.1854705810547
+    ],
+    "temps": 1.58333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.321530044078827,
+      0.0563254356384277,
+      0.284851491451263
+    ],
+    "deplacement": 0.00989219453185797,
+    "erreur_attache": 0.0,
+    "image": 717,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      20.0601692199707,
+      116.334831237793,
+      73.1691970825195
+    ],
+    "temps": 1.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.32255682349205,
+      0.0511109568178654,
+      0.275968760251999
+    ],
+    "deplacement": 0.0103496266528964,
+    "erreur_attache": 0.0,
+    "image": 718,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      19.3589153289795,
+      115.779441833496,
+      74.1917419433594
+    ],
+    "temps": 1.66666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.323454767465591,
+      0.0456629358232021,
+      0.266860544681549
+    ],
+    "deplacement": 0.0106486715376377,
+    "erreur_attache": 0.0,
+    "image": 719,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      18.598316192627,
+      114.959716796875,
+      75.2418365478516
+    ],
+    "temps": 1.70833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.324185580015182,
+      0.040008544921875,
+      0.257647633552551
+    ],
+    "deplacement": 0.0108383940532804,
+    "erreur_attache": 0.0,
+    "image": 720,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      17.7892456054688,
+      113.822807312012,
+      76.3090286254883
+    ],
+    "temps": 1.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.324723154306412,
+      0.0341749712824821,
+      0.248466923832893
+    ],
+    "deplacement": 0.0108884647488594,
+    "erreur_attache": 0.0,
+    "image": 721,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      16.9481563568115,
+      112.309181213379,
+      77.3767547607422
+    ],
+    "temps": 1.79166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.325013071298599,
+      0.0281647313386202,
+      0.239551976323128
+    ],
+    "deplacement": 0.0107539910823107,
+    "erreur_attache": 0.0,
+    "image": 722,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      16.0898265838623,
+      110.323318481445,
+      78.4251251220703
+    ],
+    "temps": 1.83333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.325057357549667,
+      0.0220034923404455,
+      0.231063842773438
+    ],
+    "deplacement": 0.0104877967387438,
+    "erreur_attache": 0.0,
+    "image": 723,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      15.2418041229248,
+      107.792831420898,
+      79.4353256225586
+    ],
+    "temps": 1.875,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.324843943119049,
+      0.0156947784125805,
+      0.223340779542923
+    ],
+    "deplacement": 0.00997564010322094,
+    "erreur_attache": 0.0,
+    "image": 724,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      14.4293174743652,
+      104.567314147949,
+      80.3638458251953
+    ],
+    "temps": 1.91666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.3243647813797,
+      0.00921744760125875,
+      0.216841802000999
+    ],
+    "deplacement": 0.00919117126613855,
+    "erreur_attache": 0.0,
+    "image": 725,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      13.6766729354858,
+      100.392822265625,
+      81.1426239013672
+    ],
+    "temps": 1.95833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.323684275150299,
+      0.00254684034734964,
+      0.212452784180641
+    ],
+    "deplacement": 0.00801438465714455,
+    "erreur_attache": 0.0,
+    "image": 726,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      13.003363609314,
+      94.7169494628906,
+      81.6197204589844
+    ],
+    "temps": 2.0,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.322987675666809,
+      -0.0042264461517334,
+      0.212782964110374
+    ],
+    "deplacement": 0.00681642163544893,
+    "erreur_attache": 0.0,
+    "image": 727,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.3643007278442,
+      85.7798385620117,
+      81.2974700927734
+    ],
+    "temps": 2.04166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.323978215456009,
+      -0.00823797099292278,
+      0.201089650392532
+    ],
+    "deplacement": 0.0123980706557631,
+    "erreur_attache": 0.0,
+    "image": 728,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.2730169296265,
+      85.2450408935547,
+      82.4584197998047
+    ],
+    "temps": 2.08333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.324874132871628,
+      -0.0119248498231173,
+      0.189621821045876
+    ],
+    "deplacement": 0.0120786745101213,
+    "erreur_attache": 0.0,
+    "image": 729,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.1987361907959,
+      84.7057495117188,
+      83.5884857177734
+    ],
+    "temps": 2.125,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.32568147778511,
+      -0.0152870817109942,
+      0.178435862064362
+    ],
+    "deplacement": 0.0117060067132115,
+    "erreur_attache": 0.0,
+    "image": 730,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.1411743164062,
+      84.1602783203125,
+      84.6823196411133
+    ],
+    "temps": 2.16666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.326398223638535,
+      -0.0183286927640438,
+      0.167620345950127
+    ],
+    "deplacement": 0.0112583208829165,
+    "erreur_attache": 0.0,
+    "image": 731,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.0996990203857,
+      83.6185607910156,
+      85.7314758300781
+    ],
+    "temps": 2.20833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.327034413814545,
+      -0.0210542157292366,
+      0.157223597168922
+    ],
+    "deplacement": 0.0107714300975204,
+    "erreur_attache": 0.0,
+    "image": 732,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.0739212036133,
+      83.0817718505859,
+      86.733283996582
+    ],
+    "temps": 2.25,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.327582061290741,
+      -0.0234797541052103,
+      0.147310048341751
+    ],
+    "deplacement": 0.0102185914292932,
+    "erreur_attache": 0.0,
+    "image": 733,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.0620527267456,
+      82.555793762207,
+      87.6814193725586
+    ],
+    "temps": 2.29166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.32806321978569,
+      -0.0256173890084028,
+      0.137928009033203
+    ],
+    "deplacement": 0.00963384192436934,
+    "erreur_attache": 0.0,
+    "image": 734,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.0637578964233,
+      82.0464401245117,
+      88.5720901489258
+    ],
+    "temps": 2.33333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.328475952148438,
+      -0.0274832248687744,
+      0.129149973392487
+    ],
+    "deplacement": 0.00898864958435297,
+    "erreur_attache": 0.0,
+    "image": 735,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.0761518478394,
+      81.5551986694336,
+      89.4023818969727
+    ],
+    "temps": 2.375,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.328822255134583,
+      -0.02909991517663,
+      0.12099202722311
+    ],
+    "deplacement": 0.00832035019993782,
+    "erreur_attache": 0.0,
+    "image": 736,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.0977020263672,
+      81.0895156860352,
+      90.1691131591797
+    ],
+    "temps": 2.41666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329110145568848,
+      -0.0304845720529556,
+      0.113518610596657
+    ],
+    "deplacement": 0.00760485045611858,
+    "erreur_attache": 0.0,
+    "image": 737,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.1250705718994,
+      80.6531753540039,
+      90.8665237426758
+    ],
+    "temps": 2.45833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329351752996445,
+      -0.0316563174128532,
+      0.106761932373047
+    ],
+    "deplacement": 0.00686327228322625,
+    "erreur_attache": 0.0,
+    "image": 738,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.1575613021851,
+      80.2507476806641,
+      91.495491027832
+    ],
+    "temps": 2.5,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329549044370651,
+      -0.0326347872614861,
+      0.100746154785156
+    ],
+    "deplacement": 0.00609633745625615,
+    "erreur_attache": 0.0,
+    "image": 739,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.1925401687622,
+      79.8851776123047,
+      92.0521621704102
+    ],
+    "temps": 2.54166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329702079296112,
+      -0.0334350802004337,
+      0.0955437570810318
+    ],
+    "deplacement": 0.00527234841138124,
+    "erreur_attache": 0.0,
+    "image": 740,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.227011680603,
+      79.563362121582,
+      92.5336303710938
+    ],
+    "temps": 2.58333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329826891422272,
+      -0.0340758189558983,
+      0.0911466851830482
+    ],
+    "deplacement": 0.00444359146058559,
+    "erreur_attache": 0.0,
+    "image": 741,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.2604007720947,
+      79.2910690307617,
+      92.9365463256836
+    ],
+    "temps": 2.625,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329923540353775,
+      -0.0345680713653564,
+      0.0876032561063766
+    ],
+    "deplacement": 0.00357149448245764,
+    "erreur_attache": 0.0,
+    "image": 742,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.2894744873047,
+      79.0672149658203,
+      93.2605972290039
+    ],
+    "temps": 2.66666666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.329983919858932,
+      -0.0349224135279655,
+      0.0849698409438133
+    ],
+    "deplacement": 0.00266346777789295,
+    "erreur_attache": 0.0,
+    "image": 743,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.3122720718384,
+      78.8980331420898,
+      93.5022048950195
+    ],
+    "temps": 2.70833333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330026209354401,
+      -0.03514539077878,
+      0.0832706019282341
+    ],
+    "deplacement": 0.00171044829767197,
+    "erreur_attache": 0.0,
+    "image": 744,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.327054977417,
+      78.7896575927734,
+      93.6567687988281
+    ],
+    "temps": 2.75,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330042332410812,
+      -0.0352380014955997,
+      0.0825538635253906
+    ],
+    "deplacement": 0.000727196864318103,
+    "erreur_attache": 0.0,
+    "image": 745,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.3337211608887,
+      78.7443618774414,
+      93.7226943969727
+    ],
+    "temps": 2.79166666666667,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0000230909354286268,
+    "erreur_attache": 0.0,
+    "image": 746,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 2.83333333333333,
+    "tenu": true
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0000019073486328125,
+    "image": 747,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 2.875,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 748,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 2.91666666666666,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 749,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 2.95833333333333,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 750,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.0,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 751,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.04166666666666,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 752,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.08333333333333,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 753,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.125,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 754,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.16666666666666,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 755,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.20833333333333,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 756,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.25,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 757,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.29166666666666,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 758,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.33333333333333,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 759,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.375,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 760,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.41666666666666,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 761,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.45833333333333,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 762,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.5,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 763,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.54166666666666,
+    "tenu": false
+  },
+  {
+    "croisements_corps": 0,
+    "croisements_main": 0,
+    "decalage_hanche": [
+      -0.330046355724335,
+      -0.0352395102381706,
+      0.0825297087430954
+    ],
+    "deplacement": 0.0,
+    "image": 764,
+    "ordre_modificateurs": true,
+    "prise": "aveu_renoncement",
+    "rotation_hanche": [
+      12.334267616272,
+      78.7416610717773,
+      93.7243576049805
+    ],
+    "temps": 3.58333333333333,
+    "tenu": false
+  }
+]

@@ -1,0 +1,474 @@
+{
+  "arrete_au_choix": true,
+  "audio": false,
+  "dialogues": [
+    {
+      "corps": [
+        {
+          "ecran": "(969.8818, 479.8603)",
+          "id": "kame",
+          "position": "(66.0, 1.87, 29.6)"
+        },
+        {
+          "ecran": "(966.9301, 434.5418)",
+          "id": "tidiane",
+          "position": "(66.0, 1.85, 28.2)"
+        },
+        {
+          "ecran": "(965.7314, 396.5734)",
+          "id": "nafi",
+          "position": "(66.0, 1.921999, 26.8)"
+        },
+        {
+          "ecran": "(805.3032, 396.5802)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(1087.766, 563.2837)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(144.2624, 403.459)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(1389.047, 363.2478)",
+          "id": "ekwalla",
+          "position": "(68.4, 1.9968, 27.4)"
+        }
+      ],
+      "dit": "kame",
+      "frame": 0,
+      "texte": "(Au campement des sauniers, une pirogue accoste. Étondè en descend, seule.)"
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-770.1994, 402.0332)",
+          "id": "kame",
+          "position": "(66.0, 1.87, 29.6)"
+        },
+        {
+          "ecran": "(17980.09, 364.5048)",
+          "id": "tidiane",
+          "position": "(66.0, 1.85, 28.2)"
+        },
+        {
+          "ecran": "(1934.205, 340.5473)",
+          "id": "nafi",
+          "position": "(66.0, 1.921999, 26.8)"
+        },
+        {
+          "ecran": "(960.0, 378.4362)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(-514.1795, 358.7613)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-10413.82, 508.0377)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(5290.258, -22.02709)",
+          "id": "ekwalla",
+          "position": "(68.4, 1.9968, 27.4)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 73,
+      "texte": "Modou tient les Vannes, en amont. S'il apprenait par un autre que je t'avais nourri, il ouvrait en pleine crue. Les îles, les enfants, tout."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-1024.956, 443.5242)",
+          "id": "kame",
+          "position": "(66.0, 1.87, 29.6)"
+        },
+        {
+          "ecran": "(7132.586, 212.8408)",
+          "id": "tidiane",
+          "position": "(66.0, 1.85, 28.2)"
+        },
+        {
+          "ecran": "(1803.387, 321.7924)",
+          "id": "nafi",
+          "position": "(66.0, 1.921999, 26.8)"
+        },
+        {
+          "ecran": "(954.2334, 382.6398)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(-325.2712, 357.1805)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-6672.723, 449.4608)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(5155.326, -49.39303)",
+          "id": "ekwalla",
+          "position": "(68.4, 1.9968, 27.4)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 146,
+      "texte": "Alors je suis montée le lui dire moi-même. Il a répondu :"
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-994.7049, 419.3673)",
+          "id": "kame",
+          "position": "(66.0, 1.87, 29.6)"
+        },
+        {
+          "ecran": "(12121.96, 228.6984)",
+          "id": "tidiane",
+          "position": "(66.0, 1.85, 28.2)"
+        },
+        {
+          "ecran": "(1980.86, 332.2531)",
+          "id": "nafi",
+          "position": "(66.0, 1.921999, 26.8)"
+        },
+        {
+          "ecran": "(953.8996, 370.7447)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(-449.5688, 359.7104)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-8952.033, 484.4873)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(5569.253, -63.40768)",
+          "id": "ekwalla",
+          "position": "(68.4, 1.9968, 27.4)"
+        }
+      ],
+      "dit": "modou",
+      "frame": 219,
+      "texte": "Tu as bien fait. Si tu avais attendu, j'aurais ouvert."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-900.6479, 438.3629)",
+          "id": "kame",
+          "position": "(66.0, 1.87, 29.6)"
+        },
+        {
+          "ecran": "(9835.118, 147.6711)",
+          "id": "tidiane",
+          "position": "(66.0, 1.85, 28.2)"
+        },
+        {
+          "ecran": "(1863.729, 320.0701)",
+          "id": "nafi",
+          "position": "(66.0, 1.921999, 26.8)"
+        },
+        {
+          "ecran": "(970.2893, 384.9203)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(-440.1787, 358.3165)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-8376.324, 470.6394)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(5205.265, -47.92944)",
+          "id": "ekwalla",
+          "position": "(68.4, 1.9968, 27.4)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 292,
+      "texte": "J'avais deux cents enfants sur les îles et un seul prince à ma table. J'ai compté. Que les ancêtres me pardonnent d'avoir su compter."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-1108.485, 635.3929)",
+          "id": "kame",
+          "position": "(66.0, 1.85, 29.6)"
+        },
+        {
+          "ecran": "(-679.3489, 426.758)",
+          "id": "tidiane",
+          "position": "(64.0, 1.83, 28.6)"
+        },
+        {
+          "ecran": "(-2213.675, 590.6718)",
+          "id": "nafi",
+          "position": "(63.5, 1.832, 29.8)"
+        },
+        {
+          "ecran": "(329.445, 362.0357)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(44800.55, -8909.574)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-547.1573, 342.6426)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(1044.646, 288.1737)",
+          "id": "ekwalla",
+          "position": "(67.2, 1.9464, 27.2)"
+        }
+      ],
+      "dit": "ekwalla",
+      "frame": 441,
+      "texte": "(Il tire son couteau.) Mon père est au fond du fleuve."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(801.4017, 350.55)",
+          "id": "kame",
+          "position": "(66.05, 1.8888, 27.1)"
+        },
+        {
+          "ecran": "(-437.653, 427.5472)",
+          "id": "tidiane",
+          "position": "(64.0, 1.83, 28.6)"
+        },
+        {
+          "ecran": "(-1889.197, 605.3904)",
+          "id": "nafi",
+          "position": "(63.5, 1.832, 29.8)"
+        },
+        {
+          "ecran": "(543.5666, 361.8441)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(12947.11, -3323.973)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-340.3024, 337.8988)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(1339.211, 288.0302)",
+          "id": "ekwalla",
+          "position": "(67.2, 1.9464, 27.2)"
+        }
+      ],
+      "dit": "kame",
+      "frame": 595,
+      "texte": "(Il se met entre eux.) Non. Pas elle. Pas comme ça."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(842.1866, 342.111)",
+          "id": "kame",
+          "position": "(66.05, 1.8888, 27.1)"
+        },
+        {
+          "ecran": "(-441.2114, 436.629)",
+          "id": "tidiane",
+          "position": "(64.0, 1.83, 28.6)"
+        },
+        {
+          "ecran": "(-1917.63, 620.1802)",
+          "id": "nafi",
+          "position": "(63.5, 1.832, 29.8)"
+        },
+        {
+          "ecran": "(543.5681, 361.8446)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(14636.01, -4134.799)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-336.8532, 343.9953)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(1296.43, 287.0341)",
+          "id": "ekwalla",
+          "position": "(67.2, 1.9464, 27.2)"
+        }
+      ],
+      "dit": "ekwalla",
+      "frame": 754,
+      "texte": "(Longtemps. Puis le couteau retourne à sa ceinture.) … Je l'ai vue partir, cette nuit-là. J'ai cru qu'elle allait pêcher."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-496.5563, 331.0764)",
+          "id": "kame",
+          "position": "(66.05, 1.8888, 27.1)"
+        },
+        {
+          "ecran": "(32533.4, 1233.537)",
+          "id": "tidiane",
+          "position": "(64.0, 1.83, 28.6)"
+        },
+        {
+          "ecran": "(4640.199, 530.2019)",
+          "id": "nafi",
+          "position": "(63.5, 1.832, 29.8)"
+        },
+        {
+          "ecran": "(-1521.527, 228.2159)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(960.0002, 378.4362)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(-17690.68, -66.11566)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(643.9755, 461.6487)",
+          "id": "ekwalla",
+          "position": "(67.2, 1.9464, 27.2)"
+        }
+      ],
+      "dit": "ndjock",
+      "frame": 827,
+      "texte": "Il faut passer le péage. Mes sauniers ont du sel : on paie, on entre par la maison de Yao, déguisés en marchands. Personne ne meurt."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(-213.9765, 387.817)",
+          "id": "kame",
+          "position": "(66.05, 1.8888, 27.1)"
+        },
+        {
+          "ecran": "(1136.789, 349.5017)",
+          "id": "tidiane",
+          "position": "(64.0, 1.83, 28.6)"
+        },
+        {
+          "ecran": "(2271.82, 282.7356)",
+          "id": "nafi",
+          "position": "(63.5, 1.832, 29.8)"
+        },
+        {
+          "ecran": "(-642.715, 328.3378)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(1369.909, 351.6533)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(959.9999, 378.4363)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(-45.21675, 444.4463)",
+          "id": "ekwalla",
+          "position": "(67.2, 1.9464, 27.2)"
+        }
+      ],
+      "dit": "pecheur",
+      "frame": 900,
+      "texte": "Et la chaîne reste ? Les pêcheurs ont des pirogues. On attaque la tour par l'eau et on la fait tomber, ce soir."
+    },
+    {
+      "corps": [
+        {
+          "ecran": "(960.0001, 378.4361)",
+          "id": "kame",
+          "position": "(66.05, 1.8888, 27.1)"
+        },
+        {
+          "ecran": "(-661.8604, 427.0509)",
+          "id": "tidiane",
+          "position": "(64.0, 1.83, 28.6)"
+        },
+        {
+          "ecran": "(-1691.903, 488.8185)",
+          "id": "nafi",
+          "position": "(63.5, 1.832, 29.8)"
+        },
+        {
+          "ecran": "(840.3403, 434.1656)",
+          "id": "etonde",
+          "position": "(65.0, 1.866, 26.8)"
+        },
+        {
+          "ecran": "(12211.07, -41.3923)",
+          "id": "ndjock",
+          "position": "(66.4, 1.874, 31.0)"
+        },
+        {
+          "ecran": "(364.6234, 390.1412)",
+          "id": "pecheur",
+          "position": "(61.0, 1.778, 26.8)"
+        },
+        {
+          "ecran": "(2767.75, -81.22343)",
+          "id": "ekwalla",
+          "position": "(67.2, 1.9464, 27.2)"
+        }
+      ],
+      "dit": "",
+      "frame": 973,
+      "texte": ""
+    }
+  ],
+  "images": 974,
+  "origine": "checkpoint post-combat C9 a36 ; phase aveu, heure et position reconstruites explicitement pour le prototype",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "source": "a6474d47921beeb3de06b75ab3de8e0bffd18b50"
+}

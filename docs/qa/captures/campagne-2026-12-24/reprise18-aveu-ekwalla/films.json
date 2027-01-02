@@ -1,0 +1,26 @@
+{
+  "prototype_q": {
+    "path": "/private/tmp/aveu1170q.mp4",
+    "source_ref": "sediment://file_00000000ebec921082c995ae96b753b5",
+    "sha256": "da14b744931c58dfa621dc17e6a194db7af84be4b2b7620750434813f4ccb40a",
+    "source": "5651f150 + trois fichiers de correctif QA, identiques au runtime de a6474d47",
+    "fps": 24,
+    "audio": false
+  },
+  "continu": {
+    "path": "/private/tmp/fleuve-a6474d47-continu.mp4",
+    "source_ref": "sediment://file_0000000059bc924696a786daa20fd597",
+    "sha256": "492df65c5f238db2905a56e10db9eb035b2a6919a7bb26bd4077f65d959c612c",
+    "source": "a6474d47921beeb3de06b75ab3de8e0bffd18b50",
+    "fps": 4,
+    "audio": false
+  },
+  "cible_1170": {
+    "path": "/private/tmp/aveu1170-a647.mp4",
+    "source_ref": "sediment://file_00000000713891f4840cc9e129ec597c",
+    "sha256": "04adb8f04ba92e2fb7115528ec32d6289dc0dc1439c27a64d42fe186e20aabf5",
+    "source": "a6474d47921beeb3de06b75ab3de8e0bffd18b50",
+    "fps": 24,
+    "audio": false
+  }
+}

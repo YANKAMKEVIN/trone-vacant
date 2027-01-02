@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_40365] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/aveu_controls.gd
+[0m* test_real_hand_and_body_do_not_intersect_the_same_knife_during_the_three_tableaux
+Graphismes : niveau haut (Mac15,3)
+* test_belt_handoff_keeps_the_knife_in_place_without_stretching
+Graphismes : niveau haut (Mac15,3)
+* test_kame_really_blocks_the_line_to_etonde_and_faces_remain_above_the_dialogue
+Graphismes : niveau haut (Mac15,3)
+* test_legacy_reduced_and_saved_lines_restore_the_right_tableau_without_rewards
+Graphismes : niveau haut (Mac15,3)
+* test_index_only_legacy_saves_keep_the_three_canonical_lines
+Graphismes : niveau haut (Mac15,3)
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         5
+Asserts             371
+Time              11.204s
+
+
+[32m---- All tests passed! ----
+[0m

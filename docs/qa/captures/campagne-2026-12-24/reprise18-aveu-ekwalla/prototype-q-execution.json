@@ -1,0 +1,19 @@
+{
+  "source": "5651f1504ac1dee82aa075d6b6e107513c897e32",
+  "patch_QA": {
+    "data/recit/interpretation_3d.json": "a7f85e401e9e3646177db6ef19086e75f8a7b66b9ca04c0c741354a1b549360e",
+    "data/recit/scenes/ch9_09_aveu.json": "ba97d2f013cada4b39d2c8ac0be9582f2f558228e041d7c0ad80acfbc2d4797f",
+    "game/story/performance_witness_clearance.gd": "2b0165bd3f53d644dc1114fbdccdb713372aa297c4bb00d35d0906322e5d8758"
+  },
+  "prototype_hors_jeu": true,
+  "code": 0,
+  "secondes_reelles": 32.26318429177627,
+  "derive": [],
+  "audio": "Dummy",
+  "profil_isole": true,
+  "minimise_des_creation": true,
+  "resolution": [
+    1170,
+    540
+  ]
+}

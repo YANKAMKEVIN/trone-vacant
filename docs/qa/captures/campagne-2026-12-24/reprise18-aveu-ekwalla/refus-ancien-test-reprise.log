@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_40267] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/aveu_controls.gd
+[0m* test_real_hand_and_body_do_not_intersect_the_same_knife_during_the_three_tableaux
+Graphismes : niveau moyen (Mac15,3)
+* test_belt_handoff_keeps_the_knife_in_place_without_stretching
+Graphismes : niveau moyen (Mac15,3)
+* test_kame_really_blocks_the_line_to_etonde_and_faces_remain_above_the_dialogue
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m* test_legacy_reduced_and_saved_lines_restore_the_right_tableau_without_rewards
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m[33m    --- Awaiting 12 idle frames  ---
+[0m* test_index_only_legacy_saves_keep_the_three_canonical_lines
+Graphismes : niveau moyen (Mac15,3)
+[31m    [Failed]:  [0m[0] expected to equal [7]:  
+      at line 154
+[31m    [Failed]:  [0m[""] expected to equal ["aveu_couteau"]:  le tableau est rétabli sans rejouer le geste
+      at line 155
+[31m    [Failed]:  [0m[0] expected to equal [9]:  
+      at line 154
+[31m    [Failed]:  [0m[""] expected to equal ["aveu_interposition"]:  le tableau est rétabli sans rejouer le geste
+      at line 155
+[31m    [Failed]:  [0m[0] expected to equal [11]:  
+      at line 154
+[31m    [Failed]:  [0m[""] expected to equal ["aveu_renoncement"]:  le tableau est rétabli sans rejouer le geste
+      at line 155
+[1m4/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/aveu_controls.gd
+[0m- test_index_only_legacy_saves_keep_the_three_canonical_lines
+[31m    [Failed]:  [0m[0] expected to equal [7]:  
+          at line 154
+[31m    [Failed]:  [0m[""] expected to equal ["aveu_couteau"]:  le tableau est rétabli sans rejouer le geste
+          at line 155
+[31m    [Failed]:  [0m[0] expected to equal [9]:  
+          at line 154
+[31m    [Failed]:  [0m[""] expected to equal ["aveu_interposition"]:  le tableau est rétabli sans rejouer le geste
+          at line 155
+[31m    [Failed]:  [0m[0] expected to equal [11]:  
+          at line 154
+[31m    [Failed]:  [0m[""] expected to equal ["aveu_renoncement"]:  le tableau est rétabli sans rejouer le geste
+          at line 155
+
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         4
+Failing Tests         1
+Asserts           205/211
+Time              13.206s
+
+
+[31m---- 1 failing tests ----
+[0m
