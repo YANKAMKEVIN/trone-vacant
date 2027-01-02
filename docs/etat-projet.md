@@ -3027,3 +3027,10 @@ C5 : correction locale du sourire de Koffi livrée (`35f0f3ce`), 31 tests / 444 
 C6 — pagaie de Ndèye livrée dans `25d07221`, contacts / coque / eau et récupération revus, **20 tests / 499 assertions**, deux formats natifs. [Preuves et limites](qa/captures/campagne-2026-12-24/reprise18-chenal-pagaie/REVUE.md). Témoin continu C6 142 terminé, 109 repères ; prochain lot : soin de Mbanda.
 
 C6 continu sur `25d07221` validé fonctionnellement et pagaie revue dans le parcours : 451,004 s, 109 repères, sauvegarde binaire identique au témoin. [Preuves](qa/captures/campagne-2026-12-24/reprise18-continuite-25d-c6/REVUE.md). Soin de Mbanda en prototype séparé ; aucune fusion.
+
+
+### C7 — soin de l'apprenti, contacts de peau livrés
+
+`0e25148b` / `93b0d5ae` / `c3be7313` : Abena se tourne avant le court trajet, presse les feuilles dans la main de l'apprenti avec deux doigts puis se retire. Les appuis sont calibrés sur les vrais triangles de peau ; aucun étirement d'os. La prise pleine paume est abandonnée après constat de traversées du pouce / des autres doigts. Effets, choix, 2D, passage rapide et reprises conservés. **71 tests / 1 105 assertions**, aucun échec ni erreur moteur ; quatre avertissements GUT numériques préexistants. Deux captures natives 1170/960 propres, geste et raccord relus. [Film, mesures et critique](qa/captures/campagne-2026-12-24/reprise18-soin-apprenti/REVUE.md).
+
+C7 continu c3b validé après correction du recorder de fermeture : 236,436 s, 81 repères, journal propre et sauvegarde strictement identique au contrôle headless 93b, reconstruite dans Godot. Forge revue dans le parcours réel ; C7 2D natif complet propre, 36,614 s. C8 headless : **76 repères**, route du bois terminée, sauvegarde v8 reconstruite et arrivée C9 ; [contrôle et limites](qa/captures/campagne-2026-12-24/reprise18-controle-c3b-ch8/REVUE.md). La qualité visuelle du C8 n'est pas déduite de ce succès fonctionnel. Aucune fusion, aucune note 18 revendiquée.

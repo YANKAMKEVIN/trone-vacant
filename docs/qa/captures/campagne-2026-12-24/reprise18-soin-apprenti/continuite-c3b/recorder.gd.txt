@@ -1,0 +1,39 @@
+extends Node
+var session:RefCounted
+var folder:="/private/tmp/codex-apprenti-c3b-continu-forge"
+var tick:=0
+var renders:=0
+var frames:=0
+var first:=-1
+var last:=-1
+var tail:=0
+var stopped:=false
+func _ready():
+ add_to_group("qa_recorder");process_priority=10000;RenderingServer.render_loop_enabled=false
+ DirAccess.make_dir_recursive_absolute(folder)
+func _process(delta:float):
+ tick+=1
+ if tick%3==0:_draw.call_deferred(delta*3.)
+func _draw(delta:float):
+ if stopped or not is_inside_tree():return
+ var camera:=get_viewport().get_camera_3d()
+ if camera!=null:camera.force_update_transform()
+ RenderingServer.force_draw(false,delta);renders+=1
+ var candidate=session.get("driver")
+ if not is_instance_valid(candidate):return
+ var driver:BotDriver=candidate
+ var forge:=false
+ if is_instance_valid(driver) and is_instance_valid(driver.place) and driver.place.story!=null:
+  var runner:=driver.place.story.runner
+  forge=runner!=null and runner.scene.id=="ch7_07_forge"
+ if forge:tail=24
+ elif tail>0:tail-=3
+ else:return
+ if first<0:first=Engine.get_process_frames()
+ last=Engine.get_process_frames()
+ var error:=get_viewport().get_texture().get_image().save_jpg(folder.path_join("frame_%06d.jpg"%frames),.85)
+ if error!=OK or frames>=10000:push_error("QA_CAPTURE_FORGE_FAILED");get_tree().quit(1);return
+ frames+=1
+func _exit_tree():
+ FileAccess.open(folder.path_join("capture.json"),FileAccess.WRITE).store_string(JSON.stringify({"source":"c3be731314b04c6d22530b43421993f32cf43564","images":frames,"rendus_parcours":renders,"premiere_image_moteur":first,"derniere_image_moteur":last,"fps_film":8,"fps_simulation":24,"audio":false,"capture_filtree_scene":"ch7_07_forge","reste_parcours_rendu_non_enregistre":true},"  "))
+ RenderingServer.render_loop_enabled=true

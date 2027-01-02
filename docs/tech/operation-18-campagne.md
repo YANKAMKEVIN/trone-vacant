@@ -208,3 +208,8 @@ C7 — [continu 234](../qa/captures/campagne-2026-12-24/reprise18-continuite-234
 ### C7 — contact de soin : diagnostic visuel conservé
 
 [Prototype hors jeu refusé](../qa/captures/campagne-2026-12-24/reprise18-apprenti-contact-prototype/REVUE.md) : les centres osseux convergent mais la peau se traverse ; la variante doigts étendus produit une main trop verticale. Aucun geste ajouté au jeu. Les captures, mesures et prochaine procédure de calibration sont conservées pour reprendre sans confondre convergence numérique et contact crédible. La reprise réelle de forge, les conséquences et les corrections d’identité / humeur déjà livrées restent intactes.
+
+
+### C7 — soin de l'apprenti intégré ; C8 engagé
+
+`c3be7313` clôt le geste ciblé : deux pulpes mesurées sur la peau, herbe originale dans la paume offerte, courte approche précédée de sa rotation, retrait / regard / vrai panneau raccordés. **71 tests / 1 105 assertions** réussis, deux natifs ciblés 1170/960 propres ; [preuves, refus et limites](../qa/captures/campagne-2026-12-24/reprise18-soin-apprenti/REVUE.md). Continu C7 c3b final propre après correction du recorder : 236,436 s / 81 repères, forge revue en contexte et sauvegarde strictement identique au contrôle headless 93b, reconstruite. C7 2D natif propre, 36,614 s ; essai headless Dummy refusé pour erreurs de matériau. C8 route bois contrôlé et reconstruit ; [bilan fonctionnel](../qa/captures/campagne-2026-12-24/reprise18-controle-c3b-ch8/REVUE.md). Prochaine revue native : Ekok, soin de l'enfant et camp, en préservant les animations déjà présentes.

@@ -1,0 +1,45 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var saved:=SaveEnvelope.unwrap(FileAccess.get_file_as_string("/Users/kevinyankam/Documents/Codex/2026-12-11/tu/work/trone-kelenga/build/qa-campagne/reprise18/controle-28ab-v2-ch7/forge-entree-save.json"))
+ if not saved.ok:push_error("QA_INVALID_SNAPSHOT");return 1
+ var state:=GameState.from_dict(saved.payload);state.flags.erase(StoryRunner.RESUME_FLAG);ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false)
+ for i in 240:await tree.physics_frame
+ if place.story.runner!=null:push_error("QA_UNEXPECTED_STORY");return 1
+ var width:=960 if "--qa-960" in OS.get_cmdline_user_args() else 1170
+ var out:="/private/tmp/apprenti-soin-c3b-v2-%d"%width;DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/apprenti_scene/recorder.gd").new();recorder.folder=out;recorder.limit=4000;tree.root.add_child(recorder)
+ var ledger=load("res://build/apprenti_scene/ledger.gd").new();ledger.recorder=recorder;tree.root.add_child(ledger);place.story.line_presented.connect(ledger.line)
+ var before:=state.party.to_dict();var sample:Array=[]
+ place.story.play("ch7_07_forge");place.story.set_process(true)
+ while recorder.frames<3900 and place.story.runner!=null:
+  await recorder.frame_rendered
+  var take:=preload("res://tests/helpers/apprenti_fixture.gd").take(place.story)
+  if take!=null and take.playing and recorder.frames%8==0 and take.actors.has("abena") and take.actors.has("apprenti"):
+   var a:=PerformanceReach.palm(take.actors.abena.model.skeleton,"RightHand");var b:=PerformanceReach.palm(take.actors.apprenti.model.skeleton,"LeftHand")
+   var debug:Dictionary={}
+   if take.objects.has("herbe_apprenti"):
+    var item:Node3D=take.objects.herbe_apprenti.node
+    var mesh:MeshInstance3D=item.find_children("*","MeshInstance3D",true,false)[0]
+    var p:Vector3=item.global_position;var q:Vector3=mesh.global_position;var scale:Vector3=mesh.global_basis.get_scale()
+    debug={"root":[p.x,p.y,p.z],"mesh":[q.x,q.y,q.z],"scale":[scale.x,scale.y,scale.z],"visible":mesh.is_visible_in_tree()}
+   var pads:Dictionary={}
+   for finger:String in ["Index","Middle"]:
+    var point:Vector3=take.actors.abena.pose.last_fingers.get("Right_"+finger,Vector3.INF)
+    if point.is_finite():pads[finger]=[point.x,point.y,point.z]
+   sample.append({"pulpes":pads,"objet":debug,"frame":recorder.frames,"temps":take.time,"a":[a.center.x,a.center.y,a.center.z],"b":[b.center.x,b.center.y,b.center.z],"objet_phase":take.objects.get("herbe_apprenti",{}).get("phase",-1)})
+  if place.story.runner==null:break
+  if place.story.runner.current_kind()=="choix" and not ledger.events.is_empty() and recorder.frames-int(ledger.events.back().frame)>60:
+   if place.story.choices.confirm!=null and place.story.choices.confirm.lit!=0:place.story.choices.tap(0)
+  elif place.story.runner.current_kind()=="dit" and not place.story._waiting_event and not ledger.events.is_empty() and recorder.frames-int(ledger.events.back().frame)>60:place.story._next()
+ for i in 24:await recorder.frame_rendered
+ recorder.set_process(false)
+ var result:={"images":recorder.frames,"snapshot_reel":true,"repris_debut_scene_pour_montrer_geste":true,"quetes_non_rejouees":true,"forge_terminee":bool(state.flags.get("recit.ch7_07_forge",false)),"controle_rendu":place.player.is_physics_processing(),"audio":false,"dialogues":ledger.events,"mains":sample,"avant":before,"apres":state.party.to_dict(),"flags":state.flags}
+ FileAccess.open(out.path_join("result.json"),FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
+ var valid:bool=bool(result.forge_terminee) and bool(result.controle_rendu)
+ if not valid:push_error("QA_INCOMPLETE_OR_CONTROL_FAILED")
+ place.queue_free();ledger.queue_free();recorder.queue_free()
+ for i in 240:await tree.physics_frame
+ return 0 if valid else 1

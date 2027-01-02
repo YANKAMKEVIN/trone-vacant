@@ -1,0 +1,12 @@
+{
+  "audio": false,
+  "capture_filtree_scene": "ch7_07_forge",
+  "derniere_image_moteur": 63212,
+  "fps_film": 8,
+  "fps_simulation": 24,
+  "images": 644,
+  "premiere_image_moteur": 61283,
+  "rendus_parcours": 36031,
+  "reste_parcours_rendu_non_enregistre": true,
+  "source": "c3be731314b04c6d22530b43421993f32cf43564"
+}

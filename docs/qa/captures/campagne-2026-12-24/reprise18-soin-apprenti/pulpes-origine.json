@@ -1,0 +1,15 @@
+{
+  "corps": "assets/personnages/abena/abena.glb",
+  "sha256": "afa454f863f83236c23b4a698b7d50834202954504334bab8d5788dbdf290d70",
+  "methode": "barycentres de triangles palmariaux distaux Index3 / Middle3, trois sommets et leurs liaisons de peau réelles",
+  "triangles_candidats_par_doigt": {
+    "Index": 6,
+    "Middle": 6
+  },
+  "avance_depuis_paume_m": {
+    "Index": 0.10508316755295,
+    "Middle": 0.12359710782766
+  },
+  "nouveau_maillage": false,
+  "verification_independante": "distance des pulpes à la vraie peau et aux feuilles, intersections des vraies mains pendant approche / pression / retrait"
+}

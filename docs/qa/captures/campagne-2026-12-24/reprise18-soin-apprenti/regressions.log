@@ -1,0 +1,234 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_3776] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_apprenti_care.gd
+[0m* test_herb_absent_does_not_play_or_award_care
+* test_measured_finger_pads_press_the_herb_before_reward
+APPRENTI_PAD Index (2.474291, 7.106253, -9.588715) -> (2.472, 7.103, -9.59)
+APPRENTI_PAD Middle (2.464996, 7.103984, -9.605004) -> (2.465, 7.104, -9.605)
+APPRENTI_HERBE Index 0.00352137367967
+APPRENTI_HERBE Middle 0.00053609943061
+* test_skip_and_reduced_keep_caption_and_same_rewards_once
+* test_2d_and_legacy_keep_their_caption_and_rewards
+* test_old_caption_checkpoint_does_not_replay_the_new_take
+* test_saved_new_tableau_restores_one_herb_without_replaying_or_awarding
+* test_real_hand_surfaces_stay_clear_during_approach_press_and_withdrawal
+APPRENTI_CONTACT 2.2 0
+APPRENTI_CONTACT 2.25 0
+APPRENTI_CONTACT 2.3 0
+APPRENTI_CONTACT 2.375 0
+APPRENTI_CONTACT 2.4 0
+APPRENTI_CONTACT 2.5 0
+APPRENTI_CONTACT 2.5 0
+APPRENTI_CONTACT 2.6 0
+APPRENTI_CONTACT 2.625 0
+APPRENTI_CONTACT 2.7 0
+APPRENTI_CONTACT 2.75 0
+APPRENTI_CONTACT 2.8 0
+APPRENTI_CONTACT 2.875 0
+APPRENTI_CONTACT 2.9 0
+APPRENTI_CONTACT 3.0 0
+APPRENTI_CONTACT 3.0 0
+APPRENTI_CONTACT 3.125 0
+APPRENTI_CONTACT 3.25 0
+APPRENTI_CONTACT 3.375 0
+APPRENTI_CONTACT 3.5 0
+APPRENTI_CONTACT 3.625 0
+APPRENTI_CONTACT 3.75 0
+APPRENTI_CONTACT 3.875 0
+APPRENTI_CONTACT 4.0 0
+APPRENTI_CONTACT 4.125 0
+APPRENTI_CONTACT 4.25 0
+APPRENTI_CONTACT 4.375 0
+APPRENTI_CONTACT 4.5 0
+APPRENTI_CONTACT 4.625 0
+APPRENTI_CONTACT 4.75 0
+APPRENTI_CONTACT 4.875 0
+APPRENTI_CONTACT 5.0 0
+APPRENTI_CONTACT 5.125 0
+APPRENTI_CONTACT 5.25 0
+APPRENTI_CONTACT 5.375 0
+APPRENTI_CONTACT 5.5 0
+APPRENTI_CONTACT 5.625 0
+APPRENTI_CONTACT 5.75 0
+APPRENTI_CONTACT 5.875 0
+APPRENTI_CONTACT 6.0 0
+APPRENTI_CONTACT 6.125 0
+APPRENTI_CONTACT 6.25 0
+APPRENTI_CONTACT 6.375 0
+APPRENTI_CONTACT 6.5 0
+APPRENTI_CONTACT 6.625 0
+APPRENTI_CONTACT 6.75 0
+APPRENTI_CONTACT 6.875 0
+APPRENTI_CONTACT 7.0 0
+APPRENTI_CONTACT 7.125 0
+APPRENTI_CONTACT 7.25 0
+APPRENTI_CONTACT 7.375 0
+APPRENTI_CONTACT 7.5 0
+APPRENTI_CONTACT 7.625 0
+APPRENTI_CONTACT 7.75 0
+APPRENTI_CONTACT 7.875 0
+APPRENTI_CONTACT 8.0 0
+[1m7/7 passed.
+[0m[4m
+
+res://tests/integration/test_abena_first_meeting.gd
+[0m* test_evening_arrival_is_outside_the_actual_hearth_and_building_colliders
+* test_first_abena_line_and_injured_apprentice_frame_their_actual_speakers
+* test_kallas_request_starts_on_his_face_instead_of_the_foreground_wagon
+* test_the_same_apprentice_is_present_and_framed_when_the_herb_is_returned
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_mbanda_care.gd
+[0m* test_shown_care_and_cloth_keep_words_and_do_not_change_party
+* test_skip_and_reduced_keep_unseen_descriptions
+* test_2d_keeps_both_descriptions_without_3d_takes
+* test_old_caption_resume_restores_patient_without_replaying_care
+* test_saved_cloth_restores_same_tableau_without_repeating_a_reward
+* test_patient_remains_lying_after_scene_and_reload_without_duplicate_cloth
+* test_legacy_place_keeps_caption_and_its_original_camera_without_missing_insert
+* test_real_scene_completion_keeps_patient_lying_before_control_returns
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_mbanda_contact.gd
+[0m* test_two_palms_reach_actual_forearm_skin_and_release_before_standing
+* test_cloth_is_reached_before_ownership_changes_and_has_one_instance
+* test_burn_patch_follows_light_and_detailed_skin_instead_of_floating
+Graphismes : niveau moyen (Mac15,3)
+[33m    --- Awaiting 12 idle frames  ---
+[0mGraphismes : niveau haut (Mac15,3)
+* test_an_arrival_from_the_opposite_side_does_not_cross_the_patient
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_tamo_healing_contact.gd
+[0m* test_the_playable_hero_receives_both_healing_contacts
+* test_recovery_releases_the_hands_before_standing_and_returns_control
+* test_a_saved_care_restores_the_touch_without_recruiting_or_spending
+* test_reduced_motion_and_skip_finish_in_the_same_released_state
+* test_recruitment_hands_the_visible_body_to_exploration_even_in_reserve
+* test_witnesses_look_at_the_patient_instead_of_staring_past_the_care
+* test_reduced_care_keeps_the_witness_eyes_bound_after_the_take_settles
+* test_the_approach_stops_before_sika_lowers_her_knees_and_hands
+* test_recovery_keeps_the_two_head_silhouettes_separate_after_withdrawal
+* test_continuous_care_keeps_both_hands_reachable_through_the_hold
+[1m10/10 passed.
+[0m[4m
+
+res://tests/integration/test_ngono_contact_reference.gd
+[0m* test_the_real_blade_reaches_the_upper_torso_below_the_shoulder
+NGONO_BLADE_SKIN 1.25 0.04950684894035 tip (-0.08422, 1.15517, -2.573685) closest (-0.094557, 1.197477, -2.550144) upper (0.041686, 1.171954, -2.566994)
+NGONO_BLADE_SKIN 1.42 0.02846143252407 tip (-0.08607, 1.166636, -2.575129) closest (-0.093304, 1.192965, -2.567096) upper (0.03834, 1.163872, -2.560859)
+NGONO_BLADE_SKIN 1.65 0.03107362854078 tip (-0.080859, 1.157302, -2.573568) closest (-0.089226, 1.18607, -2.565322) upper (0.035771, 1.157902, -2.561411)
+* test_the_shawl_follows_the_real_chest_standing_and_during_the_last_words
+NGONO_CLOTH_SKIN antichambre_entree 0.00775386535704 0.01245156631125
+NGONO_CLOTH_SKIN antichambre_fils 0.00887989596068 0.01701560328797
+* test_the_sons_approach_has_no_position_jump_and_breath_stops_after_the_eyes_close
+* test_the_real_face_stays_visible_during_confession_and_eyes_closure_with_the_panel
+NGONO_FACE_BOUNDS (1920, 1080) sage-femme (931.7762, 296.0107) (1200.376, 601.4203) panel 773.200012207031
+NGONO_FACE_BOUNDS (1920, 1080) Elle ne demande pas pardon (929.9076, 281.4417) (1214.538, 605.105) panel 773.200012207031
+NGONO_FACE_BOUNDS (2340, 1080) sage-femme (1141.727, 296.0003) (1410.304, 601.4103) panel 773.200012207031
+NGONO_FACE_BOUNDS (2340, 1080) Elle ne demande pas pardon (1139.959, 281.4359) (1424.586, 605.0948) panel 773.200012207031
+* test_the_real_held_palms_connect_and_the_skull_and_robe_rest_above_the_carpet
+NGONO_HAND_AND_SUPPORT {"hands":{"contact_signed_minimum":-0.00266745686531067,"minimum":0.0000215821496844076,"palm_contacts":9,"palm_minimum":0.000317942148376121,"signed_minimum":-0.00669139623641968,"triangles":334,"worst_group":"mixamorig_RightHandIndex3","worst_point":"(-0.211733, 0.302981, -2.929698)","worst_surface":"(-0.241001, 0.309673, -2.975083)"},"legs":{"active_shapes":{},"bones":{"Head":[0.117283791303635,0.169080093502998,-2.64289522171021],"Hips":[-0.412780225276947,0.260780185461044,-2.53320789337158],"LeftFoot":[-0.835626125335693,0.115751951932907,-1.9293053150177],"LeftLeg":[-0.690683484077454,0.356318235397339,-2.16835927963257],"RightFoot":[-1.19222187995911,0.120219677686691,-2.62942934036255],"RightLeg":[-0.853943288326263,0.25630858540535,-2.55847430229187]},"group_minima":{"mixamorig_LeftFoot":0.00544933462515473,"mixamorig_LeftLeg":0.0243762992322445,"mixamorig_LeftToeBase":0.0792466327548027,"mixamorig_LeftUpLeg":0.058744765818119,"mixamorig_RightFoot":0.0139297274872661,"mixamorig_RightLeg":0.0067771808244288,"mixamorig_RightToeBase":0.149433270096779,"mixamorig_RightUpLeg":0.00607014866545796},"minimum":0.00544933462515473,"missing_bindings":0,"rest_error":0.0000397842122765724,"support_foot":{"Left":3},"vertices":2684},"skull_minimum":0.000999959069304168}
+NGONO_FREE_HAND 0.00440638652071 palm 0.02887523733079
+NGONO_REAL_FOOT Left 0.00544933462515
+NGONO_REAL_FOOT Right 0.01392972748727
+* test_skip_reduced_motion_and_reload_keep_the_fallen_shawl_without_changing_rewards
+* test_ngono_rushes_between_the_blade_and_her_son_then_stops_before_impact
+* test_kame_takes_the_canonical_late_step_and_stays_too_far_to_catch_her
+* test_the_fall_finishes_without_skin_or_cloth_passing_through_the_carpet
+NGONO_FALL_SUPPORT 2.2 1.18511509895325 0.00100002554245
+NGONO_FALL_SUPPORT 2.7 1.22383964061737 0.00099999189842
+NGONO_FALL_SUPPORT 3.0 1.09762227535248 0.00100000947714
+NGONO_FALL_SUPPORT 3.3 0.61259007453918 0.00099999632221
+NGONO_FALL_SUPPORT 3.6 0.00099990225863 0.00482933688909
+* test_a_linked_palm_pose_offset_moves_the_actual_skin
+* test_the_real_hands_stay_clear_during_approach_and_held_reading
+NGONO_HAND_APPROACH 1.8 0
+NGONO_HAND_APPROACH 2.1 0
+NGONO_HAND_APPROACH 2.3 0
+NGONO_HAND_APPROACH 2.5 0
+NGONO_HAND_APPROACH 2.6 0
+NGONO_HAND_APPROACH 3.0 0
+* test_ebongue_steps_back_with_a_reversed_stride_and_is_still_after_his_death
+[1m12/12 passed.
+[0m[4m
+
+res://tests/integration/test_essomba_palace_performance.gd
+[0m* test_the_skull_and_forearms_rest_above_the_floor_in_the_real_fallen_pose
+* test_death_take_is_only_on_the_price_branch_before_the_last_words
+* test_saved_fall_restores_the_final_pose_without_a_second_film
+* test_skip_reduced_motion_and_full_take_agree_then_restore_control
+* test_akissi_covers_the_eyes_then_withdraws_before_the_body_is_removed
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_performance_prop_handoff.gd
+[0m* test_transferred_mat_survives_the_previous_take_and_leaves_with_its_current_owner
+KOSSA_MAT_BOUNDS [P: (-0.625, 0.0, -1.17), S: (1.25, 0.24, 2.34)]
+* test_untransferred_mat_leaves_with_its_original_take
+* test_distinct_patient_mats_keep_their_own_owner
+* test_a_restore_that_leaves_then_returns_to_one_hand_keeps_the_same_object
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_performance_palm.gd
+[0m* test_wrist_and_index_define_a_rest_palm_without_a_thumb
+* test_the_fallback_rotates_with_the_hand_and_matches_the_thumb_reference
+* test_a_rig_without_an_index_does_not_fabricate_a_palm
+* test_essombas_coincident_knuckle_uses_the_measured_skin_surface
+* test_the_measured_surface_stays_with_the_modified_hand_during_reading
+[1m5/5 passed.
+[0m[4m
+
+res://tests/unit/test_performance_fingers_rest.gd
+[0m* test_absent_or_zero_rest_keeps_the_existing_fingers
+* test_full_rest_uses_the_real_rest_rotation_on_one_side_only
+* test_partial_rest_blends_smoothly_instead_of_snapping
+[1m3/3 passed.
+[0m[4m
+
+res://tests/unit/test_story_checkpoint.gd
+[0m* test_inserted_staging_does_not_repeat_the_loyalty_gain_before_the_saved_line
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_checkpoint_after_payment_still_resumes_after_payment_when_steps_are_added
+* test_unmade_choice_is_still_a_choice_after_wording_and_order_change
+* test_rewritten_line_uses_its_successor_without_replaying_a_gain
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_main_checkpoint_after_showing_sika_does_not_repeat_four_points
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_qa_checkpoint_keeps_the_line_after_an_inserted_approach
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_french_checkpoint_resumes_the_same_line_in_english
+* test_unknown_legacy_scene_keeps_its_index_without_inventing_a_choice
+* test_identical_lines_keep_distinct_checkpoints_when_camera_metadata_changes
+[1m9/9 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              4
+
+Scripts              11
+Tests                71
+Passing Tests        71
+Asserts            1105
+Time              68.275s
+
+
+[32m---- All tests passed! ----
+[0m

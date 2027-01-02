@@ -1,0 +1,17 @@
+extends "res://tools/qa/session_complete_impl.gd"
+func _quit(code: int) -> void:
+ for recorder in tree.get_nodes_in_group("qa_recorder"):
+  recorder.set("stopped",true)
+  recorder.set_process(false)
+ SoundCaptions.clock = Callable()
+ if is_instance_valid(boot):boot.queue_free()
+ await tree.process_frame
+ await tree.process_frame
+ _stop_audio(tree.root)
+ for frame in 12:await tree.process_frame
+ tree.quit(code)
+func _stop_audio(node: Node) -> void:
+ if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+  node.stop()
+  node.stream=null
+ for child in node.get_children():_stop_audio(child)
