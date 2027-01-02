@@ -64,6 +64,7 @@
     {"id": "serment_ekobo", "personnage": "ma_ekobo", "corps": "ma_ekobo", "position": [2.4, 4.6], "orientation_deg": 170, "si": "ch8.etape=serment"},
     {"id": "serment_yande", "personnage": "yande", "corps": "yande", "position": [4.8, 6.8], "orientation_deg": -110, "si": "ch8.etape=serment"},
     {"id": "camp_yande", "personnage": "yande", "corps": "yande", "position": [115.13, -28.57], "orientation_deg": 51, "si": "ch8.etape=camp", "pendant": "ch8_05_camp"},
+    {"id": "camp_piroguier", "personnage": "piroguier", "corps": "batelier", "position": [115.9, -28.9], "orientation_deg": -45, "si": "ch8.etape=camp", "pendant": "ch8_05_blesses"},
     {"id": "serment_ancien", "personnage": "ancien", "corps": "ancien_ekok", "position": [-2.4, 5.4], "orientation_deg": 130, "si": "ch8.etape=serment"},
     {"id": "bois_zoa", "personnage": "zoa", "corps": "capitaine_essomba", "position": [-55.6, -110.6], "orientation_deg": -101, "si": "ch8.etape=montee & ch8.choix=bois"},
     {"id": "bois_bakary", "personnage": "bakary", "corps": "bakary", "position": [-56.4, -100.6], "orientation_deg": -20, "si": "ch8.etape=montee & ch8.choix=bois & acte.foret_racines.zoa_vaincu"},

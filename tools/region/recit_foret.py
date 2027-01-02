@@ -78,6 +78,8 @@ CROWD = {
     "serment_yande": ("yande", "yande", [4.8, 6.8], -110, "ch8.etape=serment", ""),
     # Au camp, Yandé répond à Kassoum de près : un corps posé le temps de la scène (seuls deux compagnons suivent).
     "camp_yande": ("yande", "yande", [115.13, -28.57], 51, "ch8.etape=camp", "ch8_05_camp"),
+    # Le messager du fleuve parle à Kassoum ; filmer Sika à sa place perd le sujet de la rumeur.
+    "camp_piroguier": ("piroguier", "batelier", [115.9, -28.9], -45, "ch8.etape=camp", "ch8_05_blesses"),
     "serment_ancien": ("ancien", "ancien_ekok", [-2.4, 5.4], 130, "ch8.etape=serment", ""),
     # Le sommet : Zoa attend sur son terrain de combat ; Bakary n'entre qu'une fois Zoa vaincu.
     "bois_zoa": ("zoa", "capitaine_essomba", [-55.6, -110.6], -101, "ch8.etape=montee & ch8.choix=bois", ""),
