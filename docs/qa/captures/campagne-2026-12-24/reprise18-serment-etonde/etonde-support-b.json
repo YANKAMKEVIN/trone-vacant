@@ -1,0 +1,3057 @@
+[
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {},
+      "bones": {
+        "Head": [
+          -5.08454370498657,
+          2.91421794891357,
+          0.480854392051697
+        ],
+        "Hips": [
+          -5.03353834152222,
+          2.34671115875244,
+          0.5606849193573
+        ],
+        "LeftFoot": [
+          -4.93387603759766,
+          1.60683488845825,
+          0.509633779525757
+        ],
+        "LeftLeg": [
+          -4.81952047348022,
+          1.94360995292664,
+          0.662274420261383
+        ],
+        "RightFoot": [
+          -5.13300037384033,
+          1.6068342924118,
+          0.701470375061035
+        ],
+        "RightLeg": [
+          -5.00475835800171,
+          1.95287156105042,
+          0.827026069164276
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.38796043395996,
+        "mixamorig_Hips": 0.559123516082764,
+        "mixamorig_LeftArm": 1.06096220016479,
+        "mixamorig_LeftFoot": 0.0000661611557006836,
+        "mixamorig_LeftForeArm": 0.829189777374268,
+        "mixamorig_LeftHand": 0.766275882720947,
+        "mixamorig_LeftHandIndex1": 0.766269445419312,
+        "mixamorig_LeftHandIndex2": 0.732215881347656,
+        "mixamorig_LeftHandIndex3": 0.727658748626709,
+        "mixamorig_LeftHandMiddle1": 0.743354558944702,
+        "mixamorig_LeftHandMiddle2": 0.712282180786133,
+        "mixamorig_LeftHandMiddle3": 0.700556993484497,
+        "mixamorig_LeftHandPinky1": 0.730666160583496,
+        "mixamorig_LeftHandPinky2": 0.716272354125977,
+        "mixamorig_LeftHandPinky3": 0.716111898422241,
+        "mixamorig_LeftHandRing1": 0.74266791343689,
+        "mixamorig_LeftHandRing2": 0.704360246658325,
+        "mixamorig_LeftHandRing3": 0.69581127166748,
+        "mixamorig_LeftHandThumb1": 0.809201240539551,
+        "mixamorig_LeftHandThumb2": 0.796471357345581,
+        "mixamorig_LeftHandThumb3": 0.763550519943237,
+        "mixamorig_LeftLeg": 0.125653028488159,
+        "mixamorig_LeftShoulder": 1.26193165779114,
+        "mixamorig_LeftToeBase": 0.000346779823303223,
+        "mixamorig_LeftUpLeg": 0.378904461860657,
+        "mixamorig_RightArm": 1.08405160903931,
+        "mixamorig_RightFoot": -0.0000977516174316406,
+        "mixamorig_RightForeArm": 0.848055839538574,
+        "mixamorig_RightHand": 0.792463064193726,
+        "mixamorig_RightHandIndex1": 0.779849290847778,
+        "mixamorig_RightHandIndex2": 0.738969802856445,
+        "mixamorig_RightHandIndex3": 0.72472620010376,
+        "mixamorig_RightHandMiddle1": 0.76068377494812,
+        "mixamorig_RightHandMiddle2": 0.73698353767395,
+        "mixamorig_RightHandMiddle3": 0.707479000091553,
+        "mixamorig_RightHandPinky1": 0.769971132278442,
+        "mixamorig_RightHandPinky2": 0.746805429458618,
+        "mixamorig_RightHandPinky3": 0.730441570281982,
+        "mixamorig_RightHandRing1": 0.765270709991455,
+        "mixamorig_RightHandRing2": 0.727751731872559,
+        "mixamorig_RightHandRing3": 0.708615779876709,
+        "mixamorig_RightHandThumb1": 0.804765939712524,
+        "mixamorig_RightHandThumb2": 0.796586990356445,
+        "mixamorig_RightHandThumb3": 0.776318550109863,
+        "mixamorig_RightLeg": 0.135658144950867,
+        "mixamorig_RightShoulder": 1.33291864395142,
+        "mixamorig_RightToeBase": 0.000310540199279785,
+        "mixamorig_RightUpLeg": 0.37264084815979,
+        "mixamorig_Spine": 0.93085241317749,
+        "mixamorig_Spine1": 1.02193570137024,
+        "mixamorig_Spine2": 1.10729360580444
+      },
+      "lowest_points": [
+        {
+          "height": -0.0000977516174316406,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.908400118350983,\"point\":[-0.0410833358764648,0.0339641273021698,-0.100580736994743]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0493324175477028,\"point\":[-0.0351534485816956,0.492814064025879,0.0333519279956818]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.0422674901783466,\"point\":[-0.0264689475297928,-0.179598689079285,-0.0196936763823032]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.908400118350983,
+              "point": [
+                -0.0410833358764648,
+                0.0339641273021698,
+                -0.100580736994743
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0493324175477028,
+              "point": [
+                -0.0351534485816956,
+                0.492814064025879,
+                0.0333519279956818
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.0422674901783466,
+              "point": [
+                -0.0264689475297928,
+                -0.179598689079285,
+                -0.0196936763823032
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00000417232513427734,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.917921721935272,\"point\":[-0.0315433591604233,0.0140117332339287,-0.115059584379196]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0504768453538418,\"point\":[-0.0299918204545975,0.5056272149086,0.0108146890997887]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.031601432710886,\"point\":[-0.0149800479412079,-0.203357219696045,-0.0212048552930355]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.917921721935272,
+              "point": [
+                -0.0315433591604233,
+                0.0140117332339287,
+                -0.115059584379196
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0504768453538418,
+              "point": [
+                -0.0299918204545975,
+                0.5056272149086,
+                0.0108146890997887
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.031601432710886,
+              "point": [
+                -0.0149800479412079,
+                -0.203357219696045,
+                -0.0212048552930355
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.0000661611557006836,
+          "key": "[{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.891050577163696,\"point\":[0.0400557592511177,0.0314860343933105,-0.102179050445557]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0814374014735222,\"point\":[0.0346075147390366,0.49164679646492,0.0299075096845627]},{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.0275120157748461,\"point\":[0.0251026302576065,-0.183307811617851,-0.0200026854872704]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.891050577163696,
+              "point": [
+                0.0400557592511177,
+                0.0314860343933105,
+                -0.102179050445557
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0814374014735222,
+              "point": [
+                0.0346075147390366,
+                0.49164679646492,
+                0.0299075096845627
+              ]
+            },
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.0275120157748461,
+              "point": [
+                0.0251026302576065,
+                -0.183307811617851,
+                -0.0200026854872704
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00008392333984375,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.919142425060272,\"point\":[0.00227323174476624,0.0136876702308655,-0.120247811079025]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0480354018509388,\"point\":[0.00300158560276031,0.510772049427032,0.00336155295372009]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.0328221544623375,\"point\":[0.0192303210496902,-0.20381686091423,-0.0213601905852556]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.919142425060272,
+              "point": [
+                0.00227323174476624,
+                0.0136876702308655,
+                -0.120247811079025
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0480354018509388,
+              "point": [
+                0.00300158560276031,
+                0.510772049427032,
+                0.00336155295372009
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.0328221544623375,
+              "point": [
+                0.0192303210496902,
+                -0.20381686091423,
+                -0.0213601905852556
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.0000977516174316406,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937879449338652,
+      "support_foot": {
+        "Left": 22,
+        "Right": 23
+      },
+      "vertices": 17103
+    },
+    "time": 0.0
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {},
+      "bones": {
+        "Head": [
+          -5.07170248031616,
+          2.91720056533813,
+          0.499725759029388
+        ],
+        "Hips": [
+          -5.0348687171936,
+          2.34671115875244,
+          0.561859846115112
+        ],
+        "LeftFoot": [
+          -4.93701839447021,
+          1.60683488845825,
+          0.507416367530823
+        ],
+        "LeftLeg": [
+          -4.81748867034912,
+          1.94360995292664,
+          0.656040012836456
+        ],
+        "RightFoot": [
+          -5.12943744659424,
+          1.6068342924118,
+          0.70597779750824
+        ],
+        "RightLeg": [
+          -4.99695920944214,
+          1.95287156105042,
+          0.82705557346344
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.37975525856018,
+        "mixamorig_Hips": 0.559123516082764,
+        "mixamorig_LeftArm": 1.0634241104126,
+        "mixamorig_LeftFoot": 0.0000661611557006836,
+        "mixamorig_LeftForeArm": 0.834635019302368,
+        "mixamorig_LeftHand": 0.77307653427124,
+        "mixamorig_LeftHandIndex1": 0.775816917419434,
+        "mixamorig_LeftHandIndex2": 0.740735292434692,
+        "mixamorig_LeftHandIndex3": 0.735661029815674,
+        "mixamorig_LeftHandMiddle1": 0.751765727996826,
+        "mixamorig_LeftHandMiddle2": 0.720407962799072,
+        "mixamorig_LeftHandMiddle3": 0.70816445350647,
+        "mixamorig_LeftHandPinky1": 0.736933708190918,
+        "mixamorig_LeftHandPinky2": 0.721896409988403,
+        "mixamorig_LeftHandPinky3": 0.721393823623657,
+        "mixamorig_LeftHandRing1": 0.750637769699097,
+        "mixamorig_LeftHandRing2": 0.711702823638916,
+        "mixamorig_LeftHandRing3": 0.702473163604736,
+        "mixamorig_LeftHandThumb1": 0.817167282104492,
+        "mixamorig_LeftHandThumb2": 0.805404424667358,
+        "mixamorig_LeftHandThumb3": 0.772213935852051,
+        "mixamorig_LeftLeg": 0.125653028488159,
+        "mixamorig_LeftShoulder": 1.26322269439697,
+        "mixamorig_LeftToeBase": 0.000346779823303223,
+        "mixamorig_LeftUpLeg": 0.378904461860657,
+        "mixamorig_RightArm": 1.08871674537659,
+        "mixamorig_RightFoot": -0.0000977516174316406,
+        "mixamorig_RightForeArm": 0.856141090393066,
+        "mixamorig_RightHand": 0.802558898925781,
+        "mixamorig_RightHandIndex1": 0.791435956954956,
+        "mixamorig_RightHandIndex2": 0.750513076782227,
+        "mixamorig_RightHandIndex3": 0.735978603363037,
+        "mixamorig_RightHandMiddle1": 0.772109985351562,
+        "mixamorig_RightHandMiddle2": 0.747789859771729,
+        "mixamorig_RightHandMiddle3": 0.717760562896729,
+        "mixamorig_RightHandPinky1": 0.779206275939941,
+        "mixamorig_RightHandPinky2": 0.755535125732422,
+        "mixamorig_RightHandPinky3": 0.738543510437012,
+        "mixamorig_RightHandRing1": 0.775230407714844,
+        "mixamorig_RightHandRing2": 0.737865924835205,
+        "mixamorig_RightHandRing3": 0.718125104904175,
+        "mixamorig_RightHandThumb1": 0.815646171569824,
+        "mixamorig_RightHandThumb2": 0.807643175125122,
+        "mixamorig_RightHandThumb3": 0.787543773651123,
+        "mixamorig_RightLeg": 0.135658144950867,
+        "mixamorig_RightShoulder": 1.33494520187378,
+        "mixamorig_RightToeBase": 0.000310540199279785,
+        "mixamorig_RightUpLeg": 0.37264084815979,
+        "mixamorig_Spine": 0.934100866317749,
+        "mixamorig_Spine1": 1.02832651138306,
+        "mixamorig_Spine2": 1.11357545852661
+      },
+      "lowest_points": [
+        {
+          "height": -0.0000977516174316406,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.908400118350983,\"point\":[-0.0410833358764648,0.0339641273021698,-0.100580736994743]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0493324175477028,\"point\":[-0.0351534485816956,0.492814064025879,0.0333519279956818]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.0422674901783466,\"point\":[-0.0264689475297928,-0.179598689079285,-0.0196936763823032]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.908400118350983,
+              "point": [
+                -0.0410833358764648,
+                0.0339641273021698,
+                -0.100580736994743
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0493324175477028,
+              "point": [
+                -0.0351534485816956,
+                0.492814064025879,
+                0.0333519279956818
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.0422674901783466,
+              "point": [
+                -0.0264689475297928,
+                -0.179598689079285,
+                -0.0196936763823032
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00000417232513427734,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.917921721935272,\"point\":[-0.0315433591604233,0.0140117332339287,-0.115059584379196]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0504768453538418,\"point\":[-0.0299918204545975,0.5056272149086,0.0108146890997887]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.031601432710886,\"point\":[-0.0149800479412079,-0.203357219696045,-0.0212048552930355]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.917921721935272,
+              "point": [
+                -0.0315433591604233,
+                0.0140117332339287,
+                -0.115059584379196
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0504768453538418,
+              "point": [
+                -0.0299918204545975,
+                0.5056272149086,
+                0.0108146890997887
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.031601432710886,
+              "point": [
+                -0.0149800479412079,
+                -0.203357219696045,
+                -0.0212048552930355
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.0000661611557006836,
+          "key": "[{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.891050577163696,\"point\":[0.0400557592511177,0.0314860343933105,-0.102179050445557]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0814374014735222,\"point\":[0.0346075147390366,0.49164679646492,0.0299075096845627]},{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.0275120157748461,\"point\":[0.0251026302576065,-0.183307811617851,-0.0200026854872704]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.891050577163696,
+              "point": [
+                0.0400557592511177,
+                0.0314860343933105,
+                -0.102179050445557
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0814374014735222,
+              "point": [
+                0.0346075147390366,
+                0.49164679646492,
+                0.0299075096845627
+              ]
+            },
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.0275120157748461,
+              "point": [
+                0.0251026302576065,
+                -0.183307811617851,
+                -0.0200026854872704
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00008392333984375,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.919142425060272,\"point\":[0.00227323174476624,0.0136876702308655,-0.120247811079025]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0480354018509388,\"point\":[0.00300158560276031,0.510772049427032,0.00336155295372009]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.0328221544623375,\"point\":[0.0192303210496902,-0.20381686091423,-0.0213601905852556]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.919142425060272,
+              "point": [
+                0.00227323174476624,
+                0.0136876702308655,
+                -0.120247811079025
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0480354018509388,
+              "point": [
+                0.00300158560276031,
+                0.510772049427032,
+                0.00336155295372009
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.0328221544623375,
+              "point": [
+                0.0192303210496902,
+                -0.20381686091423,
+                -0.0213601905852556
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.0000977516174316406,
+      "missing_bindings": 0,
+      "rest_error": 0.0000938233933993615,
+      "support_foot": {
+        "Left": 22,
+        "Right": 23
+      },
+      "vertices": 17103
+    },
+    "time": 0.3
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {},
+      "bones": {
+        "Head": [
+          -5.05119466781616,
+          2.91944432258606,
+          0.527682960033417
+        ],
+        "Hips": [
+          -5.03666162490845,
+          2.34671115875244,
+          0.563579976558685
+        ],
+        "LeftFoot": [
+          -4.94154119491577,
+          1.60683488845825,
+          0.504496037960052
+        ],
+        "LeftLeg": [
+          -4.81500577926636,
+          1.94360995292664,
+          0.647202432155609
+        ],
+        "RightFoot": [
+          -5.12419414520264,
+          1.6068342924118,
+          0.712076961994171
+        ],
+        "RightLeg": [
+          -4.98604917526245,
+          1.95287156105042,
+          0.82664692401886
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.35652256011963,
+        "mixamorig_Hips": 0.559123516082764,
+        "mixamorig_LeftArm": 1.06757116317749,
+        "mixamorig_LeftFoot": 0.0000661611557006836,
+        "mixamorig_LeftForeArm": 0.842359781265259,
+        "mixamorig_LeftHand": 0.782497882843018,
+        "mixamorig_LeftHandIndex1": 0.788104057312012,
+        "mixamorig_LeftHandIndex2": 0.751894235610962,
+        "mixamorig_LeftHandIndex3": 0.746195793151855,
+        "mixamorig_LeftHandMiddle1": 0.76291298866272,
+        "mixamorig_LeftHandMiddle2": 0.73070240020752,
+        "mixamorig_LeftHandMiddle3": 0.718316078186035,
+        "mixamorig_LeftHandPinky1": 0.745727300643921,
+        "mixamorig_LeftHandPinky2": 0.72991943359375,
+        "mixamorig_LeftHandPinky3": 0.728987216949463,
+        "mixamorig_LeftHandRing1": 0.760392665863037,
+        "mixamorig_LeftHandRing2": 0.721634149551392,
+        "mixamorig_LeftHandRing3": 0.711604118347168,
+        "mixamorig_LeftHandThumb1": 0.827618598937988,
+        "mixamorig_LeftHandThumb2": 0.816940546035767,
+        "mixamorig_LeftHandThumb3": 0.783486843109131,
+        "mixamorig_LeftLeg": 0.125653028488159,
+        "mixamorig_LeftShoulder": 1.26408100128174,
+        "mixamorig_LeftToeBase": 0.000346779823303223,
+        "mixamorig_LeftUpLeg": 0.378904461860657,
+        "mixamorig_RightArm": 1.09375381469727,
+        "mixamorig_RightFoot": -0.0000977516174316406,
+        "mixamorig_RightForeArm": 0.865134239196777,
+        "mixamorig_RightHand": 0.813827991485596,
+        "mixamorig_RightHandIndex1": 0.804508209228516,
+        "mixamorig_RightHandIndex2": 0.763645172119141,
+        "mixamorig_RightHandIndex3": 0.748878955841064,
+        "mixamorig_RightHandMiddle1": 0.785041809082031,
+        "mixamorig_RightHandMiddle2": 0.760120630264282,
+        "mixamorig_RightHandMiddle3": 0.729559659957886,
+        "mixamorig_RightHandPinky1": 0.789600372314453,
+        "mixamorig_RightHandPinky2": 0.765419483184814,
+        "mixamorig_RightHandPinky3": 0.747836589813232,
+        "mixamorig_RightHandRing1": 0.786420345306396,
+        "mixamorig_RightHandRing2": 0.749369621276855,
+        "mixamorig_RightHandRing3": 0.729055881500244,
+        "mixamorig_RightHandThumb1": 0.827969551086426,
+        "mixamorig_RightHandThumb2": 0.820246458053589,
+        "mixamorig_RightHandThumb3": 0.800341367721558,
+        "mixamorig_RightLeg": 0.135658144950867,
+        "mixamorig_RightShoulder": 1.33511519432068,
+        "mixamorig_RightToeBase": 0.000310540199279785,
+        "mixamorig_RightUpLeg": 0.37264084815979,
+        "mixamorig_Spine": 0.938292503356934,
+        "mixamorig_Spine1": 1.03716731071472,
+        "mixamorig_Spine2": 1.1223771572113
+      },
+      "lowest_points": [
+        {
+          "height": -0.0000977516174316406,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.908400118350983,\"point\":[-0.0410833358764648,0.0339641273021698,-0.100580736994743]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0493324175477028,\"point\":[-0.0351534485816956,0.492814064025879,0.0333519279956818]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.0422674901783466,\"point\":[-0.0264689475297928,-0.179598689079285,-0.0196936763823032]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.908400118350983,
+              "point": [
+                -0.0410833358764648,
+                0.0339641273021698,
+                -0.100580736994743
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0493324175477028,
+              "point": [
+                -0.0351534485816956,
+                0.492814064025879,
+                0.0333519279956818
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.0422674901783466,
+              "point": [
+                -0.0264689475297928,
+                -0.179598689079285,
+                -0.0196936763823032
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00000417232513427734,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.917921721935272,\"point\":[-0.0315433591604233,0.0140117332339287,-0.115059584379196]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0504768453538418,\"point\":[-0.0299918204545975,0.5056272149086,0.0108146890997887]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.031601432710886,\"point\":[-0.0149800479412079,-0.203357219696045,-0.0212048552930355]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.917921721935272,
+              "point": [
+                -0.0315433591604233,
+                0.0140117332339287,
+                -0.115059584379196
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0504768453538418,
+              "point": [
+                -0.0299918204545975,
+                0.5056272149086,
+                0.0108146890997887
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.031601432710886,
+              "point": [
+                -0.0149800479412079,
+                -0.203357219696045,
+                -0.0212048552930355
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.0000661611557006836,
+          "key": "[{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.891050577163696,\"point\":[0.0400557592511177,0.0314860343933105,-0.102179050445557]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0814374014735222,\"point\":[0.0346075147390366,0.49164679646492,0.0299075096845627]},{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.0275120157748461,\"point\":[0.0251026302576065,-0.183307811617851,-0.0200026854872704]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.891050577163696,
+              "point": [
+                0.0400557592511177,
+                0.0314860343933105,
+                -0.102179050445557
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0814374014735222,
+              "point": [
+                0.0346075147390366,
+                0.49164679646492,
+                0.0299075096845627
+              ]
+            },
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.0275120157748461,
+              "point": [
+                0.0251026302576065,
+                -0.183307811617851,
+                -0.0200026854872704
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00008392333984375,
+          "key": "[{\"os\":\"mixamorig_RightFoot\",\"poids\":0.919142425060272,\"point\":[0.00227323174476624,0.0136876702308655,-0.120247811079025]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0480354018509388,\"point\":[0.00300158560276031,0.510772049427032,0.00336155295372009]},{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.0328221544623375,\"point\":[0.0192303210496902,-0.20381686091423,-0.0213601905852556]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.919142425060272,
+              "point": [
+                0.00227323174476624,
+                0.0136876702308655,
+                -0.120247811079025
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0480354018509388,
+              "point": [
+                0.00300158560276031,
+                0.510772049427032,
+                0.00336155295372009
+              ]
+            },
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.0328221544623375,
+              "point": [
+                0.0192303210496902,
+                -0.20381686091423,
+                -0.0213601905852556
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.0000977516174316406,
+      "missing_bindings": 0,
+      "rest_error": 0.00009382217831444,
+      "support_foot": {
+        "Left": 22,
+        "Right": 23
+      },
+      "vertices": 17103
+    },
+    "time": 0.6
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {},
+      "bones": {
+        "Head": [
+          -5.04853868484497,
+          2.91459941864014,
+          0.530936717987061
+        ],
+        "Hips": [
+          -5.03683710098267,
+          2.34180927276611,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.94667625427246,
+          1.6117684841156,
+          0.497997879981995
+        ],
+        "LeftLeg": [
+          -4.81092309951782,
+          1.94108784198761,
+          0.649370670318604
+        ],
+        "RightFoot": [
+          -5.13016796112061,
+          1.61143016815186,
+          0.707716703414917
+        ],
+        "RightLeg": [
+          -4.98192596435547,
+          1.95044028759003,
+          0.830389022827148
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.34874773025513,
+        "mixamorig_Hips": 0.552806377410889,
+        "mixamorig_LeftArm": 1.06297731399536,
+        "mixamorig_LeftFoot": -0.00110924243927002,
+        "mixamorig_LeftForeArm": 0.838642597198486,
+        "mixamorig_LeftHand": 0.779130458831787,
+        "mixamorig_LeftHandIndex1": 0.785440444946289,
+        "mixamorig_LeftHandIndex2": 0.749011516571045,
+        "mixamorig_LeftHandIndex3": 0.743203163146973,
+        "mixamorig_LeftHandMiddle1": 0.759970903396606,
+        "mixamorig_LeftHandMiddle2": 0.727593898773193,
+        "mixamorig_LeftHandMiddle3": 0.715243101119995,
+        "mixamorig_LeftHandPinky1": 0.742272853851318,
+        "mixamorig_LeftHandPinky2": 0.726334810256958,
+        "mixamorig_LeftHandPinky3": 0.725330352783203,
+        "mixamorig_LeftHandRing1": 0.757118463516235,
+        "mixamorig_LeftHandRing2": 0.718477487564087,
+        "mixamorig_LeftHandRing3": 0.708300113677979,
+        "mixamorig_LeftHandThumb1": 0.824546575546265,
+        "mixamorig_LeftHandThumb2": 0.814112901687622,
+        "mixamorig_LeftHandThumb3": 0.780618190765381,
+        "mixamorig_LeftLeg": 0.131336569786072,
+        "mixamorig_LeftShoulder": 1.25918436050415,
+        "mixamorig_LeftToeBase": -0.00584685802459717,
+        "mixamorig_LeftUpLeg": 0.377829551696777,
+        "mixamorig_RightArm": 1.08910083770752,
+        "mixamorig_RightFoot": 0.000487208366394043,
+        "mixamorig_RightForeArm": 0.861491441726685,
+        "mixamorig_RightHand": 0.810626268386841,
+        "mixamorig_RightHandIndex1": 0.80176043510437,
+        "mixamorig_RightHandIndex2": 0.760944366455078,
+        "mixamorig_RightHandIndex3": 0.746178150177002,
+        "mixamorig_RightHandMiddle1": 0.782273292541504,
+        "mixamorig_RightHandMiddle2": 0.757266283035278,
+        "mixamorig_RightHandMiddle3": 0.726603746414185,
+        "mixamorig_RightHandPinky1": 0.786253929138184,
+        "mixamorig_RightHandPinky2": 0.761921405792236,
+        "mixamorig_RightHandPinky3": 0.744334697723389,
+        "mixamorig_RightHandRing1": 0.783225774765015,
+        "mixamorig_RightHandRing2": 0.746299028396606,
+        "mixamorig_RightHandRing3": 0.725917339324951,
+        "mixamorig_RightHandThumb1": 0.825116157531738,
+        "mixamorig_RightHandThumb2": 0.817498445510864,
+        "mixamorig_RightHandThumb3": 0.797618627548218,
+        "mixamorig_RightLeg": 0.138727188110352,
+        "mixamorig_RightShoulder": 1.33004713058472,
+        "mixamorig_RightToeBase": -0.00550365447998047,
+        "mixamorig_RightUpLeg": 0.372905492782593,
+        "mixamorig_Spine": 0.933830499649048,
+        "mixamorig_Spine1": 1.03315353393555,
+        "mixamorig_Spine2": 1.11847853660583
+      },
+      "lowest_points": [
+        {
+          "height": -0.00584685802459717,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.762905299663544,\"point\":[0.0167140513658524,0.0665313675999641,-0.00295280478894711]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.237094685435295,\"point\":[0.0122931003570557,0.241302639245987,0.0319362208247185]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.762905299663544,
+              "point": [
+                0.0167140513658524,
+                0.0665313675999641,
+                -0.00295280478894711
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.237094685435295,
+              "point": [
+                0.0122931003570557,
+                0.241302639245987,
+                0.0319362208247185
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.00550365447998047,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.821240544319153,\"point\":[0.00248964130878448,0.0735713616013527,-0.00203600991517305]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.178759440779686,\"point\":[0.00731731951236725,0.245812475681305,0.0336694270372391]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.821240544319153,
+              "point": [
+                0.00248964130878448,
+                0.0735713616013527,
+                -0.00203600991517305
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.178759440779686,
+              "point": [
+                0.00731731951236725,
+                0.245812475681305,
+                0.0336694270372391
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.00461113452911377,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.78153657913208,\"point\":[-0.0272971242666245,0.0369284972548485,-0.00464691780507565]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.218432903289795,\"point\":[-0.0250337272882462,0.215177476406097,0.0178052186965942]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0000305180437862873,\"point\":[0.0183993279933929,0.389513194561005,0.216578930616379]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.78153657913208,
+              "point": [
+                -0.0272971242666245,
+                0.0369284972548485,
+                -0.00464691780507565
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.218432903289795,
+              "point": [
+                -0.0250337272882462,
+                0.215177476406097,
+                0.0178052186965942
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0000305180437862873,
+              "point": [
+                0.0183993279933929,
+                0.389513194561005,
+                0.216578930616379
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.00416040420532227,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.746898591518402,\"point\":[0.0254096984863281,0.0495146438479424,-0.00300573743879795]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.253101408481598,\"point\":[0.0220878422260284,0.226471483707428,0.0249158591032028]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.746898591518402,
+              "point": [
+                0.0254096984863281,
+                0.0495146438479424,
+                -0.00300573743879795
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.253101408481598,
+              "point": [
+                0.0220878422260284,
+                0.226471483707428,
+                0.0249158591032028
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.00584685802459717,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {
+        "Left": 20,
+        "Right": 21
+      },
+      "vertices": 17103
+    },
+    "time": 0.9
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {},
+      "bones": {
+        "Head": [
+          -5.04767894744873,
+          2.87717509269714,
+          0.531796395778656
+        ],
+        "Hips": [
+          -5.03683710098267,
+          2.30443596839905,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.96621704101562,
+          1.62698864936829,
+          0.472053617238998
+        ],
+        "LeftLeg": [
+          -4.79333972930908,
+          1.91568243503571,
+          0.663268327713013
+        ],
+        "RightFoot": [
+          -5.15769243240356,
+          1.6252601146698,
+          0.686687767505646
+        ],
+        "RightLeg": [
+          -4.96821355819702,
+          1.92544507980347,
+          0.847743093967438
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.31052732467651,
+        "mixamorig_Hips": 0.509315490722656,
+        "mixamorig_LeftArm": 1.02465772628784,
+        "mixamorig_LeftFoot": -0.0109620094299316,
+        "mixamorig_LeftForeArm": 0.804052829742432,
+        "mixamorig_LeftHand": 0.745770931243896,
+        "mixamorig_LeftHandIndex1": 0.754682779312134,
+        "mixamorig_LeftHandIndex2": 0.717531681060791,
+        "mixamorig_LeftHandIndex3": 0.711371183395386,
+        "mixamorig_LeftHandMiddle1": 0.728193759918213,
+        "mixamorig_LeftHandMiddle2": 0.695314645767212,
+        "mixamorig_LeftHandMiddle3": 0.683139324188232,
+        "mixamorig_LeftHandPinky1": 0.70868968963623,
+        "mixamorig_LeftHandPinky2": 0.692351341247559,
+        "mixamorig_LeftHandPinky3": 0.691121816635132,
+        "mixamorig_LeftHandRing1": 0.724187850952148,
+        "mixamorig_LeftHandRing2": 0.686027050018311,
+        "mixamorig_LeftHandRing3": 0.675370693206787,
+        "mixamorig_LeftHandThumb1": 0.792318105697632,
+        "mixamorig_LeftHandThumb2": 0.782763957977295,
+        "mixamorig_LeftHandThumb3": 0.749160289764404,
+        "mixamorig_LeftLeg": 0.138795256614685,
+        "mixamorig_LeftShoulder": 1.22192239761353,
+        "mixamorig_LeftToeBase": -0.0377458333969116,
+        "mixamorig_LeftUpLeg": 0.346802473068237,
+        "mixamorig_RightArm": 1.05054640769958,
+        "mixamorig_RightFoot": -0.0033193826675415,
+        "mixamorig_RightForeArm": 0.827113151550293,
+        "mixamorig_RightHand": 0.777777910232544,
+        "mixamorig_RightHandIndex1": 0.770572900772095,
+        "mixamorig_RightHandIndex2": 0.729972839355469,
+        "mixamorig_RightHandIndex3": 0.715260982513428,
+        "mixamorig_RightHandMiddle1": 0.751029968261719,
+        "mixamorig_RightHandMiddle2": 0.725774526596069,
+        "mixamorig_RightHandMiddle3": 0.694781303405762,
+        "mixamorig_RightHandPinky1": 0.752949476242065,
+        "mixamorig_RightHandPinky2": 0.728110313415527,
+        "mixamorig_RightHandPinky3": 0.71057915687561,
+        "mixamorig_RightHandRing1": 0.750437021255493,
+        "mixamorig_RightHandRing2": 0.714017152786255,
+        "mixamorig_RightHandRing3": 0.69345760345459,
+        "mixamorig_RightHandThumb1": 0.793597936630249,
+        "mixamorig_RightHandThumb2": 0.786397218704224,
+        "mixamorig_RightHandThumb3": 0.766600131988525,
+        "mixamorig_RightLeg": 0.144755840301514,
+        "mixamorig_RightShoulder": 1.29285097122192,
+        "mixamorig_RightToeBase": -0.0362341403961182,
+        "mixamorig_RightUpLeg": 0.348825931549072,
+        "mixamorig_Spine": 0.896457195281982,
+        "mixamorig_Spine1": 0.995809078216553,
+        "mixamorig_Spine2": 1.08138275146484
+      },
+      "lowest_points": [
+        {
+          "height": -0.0377458333969116,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.762905299663544,\"point\":[0.0167140513658524,0.0665313675999641,-0.00295280478894711]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.237094685435295,\"point\":[0.0122931003570557,0.241302639245987,0.0319362208247185]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.762905299663544,
+              "point": [
+                0.0167140513658524,
+                0.0665313675999641,
+                -0.00295280478894711
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.237094685435295,
+              "point": [
+                0.0122931003570557,
+                0.241302639245987,
+                0.0319362208247185
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.0365592241287231,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.760326564311981,\"point\":[0.00296559929847717,0.0736354067921638,-0.000480380840599537]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.23967345058918,\"point\":[-0.00211569666862488,0.246299549937248,0.035544253885746]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.760326564311981,
+              "point": [
+                0.00296559929847717,
+                0.0736354067921638,
+                -0.000480380840599537
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.23967345058918,
+              "point": [
+                -0.00211569666862488,
+                0.246299549937248,
+                0.035544253885746
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.0362341403961182,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.821240544319153,\"point\":[0.00248964130878448,0.0735713616013527,-0.00203600991517305]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.178759440779686,\"point\":[0.00731731951236725,0.245812475681305,0.0336694270372391]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.821240544319153,
+              "point": [
+                0.00248964130878448,
+                0.0735713616013527,
+                -0.00203600991517305
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.178759440779686,
+              "point": [
+                0.00731731951236725,
+                0.245812475681305,
+                0.0336694270372391
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.0352646112442017,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.828076601028442,\"point\":[-0.0127489268779755,0.070557065308094,0.00000880192965269089]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.171923398971558,\"point\":[-0.00772611796855927,0.242182478308678,0.0361186936497688]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.828076601028442,
+              "point": [
+                -0.0127489268779755,
+                0.070557065308094,
+                0.00000880192965269089
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.171923398971558,
+              "point": [
+                -0.00772611796855927,
+                0.242182478308678,
+                0.0361186936497688
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.0377458333969116,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {
+        "Left": 15,
+        "Right": 16
+      },
+      "vertices": 17103
+    },
+    "time": 1.2
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {},
+      "bones": {
+        "Head": [
+          -5.04637002944946,
+          2.77529287338257,
+          0.5331050157547
+        ],
+        "Hips": [
+          -5.03683710098267,
+          2.20264482498169,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.9880952835083,
+          1.62750554084778,
+          0.443580090999603
+        ],
+        "LeftLeg": [
+          -4.76708650588989,
+          1.83549857139587,
+          0.683763146400452
+        ],
+        "RightFoot": [
+          -5.18914127349854,
+          1.62428641319275,
+          0.662029504776001
+        ],
+        "RightLeg": [
+          -4.94807481765747,
+          1.84585416316986,
+          0.873563528060913
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.20743608474731,
+        "mixamorig_Hips": 0.399526596069336,
+        "mixamorig_LeftArm": 0.921510696411133,
+        "mixamorig_LeftFoot": -0.0324553251266479,
+        "mixamorig_LeftForeArm": 0.707261800765991,
+        "mixamorig_LeftHand": 0.651036024093628,
+        "mixamorig_LeftHandIndex1": 0.664011478424072,
+        "mixamorig_LeftHandIndex2": 0.625808238983154,
+        "mixamorig_LeftHandIndex3": 0.619109153747559,
+        "mixamorig_LeftHandMiddle1": 0.635979890823364,
+        "mixamorig_LeftHandMiddle2": 0.602385997772217,
+        "mixamorig_LeftHandMiddle3": 0.590512752532959,
+        "mixamorig_LeftHandPinky1": 0.613685131072998,
+        "mixamorig_LeftHandPinky2": 0.596754550933838,
+        "mixamorig_LeftHandPinky3": 0.595174551010132,
+        "mixamorig_LeftHandRing1": 0.630173683166504,
+        "mixamorig_LeftHandRing2": 0.592849731445312,
+        "mixamorig_LeftHandRing3": 0.58146595954895,
+        "mixamorig_LeftHandThumb1": 0.699257850646973,
+        "mixamorig_LeftHandThumb2": 0.69110369682312,
+        "mixamorig_LeftHandThumb3": 0.657402515411377,
+        "mixamorig_LeftLeg": 0.125810146331787,
+        "mixamorig_LeftShoulder": 1.12030863761902,
+        "mixamorig_LeftToeBase": -0.0899032354354858,
+        "mixamorig_LeftUpLeg": 0.253419280052185,
+        "mixamorig_RightArm": 0.947021007537842,
+        "mixamorig_RightFoot": -0.0159921646118164,
+        "mixamorig_RightForeArm": 0.73063588142395,
+        "mixamorig_RightHand": 0.683807611465454,
+        "mixamorig_RightHandIndex1": 0.679223775863647,
+        "mixamorig_RightHandIndex2": 0.639050722122192,
+        "mixamorig_RightHandIndex3": 0.624457359313965,
+        "mixamorig_RightHandMiddle1": 0.658915758132935,
+        "mixamorig_RightHandMiddle2": 0.634045839309692,
+        "mixamorig_RightHandMiddle3": 0.602602481842041,
+        "mixamorig_RightHandPinky1": 0.658317565917969,
+        "mixamorig_RightHandPinky2": 0.63273811340332,
+        "mixamorig_RightHandPinky3": 0.615332126617432,
+        "mixamorig_RightHandRing1": 0.656619548797607,
+        "mixamorig_RightHandRing2": 0.621074438095093,
+        "mixamorig_RightHandRing3": 0.600281238555908,
+        "mixamorig_RightHandThumb1": 0.701680660247803,
+        "mixamorig_RightHandThumb2": 0.695149898529053,
+        "mixamorig_RightHandThumb3": 0.675525665283203,
+        "mixamorig_RightLeg": 0.130000114440918,
+        "mixamorig_RightShoulder": 1.19133687019348,
+        "mixamorig_RightToeBase": -0.0869342088699341,
+        "mixamorig_RightUpLeg": 0.262248039245605,
+        "mixamorig_Spine": 0.794666290283203,
+        "mixamorig_Spine1": 0.894062519073486,
+        "mixamorig_Spine2": 0.980016708374023
+      },
+      "lowest_points": [
+        {
+          "height": -0.0899032354354858,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.760326564311981,\"point\":[0.00296559929847717,0.0736354067921638,-0.000480380840599537]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.23967345058918,\"point\":[-0.00211569666862488,0.246299549937248,0.035544253885746]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.760326564311981,
+              "point": [
+                0.00296559929847717,
+                0.0736354067921638,
+                -0.000480380840599537
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.23967345058918,
+              "point": [
+                -0.00211569666862488,
+                0.246299549937248,
+                0.035544253885746
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.0898219347000122,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.762905299663544,\"point\":[0.0167140513658524,0.0665313675999641,-0.00295280478894711]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.237094685435295,\"point\":[0.0122931003570557,0.241302639245987,0.0319362208247185]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.762905299663544,
+              "point": [
+                0.0167140513658524,
+                0.0665313675999641,
+                -0.00295280478894711
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.237094685435295,
+              "point": [
+                0.0122931003570557,
+                0.241302639245987,
+                0.0319362208247185
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.0869342088699341,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.828076601028442,\"point\":[-0.0127489268779755,0.070557065308094,0.00000880192965269089]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.171923398971558,\"point\":[-0.00772611796855927,0.242182478308678,0.0361186936497688]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.828076601028442,
+              "point": [
+                -0.0127489268779755,
+                0.070557065308094,
+                0.00000880192965269089
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.171923398971558,
+              "point": [
+                -0.00772611796855927,
+                0.242182478308678,
+                0.0361186936497688
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.0862078666687012,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.821240544319153,\"point\":[0.00248964130878448,0.0735713616013527,-0.00203600991517305]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.178759440779686,\"point\":[0.00731731951236725,0.245812475681305,0.0336694270372391]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.821240544319153,
+              "point": [
+                0.00248964130878448,
+                0.0735713616013527,
+                -0.00203600991517305
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.178759440779686,
+              "point": [
+                0.00731731951236725,
+                0.245812475681305,
+                0.0336694270372391
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.0899032354354858,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {
+        "Left": 4,
+        "Right": 9
+      },
+      "vertices": 17103
+    },
+    "time": 1.5
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d08": 1.0
+      },
+      "bones": {
+        "Head": [
+          -5.04485130310059,
+          2.60556697845459,
+          0.534624099731445
+        ],
+        "Hips": [
+          -5.03683710098267,
+          2.03304529190063,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.99699068069458,
+          1.60231876373291,
+          0.433367937803268
+        ],
+        "LeftLeg": [
+          -4.73833465576172,
+          1.69566583633423,
+          0.705722808837891
+        ],
+        "RightFoot": [
+          -5.20336008071899,
+          1.59856748580933,
+          0.649312257766724
+        ],
+        "RightLeg": [
+          -4.92663192749023,
+          1.70662355422974,
+          0.901695847511292
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 1.03631258010864,
+        "mixamorig_Hips": 0.223057985305786,
+        "mixamorig_LeftArm": 0.7505202293396,
+        "mixamorig_LeftFoot": -0.0546408891677856,
+        "mixamorig_LeftForeArm": 0.544554948806763,
+        "mixamorig_LeftHand": 0.490951538085938,
+        "mixamorig_LeftHandIndex1": 0.508693695068359,
+        "mixamorig_LeftHandIndex2": 0.46937882900238,
+        "mixamorig_LeftHandIndex3": 0.462067365646362,
+        "mixamorig_LeftHandMiddle1": 0.478931665420532,
+        "mixamorig_LeftHandMiddle2": 0.444610595703125,
+        "mixamorig_LeftHandMiddle3": 0.432772397994995,
+        "mixamorig_LeftHandPinky1": 0.453412771224976,
+        "mixamorig_LeftHandPinky2": 0.435842275619507,
+        "mixamorig_LeftHandPinky3": 0.433855414390564,
+        "mixamorig_LeftHandRing1": 0.471017122268677,
+        "mixamorig_LeftHandRing2": 0.434813261032104,
+        "mixamorig_LeftHandRing3": 0.422609448432922,
+        "mixamorig_LeftHandThumb1": 0.540993690490723,
+        "mixamorig_LeftHandThumb2": 0.534523963928223,
+        "mixamorig_LeftHandThumb3": 0.500823736190796,
+        "mixamorig_LeftLeg": 0.0364726781845093,
+        "mixamorig_LeftShoulder": 0.950918912887573,
+        "mixamorig_LeftToeBase": -0.136830925941467,
+        "mixamorig_LeftUpLeg": 0.0900543928146362,
+        "mixamorig_RightArm": 0.77556586265564,
+        "mixamorig_RightFoot": -0.0387192964553833,
+        "mixamorig_RightForeArm": 0.568272113800049,
+        "mixamorig_RightHand": 0.524565935134888,
+        "mixamorig_RightHandIndex1": 0.52310037612915,
+        "mixamorig_RightHandIndex2": 0.483571529388428,
+        "mixamorig_RightHandIndex3": 0.469170331954956,
+        "mixamorig_RightHandMiddle1": 0.501445293426514,
+        "mixamorig_RightHandMiddle2": 0.477630972862244,
+        "mixamorig_RightHandMiddle3": 0.445676565170288,
+        "mixamorig_RightHandPinky1": 0.498383283615112,
+        "mixamorig_RightHandPinky2": 0.472017049789429,
+        "mixamorig_RightHandPinky3": 0.454822063446045,
+        "mixamorig_RightHandRing1": 0.497653126716614,
+        "mixamorig_RightHandRing2": 0.463266849517822,
+        "mixamorig_RightHandRing3": 0.442270398139954,
+        "mixamorig_RightHandThumb1": 0.544811010360718,
+        "mixamorig_RightHandThumb2": 0.539097309112549,
+        "mixamorig_RightHandThumb3": 0.519743680953979,
+        "mixamorig_RightLeg": 0.047849178314209,
+        "mixamorig_RightShoulder": 1.022057056427,
+        "mixamorig_RightToeBase": -0.131816864013672,
+        "mixamorig_RightUpLeg": 0.0969712734222412,
+        "mixamorig_Spine": 0.62506628036499,
+        "mixamorig_Spine1": 0.724514961242676,
+        "mixamorig_Spine2": 0.810914516448975
+      },
+      "lowest_points": [
+        {
+          "height": -0.136830925941467,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.760326564311981,\"point\":[0.00296559929847717,0.0736354067921638,-0.000480380840599537]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.23967345058918,\"point\":[-0.00211569666862488,0.246299549937248,0.035544253885746]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.760326564311981,
+              "point": [
+                0.00296559929847717,
+                0.0736354067921638,
+                -0.000480380840599537
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.23967345058918,
+              "point": [
+                -0.00211569666862488,
+                0.246299549937248,
+                0.035544253885746
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.135332345962524,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.762905299663544,\"point\":[0.0167140513658524,0.0665313675999641,-0.00295280478894711]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.237094685435295,\"point\":[0.0122931003570557,0.241302639245987,0.0319362208247185]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.762905299663544,
+              "point": [
+                0.0167140513658524,
+                0.0665313675999641,
+                -0.00295280478894711
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.237094685435295,
+              "point": [
+                0.0122931003570557,
+                0.241302639245987,
+                0.0319362208247185
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.131816864013672,
+          "key": "[{\"os\":\"mixamorig_RightToeBase\",\"poids\":0.828076601028442,\"point\":[-0.0127489268779755,0.070557065308094,0.00000880192965269089]},{\"os\":\"mixamorig_RightFoot\",\"poids\":0.171923398971558,\"point\":[-0.00772611796855927,0.242182478308678,0.0361186936497688]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightToeBase",
+              "poids": 0.828076601028442,
+              "point": [
+                -0.0127489268779755,
+                0.070557065308094,
+                0.00000880192965269089
+              ]
+            },
+            {
+              "os": "mixamorig_RightFoot",
+              "poids": 0.171923398971558,
+              "point": [
+                -0.00772611796855927,
+                0.242182478308678,
+                0.0361186936497688
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.129887104034424,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.755489408969879,\"point\":[0.00167308747768402,0.07203159481287,0.013868979178369]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.244510561227798,\"point\":[-0.0050671249628067,0.237902879714966,0.046986810863018]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.755489408969879,
+              "point": [
+                0.00167308747768402,
+                0.07203159481287,
+                0.013868979178369
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.244510561227798,
+              "point": [
+                -0.0050671249628067,
+                0.237902879714966,
+                0.046986810863018
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.136830925941467,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {
+        "Left": 7,
+        "Right": 8
+      },
+      "vertices": 17103
+    },
+    "time": 1.8
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d11": 0.808414697647095,
+        "RobeEtonde_d12": 0.191585272550583
+      },
+      "bones": {
+        "Head": [
+          -5.04335784912109,
+          2.43341016769409,
+          0.536117136478424
+        ],
+        "Hips": [
+          -5.03683710098267,
+          1.86103367805481,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.98421621322632,
+          1.5884861946106,
+          0.451157778501511
+        ],
+        "LeftLeg": [
+          -4.7123646736145,
+          1.557612657547,
+          0.724904716014862
+        ],
+        "RightFoot": [
+          -5.18969249725342,
+          1.58561313152313,
+          0.657939910888672
+        ],
+        "RightLeg": [
+          -4.9080605506897,
+          1.56904065608978,
+          0.926939845085144
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 0.862788677215576,
+        "mixamorig_Hips": 0.0472110509872437,
+        "mixamorig_LeftArm": 0.577351093292236,
+        "mixamorig_LeftFoot": -0.0573858022689819,
+        "mixamorig_LeftForeArm": 0.380492448806763,
+        "mixamorig_LeftHand": 0.329713940620422,
+        "mixamorig_LeftHandIndex1": 0.35217559337616,
+        "mixamorig_LeftHandIndex2": 0.311895251274109,
+        "mixamorig_LeftHandIndex3": 0.304000020027161,
+        "mixamorig_LeftHandMiddle1": 0.320786833763123,
+        "mixamorig_LeftHandMiddle2": 0.285869836807251,
+        "mixamorig_LeftHandMiddle3": 0.273719310760498,
+        "mixamorig_LeftHandPinky1": 0.292131423950195,
+        "mixamorig_LeftHandPinky2": 0.273988962173462,
+        "mixamorig_LeftHandPinky3": 0.271603345870972,
+        "mixamorig_LeftHandRing1": 0.310790300369263,
+        "mixamorig_LeftHandRing2": 0.275846481323242,
+        "mixamorig_LeftHandRing3": 0.262869358062744,
+        "mixamorig_LeftHandThumb1": 0.381402492523193,
+        "mixamorig_LeftHandThumb2": 0.376645684242249,
+        "mixamorig_LeftHandThumb3": 0.342936992645264,
+        "mixamorig_LeftLeg": 0.00334346294403076,
+        "mixamorig_LeftShoulder": 0.779118537902832,
+        "mixamorig_LeftToeBase": -0.123224854469299,
+        "mixamorig_LeftUpLeg": 0.00348925590515137,
+        "mixamorig_RightArm": 0.601913928985596,
+        "mixamorig_RightFoot": -0.0382454395294189,
+        "mixamorig_RightForeArm": 0.404522776603699,
+        "mixamorig_RightHand": 0.364104509353638,
+        "mixamorig_RightHandIndex1": 0.365773439407349,
+        "mixamorig_RightHandIndex2": 0.327039480209351,
+        "mixamorig_RightHandIndex3": 0.31288754940033,
+        "mixamorig_RightHandMiddle1": 0.342847466468811,
+        "mixamorig_RightHandMiddle2": 0.320184588432312,
+        "mixamorig_RightHandMiddle3": 0.287711620330811,
+        "mixamorig_RightHandPinky1": 0.337327837944031,
+        "mixamorig_RightHandPinky2": 0.310272216796875,
+        "mixamorig_RightHandPinky3": 0.293356895446777,
+        "mixamorig_RightHandRing1": 0.33756422996521,
+        "mixamorig_RightHandRing2": 0.304475426673889,
+        "mixamorig_RightHandRing3": 0.283122062683105,
+        "mixamorig_RightHandThumb1": 0.386659145355225,
+        "mixamorig_RightHandThumb2": 0.38178825378418,
+        "mixamorig_RightHandThumb3": 0.362776756286621,
+        "mixamorig_RightLeg": 0.00337827205657959,
+        "mixamorig_RightShoulder": 0.850358009338379,
+        "mixamorig_RightToeBase": -0.116468548774719,
+        "mixamorig_RightUpLeg": 0.00350117683410645,
+        "mixamorig_Spine": 0.453054666519165,
+        "mixamorig_Spine1": 0.552556037902832,
+        "mixamorig_Spine2": 0.639396667480469
+      },
+      "lowest_points": [
+        {
+          "height": -0.123224854469299,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.760326564311981,\"point\":[0.00296559929847717,0.0736354067921638,-0.000480380840599537]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.23967345058918,\"point\":[-0.00211569666862488,0.246299549937248,0.035544253885746]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.760326564311981,
+              "point": [
+                0.00296559929847717,
+                0.0736354067921638,
+                -0.000480380840599537
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.23967345058918,
+              "point": [
+                -0.00211569666862488,
+                0.246299549937248,
+                0.035544253885746
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.122562289237976,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.755489408969879,\"point\":[0.00167308747768402,0.07203159481287,0.013868979178369]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.244510561227798,\"point\":[-0.0050671249628067,0.237902879714966,0.046986810863018]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.755489408969879,
+              "point": [
+                0.00167308747768402,
+                0.07203159481287,
+                0.013868979178369
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.244510561227798,
+              "point": [
+                -0.0050671249628067,
+                0.237902879714966,
+                0.046986810863018
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.120696902275085,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.762905299663544,\"point\":[0.0167140513658524,0.0665313675999641,-0.00295280478894711]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.237094685435295,\"point\":[0.0122931003570557,0.241302639245987,0.0319362208247185]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.762905299663544,
+              "point": [
+                0.0167140513658524,
+                0.0665313675999641,
+                -0.00295280478894711
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.237094685435295,
+              "point": [
+                0.0122931003570557,
+                0.241302639245987,
+                0.0319362208247185
+              ]
+            }
+          ]
+        },
+        {
+          "height": -0.120634913444519,
+          "key": "[{\"os\":\"mixamorig_LeftToeBase\",\"poids\":0.757152676582336,\"point\":[0.0155893266201019,0.0651719197630882,0.0149923181161284]},{\"os\":\"mixamorig_LeftFoot\",\"poids\":0.242847338318825,\"point\":[0.00904391705989838,0.231366142630577,0.0466280281543732]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftToeBase",
+              "poids": 0.757152676582336,
+              "point": [
+                0.0155893266201019,
+                0.0651719197630882,
+                0.0149923181161284
+              ]
+            },
+            {
+              "os": "mixamorig_LeftFoot",
+              "poids": 0.242847338318825,
+              "point": [
+                0.00904391705989838,
+                0.231366142630577,
+                0.0466280281543732
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": -0.123224854469299,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {
+        "Left": 8,
+        "Right": 8
+      },
+      "vertices": 17103
+    },
+    "time": 2.1
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d13": 0.103681445121765,
+        "RobeEtonde_d14": 0.896318554878235
+      },
+      "bones": {
+        "Head": [
+          -5.04211950302124,
+          2.37572050094604,
+          0.537355720996857
+        ],
+        "Hips": [
+          -5.03683710098267,
+          1.80348086357117,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.95487356185913,
+          1.66577768325806,
+          0.487446635961533
+        ],
+        "LeftLeg": [
+          -4.69279479980469,
+          1.53173530101776,
+          0.738725900650024
+        ],
+        "RightFoot": [
+          -5.156662940979,
+          1.66470694541931,
+          0.683745503425598
+        ],
+        "RightLeg": [
+          -4.89481925964355,
+          1.5434398651123,
+          0.94582200050354
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 0.803969144821167,
+        "mixamorig_Hips": 0.00497126579284668,
+        "mixamorig_LeftArm": 0.519004821777344,
+        "mixamorig_LeftFoot": 0.0529241561889648,
+        "mixamorig_LeftForeArm": 0.330492973327637,
+        "mixamorig_LeftHand": 0.282262563705444,
+        "mixamorig_LeftHandIndex1": 0.308099746704102,
+        "mixamorig_LeftHandIndex2": 0.267695903778076,
+        "mixamorig_LeftHandIndex3": 0.259329319000244,
+        "mixamorig_LeftHandMiddle1": 0.275994300842285,
+        "mixamorig_LeftHandMiddle2": 0.24067759513855,
+        "mixamorig_LeftHandMiddle3": 0.228299260139465,
+        "mixamorig_LeftHandPinky1": 0.244756817817688,
+        "mixamorig_LeftHandPinky2": 0.226183891296387,
+        "mixamorig_LeftHandPinky3": 0.22346818447113,
+        "mixamorig_LeftHandRing1": 0.264258503913879,
+        "mixamorig_LeftHandRing2": 0.230401754379272,
+        "mixamorig_LeftHandRing3": 0.216824650764465,
+        "mixamorig_LeftHandThumb1": 0.335205078125,
+        "mixamorig_LeftHandThumb2": 0.33125901222229,
+        "mixamorig_LeftHandThumb3": 0.29790735244751,
+        "mixamorig_LeftLeg": 0.00359463691711426,
+        "mixamorig_LeftShoulder": 0.72174596786499,
+        "mixamorig_LeftToeBase": 0.00711548328399658,
+        "mixamorig_LeftUpLeg": 0.00363349914550781,
+        "mixamorig_RightArm": 0.543144464492798,
+        "mixamorig_RightFoot": 0.0722578763961792,
+        "mixamorig_RightForeArm": 0.354765057563782,
+        "mixamorig_RightHand": 0.317256450653076,
+        "mixamorig_RightHandIndex1": 0.321587800979614,
+        "mixamorig_RightHandIndex2": 0.283644795417786,
+        "mixamorig_RightHandIndex3": 0.269749164581299,
+        "mixamorig_RightHandMiddle1": 0.297647595405579,
+        "mixamorig_RightHandMiddle2": 0.276033997535706,
+        "mixamorig_RightHandMiddle3": 0.243216753005981,
+        "mixamorig_RightHandPinky1": 0.290056109428406,
+        "mixamorig_RightHandPinky2": 0.262495040893555,
+        "mixamorig_RightHandPinky3": 0.245870351791382,
+        "mixamorig_RightHandRing1": 0.291072130203247,
+        "mixamorig_RightHandRing2": 0.259225964546204,
+        "mixamorig_RightHandRing3": 0.237230658531189,
+        "mixamorig_RightHandThumb1": 0.34171450138092,
+        "mixamorig_RightHandThumb2": 0.337576627731323,
+        "mixamorig_RightHandThumb3": 0.318910598754883,
+        "mixamorig_RightLeg": 0.00376641750335693,
+        "mixamorig_RightShoulder": 0.793066024780273,
+        "mixamorig_RightToeBase": 0.0149482488632202,
+        "mixamorig_RightUpLeg": 0.00363659858703613,
+        "mixamorig_Spine": 0.395502090454102,
+        "mixamorig_Spine1": 0.495047450065613,
+        "mixamorig_Spine2": 0.58225679397583
+      },
+      "lowest_points": [
+        {
+          "height": 0.00359463691711426,
+          "key": "[{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.554726481437683,\"point\":[0.0906512141227722,0.142252832651138,0.129429996013641]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.398138403892517,\"point\":[-0.0987647101283073,0.144258052110672,0.124303586781025]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0311131458729506,\"point\":[-0.100461483001709,0.571938574314117,-0.00600172579288483]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.0160219725221395,\"point\":[0.0948614850640297,0.572543025016785,0.00375494360923767]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.554726481437683,
+              "point": [
+                0.0906512141227722,
+                0.142252832651138,
+                0.129429996013641
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.398138403892517,
+              "point": [
+                -0.0987647101283073,
+                0.144258052110672,
+                0.124303586781025
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0311131458729506,
+              "point": [
+                -0.100461483001709,
+                0.571938574314117,
+                -0.00600172579288483
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.0160219725221395,
+              "point": [
+                0.0948614850640297,
+                0.572543025016785,
+                0.00375494360923767
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00361144542694092,
+          "key": "[{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.66079193353653,\"point\":[0.0665266364812851,0.146609842777252,0.122781924903393]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.294300764799118,\"point\":[-0.123674437403679,0.141336709260941,0.128321915864944]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0304875262081623,\"point\":[-0.125821486115456,0.571843564510345,-0.00742912292480469]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.0144197754561901,\"point\":[0.0695014894008636,0.572456061840057,0.00232702493667603]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.66079193353653,
+              "point": [
+                0.0665266364812851,
+                0.146609842777252,
+                0.122781924903393
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.294300764799118,
+              "point": [
+                -0.123674437403679,
+                0.141336709260941,
+                0.128321915864944
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0304875262081623,
+              "point": [
+                -0.125821486115456,
+                0.571843564510345,
+                -0.00742912292480469
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.0144197754561901,
+              "point": [
+                0.0695014894008636,
+                0.572456061840057,
+                0.00232702493667603
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00361478328704834,
+          "key": "[{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.594003200531006,\"point\":[0.077623263001442,0.124339818954468,0.115935675799847]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.334737151861191,\"point\":[-0.110672868788242,0.122772067785263,0.115981981158257]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0448004901409149,\"point\":[-0.113361485302448,0.549557685852051,-0.00368095934391022]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.0264591444283724,\"point\":[0.0819614827632904,0.550149321556091,0.00594866275787354]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.594003200531006,
+              "point": [
+                0.077623263001442,
+                0.124339818954468,
+                0.115935675799847
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.334737151861191,
+              "point": [
+                -0.110672868788242,
+                0.122772067785263,
+                0.115981981158257
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0448004901409149,
+              "point": [
+                -0.113361485302448,
+                0.549557685852051,
+                -0.00368095934391022
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.0264591444283724,
+              "point": [
+                0.0819614827632904,
+                0.550149321556091,
+                0.00594866275787354
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00363349914550781,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.645792305469513,\"point\":[0.0574314929544926,0.287787616252899,-0.278996050357819]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.25511559844017,\"point\":[-0.137891486287117,0.285583436489105,-0.287132382392883]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0657206103205681,\"point\":[0.0402299985289574,-0.368152856826782,-0.203187853097916]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0333714820444584,\"point\":[0.127739161252975,0.0634010434150696,-0.264069199562073]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.645792305469513,
+              "point": [
+                0.0574314929544926,
+                0.287787616252899,
+                -0.278996050357819
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.25511559844017,
+              "point": [
+                -0.137891486287117,
+                0.285583436489105,
+                -0.287132382392883
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0657206103205681,
+              "point": [
+                0.0402299985289574,
+                -0.368152856826782,
+                -0.203187853097916
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0333714820444584,
+              "point": [
+                0.127739161252975,
+                0.0634010434150696,
+                -0.264069199562073
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": 0.00359463691711426,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {
+        "Left": 3
+      },
+      "vertices": 17103
+    },
+    "time": 2.4
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d15": 0.372652143239975,
+        "RobeEtonde_d16": 0.627347886562347
+      },
+      "bones": {
+        "Head": [
+          -5.04136276245117,
+          2.36665105819702,
+          0.538112580776215
+        ],
+        "Hips": [
+          -5.03683710098267,
+          1.79450225830078,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.92705821990967,
+          1.73949217796326,
+          0.519600629806519
+        ],
+        "LeftLeg": [
+          -4.68153762817383,
+          1.54425358772278,
+          0.746306300163269
+        ],
+        "RightFoot": [
+          -5.12636661529541,
+          1.74002647399902,
+          0.709387242794037
+        ],
+        "RightLeg": [
+          -4.88763427734375,
+          1.55606985092163,
+          0.956609427928925
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 0.794211387634277,
+        "mixamorig_Hips": 0.00352299213409424,
+        "mixamorig_LeftArm": 0.509608507156372,
+        "mixamorig_LeftFoot": 0.156928539276123,
+        "mixamorig_LeftForeArm": 0.326763153076172,
+        "mixamorig_LeftHand": 0.280243158340454,
+        "mixamorig_LeftHandIndex1": 0.307813405990601,
+        "mixamorig_LeftHandIndex2": 0.267795085906982,
+        "mixamorig_LeftHandIndex3": 0.259137749671936,
+        "mixamorig_LeftHandMiddle1": 0.275698661804199,
+        "mixamorig_LeftHandMiddle2": 0.240175366401672,
+        "mixamorig_LeftHandMiddle3": 0.227668523788452,
+        "mixamorig_LeftHandPinky1": 0.242841362953186,
+        "mixamorig_LeftHandPinky2": 0.224018573760986,
+        "mixamorig_LeftHandPinky3": 0.221094369888306,
+        "mixamorig_LeftHandRing1": 0.262858867645264,
+        "mixamorig_LeftHandRing2": 0.229130268096924,
+        "mixamorig_LeftHandRing3": 0.215754508972168,
+        "mixamorig_LeftHandThumb1": 0.333920001983643,
+        "mixamorig_LeftHandThumb2": 0.330436825752258,
+        "mixamorig_LeftHandThumb3": 0.297428488731384,
+        "mixamorig_LeftLeg": 0.00989198684692383,
+        "mixamorig_LeftShoulder": 0.712886095046997,
+        "mixamorig_LeftToeBase": 0.127416491508484,
+        "mixamorig_LeftUpLeg": 0.00299859046936035,
+        "mixamorig_RightArm": 0.533471822738647,
+        "mixamorig_RightFoot": 0.17195200920105,
+        "mixamorig_RightForeArm": 0.351178169250488,
+        "mixamorig_RightHand": 0.315597772598267,
+        "mixamorig_RightHandIndex1": 0.32163941860199,
+        "mixamorig_RightHandIndex2": 0.284260511398315,
+        "mixamorig_RightHandIndex3": 0.27053165435791,
+        "mixamorig_RightHandMiddle1": 0.297079563140869,
+        "mixamorig_RightHandMiddle2": 0.276174068450928,
+        "mixamorig_RightHandMiddle3": 0.243182182312012,
+        "mixamorig_RightHandPinky1": 0.288163661956787,
+        "mixamorig_RightHandPinky2": 0.260316491127014,
+        "mixamorig_RightHandPinky3": 0.243903875350952,
+        "mixamorig_RightHandRing1": 0.289680957794189,
+        "mixamorig_RightHandRing2": 0.258681297302246,
+        "mixamorig_RightHandRing3": 0.236304759979248,
+        "mixamorig_RightHandThumb1": 0.341248869895935,
+        "mixamorig_RightHandThumb2": 0.337590098381042,
+        "mixamorig_RightHandThumb3": 0.319173097610474,
+        "mixamorig_RightLeg": 0.0125749111175537,
+        "mixamorig_RightShoulder": 0.784259080886841,
+        "mixamorig_RightToeBase": 0.13516628742218,
+        "mixamorig_RightUpLeg": 0.00300061702728271,
+        "mixamorig_Spine": 0.386523485183716,
+        "mixamorig_Spine1": 0.486096143722534,
+        "mixamorig_Spine2": 0.573532104492188
+      },
+      "lowest_points": [
+        {
+          "height": 0.00299859046936035,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.513313472270966,\"point\":[0.0747214928269386,0.328987836837769,-0.280935853719711]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.293797194957733,\"point\":[-0.120601490139961,0.326771944761276,-0.289305925369263]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.119432367384434,\"point\":[0.144941508769989,0.0961594879627228,-0.238946929574013]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0734569281339645,\"point\":[-0.189190715551376,0.0973628163337708,-0.2368024289608]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.513313472270966,
+              "point": [
+                0.0747214928269386,
+                0.328987836837769,
+                -0.280935853719711
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.293797194957733,
+              "point": [
+                -0.120601490139961,
+                0.326771944761276,
+                -0.289305925369263
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.119432367384434,
+              "point": [
+                0.144941508769989,
+                0.0961594879627228,
+                -0.238946929574013
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0734569281339645,
+              "point": [
+                -0.189190715551376,
+                0.0973628163337708,
+                -0.2368024289608
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00300061702728271,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.621591508388519,\"point\":[-0.0152814984321594,0.332863003015518,-0.306868553161621]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.154589146375656,\"point\":[-0.0916217416524887,0.127184867858887,-0.268877178430557]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.152330815792084,\"point\":[0.18004147708416,0.335178434848785,-0.298463642597198]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0714885145425797,\"point\":[0.251207083463669,0.0955314040184021,-0.226902082562447]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.621591508388519,
+              "point": [
+                -0.0152814984321594,
+                0.332863003015518,
+                -0.306868553161621
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.154589146375656,
+              "point": [
+                -0.0916217416524887,
+                0.127184867858887,
+                -0.268877178430557
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.152330815792084,
+              "point": [
+                0.18004147708416,
+                0.335178434848785,
+                -0.298463642597198
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0714885145425797,
+              "point": [
+                0.251207083463669,
+                0.0955314040184021,
+                -0.226902082562447
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00300085544586182,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.69877165555954,\"point\":[0.0198714956641197,0.323360651731491,-0.300283193588257]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.137666895985603,\"point\":[-0.17545148730278,0.32103505730629,-0.308621048927307]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.130449384450912,\"point\":[0.0969750583171844,0.109817951917648,-0.269396483898163]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0331120789051056,\"point\":[-0.24712960422039,0.0955027639865875,-0.244159907102585]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.69877165555954,
+              "point": [
+                0.0198714956641197,
+                0.323360651731491,
+                -0.300283193588257
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.137666895985603,
+              "point": [
+                -0.17545148730278,
+                0.32103505730629,
+                -0.308621048927307
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.130449384450912,
+              "point": [
+                0.0969750583171844,
+                0.109817951917648,
+                -0.269396483898163
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0331120789051056,
+              "point": [
+                -0.24712960422039,
+                0.0955027639865875,
+                -0.244159907102585
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00300288200378418,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.511192500591278,\"point\":[-0.0764814913272858,0.322296053171158,-0.288520395755768]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.30400550365448,\"point\":[0.118841484189034,0.324507564306259,-0.280175715684891]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0971236750483513,\"point\":[-0.146279126405716,0.0995806455612183,-0.247797936201096]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0876783430576324,\"point\":[0.187358781695366,0.0856616795063019,-0.231344625353813]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.511192500591278,
+              "point": [
+                -0.0764814913272858,
+                0.322296053171158,
+                -0.288520395755768
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.30400550365448,
+              "point": [
+                0.118841484189034,
+                0.324507564306259,
+                -0.280175715684891
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0971236750483513,
+              "point": [
+                -0.146279126405716,
+                0.0995806455612183,
+                -0.247797936201096
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0876783430576324,
+              "point": [
+                0.187358781695366,
+                0.0856616795063019,
+                -0.231344625353813
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": 0.00299859046936035,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {},
+      "vertices": 17103
+    },
+    "time": 2.7
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d16": 1.0
+      },
+      "bones": {
+        "Head": [
+          -5.0412654876709,
+          2.36764430999756,
+          0.538209676742554
+        ],
+        "Hips": [
+          -5.03683710098267,
+          1.79550755023956,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.92016839981079,
+          1.75768792629242,
+          0.527309715747833
+        ],
+        "LeftLeg": [
+          -4.67924928665161,
+          1.55000007152557,
+          0.747803628444672
+        ],
+        "RightFoot": [
+          -5.11902809143066,
+          1.75860846042633,
+          0.715824902057648
+        ],
+        "RightLeg": [
+          -4.88622426986694,
+          1.56183326244354,
+          0.958794295787811
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 0.795116424560547,
+        "mixamorig_Hips": 0.00445044040679932,
+        "mixamorig_LeftArm": 0.510527849197388,
+        "mixamorig_LeftFoot": 0.182372808456421,
+        "mixamorig_LeftForeArm": 0.329019069671631,
+        "mixamorig_LeftHand": 0.282899379730225,
+        "mixamorig_LeftHandIndex1": 0.310856580734253,
+        "mixamorig_LeftHandIndex2": 0.270930171012878,
+        "mixamorig_LeftHandIndex3": 0.262205600738525,
+        "mixamorig_LeftHandMiddle1": 0.278746008872986,
+        "mixamorig_LeftHandMiddle2": 0.243177890777588,
+        "mixamorig_LeftHandMiddle3": 0.230642080307007,
+        "mixamorig_LeftHandPinky1": 0.245524168014526,
+        "mixamorig_LeftHandPinky2": 0.226644992828369,
+        "mixamorig_LeftHandPinky3": 0.223672270774841,
+        "mixamorig_LeftHandRing1": 0.265655279159546,
+        "mixamorig_LeftHandRing2": 0.231958389282227,
+        "mixamorig_LeftHandRing3": 0.218630909919739,
+        "mixamorig_LeftHandThumb1": 0.336729645729065,
+        "mixamorig_LeftHandThumb2": 0.333351492881775,
+        "mixamorig_LeftHandThumb3": 0.300427198410034,
+        "mixamorig_LeftLeg": 0.0143429040908813,
+        "mixamorig_LeftShoulder": 0.713924884796143,
+        "mixamorig_LeftToeBase": 0.156654357910156,
+        "mixamorig_LeftUpLeg": 0.00399982929229736,
+        "mixamorig_RightArm": 0.534332275390625,
+        "mixamorig_RightFoot": 0.195489406585693,
+        "mixamorig_RightForeArm": 0.353462696075439,
+        "mixamorig_RightHand": 0.318331360816956,
+        "mixamorig_RightHandIndex1": 0.32476019859314,
+        "mixamorig_RightHandIndex2": 0.287515163421631,
+        "mixamorig_RightHandIndex3": 0.273787379264832,
+        "mixamorig_RightHandMiddle1": 0.300063729286194,
+        "mixamorig_RightHandMiddle2": 0.279319882392883,
+        "mixamorig_RightHandMiddle3": 0.246292471885681,
+        "mixamorig_RightHandPinky1": 0.290846347808838,
+        "mixamorig_RightHandPinky2": 0.262937426567078,
+        "mixamorig_RightHandPinky3": 0.246573090553284,
+        "mixamorig_RightHandRing1": 0.292477130889893,
+        "mixamorig_RightHandRing2": 0.261675477027893,
+        "mixamorig_RightHandRing3": 0.239212989807129,
+        "mixamorig_RightHandThumb1": 0.344245553016663,
+        "mixamorig_RightHandThumb2": 0.340694785118103,
+        "mixamorig_RightHandThumb3": 0.322338461875916,
+        "mixamorig_RightLeg": 0.0178737640380859,
+        "mixamorig_RightShoulder": 0.785319805145264,
+        "mixamorig_RightToeBase": 0.164368867874146,
+        "mixamorig_RightUpLeg": 0.00399982929229736,
+        "mixamorig_Spine": 0.387528657913208,
+        "mixamorig_Spine1": 0.487104892730713,
+        "mixamorig_Spine2": 0.574570178985596
+      },
+      "lowest_points": [
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.8331578373909,\"point\":[-0.0115185081958771,0.306064009666443,-0.268002867698669]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0720988810062408,\"point\":[-0.206841483712196,0.30392187833786,-0.276243090629578]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0709697082638741,\"point\":[0.0582948923110962,0.0826123356819153,-0.259897828102112]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0237735565751791,\"point\":[0.109179995954037,-0.385382860898972,-0.190617859363556]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.8331578373909,
+              "point": [
+                -0.0115185081958771,
+                0.306064009666443,
+                -0.268002867698669
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0720988810062408,
+              "point": [
+                -0.206841483712196,
+                0.30392187833786,
+                -0.276243090629578
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0709697082638741,
+              "point": [
+                0.0582948923110962,
+                0.0826123356819153,
+                -0.259897828102112
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0237735565751791,
+              "point": [
+                0.109179995954037,
+                -0.385382860898972,
+                -0.190617859363556
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.588921964168549,\"point\":[-0.0595614947378635,0.304053783416748,-0.290227830410004]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.280613422393799,\"point\":[0.135761484503746,0.306275248527527,-0.281986653804779]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0701762437820435,\"point\":[-0.130325436592102,0.0879943072795868,-0.263069480657578]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0602883957326412,\"point\":[0.204170376062393,0.0690550804138184,-0.23931796848774]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.588921964168549,
+              "point": [
+                -0.0595614947378635,
+                0.304053783416748,
+                -0.290227830410004
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.280613422393799,
+              "point": [
+                0.135761484503746,
+                0.306275248527527,
+                -0.281986653804779
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0701762437820435,
+              "point": [
+                -0.130325436592102,
+                0.0879943072795868,
+                -0.263069480657578
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0602883957326412,
+              "point": [
+                0.204170376062393,
+                0.0690550804138184,
+                -0.23931796848774
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.775661885738373,\"point\":[0.00480850785970688,0.276790916919708,-0.289182394742966]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.11056686937809,\"point\":[0.200131475925446,0.279006898403168,-0.281095951795578]},{\"os\":\"mixamorig_Hips\",\"poids\":0.077958345413208,\"point\":[-0.102469995617867,-0.359592854976654,-0.206057846546173]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0358129255473614,\"point\":[-0.0677436739206314,0.0742864012718201,-0.291060000658035]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.775661885738373,
+              "point": [
+                0.00480850785970688,
+                0.276790916919708,
+                -0.289182394742966
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.11056686937809,
+              "point": [
+                0.200131475925446,
+                0.279006898403168,
+                -0.281095951795578
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.077958345413208,
+              "point": [
+                -0.102469995617867,
+                -0.359592854976654,
+                -0.206057846546173
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0358129255473614,
+              "point": [
+                -0.0677436739206314,
+                0.0742864012718201,
+                -0.291060000658035
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.899732947349548,\"point\":[-0.0517584830522537,0.28217226266861,-0.250716924667358]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0392156876623631,\"point\":[0.149419978260994,-0.360052824020386,-0.175517857074738]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0320592038333416,\"point\":[-0.247081473469734,0.280128598213196,-0.258821845054626]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0289921425282955,\"point\":[0.014950767159462,0.0592786073684692,-0.268003344535828]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.899732947349548,
+              "point": [
+                -0.0517584830522537,
+                0.28217226266861,
+                -0.250716924667358
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0392156876623631,
+              "point": [
+                0.149419978260994,
+                -0.360052824020386,
+                -0.175517857074738
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0320592038333416,
+              "point": [
+                -0.247081473469734,
+                0.280128598213196,
+                -0.258821845054626
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0289921425282955,
+              "point": [
+                0.014950767159462,
+                0.0592786073684692,
+                -0.268003344535828
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": 0.00399982929229736,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {},
+      "vertices": 17103
+    },
+    "time": 3.0
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d16": 1.0
+      },
+      "bones": {
+        "Head": [
+          -5.04133749008179,
+          2.36765313148499,
+          0.538137853145599
+        ],
+        "Hips": [
+          -5.03683710098267,
+          1.79550755023956,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.92016839981079,
+          1.75768792629242,
+          0.527309715747833
+        ],
+        "LeftLeg": [
+          -4.67924928665161,
+          1.55000007152557,
+          0.747803628444672
+        ],
+        "RightFoot": [
+          -5.11902809143066,
+          1.75860846042633,
+          0.715824902057648
+        ],
+        "RightLeg": [
+          -4.88622426986694,
+          1.56183326244354,
+          0.958794295787811
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 0.795190811157227,
+        "mixamorig_Hips": 0.00445044040679932,
+        "mixamorig_LeftArm": 0.510521411895752,
+        "mixamorig_LeftFoot": 0.182372808456421,
+        "mixamorig_LeftForeArm": 0.3291095495224,
+        "mixamorig_LeftHand": 0.28301739692688,
+        "mixamorig_LeftHandIndex1": 0.310993909835815,
+        "mixamorig_LeftHandIndex2": 0.271070122718811,
+        "mixamorig_LeftHandIndex3": 0.26233971118927,
+        "mixamorig_LeftHandMiddle1": 0.278884887695312,
+        "mixamorig_LeftHandMiddle2": 0.243310451507568,
+        "mixamorig_LeftHandMiddle3": 0.230770826339722,
+        "mixamorig_LeftHandPinky1": 0.245640635490417,
+        "mixamorig_LeftHandPinky2": 0.226755142211914,
+        "mixamorig_LeftHandPinky3": 0.223777770996094,
+        "mixamorig_LeftHandRing1": 0.265777349472046,
+        "mixamorig_LeftHandRing2": 0.23207950592041,
+        "mixamorig_LeftHandRing3": 0.218755006790161,
+        "mixamorig_LeftHandThumb1": 0.336850762367249,
+        "mixamorig_LeftHandThumb2": 0.333477735519409,
+        "mixamorig_LeftHandThumb3": 0.300559282302856,
+        "mixamorig_LeftLeg": 0.0143429040908813,
+        "mixamorig_LeftShoulder": 0.713933706283569,
+        "mixamorig_LeftToeBase": 0.156654357910156,
+        "mixamorig_LeftUpLeg": 0.00399982929229736,
+        "mixamorig_RightArm": 0.534327030181885,
+        "mixamorig_RightFoot": 0.195489406585693,
+        "mixamorig_RightForeArm": 0.353552103042603,
+        "mixamorig_RightHand": 0.318452596664429,
+        "mixamorig_RightHandIndex1": 0.324902772903442,
+        "mixamorig_RightHandIndex2": 0.287664771080017,
+        "mixamorig_RightHandIndex3": 0.273935317993164,
+        "mixamorig_RightHandMiddle1": 0.300199151039124,
+        "mixamorig_RightHandMiddle2": 0.279461860656738,
+        "mixamorig_RightHandMiddle3": 0.246431112289429,
+        "mixamorig_RightHandPinky1": 0.290962219238281,
+        "mixamorig_RightHandPinky2": 0.263048648834229,
+        "mixamorig_RightHandPinky3": 0.246683955192566,
+        "mixamorig_RightHandRing1": 0.292599201202393,
+        "mixamorig_RightHandRing2": 0.261809587478638,
+        "mixamorig_RightHandRing3": 0.239339590072632,
+        "mixamorig_RightHandThumb1": 0.344377160072327,
+        "mixamorig_RightHandThumb2": 0.34083080291748,
+        "mixamorig_RightHandThumb3": 0.322479605674744,
+        "mixamorig_RightLeg": 0.0178737640380859,
+        "mixamorig_RightShoulder": 0.785340309143066,
+        "mixamorig_RightToeBase": 0.164368867874146,
+        "mixamorig_RightUpLeg": 0.00399982929229736,
+        "mixamorig_Spine": 0.387528657913208,
+        "mixamorig_Spine1": 0.487102389335632,
+        "mixamorig_Spine2": 0.574545860290527
+      },
+      "lowest_points": [
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.8331578373909,\"point\":[-0.0115185081958771,0.306064009666443,-0.268002867698669]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0720988810062408,\"point\":[-0.206841483712196,0.30392187833786,-0.276243090629578]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0709697082638741,\"point\":[0.0582948923110962,0.0826123356819153,-0.259897828102112]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0237735565751791,\"point\":[0.109179995954037,-0.385382860898972,-0.190617859363556]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.8331578373909,
+              "point": [
+                -0.0115185081958771,
+                0.306064009666443,
+                -0.268002867698669
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0720988810062408,
+              "point": [
+                -0.206841483712196,
+                0.30392187833786,
+                -0.276243090629578
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0709697082638741,
+              "point": [
+                0.0582948923110962,
+                0.0826123356819153,
+                -0.259897828102112
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0237735565751791,
+              "point": [
+                0.109179995954037,
+                -0.385382860898972,
+                -0.190617859363556
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.588921964168549,\"point\":[-0.0595614947378635,0.304053783416748,-0.290227830410004]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.280613422393799,\"point\":[0.135761484503746,0.306275248527527,-0.281986653804779]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0701762437820435,\"point\":[-0.130325436592102,0.0879943072795868,-0.263069480657578]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0602883957326412,\"point\":[0.204170376062393,0.0690550804138184,-0.23931796848774]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.588921964168549,
+              "point": [
+                -0.0595614947378635,
+                0.304053783416748,
+                -0.290227830410004
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.280613422393799,
+              "point": [
+                0.135761484503746,
+                0.306275248527527,
+                -0.281986653804779
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0701762437820435,
+              "point": [
+                -0.130325436592102,
+                0.0879943072795868,
+                -0.263069480657578
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0602883957326412,
+              "point": [
+                0.204170376062393,
+                0.0690550804138184,
+                -0.23931796848774
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.775661885738373,\"point\":[0.00480850785970688,0.276790916919708,-0.289182394742966]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.11056686937809,\"point\":[0.200131475925446,0.279006898403168,-0.281095951795578]},{\"os\":\"mixamorig_Hips\",\"poids\":0.077958345413208,\"point\":[-0.102469995617867,-0.359592854976654,-0.206057846546173]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0358129255473614,\"point\":[-0.0677436739206314,0.0742864012718201,-0.291060000658035]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.775661885738373,
+              "point": [
+                0.00480850785970688,
+                0.276790916919708,
+                -0.289182394742966
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.11056686937809,
+              "point": [
+                0.200131475925446,
+                0.279006898403168,
+                -0.281095951795578
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.077958345413208,
+              "point": [
+                -0.102469995617867,
+                -0.359592854976654,
+                -0.206057846546173
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0358129255473614,
+              "point": [
+                -0.0677436739206314,
+                0.0742864012718201,
+                -0.291060000658035
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.899732947349548,\"point\":[-0.0517584830522537,0.28217226266861,-0.250716924667358]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0392156876623631,\"point\":[0.149419978260994,-0.360052824020386,-0.175517857074738]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0320592038333416,\"point\":[-0.247081473469734,0.280128598213196,-0.258821845054626]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0289921425282955,\"point\":[0.014950767159462,0.0592786073684692,-0.268003344535828]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.899732947349548,
+              "point": [
+                -0.0517584830522537,
+                0.28217226266861,
+                -0.250716924667358
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0392156876623631,
+              "point": [
+                0.149419978260994,
+                -0.360052824020386,
+                -0.175517857074738
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0320592038333416,
+              "point": [
+                -0.247081473469734,
+                0.280128598213196,
+                -0.258821845054626
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0289921425282955,
+              "point": [
+                0.014950767159462,
+                0.0592786073684692,
+                -0.268003344535828
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": 0.00399982929229736,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {},
+      "vertices": 17103
+    },
+    "time": 3.3
+  },
+  {
+    "model": "res://assets/personnages/etonde/serment/etonde.glb",
+    "result": {
+      "active_shapes": {
+        "RobeEtonde_d16": 1.0
+      },
+      "bones": {
+        "Head": [
+          -5.04138994216919,
+          2.36765956878662,
+          0.538085222244263
+        ],
+        "Hips": [
+          -5.03683710098267,
+          1.79550755023956,
+          0.563757598400116
+        ],
+        "LeftFoot": [
+          -4.92016839981079,
+          1.75768792629242,
+          0.527309715747833
+        ],
+        "LeftLeg": [
+          -4.67924928665161,
+          1.55000007152557,
+          0.747803628444672
+        ],
+        "RightFoot": [
+          -5.11902809143066,
+          1.75860846042633,
+          0.715824902057648
+        ],
+        "RightLeg": [
+          -4.88622426986694,
+          1.56183326244354,
+          0.958794295787811
+        ]
+      },
+      "group_minima": {
+        "mixamorig_Head": 0.795244932174683,
+        "mixamorig_Hips": 0.00445044040679932,
+        "mixamorig_LeftArm": 0.51051664352417,
+        "mixamorig_LeftFoot": 0.182372808456421,
+        "mixamorig_LeftForeArm": 0.32917582988739,
+        "mixamorig_LeftHand": 0.283104181289673,
+        "mixamorig_LeftHandIndex1": 0.311094522476196,
+        "mixamorig_LeftHandIndex2": 0.271172761917114,
+        "mixamorig_LeftHandIndex3": 0.262437701225281,
+        "mixamorig_LeftHandMiddle1": 0.278986692428589,
+        "mixamorig_LeftHandMiddle2": 0.243407487869263,
+        "mixamorig_LeftHandMiddle3": 0.230865120887756,
+        "mixamorig_LeftHandPinky1": 0.245725870132446,
+        "mixamorig_LeftHandPinky2": 0.22683584690094,
+        "mixamorig_LeftHandPinky3": 0.223854899406433,
+        "mixamorig_LeftHandRing1": 0.265866994857788,
+        "mixamorig_LeftHandRing2": 0.232168555259705,
+        "mixamorig_LeftHandRing3": 0.218846082687378,
+        "mixamorig_LeftHandThumb1": 0.336939573287964,
+        "mixamorig_LeftHandThumb2": 0.333570241928101,
+        "mixamorig_LeftHandThumb3": 0.300656199455261,
+        "mixamorig_LeftLeg": 0.0143429040908813,
+        "mixamorig_LeftShoulder": 0.713940143585205,
+        "mixamorig_LeftToeBase": 0.156654357910156,
+        "mixamorig_LeftUpLeg": 0.00399982929229736,
+        "mixamorig_RightArm": 0.534323692321777,
+        "mixamorig_RightFoot": 0.195489406585693,
+        "mixamorig_RightForeArm": 0.353617668151855,
+        "mixamorig_RightHand": 0.318541526794434,
+        "mixamorig_RightHandIndex1": 0.325007557868958,
+        "mixamorig_RightHandIndex2": 0.287774801254272,
+        "mixamorig_RightHandIndex3": 0.274044036865234,
+        "mixamorig_RightHandMiddle1": 0.300298452377319,
+        "mixamorig_RightHandMiddle2": 0.279566049575806,
+        "mixamorig_RightHandMiddle3": 0.246533036231995,
+        "mixamorig_RightHandPinky1": 0.291047334671021,
+        "mixamorig_RightHandPinky2": 0.263130307197571,
+        "mixamorig_RightHandPinky3": 0.246765613555908,
+        "mixamorig_RightHandRing1": 0.292688846588135,
+        "mixamorig_RightHandRing2": 0.261908292770386,
+        "mixamorig_RightHandRing3": 0.239432573318481,
+        "mixamorig_RightHandThumb1": 0.344473719596863,
+        "mixamorig_RightHandThumb2": 0.340930819511414,
+        "mixamorig_RightHandThumb3": 0.322583198547363,
+        "mixamorig_RightLeg": 0.0178737640380859,
+        "mixamorig_RightShoulder": 0.785355567932129,
+        "mixamorig_RightToeBase": 0.164368867874146,
+        "mixamorig_RightUpLeg": 0.00399982929229736,
+        "mixamorig_Spine": 0.387528657913208,
+        "mixamorig_Spine1": 0.487100481987,
+        "mixamorig_Spine2": 0.574528217315674
+      },
+      "lowest_points": [
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.8331578373909,\"point\":[-0.0115185081958771,0.306064009666443,-0.268002867698669]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0720988810062408,\"point\":[-0.206841483712196,0.30392187833786,-0.276243090629578]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0709697082638741,\"point\":[0.0582948923110962,0.0826123356819153,-0.259897828102112]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0237735565751791,\"point\":[0.109179995954037,-0.385382860898972,-0.190617859363556]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.8331578373909,
+              "point": [
+                -0.0115185081958771,
+                0.306064009666443,
+                -0.268002867698669
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0720988810062408,
+              "point": [
+                -0.206841483712196,
+                0.30392187833786,
+                -0.276243090629578
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0709697082638741,
+              "point": [
+                0.0582948923110962,
+                0.0826123356819153,
+                -0.259897828102112
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0237735565751791,
+              "point": [
+                0.109179995954037,
+                -0.385382860898972,
+                -0.190617859363556
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.588921964168549,\"point\":[-0.0595614947378635,0.304053783416748,-0.290227830410004]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.280613422393799,\"point\":[0.135761484503746,0.306275248527527,-0.281986653804779]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0701762437820435,\"point\":[-0.130325436592102,0.0879943072795868,-0.263069480657578]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0602883957326412,\"point\":[0.204170376062393,0.0690550804138184,-0.23931796848774]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.588921964168549,
+              "point": [
+                -0.0595614947378635,
+                0.304053783416748,
+                -0.290227830410004
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.280613422393799,
+              "point": [
+                0.135761484503746,
+                0.306275248527527,
+                -0.281986653804779
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0701762437820435,
+              "point": [
+                -0.130325436592102,
+                0.0879943072795868,
+                -0.263069480657578
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0602883957326412,
+              "point": [
+                0.204170376062393,
+                0.0690550804138184,
+                -0.23931796848774
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.775661885738373,\"point\":[0.00480850785970688,0.276790916919708,-0.289182394742966]},{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.11056686937809,\"point\":[0.200131475925446,0.279006898403168,-0.281095951795578]},{\"os\":\"mixamorig_Hips\",\"poids\":0.077958345413208,\"point\":[-0.102469995617867,-0.359592854976654,-0.206057846546173]},{\"os\":\"mixamorig_RightLeg\",\"poids\":0.0358129255473614,\"point\":[-0.0677436739206314,0.0742864012718201,-0.291060000658035]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.775661885738373,
+              "point": [
+                0.00480850785970688,
+                0.276790916919708,
+                -0.289182394742966
+              ]
+            },
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.11056686937809,
+              "point": [
+                0.200131475925446,
+                0.279006898403168,
+                -0.281095951795578
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.077958345413208,
+              "point": [
+                -0.102469995617867,
+                -0.359592854976654,
+                -0.206057846546173
+              ]
+            },
+            {
+              "os": "mixamorig_RightLeg",
+              "poids": 0.0358129255473614,
+              "point": [
+                -0.0677436739206314,
+                0.0742864012718201,
+                -0.291060000658035
+              ]
+            }
+          ]
+        },
+        {
+          "height": 0.00399982929229736,
+          "key": "[{\"os\":\"mixamorig_LeftUpLeg\",\"poids\":0.899732947349548,\"point\":[-0.0517584830522537,0.28217226266861,-0.250716924667358]},{\"os\":\"mixamorig_Hips\",\"poids\":0.0392156876623631,\"point\":[0.149419978260994,-0.360052824020386,-0.175517857074738]},{\"os\":\"mixamorig_RightUpLeg\",\"poids\":0.0320592038333416,\"point\":[-0.247081473469734,0.280128598213196,-0.258821845054626]},{\"os\":\"mixamorig_LeftLeg\",\"poids\":0.0289921425282955,\"point\":[0.014950767159462,0.0592786073684692,-0.268003344535828]}]",
+          "liaisons": [
+            {
+              "os": "mixamorig_LeftUpLeg",
+              "poids": 0.899732947349548,
+              "point": [
+                -0.0517584830522537,
+                0.28217226266861,
+                -0.250716924667358
+              ]
+            },
+            {
+              "os": "mixamorig_Hips",
+              "poids": 0.0392156876623631,
+              "point": [
+                0.149419978260994,
+                -0.360052824020386,
+                -0.175517857074738
+              ]
+            },
+            {
+              "os": "mixamorig_RightUpLeg",
+              "poids": 0.0320592038333416,
+              "point": [
+                -0.247081473469734,
+                0.280128598213196,
+                -0.258821845054626
+              ]
+            },
+            {
+              "os": "mixamorig_LeftLeg",
+              "poids": 0.0289921425282955,
+              "point": [
+                0.014950767159462,
+                0.0592786073684692,
+                -0.268003344535828
+              ]
+            }
+          ]
+        }
+      ],
+      "minimum": 0.00399982929229736,
+      "missing_bindings": 0,
+      "rest_error": 0.0000937991571845487,
+      "support_foot": {},
+      "vertices": 17103
+    },
+    "time": 3.6
+  }
+]

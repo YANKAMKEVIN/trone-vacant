@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_52948] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/etonde_target/save_check.gd
+[0m* test_final_save_roundtrip
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests         1
+Asserts               7
+Time              0.675s
+
+
+[32m---- All tests passed! ----
+[0m

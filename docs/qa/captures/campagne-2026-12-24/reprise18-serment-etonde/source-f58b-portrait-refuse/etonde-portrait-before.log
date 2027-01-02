@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_50066] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/etonde_target/portrait_guard.gd
+[0m* test_portrait_framing_keeps_the_hero_out
+Graphismes : niveau haut (Mac15,3)
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-5.0, 2.0)
+[31m    [Failed]:  [0m[254] expected to equal [0]:  pas de fragment du héros au bord du portrait
+      at line 28
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-4.7, 1.9)
+[31m    [Failed]:  [0m[5338] expected to equal [0]:  pas de fragment du héros au bord du portrait
+      at line 28
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-4.0, 2.05)
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-2.3, 0.1)
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-6.3, 1.5)
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-3.7, 1.5)
+PORTRAIT_VIEWPORT (1920.0, 1080.0) ARRIVAL (-5.0, -0.7)
+[31m    [Failed]:  [0m[11439] expected to equal [0]:  pas de fragment du héros au bord du portrait
+      at line 28
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/etonde_target/portrait_guard.gd
+[0m- test_portrait_framing_keeps_the_hero_out
+[31m    [Failed]:  [0m[254] expected to equal [0]:  pas de fragment du héros au bord du portrait
+          at line 28
+[31m    [Failed]:  [0m[5338] expected to equal [0]:  pas de fragment du héros au bord du portrait
+          at line 28
+[31m    [Failed]:  [0m[11439] expected to equal [0]:  pas de fragment du héros au bord du portrait
+          at line 28
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           893/896
+Time              9.44s
+
+
+Ran Tests matching "portrait_framing"
+[31m---- 1 failing tests ----
+[0m

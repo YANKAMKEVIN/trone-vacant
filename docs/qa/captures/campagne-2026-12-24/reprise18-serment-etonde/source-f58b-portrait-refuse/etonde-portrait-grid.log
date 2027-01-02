@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_50058] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/etonde_target/portrait_grid.gd
+[0m* test_portrait_grid
+Graphismes : niveau haut (Mac15,3)
+[33m    [Risky]:  [0mtest_portrait_grid did not assert
+
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m- test_portrait_grid
+[33m    [Risky]:  [0mDid not assert
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Risky/Pending         1
+Asserts            none
+Time              11.222s
+
+
+Ran Tests matching "portrait_grid"
+[33m---- 1 pending/risky tests. ----
+[0m

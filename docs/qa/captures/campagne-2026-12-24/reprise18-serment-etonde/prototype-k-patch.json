@@ -1,0 +1,17 @@
+{
+  "assets/personnages/etonde/serment/etonde.glb": "9043b6917dac619b194da89e8ca5caf2df24cf2dbb4eca7f556646dad44817a5",
+  "data/personnages/appuis_surface.json": "29da007771400fc7b77623c421be8fd8241b2f900f5068d776187c44c79e0fd8",
+  "data/personnages/tissu_serment_etonde.json": "e6eb8a5a3367253fe4a639b181f83f4f0783fd2d00ef0b416a44dbdab1899d92",
+  "data/recit/interpretation_3d.json": "1d98aef7a4dde0755c329ab65fc8d34c5cb27845cfae490d8502eee2cb32a5ed",
+  "game/characters/performance_foot_surface.gd": "5270ff306d334e088a5cf36665aadf1ab143bc2dd856d4bf86f1df98e1e0f9ad",
+  "game/characters/performance_pose.gd": "d73f21faa91ad7574b69a945fc66a60ac41077cf9145a4c407bc219ed7d9f246",
+  "game/player/kame_model.gd": "0a56331667e9c884f2b1f98fd0cb0decb053da34c7e8e80478bf0297b1abdc2b",
+  "game/player/player_moves.gd": "564e8e62e4346a66f7f891c7274bf82eb404009e613949c7b4185a0ed1d5a421",
+  "game/story/performance_group_frame.gd": "3c2e5e33c78f89095c45f515ad148361174270695989cd90f2607c39e0e3f7c2",
+  "game/story/scene_performance.gd": "7ec69ba6ea58069596eccc88bf7eaf870f84ec3e5c09e0061c8b781540a678cc",
+  "tests/helpers/skin_contact_probe.gd": "b59f9ecc939df4f3674b27d5274e2e4008afc2c66953a870e74d85106483a1cb",
+  "tests/integration/test_etonde_oath.gd": "45e03e2e6f3cc0d135d3eb50d5a0ce727bb02001df666ff94d41cc1157d2604f",
+  "tools/animation/rive_pa_eboa/support_capture_probe.gd": "2dea9e6cacdf4ab4a394b54c201815866b10fe745de150a3ee6d7745216940f0",
+  "game/story/performance_actor_facing.gd": "3b5c991880ba9830920e244aed3541dae9bbafe727f3a602c8d30f46e0f3dc81",
+  "game/story/performance_relation_axis.gd": "9d051cc2b7b8a5277ef2e1f761525b465cd32cbea40880fce4cacbbc3d1eccb3"
+}

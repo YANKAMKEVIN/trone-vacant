@@ -1,0 +1,46 @@
+{
+  "arret_apres_premiere_replique": true,
+  "audio": false,
+  "capture_terminee": true,
+  "dialogues": [
+    {
+      "corps": [
+        {
+          "ecran": "(761.0469, 467.3321)",
+          "id": "kame",
+          "position": "(-5.0, 1.5, 2.0)"
+        },
+        {
+          "ecran": "(691.3046, 441.8035)",
+          "id": "tidiane",
+          "position": "(-6.3, 1.5, 1.2)"
+        },
+        {
+          "ecran": "(1400.567, 448.8293)",
+          "id": "nafi",
+          "position": "(-5.0, 1.5, -0.8)"
+        },
+        {
+          "ecran": "(1169.123, 465.9713)",
+          "id": "etonde",
+          "position": "(-5.0, 1.5, 0.6)"
+        },
+        {
+          "ecran": "(-6330.733, 332.0601)",
+          "id": "ekwalla",
+          "position": "(23.4, 1.5, -7.8)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 105,
+      "texte": "(Elle baisse la tête.) Tu as chassé Modou. Le fleuve, lui, a encore peur."
+    }
+  ],
+  "images": 250,
+  "origine": "checkpoint post-combat C9 a36 ; phase serment, résultat du serment, matin et position reconstruits explicitement pour cette capture ciblée",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "scene_terminee": false,
+  "source": "572d081b8f578bf8292aff67eb303d7f376da8e3"
+}

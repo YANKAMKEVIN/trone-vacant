@@ -1,0 +1,114 @@
+{
+  "arret_apres_premiere_replique": true,
+  "arrivee_course_injectee": true,
+  "audio": false,
+  "cadres": [
+    {
+      "camera": "/root/Lieu/@Node@717/CameraJeu",
+      "camera_position": "(-3.823906, 3.262665, -0.762484)",
+      "frame": 1,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/@Node@717/CameraJeu",
+      "camera_position": "(-3.823906, 3.262665, -0.762484)",
+      "frame": 48,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/@Node@717/CameraJeu",
+      "camera_position": "(-2.145339, 3.25, 2.953914)",
+      "frame": 60,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/@Node@717/CameraJeu",
+      "camera_position": "(-2.145339, 3.25, 2.953914)",
+      "frame": 74,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/@Node@717/CameraJeu",
+      "camera_position": "(-2.145339, 3.25, 2.953914)",
+      "frame": 96,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/CameraDialogue",
+      "camera_position": "(-3.773441, 3.293464, 1.617909)",
+      "frame": 120,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/CameraDialogue",
+      "camera_position": "(-3.765363, 3.305448, 1.617909)",
+      "frame": 144,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/CameraDialogue",
+      "camera_position": "(-3.754776, 3.310692, 1.617909)",
+      "frame": 180,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    },
+    {
+      "camera": "/root/Lieu/CameraDialogue",
+      "camera_position": "(-3.763242, 3.288016, 1.617909)",
+      "frame": 240,
+      "heros_position": "(-2.3, 1.542, 0.1)",
+      "orientation": 1.75390714089533
+    }
+  ],
+  "capture_terminee": true,
+  "dialogues": [
+    {
+      "corps": [
+        {
+          "ecran": "(-32794.63, -2659.181)",
+          "id": "kame",
+          "position": "(-2.3, 1.542, 0.1)"
+        },
+        {
+          "ecran": "(-11260.9, -668.1146)",
+          "id": "tidiane",
+          "position": "(-1.136063, 1.542, -0.677979)"
+        },
+        {
+          "ecran": "(-8843.51, -529.0352)",
+          "id": "nafi",
+          "position": "(0.027874, 1.542, -1.455958)"
+        },
+        {
+          "ecran": "(1101.731, 385.2372)",
+          "id": "etonde",
+          "position": "(-5.0, 1.52, 0.6)"
+        },
+        {
+          "ecran": "(-2005.958, 55.87658)",
+          "id": "ekwalla",
+          "position": "(23.4, 1.5, -7.8)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 105,
+      "texte": "(Elle baisse la tête.) Tu as chassé Modou. Le fleuve, lui, a encore peur."
+    }
+  ],
+  "images": 250,
+  "images_avec_voile_course": 0,
+  "images_camera_interpretee_non_courante": 0,
+  "origine": "checkpoint post-combat C9 a36 ; phase serment, résultat du serment, matin, position et orientation vers Étondè reconstruits explicitement pour cette capture ciblée",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "scene_terminee": false,
+  "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48"
+}

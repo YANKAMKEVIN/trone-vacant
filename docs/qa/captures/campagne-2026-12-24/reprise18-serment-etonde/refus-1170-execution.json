@@ -1,0 +1,18 @@
+{
+  "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+  "patch_QA": {
+    "data/recit/interpretation_3d.json": "e6ecb9622c2456e890f0f81f26d1b4bdd664977b8856c787795477e95ab9dd6e",
+    "tests/integration/test_etonde_oath.gd": "63634fb77596b8e34151839d10c632008dd20774603c17bb49b47fbe9af6ddf1"
+  },
+  "prototype_hors_jeu": true,
+  "code": 0,
+  "secondes_reelles": 13.469419875182211,
+  "derive": [],
+  "audio": "Dummy",
+  "profil_isole": true,
+  "minimise_des_creation": true,
+  "resolution": [
+    1170,
+    540
+  ]
+}

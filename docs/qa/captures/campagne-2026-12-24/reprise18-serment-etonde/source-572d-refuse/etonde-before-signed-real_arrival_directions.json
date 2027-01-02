@@ -1,0 +1,15 @@
+{
+  "source": "572d081b8f578bf8292aff67eb303d7f376da8e3",
+  "test": "real_arrival_directions",
+  "profil": "haut",
+  "overlay_instrumentation": {
+    "tests/helpers/skin_contact_probe.gd": "b59f9ecc939df4f3674b27d5274e2e4008afc2c66953a870e74d85106483a1cb"
+  },
+  "script_sha256": "f7c2e59febf153e84aaec201c59711ac1bef06a21074b580c040ae50ba835d78",
+  "code_gut": 1,
+  "secondes_reelles": 12.737124541774392,
+  "echec_attendu_reproduit": true,
+  "derive": [],
+  "headless": true,
+  "audio": "Dummy"
+}

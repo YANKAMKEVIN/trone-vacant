@@ -1,0 +1,160 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_48582] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/etonde_target/before_regression.gd
+[0m* test_real_arrival_directions_keep_the_speaker_and_knees_clear_of_the_hero
+Graphismes : niveau haut (Mac15,3)
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.18659943342209] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.09036805480719] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.16623096168041] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.04862117767334] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.14874286949635] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.09812977164984] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.10706247389317] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.04997646436095] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.16768133640289] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.03725483268499] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.11566632241011] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.06020138040185] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.16901485621929] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.03630337119102] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.11427880823612] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0m[0.06159046292305] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+      at line 22
+[31m    [Failed]:  [0m[0.12539504468441] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 22
+[31m    [Failed]:  [0m[0.03211357071996] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+      at line 22
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/etonde_target/before_regression.gd
+[0m- test_real_arrival_directions_keep_the_speaker_and_knees_clear_of_the_hero
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.18659943342209] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.09036805480719] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.16623096168041] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.04862117767334] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.14874286949635] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.09812977164984] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.10706247389317] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.04997646436095] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.16768133640289] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.03725483268499] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.11566632241011] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.06020138040185] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.16901485621929] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.03630337119102] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.11427880823612] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0m[0.06159046292305] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 18
+[31m    [Failed]:  [0mla surface réelle du héros ne masque pas l'oratrice
+          at line 22
+[31m    [Failed]:  [0m[0.12539504468441] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 22
+[31m    [Failed]:  [0m[0.03211357071996] expected to be > than [0.22]:  le corps de Kamé ne masque pas l'oratrice
+          at line 22
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           851/882
+Time              9.779s
+
+
+Ran Tests matching "real_arrival_directions"
+[31m---- 1 failing tests ----
+[0m

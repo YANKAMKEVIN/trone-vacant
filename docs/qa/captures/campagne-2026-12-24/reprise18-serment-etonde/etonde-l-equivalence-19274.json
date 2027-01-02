@@ -1,0 +1,11 @@
+{
+  "source_finale": "19274e21545c0b6fb7f2c747917a59e20081856d",
+  "source_avant_commit": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+  "patch_avant_commit": {
+    "data/recit/interpretation_3d.json": "e6ecb9622c2456e890f0f81f26d1b4bdd664977b8856c787795477e95ab9dd6e",
+    "tests/integration/test_etonde_oath.gd": "63634fb77596b8e34151839d10c632008dd20774603c17bb49b47fbe9af6ddf1"
+  },
+  "sources_comparees": 12415,
+  "identiques_octet_pour_octet": true,
+  "tests_execution": "prototype L avant commit ; sources identiques au commit final, pas une nouvelle ex\u00e9cution annonc\u00e9e"
+}

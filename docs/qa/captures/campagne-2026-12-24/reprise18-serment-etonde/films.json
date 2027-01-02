@@ -1,0 +1,78 @@
+{
+  "etonde1170-572d": {
+    "source": "572d081b8f578bf8292aff67eb303d7f376da8e3",
+    "path": "/private/tmp/etonde1170-572d.mp4",
+    "sha256": "89725d254ecdb2e887b9f7476b71790151bcea991a0308d9bc47deaa1d37363f",
+    "source_ref": "sediment://file_0000000094889210a409fb200dbc60bd"
+  },
+  "etonde-refus-572d": {
+    "source": "572d081b8f578bf8292aff67eb303d7f376da8e3",
+    "path": "/private/tmp/etonde-refus-572d.mp4",
+    "sha256": "0ac44fd6afc825da78912ffa6a6e3af5c851e5e8e0f9fa0088e213d5acfc4a76",
+    "source_ref": "sediment://file_00000000b4209210a787eba95e934451"
+  },
+  "prototype-k-aligne": {
+    "source": "572d081b8f578bf8292aff67eb303d7f376da8e3",
+    "patch": "prototype-k-patch.json",
+    "path": "/private/tmp/etonde-k-alignee.mp4",
+    "source_ref": "sediment://file_00000000f9e09210b609aa4114f12283",
+    "sha256": "dc19c2f019ec6b182565de59a9c9ca02e71de695ef3b8ff3d6eab06758ea233c",
+    "revue": "descente 3.4–5.5 s à 4 images/s, pages épuisées ; pas une mesure de fluidité réelle"
+  },
+  "etonde1170-f58b-arrivee-alignee": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "path": "/private/tmp/etonde1170-f58b-arrivee-alignee.mp4",
+    "sha256": "facd308bc5ba30df14a69c09f85971e83ec3afcfb8b24e1a0c96491957bf8a23",
+    "source_ref": "sediment://file_0000000021f891f49288999a809df0d4"
+  },
+  "etonde960-f58b": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "path": "/private/tmp/etonde960-f58b.mp4",
+    "sha256": "affaeb576ce0575766c0d2ffb5071c62083b0ff7f968b541e4efec13e4907514",
+    "source_ref": "sediment://file_00000000673092108196a8c1f00e532a"
+  },
+  "etonde1170-refus-f58b-arrivee": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "path": "/private/tmp/etonde1170-refus-f58b-arrivee.mp4",
+    "sha256": "be1d382b09c7bda31e85325e1192490ce81593362417cd4651f2e5bd90c922f2",
+    "source_ref": "sediment://file_000000009bcc92108c3ce50972d5060d"
+  },
+  "continu-f58b-portrait-refuse": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "path": "/private/tmp/fleuve-f58b2928-continu.mp4",
+    "sha256": "aa8f85ac36c69b09c82524a191ec3743c3d23e235d7019512257ccaac0364e91",
+    "source_ref": "sediment://file_00000000afd891f4811a65bf03377b2e",
+    "revue": "images 690/704/714 examinées ; portrait refusé, pas une revue intégrale"
+  },
+  "etonde1170l-entree-reelle": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "patch": "etonde-l-patch.json",
+    "equivalent_commit": "19274e21545c0b6fb7f2c747917a59e20081856d",
+    "path": "/private/tmp/etonde1170l-entree-reelle.mp4",
+    "sha256": "3dde737542fb3d57c36918f1889a87a7982002b920f9c1997731a602588054c0",
+    "source_ref": "sediment://file_00000000d13491f491cde1b0d1568c5a"
+  },
+  "etonde960l": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "patch": "etonde-l-patch.json",
+    "equivalent_commit": "19274e21545c0b6fb7f2c747917a59e20081856d",
+    "path": "/private/tmp/etonde960l.mp4",
+    "sha256": "726009750cd4e2644d26ab1f78d7f39634197b161db6c09ea191edf8ba5413c3",
+    "source_ref": "sediment://file_0000000012ac921082cbf8e0c581e833"
+  },
+  "etonde1170-refusl-arrivee": {
+    "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+    "patch": "etonde-l-patch.json",
+    "equivalent_commit": "19274e21545c0b6fb7f2c747917a59e20081856d",
+    "path": "/private/tmp/etonde1170-refusl-arrivee.mp4",
+    "sha256": "b8db634a60ba1542eaf4965cd8069c8f3ecc8f1887ae65cadfeceb9403c7d0e9",
+    "source_ref": "sediment://file_0000000084e891f4ae537cb1199c2c3b"
+  },
+  "continu-19274e21": {
+    "source": "19274e21545c0b6fb7f2c747917a59e20081856d",
+    "path": "/private/tmp/fleuve-19274e21-continu.mp4",
+    "sha256": "930d70b5e7cdbd33fd2225ac90f357ac8a4ba7630be7476839230e351291d8ad",
+    "source_ref": "sediment://file_00000000317491f4bead828473c34d6b",
+    "revue": "171–193 s à 0,5 image/s ; 193–212,25 s à 0,25 image/s, pages épuisées ; pas une revue intégrale des autres séquences"
+  }
+}

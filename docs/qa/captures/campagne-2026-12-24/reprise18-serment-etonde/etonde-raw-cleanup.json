@@ -1,0 +1,84 @@
+[
+  {
+    "folder": "/private/tmp/codex-fleuve-etonde-final-continu",
+    "film_integral_conserve": "/private/tmp/fleuve-f58b2928-continu.mp4",
+    "images_critiques_conservees": [
+      690,
+      704,
+      714
+    ],
+    "intermediaires_supprimes": 846,
+    "octets": 104079239
+  },
+  {
+    "folder": "/private/tmp/codex-fleuve-572d081b-continu",
+    "film_integral_conserve": "/private/tmp/fleuve-572d081b-continu.mp4",
+    "images_critiques_conservees": [
+      684,
+      696,
+      710
+    ],
+    "intermediaires_supprimes": 846,
+    "octets": 104839380
+  },
+  {
+    "folder": "/private/tmp/etonde-target-etonde1170-f58b-arrivee-alignee",
+    "film_integral_conserve": "/private/tmp/etonde1170-f58b-arrivee-alignee.mp4",
+    "images_critiques_conservees": [
+      20,
+      85,
+      130,
+      240
+    ],
+    "intermediaires_supprimes": 284,
+    "octets": 34421854
+  },
+  {
+    "folder": "/private/tmp/etonde-target-etonde960-f58b",
+    "film_integral_conserve": "/private/tmp/etonde960-f58b.mp4",
+    "images_critiques_conservees": [
+      20,
+      85,
+      130,
+      240
+    ],
+    "intermediaires_supprimes": 284,
+    "octets": 28144051
+  },
+  {
+    "folder": "/private/tmp/etonde-target-etonde1170-refus-f58b-arrivee",
+    "film_integral_conserve": "/private/tmp/etonde1170-refus-f58b-arrivee.mp4",
+    "images_critiques_conservees": [
+      20,
+      85,
+      130,
+      240
+    ],
+    "intermediaires_supprimes": 246,
+    "octets": 32837548
+  },
+  {
+    "folder": "/private/tmp/etonde-target-etonde1170i-arrivee-alignee",
+    "film_integral_conserve": "/private/tmp/etonde-i-alignee.mp4",
+    "images_critiques_conservees": [
+      20,
+      85,
+      130,
+      240
+    ],
+    "intermediaires_supprimes": 284,
+    "octets": 34382155
+  },
+  {
+    "folder": "/private/tmp/etonde-target-etonde1170k-arrivee-alignee",
+    "film_integral_conserve": "/private/tmp/etonde-k-alignee.mp4",
+    "images_critiques_conservees": [
+      20,
+      85,
+      130,
+      240
+    ],
+    "intermediaires_supprimes": 284,
+    "octets": 34421197
+  }
+]

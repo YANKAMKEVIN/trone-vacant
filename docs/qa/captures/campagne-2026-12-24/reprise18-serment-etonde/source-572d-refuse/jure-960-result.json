@@ -1,0 +1,46 @@
+{
+  "arret_apres_premiere_replique": true,
+  "audio": false,
+  "capture_terminee": true,
+  "dialogues": [
+    {
+      "corps": [
+        {
+          "ecran": "(537.8647, 291.6652)",
+          "id": "kame",
+          "position": "(-5.0, 1.5, 2.0)"
+        },
+        {
+          "ecran": "(473.3682, 264.088)",
+          "id": "tidiane",
+          "position": "(-6.3, 1.5, 1.2)"
+        },
+        {
+          "ecran": "(1194.242, 271.3441)",
+          "id": "nafi",
+          "position": "(-5.0, 1.5, -0.8)"
+        },
+        {
+          "ecran": "(960.3745, 483.8757)",
+          "id": "etonde",
+          "position": "(-5.0, 1.5, 0.6)"
+        },
+        {
+          "ecran": "(-6754.452, 147.7648)",
+          "id": "ekwalla",
+          "position": "(23.4, 1.5, -7.8)"
+        }
+      ],
+      "dit": "etonde",
+      "frame": 143,
+      "texte": "(À genoux.) J'ai vendu ton nom pour mes îles. Prends ma parole. Elle vaut moins qu'avant, mais c'est tout ce que j'ai."
+    }
+  ],
+  "images": 288,
+  "origine": "checkpoint post-combat C9 a36 ; phase serment, résultat du serment, matin et position reconstruits explicitement pour cette capture ciblée",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "scene_terminee": false,
+  "source": "572d081b8f578bf8292aff67eb303d7f376da8e3"
+}

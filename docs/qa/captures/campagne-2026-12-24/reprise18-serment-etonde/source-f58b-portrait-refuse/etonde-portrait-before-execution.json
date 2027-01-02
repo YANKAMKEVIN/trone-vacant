@@ -1,0 +1,19 @@
+{
+  "source": "f58b292801c087f5c03322b30b0ffc9597cf6c48",
+  "fichiers_figes": 12415,
+  "derive_apres": [],
+  "runtime_patch": {},
+  "instrument": "build/etonde_target/portrait_guard.gd",
+  "instrument_sha256": "fa6e83a7c2d47707886ec5f6632c0f0696145638f2946b10d6d8fd380997da97",
+  "code_gut": 1,
+  "tests": 1,
+  "assertions": {
+    "reussies": 893,
+    "total": 896
+  },
+  "secondes_moteur": 9.44,
+  "secondes_reelles": 11.720647541806102,
+  "audio": "Dummy",
+  "headless": true,
+  "aspect": 1.7777777777777777
+}

@@ -1,0 +1,842 @@
+[
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 52,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, 2.0)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 825,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 13,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.7, 1.9)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-4.0, 2.05)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-2.3, 0.1)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-6.3, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-3.7, 1.5)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 1896,
+    "values": [
+      2.25,
+      36,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 102,
+    "values": [
+      2.25,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -50
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      28,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.6,
+      30,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 0,
+    "values": [
+      1.4,
+      32,
+      -60
+    ]
+  },
+  {
+    "arrival": "(-5.0, -0.7)",
+    "face": true,
+    "foreground": 6,
+    "values": [
+      2.25,
+      32,
+      -65
+    ]
+  }
+]
