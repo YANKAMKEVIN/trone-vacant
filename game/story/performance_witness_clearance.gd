@@ -1,7 +1,11 @@
 extends RefCounted
 ## Un compagnon déjà présent libère l'appui du soignant par un pas de recul, seulement si nécessaire.
 static func prepare(spec:Dictionary,place:Place) -> void:
- var rule:Dictionary=spec.get("degage_temoin",{})
+ var rules:Array=spec.get("degage_temoins",[])
+ if spec.has("degage_temoin"):rules=[spec.degage_temoin]+rules
+ for rule:Dictionary in rules:_one(spec,place,rule)
+
+static func _one(spec:Dictionary,place:Place,rule:Dictionary)->void:
  if rule.is_empty():return
  var who:=str(rule.get("acteur",""));var found:=StagingCast.find(place,place.story.cast,who)
  var frame:=found.get("frame") as Node3D

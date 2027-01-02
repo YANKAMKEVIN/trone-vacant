@@ -32,16 +32,37 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "aveu_couteau",
+      "didascalie_montree": true
+    },
+    {
       "dit": "ekwalla",
-      "texte": "(Il tire son couteau.) Mon père est au fond du fleuve."
+      "texte": "(Il tire son couteau.) Mon père est au fond du fleuve.",
+      "plan": "insert",
+      "objet": "triangle"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "aveu_interposition",
+      "didascalie_montree": true
     },
     {
       "dit": "kame",
-      "texte": "(Il se met entre eux.) Non. Pas elle. Pas comme ça."
+      "texte": "(Il se met entre eux.) Non. Pas elle. Pas comme ça.",
+      "plan": "insert",
+      "objet": "triangle"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "aveu_renoncement",
+      "didascalie_montree": true
     },
     {
       "dit": "ekwalla",
-      "texte": "(Longtemps. Puis le couteau retourne à sa ceinture.) … Je l'ai vue partir, cette nuit-là. J'ai cru qu'elle allait pêcher."
+      "texte": "(Longtemps. Puis le couteau retourne à sa ceinture.) … Je l'ai vue partir, cette nuit-là. J'ai cru qu'elle allait pêcher.",
+      "plan": "insert",
+      "objet": "triangle"
     },
     {
       "cinematique": false

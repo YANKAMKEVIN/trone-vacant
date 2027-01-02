@@ -79044,6 +79044,1635 @@
         ]
       },
       "ephemere": false
+    },
+    "aveu_couteau": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.2,
+      "appoint": 0.35,
+      "poses": {
+        "ceinture": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            -12,
+            9
+          ],
+          "RightForeArm": [
+            -74,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "menace": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "Spine2": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            -8,
+            14
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -12,
+            0,
+            -12
+          ],
+          "LeftForeArm": [
+            -26,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            -0.1,
+            0.36,
+            -0.45
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "non": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            1,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -29
+          ],
+          "LeftForeArm": [
+            -38,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            29
+          ],
+          "RightForeArm": [
+            -38,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "honte": {
+          "Spine": [
+            7,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            17,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -5,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -5,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "doute": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -16,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.2,
+            -0.26
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              63.5,
+              29.4
+            ],
+            "yaw": -29.981639368849358,
+            "pose": "",
+            "souffle": 0.12,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              63.5,
+              29.4
+            ],
+            "yaw": -67.79652146794264,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "ekwalla",
+            "depuis_joueur": true
+          }
+        ]
+      },
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              65,
+              26.8
+            ],
+            "yaw": -100.0079798014413,
+            "pose": "honte",
+            "souffle": 0.12,
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              65,
+              26.8
+            ],
+            "yaw": -100.0079798014413,
+            "pose": "honte",
+            "souffle": 0.12,
+            "humeur": "tristesse",
+            "expression": 0.65
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              68.4,
+              27.4
+            ],
+            "yaw": 79.99202019855872,
+            "pose": "ceinture",
+            "souffle": 0.12,
+            "regard": "etonde",
+            "humeur": "colere",
+            "expression": 0.65
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              68.4,
+              27.4
+            ],
+            "yaw": 79.99202019855872,
+            "pose": "ceinture",
+            "souffle": 0.12,
+            "regard": "etonde",
+            "humeur": "colere",
+            "expression": 0.65
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              68.4,
+              27.4
+            ],
+            "yaw": 79.99202019855872,
+            "pose": "menace",
+            "souffle": 0.12,
+            "regard": "etonde",
+            "humeur": "colere",
+            "expression": 0.65
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 79.69515353123401,
+            "pose": "menace",
+            "souffle": 0.12,
+            "regard": "etonde",
+            "humeur": "colere",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.2,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 79.69515353123401,
+            "pose": "menace",
+            "souffle": 0.12,
+            "regard": "etonde",
+            "humeur": "colere",
+            "expression": 0.65
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "ekwalla": true,
+        "etonde": true
+      },
+      "repos_fixe": {
+        "ekwalla": 0.0,
+        "etonde": 0.0
+      },
+      "objets": {
+        "couteau_ekwalla": [
+          {
+            "type": "accessoire",
+            "arme": "couteau",
+            "temps": 0,
+            "acteur": "ekwalla",
+            "os": "RightHand",
+            "decalage": [
+              -0.02008,
+              0.0367,
+              0.078
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -90
+            ],
+            "repere_os": true
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.2,
+          "de": [
+            67.4,
+            1.9,
+            30.4
+          ],
+          "regard": [
+            66.4,
+            1.1,
+            27.2
+          ],
+          "champ": 43,
+          "inclure": [
+            "etonde",
+            "ekwalla"
+          ],
+          "inclure_points": [
+            [
+              66.05,
+              1.6,
+              27.1
+            ]
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "triangle": {
+          "de": [
+            67.4,
+            1.9,
+            30.4
+          ],
+          "point": [
+            66.4,
+            1.1,
+            27.2
+          ],
+          "champ": 43,
+          "inclure": [
+            "etonde",
+            "ekwalla"
+          ],
+          "inclure_points": [
+            [
+              66.05,
+              1.6,
+              27.1
+            ]
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "portage_mains": {
+        "ekwalla": {
+          "Right": [
+            0.42,
+            0.94,
+            -0.08
+          ]
+        }
+      },
+      "compagnons_temoins": {
+        "regard": "ekwalla",
+        "humeur": "tristesse",
+        "expression": 0.55,
+        "duree_reaction": 0.6,
+        "maintien": true,
+        "pose": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "Head": [
+            7,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        }
+      },
+      "degage_temoins": [
+        {
+          "acteur": "abena",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            64,
+            30.4
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        },
+        {
+          "acteur": "nafi",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            63.5,
+            29.8
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        },
+        {
+          "acteur": "tidiane_guerrier",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            64,
+            28.6
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        }
+      ]
+    },
+    "aveu_interposition": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.4,
+      "appoint": 0.35,
+      "poses": {
+        "ceinture": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            -12,
+            9
+          ],
+          "RightForeArm": [
+            -74,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "menace": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "Spine2": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            -8,
+            14
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -12,
+            0,
+            -12
+          ],
+          "LeftForeArm": [
+            -26,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            -0.1,
+            0.36,
+            -0.45
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "non": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            1,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -29
+          ],
+          "LeftForeArm": [
+            -38,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            29
+          ],
+          "RightForeArm": [
+            -38,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "honte": {
+          "Spine": [
+            7,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            17,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -5,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -5,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "doute": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -16,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.2,
+            -0.26
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              63.5,
+              29.4
+            ],
+            "yaw": -47.950779109006355,
+            "pose": "",
+            "souffle": 0.12
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              63.5,
+              29.4
+            ],
+            "yaw": -47.950779109006355,
+            "pose": "",
+            "souffle": 0.12
+          },
+          {
+            "temps": 2.45,
+            "position": [
+              66.05,
+              27.1
+            ],
+            "yaw": -94.96974072811018,
+            "pose": "non",
+            "souffle": 0.12,
+            "regard": "ekwalla"
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              66.05,
+              27.1
+            ],
+            "yaw": -94.96974072811018,
+            "pose": "non",
+            "souffle": 0.12,
+            "regard": "ekwalla"
+          }
+        ]
+      },
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              65,
+              26.8
+            ],
+            "yaw": -105.94539590092293,
+            "pose": "honte",
+            "souffle": 0.12,
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              65,
+              26.8
+            ],
+            "yaw": -105.94539590092293,
+            "pose": "honte",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "tristesse",
+            "expression": 0.65
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "menace",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "colere",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "menace",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "colere",
+            "expression": 0.65
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "ekwalla": true,
+        "etonde": true
+      },
+      "repos_fixe": {
+        "ekwalla": 0.0,
+        "etonde": 0.0
+      },
+      "objets": {
+        "couteau_ekwalla": [
+          {
+            "type": "accessoire",
+            "arme": "couteau",
+            "temps": 0,
+            "acteur": "ekwalla",
+            "os": "RightHand",
+            "decalage": [
+              -0.02008,
+              0.0367,
+              0.078
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -90
+            ],
+            "repere_os": true
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.4,
+          "de": [
+            67.4,
+            1.9,
+            30.4
+          ],
+          "regard": [
+            66.4,
+            1.1,
+            27.2
+          ],
+          "champ": 43,
+          "inclure": [
+            "etonde",
+            "ekwalla"
+          ],
+          "inclure_points": [
+            [
+              66.05,
+              1.6,
+              27.1
+            ]
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "triangle": {
+          "de": [
+            67.4,
+            1.9,
+            30.4
+          ],
+          "point": [
+            66.4,
+            1.1,
+            27.2
+          ],
+          "champ": 43,
+          "inclure": [
+            "etonde",
+            "ekwalla"
+          ],
+          "inclure_points": [
+            [
+              66.05,
+              1.6,
+              27.1
+            ]
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "restaure_avant": [
+        "aveu_couteau"
+      ],
+      "debut_heros_courant": true,
+      "portage_mains": {
+        "ekwalla": {
+          "Right": [
+            0.42,
+            0.94,
+            -0.08
+          ]
+        }
+      },
+      "compagnons_temoins": {
+        "regard": "ekwalla",
+        "humeur": "tristesse",
+        "expression": 0.55,
+        "duree_reaction": 0.6,
+        "maintien": true,
+        "pose": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "Head": [
+            7,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        }
+      },
+      "degage_temoins": [
+        {
+          "acteur": "abena",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            64,
+            30.4
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        },
+        {
+          "acteur": "nafi",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            63.5,
+            29.8
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        },
+        {
+          "acteur": "tidiane_guerrier",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            64,
+            28.6
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        }
+      ]
+    },
+    "aveu_renoncement": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 3.6,
+      "appoint": 0.35,
+      "poses": {
+        "ceinture": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            -12,
+            9
+          ],
+          "RightForeArm": [
+            -74,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "menace": {
+          "Spine": [
+            -4,
+            0,
+            0
+          ],
+          "Spine2": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -38,
+            -8,
+            14
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -12,
+            0,
+            -12
+          ],
+          "LeftForeArm": [
+            -26,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            -0.1,
+            0.36,
+            -0.45
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "non": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            1,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -30,
+            0,
+            -29
+          ],
+          "LeftForeArm": [
+            -38,
+            0,
+            0
+          ],
+          "RightArm": [
+            -30,
+            0,
+            29
+          ],
+          "RightForeArm": [
+            -38,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Right": [
+            20,
+            0,
+            0
+          ]
+        },
+        "honte": {
+          "Spine": [
+            7,
+            0,
+            0
+          ],
+          "Spine2": [
+            4,
+            0,
+            0
+          ],
+          "Head": [
+            17,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -5,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -5,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "doute": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            18,
+            0,
+            0
+          ],
+          "RightArm": [
+            -16,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -60,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.2,
+            -0.26
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "retire_main": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "RightArm": [
+            -4,
+            -12,
+            9
+          ],
+          "RightForeArm": [
+            -74,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            0,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            0.06,
+            -0.11,
+            -0.07
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              66.05,
+              27.1
+            ],
+            "yaw": -94.96974072811018,
+            "pose": "non",
+            "souffle": 0.12,
+            "regard": "ekwalla"
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              66.05,
+              27.1
+            ],
+            "yaw": -94.96974072811018,
+            "pose": "",
+            "souffle": 0.12,
+            "regard": "ekwalla"
+          }
+        ]
+      },
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              65,
+              26.8
+            ],
+            "yaw": -105.94539590092293,
+            "pose": "honte",
+            "souffle": 0.12,
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              65,
+              26.8
+            ],
+            "yaw": -105.94539590092293,
+            "pose": "honte",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "tristesse",
+            "expression": 0.65
+          }
+        ],
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "menace",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "colere",
+            "expression": 0.65
+          },
+          {
+            "temps": 1.2,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "doute",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 2.8,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "ceinture",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "ceinture",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "tristesse",
+            "expression": 0.65
+          },
+          {
+            "temps": 3.6,
+            "position": [
+              67.2,
+              27.2
+            ],
+            "yaw": 85.03025927188983,
+            "pose": "retire_main",
+            "souffle": 0.12,
+            "regard": "kame",
+            "humeur": "tristesse",
+            "expression": 0.65
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "ekwalla": true,
+        "etonde": true
+      },
+      "repos_fixe": {
+        "ekwalla": 0.0,
+        "etonde": 0.0
+      },
+      "objets": {
+        "couteau_ekwalla": [
+          {
+            "type": "accessoire",
+            "arme": "couteau",
+            "temps": 0,
+            "acteur": "ekwalla",
+            "os": "RightHand",
+            "decalage": [
+              -0.02008,
+              0.0367,
+              0.078
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -90
+            ],
+            "repere_os": true
+          },
+          {
+            "type": "accessoire",
+            "arme": "couteau",
+            "temps": 2.85,
+            "acteur": "ekwalla",
+            "os": "Hips",
+            "decalage": [
+              -0.33004636,
+              -0.03523951,
+              0.08252971
+            ],
+            "rotation_deg": [
+              12.33427,
+              78.74166,
+              93.72436
+            ],
+            "repere_os": true
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.6,
+          "de": [
+            67.4,
+            1.9,
+            30.4
+          ],
+          "regard": [
+            66.4,
+            1.1,
+            27.2
+          ],
+          "champ": 43,
+          "inclure": [
+            "etonde",
+            "ekwalla"
+          ],
+          "inclure_points": [
+            [
+              66.05,
+              1.6,
+              27.1
+            ]
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "triangle": {
+          "de": [
+            67.4,
+            1.9,
+            30.4
+          ],
+          "point": [
+            66.4,
+            1.1,
+            27.2
+          ],
+          "champ": 43,
+          "inclure": [
+            "etonde",
+            "ekwalla"
+          ],
+          "inclure_points": [
+            [
+              66.05,
+              1.6,
+              27.1
+            ]
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "restaure_avant": [
+        "aveu_couteau",
+        "aveu_interposition"
+      ],
+      "portage_mains": {
+        "ekwalla": {
+          "Right": [
+            0.42,
+            0.94,
+            -0.08
+          ]
+        }
+      },
+      "compagnons_temoins": {
+        "regard": "ekwalla",
+        "humeur": "tristesse",
+        "expression": 0.55,
+        "duree_reaction": 0.6,
+        "maintien": true,
+        "pose": {
+          "Spine": [
+            3,
+            0,
+            0
+          ],
+          "Head": [
+            7,
+            0,
+            0
+          ],
+          "LeftForeArm": [
+            -12,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -12,
+            0,
+            0
+          ]
+        }
+      },
+      "degage_temoins": [
+        {
+          "acteur": "abena",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            64,
+            30.4
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        },
+        {
+          "acteur": "nafi",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            63.5,
+            29.8
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        },
+        {
+          "acteur": "tidiane_guerrier",
+          "centre": [
+            66,
+            28
+          ],
+          "rayon": 4.0,
+          "vers": [
+            64,
+            28.6
+          ],
+          "duree": 2.8,
+          "regard": "ekwalla"
+        }
+      ]
     }
   },
   "distribution": {
@@ -79481,6 +81110,35 @@
         "apres": "mbanda_linge_tendu",
         "avant_fin": true,
         "prise": "mbanda_linge_tendu"
+      }
+    ],
+    "ch9_09_aveu": [
+      {
+        "anciens_tableaux": [
+          ""
+        ],
+        "apres": "aveu_couteau",
+        "avant": "aveu_interposition",
+        "prise": "aveu_couteau"
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "aveu_couteau"
+        ],
+        "apres": "aveu_interposition",
+        "avant": "aveu_renoncement",
+        "prise": "aveu_interposition"
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "aveu_couteau",
+          "aveu_interposition"
+        ],
+        "apres": "aveu_renoncement",
+        "avant_fin": true,
+        "prise": "aveu_renoncement"
       }
     ]
   }
