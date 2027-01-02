@@ -1,0 +1,11 @@
+{
+  "source": "c3be731314b04c6d22530b43421993f32cf43564",
+  "fichiers_figes": 12352,
+  "derive": [],
+  "headless": true,
+  "audio": "Dummy",
+  "profil_qa_isole": true,
+  "snapshot_reel": "/private/tmp/codex-c3b-c8-scenes/enfant-entree-save.json",
+  "sauvegarde_sha256": "029273c3b5ea2b568b49e098f26153a766525181118c11bf2c588330554417dc",
+  "resultat_sha256": "33df7cc2496357f928b4fb2d140bab028aaac585470ff5d14587362e6631c174"
+}

@@ -1,0 +1,26 @@
+{
+  "essais": [
+    {
+      "mode": "red",
+      "source_tests": "1ed4967f1a2b482b1d427a31b277bd728a19e992",
+      "donnee_interpretation_source": "93e6323d",
+      "sha256_interpretation": "ee3fc691b5f524159a36ece30ca0b753a5f6bb3612b4f6642173df3b4ced2e7d",
+      "code": 1,
+      "secondes_reelles": 12.766941125039011,
+      "headless": true,
+      "audio": "Dummy"
+    },
+    {
+      "mode": "green",
+      "source_tests": "1ed4967f1a2b482b1d427a31b277bd728a19e992",
+      "donnee_interpretation_source": "1ed4967f1a2b482b1d427a31b277bd728a19e992",
+      "sha256_interpretation": "b08562f29f36c675efbb17356212ae74571a733fd99da475f4b51853d92ac976",
+      "code": 0,
+      "secondes_reelles": 13.183894250076264,
+      "headless": true,
+      "audio": "Dummy"
+    }
+  ],
+  "derive_apres_restauration": [],
+  "source": "1ed4967f1a2b482b1d427a31b277bd728a19e992"
+}

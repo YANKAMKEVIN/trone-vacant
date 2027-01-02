@@ -1,0 +1,18 @@
+{
+  "source": "1ed4967f1a2b482b1d427a31b277bd728a19e992",
+  "patch_non_committe": {
+    "tools/region/recit_foret.py": "9eeeaa30e03c661ec7f5089ea5ffb15efaa161ada6d15bdc65c871b05624ac9e",
+    "data/recit/declencheurs/foret_region.json": "b2287bafd5179e81986891757e4444c950e961309ebf86a7951110bc87f0fd1d",
+    "data/recit/interpretation_3d.json": "b08562f29f36c675efbb17356212ae74571a733fd99da475f4b51853d92ac976",
+    "data/recit/scenes/ch8_03_soir.json": "44c82fce9b3f1e215f8228f1b4b679a8c970e2f4398cbba0beae75e339d147cc",
+    "tests/helpers/ekok_fixture.gd": "3d37849209e603c7eba5fe208622f45ce7dbeb822e5d24b50a29dc0067d517e2",
+    "tests/integration/test_ekok_care.gd": "34e09b9ca138c91b5424fda6caf9b4a3134e4dc691d3fef7d761b9dc013a149a"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 51.82442625006661,
+  "headless": true,
+  "audio": "Dummy",
+  "commit_equivalent_verifie": "94cffce4adbdb7fcd79c560ad9a4ecdf650dede9",
+  "fichiers_figes": 12355
+}

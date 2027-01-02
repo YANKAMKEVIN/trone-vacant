@@ -216,3 +216,6 @@ C7 — [continu 234](../qa/captures/campagne-2026-12-24/reprise18-continuite-234
 
 
 C8 — [traversée native c3b et critique initiale](../qa/captures/campagne-2026-12-24/reprise18-continuite-c3b-ch8/REVUE.md) : **340,098 s / 76 repères**, journal propre, sauvegarde strictement identique au témoin headless. Film filtré sur les scènes et brefs raccords, pas un enregistrement de tous les déplacements ; limites de cadence explicites. Piroguier régional rétabli dans `b03f292d`, 7 tests / 1 520 assertions ; deux captures finales ciblées 1170/960 propres et relues. Le soin de l'enfant reste en prototype, pas annoncé intégré sur des mesures seules.
+
+
+C8 — soin de l’enfant livré (`93e6323d`, correction caméra `1ed4967f`, tests `94cffce4`) : **15 tests / 2 007 assertions**, deux natifs ciblés 1170/960 propres et relus. Le premier cadre traversait Coumba et a été refusé, puis corrigé et protégé sur quatre arrivées. Continu 94 propre depuis la vraie fin QA C7 : **214,236 s / 75 repères**, état reconstruit et sauvegarde strictement identique au contrôle headless, temps compris. [Films, refus et limites](../qa/captures/campagne-2026-12-24/reprise18-soin-ekok/REVUE.md). Jarres, nuit et blessés du camp restent ouverts ; aucun 18/20 automatique. Même branche / PR #431, sans fusion.

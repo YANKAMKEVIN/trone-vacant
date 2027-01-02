@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_16200] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_ekok_care.gd
+[0m* test_shown_care_reaches_the_child_line_before_the_province_and_keeps_history
+* test_skip_and_reduced_motion_keep_the_unseen_caption_and_the_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_progression
+* test_old_index_resume_keeps_the_unseen_caption_without_replaying_the_new_care
+* test_new_checkpoint_restores_the_child_frame_without_repeating_the_gesture_or_effects
+* test_four_real_arrivals_walk_around_the_child_and_mother_with_bounded_speed
+* test_companions_after_four_seconds_of_dialogue_leave_the_care_and_child_camera_clear
+[33m    --- Awaiting 240 physics frames  ---
+[0m[33m    --- Awaiting 240 physics frames  ---
+[0m[33m    --- Awaiting 240 physics frames  ---
+[0m[33m    --- Awaiting 240 physics frames  ---
+[0m* test_the_real_hands_clear_the_head_and_each_other_through_the_whole_care
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_messenger.gd
+[0m* test_actual_messenger_is_framed_after_the_night_card_and_leaves_without_recruitment
+* test_old_resume_on_the_first_rumour_keeps_one_actual_messenger_and_the_same_outcome
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_region_foret.gd
+[0m* test_map_and_start_match_the_lisiere
+* test_bot_path_is_never_too_steep
+* test_root_bridge_is_level_with_its_path
+* test_river_runs_down_from_the_dam_to_the_ford
+[1m4/4 passed.
+[0m[4m
+
+res://tests/integration/test_region_foret_recit.gd
+[0m* test_trackers_bar_the_way_to_the_camp
+[1m1/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               4
+Tests                15
+Passing Tests        15
+Asserts            2007
+Time              44.739s
+
+
+[32m---- All tests passed! ----
+[0m
