@@ -1,0 +1,17 @@
+{
+  "donnees": {
+    "valides": 2131
+  },
+  "taille_code": {
+    "fichiers": 1962,
+    "limite_lignes": 400
+  },
+  "assets_Mo": {
+    "3D": 375.4,
+    "haut": 43.2,
+    "2D": 98.9
+  },
+  "source_runtime": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "inclut_correctif_C9": true,
+  "audio_systeme_modifie": false
+}

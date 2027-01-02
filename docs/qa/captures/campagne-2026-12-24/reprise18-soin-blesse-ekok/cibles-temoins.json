@@ -1,0 +1,18 @@
+{
+  "source": "fbe6c8e7d07f9f010b89348a352b0fb5687212bc",
+  "patch_non_committe": {
+    "data/recit/interpretation_3d.json": "4b76ae9b1d17f1618355aea833e823f705f38ce404b7643cc84a491aa8f9900e",
+    "data/recit/scenes/ch8_05_blesses.json": "6b60717957fcf78fdd559ad6b62d6f87c538494c4d521760d11ed1bef5c38cd0",
+    "game/story/story_event_router.gd": "1a645bb86bb0f92b932eced3f10e3e43a5e07a83e4c2a3c16c2d478b5caf6629",
+    "tests/integration/test_ekok_wounded.gd": "ba245cd54fd0cb6ef04d6cca8c3dcf2dc19ef533883f65c1d03918f6c3da3482",
+    "tests/helpers/ekok_wounded_fixture.gd": "5c54dc499f6f23ea0bad62c036507850d16e678ccb1ff8d643c0e04c077d46ad",
+    "tests/helpers/skin_mesh_distance.gd": "f81b73dbd0b7d997a5303318830cec1d58396afdc47906e7aa648d9bd211d44b",
+    "tests/integration/test_ekok_night.gd": "f207174d18fab0c1b9a9db875b651496a398a5b276cf1e3cf0c6155a5448a514",
+    "tests/integration/test_ekok_messenger.gd": "2d667b3041d121f8f628e9e2e511fc9859c7a7b1c813817bf788ae5453dc9ab6"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 70.77647687494755,
+  "headless": true,
+  "audio": "Dummy"
+}

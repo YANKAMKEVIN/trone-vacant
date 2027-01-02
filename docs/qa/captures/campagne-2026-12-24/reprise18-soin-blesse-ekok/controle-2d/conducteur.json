@@ -1,0 +1,6 @@
+{
+  "source_bot_sha256": "db681175eeda4554c282c128ec3e9bb967c94747b14d31b43b27961f15362699",
+  "validation_succeed_identique_sauf_sortie": true,
+  "remplacement_bot_avant_premiere_image_physique": true,
+  "mutation_sources_jeu": false
+}

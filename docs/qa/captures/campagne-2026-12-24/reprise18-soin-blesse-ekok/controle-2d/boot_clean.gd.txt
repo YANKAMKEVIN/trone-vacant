@@ -1,0 +1,7 @@
+extends "res://game/deux_d/boot_2d.gd"
+func start_place()->void:
+ super.start_place()
+ if bot==null:return
+ remove_child(bot);bot.free()
+ bot=load("res://build/ekok_wounded_2d/bot_clean.gd").new()
+ bot.name="Bot2D";bot.setup(options.bot,self);add_child(bot)

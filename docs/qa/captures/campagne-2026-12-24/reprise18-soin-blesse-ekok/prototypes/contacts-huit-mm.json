@@ -1,0 +1,142 @@
+[
+  {
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 96,
+    "hero_center": "(114.1139, -1.376813, -21.58615)",
+    "hero_error": {
+      "Right": 0.00000203704917112191
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(-0.0, 1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": 0.0140140056610107,
+      "minimum": 0.0142074813572189,
+      "palm_contacts": 0,
+      "palm_minimum": 0.0395341885458361,
+      "signed_minimum": 0.0140140056610107,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandPinky3",
+      "worst_point": "(114.0355, -1.373465, -21.62343)",
+      "worst_surface": "(114.0339, -1.387479, -21.62174)"
+    },
+    "target": "(114.105, -1.389, -21.6)",
+    "time": 3.99999999999999
+  },
+  {
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 120,
+    "hero_center": "(114.105, -1.389, -21.6)",
+    "hero_error": {
+      "Right": 0.00000203704917112191
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, 1.0, -0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": 0.000446796417236328,
+      "minimum": 0.00882289957651655,
+      "palm_contacts": 0,
+      "palm_minimum": 0.01449390046919,
+      "signed_minimum": 0.000446796417236328,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandRing2",
+      "worst_point": "(114.0197, -1.388015, -21.62148)",
+      "worst_surface": "(114.0294, -1.388462, -21.61505)"
+    },
+    "target": "(114.105, -1.389, -21.6)",
+    "time": 5.0
+  },
+  {
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 144,
+    "hero_center": "(114.105, -1.389, -21.6)",
+    "hero_error": {
+      "Right": 0.00000203704917112191
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, 1.0, -0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": 0.000446796417236328,
+      "minimum": 0.00882289957651655,
+      "palm_contacts": 0,
+      "palm_minimum": 0.01449390046919,
+      "signed_minimum": 0.000446796417236328,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandRing2",
+      "worst_point": "(114.0197, -1.388015, -21.62148)",
+      "worst_surface": "(114.0294, -1.388462, -21.61505)"
+    },
+    "target": "(114.105, -1.389, -21.6)",
+    "time": 6.00000000000001
+  },
+  {
+    "crossings": {
+      "crossings": 0,
+      "edges": 531,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 168,
+    "hero_center": "(114.1749, -1.298068, -21.6)",
+    "hero_error": {
+      "Right": 0.00000203704917112191
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, 1.0, -0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": 1e99999,
+      "minimum": 0.0737290634880294,
+      "palm_contacts": 0,
+      "palm_minimum": 0.0981518187592916,
+      "signed_minimum": 0.0706156492233276,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandMiddle3",
+      "worst_point": "(114.0459, -1.316863, -21.60427)",
+      "worst_surface": "(114.0339, -1.387479, -21.62174)"
+    },
+    "target": "(114.105, -1.389, -21.6)",
+    "time": 7.00000000000002
+  }
+]

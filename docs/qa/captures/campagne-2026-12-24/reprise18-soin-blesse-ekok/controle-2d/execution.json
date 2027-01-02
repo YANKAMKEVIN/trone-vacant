@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "secondes_reelles": 39.763643625192344,
+  "source": "fbe6c8e7d07f9f010b89348a352b0fb5687212bc",
+  "fichiers_figes": 12363,
+  "derive": [],
+  "audio": "Dummy",
+  "progression_reussie": true,
+  "erreurs_materiau": 0,
+  "erreurs_script": 0,
+  "controle_natif_minimise": true
+}

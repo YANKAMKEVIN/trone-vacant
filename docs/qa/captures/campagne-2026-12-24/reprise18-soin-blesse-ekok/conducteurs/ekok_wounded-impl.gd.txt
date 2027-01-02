@@ -1,0 +1,36 @@
+extends RefCounted
+func run(tree:SceneTree):
+ Engine.set_meta("qa",true);Graphics.setup("haut")
+ var loaded:=SaveEnvelope.unwrap(FileAccess.get_file_as_string("/private/tmp/codex-ekok-night-continu/blesses-entree-save.json"))
+ if not loaded.ok:push_error("QA_INVALID_ENVELOPE");return 1
+ var state:=GameState.from_dict(loaded.payload)
+ state.flags.erase(StoryRunner.RESUME_FLAG)
+ ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ var place:=Place.create(state);place.shots_enabled=true;tree.root.add_child(place)
+ place.story.set_process(false);place.story.set_physics_process(false);place.player.set_physics_process(false)
+ for i in 12:await tree.process_frame
+ var width:=960 if "--qa-960" in OS.get_cmdline_user_args() else 1170
+ var out:="/private/tmp/ekok-wounded-final-%d"%width;DirAccess.make_dir_recursive_absolute(out)
+ var recorder=load("res://build/ekok_wounded/recorder.gd").new();recorder.folder=out;recorder.limit=1500;tree.root.add_child(recorder)
+ var ledger=load("res://build/ekok_wounded/ledger.gd").new();ledger.recorder=recorder;tree.root.add_child(ledger);place.story.line_presented.connect(ledger.line)
+ var measure=load("res://build/ekok_wounded/measure.gd").new();tree.root.add_child(measure);recorder.frame_rendered.connect(measure.sample)
+ var before:=state.party.to_dict();place.story.play("ch8_05_blesses");place.story.set_process(true)
+ while place.story.runner!=null and recorder.frames<1400:
+  await recorder.frame_rendered
+  if place.story.runner!=null and place.story.runner.current_kind()=="dit" and not place.story._waiting_event and not ledger.events.is_empty() and recorder.frames-int(ledger.events.back().frame)>60:place.story._next()
+ for i in 24:await recorder.frame_rendered
+ recorder.set_process(false)
+ var result:={"source":JSON.parse_string(FileAccess.get_file_as_string("res://build/source-mbanda-final.json")).commit,"scene_construite":false,"reprise_reelle_avant_scene":true,"prototype_hors_jeu":false,"parcours_continu":false,"images":recorder.frames,"dialogues":ledger.events,"phase_finale":state.flags.get("ch8.etape",""),"party_inchangee":before==state.party.to_dict(),"messager_parti":StagingCast.find(place,place.story.cast,"piroguier").is_empty(),"audio":false,"moment_final":state.moment}
+ FileAccess.open(out.path_join("result.json"),FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
+ var valid:bool=result.phase_finale=="fromager" and bool(result.party_inchangee) and bool(result.messager_parti)
+ if not valid:push_error("QA_MESSENGER_OUTCOME_FAILED")
+ SaveSystem.new(out.path_join("after-save.json")).write(state.to_dict())
+ _stop_audio(tree.root);place.queue_free();ledger.queue_free();recorder.queue_free()
+ for i in 240:await tree.physics_frame
+ _stop_audio(tree.root)
+ return 0 if valid else 1
+
+func _stop_audio(node:Node):
+ if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+  node.stop();node.stream=null
+ for child in node.get_children():_stop_audio(child)

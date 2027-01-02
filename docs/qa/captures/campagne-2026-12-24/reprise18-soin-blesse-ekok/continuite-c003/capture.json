@@ -1,0 +1,26 @@
+{
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "fps_film": 8,
+  "fps_simulation": 24,
+  "images": 592,
+  "rendus_parcours": 32081,
+  "reste_parcours_rendu_non_enregistre": true,
+  "segments": [
+    {
+      "derniere_image": 523,
+      "derniere_image_moteur": 23945,
+      "premiere_image": 0,
+      "premiere_image_moteur": 22376,
+      "scene": "ch8_05_blesses"
+    },
+    {
+      "derniere_image": 591,
+      "derniere_image_moteur": 37298,
+      "premiere_image": 524,
+      "premiere_image_moteur": 37097,
+      "scene": "ch8_indice_jarres"
+    }
+  ],
+  "source": "c003d455f0f5af966a4471b953f439ee61cba215"
+}

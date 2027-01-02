@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_27343] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_ekok_wounded.gd
+[0m* test_the_caption_prepares_a_real_care_then_the_black_hides_the_exploration_camera
+* test_four_arrivals_keep_a_bounded_route_around_the_offered_hand
+* test_skin_contacts_clear_the_other_hand_before_release
+* test_old_rumour_keeps_its_anchor_without_replaying_the_care_and_clears_the_patient
+* test_skip_and_reduced_motion_keep_the_canonical_caption_and_outcome
+* test_non_3d_keeps_its_caption_and_has_no_new_care_or_hour
+[1m6/6 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_night.gd
+[0m* test_the_night_changes_under_the_opaque_card_without_moving_or_replacing_the_story_cast
+* test_night_and_morning_keep_the_same_geometry_party_flags_and_only_one_sky
+* test_old_rumour_checkpoint_gets_the_night_before_presenting_the_line
+* test_non_3d_keeps_the_existing_card_and_state
+* test_rebuilt_glows_follow_the_saved_source_without_restarting_an_awakening
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_messenger.gd
+[0m* test_actual_messenger_is_framed_after_the_night_card_and_leaves_without_recruitment
+* test_old_resume_on_the_first_rumour_keeps_one_actual_messenger_and_the_same_outcome
+[1m2/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               3
+Tests                13
+Passing Tests        13
+Asserts             239
+Time              59.254s
+
+
+[32m---- All tests passed! ----
+[0m

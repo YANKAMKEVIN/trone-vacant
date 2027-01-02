@@ -1,0 +1,114 @@
+[
+  {
+    "frame": 96,
+    "hero_center": "(114.1184, -1.398928, -21.59169)",
+    "hero_error": {
+      "Right": 0.00000469630140287336
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(-0.0, -1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.449999, -21.6)",
+    "patient_error": {
+      "Left": 0.000671386951580644
+    },
+    "patient_normal": "(-0.000035, 1.0, -0.000018)",
+    "skin_gap": {
+      "contact_signed_minimum": -0.00844347476959229,
+      "minimum": 0.000218062206041415,
+      "palm_contacts": 16,
+      "palm_minimum": 0.000247614080110035,
+      "signed_minimum": -0.00844347476959229,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHand",
+      "worst_point": "(114.1119, -1.427759, -21.58467)",
+      "worst_surface": "(114.1119, -1.419316, -21.58658)"
+    },
+    "target": "(114.105, -1.415, -21.6)",
+    "time": 3.99999999999999
+  },
+  {
+    "frame": 120,
+    "hero_center": "(114.1109, -1.409861, -21.60643)",
+    "hero_error": {
+      "Right": 0.00000469630140287336
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, -1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.449999, -21.6)",
+    "patient_error": {
+      "Left": 0.000671386951580644
+    },
+    "patient_normal": "(-0.000035, 1.0, -0.000018)",
+    "skin_gap": {
+      "contact_signed_minimum": -0.0164220333099365,
+      "minimum": 0.000205835887974279,
+      "palm_contacts": 40,
+      "palm_minimum": 0.000205835887974279,
+      "signed_minimum": -0.0164220333099365,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHand",
+      "worst_point": "(114.0491, -1.443455, -21.60324)",
+      "worst_surface": "(114.0545, -1.427032, -21.61101)"
+    },
+    "target": "(114.105, -1.415, -21.6)",
+    "time": 5.0
+  },
+  {
+    "frame": 144,
+    "hero_center": "(114.1109, -1.409861, -21.60643)",
+    "hero_error": {
+      "Right": 0.00000469630140287336
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, -1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.449999, -21.6)",
+    "patient_error": {
+      "Left": 0.000671386951580644
+    },
+    "patient_normal": "(-0.000035, 1.0, -0.000018)",
+    "skin_gap": {
+      "contact_signed_minimum": -0.0164220333099365,
+      "minimum": 0.000205835887974279,
+      "palm_contacts": 40,
+      "palm_minimum": 0.000205835887974279,
+      "signed_minimum": -0.0164220333099365,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHand",
+      "worst_point": "(114.0491, -1.443455, -21.60324)",
+      "worst_surface": "(114.0545, -1.427032, -21.61101)"
+    },
+    "target": "(114.105, -1.415, -21.6)",
+    "time": 6.00000000000001
+  },
+  {
+    "frame": 168,
+    "hero_center": "(114.1749, -1.324073, -21.6)",
+    "hero_error": {
+      "Right": 0.00000469630140287336
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(-0.0, -1.0, -0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.449999, -21.6)",
+    "patient_error": {
+      "Left": 0.000671386951580644
+    },
+    "patient_normal": "(-0.000035, 1.0, -0.000018)",
+    "skin_gap": {
+      "contact_signed_minimum": 1e99999,
+      "minimum": 0.0454642220090897,
+      "palm_contacts": 0,
+      "palm_minimum": 0.0454642220090897,
+      "signed_minimum": 0.0359878540039062,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandMiddle1",
+      "worst_point": "(114.0773, -1.349041, -21.60775)",
+      "worst_surface": "(114.034, -1.385029, -21.61724)"
+    },
+    "target": "(114.105, -1.415, -21.6)",
+    "time": 7.00000000000002
+  }
+]

@@ -1,0 +1,14 @@
+import sys,json,hashlib,subprocess,time,shutil
+from pathlib import Path
+repo=Path.cwd();qa=Path('/private/tmp/codex-adjo-prototype-play');sys.path.insert(0,str(repo/'tools/qa'))
+from campaign_audit import isolated_profile
+meta=json.loads((qa/'build/source-mbanda-final.json').read_text());manifest=meta['sources'];overlay=[]
+for f in overlay:
+ target=qa/f;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(repo/f,target);manifest[f]=hashlib.sha256(target.read_bytes()).hexdigest()
+assert all(hashlib.sha256((qa/f).read_bytes()).hexdigest()==h for f,h in manifest.items())
+(qa/'build/ekok-wounded-held-regressions.json').write_text(json.dumps({'tests':['res://tests/integration/test_ekok_wounded.gd','res://tests/unit/test_story_checkpoint.gd','res://tests/unit/test_i18n.gd','res://tests/integration/test_ekok_night.gd','res://tests/integration/test_ekok_messenger.gd','res://tests/integration/test_ekok_care.gd','res://tests/integration/test_ekok_water_reserve.gd','res://tests/unit/test_session_expectations.gd'],'exit':True,'log_level':1,'post_run_script':'res://build/ekok_night_audio_drain.gd'}))
+start=time.monotonic()
+with isolated_profile(qa):
+ with Path('/private/tmp/ekok-wounded-held-regressions.log').open('w') as stream:
+  p=subprocess.run(['nice','-n','10','/opt/homebrew/bin/godot','--headless','--path',str(qa),'--audio-driver','Dummy','-s','addons/gut/gut_cmdln.gd','-gconfig=res://build/ekok-wounded-held-regressions.json'],stdout=stream,stderr=subprocess.STDOUT,timeout=300)
+ bad=[f for f,h in manifest.items() if hashlib.sha256((qa/f).read_bytes()).hexdigest()!=h];log=Path('/private/tmp/ekok-wounded-held-regressions.log').read_text();v={'source':meta['commit'],'patch_non_committe':{f:manifest[f] for f in overlay},'derive':bad,'code':p.returncode,'secondes_reelles':time.monotonic()-start,'headless':True,'audio':'Dummy'};Path('/private/tmp/ekok-wounded-held-regressions.json').write_text(json.dumps(v,indent=2));print(v,log[-6000:],flush=True);assert p.returncode==0 and not bad and not any(tag in log for tag in ['SCRIPT ERROR','ERROR:','WARNING:','[Failed]'])

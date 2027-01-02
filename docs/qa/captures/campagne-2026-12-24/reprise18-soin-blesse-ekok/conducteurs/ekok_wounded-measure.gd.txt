@@ -1,0 +1,50 @@
+extends Node
+const Probe=preload("res://tests/helpers/skin_contact_probe.gd")
+const Gap=preload("res://tests/helpers/skin_surface_gap.gd")
+var take:ScenePerformance
+var probes:Array=[]
+var count:=0
+var rows:Array=[]
+var index:=0
+var pending:=false
+const Clock=preload("res://game/story/performance_approach_timing.gd")
+func sample():
+ count+=1
+ if take==null:
+  for n in get_tree().get_nodes_in_group("none"):pass
+  var place=get_parent().get_node_or_null("Place")
+  if place==null:
+   for n in get_parent().get_children():
+    if n is Place:place=n;break
+  if place==null:return
+  for n in place.get_children():
+   if n is ScenePerformance and n.id=="ekok_soin_blesse":take=n
+  if take==null or take.hero.is_empty():return
+  for entry:Dictionary in [take.hero,take.actors.camp_blesse]:
+   var p:=Probe.new();p.model=entry.model;p.side="Right" if probes.is_empty() else "Left"
+   entry.model.skeleton.add_child(p);probes.append(p)
+ if not is_instance_valid(take) or take.hero.is_empty():return
+ if not pending:
+  if index<4 and take.time>=Clock.at(take.spec,[4.1,5.,6.,7.4][index]):
+   for p:Node in probes:p.requested=true
+   pending=true;index+=1
+  return
+ pending=false
+ if probes[0].points.is_empty() or probes[1].points.is_empty():return
+ var hero_pose:PerformancePose=take.hero.pose;var patient_pose:PerformancePose=take.actors.camp_blesse.pose
+ var binding:Dictionary=hero_pose.contacts.Right
+ var target:=hero_pose._target(binding)
+ var a:=PerformanceReach.palm(take.hero.model.skeleton,"RightHand")
+ var b:=PerformanceReach.palm(take.actors.camp_blesse.model.skeleton,"LeftHand")
+ rows.append({"frame":count,"time":take.time,"hero_model":str(take.hero.model.player.get_meta("figure_originale","")),"hero_weight":hero_pose.contact_weight,"hero_error":hero_pose.last_contact_error,"patient_error":patient_pose.last_contact_error,"hero_center":str(a.get("center")),"patient_center":str(b.get("center")),"hero_normal":str((a.basis as Basis).y),"patient_normal":str((b.basis as Basis).y),"target":str(target),"closest":closest(probes[0],probes[1]),"surface":preload("res://build/ekok_wounded/surface_distance.gd").measure(probes[0],probes[1],float(closest(probes[0],probes[1]).distance)) if index==2 else {},"skin_gap":Gap.measure(probes[0],probes[1],target,Vector3.UP),"crossings":preload("res://tests/helpers/skin_intersections.gd").measure(probes[0],probes[1])})
+ FileAccess.open("/private/tmp/ekok-wounded-measure.json",FileAccess.WRITE).store_string(JSON.stringify(rows,"  "))
+
+func closest(hand:Node,receiver:Node)->Dictionary:
+ var nearest=preload("res://tests/helpers/triangle_nearest.gd")
+ var tree=nearest.build(receiver.triangles);var best:=INF;var result:={}
+ for point:Vector3 in hand.points:
+  var hit:Dictionary=nearest.nearest(point,tree,receiver.triangles)
+  if float(hit.distance)<best:
+   best=float(hit.distance);var offset:Vector3=hit.point-point
+   result={"distance":sqrt(best),"offset":[offset.x,offset.y,offset.z],"hand":str(point),"patient":str(hit.point)}
+ return result

@@ -1,0 +1,125 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_27542] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_ekok_wounded.gd
+[0m* test_the_caption_prepares_a_real_care_then_the_black_hides_the_exploration_camera
+* test_four_arrivals_keep_a_bounded_route_around_the_offered_hand
+* test_skin_contacts_clear_the_other_hand_before_release
+* test_old_rumour_keeps_its_anchor_without_replaying_the_care_and_clears_the_patient
+* test_skip_and_reduced_motion_keep_the_canonical_caption_and_outcome
+* test_non_3d_keeps_its_caption_and_has_no_new_care_or_hour
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_story_checkpoint.gd
+[0m* test_inserted_staging_does_not_repeat_the_loyalty_gain_before_the_saved_line
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_checkpoint_after_payment_still_resumes_after_payment_when_steps_are_added
+* test_unmade_choice_is_still_a_choice_after_wording_and_order_change
+* test_rewritten_line_uses_its_successor_without_replaying_a_gain
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_main_checkpoint_after_showing_sika_does_not_repeat_four_points
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_old_v8_qa_checkpoint_keeps_the_line_after_an_inserted_approach
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_french_checkpoint_resumes_the_same_line_in_english
+* test_unknown_legacy_scene_keeps_its_index_without_inventing_a_choice
+* test_identical_lines_keep_distinct_checkpoints_when_camera_metadata_changes
+[1m9/9 passed.
+[0m[4m
+
+res://tests/unit/test_i18n.gd
+[0m* test_french_is_the_source
+* test_data_and_code_in_english
+* test_identifiers_stay_french_in_stories
+* test_a_scene_hour_and_look_bone_are_not_translated_as_words
+* test_caches_follow_the_language
+* test_unknown_language_falls_back_to_french
+* test_first_language_from_phone
+* test_language_kept_in_player_settings
+* test_launch_option
+* test_every_static_var_is_classified
+* test_objective_kept_french_and_shown_translated
+* test_team_card_names_the_weapon_in_the_language
+* test_dialogue_aid_buttons_follow_the_language
+[1m13/13 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_night.gd
+[0m* test_the_night_changes_under_the_opaque_card_without_moving_or_replacing_the_story_cast
+* test_night_and_morning_keep_the_same_geometry_party_flags_and_only_one_sky
+* test_old_rumour_checkpoint_gets_the_night_before_presenting_the_line
+* test_non_3d_keeps_the_existing_card_and_state
+* test_rebuilt_glows_follow_the_saved_source_without_restarting_an_awakening
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_messenger.gd
+[0m* test_actual_messenger_is_framed_after_the_night_card_and_leaves_without_recruitment
+* test_old_resume_on_the_first_rumour_keeps_one_actual_messenger_and_the_same_outcome
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_care.gd
+[0m* test_shown_care_reaches_the_child_line_before_the_province_and_keeps_history
+* test_skip_and_reduced_motion_keep_the_unseen_caption_and_the_canonical_outcome
+* test_non_3d_keeps_the_existing_caption_and_progression
+* test_old_index_resume_keeps_the_unseen_caption_without_replaying_the_new_care
+* test_new_checkpoint_restores_the_child_frame_without_repeating_the_gesture_or_effects
+* test_four_real_arrivals_walk_around_the_child_and_mother_with_bounded_speed
+* test_companions_after_four_seconds_of_dialogue_leave_the_care_and_child_camera_clear
+[33m    --- Awaiting 240 physics frames  ---
+[0m[33m    --- Awaiting 240 physics frames  ---
+[0m[33m    --- Awaiting 240 physics frames  ---
+[0m[33m    --- Awaiting 240 physics frames  ---
+[0m* test_the_real_hands_clear_the_head_and_each_other_through_the_whole_care
+[1m8/8 passed.
+[0m[4m
+
+res://tests/integration/test_ekok_water_reserve.gd
+[0m* test_care_ends_on_three_jars_and_two_armed_guards_without_changing_outcome
+* test_old_index_resume_on_the_water_clue_restores_its_frame_and_awards_the_same_clue
+* test_reserve_leaves_the_existing_walking_route_open
+* test_two_dimensional_clue_keeps_its_caption_and_effect
+[1m4/4 passed.
+[0m[4m
+
+res://tests/unit/test_session_expectations.gd
+[0m* test_continuous_choices_keep_the_exact_earned_relation_gain
+* test_direct_start_and_chapter_counters_remain_strict
+* test_resume_cannot_open_player_slots_or_reset_a_save
+* test_a_relation_initialized_by_the_arrival_is_not_counted_twice
+* test_resume_does_not_infer_a_debug_start_from_the_bot
+* test_brothers_follow_the_saved_loyalty_without_becoming_optional_assertions
+* test_the_price_keeps_the_actual_recruited_companion_and_still_requires_the_loss
+* test_movie_markers_use_the_actual_fixed_render_cadence
+* test_capture_options_keep_the_real_start_and_do_not_leak_qa_arguments
+* test_explicit_movie_deadline_is_bounded_and_keeps_default_on_invalid_input
+* test_both_forest_routes_keep_the_real_collines_departure_and_their_own_final_choice
+[1m11/11 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              4
+
+Scripts               8
+Tests                58
+Passing Tests        58
+Asserts            1155
+Time              97.816s
+
+
+[32m---- All tests passed! ----
+[0m

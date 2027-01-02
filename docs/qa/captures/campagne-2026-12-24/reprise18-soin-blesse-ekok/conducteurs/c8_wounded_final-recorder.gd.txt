@@ -1,0 +1,49 @@
+extends Node
+var session:RefCounted
+var folder:="/private/tmp/codex-ekok-wounded-continu"
+var tick:=0
+var renders:=0
+var frames:=0
+var stopped:=false
+var tail:=0
+var recording:=false
+var segments:Array=[]
+func _ready():
+ add_to_group("qa_recorder");process_priority=10000;RenderingServer.render_loop_enabled=false
+ DirAccess.make_dir_recursive_absolute(folder)
+func _process(delta:float):
+ tick+=1
+ if tick%3==0:_draw.call_deferred(delta*3.)
+func _draw(delta:float):
+ if stopped or not is_inside_tree():return
+ var camera:=get_viewport().get_camera_3d()
+ if camera!=null:camera.force_update_transform()
+ RenderingServer.force_draw(false,delta);renders+=1
+ var candidate=session.get("driver")
+ if not is_instance_valid(candidate):return
+ var driver:BotDriver=candidate
+ var scene_id:=""
+ if is_instance_valid(driver.place) and driver.place.story!=null:
+  var runner:=driver.place.story.runner
+  if runner!=null:scene_id=runner.scene.id
+ var selected:=scene_id in ["ch8_05_blesses","ch8_region_camp","ch8_indice_jarres"]
+ if selected:
+  if not recording:
+   segments.append({"scene":scene_id,"premiere_image":frames,"premiere_image_moteur":Engine.get_process_frames()})
+   recording=true
+   if scene_id=="ch8_05_blesses" and not FileAccess.file_exists(folder.path_join("blesses-entree-save.json")):
+    var snapshot:Dictionary=driver.place.state.to_dict().duplicate(true)
+    var at:Vector3=driver.place.player.global_position
+    snapshot["position"]=[at.x,at.y,at.z];snapshot["yaw"]=driver.place.player.facing
+    if SaveSystem.new(folder.path_join("blesses-entree-save.json")).write(snapshot)!=OK:push_error("QA_CAMP_SNAPSHOT_FAILED")
+  tail=24
+ elif tail>0:tail-=3
+ else:recording=false;return
+ var error:=get_viewport().get_texture().get_image().save_jpg(folder.path_join("frame_%06d.jpg"%frames),.85)
+ if error!=OK or frames>=6000:push_error("QA_CAPTURE_C8_FAILED");get_tree().quit(1);return
+ segments.back()["derniere_image"]=frames;segments.back()["derniere_image_moteur"]=Engine.get_process_frames()
+ frames+=1
+func _exit_tree():
+ var commit:String=JSON.parse_string(FileAccess.get_file_as_string("res://build/source-mbanda-final.json")).commit
+ FileAccess.open(folder.path_join("capture.json"),FileAccess.WRITE).store_string(JSON.stringify({"source":commit,"images":frames,"rendus_parcours":renders,"segments":segments,"fps_film":8,"fps_simulation":24,"audio":false,"fenetre_minimisee_des_creation":true,"reste_parcours_rendu_non_enregistre":true},"  "))
+ RenderingServer.render_loop_enabled=true

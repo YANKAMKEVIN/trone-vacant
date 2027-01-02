@@ -1,0 +1,192 @@
+[
+  {
+    "closest": {
+      "distance": 0.0068629984632353,
+      "hand": "(114.0184, -1.3868, -21.60432)",
+      "offset": [
+        0.00075531005859375,
+        -0.00597536563873291,
+        -0.00329017639160156
+      ],
+      "patient": "(114.0192, -1.392776, -21.60761)"
+    },
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 236,
+    "hero_center": "(114.1057, -1.390799, -21.60063)",
+    "hero_error": {
+      "Right": 0.00412113312631845
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, 1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": -0.000775694847106934,
+      "minimum": 0.0068629984632353,
+      "palm_contacts": 0,
+      "palm_minimum": 0.0137233775220365,
+      "signed_minimum": -0.000775694847106934,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandRing2",
+      "worst_point": "(114.0204, -1.389814, -21.6221)",
+      "worst_surface": "(114.0298, -1.389039, -21.61565)"
+    },
+    "surface": {},
+    "target": "(114.1057, -1.3908, -21.60063)",
+    "time": 7.29166666666668
+  },
+  {
+    "closest": {
+      "distance": 0.0068629984632353,
+      "hand": "(114.0184, -1.3868, -21.60432)",
+      "offset": [
+        0.00075531005859375,
+        -0.00597536563873291,
+        -0.00329017639160156
+      ],
+      "patient": "(114.0192, -1.392776, -21.60761)"
+    },
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 258,
+    "hero_center": "(114.1057, -1.390799, -21.60063)",
+    "hero_error": {
+      "Right": 0.00412113312631845
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, 1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": -0.000775694847106934,
+      "minimum": 0.0068629984632353,
+      "palm_contacts": 0,
+      "palm_minimum": 0.0137233775220365,
+      "signed_minimum": -0.000775694847106934,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandRing2",
+      "worst_point": "(114.0204, -1.389814, -21.6221)",
+      "worst_surface": "(114.0298, -1.389039, -21.61565)"
+    },
+    "surface": {
+      "hand": "(114.033, -1.385248, -21.62094)",
+      "minimum": 0.00253047095611691,
+      "pairs": 197,
+      "patient": "(114.0339, -1.387479, -21.62174)",
+      "via": "arete-arete"
+    },
+    "target": "(114.1057, -1.3908, -21.60063)",
+    "time": 8.20833333333335
+  },
+  {
+    "closest": {
+      "distance": 0.0068629984632353,
+      "hand": "(114.0184, -1.3868, -21.60432)",
+      "offset": [
+        0.00075531005859375,
+        -0.00597536563873291,
+        -0.00329017639160156
+      ],
+      "patient": "(114.0192, -1.392776, -21.60761)"
+    },
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 282,
+    "hero_center": "(114.1057, -1.390799, -21.60063)",
+    "hero_error": {
+      "Right": 0.00412113312631845
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(0.0, 1.0, 0.0)",
+    "hero_weight": 1.0,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": -0.000775694847106934,
+      "minimum": 0.0068629984632353,
+      "palm_contacts": 0,
+      "palm_minimum": 0.0137233775220365,
+      "signed_minimum": -0.000775694847106934,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandRing2",
+      "worst_point": "(114.0204, -1.389814, -21.6221)",
+      "worst_surface": "(114.0298, -1.389039, -21.61565)"
+    },
+    "surface": {},
+    "target": "(114.1057, -1.3908, -21.60063)",
+    "time": 9.20833333333334
+  },
+  {
+    "closest": {
+      "distance": 0.124140650261264,
+      "hand": "(114.0737, -1.270951, -21.60593)",
+      "offset": [
+        -0.0397796630859375,
+        -0.116527438163757,
+        -0.0158061981201172
+      ],
+      "patient": "(114.0339, -1.387479, -21.62174)"
+    },
+    "crossings": {
+      "crossings": 0,
+      "edges": 530,
+      "error": "",
+      "examples": [],
+      "max_edge_plane_depth": 0.0
+    },
+    "frame": 315,
+    "hero_center": "(114.2044, -1.264375, -21.59901)",
+    "hero_error": {
+      "Right": 0.00412113312631845
+    },
+    "hero_model": "alma_adulte",
+    "hero_normal": "(-0.008159, 0.999831, -0.016491)",
+    "hero_weight": 0.991088363331463,
+    "patient_center": "(114.0807, -1.450001, -21.6)",
+    "patient_error": {
+      "Left": 0.000671387766487896
+    },
+    "patient_normal": "(-0.000033, -1.0, 0.000016)",
+    "skin_gap": {
+      "contact_signed_minimum": 1e99999,
+      "minimum": 0.124140650261264,
+      "palm_contacts": 0,
+      "palm_minimum": 0.134993305548058,
+      "signed_minimum": 0.11472761631012,
+      "triangles": 452,
+      "worst_group": "mixamorig_RightHandMiddle3",
+      "worst_point": "(114.0819, -1.272751, -21.60482)",
+      "worst_surface": "(114.0339, -1.387479, -21.62174)"
+    },
+    "surface": {},
+    "target": "(114.1057, -1.3908, -21.60063)",
+    "time": 10.5833333333333
+  }
+]
