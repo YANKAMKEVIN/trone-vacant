@@ -9242,9 +9242,9 @@
             0
           ],
           "_offset_contact_Left": [
-            0,
-            0,
-            0
+            -0.39796,
+            0.044922,
+            0.53306
           ],
           "_pole_coude_Left": [
             -1,
@@ -12001,6 +12001,11 @@
       "contacts": {
         "ndeye": {
           "Left": {
+            "point": [
+              -97.85,
+              0.009915,
+              96.85
+            ],
             "paume_sol": true,
             "doigts_etendus": true,
             "direction_doigts": [
@@ -12012,14 +12017,6 @@
               -1,
               0.04,
               -0.15
-            ],
-            "acteur": "ndeye",
-            "os": "Head",
-            "repere": "tete",
-            "decalage": [
-              -0.00602,
-              0.111282,
-              -0.111563
             ]
           }
         },
@@ -64320,9 +64317,9 @@
             0
           ],
           "_offset_contact_Left": [
-            -0.39796,
-            0.044922,
-            0.53306
+            0,
+            0,
+            0
           ],
           "_pole_coude_Left": [
             -1,
@@ -64793,11 +64790,6 @@
       "contacts": {
         "ndeye": {
           "Left": {
-            "point": [
-              -97.85,
-              0.009915,
-              96.85
-            ],
             "paume_sol": true,
             "doigts_etendus": true,
             "direction_doigts": [
@@ -64809,6 +64801,14 @@
               -1,
               0.04,
               -0.15
+            ],
+            "acteur": "ndeye",
+            "os": "Head",
+            "repere": "tete",
+            "decalage": [
+              -0.00602,
+              0.111282,
+              -0.111563
             ]
           }
         },
