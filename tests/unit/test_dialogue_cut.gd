@@ -120,3 +120,15 @@ func test_close_ups_are_closer_than_medium_shots() -> void:
 
 func test_ahead_of_follows_the_facing_convention() -> void:
 	assert_almost_eq(DialogueFrame.ahead_of(Vector3.ZERO, 0.0, 2.0), Vector3(0, 0, -2), Vector3.ONE * 0.001)
+
+
+func test_a_local_cut_releases_a_held_shot_without_changing_the_default_transition() -> void:
+	var move := {"plan": "insert", "duree": 0.6, "garde": true}
+	var previous := move.duplicate(true)
+	assert_eq(DialogueLens.line_move(move, {}), previous)
+	var changed := DialogueLens.line_move(move, {"coupe_camera": true, "cadrage": 0.2})
+	assert_true(changed.coupe)
+	assert_false(changed.garde)
+	assert_almost_eq(float(changed.duree), 0.0, 0.001)
+	assert_almost_eq(float(changed.cadrage), 0.2, 0.001)
+	assert_eq(move, previous, "le réglage partagé des autres scènes reste intact")

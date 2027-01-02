@@ -36,6 +36,13 @@ static func attach(skeleton: Skeleton3D, id: String) -> WorkPose:
 	return pose
 
 
+## Une sentinelle tient déjà sa posture lors d'une reprise ; pas de bras qui se lève au chargement.
+func hold(id: String) -> void:
+	gesture = id
+	_playing = id
+	weight = 0.0 if id.is_empty() else 1.0
+
+
 func _process_modification_with_delta(delta: float) -> void:
 	var skeleton := get_skeleton()
 	if skeleton == null:

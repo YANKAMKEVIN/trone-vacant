@@ -13,6 +13,8 @@ const FACE_SHOT_MAX := 5.0
 
 ## Une composition locale doit être appliquée même après une réplique tenue.
 static func line_move(move: Dictionary, step: Dictionary) -> Dictionary:
+	if bool(step.get("coupe_camera", false)):
+		move = move.merged({"coupe": true, "duree": 0.0, "garde": false}, true)
 	if not step.has("cadrage"): return move
 	return move.merged({"cadrage": clampf(float(step.cadrage), 0.0, 0.45), "garde": false}, true)
 

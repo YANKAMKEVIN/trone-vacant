@@ -111,6 +111,7 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 		pose = WorkPose.attach(model.skeleton, str(data.geste))
 		if pose != null:
 			pose.gesture = str(data.geste)
+			if bool(data.get("geste_pendant_dialogue", false)): pose.hold(str(data.geste))
 	if model != null:
 		model.play(str(data.get("anim", "idle")))
 		body.add_child(model)
@@ -125,9 +126,12 @@ func _add(id: String, who: String, data: Dictionary) -> void:
 	collider.position.y = NPC_HEIGHT / 2.0
 	body.add_child(collider)
 	add_child(body)
+	if model != null and not str(data.get("arme", "")).is_empty():
+		BattleEquipment.equip(body, str(data.arme), str(data.get("corps", who)))
 	members.append({"si": str(data.get("si_3d", data.get("si", ""))), "pendant": str(data.get("pendant", "")),
 		"depuis_locuteur": str(data.get("depuis_locuteur", "")),
-		"si_apres": str(data.get("si_3d_apres", "")), "body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")), "combat": str(data.get("combat", ""))})
+		"si_apres": str(data.get("si_3d_apres", "")), "body": body, "who": who, "id": id, "pose": pose, "gesture": str(data.get("geste", "")),
+		"geste_pendant_dialogue": bool(data.get("geste_pendant_dialogue", false)), "combat": str(data.get("combat", ""))})
 
 
 func _volume() -> MeshInstance3D:
@@ -148,7 +152,7 @@ func _volume() -> MeshInstance3D:
 func _on_line(_step: Dictionary) -> void:
 	refresh()
 	for member in members:
-		if member.get("pose") != null:
+		if member.get("pose") != null and not bool(member.get("geste_pendant_dialogue", false)):
 			(member.pose as WorkPose).gesture = ""
 
 
