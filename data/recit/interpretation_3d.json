@@ -80673,6 +80673,1647 @@
           "regard": "ekwalla"
         }
       ]
+    },
+    "fleuve_funerailles_depart": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 8.0,
+      "appoint": 0.0,
+      "poses": {},
+      "heros": {},
+      "acteurs": {},
+      "objets": {
+        "coque_funeraire": [
+          {
+            "temps": 0,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              42,
+              0.06,
+              -28
+            ],
+            "fige_flottaison": true,
+            "habillage": [
+              {
+                "modele": "res://assets/decor/interieurs/natte_tissee.glb",
+                "position": [
+                  0,
+                  0.27,
+                  0
+                ],
+                "rotation_deg": [
+                  0,
+                  90,
+                  0
+                ],
+                "echelle": 0.8
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -1.9,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -1.9,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -1.5899999999999999,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -1.5899999999999999,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -1.2799999999999998,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -1.2799999999999998,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -0.97,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -0.97,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -0.6599999999999999,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -0.6599999999999999,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -0.34999999999999987,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -0.34999999999999987,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  -0.040000000000000036,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  -0.040000000000000036,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  0.27,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  0.27,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  0.5800000000000001,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  0.5800000000000001,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  0.8900000000000001,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  0.8900000000000001,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  1.2000000000000002,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  1.2000000000000002,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  1.5100000000000002,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_2.gltf",
+                "position": [
+                  1.5100000000000002,
+                  0.55,
+                  -0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  90,
+                  -8
+                ]
+              },
+              {
+                "modele": "res://assets/decor/nature/fleurs_1.gltf",
+                "position": [
+                  1.8199999999999998,
+                  0.55,
+                  0.03
+                ],
+                "echelle": 0.18,
+                "rotation_deg": [
+                  75,
+                  270,
+                  8
+                ]
+              }
+            ],
+            "lineaire": true,
+            "derive_apres": {
+              "vitesse": [
+                -0.18,
+                0,
+                -1.05
+              ],
+              "duree": 35,
+              "si_fin": "recit.ch9_12_funerailles"
+            },
+            "yaw_deg": 100
+          },
+          {
+            "temps": 8,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              40.5,
+              0.06,
+              -36.8
+            ]
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 8,
+          "de": [
+            48,
+            4.8,
+            -36
+          ],
+          "a": [
+            48,
+            4.5,
+            -39
+          ],
+          "regard": [
+            42,
+            0.9,
+            -29
+          ],
+          "regard_fin": [
+            40.5,
+            0.9,
+            -34.8
+          ],
+          "champ": 43
+        }
+      ],
+      "persistant": true,
+      "inserts": {
+        "coque": {
+          "de": [
+            48,
+            4.5,
+            -39
+          ],
+          "point": [
+            40.5,
+            0.9,
+            -34.8
+          ],
+          "champ": 43
+        }
+      }
+    },
+    "fleuve_funerailles_chant": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 3,
+      "appoint": 0.25,
+      "poses": {
+        "repos": {},
+        "deuil": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            10,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -10,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "ekwalla": [
+          {
+            "temps": 0,
+            "position": [
+              23.4,
+              -7.8
+            ],
+            "yaw": -135,
+            "pose": "repos",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.7
+          },
+          {
+            "temps": 3,
+            "position": [
+              23.4,
+              -7.8
+            ],
+            "yaw": -40,
+            "pose": "deuil",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.8
+          }
+        ]
+      },
+      "heros": {},
+      "pieds_au_sol": {
+        "ekwalla": true
+      },
+      "repos_fixe": {
+        "ekwalla": 0
+      },
+      "debut_acteurs_courant": true,
+      "plans": [
+        {
+          "duree": 3,
+          "de": [
+            26,
+            1.8,
+            -11
+          ],
+          "regard": [
+            23.4,
+            1.35,
+            -7.8
+          ],
+          "champ": 38,
+          "inclure": [
+            "ekwalla"
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "deuil": {
+          "de": [
+            26,
+            1.8,
+            -11
+          ],
+          "point": [
+            23.4,
+            1.35,
+            -7.8
+          ],
+          "champ": 38,
+          "inclure": [
+            "ekwalla"
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "restaure_avant": [
+        "fleuve_funerailles_depart"
+      ]
+    },
+    "fleuve_funerailles_larmes": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 3,
+      "appoint": 0.25,
+      "poses": {
+        "repos": {},
+        "deuil": {
+          "Spine": [
+            11,
+            0,
+            0
+          ],
+          "Head": [
+            24,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -4,
+            0,
+            -6
+          ],
+          "RightArm": [
+            -4,
+            0,
+            6
+          ],
+          "LeftForeArm": [
+            -10,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -10,
+            0,
+            0
+          ],
+          "Spine2": [
+            6,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "etonde": [
+          {
+            "temps": 0,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "repos",
+            "souffle": 0.1,
+            "humeur": "tristesse",
+            "expression": 0.7
+          },
+          {
+            "temps": 3,
+            "position": [
+              -5,
+              0.6
+            ],
+            "yaw": -135,
+            "pose": "deuil",
+            "souffle": 0.6,
+            "humeur": "tristesse",
+            "expression": 0.8
+          }
+        ]
+      },
+      "heros": {},
+      "pieds_au_sol": {
+        "etonde": true
+      },
+      "repos_fixe": {
+        "etonde": 0
+      },
+      "debut_acteurs_courant": true,
+      "plans": [
+        {
+          "duree": 3,
+          "de": [
+            -3.4,
+            1.65,
+            2.4
+          ],
+          "regard": [
+            -5,
+            1.4,
+            0.6
+          ],
+          "champ": 34,
+          "inclure": [
+            "etonde"
+          ],
+          "distance_max": 6.0
+        }
+      ],
+      "inserts": {
+        "deuil": {
+          "de": [
+            -3.4,
+            1.65,
+            2.4
+          ],
+          "point": [
+            -5,
+            1.4,
+            0.6
+          ],
+          "champ": 34,
+          "inclure": [
+            "etonde"
+          ],
+          "distance_max": 6.0
+        }
+      },
+      "temoins": {
+        "etonde": {
+          "humeur": "tristesse",
+          "yeux_fermes": 0.55,
+          "duree_yeux": 1.7
+        }
+      },
+      "restaure_avant": [
+        "fleuve_funerailles_depart",
+        "fleuve_funerailles_chant",
+        "fleuve_funerailles_retour"
+      ]
+    },
+    "fleuve_funerailles_retour": {
+      "actif": false,
+      "lieux": {
+        "fleuve_region": {
+          "actif": true
+        }
+      },
+      "duree": 8,
+      "appoint": 0.2,
+      "poses": {
+        "assis": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "Head": [
+            3,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -85,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            -85,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            90,
+            0,
+            0
+          ],
+          "RightLeg": [
+            90,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -8,
+            0,
+            -8
+          ],
+          "RightArm": [
+            -8,
+            0,
+            8
+          ],
+          "LeftForeArm": [
+            -55,
+            0,
+            0
+          ],
+          "RightForeArm": [
+            -55,
+            0,
+            0
+          ]
+        },
+        "pousse_retour_0_3": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            12,
+            12,
+            12
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "tire_retour_0_3": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            12,
+            12,
+            12
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.08,
+            0.32
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.08,
+            0.32
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "pousse_retour_1_3": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            12,
+            12,
+            12
+          ],
+          "_prise_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "tire_retour_1_3": {
+          "Spine": [
+            -3,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            12,
+            12,
+            12
+          ],
+          "_prise_Right": [
+            0,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.08,
+            0.32
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.08,
+            0.32
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "retour_0_0": [
+          {
+            "temps": 0,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_0_1": [
+          {
+            "temps": 0,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_0_2": [
+          {
+            "temps": 0,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_0_3": [
+          {
+            "temps": 0,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.25,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.75,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 5,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.25,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.5,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_1_0": [
+          {
+            "temps": 0,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_1_1": [
+          {
+            "temps": 0,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_1_2": [
+          {
+            "temps": 0,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "assis",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ],
+        "retour_1_3": [
+          {
+            "temps": 0,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.25,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.75,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 5,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.25,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.5,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "pousse_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          }
+        ]
+      },
+      "heros": {},
+      "pieds_au_sol": {
+        "retour_0_0": true,
+        "retour_0_1": true,
+        "retour_0_2": true,
+        "retour_0_3": true,
+        "retour_1_0": true,
+        "retour_1_1": true,
+        "retour_1_2": true,
+        "retour_1_3": true
+      },
+      "repos_fixe": {
+        "retour_0_0": 0,
+        "retour_0_1": 0,
+        "retour_0_2": 0,
+        "retour_0_3": 0,
+        "retour_1_0": 0,
+        "retour_1_1": 0,
+        "retour_1_2": 0,
+        "retour_1_3": 0
+      },
+      "portage_mains": {
+        "retour_0_3": {
+          "Left": [
+            0.18,
+            1.24,
+            -0.23
+          ],
+          "Right": [
+            0.34,
+            1.03,
+            -0.23
+          ]
+        },
+        "retour_1_3": {
+          "Left": [
+            0.18,
+            1.24,
+            -0.23
+          ],
+          "Right": [
+            0.34,
+            1.03,
+            -0.23
+          ]
+        }
+      },
+      "objets": {
+        "pagaie_retour_0_3": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.28,
+            "acteur": "retour_0_3",
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
+          }
+        ],
+        "coque_retour_0": [
+          {
+            "type": "decor",
+            "id": "pirogue_5",
+            "temps": 0,
+            "position": [
+              47,
+              0.06,
+              -47
+            ],
+            "fige_flottaison": true,
+            "lineaire": true,
+            "yaw_deg": -105,
+            "passagers_locaux": {
+              "retour_0_0": {
+                "position": [
+                  -1.1,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              },
+              "retour_0_1": {
+                "position": [
+                  -0.050000000000000044,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              },
+              "retour_0_2": {
+                "position": [
+                  1.0,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              },
+              "retour_0_3": {
+                "position": [
+                  -2.05,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              }
+            }
+          },
+          {
+            "type": "decor",
+            "id": "pirogue_5",
+            "temps": 8,
+            "position": [
+              45.66,
+              0.06,
+              -42
+            ]
+          }
+        ],
+        "pagaie_retour_1_3": [
+          {
+            "type": "accessoire",
+            "temps": 0,
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.28,
+            "acteur": "retour_1_3",
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
+          }
+        ],
+        "coque_retour_1": [
+          {
+            "type": "decor",
+            "id": "pirogue_6",
+            "temps": 0,
+            "position": [
+              53,
+              0.06,
+              -51
+            ],
+            "fige_flottaison": true,
+            "lineaire": true,
+            "yaw_deg": -105,
+            "passagers_locaux": {
+              "retour_1_0": {
+                "position": [
+                  -1.1,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              },
+              "retour_1_1": {
+                "position": [
+                  -0.050000000000000044,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              },
+              "retour_1_2": {
+                "position": [
+                  1.0,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              },
+              "retour_1_3": {
+                "position": [
+                  -2.05,
+                  0.3,
+                  0
+                ],
+                "yaw_deg": -90
+              }
+            }
+          },
+          {
+            "type": "decor",
+            "id": "pirogue_6",
+            "temps": 8,
+            "position": [
+              51.66,
+              0.06,
+              -46
+            ]
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 8,
+          "de": [
+            59,
+            4,
+            -35
+          ],
+          "a": [
+            57.5,
+            3.8,
+            -33
+          ],
+          "regard": [
+            49,
+            1.5,
+            -45
+          ],
+          "regard_fin": [
+            47.8,
+            1.5,
+            -40.5
+          ],
+          "champ": 43
+        }
+      ],
+      "restaure_avant": [
+        "fleuve_funerailles_depart",
+        "fleuve_funerailles_chant"
+      ],
+      "paumes": {
+        "retour_0_3": {
+          "Left": {
+            "centre_m": [
+              0.02109914,
+              0.032006752,
+              0.04136092
+            ],
+            "normale": [
+              -0.059845,
+              -0.039896,
+              -0.99741
+            ],
+            "doigts": [
+              -0.000957,
+              0.999203,
+              -0.039911
+            ],
+            "pouce_releve_deg": 25,
+            "pouce_au_repos": true
+          },
+          "Right": {
+            "centre_m": [
+              -0.02077553,
+              0.02906652,
+              0.06150385
+            ],
+            "normale": [
+              0.119051,
+              -0.039684,
+              -0.992095
+            ],
+            "doigts": [
+              0.002091,
+              0.999209,
+              -0.039717
+            ],
+            "pouce_releve_deg": 25,
+            "pouce_au_repos": true
+          }
+        },
+        "retour_1_3": {
+          "Left": {
+            "centre_m": [
+              0.020381,
+              0.031528,
+              0.029392
+            ],
+            "normale": [
+              -0.059845,
+              -0.039896,
+              -0.99741
+            ],
+            "doigts": [
+              -0.000957,
+              0.999203,
+              -0.039911
+            ],
+            "pouce_releve_deg": 25,
+            "pouce_au_repos": true
+          },
+          "Right": {
+            "centre_m": [
+              -0.016846847,
+              0.027756948,
+              0.028764715
+            ],
+            "normale": [
+              0.119051,
+              -0.039684,
+              -0.992095
+            ],
+            "doigts": [
+              0.002091,
+              0.999209,
+              -0.039717
+            ],
+            "pouce_releve_deg": 25,
+            "pouce_au_repos": true
+          }
+        }
+      },
+      "inserts": {
+        "retour": {
+          "de": [
+            57.5,
+            3.8,
+            -33
+          ],
+          "point": [
+            47.8,
+            1.5,
+            -40.5
+          ],
+          "champ": 43
+        }
+      }
     }
   },
   "distribution": {
@@ -80929,6 +82570,104 @@
         "orientation_deg": 0,
         "si": "region.lacs & recit.ch6_02_patrouille"
       }
+    ],
+    "fleuve_region": [
+      {
+        "id": "retour_0_0",
+        "personnage": "villageois",
+        "corps": "enfant_bleu",
+        "position": [
+          47,
+          -47
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_0_1",
+        "personnage": "villageois",
+        "corps": "enfant_place",
+        "position": [
+          47,
+          -47
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_0_2",
+        "personnage": "villageois",
+        "corps": "enfant_bleu",
+        "position": [
+          47,
+          -47
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_0_3",
+        "personnage": "villageois",
+        "corps": "pecheur",
+        "position": [
+          47,
+          -47
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_1_0",
+        "personnage": "villageois",
+        "corps": "enfant_place",
+        "position": [
+          53,
+          -51
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_1_1",
+        "personnage": "villageois",
+        "corps": "enfant_bleu",
+        "position": [
+          53,
+          -51
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_1_2",
+        "personnage": "villageois",
+        "corps": "enfant_place",
+        "position": [
+          53,
+          -51
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      },
+      {
+        "id": "retour_1_3",
+        "personnage": "villageois",
+        "corps": "pecheuse",
+        "position": [
+          53,
+          -51
+        ],
+        "orientation_deg": 165,
+        "pendant": "ch9_12_funerailles",
+        "si": "fleuve.vannes=reprises"
+      }
     ]
   },
   "reprises_contextuelles": {
@@ -80944,7 +82683,8 @@
     "ch6_03_soins": "mbanda_patient_brule",
     "ch8_03_soir": "ekok_soin_enfant",
     "ch8_indice_jarres": "ekok_jarres",
-    "ch8_05_blesses": "ekok_soin_blesse"
+    "ch8_05_blesses": "ekok_soin_blesse",
+    "ch9_12_funerailles": "fleuve_funerailles_depart"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",
@@ -81023,6 +82763,13 @@
         "prise": "mbanda_patient_repos",
         "sauf_scene": "ch6_03_soins",
         "apres_nettoyage": true
+      }
+    ],
+    "fleuve_region": [
+      {
+        "si": "recit.ch9_12_funerailles",
+        "sauf_scene": "ch9_12_funerailles",
+        "prise": "fleuve_funerailles_depart"
       }
     ]
   },
@@ -81139,6 +82886,46 @@
         "apres": "aveu_renoncement",
         "avant_fin": true,
         "prise": "aveu_renoncement"
+      }
+    ],
+    "ch9_12_funerailles": [
+      {
+        "anciens_tableaux": [
+          ""
+        ],
+        "apres": "fleuve_funerailles_depart",
+        "prise": "fleuve_funerailles_depart",
+        "avant": "fleuve_funerailles_chant"
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "fleuve_funerailles_depart"
+        ],
+        "apres": "fleuve_funerailles_chant",
+        "prise": "fleuve_funerailles_chant",
+        "avant": "fleuve_funerailles_retour"
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "fleuve_funerailles_depart",
+          "fleuve_funerailles_chant"
+        ],
+        "apres": "fleuve_funerailles_retour",
+        "prise": "fleuve_funerailles_retour",
+        "avant": "fleuve_funerailles_larmes"
+      },
+      {
+        "anciens_tableaux": [
+          "",
+          "fleuve_funerailles_depart",
+          "fleuve_funerailles_chant",
+          "fleuve_funerailles_retour"
+        ],
+        "apres": "fleuve_funerailles_larmes",
+        "prise": "fleuve_funerailles_larmes",
+        "avant_fin": true
       }
     ]
   }

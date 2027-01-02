@@ -7,24 +7,52 @@
       "cinematique": true
     },
     {
+      "evenement": "jeu_scene",
+      "id": "fleuve_funerailles_depart",
+      "didascalie_montree": true
+    },
+    {
       "dit": "kame",
-      "texte": "(Dans la lumière du matin, la pirogue de Pa Eboa descend le fleuve, seule, couverte de fleurs. La vapeur monte de l'eau.)"
+      "texte": "(Dans la lumière du matin, la pirogue de Pa Eboa descend le fleuve, seule, couverte de fleurs. La vapeur monte de l'eau.)",
+      "plan": "insert",
+      "objet": "coque"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "fleuve_funerailles_chant",
+      "didascalie_montree": false
     },
     {
       "dit": "ekwalla",
-      "texte": "(Il chante, seul et lentement, le chant des piroguiers.)"
+      "texte": "(Il chante, seul et lentement, le chant des piroguiers.)",
+      "plan": "insert",
+      "objet": "deuil"
     },
     {
       "aller": "peur",
       "si": "!fleuve.vannes=reprises"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "fleuve_funerailles_retour",
+      "didascalie_montree": true
+    },
+    {
       "dit": "kame",
-      "texte": "(Derrière la pirogue, d'autres remontent des îles, pleines d'enfants qui rentrent chez eux.)"
+      "texte": "(Derrière la pirogue, d'autres remontent des îles, pleines d'enfants qui rentrent chez eux.)",
+      "plan": "insert",
+      "objet": "retour"
+    },
+    {
+      "evenement": "jeu_scene",
+      "id": "fleuve_funerailles_larmes",
+      "didascalie_montree": false
     },
     {
       "dit": "etonde",
-      "texte": "(Elle pleure devant tout le monde.)"
+      "texte": "(Elle pleure devant tout le monde.)",
+      "plan": "insert",
+      "objet": "deuil"
     },
     {
       "etiquette": "peur"

@@ -88,6 +88,7 @@ func run() -> void:
 			continue
 		pose.grounded = bool(spec.get("pieds_au_sol", {}).get(who, false))
 		pose.carry_targets=spec.get("portage_mains",{}).get(who,{})
+		pose.palm_overrides=spec.get("paumes",{}).get(who,{})
 		actors[who] = {"body": body.body, "model": model, "pose": pose,
 			"life": model.life.external if model.life != null else -1.0}
 		model.set_meta("garde_pose", true)

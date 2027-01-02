@@ -25,6 +25,9 @@ static func measured(skel: Skeleton3D, hand: String, exported: bool) -> Dictiona
 
 
 static func _entry(skel: Skeleton3D, hand: String) -> Dictionary:
+ var performed:=skel.get_node_or_null("JeuCorps") as PerformancePose
+ var side:=hand.trim_suffix("Hand")
+ if performed!=null and performed.palm_overrides.has(side):return performed.palm_overrides[side]
  var node: Node=skel.get_parent()
  while node!=null and not (node is CharacterModel or node is KameModel):node=node.get_parent()
  if node==null:return {}

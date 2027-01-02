@@ -41,6 +41,7 @@ var ground_contacts: Array[Dictionary] = []
 var last_ground_points: Array[Vector3] = []
 var _carry_idle:Dictionary={}
 var carry_targets:Dictionary={}
+var palm_overrides:Dictionary={}
 
 
 static func attach(model: CharacterModel) -> PerformancePose:
