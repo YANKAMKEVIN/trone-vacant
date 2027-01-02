@@ -259,17 +259,7 @@ func _apply(at: float) -> void:
 
 ## Réemploie un clip du dépôt au temps de la prise, sans le rejouer entre deux images.
 func _clip(model: CharacterModel, sample: Dictionary) -> bool:
-	var usage := str(sample.get("clip", ""))
-	if usage.is_empty(): return false
-	var clip := CombatClips.LIBRARY + "/" + CombatClips.clip_of(usage)
-	if not model.player.has_animation(clip): return false
-	if model.player.current_animation != clip: model.player.play(clip, 0.0)
-	var length := model.player.get_animation(clip).length
-	var time := length if bool(sample.get("clip_end", false)) else minf(float(sample.clip_time) * float(sample.clip_speed), length)
-	model.player.seek(time, true)
-	model.player.advance(0.0)
-	model.player.pause()
-	return true
+	return preload("res://game/story/performance_clip.gd").apply(model,sample)
 
 
 func _focus(shot: Dictionary, k: float) -> Vector3:
@@ -337,6 +327,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"regard_os": str(from.get("regard_os", "Head")),
 		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
 		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
+		"clip_blend": maxf(0.,float(from.get("transition_clip",0.))),
 		"clip_end": bool(to.get("clip_fin", false)) if u >= 1.0 else bool(from.get("clip_fin", false)),
 		"marche": speed > 0.1, "vitesse": speed}
 	if bool(spec.get("expressions_progressives",false)):
