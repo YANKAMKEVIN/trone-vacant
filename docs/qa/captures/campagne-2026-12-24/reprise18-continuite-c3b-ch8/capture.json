@@ -1,0 +1,12 @@
+{
+  "audio": false,
+  "capture_filtree_scene": "ch8_*",
+  "derniere_image_moteur": 78263,
+  "fps_film": 8,
+  "fps_simulation": 24,
+  "images": 11437,
+  "premiere_image_moteur": 29,
+  "rendus_parcours": 26433,
+  "reste_parcours_rendu_non_enregistre": true,
+  "source": "c3be731314b04c6d22530b43421993f32cf43564"
+}

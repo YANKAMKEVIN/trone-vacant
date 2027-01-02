@@ -1,0 +1,15 @@
+{
+  "source": "c3be731314b04c6d22530b43421993f32cf43564",
+  "fichier_local": "/private/tmp/c8-c3b-scenes.mp4",
+  "sha256": "d6bc2f0fa5b6738e45fdf49c1cc3fd093ace1394144c7fec33324d146ec0202e",
+  "duree_secondes": 1429.625,
+  "fps": 8,
+  "audio": false,
+  "filtre": "runner ch8_* avec queue de 1 seconde, d\u00e9placements hors sc\u00e8ne non enregistr\u00e9s",
+  "debut_extraits_sur_film_filtre": {
+    "ekok-avant.mp4": 100,
+    "camp-avant.mp4": 280,
+    "zoa-avant.mp4": 1040,
+    "bakary-avant.mp4": 1320
+  }
+}

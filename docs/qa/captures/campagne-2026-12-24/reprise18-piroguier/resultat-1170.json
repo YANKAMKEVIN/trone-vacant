@@ -1,0 +1,42 @@
+{
+  "audio": false,
+  "dialogues": [
+    {
+      "dit": "sika",
+      "frame": 0,
+      "texte": "(Des coupures de lance, une jambe brûlée. Elle soigne jusqu'à ce que ses mains tremblent.)"
+    },
+    {
+      "dit": "piroguier",
+      "frame": 159,
+      "texte": "On dit sur le fleuve qu'un fils du vieux roi soulève l'est. On dit aussi que la Lance a peur. Moi, je dis juste ce qu'on dit."
+    },
+    {
+      "dit": "kassoum",
+      "frame": 220,
+      "texte": "Les Collines ?"
+    },
+    {
+      "dit": "piroguier",
+      "frame": 281,
+      "texte": "Les Collines ont décroché leur gibet. Paie-moi, j'ai encore trois camps à voir avant l'aube."
+    },
+    {
+      "dit": "sika",
+      "frame": 342,
+      "texte": "(Un fils du vieux roi. Elle ne sait pas de qui il parle. Pourtant, quelque chose serre, sous sa tunique, contre la moitié de clé.)"
+    },
+    {
+      "dit": "yande",
+      "frame": 403,
+      "texte": "Demain, je t'emmène au vieux fromager. Si les racines te laissent passer, Kassoum t'écoutera."
+    }
+  ],
+  "images": 488,
+  "messager_parti": true,
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_finale": "fromager",
+  "scene_construite": true,
+  "source": "b03f292d21ed841210f90d123d78cf3111d0c872"
+}

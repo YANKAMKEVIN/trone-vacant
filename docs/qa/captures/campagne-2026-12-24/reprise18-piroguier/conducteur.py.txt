@@ -1,0 +1,25 @@
+import sys,subprocess,json,time,hashlib
+from pathlib import Path
+repo=Path.cwd();qa=Path('/private/tmp/codex-kossa-mother-play');sys.path.insert(0,str(repo/'tools/qa'))
+from campaign_audit import isolated_profile
+from compile_probe import compile_probe
+width=int(sys.argv[1]) if len(sys.argv)>1 else 1170
+assert width in [1170,960]
+print(compile_probe(qa,'res://build/ekok_messenger/impl.gd')['ok'],flush=True)
+manifest=json.loads((qa/'build/source-mbanda-final.json').read_text())['sources']
+changes=['tools/region/recit_foret.py','data/recit/declencheurs/foret_region.json','tests/integration/test_ekok_messenger.gd']
+for f in changes:manifest[f]=hashlib.sha256((qa/f).read_bytes()).hexdigest()
+def drift():return [f for f,h in manifest.items() if not (qa/f).exists() or hashlib.sha256((qa/f).read_bytes()).hexdigest()!=h]
+assert not drift(),drift()
+logpath=Path('/private/tmp/ekok-messenger-final-%d.log'%width)
+start=time.monotonic()
+with isolated_profile(qa):
+ cfg=qa/'override.cfg';old=cfg.read_text();cfg.write_text(old+'\n[display]\nwindow/size/mode=1\n')
+ try:
+  with logpath.open('w') as stream:
+   args=['nice','-n','10','/opt/homebrew/bin/godot','--path',str(qa),'--audio-driver','Dummy','--resolution',str(width)+'x540','--disable-vsync','--disable-render-loop','--fixed-fps','24','-s','res://build/ekok_messenger/run.gd']
+   if width==960:args+=['--','--qa-960']
+   p=subprocess.run(args,stdout=stream,stderr=subprocess.STDOUT,timeout=240)
+  result={'source':json.loads((qa/'build/source-mbanda-final.json').read_text())['commit'],'fichiers':len(manifest),'derive':drift(),'code':p.returncode,'secondes_reelles':time.monotonic()-start,'audio':'Dummy','profil_isole':True,'minimise_des_creation':True,'resolution':[width,540]};Path('/private/tmp/ekok-messenger-final-%d-execution.json'%width).write_text(json.dumps(result,indent=2));Path('/private/tmp/ekok-messenger-final-sources.json').write_text(json.dumps(manifest,indent=2));print(result,flush=True)
+  log=logpath.read_text();assert p.returncode==0 and not result['derive'] and not any(tag in log for tag in ['SCRIPT ERROR','ERROR:','WARNING:'])
+ finally:cfg.write_text(old)
