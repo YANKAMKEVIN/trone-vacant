@@ -1,7 +1,7 @@
 extends RefCounted
 ## Les mêmes moitiés de clé passent des mains de Nalé aux enfants, puis à leur cou.
 
-const OWNERS := {"pendentif": "res://game/story/performance_pendant.gd", "lien": "res://game/story/performance_bond.gd",
+const OWNERS := {"decor": "res://game/story/performance_decor.gd", "pendentif": "res://game/story/performance_pendant.gd", "lien": "res://game/story/performance_bond.gd",
  "animal": "res://game/story/performance_animal.gd",
  "accessoire": "res://game/story/performance_prop.gd", "soin": "res://game/story/performance_heal.gd",
  "marque": "res://game/story/performance_mark.gd", "gerbe": "res://game/story/performance_splash.gd",

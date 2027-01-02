@@ -24925,43 +24925,79 @@
           {
             "temps": 0,
             "position": [
-              -94.0,
+              -94,
               47.5
             ],
             "yaw": 0.0,
-            "pose": "pousse",
-            "souffle": 0.2
+            "pose": "pousse_loin",
+            "souffle": 0.1,
+            "contact": 0
           },
           {
-            "temps": 1.9,
+            "temps": 0.6,
             "position": [
-              -94.0,
-              46.8
+              -94,
+              47.15
             ],
             "yaw": 0.0,
-            "pose": "pousse",
-            "souffle": 0.2
+            "pose": "pousse_loin",
+            "souffle": 0.1,
+            "contact": 1
           },
           {
-            "temps": 2.8,
+            "temps": 1.2,
             "position": [
-              -94.0,
-              47.5
+              -94,
+              47.15
+            ],
+            "yaw": 0.0,
+            "pose": "pousse_contact",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              -94,
+              47.15
+            ],
+            "yaw": 0.0,
+            "pose": "pousse_contact",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              -94,
+              47.15
+            ],
+            "yaw": 0.0,
+            "pose": "pousse_retire",
+            "souffle": 0.1,
+            "contact": 1
+          },
+          {
+            "temps": 3.1,
+            "position": [
+              -94,
+              47.15
             ],
             "yaw": 0.0,
             "pose": "garde",
-            "souffle": 0.2
+            "souffle": 0.1,
+            "contact": 0
           },
           {
             "temps": 4.4,
             "position": [
-              -94.0,
-              47.5
+              -94,
+              47.15
             ],
             "yaw": 0.0,
             "pose": "garde",
-            "souffle": 0.2,
-            "regard": "ekwalla"
+            "souffle": 0.1,
+            "contact": 0
           }
         ],
         "modou": [
@@ -25153,6 +25189,36 @@
             -58,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.25,
+            0.15
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.05,
+            0.1
           ]
         },
         "a_kame": {
@@ -25443,6 +25509,36 @@
             -50,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.1,
+            0,
+            -0.05
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.03,
+            -0.12
           ]
         },
         "e_tire": {
@@ -25505,6 +25601,36 @@
             -82,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.01,
+            0,
+            0.2
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.02,
+            0.15
           ]
         },
         "pousse": {
@@ -25814,6 +25940,147 @@
             0,
             0
           ]
+        },
+        "pousse_loin": {
+          "Spine": [
+            26,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            -12,
+            0,
+            0
+          ],
+          "RightArm": [
+            -62,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -58,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0.24
+          ]
+        },
+        "pousse_contact": {
+          "Spine": [
+            26,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            -12,
+            0,
+            0
+          ],
+          "LeftUpLeg": [
+            -28,
+            0,
+            0
+          ],
+          "LeftLeg": [
+            30,
+            0,
+            0
+          ],
+          "RightUpLeg": [
+            14,
+            0,
+            0
+          ],
+          "RightArm": [
+            -62,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -58,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0.03
+          ]
+        },
+        "pousse_retire": {
+          "Spine": [
+            26,
+            0,
+            0
+          ],
+          "Spine2": [
+            10,
+            0,
+            0
+          ],
+          "Head": [
+            -12,
+            0,
+            0
+          ],
+          "RightArm": [
+            -62,
+            0,
+            6
+          ],
+          "RightForeArm": [
+            -14,
+            0,
+            0
+          ],
+          "LeftArm": [
+            -58,
+            0,
+            -6
+          ],
+          "LeftForeArm": [
+            -20,
+            0,
+            0
+          ],
+          "_offset_contact_Left": [
+            0,
+            0,
+            0.3
+          ]
         }
       },
       "objets": {
@@ -25828,11 +26095,14 @@
         ],
         "pagaie": [
           {
-            "type": "accessoire",
-            "arme": "pagaie",
             "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.335,
             "acteur": "ekwalla",
-            "os": "RightHand"
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
           }
         ],
         "lance_modou": [
@@ -25861,6 +26131,60 @@
             "acteur": "garde_b",
             "os": "LeftHand"
           }
+        ],
+        "coque": [
+          {
+            "temps": 0,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              43.6
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ],
+            "fige_flottaison": true
+          },
+          {
+            "temps": 2.3,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              43.6
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ]
+          },
+          {
+            "temps": 4.4,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              42.95
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ]
+          }
         ]
       },
       "pieds_au_sol": {
@@ -25882,16 +26206,16 @@
         },
         "ekwalla": {
           "point": [
-            -94.0,
+            -94,
             1.12,
-            45.6
+            44.95
           ],
           "de": [
-            -91.7,
-            1.31,
-            44.3
+            -92.7,
+            2.2,
+            42.550000000000004
           ],
-          "champ": 30
+          "champ": 38
         },
         "rive": {
           "point": [
@@ -25925,7 +26249,44 @@
           ],
           "champ": 50
         }
-      ]
+      ],
+      "portage_mains": {
+        "ekwalla": {
+          "Left": [
+            -0.05,
+            1.55,
+            -0.4
+          ],
+          "Right": [
+            0.58,
+            1.0,
+            -0.4
+          ]
+        }
+      },
+      "contacts": {
+        "pa_eboa": {
+          "Left": {
+            "point": [
+              -94,
+              1.25,
+              46.72
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              0,
+              1
+            ],
+            "direction_doigts": [
+              0,
+              1,
+              0
+            ],
+            "doigts_etendus": true
+          }
+        }
+      }
     },
     "rive_perche": {
       "actif": false,
@@ -26367,6 +26728,36 @@
             -58,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.25,
+            0.15
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.05,
+            0.1
           ]
         },
         "a_kame": {
@@ -26657,6 +27048,36 @@
             -50,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.1,
+            0,
+            -0.05
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.03,
+            -0.12
           ]
         },
         "e_tire": {
@@ -26719,6 +27140,36 @@
             -82,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.01,
+            0,
+            0.2
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.02,
+            0.15
           ]
         },
         "pousse": {
@@ -27082,11 +27533,14 @@
         ],
         "pagaie": [
           {
-            "type": "accessoire",
-            "arme": "pagaie",
             "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.335,
             "acteur": "ekwalla",
-            "os": "RightHand"
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
           }
         ],
         "lance_modou": [
@@ -27115,6 +27569,43 @@
             "acteur": "garde_b",
             "os": "LeftHand"
           }
+        ],
+        "coque": [
+          {
+            "temps": 0,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              42.2
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ],
+            "fige_flottaison": true
+          },
+          {
+            "temps": 5.2,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              41.2
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ]
+          }
         ]
       },
       "inserts": {
@@ -27133,16 +27624,16 @@
         },
         "ekwalla": {
           "point": [
-            -94.0,
+            -94,
             1.12,
-            45.6
+            43.2
           ],
           "de": [
-            -91.7,
-            1.31,
-            44.3
+            -92.7,
+            2.2,
+            40.800000000000004
           ],
-          "champ": 30
+          "champ": 38
         }
       },
       "plans": [
@@ -27179,7 +27670,21 @@
           ],
           "champ": 48
         }
-      ]
+      ],
+      "portage_mains": {
+        "ekwalla": {
+          "Left": [
+            -0.05,
+            1.55,
+            -0.4
+          ],
+          "Right": [
+            0.58,
+            1.0,
+            -0.4
+          ]
+        }
+      }
     },
     "rive_ordre": {
       "actif": false,
@@ -27246,7 +27751,7 @@
             "temps": 0,
             "position": [
               -94.0,
-              47.5
+              47.15
             ],
             "yaw": 0.0,
             "pose": "garde",
@@ -27397,6 +27902,36 @@
             -58,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            -0.25,
+            0.15
+          ],
+          "_offset_portage_Right": [
+            -0.06,
+            0.05,
+            0.1
           ]
         },
         "a_kame": {
@@ -27687,6 +28222,36 @@
             -50,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.1,
+            0,
+            -0.05
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.03,
+            -0.12
           ]
         },
         "e_tire": {
@@ -27749,6 +28314,36 @@
             -82,
             0,
             0
+          ],
+          "_prise_Left": [
+            28,
+            38,
+            26
+          ],
+          "_prise_Right": [
+            28,
+            38,
+            26
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0.01,
+            0,
+            0.2
+          ],
+          "_offset_portage_Right": [
+            0,
+            -0.02,
+            0.15
           ]
         },
         "pousse": {
@@ -28072,11 +28667,14 @@
         ],
         "pagaie": [
           {
-            "type": "accessoire",
-            "arme": "pagaie",
             "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
+            "hauteur": 2.335,
             "acteur": "ekwalla",
-            "os": "RightHand"
+            "os": "LeftHand",
+            "prise_deux_mains": true,
+            "rayon_hampe": 0.018
           }
         ],
         "lance_modou": [
@@ -28105,6 +28703,43 @@
             "acteur": "garde_b",
             "os": "LeftHand"
           }
+        ],
+        "coque": [
+          {
+            "temps": 0,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              42.95
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ],
+            "fige_flottaison": true
+          },
+          {
+            "temps": 1.6,
+            "type": "decor",
+            "id": "pirogue_13",
+            "position": [
+              -94,
+              0.06,
+              42.2
+            ],
+            "passagers": [
+              "kame",
+              "ekwalla",
+              "nafi",
+              "tidiane",
+              "abena"
+            ]
+          }
         ]
       },
       "pieds_au_sol": {
@@ -28123,6 +28758,19 @@
             46.6
           ],
           "champ": 30
+        },
+        "ekwalla": {
+          "point": [
+            -94,
+            1.12,
+            44.2
+          ],
+          "de": [
+            -92.7,
+            2.2,
+            41.800000000000004
+          ],
+          "champ": 38
         }
       },
       "plans": [
@@ -28140,7 +28788,24 @@
           ],
           "champ": 34
         }
-      ]
+      ],
+      "portage_mains": {
+        "ekwalla": {
+          "Left": [
+            -0.05,
+            1.55,
+            -0.4
+          ],
+          "Right": [
+            0.58,
+            1.0,
+            -0.4
+          ]
+        }
+      },
+      "allures_inversees": {
+        "pa_eboa": true
+      }
     },
     "tour_face": {
       "actif": false,
