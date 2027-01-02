@@ -81150,7 +81150,7 @@
           ],
           "Head": [
             10,
-            0,
+            -28,
             0
           ],
           "LeftArm": [
@@ -81183,7 +81183,7 @@
               23.4,
               -7.8
             ],
-            "yaw": -135,
+            "yaw": 0,
             "pose": "repos",
             "souffle": 0.1,
             "humeur": "tristesse",
@@ -81195,7 +81195,7 @@
               23.4,
               -7.8
             ],
-            "yaw": -40,
+            "yaw": 0,
             "pose": "deuil",
             "souffle": 0.1,
             "humeur": "tristesse",
@@ -81493,6 +81493,21 @@
             1,
             0,
             0
+          ],
+          "_offset_portage_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            0,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            40,
+            0,
+            0
           ]
         },
         "tire_retour_0_3": {
@@ -81528,13 +81543,13 @@
           ],
           "_offset_portage_Left": [
             0,
-            -0.08,
-            0.32
+            -0.03,
+            0.08
           ],
           "_offset_portage_Right": [
             0,
-            -0.08,
-            0.32
+            -0.03,
+            0.08
           ],
           "_doigts_repos_Left": [
             1,
@@ -81543,6 +81558,11 @@
           ],
           "_doigts_repos_Right": [
             1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            40,
             0,
             0
           ]
@@ -81587,6 +81607,21 @@
             1,
             0,
             0
+          ],
+          "_offset_portage_Left": [
+            0,
+            0,
+            0
+          ],
+          "_offset_portage_Right": [
+            0,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
           ]
         },
         "tire_retour_1_3": {
@@ -81622,13 +81657,13 @@
           ],
           "_offset_portage_Left": [
             0,
-            -0.08,
-            0.32
+            -0.03,
+            0.08
           ],
           "_offset_portage_Right": [
             0,
-            -0.08,
-            0.32
+            -0.03,
+            0.08
           ],
           "_doigts_repos_Left": [
             1,
@@ -81637,6 +81672,239 @@
           ],
           "_doigts_repos_Right": [
             1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ]
+        },
+        "sortie_retour_0_3": {
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            12,
+            12,
+            12
+          ],
+          "_offset_portage_Left": [
+            0,
+            0.25,
+            0.08
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.25,
+            0.08
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            40,
+            0,
+            0
+          ]
+        },
+        "retour_retour_0_3": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right": [
+            12,
+            12,
+            12
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            0.25,
+            0
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.25,
+            0
+          ],
+          "_pouce_Left": [
+            40,
+            0,
+            0
+          ]
+        },
+        "sortie_retour_1_3": {
+          "Spine": [
+            0,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            12,
+            12,
+            12
+          ],
+          "_prise_Right": [
+            0,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            0.23,
+            0.08
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.23,
+            0.08
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_pouce_Left": [
+            20,
+            0,
+            0
+          ]
+        },
+        "retour_retour_1_3": {
+          "Spine": [
+            6,
+            0,
+            0
+          ],
+          "Head": [
+            6,
+            0,
+            0
+          ],
+          "_portage_Left": [
+            1,
+            0,
+            0
+          ],
+          "_portage_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Left": [
+            12,
+            12,
+            12
+          ],
+          "_prise_Right": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_repos_Left": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_offset_portage_Left": [
+            0,
+            0.23,
+            0
+          ],
+          "_offset_portage_Right": [
+            0,
+            0.23,
+            0
+          ],
+          "_pouce_Left": [
+            20,
             0,
             0
           ]
@@ -81735,13 +82003,37 @@
             "expression": 0.3
           },
           {
-            "temps": 1.25,
+            "temps": 0.85,
             "position": [
               47,
               -47
             ],
             "yaw": 165,
             "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "sortie_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.9,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "retour_retour_0_3",
             "souffle": 0.08,
             "humeur": "tristesse",
             "expression": 0.3
@@ -81759,13 +82051,37 @@
             "expression": 0.3
           },
           {
-            "temps": 3.75,
+            "temps": 3.35,
             "position": [
               47,
               -47
             ],
             "yaw": 165,
             "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "sortie_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "retour_retour_0_3",
             "souffle": 0.08,
             "humeur": "tristesse",
             "expression": 0.3
@@ -81783,13 +82099,37 @@
             "expression": 0.3
           },
           {
-            "temps": 6.25,
+            "temps": 5.85,
             "position": [
               47,
               -47
             ],
             "yaw": 165,
             "pose": "tire_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "sortie_retour_0_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.9,
+            "position": [
+              47,
+              -47
+            ],
+            "yaw": 165,
+            "pose": "retour_retour_0_3",
             "souffle": 0.08,
             "humeur": "tristesse",
             "expression": 0.3
@@ -81911,13 +82251,37 @@
             "expression": 0.3
           },
           {
-            "temps": 1.25,
+            "temps": 0.85,
             "position": [
               53,
               -51
             ],
             "yaw": 165,
             "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.3,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "sortie_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.9,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "retour_retour_1_3",
             "souffle": 0.08,
             "humeur": "tristesse",
             "expression": 0.3
@@ -81935,13 +82299,37 @@
             "expression": 0.3
           },
           {
-            "temps": 3.75,
+            "temps": 3.35,
             "position": [
               53,
               -51
             ],
             "yaw": 165,
             "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "sortie_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 4.4,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "retour_retour_1_3",
             "souffle": 0.08,
             "humeur": "tristesse",
             "expression": 0.3
@@ -81959,13 +82347,37 @@
             "expression": 0.3
           },
           {
-            "temps": 6.25,
+            "temps": 5.85,
             "position": [
               53,
               -51
             ],
             "yaw": 165,
             "pose": "tire_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "sortie_retour_1_3",
+            "souffle": 0.08,
+            "humeur": "tristesse",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.9,
+            "position": [
+              53,
+              -51
+            ],
+            "yaw": 165,
+            "pose": "retour_retour_1_3",
             "souffle": 0.08,
             "humeur": "tristesse",
             "expression": 0.3
@@ -82020,26 +82432,26 @@
       "portage_mains": {
         "retour_0_3": {
           "Left": [
-            0.18,
-            1.24,
-            -0.23
+            0,
+            1.43,
+            -0.18
           ],
           "Right": [
-            0.34,
-            1.03,
-            -0.23
+            0.24,
+            1.1,
+            -0.18
           ]
         },
         "retour_1_3": {
           "Left": [
-            0.18,
-            1.24,
-            -0.23
+            0,
+            1.43,
+            -0.18
           ],
           "Right": [
-            0.34,
-            1.03,
-            -0.23
+            0.24,
+            1.1,
+            -0.18
           ]
         }
       },
@@ -82048,12 +82460,49 @@
           {
             "type": "accessoire",
             "temps": 0,
-            "modele": "res://assets/decor/recit/pagaie_bois.tscn",
-            "hauteur": 2.28,
+            "modele": "res://assets/decor/recit/pagaie_prise_haute.tscn",
+            "hauteur": 2.155,
             "acteur": "retour_0_3",
             "os": "LeftHand",
             "prise_deux_mains": true,
-            "rayon_hampe": 0.018
+            "rayon_hampe": 0.022,
+            "poignets_stables": true,
+            "poignets_reference": {
+              "Left": [
+                [
+                  -0.167856097221375,
+                  -0.448183566331863,
+                  -0.878040909767151
+                ],
+                [
+                  0.98449182510376,
+                  -0.122281678020954,
+                  -0.125789478421211
+                ],
+                [
+                  -0.0509915351867676,
+                  -0.885538637638092,
+                  0.46175879240036
+                ]
+              ],
+              "Right": [
+                [
+                  -0.778290987014771,
+                  0.354232490062714,
+                  -0.518442392349243
+                ],
+                [
+                  -0.222309798002243,
+                  -0.927644193172455,
+                  -0.300091236829758
+                ],
+                [
+                  -0.587232112884521,
+                  -0.11830347776413,
+                  0.800726413726807
+                ]
+              ]
+            }
           }
         ],
         "coque_retour_0": [
@@ -82120,11 +82569,48 @@
             "type": "accessoire",
             "temps": 0,
             "modele": "res://assets/decor/recit/pagaie_bois.tscn",
-            "hauteur": 2.28,
+            "hauteur": 2.4,
             "acteur": "retour_1_3",
             "os": "LeftHand",
             "prise_deux_mains": true,
-            "rayon_hampe": 0.018
+            "rayon_hampe": 0.022,
+            "poignets_stables": true,
+            "poignets_reference": {
+              "Left": [
+                [
+                  -0.605796158313751,
+                  0.397604018449783,
+                  -0.689145922660828
+                ],
+                [
+                  0.795534133911133,
+                  0.315427601337433,
+                  -0.517330586910248
+                ],
+                [
+                  0.0116829192265868,
+                  -0.861635982990265,
+                  -0.507392406463623
+                ]
+              ],
+              "Right": [
+                [
+                  -0.962992429733276,
+                  0.182604268193245,
+                  -0.198245823383331
+                ],
+                [
+                  0.00161869544535875,
+                  -0.731596171855927,
+                  -0.681736350059509
+                ],
+                [
+                  -0.269523799419403,
+                  -0.656827747821808,
+                  0.704225897789001
+                ]
+              ]
+            }
           }
         ],
         "coque_retour_1": [
@@ -82221,9 +82707,9 @@
         "retour_0_3": {
           "Left": {
             "centre_m": [
-              0.02109914,
-              0.032006752,
-              0.04136092
+              0.020542581,
+              0.031635719,
+              0.032085007
             ],
             "normale": [
               -0.059845,
@@ -82240,9 +82726,9 @@
           },
           "Right": {
             "centre_m": [
-              -0.02077553,
-              0.02906652,
-              0.06150385
+              -0.017680204,
+              0.028034736,
+              0.03570938
             ],
             "normale": [
               0.119051,
@@ -82261,9 +82747,9 @@
         "retour_1_3": {
           "Left": {
             "centre_m": [
-              0.020381,
-              0.031528,
-              0.029392
+              0.020081775,
+              0.03132852,
+              0.02440495
             ],
             "normale": [
               -0.059845,
@@ -82280,9 +82766,9 @@
           },
           "Right": {
             "centre_m": [
-              -0.016846847,
-              0.027756948,
-              0.028764715
+              -0.016489694,
+              0.027637896,
+              0.02578843
             ],
             "normale": [
               0.119051,

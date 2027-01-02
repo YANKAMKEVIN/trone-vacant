@@ -4,12 +4,25 @@ extends SkeletonModifier3D
 var item: Node3D
 var frame: Node3D
 var radius := .018
+var stable_wrists:bool=false
+var wrist_bases:Dictionary={}
 var contacts: Dictionary = {}
 var grip_local := Vector3.ZERO
 
 func _process_modification_with_delta(_delta: float) -> void:
 	if is_queued_for_deletion() or not is_instance_valid(item) or not is_instance_valid(frame): return
 	var skeleton := get_skeleton()
+	if stable_wrists:
+		var performed:=skeleton.get_node_or_null("JeuCorps") as PerformancePose
+		if performed!=null and not performed.last_head_valid:return
+		for side:String in ["Left","Right"]:
+			var bone:=DialoguePose.bone_of(skeleton,side+"Hand")
+			if bone<0:continue
+			var pose:=skeleton.get_bone_global_pose(bone)
+			if not wrist_bases.has(side):wrist_bases[side]=(frame.global_basis.inverse()*skeleton.global_basis*pose.basis).orthonormalized()
+			var size:Vector3=(skeleton.global_basis*pose.basis).get_scale()
+			pose.basis=skeleton.global_basis.inverse()*frame.global_basis.orthonormalized()*(wrist_bases[side] as Basis)*Basis.from_scale(size)
+			skeleton.set_bone_global_pose(bone,pose)
 	var left := PerformanceReach.palm(skeleton, "LeftHand", false)
 	var right := PerformanceReach.palm(skeleton, "RightHand", false)
 	if left.is_empty() or right.is_empty(): return
@@ -38,7 +51,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 		mesh.force_update_transform()
 	contacts = {"Left": a, "Right": b, "ecart": a.distance_to(b)}
 
-static func bind(root: Node3D, skeleton: Skeleton3D, body: Node3D, shaft_radius: float) -> void:
+static func bind(root: Node3D, skeleton: Skeleton3D, body: Node3D, shaft_radius: float, hold_wrists:bool=false, references:Dictionary={}) -> void:
 	if root.has_meta("attache_deux_mains"):
 		var previous := instance_from_id(int(root.get_meta("attache_deux_mains"))) as Node
 		if is_instance_valid(previous): previous.queue_free()
@@ -46,6 +59,10 @@ static func bind(root: Node3D, skeleton: Skeleton3D, body: Node3D, shaft_radius:
 	attachment.item = root
 	attachment.frame = body
 	attachment.radius = shaft_radius
+	attachment.stable_wrists = hold_wrists
+	for side:String in references:
+		var r:Array=references[side]
+		attachment.wrist_bases[side]=Basis(Vector3(r[0][0],r[0][1],r[0][2]),Vector3(r[1][0],r[1][1],r[1][2]),Vector3(r[2][0],r[2][1],r[2][2])).orthonormalized()
 	var marker := root.find_child("Prise", true, false) as Node3D
 	if marker != null: attachment.grip_local = root.to_local(marker.global_position)
 	root.top_level = true

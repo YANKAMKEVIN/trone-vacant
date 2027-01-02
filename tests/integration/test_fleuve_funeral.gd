@@ -125,7 +125,7 @@ func test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing
   var grip:=item.find_child("Prise",true,false) as Node3D;var local_grip:=item.to_local(grip.global_position)
   var blade:=item.find_child("Pale",true,false) as MeshInstance3D;var local_tip:=item.to_local(blade.to_global(Vector3(0,.33,0)))
   var local_blade:=item.global_transform.affine_inverse()*blade.global_transform
-  var wet:=0
+  var wet:=0;var dry:=0
   var hull:=place.get_node("Salle/Batisses/pirogue_"+str(5 if who=="retour_0_3" else 6)) as Node3D
   for n in 17:
    var at:=float(n)*.5;take._apply(at);await wait_process_frames(2);probe.requested=true
@@ -133,11 +133,21 @@ func test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing
     await wait_process_frames(1)
     if not probe.requested:break
    assert_false(probe.requested)
-   for side:String in ["Left","Right"]:assert_almost_eq(float(probe.report.paumes[side]),.018,.003,"la vraie paume touche la hampe")
+   for side:String in ["Left","Right"]:
+    assert_almost_eq(float(probe.report.paumes[side]),.022,.003,"la vraie paume touche la hampe")
+    var skel:=model.skeleton;var indices:Array=[]
+    for suffix:String in ["Arm","ForeArm","Hand"]:indices.append(DialoguePose.bone_of(skel,side+suffix))
+    var rest:Array[Vector3]=[]
+    for bone:int in indices:rest.append(skel.global_transform*skel.get_bone_global_rest(bone).origin)
+    var sample:=take._sample(take.spec.acteurs[who],at);var base:Array=take.spec.portage_mains[who][side];var shift:Array=sample.pose.get("_offset_portage_"+side,[0,0,0])
+    var wanted:=model.to_global(Vector3(base[0]+shift[0],base[1]+shift[1],base[2]+shift[2]))
+    var shoulder:Vector3=take.actors[who].pose.last_points[side+"Arm"]
+    assert_lt(shoulder.distance_to(wanted),rest[0].distance_to(rest[1])+rest[1].distance_to(rest[2])-.008,"cible dans la vraie portée du bras, sans butée IK")
    assert_lt(float(probe.report.erreur_os),.0001,"longueurs des bras conservées")
    var actual:Transform3D=probe.report.transform;var tip:Vector3=actual*local_tip
    assert_gt(tip.y,place.layout.ground_y(tip.x,tip.z)+.02,"la pale ne racle pas le fond")
    if tip.y<=.025 and tip.y>-.65:wet+=1
+   if tip.y>.06:dry+=1
    var floor_gap:=INF
    for vertex:Vector3 in blade.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
     var point:Vector3=actual*local_blade*vertex;floor_gap=minf(floor_gap,point.y-place.layout.ground_y(point.x,point.z))
@@ -150,6 +160,7 @@ func test_rowers_hold_their_paddles_rigidly_and_reach_the_water_without_crossing
    assert_eq(intersections,0,"la pagaie sort par-dessus le bord")
    measurements.append({"acteur":who,"temps":at,"pale_y":tip.y,"fond_y":place.layout.ground_y(tip.x,tip.z),"marge_pale_fond":floor_gap,"croisements_coque":intersections,"paumes":probe.report.paumes,"erreur_os":probe.report.erreur_os})
   assert_gte(wet,3,"la pale touche réellement l'eau au cours de plusieurs coups")
+  assert_gte(dry,2,"la pale ressort avant la récupération, au lieu de repousser sous l'eau")
  var out:=OS.get_environment("TV_QA_FUNERAL_PADDLES")
  if not out.is_empty():FileAccess.open(out,FileAccess.WRITE).store_string(JSON.stringify(measurements,"  "))
  await _end(place)
@@ -167,7 +178,9 @@ func test_rower_grips_touch_real_skin_without_cutting_the_fingers():
  for who:String in ["retour_0_3","retour_1_3"]:
   var item:Node3D=take.objects["pagaie_"+who].node;var model:CharacterModel=take.actors[who].model
   var shaft:=item.find_child("Hampe",true,false) as MeshInstance3D
-  var local_mesh:=item.global_transform.affine_inverse()*shaft.global_transform
+  var meshes:Array=[]
+  for mesh:MeshInstance3D in item.find_children("*","MeshInstance3D",true,false):
+   if mesh.visible:meshes.append({"mesh":mesh.mesh,"local":item.global_transform.affine_inverse()*mesh.global_transform})
   var rigid=load("res://tests/helpers/rigid_weapon_grip_probe.gd").new();rigid.weapon=item;model.skeleton.add_child(rigid)
   for side:String in ["Left","Right"]:
    var hand=load("res://tests/helpers/skin_contact_probe.gd").new();hand.model=model;hand.side=side;model.skeleton.add_child(hand)
@@ -178,9 +191,11 @@ func test_rower_grips_touch_real_skin_without_cutting_the_fingers():
      await wait_process_frames(1)
      if not hand.requested and not rigid.requested:break
     assert_false(hand.requested);assert_false(rigid.requested);assert_eq(hand.frame,int(rigid.report.frame))
-    var rendered:Transform3D=(rigid.report.transform as Transform3D)*local_mesh
-    var faces:=shaft.mesh.get_faces();wood.triangles=[]
-    for i in range(0,faces.size()-2,3):wood.triangles.append([rendered*faces[i],rendered*faces[i+1],rendered*faces[i+2]])
+    wood.triangles=[]
+    for geometry:Dictionary in meshes:
+     var rendered:Transform3D=(rigid.report.transform as Transform3D)*(geometry.local as Transform3D)
+     var faces:PackedVector3Array=(geometry.mesh as Mesh).get_faces()
+     for i in range(0,faces.size()-2,3):wood.triangles.append([rendered*faces[i],rendered*faces[i+1],rendered*faces[i+2]])
     var cross:Dictionary=load("res://tests/helpers/skin_intersections.gd").measure(hand,wood)
     var near=load("res://tests/helpers/triangle_nearest.gd");var search=near.build(wood.triangles);var gap:=INF
     for point:Vector3 in hand.points:gap=minf(gap,sqrt(float(near.nearest(point,search,wood.triangles).distance)))
@@ -190,3 +205,41 @@ func test_rower_grips_touch_real_skin_without_cutting_the_fingers():
  var out:=OS.get_environment("TV_QA_FUNERAL_SKIN")
  if not out.is_empty():FileAccess.open(out,FileAccess.WRITE).store_string(JSON.stringify(rows,"  "))
  await _end(place)
+
+func test_ekwallas_feet_do_not_pivot_without_a_step_while_he_watches_the_departure():
+ var place:=await _place();var take:=_take(place,IDS[1]);take.set_process(false)
+ var actor:Dictionary=take.actors.ekwalla;var before:Dictionary={}
+ for at:float in [0.,.75,1.5,2.25,3.]:
+  take._apply(at);await wait_process_frames(3)
+  assert_almost_eq((actor.body as Node3D).rotation.y,0.,.001,"seul le regard accompagne le bateau, pas une rotation des pieds plantés")
+  for side:String in ["LeftFoot","RightFoot"]:
+   var point:Vector3=actor.pose.last_points[side]
+   if not before.has(side):before[side]=point
+   assert_lt(point.distance_to(before[side]),.001,"le pied reste sur son appui")
+ await _end(place)
+
+func test_grips_restore_the_same_real_skin_pose_without_sampling_the_animation_start():
+ var baseline:Dictionary={}
+ for restored:bool in [false,true]:
+  var place:=await _place();var take:=_take(place,IDS[2],restored);take.set_process(false)
+  if not restored:take._apply(0.);await wait_process_frames(3)
+  take._apply(8.);await wait_process_frames(3)
+  for who:String in ["retour_0_3","retour_1_3"]:
+   var model:CharacterModel=take.actors[who].model;var item:Node3D=take.objects["pagaie_"+who].node
+   var rigid=load("res://tests/helpers/rigid_weapon_grip_probe.gd").new();rigid.weapon=item;model.skeleton.add_child(rigid)
+   for side:String in ["Left","Right"]:
+    var hand=load("res://tests/helpers/skin_contact_probe.gd").new();hand.model=model;hand.side=side;model.skeleton.add_child(hand)
+    hand.requested=true;rigid.requested=true
+    for i in 4:
+     await wait_process_frames(1)
+     if not hand.requested and not rigid.requested:break
+    assert_false(hand.requested);assert_false(rigid.requested);assert_eq(hand.frame,int(rigid.report.frame))
+    var inverse:Transform3D=(rigid.report.transform as Transform3D).affine_inverse();var local:Array=[]
+    for point:Vector3 in hand.points:local.append(inverse*point)
+    var key:=who+side
+    if not restored:baseline[key]=local
+    else:
+     assert_eq(local.size(),baseline[key].size());var maximum:=0.
+     for i in mini(local.size(),baseline[key].size()):maximum=maxf(maximum,(local[i] as Vector3).distance_to(baseline[key][i]))
+     assert_lt(maximum,.001,"même vraie peau autour du même objet en reprise et en lecture complète")
+  await _end(place)

@@ -92,7 +92,7 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 		item.global_position = holder.global_position + (body.frame as Node3D).global_basis.orthonormalized() * Vector3(offset[0], offset[1], offset[2])
 		item.global_basis = (body.frame as Node3D).global_basis.orthonormalized() * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle")))
 		if bool(phase.get("prise_deux_mains", false)):
-			(load("res://game/story/performance_two_hand_prop.gd") as GDScript).bind(item, skeleton, body.frame, float(phase.get("rayon_hampe", .018)))
+			(load("res://game/story/performance_two_hand_prop.gd") as GDScript).bind(item, skeleton, body.frame, float(phase.get("rayon_hampe", .018)),bool(phase.get("poignets_stables",false)),phase.get("poignets_reference",{}))
 		if bool(phase.get("prise_une_main",false)):
 			preload("res://game/story/performance_one_hand_prop.gd").bind(item,skeleton,body.frame,str(phase.get("os","RightHand")).trim_suffix("Hand"),float(phase.get("rayon_hampe",.018)),phase.get("prise_main_m",[]))
 		if bool(phase.get("prise_tissu",false)):
