@@ -1,0 +1,11 @@
+{
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "patch_non_committe": {
+    "tests/integration/test_fleuve_bank_fall.gd": "483690902e0aca945cf42bdacef4e7856ba69d06353948bf02171e1a5f2836a7"
+  },
+  "derive": [],
+  "code": 1,
+  "secondes_reelles": 10.324998833239079,
+  "headless": true,
+  "audio": "Dummy"
+}

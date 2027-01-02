@@ -1,0 +1,32 @@
+{
+  "audio": false,
+  "dialogues": [
+    {
+      "dit": "pa_eboa",
+      "frame": 105,
+      "texte": "(Il pousse la pirogue dans le courant, et reste sur la berge, la perche à la main.)"
+    },
+    {
+      "dit": "pa_eboa",
+      "frame": 216,
+      "texte": "Ekwalla, rame. Ne te retourne pas."
+    },
+    {
+      "dit": "kame",
+      "frame": 413,
+      "texte": "(Ekwalla rame. Derrière eux, la perche tombe dans l'eau.)"
+    },
+    {
+      "dit": "ekwalla",
+      "frame": 486,
+      "texte": "(Il rame sans s'arrêter.) Tous les quatre. Il vous a tous ramenés. Il aurait été fier."
+    }
+  ],
+  "images": 559,
+  "origine": "vraie entrée QA ch9_08 sur 19c, ciblage reconstruit après le combat, non joué ici",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "rive_terminee": true,
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94"
+}

@@ -1,0 +1,11 @@
+{
+  "commit": "a36d716ee2711f61c0e3579e80f37d3a95e9f944",
+  "source_capture": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "patch_correspond_au_commit": {
+    "data/recit/interpretation_3d.json": true,
+    "data/lieux/fleuve_region.json": true,
+    "data/personnages/appuis_surface.json": true,
+    "game/characters/performance_pose.gd": true,
+    "game/characters/performance_foot_surface.gd": true
+  }
+}

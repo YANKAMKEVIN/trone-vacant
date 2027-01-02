@@ -1,0 +1,16 @@
+{
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "patch_non_committe": {
+    "tests/integration/test_fleuve_bank_fall.gd": "462cb56e71ba06a9fae98c8f5dd54d880ce451dd28596f1f2657fbb2c5a31849",
+    "data/recit/interpretation_3d.json": "7595b044936363523fea6a63db3e306d426cfc0adf5f5091e92786b067d335a8",
+    "data/lieux/fleuve_region.json": "e671d40a7d17ed07fc2936a5add7e29fb84ef32098fc28dd12bd30cf81627c9d",
+    "data/personnages/appuis_surface.json": "f1f04fc3151930bdd874e635cbf030f28cd1887673e12f2f180d00a0b5a53a7b",
+    "game/characters/performance_pose.gd": "b137e0c5542bc9a68565d23c6f1db0c104cb946b77ba0f005438bc89016f6d6c",
+    "game/characters/performance_foot_surface.gd": "e42bf1e3d3bd37fb47f836df6e065997f3a6f49634fa34a980ed5936ca39d893"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 24.20831995876506,
+  "headless": true,
+  "audio": "Dummy"
+}

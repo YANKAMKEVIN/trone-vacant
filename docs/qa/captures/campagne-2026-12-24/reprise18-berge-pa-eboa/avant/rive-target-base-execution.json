@@ -1,0 +1,11 @@
+{
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "patch_QA": {},
+  "prototype_hors_jeu": false,
+  "code": 0,
+  "secondes_reelles": 14.23063737526536,
+  "derive": [],
+  "audio": "Dummy",
+  "profil_isole": true,
+  "minimise_des_creation": true
+}

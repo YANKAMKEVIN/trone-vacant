@@ -1,0 +1,14 @@
+{
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "patch_QA": {
+    "data/recit/interpretation_3d.json": "832299d731bb790d4e0ed7d6029f634e795953954ba3f0f5c55bd7c9d5e573d7",
+    "data/lieux/fleuve_region.json": "e671d40a7d17ed07fc2936a5add7e29fb84ef32098fc28dd12bd30cf81627c9d"
+  },
+  "prototype_hors_jeu": true,
+  "code": 0,
+  "secondes_reelles": 14.052027167286724,
+  "derive": [],
+  "audio": "Dummy",
+  "profil_isole": true,
+  "minimise_des_creation": true
+}

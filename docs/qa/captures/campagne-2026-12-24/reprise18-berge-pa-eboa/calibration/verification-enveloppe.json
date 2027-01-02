@@ -1,0 +1,113 @@
+{
+  "points_existants": 31,
+  "nouveaux_points_de_minimum": 4,
+  "nouveaux": [
+    {
+      "liaisons": [
+        {
+          "os": "mixamorig_LeftToeBase",
+          "poids": 0.616815448,
+          "point": [
+            -0.07228516,
+            -0.034058757,
+            -0.122118615
+          ]
+        },
+        {
+          "os": "mixamorig_LeftFoot",
+          "poids": 0.383184552,
+          "point": [
+            -0.017694637,
+            0.178632557,
+            -0.14210175
+          ]
+        }
+      ]
+    },
+    {
+      "liaisons": [
+        {
+          "os": "mixamorig_LeftUpLeg",
+          "poids": 0.809765756,
+          "point": [
+            -0.039939992,
+            0.115483224,
+            -0.16706197
+          ]
+        },
+        {
+          "os": "mixamorig_Hips",
+          "poids": 0.190234229,
+          "point": [
+            0.150640011,
+            -0.170333564,
+            -0.208959073
+          ]
+        }
+      ]
+    },
+    {
+      "liaisons": [
+        {
+          "os": "mixamorig_Spine",
+          "poids": 0.563881874,
+          "point": [
+            0.135350004,
+            0.095683336,
+            -0.163056195
+          ]
+        },
+        {
+          "os": "mixamorig_Spine1",
+          "poids": 0.387777537,
+          "point": [
+            0.135350004,
+            -0.030294418,
+            -0.163056165
+          ]
+        },
+        {
+          "os": "mixamorig_Hips",
+          "poids": 0.048340581,
+          "point": [
+            0.135350004,
+            0.17939651,
+            -0.189429075
+          ]
+        }
+      ]
+    },
+    {
+      "liaisons": [
+        {
+          "os": "mixamorig_Hips",
+          "poids": 0.70940721,
+          "point": [
+            0.091560006,
+            -0.001313448,
+            -0.217089087
+          ]
+        },
+        {
+          "os": "mixamorig_LeftUpLeg",
+          "poids": 0.15857175,
+          "point": [
+            0.01914002,
+            -0.053254247,
+            -0.179772556
+          ]
+        },
+        {
+          "os": "mixamorig_Spine",
+          "poids": 0.132005796,
+          "point": [
+            0.091560006,
+            -0.079530954,
+            -0.215220809
+          ]
+        }
+      ]
+    }
+  ],
+  "collecte_pas_validation": true
+}

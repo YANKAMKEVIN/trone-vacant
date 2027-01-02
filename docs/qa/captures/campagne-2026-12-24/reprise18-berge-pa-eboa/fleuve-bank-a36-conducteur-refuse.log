@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_31914] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[31m[GUT ERROR]:  [0mThe hook script [res://build/ekok_night_audio_drain.gd] does not exist.
+[31m[GUT ERROR]:  [0mSomething went wrong and the run was aborted.

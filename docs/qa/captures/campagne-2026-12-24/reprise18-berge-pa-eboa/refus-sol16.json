@@ -1,0 +1,13 @@
+{
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94",
+  "patch_non_committe": {
+    "tests/integration/test_fleuve_bank_fall.gd": "c93d56f158f205713ba5de704054d0f258b280d92574bc5a3cce01b41273e732",
+    "data/recit/interpretation_3d.json": "7f48f52a95faf7444fccc2d16a106d2a0e2f2cbbdd58a6d4cc70f678a30936d8",
+    "data/lieux/fleuve_region.json": "e671d40a7d17ed07fc2936a5add7e29fb84ef32098fc28dd12bd30cf81627c9d"
+  },
+  "derive": [],
+  "code": 1,
+  "secondes_reelles": 21.94231816707179,
+  "headless": true,
+  "audio": "Dummy"
+}

@@ -1,0 +1,43 @@
+import sys,json,hashlib,subprocess,time
+from pathlib import Path
+root=Path.cwd();qa=Path('/private/tmp/codex-kossa-mother-play');sys.path.insert(0,str(root/'tools/qa'))
+from campaign_audit import isolated_profile
+from compile_probe import compile_probe
+variant=sys.argv[1];assert variant in ['base','camera','camera_clear','camera_ground']
+meta=json.loads((qa/'build/source-mbanda-final.json').read_text());manifest=meta['sources'];path='data/recit/interpretation_3d.json'
+base=subprocess.check_output(['git','show',meta['commit']+':'+path]);(qa/path).write_bytes(base)
+other='data/lieux/fleuve_region.json';(qa/other).write_bytes(subprocess.check_output(['git','show',meta['commit']+':'+other]))
+assert all(hashlib.sha256((qa/f).read_bytes()).hexdigest()==h for f,h in manifest.items())
+patch={}
+if variant!='base':
+ data=json.loads(base);take=data['scenes']['rive_perche']
+ take['plans']=[{'duree':1.6,'de':[-90.,2.4,47.7],'regard':[-94.2,1.1,49.0],'champ':48},{'duree':3.6,'de':[-91.6,2.6,48.2],'regard':[-94.2,.9,49.1],'champ':50}]
+ take['inserts']['perche']={'point':[-94.,.38,48.0],'de':[-90.8,2.8,48.6],'champ':52}
+ (qa/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');patch[path]=hashlib.sha256((qa/path).read_bytes()).hexdigest()
+if variant in ['camera_clear','camera_ground']:
+ river=json.loads((qa/other).read_text());removed=[]
+ for sow in river['semis_region']:
+  if sow['piece']=='paletuvier_b':
+   removed=[p for p in sow['points'] if (p[0]+94)**2+(p[1]-49)**2<9]
+   sow['points']=[p for p in sow['points'] if p not in removed]
+ river['blocs']=[p for p in river['blocs'] if not (p['id'].startswith('paletuvier_b_') and (p['position'][0]+94)**2+(p['position'][2]-49)**2<9)]
+ river['herbes']['vides']=[{'centre':[-94,49],'taille':[3.4,4.6]}]
+ (qa/other).write_text(json.dumps(river,ensure_ascii=False,indent=1)+'\n');patch[other]=hashlib.sha256((qa/other).read_bytes()).hexdigest()
+ print('arbre retiré du plateau QA',removed,flush=True)
+if variant=='camera_ground':
+ data=json.loads((qa/path).read_text());take=data['scenes']['rive_perche'];take['poses']['chute_appuyee']={'_sol':[1,.12,0]}
+ for frame in take['acteurs']['pa_eboa']:
+  if frame.get('clip')=='chute':frame['pose']='chute_appuyee'
+ (qa/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');patch[path]=hashlib.sha256((qa/path).read_bytes()).hexdigest()
+print(compile_probe(qa,'res://build/rive_target/impl.gd')['ok'],flush=True)
+out=Path('/private/tmp/rive-target-'+variant);assert not out.exists()
+with isolated_profile(qa):
+ cfg=qa/'override.cfg';original=cfg.read_text();cfg.write_text(original+'\n[display]\nwindow/size/mode=1\n')
+ try:
+  start=time.monotonic()
+  with Path('/private/tmp/rive-target-'+variant+'.log').open('w') as stream:
+   p=subprocess.run(['nice','-n','10','/opt/homebrew/bin/godot','--path',str(qa),'--audio-driver','Dummy','--resolution','1170x540','--fixed-fps','24','--disable-vsync','--disable-render-loop','-s','res://build/rive_target/run.gd','--','--qa-nom='+variant],stdout=stream,stderr=subprocess.STDOUT,timeout=180)
+  bad=[f for f,h in manifest.items() if hashlib.sha256((qa/f).read_bytes()).hexdigest()!=patch.get(f,h)]
+  log=Path('/private/tmp/rive-target-'+variant+'.log').read_text();v={'source':meta['commit'],'patch_QA':patch,'prototype_hors_jeu':bool(patch),'code':p.returncode,'secondes_reelles':time.monotonic()-start,'derive':bad,'audio':'Dummy','profil_isole':True,'minimise_des_creation':True};Path('/private/tmp/rive-target-'+variant+'-execution.json').write_text(json.dumps(v,indent=2));print(v,flush=True)
+  assert p.returncode==0 and not bad and not any(tag in log for tag in ['SCRIPT ERROR','ERROR:','WARNING:'])
+ finally:cfg.write_text(original)

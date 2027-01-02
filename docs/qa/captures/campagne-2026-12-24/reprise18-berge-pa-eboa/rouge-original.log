@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_30691] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_fleuve_bank_fall.gd
+[0m* test_the_real_torso_and_head_do_not_sink_during_the_bank_fall
+[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[31m    [Failed]:  [0m[-0.32880001569526] expected to be >= than [-0.02]:  Spine à 4.50 : peau au-dessus de la berge
+      at line 36
+[31m    [Failed]:  [0m[-0.03769350624827] expected to be >= than [-0.02]:  Head à 4.50 : peau au-dessus de la berge
+      at line 36
+[33m    --- Awaiting 3 idle frames  ---
+[0m[31m    [Failed]:  [0m[-0.0401718076577] expected to be >= than [-0.02]:  Spine à 5.20 : peau au-dessus de la berge
+      at line 36
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_fleuve_bank_fall.gd
+[0m- test_the_real_torso_and_head_do_not_sink_during_the_bank_fall
+[31m    [Failed]:  [0m[-0.32880001569526] expected to be >= than [-0.02]:  Spine à 4.50 : peau au-dessus de la berge
+          at line 36
+[31m    [Failed]:  [0m[-0.03769350624827] expected to be >= than [-0.02]:  Head à 4.50 : peau au-dessus de la berge
+          at line 36
+[31m    [Failed]:  [0m[-0.0401718076577] expected to be >= than [-0.02]:  Spine à 5.20 : peau au-dessus de la berge
+          at line 36
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts           26/29
+Time              5.827s
+
+
+[31m---- 1 failing tests ----
+[0m

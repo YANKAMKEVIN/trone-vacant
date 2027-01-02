@@ -234,3 +234,6 @@ C8 — clôture du soin du blessé et des témoins : `a8977bc6` tient les vrais 
 
 
 C9 — Grand Silure `19c1c0a7` confirmé en vraie continuité : headless **168,119 s**, natif minimisé **332,882 s / 87 repères**, Grand Silure vaincu une fois, sauvegardes strictement identiques et reconstruites v8. **12 tests / 46 assertions** ; 2D native propre **58,916 s / 74 sauvegardes relues**, combat requis et gagné. Première capture refusée à sa limite QA, conservée séparément ; seconde prise propre. [Preuves et critique](../qa/captures/campagne-2026-12-24/reprise18-fleuve-silure/REVUE.md). Revue de la rive et de la fin C9 : contacts coque / pagaie, chute masquée, pirogue funéraire absente, Étondè debout au lieu d’agenouillée et étreinte d’Akwa non jouée restent à traiter. Correction de la chute en cours, aucune note 18/20 automatique. Même branche / PR #431, sans fusion.
+
+
+C9 — chute de Pa Eboa `a36d716e` : clip entier, support réel de peau, berge dégagée et caméra composée. **24 tests / 270 assertions** sur commit figé ; natif continu **254,147 s**, sources sans dérive et sauvegarde strictement identique à 19c. Deux captures ciblées 1170/960 relues. [Preuves, refus et limites](../qa/captures/campagne-2026-12-24/reprise18-berge-pa-eboa/REVUE.md). Contacts coque / pagaie et funérailles encore ouverts ; aucune note 18/20 automatique. Même branche / PR #431, sans fusion.

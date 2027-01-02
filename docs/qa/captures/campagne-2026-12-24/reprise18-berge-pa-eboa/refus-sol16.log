@@ -1,0 +1,96 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_30817] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_fleuve_bank_fall.gd
+[0m* test_the_real_torso_and_head_do_not_sink_during_the_bank_fall
+[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[31m    [Failed]:  [0m[-0.04348222426442] expected to be >= than [-0.02]:  Spine à 4.38 : peau au-dessus de la berge
+      at line 37
+[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[1m0/1 passed.
+[0m[4m
+
+res://tests/unit/test_ch9_staging.gd
+[0m* test_modou_has_a_body_in_both_scenes_and_yields_to_his_fighter
+* test_pa_eboa_dies_on_the_bank_before_a_floating_pirogue
+* test_modou_leaves_the_tower_by_the_river
+* test_the_feast_frames_those_who_speak
+* test_the_tower_shows_the_jump_the_lever_and_the_chain
+[1m5/5 passed.
+[0m[4m
+
+res://tests/integration/test_story_actor_blocking.gd
+[0m* test_new_dialogue_actors_face_their_partner_and_leave_the_arrival_clear
+* test_the_fleuve_confession_leaves_space_for_the_arriving_companions
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_silure.gd
+[0m* test_the_real_river_encounter_remains_available_after_winning_the_lakes_silure
+* test_the_two_dimensional_encounter_keeps_the_same_independence
+* test_an_actual_legacy_grand_silure_victory_is_restored_without_rewards
+* test_the_old_lakes_victory_or_a_lost_grand_silure_fight_is_not_a_river_victory
+* test_checkpoints_before_and_after_the_original_fight_keep_the_same_step
+* test_both_river_layouts_and_the_full_route_require_the_same_fight
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_encounter_legacy_victory.gd
+[0m* test_chapter11_alone_is_never_a_siege_victory
+* test_an_actual_legacy_siege_victory_keeps_its_rewards_and_does_not_repeat
+* test_seen_and_solo_victories_do_not_skip_bakarys_branch
+* test_unrelated_entries_and_new_outcomes_stay_unchanged
+* test_old_checkpoints_before_and_after_the_boss_keep_their_position
+* test_killing_the_boss_in_a_lost_or_fled_fight_is_not_a_legacy_victory
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_region_grass_clearings.gd
+[0m* test_grass_and_millet_are_cleared_without_changing_the_other_seeded_plants
+Graphismes : niveau haut (Mac15,3)
+* test_rotated_rectangles_use_the_same_axes_as_the_world
+Graphismes : niveau haut (Mac15,3)
+* test_empty_or_invalid_clearings_leave_the_world_unchanged
+Graphismes : niveau haut (Mac15,3)
+[1m3/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_fleuve_bank_fall.gd
+[0m- test_the_real_torso_and_head_do_not_sink_during_the_bank_fall
+[31m    [Failed]:  [0m[-0.04348222426442] expected to be >= than [-0.02]:  Spine à 4.38 : peau au-dessus de la berge
+          at line 37
+
+Totals
+------
+Scripts               6
+Tests                23
+Passing Tests        22
+Failing Tests         1
+Asserts           244/245
+Time              17.061s
+
+
+[31m---- 1 failing tests ----
+[0m
