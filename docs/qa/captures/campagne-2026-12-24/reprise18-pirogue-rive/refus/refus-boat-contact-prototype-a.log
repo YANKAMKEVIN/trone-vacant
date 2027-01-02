@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_32724] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/boat_contact_qa.gd
+[0m* test_push_touches_the_real_stern_before_the_canoe_moves
+[31m    [Failed]:  [0m[39] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[39] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[19] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[17] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[16] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[18] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[17] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[19] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[21] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+[31m    [Failed]:  [0m[86] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+      at line 60
+* test_handoff_skip_and_reduced_keep_one_hull_and_restore_it
+[1m1/2 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/boat_contact_qa.gd
+[0m- test_push_touches_the_real_stern_before_the_canoe_moves
+[31m    [Failed]:  [0m[39] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[39] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[19] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[17] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[16] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[18] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[17] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[19] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[21] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+[31m    [Failed]:  [0m[86] expected to equal [0]:  la vraie peau ne traverse pas la coque pendant approche et retrait
+          at line 60
+
+Totals
+------
+Scripts               1
+Tests                 2
+Passing Tests         1
+Failing Tests         1
+Asserts           61/71
+Time              5.426s
+
+
+[31m---- 1 failing tests ----
+[0m

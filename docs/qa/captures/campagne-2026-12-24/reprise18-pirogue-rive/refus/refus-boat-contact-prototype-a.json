@@ -1,0 +1,12 @@
+{
+  "source": "a36d716ee2711f61c0e3579e80f37d3a95e9f944",
+  "patch_non_committe": {
+    "data/recit/interpretation_3d.json": "e4be9a9b301d7189f9deeaae8913428bd9c848a79983a5c930b9509cdeee9464",
+    "game/story/performance_objects.gd": "6ababdf6491aa901803a19b9f705b2c443eedc44cae9856a6df6e2c9847b495a"
+  },
+  "derive": [],
+  "code": 1,
+  "secondes_reelles": 10.026334541849792,
+  "headless": true,
+  "audio": "Dummy"
+}

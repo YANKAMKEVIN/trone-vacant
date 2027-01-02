@@ -1,0 +1,78 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_33118] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_fleuve_boat_contact.gd
+[0m* test_push_touches_the_real_stern_before_the_canoe_moves
+* test_handoff_skip_and_reduced_keep_one_hull_and_restore_it
+[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_paddle.gd
+[0m* test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+[1m1/1 passed.
+[0m[4m
+
+res://tests/integration/test_fleuve_bank_fall.gd
+[0m* test_the_real_torso_and_head_do_not_sink_during_the_bank_fall
+[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m* test_skip_reduced_motion_and_restored_tableau_keep_the_supported_body_and_state
+[33m    --- Awaiting 3 idle frames  ---
+[0m[33m    --- Awaiting 3 idle frames  ---
+[0m[1m2/2 passed.
+[0m[4m
+
+res://tests/integration/test_chenal_paddle.gd
+[0m* test_both_palms_keep_a_rigid_shaft_during_the_stroke_and_rest
+* test_skip_reduced_motion_and_handoff_keep_one_paddle
+[1m2/2 passed.
+[0m[4m
+
+res://tests/unit/test_ch9_staging.gd
+[0m* test_modou_has_a_body_in_both_scenes_and_yields_to_his_fighter
+* test_pa_eboa_dies_on_the_bank_before_a_floating_pirogue
+* test_modou_leaves_the_tower_by_the_river
+* test_the_feast_frames_those_who_speak
+* test_the_tower_shows_the_jump_the_lever_and_the_chain
+[1m5/5 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               5
+Tests                12
+Passing Tests        12
+Asserts             998
+Time              25.268s
+
+
+[32m---- All tests passed! ----
+[0m

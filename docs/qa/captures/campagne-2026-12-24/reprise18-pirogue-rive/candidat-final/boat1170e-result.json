@@ -1,0 +1,32 @@
+{
+  "audio": false,
+  "dialogues": [
+    {
+      "dit": "pa_eboa",
+      "frame": 105,
+      "texte": "(Il pousse la pirogue dans le courant, et reste sur la berge, la perche à la main.)"
+    },
+    {
+      "dit": "pa_eboa",
+      "frame": 216,
+      "texte": "Ekwalla, rame. Ne te retourne pas."
+    },
+    {
+      "dit": "kame",
+      "frame": 413,
+      "texte": "(Ekwalla rame. Derrière eux, la perche tombe dans l'eau.)"
+    },
+    {
+      "dit": "ekwalla",
+      "frame": 486,
+      "texte": "(Il rame sans s'arrêter.) Tous les quatre. Il vous a tous ramenés. Il aurait été fier."
+    }
+  ],
+  "images": 559,
+  "origine": "vrai checkpoint après combat du parcours C9 a36, reprise ciblée à son premier geste",
+  "parcours_continu": false,
+  "party_inchangee": true,
+  "phase_reconstruite": true,
+  "rive_terminee": true,
+  "source": "a36d716ee2711f61c0e3579e80f37d3a95e9f944"
+}

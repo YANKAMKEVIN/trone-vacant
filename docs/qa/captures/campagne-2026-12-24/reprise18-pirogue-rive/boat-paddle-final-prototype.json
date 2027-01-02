@@ -1,0 +1,13 @@
+{
+  "source": "a36d716ee2711f61c0e3579e80f37d3a95e9f944",
+  "patch_non_committe": {
+    "data/recit/interpretation_3d.json": "707cbe801cdb1368ab00553875affcc610955db27e68121e0cbaa01fe8507515",
+    "game/story/performance_objects.gd": "6ababdf6491aa901803a19b9f705b2c443eedc44cae9856a6df6e2c9847b495a",
+    "game/story/performance_decor.gd": "22ca8d375fa13ee38558e649ee52dbf964624b40ea6370d1cb3c98e0f8f4b9b4"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 29.169527290854603,
+  "headless": true,
+  "audio": "Dummy"
+}

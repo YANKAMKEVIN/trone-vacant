@@ -1,0 +1,19 @@
+{
+  "source": "a36d716ee2711f61c0e3579e80f37d3a95e9f944",
+  "patch_QA": {
+    "data/recit/interpretation_3d.json": "8cf7e796d3737db7a16777f4f8838cc50e5a92f9e7c97a8a6be0acc15ea26731",
+    "game/story/performance_decor.gd": "22ca8d375fa13ee38558e649ee52dbf964624b40ea6370d1cb3c98e0f8f4b9b4",
+    "game/story/performance_objects.gd": "6ababdf6491aa901803a19b9f705b2c443eedc44cae9856a6df6e2c9847b495a"
+  },
+  "prototype_hors_jeu": true,
+  "code": 0,
+  "secondes_reelles": 12.328639084007591,
+  "derive": [],
+  "audio": "Dummy",
+  "profil_isole": true,
+  "minimise_des_creation": true,
+  "resolution": [
+    1170,
+    540
+  ]
+}

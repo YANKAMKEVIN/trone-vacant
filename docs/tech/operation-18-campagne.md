@@ -237,3 +237,6 @@ C9 — Grand Silure `19c1c0a7` confirmé en vraie continuité : headless **168,1
 
 
 C9 — chute de Pa Eboa `a36d716e` : clip entier, support réel de peau, berge dégagée et caméra composée. **24 tests / 270 assertions** sur commit figé ; natif continu **254,147 s**, sources sans dérive et sauvegarde strictement identique à 19c. Deux captures ciblées 1170/960 relues. [Preuves, refus et limites](../qa/captures/campagne-2026-12-24/reprise18-berge-pa-eboa/REVUE.md). Contacts coque / pagaie et funérailles encore ouverts ; aucune note 18/20 automatique. Même branche / PR #431, sans fusion.
+
+
+C9 — coque et pagaie `baace323` : vraie paume contre vraie poupe (environ **3,8 mm**, aucun croisement sur 27 instants), même bateau transportant ses passagers, même pagaie guidée par deux mains. **12 tests / 998 assertions**, natifs ciblés 1170/960 propres et relus. C9 continu **257,956 s**, 12 373 sources sans dérive, sauvegarde strictement identique à a36. [Preuves, refus et critique](../qa/captures/campagne-2026-12-24/reprise18-pirogue-rive/REVUE.md). Estoc / perche, réactions fines, aveu et funérailles restent à traiter ; aucun 18/20 automatique. Même branche / PR #431, sans fusion.

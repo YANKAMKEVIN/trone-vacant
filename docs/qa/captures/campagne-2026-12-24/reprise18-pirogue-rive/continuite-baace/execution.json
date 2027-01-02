@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 257.95602754177526,
+  "source": "baace323d259b8435fecceae6b0dc415216c2d0a",
+  "fichiers_figes": 12373,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C8 paix native sur a8977bc6",
+  "sauvegarde_sha256": "f8159ab805c9e8dc0d995e22c7c64ac404ac9ba2513c379ae800854cdda572e8",
+  "audio": "Dummy",
+  "controle_natif_minimise": true
+}
