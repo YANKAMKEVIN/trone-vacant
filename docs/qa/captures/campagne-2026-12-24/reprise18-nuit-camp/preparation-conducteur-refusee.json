@@ -1,0 +1,8 @@
+{
+  "code": 1,
+  "etape": "préparation, après compilation isolée",
+  "defaut": "remplacement de nom ayant modifié le chemin de sauvegarde source C7",
+  "natif_lance": false,
+  "origine_corrigee": "continuite-soin-c3b-v2-ch7/chapitre7_region-save.json",
+  "sha256_source_verifie": "35f7321397f35b164427ee990a6c7d15cc191a43b242acadae093a838235fec6"
+}

@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 121.26985904201865,
+  "source": "223fe037728b8b3c78d08d174e995e3d08f50480",
+  "fichiers_figes": 12360,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C7 native sur c3be7313",
+  "sauvegarde_sha256": "35f7321397f35b164427ee990a6c7d15cc191a43b242acadae093a838235fec6",
+  "audio": "Dummy",
+  "controle_headless": true
+}

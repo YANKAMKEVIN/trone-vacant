@@ -1,0 +1,19 @@
+{
+  "apres": [],
+  "attente_physics_frames": 12,
+  "avant": [
+    {
+      "classe": "AudioStreamOggVorbis",
+      "joue": true,
+      "noeud": "/root/Audio/Musique0",
+      "source": ""
+    },
+    {
+      "classe": "AudioStreamOggVorbis",
+      "joue": false,
+      "noeud": "/root/Audio/Musique1",
+      "source": ""
+    }
+  ],
+  "profil_qa_seulement": true
+}

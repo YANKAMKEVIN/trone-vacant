@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_24114] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_i18n.gd
+[0m* test_french_is_the_source
+* test_data_and_code_in_english
+* test_identifiers_stay_french_in_stories
+* test_a_scene_hour_and_look_bone_are_not_translated_as_words
+* test_caches_follow_the_language
+* test_unknown_language_falls_back_to_french
+* test_first_language_from_phone
+* test_language_kept_in_player_settings
+* test_launch_option
+* test_every_static_var_is_classified
+* test_objective_kept_french_and_shown_translated
+* test_team_card_names_the_weapon_in_the_language
+* test_dialogue_aid_buttons_follow_the_language
+[1m13/13 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                13
+Passing Tests        13
+Asserts             240
+Time              1.926s
+
+
+[32m---- All tests passed! ----
+[0m

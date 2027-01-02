@@ -1,0 +1,13 @@
+{
+  "source": "8c1d581695a9314716b1f925f85f7fb0208d9c48",
+  "patch_non_committe": {
+    "data/i18n/regles.json": "cdbe669010b3a92e8671ad4fb1e1539c1732c0b95f76a4256e7656972b4b4d2d",
+    "tests/unit/test_i18n.gd": "fd77b2cc5698c7213673b36317994c5a3d57b1702b1428eae41b7f3e205e1a15",
+    "core/i18n/i18n.gd": "3a1b79460958c7d5e23cd5c2c8dae4ca81439e9a28f91120671f2a06c0a11104"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 7.874659624882042,
+  "headless": true,
+  "audio": "Dummy"
+}

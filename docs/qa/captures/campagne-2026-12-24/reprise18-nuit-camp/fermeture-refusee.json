@@ -1,0 +1,18 @@
+{
+  "source": "8c1d581695a9314716b1f925f85f7fb0208d9c48",
+  "patch_non_committe": {
+    "data/recit/scenes/ch8_05_blesses.json": "c468f1d4d185a853f3360f757cceac878c93297cca439d9c0aea907c93c81a20",
+    "game/story/story_card.gd": "10cc4a089891da03cf3aa24a0dfdb30e6b72a69deb53dc191251f7e2391f4ce6",
+    "game/story/story_director.gd": "715cd7db556b99f4d721556e410cc7d8fe9859b85e46fadccd138c8bb64a92fe",
+    "game/story/story_event_router.gd": "3ee1464325ef2d57bcbb8e4396f1c3d49adfc02b5cab9d68775bd9f6eb7577a6",
+    "game/world/region_energy.gd": "9b6fe4eb62b5a64021d0c9b0b4788e75dc4e39189c3c038fad81dcd045306286",
+    "game/world/place_moment.gd": "9978e5feec8fd676dfe86c72bcea558ad18dbe19c4ecb2169e85729a3b4167a6",
+    "game/story/scene_moment_3d.gd": "e20713aaf3c5d8143ad9a3abf46fd285b8a5036efc9fe0466a8d3741875bb45d",
+    "tests/integration/test_ekok_night.gd": "40a6df5c324cdb449c3aa7552fe8c0d69a48671050e55c37908643d65490cfc9"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 54.81973041687161,
+  "headless": true,
+  "audio": "Dummy"
+}
