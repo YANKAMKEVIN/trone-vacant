@@ -35,6 +35,7 @@ static func finish(owner:Node,d:StoryDirector):
   if d._waiting_event:await owner.wait_physics_frames(10)
   else:d._next()
  owner.assert_null(d.runner)
+ owner.assert_false(d.host.state.flags.has(ScenePerformance.TABLEAU_FLAG),"tableau de scène effacé à la fin")
  owner.assert_eq(str(d.host.state.flags.get("ch8.etape","")),"fromager")
  owner.assert_eq(int(d.host.state.flags.get("ch8.pas",0)),6)
  d.place.queue_free();await owner.wait_process_frames(4)

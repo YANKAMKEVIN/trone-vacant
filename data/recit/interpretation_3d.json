@@ -77356,7 +77356,7 @@
       "debut_heros_courant": true,
       "debut_acteurs_courant": true,
       "libere_heros_apres": true,
-      "libere_acteurs_apres": true,
+      "libere_acteurs_apres": false,
       "appoint": 0.25,
       "repos_fixe": {
         "sika": 0,
@@ -78029,7 +78029,7 @@
           0.65
         ]
       },
-      "ephemere": true
+      "ephemere": false
     }
   },
   "distribution": {

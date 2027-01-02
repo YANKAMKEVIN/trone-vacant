@@ -24,7 +24,7 @@ func test_the_caption_prepares_a_real_care_then_the_black_hides_the_exploration_
  assert_eq(d.host.state.party.to_dict(),party)
  assert_eq(str(d.host.state.flags.get("ch8.etape","")),"camp")
  assert_almost_eq((StagingCast.find(d.place,d.cast,"camp_blesse").body as Node3D).position.x,112.9,.001)
- assert_false(d.host.state.flags.has(ScenePerformance.TABLEAU_FLAG),"aucun tableau persistant après ce soin bref")
+ assert_eq(str(d.host.state.flags.get(ScenePerformance.TABLEAU_FLAG,{}).get("prise","")),Fixture.CARE,"les témoins restent tenus pendant les répliques")
  await Fixture.finish(self,d)
 func test_four_arrivals_keep_a_bounded_route_around_the_offered_hand():
  for start:Vector2 in [Vector2(111.7,-23.3),Vector2(112.6,-22.6),Vector2(114.7,-20.3),Vector2(113.8,-19.9)]:
@@ -61,7 +61,8 @@ func test_old_rumour_keeps_its_anchor_without_replaying_the_care_and_clears_the_
  d.host.state.flags[StoryRunner.RESUME_FLAG]=Fixture.rumour_checkpoint(d)
  d.play(Fixture.SCENE);await wait_process_frames(4)
  assert_eq(str(d.runner.current().get("dit","")),"piroguier");assert_eq(d.host.state.moment,"nuit")
- assert_null(Fixture.take(d),"la reprise restaure le résultat, pas une nouvelle animation")
+ var held:=Fixture.take(d);assert_not_null(held)
+ if held!=null:assert_false(held.playing,"la reprise restaure le résultat, pas une nouvelle animation")
  assert_almost_eq((StagingCast.find(d.place,d.cast,"camp_blesse").body as Node3D).position.x,112.9,.001)
  await Fixture.finish(self,d)
 func test_skip_and_reduced_motion_keep_the_canonical_caption_and_outcome():
@@ -76,3 +77,18 @@ func test_non_3d_keeps_its_caption_and_has_no_new_care_or_hour():
  d.play(Fixture.SCENE);assert_eq(str(d.runner.current().get("texte","")),Fixture.CAPTION)
  d._next();assert_null(Fixture.take(d));assert_eq(d.host.state.moment,"jour")
  await Fixture.finish(self,d)
+
+func test_witnesses_wait_through_the_night_card_and_release_at_the_end():
+ var d:=await Fixture.create(self);d.play(Fixture.SCENE)
+ await wait_physics_frames(240)
+ d._next();var take:=Fixture.take(d);assert_not_null(take)
+ if take==null:return
+ take.settle();var held:Array=[]
+ for who:String in ["ndeye","coumba"]:
+  assert_true(take.actors.has(who))
+  if take.actors.has(who):held.append({"body":take.actors[who].body,"position":take.actors[who].body.global_position,"pose":take.actors[who].pose.get_instance_id()})
+ await wait_physics_frames(240)
+ for entry:Dictionary in held:
+  assert_lte((entry.body as Node3D).global_position.distance_to(entry.position),.005,"un témoin ne rejoint pas Sika dans le plan du carton")
+ await Fixture.finish(self,d)
+ for entry:Dictionary in held:assert_false(is_instance_id_valid(int(entry.pose)),"pose libérée en fin de scène")
