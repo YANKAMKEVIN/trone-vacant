@@ -1,0 +1,19 @@
+{
+  "source": "fbe6c8e7d07f9f010b89348a352b0fb5687212bc",
+  "patch_non_committe": {
+    "tests/integration/test_fleuve_silure.gd": "c9f2a591ec22909578e61385ef43c1d47c98c5cdc3185588e6213b3dcce7e7bb",
+    "data/battle/placements/gue_hippopotames.json": "5b479296383a0d6a2493d5f442de88083d2b91fe384e42e010c07e88b94d87e6",
+    "data/battle/placements/fleuve_region.json": "3a3be0aa0af3982169df2a40a1899266546e6fff38682efc64759246f0bd1e49",
+    "data/recit/scenes/ch9_06_silure.json": "40ed19ad7e75d1059ea9e69874f1f8c68b9294c0c46db15f1b6d270f4ab1161b",
+    "data/bot/chapitre9.json": "17140e089adfc7cc52b71d573d9be0e40b771bf3b80d3ee0b65e80d54069d3f6",
+    "data/bot/chapitre9_region.json": "d2a43cb3b8dd36e5ea1357ab6310d4740e5564046a8f88b343de6aea0de27247",
+    "data/deux_d/bot/chapitre9.json": "bb182f110fb1624da412932b08c6d9d2bd7aa5efce995f7d822f0e8bc3470c2e",
+    "tools/region/recit_fleuve.py": "e4038fff80e35c22b3f4c40fa45aad237cbd5f6dd6f05a0e7ff94223a144d0db",
+    "tools/art/bot89_ch9.py": "23b18ebacb484e63707917a7208cebddf8e61a4b64a7436058c8765c5628a580"
+  },
+  "derive": [],
+  "code": 0,
+  "secondes_reelles": 6.265093499794602,
+  "headless": true,
+  "audio": "Dummy"
+}

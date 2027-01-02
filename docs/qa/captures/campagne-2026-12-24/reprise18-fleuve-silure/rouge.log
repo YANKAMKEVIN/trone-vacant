@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_28948] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_fleuve_silure.gd
+[0m* test_the_real_river_encounter_remains_available_after_winning_the_lakes_silure
+[31m    [Failed]:  [0mla victoire de Sika au chapitre 6 ne remplace pas le Grand Silure de Kamé
+      at line 23
+* test_the_two_dimensional_encounter_keeps_the_same_independence
+[31m    [Failed]:  [0mle lieu 2D ne saute pas non plus ce second Silure
+      at line 31
+* test_an_actual_legacy_grand_silure_victory_is_restored_without_rewards
+[31m    [Failed]:  [0m["combat.silure"] expected to not equal ["combat.silure"]:  les deux chapitres ont des victoires distinctes
+      at line 37
+[31m    [Failed]:  [0mle vrai Grand Silure ancien ne doit pas être rejoué
+      at line 38
+* test_the_old_lakes_victory_or_a_lost_grand_silure_fight_is_not_a_river_victory
+* test_checkpoints_before_and_after_the_original_fight_keep_the_same_step
+* test_both_river_layouts_and_the_full_route_require_the_same_fight
+[1m3/6 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/integration/test_fleuve_silure.gd
+[0m- test_the_real_river_encounter_remains_available_after_winning_the_lakes_silure
+[31m    [Failed]:  [0mla victoire de Sika au chapitre 6 ne remplace pas le Grand Silure de Kamé
+          at line 23
+- test_the_two_dimensional_encounter_keeps_the_same_independence
+[31m    [Failed]:  [0mle lieu 2D ne saute pas non plus ce second Silure
+          at line 31
+- test_an_actual_legacy_grand_silure_victory_is_restored_without_rewards
+[31m    [Failed]:  [0m["combat.silure"] expected to not equal ["combat.silure"]:  les deux chapitres ont des victoires distinctes
+          at line 37
+[31m    [Failed]:  [0mle vrai Grand Silure ancien ne doit pas être rejoué
+          at line 38
+
+Totals
+------
+Scripts               1
+Tests                 6
+Passing Tests         3
+Failing Tests         3
+Asserts           13/17
+Time              1.57s
+
+
+[31m---- 3 failing tests ----
+[0m

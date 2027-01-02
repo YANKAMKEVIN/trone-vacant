@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,sys
+r=Path.cwd();sys.path.insert(0,str(r/'tools/qa'))
+from campaign_audit import isolated_profile
+copy=Path('/private/tmp/codex-kossa-mother-play')
+from compile_probe import compile_probe
+print(compile_probe(copy,'res://build/fleuve_savecheck/impl.gd')['ok'],flush=True)
+with isolated_profile(copy):
+ with Path('/private/tmp/fleuve-19c-reconstruction.log').open('w') as stream:
+  p=subprocess.run(['/opt/homebrew/bin/godot','--headless','--path',str(copy),'--audio-driver','Dummy','-s','res://build/fleuve_savecheck/run.gd'],stdout=stream,stderr=subprocess.STDOUT,timeout=100)
+ log=Path('/private/tmp/fleuve-19c-reconstruction.log').read_text();print(log)
+ assert p.returncode==0 and 'SCRIPT ERROR' not in log and 'ERROR:' not in log

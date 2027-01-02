@@ -1,0 +1,56 @@
+[
+  {
+    "champ": "bestiaire.combat.crocodile.vaincus",
+    "avant": 8.0,
+    "apres": 9.0
+  },
+  {
+    "champ": "bestiaire.combat.crocodile.vus",
+    "avant": 4.0,
+    "apres": 5.0
+  },
+  {
+    "champ": "bestiaire.combat.grand_silure",
+    "avant": null,
+    "apres": {
+      "faiblesses": [],
+      "vaincus": 1.0,
+      "vus": 1.0
+    }
+  },
+  {
+    "champ": "equipes.kame.membres.abena.xp",
+    "avant": 37688.0,
+    "apres": 38268.0
+  },
+  {
+    "champ": "equipes.kame.membres.kame.xp",
+    "avant": 37503.0,
+    "apres": 38803.0
+  },
+  {
+    "champ": "equipes.kame.membres.nafi.xp",
+    "avant": 37613.0,
+    "apres": 38913.0
+  },
+  {
+    "champ": "equipes.kame.membres.tidiane_guerrier.xp",
+    "avant": 37570.0,
+    "apres": 38870.0
+  },
+  {
+    "champ": "flags.combat.silure_fleuve",
+    "avant": null,
+    "apres": true
+  },
+  {
+    "champ": "flags.issue.silure_fleuve",
+    "avant": null,
+    "apres": "victoire"
+  },
+  {
+    "champ": "play_time",
+    "avant": 29152.193332991716,
+    "apres": 29421.39166632127
+  }
+]

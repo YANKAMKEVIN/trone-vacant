@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_29521] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/integration/test_fleuve_silure.gd
+[0m* test_the_real_river_encounter_remains_available_after_winning_the_lakes_silure
+* test_the_two_dimensional_encounter_keeps_the_same_independence
+* test_an_actual_legacy_grand_silure_victory_is_restored_without_rewards
+* test_the_old_lakes_victory_or_a_lost_grand_silure_fight_is_not_a_river_victory
+* test_checkpoints_before_and_after_the_original_fight_keep_the_same_step
+* test_both_river_layouts_and_the_full_route_require_the_same_fight
+[1m6/6 passed.
+[0m[4m
+
+res://tests/unit/test_encounter_legacy_victory.gd
+[0m* test_chapter11_alone_is_never_a_siege_victory
+* test_an_actual_legacy_siege_victory_keeps_its_rewards_and_does_not_repeat
+* test_seen_and_solo_victories_do_not_skip_bakarys_branch
+* test_unrelated_entries_and_new_outcomes_stay_unchanged
+* test_old_checkpoints_before_and_after_the_boss_keep_their_position
+* test_killing_the_boss_in_a_lost_or_fled_fight_is_not_a_legacy_victory
+[1m6/6 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               2
+Tests                12
+Passing Tests        12
+Asserts              46
+Time              1.615s
+
+
+[32m---- All tests passed! ----
+[0m

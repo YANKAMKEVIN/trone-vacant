@@ -1,0 +1,15 @@
+import sys,json,hashlib,subprocess,time,shutil
+from pathlib import Path
+repo=Path.cwd();qa=Path('/private/tmp/codex-adjo-prototype-play');sys.path.insert(0,str(repo/'tools/qa'))
+from campaign_audit import isolated_profile
+from compile_probe import compile_probe
+meta=json.loads((qa/'build/source-mbanda-final.json').read_text());manifest=meta['sources'];overlay=['tests/integration/test_fleuve_silure.gd','data/battle/placements/gue_hippopotames.json','data/battle/placements/fleuve_region.json','data/recit/scenes/ch9_06_silure.json','data/bot/chapitre9.json','data/bot/chapitre9_region.json','data/deux_d/bot/chapitre9.json','tools/region/recit_fleuve.py','tools/art/bot89_ch9.py']
+overlay=[]
+f='tests/integration/test_fleuve_silure.gd'
+assert all(hashlib.sha256((qa/f).read_bytes()).hexdigest()==h for f,h in manifest.items());print(compile_probe(qa,'res://'+f)['ok'],flush=True)
+(qa/'build/fleuve-silure-19c.json').write_text(json.dumps({'tests':['res://'+f,'res://tests/unit/test_encounter_legacy_victory.gd'],'exit':True,'log_level':1,'post_run_script':'res://build/ekok_night_audio_drain.gd'}))
+start=time.monotonic()
+with isolated_profile(qa):
+ with Path('/private/tmp/fleuve-silure-19c.log').open('w') as stream:
+  p=subprocess.run(['nice','-n','10','/opt/homebrew/bin/godot','--headless','--path',str(qa),'--audio-driver','Dummy','-s','addons/gut/gut_cmdln.gd','-gconfig=res://build/fleuve-silure-19c.json'],stdout=stream,stderr=subprocess.STDOUT,timeout=120)
+ v={'source':meta['commit'],'patch_non_committe':{f:manifest[f] for f in overlay},'derive':[f for f,h in manifest.items() if hashlib.sha256((qa/f).read_bytes()).hexdigest()!=h],'code':p.returncode,'secondes_reelles':time.monotonic()-start,'headless':True,'audio':'Dummy'};Path('/private/tmp/fleuve-silure-19c.json').write_text(json.dumps(v,indent=2));print(v,Path('/private/tmp/fleuve-silure-19c.log').read_text()[-6000:])

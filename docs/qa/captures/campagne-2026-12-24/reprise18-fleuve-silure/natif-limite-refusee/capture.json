@@ -1,0 +1,124 @@
+{
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "fps_film": 4,
+  "fps_simulation": 24,
+  "images": 6000,
+  "rendus_parcours": 12889,
+  "reste_parcours_rendu_non_enregistre": true,
+  "segments": [
+    {
+      "derniere_image": 198,
+      "derniere_image_moteur": 9281,
+      "premiere_image": 0,
+      "premiere_image_moteur": 8093,
+      "scene": "ch9_02_festin"
+    },
+    {
+      "derniere_image": 259,
+      "derniere_image_moteur": 9689,
+      "premiere_image": 199,
+      "premiere_image_moteur": 9329,
+      "scene": "ch9_q_akwa"
+    },
+    {
+      "derniere_image": 345,
+      "derniere_image_moteur": 10259,
+      "premiere_image": 260,
+      "premiere_image_moteur": 9749,
+      "scene": "ch9_q_sahko"
+    },
+    {
+      "derniere_image": 583,
+      "derniere_image_moteur": 11867,
+      "premiere_image": 346,
+      "premiere_image_moteur": 10445,
+      "scene": "ch9_03_passeur"
+    },
+    {
+      "derniere_image": 655,
+      "derniere_image_moteur": 12437,
+      "premiere_image": 584,
+      "premiere_image_moteur": 12011,
+      "scene": "ch9_04_pirogue_royale"
+    },
+    {
+      "derniere_image": 2420,
+      "derniere_image_moteur": 27611,
+      "premiere_image": 656,
+      "premiere_image_moteur": 17027,
+      "scene": "ch9_04_akwa"
+    },
+    {
+      "derniere_image": 2475,
+      "derniere_image_moteur": 33335,
+      "premiere_image": 2421,
+      "premiere_image_moteur": 33011,
+      "scene": "ch9_05_iles"
+    },
+    {
+      "derniere_image": 2533,
+      "derniere_image_moteur": 40421,
+      "premiere_image": 2476,
+      "premiere_image_moteur": 40079,
+      "scene": "ch9_05_fromager"
+    },
+    {
+      "derniere_image": 2622,
+      "derniere_image_moteur": 41099,
+      "premiere_image": 2534,
+      "premiere_image_moteur": 40571,
+      "scene": "ch9_05_mere_akwa"
+    },
+    {
+      "derniere_image": 2654,
+      "derniere_image_moteur": 49331,
+      "premiere_image": 2623,
+      "premiere_image_moteur": 49145,
+      "scene": "ch9_06_gue"
+    },
+    {
+      "derniere_image": 3885,
+      "derniere_image_moteur": 63959,
+      "premiere_image": 2655,
+      "premiere_image_moteur": 56579,
+      "scene": "ch9_06_silure"
+    },
+    {
+      "derniere_image": 4312,
+      "derniere_image_moteur": 66569,
+      "premiere_image": 3886,
+      "premiere_image_moteur": 64013,
+      "scene": "ch9_06_epreuve"
+    },
+    {
+      "derniere_image": 4381,
+      "derniere_image_moteur": 67097,
+      "premiere_image": 4313,
+      "premiere_image_moteur": 66689,
+      "scene": "ch9_07_veillee"
+    },
+    {
+      "derniere_image": 4442,
+      "derniere_image_moteur": 67679,
+      "premiere_image": 4382,
+      "premiere_image_moteur": 67319,
+      "scene": "ch9_07_fleuve"
+    },
+    {
+      "derniere_image": 5711,
+      "derniere_image_moteur": 75545,
+      "premiere_image": 4443,
+      "premiere_image_moteur": 67937,
+      "scene": "ch9_07_dormir"
+    },
+    {
+      "derniere_image": 5999,
+      "derniere_image_moteur": 77327,
+      "premiere_image": 5712,
+      "premiere_image_moteur": 75605,
+      "scene": "ch9_q_ndjock"
+    }
+  ],
+  "source": "19c1c0a7ef5f7a1b876472208920f7f04aa44f94"
+}
