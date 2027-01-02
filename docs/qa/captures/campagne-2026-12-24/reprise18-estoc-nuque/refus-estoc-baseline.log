@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_33484] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/rive_stab_qa.gd
+[0m* test_the_real_spear_tip_reaches_pa_eboas_torso_before_the_fall
+[31m    [Failed]:  [0m[1.14918348516301] expected to be <= than [0.04]:  la pointe atteint réellement le vêtement du torse, pas une cible théorique
+      at line 48
+[1m0/1 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://build/rive_stab_qa.gd
+[0m- test_the_real_spear_tip_reaches_pa_eboas_torso_before_the_fall
+[31m    [Failed]:  [0m[1.14918348516301] expected to be <= than [0.04]:  la pointe atteint réellement le vêtement du torse, pas une cible théorique
+          at line 48
+
+Totals
+------
+Scripts               1
+Tests                 1
+Passing Tests      none
+Failing Tests         1
+Asserts             1/2
+Time              2.176s
+
+
+[31m---- 1 failing tests ----
+[0m

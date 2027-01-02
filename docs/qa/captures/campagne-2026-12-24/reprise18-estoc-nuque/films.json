@@ -1,0 +1,35 @@
+{
+  "soin_commit": "93b6460b16b3c433bb17db204a0afcdb5aaf5351",
+  "soin": "sediment://file_00000000db5891f4b55d24012b62003f",
+  "prototype_estoc": "sediment://file_0000000088d4921087427b65e895cf68",
+  "continu_c9": "sediment://file_000000008a2891f4b5bb201947264de4",
+  "continu_c3": "sediment://file_00000000cbd091f4aff29b5fa4035d1c",
+  "originaux_locaux": {
+    "continu-c9.mp4": {
+      "chemin": "/private/tmp/fleuve-93b6460b-continu.mp4",
+      "sha256": "d966fe6d9bb8878d9bf34cfb18ddf4f0a64d3beb90d1f54c5649d321de30bfa9",
+      "octets": 43418496
+    },
+    "continu-c3.mp4": {
+      "chemin": "/private/tmp/gorge-93b6460b-continu.mp4",
+      "sha256": "a8d7449b4bb6a556de966f77636072e193deb733ea11e3abc6e02cf88c3abcc4",
+      "octets": 57230912
+    },
+    "prototype-soin-960.mp4": {
+      "chemin": "/private/tmp/gorge-relative-af0e-v2.mp4",
+      "sha256": "cad5c1a77d6a85d8bdd9eefad6e15249e571d8edd1bf1f5b00acea79decbc773",
+      "octets": 8904616
+    }
+  },
+  "prototype_soin": "sediment://file_00000000e77091f4b63bf3fe61851330",
+  "extraits": {
+    "extrait-continu-c9.mp4": [
+      16,
+      25
+    ],
+    "extrait-continu-c3.mp4": [
+      110,
+      128
+    ]
+  }
+}

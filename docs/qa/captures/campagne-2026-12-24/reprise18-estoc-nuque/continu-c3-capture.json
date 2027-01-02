@@ -1,0 +1,19 @@
+{
+  "audio": false,
+  "fenetre_minimisee_des_creation": true,
+  "fps_film": 4,
+  "fps_simulation": 24,
+  "images": 1043,
+  "rendus_parcours": 7226,
+  "reste_parcours_rendu_non_enregistre": true,
+  "segments": [
+    {
+      "derniere_image": 1042,
+      "derniere_image_moteur": 21377,
+      "premiere_image": 0,
+      "premiere_image_moteur": 15125,
+      "scene": "ch3_04_soin"
+    }
+  ],
+  "source": "93b6460b16b3c433bb17db204a0afcdb5aaf5351"
+}

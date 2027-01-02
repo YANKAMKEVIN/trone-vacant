@@ -1,0 +1,17 @@
+{
+  "appuis_sha256": "f1f04fc3151930bdd874e635cbf030f28cd1887673e12f2f180d00a0b5a53a7b",
+  "arret": "choix, scène construite",
+  "construite": true,
+  "finie": false,
+  "images": 653,
+  "interpretation_sha256": "01abb58433d5ecf4facacc535dd99865e72cb06910b4eb4157fbd4cbd2f69d12",
+  "prototype": false,
+  "reperes": [
+    {
+      "image": 308,
+      "texte": "Sika… Qu'est-ce que… Tes mains…"
+    }
+  ],
+  "source": "93b6460b16b3c433bb17db204a0afcdb5aaf5351",
+  "texte_masque": false
+}

@@ -1,0 +1,7 @@
+{
+  "source": "93b6460b16b3c433bb17db204a0afcdb5aaf5351",
+  "c9_identique_baace323": true,
+  "c3_natif_identique_headless": true,
+  "fermeture_c3": "7 textures GPU non libérées, déjà présentes sur le témoin 6b4 ; assertion stricte du wrapper refusée, parcours terminé code moteur 0",
+  "fermeture_c9": "propre"
+}

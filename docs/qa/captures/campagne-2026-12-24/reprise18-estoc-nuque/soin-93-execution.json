@@ -1,0 +1,14 @@
+{
+  "source": "93b6460b16b3c433bb17db204a0afcdb5aaf5351",
+  "code": 0,
+  "derive": [],
+  "profil_qa_isole": true,
+  "audio": "Dummy",
+  "minimise_des_creation": true,
+  "resolution": [
+    960,
+    540
+  ],
+  "scene_construite": true,
+  "arret_au_choix": true
+}

@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "secondes_reelles": 106.98456704104319,
+  "source": "93b6460b16b3c433bb17db204a0afcdb5aaf5351",
+  "fichiers_figes": 12377,
+  "derive": [],
+  "origine_sauvegarde": "vraie fin QA C2 du parcours 1fae",
+  "sauvegarde_sha256": "dc46df6c75c0da397deaaf5107e6cf72c653febe0a3eb4d3f04ccf3de1d343c8",
+  "audio": "Dummy",
+  "controle_natif_minimise": true
+}

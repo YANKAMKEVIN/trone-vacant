@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/Users/kevinyankam/Library/Application Support/CodexCampaignQA_33992] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://build/rive_stab_controls.gd
+[0m* test_the_real_spear_tip_reaches_pa_eboas_torso_before_the_fall
+* test_saved_caption_restores_the_stab_tableau_without_replaying_or_rewards
+* test_the_real_skin_does_not_snap_back_upright_at_the_fall_clip_start
+[1m3/3 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 3
+Passing Tests         3
+Asserts              42
+Time              3.662s
+
+
+[32m---- All tests passed! ----
+[0m
