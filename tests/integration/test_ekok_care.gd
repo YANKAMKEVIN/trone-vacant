@@ -19,7 +19,7 @@ func test_shown_care_reaches_the_child_line_before_the_province_and_keeps_histor
  assert_eq(d.host.state.party.to_dict(),party)
  assert_true(d.log.entries.any(func(entry:Dictionary)->bool:return str(entry.get("texte",""))==Fixture.CAPTION))
  assert_eq(str(d.staging.shot.get("objet","")),"enfant_soigne")
- assert_true(take.hero.is_empty());assert_true(take.actors.is_empty())
+ assert_true(take.hero.is_empty());assert_true(take.actors.has("mere_ekok"),"les témoins restent posés jusqu'à la fin du dialogue")
  if take.objects.has("lueur_enfant"):assert_lte(take.objects.lueur_enfant.node.get_node("Lueur").light_energy,.001)
  await Fixture.finish(self,d)
 func test_skip_and_reduced_motion_keep_the_unseen_caption_and_the_canonical_outcome():
@@ -73,6 +73,30 @@ func test_four_real_arrivals_walk_around_the_child_and_mother_with_bounded_speed
    for box:Rect2 in boxes:
     assert_false(preload("res://game/story/performance_zone_path.gd").blocked(a,b,box.position,box.end),"le trajet contourne les corps présents")
   take.settle();await Fixture.finish(self,d)
+func test_companions_after_four_seconds_of_dialogue_leave_the_care_and_child_camera_clear():
+ var d:=await Fixture.create(self);d.play(Fixture.SCENE)
+ await wait_physics_frames(240)
+ d._next();var take:=Fixture.take(d);assert_not_null(take)
+ if take==null:return
+ take.set_process(false)
+ var clock=preload("res://game/story/performance_approach_timing.gd")
+ take._apply(clock.at(take.spec,5.4));await wait_process_frames(4)
+ var target:Vector3=take.hero.pose._target(take.hero.pose.contacts.Left)
+ _witness_rays(d,take.camera.global_position,target)
+ take.time=float(take.spec.duree)-.001;take._process(.002);await wait_process_frames(4)
+ assert_eq(str(d.runner.current().get("dit","")),"enfant_ekok")
+ _witness_rays(d,d.staging.camera.global_position,target)
+ var held:Array=take.actors.values().map(func(actor:Dictionary)->int:return actor.pose.get_instance_id())
+ await Fixture.finish(self,d)
+ for identity:int in held:assert_false(is_instance_id_valid(identity),"aucune pose de témoin après la scène")
+func _witness_rays(d:StoryDirector,eye:Vector3,target:Vector3):
+ for who:String in ["coumba","ndeye"]:
+  var witness:=StagingCast.find(d.place,d.cast,who)
+  if witness.is_empty():continue
+  var face:=StagingCast.face_of(witness,1.48);var feet:Vector3=witness.frame.global_position
+  for center:Vector3 in [face,feet.lerp(face,.58)]:
+   assert_gt(eye.distance_to(center),.45,"la caméra reste hors du corps de "+who)
+   assert_true(Geometry3D.segment_intersects_sphere(eye,target,center,.35).is_empty(),"le témoin ne masque pas les mains ni l'enfant")
 func test_the_real_hands_clear_the_head_and_each_other_through_the_whole_care():
  var d:=await Fixture.create(self);Fixture.start(d);var take:=Fixture.take(d);assert_not_null(take)
  if take==null:return

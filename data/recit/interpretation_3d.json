@@ -76260,7 +76260,7 @@
       "debut_heros_courant": true,
       "debut_acteurs_courant": true,
       "libere_heros_apres": true,
-      "libere_acteurs_apres": true,
+      "libere_acteurs_apres": false,
       "appoint": 0.25,
       "repos_fixe": {
         "sika": 0,
@@ -76644,7 +76644,7 @@
             "expression": 0.3
           },
           {
-            "temps": 8.4,
+            "temps": 6.6,
             "position": [
               -7.8,
               11.6
@@ -76654,6 +76654,34 @@
             "contact": 0,
             "souffle": 0.08,
             "regard": "enfant_ekok",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.8,
+            "position": [
+              -7.8,
+              11.6
+            ],
+            "yaw": -50,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.4,
+            "position": [
+              -7.8,
+              11.6
+            ],
+            "yaw": -50,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.08,
+            "regard": "sika",
             "humeur": "tendresse",
             "expression": 0.3
           }
@@ -77253,6 +77281,20 @@
         "dernier": 9,
         "vitesse": 1.4,
         "rotation_deg_s": 160
+      },
+      "degage_temoin": {
+        "acteur": "coumba",
+        "centre": [
+          -5,
+          11.9
+        ],
+        "rayon": 1.4,
+        "vers": [
+          -3.8,
+          13.3
+        ],
+        "duree": 2.4,
+        "regard": "enfant_ekok"
       }
     }
   },
