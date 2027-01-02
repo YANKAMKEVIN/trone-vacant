@@ -13,7 +13,9 @@ static func solve(skel: Skeleton3D, side: String, finger: String, pad: Dictionar
   chain.append(bone)
   before.append(skel.get_bone_pose_rotation(bone))
  var total: Array[float]=[0.,0.,0.]
- for iteration in int(_data.iterations):
+ var iterations:=clampi(int(pad.get("iterations",_data.iterations)),1,32)
+ var amplitude:=clampf(float(pad.get("amplitude_charniere_rad",_data.amplitude_charniere_rad)),0.,PI*.5)
+ for iteration in iterations:
   for index in [2,1,0]:
    var bone:=chain[index]
    var frame:=skel.global_transform*skel.get_bone_global_pose(bone)
@@ -30,7 +32,7 @@ static func solve(skel: Skeleton3D, side: String, finger: String, pad: Dictionar
     var a:=from-axis*axis.dot(from)
     var b:=to-axis*axis.dot(to)
     var angle:=atan2(axis.dot(a.cross(b)),a.dot(b))
-    angle=clampf(angle,maxf(-float(_data.pas_charniere_rad),-float(_data.amplitude_charniere_rad)-total[index]),minf(float(_data.pas_charniere_rad),float(_data.amplitude_charniere_rad)-total[index]))
+    angle=clampf(angle,maxf(-float(_data.pas_charniere_rad),-amplitude-total[index]),minf(float(_data.pas_charniere_rad),amplitude-total[index]))
     total[index]+=angle
     turn=Quaternion(axis,angle)
    var pose:=skel.get_bone_global_pose(bone)

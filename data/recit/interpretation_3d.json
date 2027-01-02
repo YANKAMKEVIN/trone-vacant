@@ -75811,7 +75811,7 @@
               -9.6
             ],
             "yaw": 165,
-            "pose": "",
+            "pose": "leve",
             "contact": 0,
             "regard": "apprenti",
             "humeur": "solennel",
@@ -75824,8 +75824,8 @@
               -9.6
             ],
             "yaw": 90,
-            "pose": "",
-            "contact": 0,
+            "pose": "leve",
+            "contact": 1,
             "regard": "apprenti",
             "humeur": "solennel",
             "expression": 0.3
@@ -75838,7 +75838,7 @@
             ],
             "yaw": 90,
             "pose": "prepare",
-            "contact": 0,
+            "contact": 1,
             "regard": "apprenti",
             "humeur": "solennel",
             "expression": 0.3,
@@ -75940,6 +75940,36 @@
             -65,
             0,
             0
+          ],
+          "_offset_contact_Right": [
+            0.16,
+            0.22,
+            0.25
+          ],
+          "_prise_Right_Index": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right_Middle": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Right_Ring": [
+            -20,
+            -30,
+            -15
+          ],
+          "_prise_Right_Pinky": [
+            -30,
+            -40,
+            -20
           ]
         },
         "presse": {
@@ -75947,6 +75977,31 @@
             8,
             0,
             0
+          ],
+          "_prise_Right_Index": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right_Middle": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Right_Ring": [
+            -20,
+            -30,
+            -15
+          ],
+          "_prise_Right_Pinky": [
+            -30,
+            -40,
+            -20
           ]
         },
         "retrait": {
@@ -75959,6 +76014,68 @@
             0.1,
             0.13,
             0
+          ],
+          "_prise_Right_Index": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right_Middle": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Right_Ring": [
+            -20,
+            -30,
+            -15
+          ],
+          "_prise_Right_Pinky": [
+            -30,
+            -40,
+            -20
+          ]
+        },
+        "leve": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.25,
+            0.25,
+            0.35
+          ],
+          "_prise_Right_Index": [
+            0,
+            0,
+            0
+          ],
+          "_prise_Right_Middle": [
+            0,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_prise_Right_Ring": [
+            -20,
+            -30,
+            -15
+          ],
+          "_prise_Right_Pinky": [
+            -30,
+            -40,
+            -20
           ]
         }
       },
@@ -75981,14 +76098,19 @@
               1,
               0,
               0
+            ],
+            "pole_coude": [
+              0,
+              -1,
+              0
             ]
           }
         },
         "abena": {
           "Right": {
             "point": [
-              2.45,
-              1.108,
+              2.54,
+              1.17,
               -9.6
             ],
             "paume_surface": true,
@@ -75997,12 +76119,28 @@
               -1,
               0
             ],
-            "doigts_etendus": true,
+            "doigts_etendus": false,
             "direction_doigts": [
               -1,
               0,
               0
-            ]
+            ],
+            "doigts": {
+              "Index": {
+                "point": [
+                  2.472,
+                  1.103,
+                  -9.59
+                ]
+              },
+              "Middle": {
+                "point": [
+                  2.465,
+                  1.104,
+                  -9.605
+                ]
+              }
+            }
           }
         }
       },
@@ -76054,33 +76192,22 @@
         "herbe_apprenti": [
           {
             "temps": 0,
-            "type": "accessoire",
-            "modele": "res://assets/decor/recit/herbe_cendre_soin.tscn",
-            "acteur": "abena",
-            "os": "RightHand",
-            "repere_os": true,
-            "conserver_origine": true,
-            "decalage": [
-              0,
-              0.03,
-              0.012113
-            ]
-          },
-          {
-            "temps": 4.1,
             "acteur": "apprenti",
             "os": "LeftHand",
             "repere_os": true,
             "decalage": [
               0,
-              0.03,
+              0.04,
               0.025081
             ],
             "rotation_deg": [
               180,
               0,
               0
-            ]
+            ],
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/herbe_cendre_soin.tscn",
+            "conserver_origine": true
           }
         ]
       },

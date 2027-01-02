@@ -363,9 +363,132 @@
       1,
       0
      ],
-     "contacts_surface_seulement": true
+     "contacts_surface_seulement": true,
+     "points_doigts": {
+      "Index": {
+       "liaisons": [
+        {
+         "os": "mixamorig_RightHandIndex3",
+         "poids": 0.326782127221425,
+         "point": [
+          -0.00537973642349243,
+          0.0286816954612732,
+          -0.00440001487731934
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandIndex2",
+         "poids": 0.00655120673278968,
+         "point": [
+          -0.0053364634513855,
+          0.0614944249391556,
+          -0.0077282190322876
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandIndex3",
+         "poids": 0.328954001267751,
+         "point": [
+          0.0020177960395813,
+          0.0289930403232574,
+          -0.000242710113525391
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandIndex2",
+         "poids": 0.00437933920572201,
+         "point": [
+          0.00206106901168823,
+          0.0622904449701309,
+          -0.00363600254058838
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandIndex3",
+         "poids": 0.324757754802704,
+         "point": [
+          -0.00191965699195862,
+          0.024814635515213,
+          0.010779857635498
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandIndex2",
+         "poids": 0.00857557045916716,
+         "point": [
+          -0.00187638401985168,
+          0.0594315081834793,
+          0.00780010223388672
+         ]
+        }
+       ],
+       "iterations": 32,
+       "amplitude_charniere_rad": 0.9
+      },
+      "Middle": {
+       "liaisons": [
+        {
+         "os": "mixamorig_RightHandMiddle3",
+         "poids": 0.319762984911601,
+         "point": [
+          0.00714343786239624,
+          0.0329954028129578,
+          -0.000569701194763184
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandMiddle2",
+         "poids": 0.0135703571140766,
+         "point": [
+          0.0071624219417572,
+          0.0696898102760315,
+          -0.00177812576293945
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandMiddle3",
+         "poids": 0.315587083498637,
+         "point": [
+          0.000782549381256104,
+          0.0310114920139313,
+          0.00773441791534424
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandMiddle2",
+         "poids": 0.0177462423841159,
+         "point": [
+          0.000801533460617065,
+          0.0680114924907684,
+          0.00659298896789551
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandMiddle3",
+         "poids": 0.306060373783112,
+         "point": [
+          -0.00876930356025696,
+          0.0294941663742065,
+          -0.00149226188659668
+         ]
+        },
+        {
+         "os": "mixamorig_RightHandMiddle2",
+         "poids": 0.0272729595502218,
+         "point": [
+          -0.008750319480896,
+          0.0661571621894836,
+          -0.00257182121276855
+         ]
+        }
+       ],
+       "iterations": 32,
+       "amplitude_charniere_rad": 0.9
+      }
+     }
     }
-   }
+   },
+   "_doc": "Repère local de la paume et pulpes mesurées sur les vrais triangles de abena.glb dans Godot. Les liaisons de peau gardent le barycentre de chaque triangle pendant la flexion ; usage limité aux contacts de surface explicitement demandés."
   },
   "mineur": {
    "paumes": {

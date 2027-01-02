@@ -12,6 +12,8 @@ var groups: Array[String] = []
 var rest_error := 0.
 var frame := -1
 var requested := false
+var capture_bindings := false
+var bindings: Array = []
 var missing_bindings := 0
 func _process_modification_with_delta(_delta: float):
  if not requested:return
@@ -19,6 +21,7 @@ func _process_modification_with_delta(_delta: float):
  points=[]
  triangles=[]
  groups=[]
+ bindings=[]
  missing_bindings=0
  rest_error=0.
  frame=Engine.get_process_frames()
@@ -77,6 +80,16 @@ func _process_modification_with_delta(_delta: float):
     if (side!="" and name_.contains(side+"Hand")) or (region!="" and name_.contains(region)):
      points.append(rendered)
      groups.append(name_)
+     if capture_bindings:
+      var links:Array=[]
+      for influence in influences:
+       var slot:=v*influences+influence
+       if weights[slot]<=0.:continue
+       var bind:=joints[slot];var bone:=bones[bind]
+       if bone<0:continue
+       var local:Vector3=skin.get_bind_pose(bind)*source
+       links.append({"os":skeleton.get_bone_name(bone),"poids":weights[slot],"point":[local.x,local.y,local.z]})
+      bindings.append({"liaisons":links})
    if indices.is_empty():
     for i in world.size():indices.append(i)
    for i in range(0,indices.size()-2,3):
