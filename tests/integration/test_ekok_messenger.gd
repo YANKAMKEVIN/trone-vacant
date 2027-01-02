@@ -36,6 +36,7 @@ func test_actual_messenger_is_framed_after_the_night_card_and_leaves_without_rec
  var d:=await _director();var party:=d.host.state.party.to_dict().duplicate(true)
  assert_true(StagingCast.find(d.place,d.cast,"piroguier").is_empty())
  d.play(SCENE);d._next()
+ preload("res://tests/helpers/ekok_wounded_fixture.gd").settle(d)
  for i in 240:
   if not d._waiting_event and d.runner!=null and d.runner.current().get("dit","")=="piroguier":break
   await wait_physics_frames(1)

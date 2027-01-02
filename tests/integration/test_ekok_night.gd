@@ -26,8 +26,10 @@ func _core(place:Place)->Array:
   place.camera_rig.get_instance_id(),place.followers.get_instance_id(),place.get_node("Salle").get_instance_id()]
 func test_the_night_changes_under_the_opaque_card_without_moving_or_replacing_the_story_cast():
  var d:=await _director();var ids:=_core(d.place);var party:=d.host.state.party.to_dict().duplicate(true)
- var at:=d.place.player.position;var sky_id:=d.place.sky.get_instance_id()
+ var sky_id:=d.place.sky.get_instance_id()
  d.play(SCENE);d._next()
+ preload("res://tests/helpers/ekok_wounded_fixture.gd").settle(d)
+ var at:=d.place.player.position
  for i in 240:
   if d.host.state.moment=="nuit":break
   await wait_physics_frames(1)
@@ -70,7 +72,7 @@ func test_old_rumour_checkpoint_gets_the_night_before_presenting_the_line():
 func test_non_3d_keeps_the_existing_card_and_state():
  var d:=await _director();d.place.shots_enabled=false;d.line_presented.disconnect(d.staging._on_line)
  var host:=StoryHost.new();host.state=d.host.state;d.host=host
- var step:Dictionary=StoryCatalog.shared().scene(SCENE).steps[2]
+ var step:Dictionary=StoryCatalog.shared().scene(SCENE).steps.filter(func(s:Dictionary)->bool:return s.get("evenement","")=="carton")[0]
  assert_false(SceneMoment.callback(d,step).is_valid())
  d.host.state.flags[StoryRunner.RESUME_FLAG]={"scene":SCENE,"index":3,"cinematique":true}
  d.play(SCENE);assert_eq(d.host.state.moment,"matin")

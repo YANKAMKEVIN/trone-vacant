@@ -77344,6 +77344,692 @@
         }
       },
       "plans": []
+    },
+    "ekok_soin_blesse": {
+      "actif": false,
+      "lieux": {
+        "foret_region": {
+          "actif": true
+        }
+      },
+      "duree": 10.8,
+      "debut_heros_courant": true,
+      "debut_acteurs_courant": true,
+      "libere_heros_apres": true,
+      "libere_acteurs_apres": true,
+      "appoint": 0.25,
+      "repos_fixe": {
+        "sika": 0,
+        "camp_blesse": 0
+      },
+      "pieds_au_sol": {
+        "sika": true,
+        "camp_blesse": true
+      },
+      "poses": {
+        "presente": {
+          "Spine": [
+            4,
+            0,
+            0
+          ]
+        },
+        "prepare": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "RightArm": [
+            -32,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.16,
+            0.22,
+            0.25
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "presse": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "retrait": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.1,
+            0.13,
+            0
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ]
+        },
+        "leve": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            0.25,
+            0.25,
+            0.35
+          ],
+          "_doigts_repos_Right": [
+            1,
+            0,
+            0
+          ],
+          "_doigts_etendus_Right": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "acteurs": {
+        "camp_blesse": [
+          {
+            "temps": 0,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "regard_os": "Head",
+            "humeur": "tristesse",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 0.7,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "presente",
+            "contact": 0.4,
+            "regard": "camp_blesse",
+            "regard_os": "LeftHand",
+            "humeur": "tristesse",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 2.2,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "camp_blesse",
+            "regard_os": "LeftHand",
+            "humeur": "tristesse",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "camp_blesse",
+            "regard_os": "LeftHand",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "sika",
+            "regard_os": "Head",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 8.3,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "sika",
+            "regard_os": "Head",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 8.8,
+            "position": [
+              113.8,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "regard_os": "Head",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 10.2,
+            "position": [
+              112.9,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "regard_os": "Head",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "souffle": 0.08
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              112.9,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "regard": "sika",
+            "regard_os": "Head",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "souffle": 0.08
+          }
+        ]
+      },
+      "heros": {
+        "sika": [
+          {
+            "temps": 0.0,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 0,
+            "depuis_joueur": true
+          },
+          {
+            "temps": 0.25,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 0,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.5,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 1,
+            "cap_contour": 1
+          },
+          {
+            "temps": 0.75,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 1,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.0,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 2,
+            "cap_contour": 2
+          },
+          {
+            "temps": 1.25,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 2,
+            "cap_contour": 3
+          },
+          {
+            "temps": 1.5,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 3,
+            "cap_contour": 3
+          },
+          {
+            "temps": 1.75,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 3,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.0,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 4,
+            "cap_contour": 4
+          },
+          {
+            "temps": 2.5,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 0,
+            "pose": "leve",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "noeud_contour": 4
+          },
+          {
+            "temps": 3,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "leve",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.4,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "prepare",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 4.1,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "presse",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "presse",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "retrait",
+            "contact": 1,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.3,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "retrait",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 10.8,
+            "position": [
+              114.3,
+              -21.6
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "souffle": 0.1,
+            "regard": "camp_blesse",
+            "humeur": "solennel",
+            "expression": 0.3
+          }
+        ]
+      },
+      "rythme_approche": {
+        "dernier": 9,
+        "vitesse": 1.4,
+        "rotation_deg_s": 160
+      },
+      "contacts": {
+        "camp_blesse": {
+          "Left": {
+            "point": [
+              114.08,
+              1.05,
+              -21.6
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              -1,
+              0
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ],
+            "pole_coude": [
+              0,
+              -1,
+              0
+            ]
+          }
+        }
+      },
+      "contacts_heros": {
+        "sika": {
+          "Right": {
+            "point": [
+              114.1057,
+              1.1092,
+              -21.60063
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "direction_doigts": [
+              -1,
+              0,
+              0
+            ],
+            "doigts_etendus": true,
+            "pole_coude": [
+              0,
+              -1,
+              0
+            ]
+          }
+        }
+      },
+      "objets": {
+        "lueur_blesse": [
+          {
+            "type": "soin",
+            "temps": 0,
+            "cible": {
+              "acteur": "camp_blesse",
+              "os": "LeftHand",
+              "decalage": [
+                0,
+                0.03,
+                0
+              ]
+            },
+            "debut": 4.1,
+            "fin": 6.4,
+            "reste": 0,
+            "lumiere": 0.08,
+            "portee": 0.3,
+            "energie": 0.4,
+            "filaments": 2,
+            "rayon_max": 0.045,
+            "epaisseur": 0.002
+          }
+        ]
+      },
+      "plans": [
+        {
+          "duree": 3.4,
+          "de": [
+            114.1,
+            1.8,
+            -18.5
+          ],
+          "regard": [
+            114.1,
+            1.05,
+            -21.6
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 4.2,
+          "de": [
+            114.1,
+            1.65,
+            -19.8
+          ],
+          "regard": [
+            114.08,
+            1.15,
+            -21.6
+          ],
+          "champ": 43
+        },
+        {
+          "duree": 3.2,
+          "de": [
+            114.1,
+            1.8,
+            -18.5
+          ],
+          "regard": [
+            114.1,
+            1.05,
+            -21.6
+          ],
+          "champ": 43
+        }
+      ],
+      "compagnons_temoins": {
+        "regard": "camp_blesse",
+        "humeur": "solennel",
+        "expression": 0.25,
+        "duree_reaction": 1.2,
+        "pose": {
+          "Spine": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "regards_heros": {
+        "sika": {
+          "acteur": "camp_blesse",
+          "os": "LeftHand",
+          "rotation_max_deg": 38
+        }
+      },
+      "contourne_zone": {
+        "centre": [
+          113.8,
+          -21.6
+        ],
+        "taille": [
+          0.65,
+          0.65
+        ]
+      },
+      "ephemere": true
     }
   },
   "distribution": {
@@ -77614,7 +78300,8 @@
     "ch4_06_tombeau": "tombeau_decouverte",
     "ch6_03_soins": "mbanda_patient_brule",
     "ch8_03_soir": "ekok_soin_enfant",
-    "ch8_indice_jarres": "ekok_jarres"
+    "ch8_indice_jarres": "ekok_jarres",
+    "ch8_05_blesses": "ekok_soin_blesse"
   },
   "retours": {
     "_doc": "Marque de fin de scène : point que la caméra d'exploration regarde au retour en jeu.",

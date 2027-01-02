@@ -23,6 +23,7 @@ static func route(d: StoryDirector, event: String, step: Dictionary) -> void:
 			var seen: Dictionary = d.get_meta("prises_vues", {})
 			seen[str(step.id)] = true
 			d.set_meta("prises_vues", seen)
+		if shown and bool(step.get("fin_au_noir", false)): d.card.hold()
 		if shown and bool(step.get("didascalie_montree", false)): d.resume_visualized(true)
 		else: d.resume()
 		return

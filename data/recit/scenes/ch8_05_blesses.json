@@ -8,6 +8,11 @@
       "texte": "(Des coupures de lance, une jambe brûlée. Elle soigne jusqu'à ce que ses mains tremblent.)"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "ekok_soin_blesse",
+      "fin_au_noir": true
+    },
+    {
       "cinematique": true
     },
     {
