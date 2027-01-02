@@ -11,6 +11,11 @@
       "si": "!objet.herbe_cendre"
     },
     {
+      "evenement": "jeu_scene",
+      "id": "sombe_soin_apprenti",
+      "didascalie_montree": true
+    },
+    {
       "dit": "apprenti",
       "texte": "(Abena presse l'herbe sur sa main.) Ça… ça ne brûle plus.",
       "plans_lieux": {

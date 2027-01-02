@@ -75680,6 +75680,433 @@
           "champ": 44
         }
       ]
+    },
+    "sombe_soin_apprenti": {
+      "actif": false,
+      "lieux": {
+        "collines_region": {
+          "actif": true
+        }
+      },
+      "duree": 9.6,
+      "debut_acteurs_courant": true,
+      "appoint": 0.35,
+      "libere_acteurs_apres": true,
+      "acteurs": {
+        "apprenti": [
+          {
+            "temps": 0,
+            "position": [
+              1.4,
+              -9.6
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "tristesse",
+            "expression": 0.3,
+            "regard_os": "LeftHand"
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              1.4,
+              -9.6
+            ],
+            "yaw": 90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "apprenti",
+            "humeur": "tristesse",
+            "expression": 0.3,
+            "regard_os": "LeftHand"
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              1.4,
+              -9.6
+            ],
+            "yaw": 90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "regard_os": "LeftHand"
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              1.4,
+              -9.6
+            ],
+            "yaw": 90,
+            "pose": "presente",
+            "contact": 1,
+            "regard": "abena",
+            "humeur": "tendresse",
+            "expression": 0.3
+          },
+          {
+            "temps": 9.6,
+            "position": [
+              1.4,
+              -9.6
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "abena",
+            "humeur": "tendresse",
+            "expression": 0.3
+          }
+        ],
+        "abena": [
+          {
+            "temps": 0,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 0.8,
+            "position": [
+              2.5,
+              -8.1
+            ],
+            "yaw": 70,
+            "pose": "",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 1.7,
+            "position": [
+              0.7,
+              -8.1
+            ],
+            "yaw": 90,
+            "pose": "",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 2.6,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": 180,
+            "pose": "",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 3.0,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "prepare",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "regard_os": "LeftHand"
+          },
+          {
+            "temps": 3.8,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "presse",
+            "contact": 1,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "regard_os": "LeftHand"
+          },
+          {
+            "temps": 6.3,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "presse",
+            "contact": 1,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3,
+            "regard_os": "LeftHand"
+          },
+          {
+            "temps": 7.4,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "retrait",
+            "contact": 1,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 8.3,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "retrait",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          },
+          {
+            "temps": 9.6,
+            "position": [
+              0.7,
+              -9.6
+            ],
+            "yaw": -90,
+            "pose": "",
+            "contact": 0,
+            "regard": "apprenti",
+            "humeur": "solennel",
+            "expression": 0.3
+          }
+        ]
+      },
+      "pieds_au_sol": {
+        "apprenti": true,
+        "abena": true
+      },
+      "poses": {
+        "presente": {
+          "Spine": [
+            4,
+            0,
+            0
+          ]
+        },
+        "prepare": {
+          "Spine": [
+            8,
+            0,
+            0
+          ],
+          "RightArm": [
+            -32,
+            0,
+            10
+          ],
+          "RightForeArm": [
+            -65,
+            0,
+            0
+          ]
+        },
+        "presse": {
+          "Spine": [
+            8,
+            0,
+            0
+          ]
+        },
+        "retrait": {
+          "Spine": [
+            5,
+            0,
+            0
+          ],
+          "_offset_contact_Right": [
+            -0.1,
+            0.13,
+            0
+          ]
+        }
+      },
+      "contacts": {
+        "apprenti": {
+          "Left": {
+            "point": [
+              1.15,
+              1.1,
+              -9.6
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              1,
+              0
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              -1,
+              0,
+              0
+            ]
+          }
+        },
+        "abena": {
+          "Right": {
+            "point": [
+              1.15,
+              1.108,
+              -9.6
+            ],
+            "paume_surface": true,
+            "normale": [
+              0,
+              -1,
+              0
+            ],
+            "doigts_etendus": true,
+            "direction_doigts": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "plans": [
+        {
+          "duree": 3.1,
+          "de": [
+            2.9,
+            1.9,
+            -6.7
+          ],
+          "regard": [
+            1.05,
+            1.2,
+            -9.6
+          ],
+          "champ": 40
+        },
+        {
+          "duree": 5.0,
+          "de": [
+            1.05,
+            2.1,
+            -9.0
+          ],
+          "regard": [
+            1.15,
+            1.1,
+            -9.6
+          ],
+          "champ": 38
+        },
+        {
+          "duree": 1.5,
+          "de": [
+            2.9,
+            1.9,
+            -6.7
+          ],
+          "regard": [
+            1.05,
+            1.2,
+            -9.6
+          ],
+          "champ": 40
+        }
+      ],
+      "objets": {
+        "herbe_apprenti": [
+          {
+            "temps": 0,
+            "type": "accessoire",
+            "modele": "res://assets/decor/recit/herbe_cendre_soin.tscn",
+            "acteur": "abena",
+            "os": "RightHand",
+            "repere_os": true,
+            "conserver_origine": true,
+            "decalage": [
+              0,
+              0.03,
+              0.012113
+            ]
+          },
+          {
+            "temps": 4.1,
+            "acteur": "apprenti",
+            "os": "LeftHand",
+            "repere_os": true,
+            "decalage": [
+              0,
+              0.03,
+              0.025081
+            ],
+            "rotation_deg": [
+              180,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "debut_heros_courant": true,
+      "libere_heros_apres": true,
+      "heros": {
+        "kame": [
+          {
+            "temps": 0,
+            "position": [
+              -0.8,
+              -8.4
+            ],
+            "yaw": -90,
+            "regard": "apprenti"
+          },
+          {
+            "temps": 1.8,
+            "position": [
+              -0.8,
+              -8.4
+            ],
+            "yaw": -90,
+            "regard": "apprenti"
+          },
+          {
+            "temps": 9.6,
+            "position": [
+              -0.8,
+              -8.4
+            ],
+            "yaw": -90,
+            "regard": "apprenti"
+          }
+        ]
+      },
+      "repos_fixe": {
+        "abena": 0,
+        "apprenti": 0
+      }
     }
   },
   "distribution": {

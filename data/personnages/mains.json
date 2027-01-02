@@ -344,6 +344,50 @@
      "contacts_surface_seulement": true
     }
    }
+  },
+  "abena": {
+   "paumes": {
+    "Right": {
+     "centre_m": [
+      0,
+      0.03,
+      0.007613
+     ],
+     "normale": [
+      0,
+      0,
+      1
+     ],
+     "doigts": [
+      0,
+      1,
+      0
+     ],
+     "contacts_surface_seulement": true
+    }
+   }
+  },
+  "mineur": {
+   "paumes": {
+    "Left": {
+     "centre_m": [
+      0,
+      0.03,
+      0.021581
+     ],
+     "normale": [
+      0,
+      0,
+      1
+     ],
+     "doigts": [
+      0,
+      1,
+      0
+     ],
+     "contacts_surface_seulement": true
+    }
+   }
   }
  }
 }

@@ -262,3 +262,5 @@ L’architecture de la salle (sol, murs, marches, tapis) est faite de volumes du
 - `assets/decor/recit/brulure_mbanda.tscn` et `assets/decor/recit/brulure_mbanda_haut.tscn` : marque cutanée originale non sanglante, géométrie et couleur Godot ; ajustée à un échantillon de surface du corps Tano déjà présent dans le projet, sans importer de nouvelle ressource tierce. Générateur et provenance de l'échantillon dans `tools/assets/fixtures/mbanda_forearm_surface.meta.json`, 31 décembre 2026.
 
 - `assets/decor/lacs/pirogue_chenal.glb` : variante de notre pirogue de roseaux, sans la perche statique du chenal ; générateur original `tools/assets/pirogue_chenal.py`, source originale `tools/blender/brume_lacs.py`. Coque et couleurs conservées ; aucune ressource externe ajoutée.
+
+- `assets/decor/recit/herbe_cendre_soin.tscn` : petit assemblage original de sept feuilles stylisées en volumes Godot pour le soin de l’apprenti, sans texture ni ressource tierce. Créé pour Trône Vacant ; aucune licence tierce supplémentaire.

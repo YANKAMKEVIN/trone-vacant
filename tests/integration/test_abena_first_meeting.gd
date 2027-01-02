@@ -78,6 +78,8 @@ func test_the_same_apprentice_is_present_and_framed_when_the_herb_is_returned() 
 	var d := await _director(Vector2(0, -6), "forge")
 	d.host.state.flags["objet.herbe_cendre"] = true
 	d.play("ch7_07_forge")
+	var care := preload("res://tests/helpers/apprenti_fixture.gd").take(d)
+	if care != null: care.settle()
 	await wait_process_frames(3)
 	assert_false(StagingCast.find(d.place, d.cast, "apprenti").is_empty())
 	assert_eq(str(d.staging.shot.get("qui", "")), "apprenti", "la main soulagée n'est pas racontée sur Kamé")

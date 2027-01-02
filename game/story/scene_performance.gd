@@ -203,7 +203,7 @@ func _apply(at: float) -> void:
 		(actor.pose as PerformancePose).breath = float(sample.get("souffle", 0.0))
 		var pose := actor.pose as PerformancePose
 		pose.contact_weight = float(sample.get("contact", 0.0))
-		pose.focus = _binding({"acteur": str(sample.get("regard", "")), "os": "Head"})
+		pose.focus = _binding({"acteur": str(sample.get("regard", "")), "os": str(sample.get("regard_os", "Head"))})
 		var face := FaceLife.of(actor.model)
 		if face != null:
 			preload("res://game/story/performance_expression.gd").apply(face,sample)
@@ -334,6 +334,7 @@ func _sample(frames: Array, at: float) -> Dictionary:
 		"contact": lerpf(float(from.get("contact", 0.0)), float(to.get("contact", 0.0)), k),
 		"humeur": str(to.get("humeur", "")), "expression": float(to.get("expression", 0.75)),
 		"regard": str(from.get("regard", to.get("regard", ""))),
+		"regard_os": str(from.get("regard_os", "Head")),
 		"clip": str(from.get("clip", "")), "clip_time": maxf(0.0, at - float(from.temps)),
 		"clip_speed": maxf(0.1, float(from.get("clip_vitesse", 1.0))),
 		"clip_end": bool(to.get("clip_fin", false)) if u >= 1.0 else bool(from.get("clip_fin", false)),

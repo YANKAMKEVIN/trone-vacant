@@ -78,6 +78,12 @@ static func update(take: ScenePerformance, key: String, phases: Array, at: float
 			return
 		# Décalage en mètres dans le repère du corps, quel que soit l'échelle du squelette.
 		var offset: Array = phase.get("decalage", [0, 0, 0])
+		# Petit objet posé sur une paume calibrée : son repère suit réellement l'os.
+		if bool(phase.get("repere_os", false)):
+			var bone_scale := skeleton.global_basis.get_scale().abs()
+			item.position = Vector3(offset[0], offset[1], offset[2]) / bone_scale
+			item.scale = Vector3.ONE * float(item.get_meta("echelle")) / bone_scale
+			return
 		item.global_position = holder.global_position + (body.frame as Node3D).global_basis.orthonormalized() * Vector3(offset[0], offset[1], offset[2])
 		item.global_basis = (body.frame as Node3D).global_basis.orthonormalized() * Basis.from_euler(item.rotation) * Basis.from_scale(Vector3.ONE * float(item.get_meta("echelle")))
 		if bool(phase.get("prise_deux_mains", false)):
