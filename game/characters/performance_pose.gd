@@ -13,6 +13,7 @@ var last_foot_error: float = 0.0
 var _cloth_etonde: RefCounted
 var _cloth_ngono: RefCounted
 var _cloth: RefCounted
+var ground_surface:Node3D
 var _surface_feet: RefCounted
 var last_surface_feet: Dictionary = {}
 var _surface_body: RefCounted
@@ -155,7 +156,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var surfaces: Array = angles.get("_appuis_surface", [])
 	if not surfaces.is_empty() and float(surfaces[0]) > 0.0:
 		if _surface_feet == null:
-			_surface_feet = preload("res://game/characters/performance_foot_surface.gd").new(skel, frame)
+			_surface_feet = preload("res://game/characters/performance_foot_surface.gd").new(skel, frame,"pieds",ground_surface)
 		last_surface_feet = _surface_feet.measure()
 		var rise := float(last_surface_feet.lift)
 		if rise > 0.0:

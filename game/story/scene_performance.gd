@@ -83,10 +83,12 @@ func run() -> void:
 			var first: Dictionary = spec.acteurs[who][0]
 			first.position = [body.body.position.x, body.body.position.z]
 			first.yaw = rad_to_deg(body.body.rotation.y)
+		preload("res://game/story/performance_actor_facing.gd").prepare(place,spec.acteurs[who])
 		var pose := PerformancePose.attach(model)
 		if pose == null:
 			continue
 		pose.grounded = bool(spec.get("pieds_au_sol", {}).get(who, false))
+		pose.ground_surface=place.get_node_or_null(str(spec.get("surfaces_appui",{}).get(who,""))) if spec.get("surfaces_appui",{}).has(who) else null
 		pose.carry_targets=spec.get("portage_mains",{}).get(who,{})
 		pose.palm_overrides=spec.get("paumes",{}).get(who,{})
 		actors[who] = {"body": body.body, "model": model, "pose": pose,
@@ -284,7 +286,7 @@ func _apply_hero(at: float) -> void:
 	if hero.is_empty(): return
 	var sample := _sample(spec.heros[place.player.hero], at)
 	var point: Array = sample.position
-	place.player.position = Vector3(point[0], place.layout.ground_y(point[0], point[1]), point[1])
+	place.player.position = Vector3(point[0], place.layout.ground_y(point[0], point[1])+float(spec.get("hauteur_heros",0.)), point[1])
 	place.player.set_facing(deg_to_rad(float(sample.yaw)))
 	var walking := bool(sample.marche) and at < float(spec.duree)
 	preload("res://game/story/performance_hero_base.gd").update(self, sample, walking, at)

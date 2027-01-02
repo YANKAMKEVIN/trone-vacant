@@ -1,5 +1,6 @@
 extends SkeletonModifier3D
 var model: Node3D
+var visible_only:=false
 var side := ""
 ## Région osseuse optionnelle pour mesurer aussi les visages sans changer le corps cible.
 var region := ""
@@ -28,6 +29,7 @@ func _process_modification_with_delta(_delta: float):
  var skeleton:=get_skeleton()
  for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
   if mesh.skin==null or mesh.mesh==null:continue
+  if visible_only and not mesh.is_visible_in_tree():continue
   var skin:=mesh.skin
   var bones: Array[int]=[]
   for i in skin.get_bind_count():

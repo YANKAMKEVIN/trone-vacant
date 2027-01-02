@@ -14,10 +14,10 @@ func before_each():
 func after_each():
  HeroNames.flags=previous_flags;Settings.values.switches["mouvements_reduits"]=previous_reduced
  Graphics.tier=previous_tier;Graphics.overrides=previous_overrides
-func _place(branch:String="jure")->Place:
+func _place(branch:String="jure",arrival:Vector2=Vector2(-5,2))->Place:
  var state:=Boot.debug_state("chapitre9_region");state.flags["ch9.etape"]="serment"
  state.flags["recit.ch9_12_funerailles"]=true;state.flags["serment.grand_fleuve"]=branch
- state.position=Vector3(-5,0,2);ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
+ state.position=Vector3(arrival.x,0,arrival.y);ChapterCards.mark_seen(state.flags);HeroNames.flags=state.flags
  var place:=Place.create(state);place.shots_enabled=true;add_child_autofree(place)
  place.story.set_process(false);place.story.set_physics_process(false);place.player.set_physics_process(false)
  await wait_process_frames(12)
@@ -31,7 +31,13 @@ func _take(place:Place,key:String="fleuve_serment_etonde",instant:bool=false)->S
  return null
 func _probe(take:ScenePerformance)->Node:
  var model:CharacterModel=take.actors.etonde.model
- var probe=Support.new();probe.model=model;probe.place=take.place;model.skeleton.add_child(probe)
+ var probe=Support.new();probe.model=model;probe.place=take.place
+ var faces:=PackedVector3Array()
+ for mesh:MeshInstance3D in take.place.get_node("Salle/Batisses/terrasse_coeur/Piece").find_children("*","MeshInstance3D",true,false):
+  if mesh.mesh!=null:
+   for point:Vector3 in mesh.mesh.get_faces():faces.append(mesh.global_transform*point)
+ probe.ground_mesh=TriangleMesh.new();assert_true(probe.ground_mesh.create_from_faces(faces))
+ model.skeleton.add_child(probe)
  return probe
 func _measure(probe:Node)->Dictionary:
  probe.requested=true;await wait_process_frames(2)
@@ -50,12 +56,22 @@ func test_real_skin_and_cloth_stay_above_the_floor_during_the_complete_descent()
   assert_eq(int(result.missing_bindings),0);assert_lt(float(result.rest_error),.0001)
   assert_gte(float(result.minimum),-.003,"peau et tissu soutenus à %.2f"%at)
   rows.append({"time":at,"minimum":result.minimum,"shapes":result.active_shapes})
- var out:=OS.get_environment("TV_QA_ETONDE_SUPPORT")
- if not out.is_empty():FileAccess.open(out,FileAccess.WRITE).store_string(JSON.stringify(rows,"  "))
  var last:=await _measure(probe)
  for name_:String in ["LeftLeg","RightLeg"]:
-  var p:Array=last.bones[name_];var height:=float(p[1])-place.layout.ground_y(p[0],p[2])
+  var p:Array=last.bones[name_];var point:=Vector3(p[0],p[1],p[2]);var hit:Dictionary=probe.ground_mesh.intersect_segment(point+Vector3.UP*4.,point-Vector3.UP*4.)
+  assert_false(hit.is_empty());var height:=float(p[1])-float(hit.position.y)
   assert_between(height,.025,.10,"les genoux réels, pas les seuls pieds, soutiennent le tableau")
+ for side:String in ["Left","Right"]:
+  var knee:Vector3=take.actors.etonde.pose.last_points[side+"Leg"]
+  var foot:Vector3=take.actors.etonde.pose.last_points[side+"Foot"]
+  assert_lt(absf(foot.y-knee.y),.035,"le pied replié reste au niveau du genou")
+  var low:=INF
+  for name_:String in last.group_minima:
+   if name_.contains(side+"Foot") or name_.contains(side+"Toe"):low=minf(low,float(last.group_minima[name_]))
+  assert_between(low,-.003,.022,"la vraie peau du pied rejoint le sol")
+ rows[-1]["appuis_finaux"]={"group_minima":last.group_minima,"support_foot":last.support_foot,"bones":last.bones}
+ var out:=OS.get_environment("TV_QA_ETONDE_SUPPORT")
+ if not out.is_empty():FileAccess.open(out,FileAccess.WRITE).store_string(JSON.stringify(rows,"  "))
  await _end(place)
 func test_skip_reduced_and_restore_keep_the_supported_kneel_without_new_consequences():
  for mode:String in ["skip","reduced","restore"]:
@@ -123,4 +139,52 @@ func test_real_witnesses_clear_the_speaker_and_cloth_is_released_with_the_pose()
   if mesh.mesh==null:continue
   for index in mesh.mesh.get_blend_shape_count():
    if str(mesh.mesh.get_blend_shape_name(index)).begins_with("RobeEtonde_"):assert_almost_eq(mesh.get_blend_shape_value(index),0.,.00001,"aucun pli correctif laissé dans une scène suivante")
+ await _end(place)
+
+func test_real_arrival_directions_keep_the_speaker_and_knees_clear_of_the_hero():
+ for arrival:Vector2 in [Vector2(-5,2),Vector2(-4.7,1.9),Vector2(-4,2.05),Vector2(-2.3,.1),Vector2(-6.3,1.5),Vector2(-3.7,1.5),Vector2(-5,-.7)]:
+  var place:=await _place("jure",arrival);var take:=_take(place);take.set_process(false)
+  var skin=load("res://tests/helpers/skin_contact_probe.gd").new();skin.model=place.player.model;skin.visible_only=true;place.player.model.skeleton.add_child(skin)
+  var faces:Array=[]
+  for at:float in [3.1,4.2,5.3,6.]:
+   take._apply(at);await wait_process_frames(2)
+   var pose:PerformancePose=take.actors.etonde.pose
+   skin.requested=true;await wait_process_frames(2);assert_false(skin.requested);assert_gt(skin.triangles.size(),100);assert_lt(skin.rest_error,.0001);assert_eq(skin.missing_bindings,0)
+   faces=skin.triangles.duplicate()
+   _visible_without_hero(take.camera,take.hero.pose,[pose.last_face,pose.last_points.LeftLeg,pose.last_points.RightLeg],faces)
+  var insert:Dictionary=take.spec.inserts.serment;var lens:=Camera3D.new();place.add_child(lens)
+  lens.position=take._world(insert.de);lens.fov=float(insert.champ);lens.look_at(take._world(insert.point));await wait_process_frames(2)
+  var pose:PerformancePose=take.actors.etonde.pose
+  _visible_without_hero(lens,take.hero.pose,[pose.last_face],faces)
+  var size:=place.get_viewport().get_visible_rect().size
+  assert_true(preload("res://game/story/performance_group_frame.gd").contains(lens.global_position,lens.global_position-lens.global_basis.z,lens.fov,size.x/size.y,[pose.last_face]),"visage au-dessus du vrai panneau")
+  await _end(place)
+func _visible_without_hero(lens:Camera3D,hero:PerformancePose,points:Array,faces:Array):
+ var packed:=PackedVector3Array()
+ for tri:Array in faces:
+  for p:Vector3 in tri:packed.append(p)
+ var surface:=TriangleMesh.new();assert_true(surface.create_from_faces(packed))
+ var size:=lens.get_viewport().get_visible_rect().size
+ for point:Vector3 in points:
+  assert_false(lens.is_position_behind(point))
+  var hit:=surface.intersect_segment(lens.global_position,point)
+  if hit.is_empty():hit=surface.intersect_segment(point,lens.global_position)
+  assert_true(hit.is_empty(),"la surface réelle du héros ne masque pas l'oratrice")
+  var pixel:=lens.unproject_position(point)
+  assert_between(pixel.x,size.x*.03,size.x*.97);assert_between(pixel.y,size.y*.03,size.y*.94)
+  for pair:Array in [["Hips","Spine2"],["Spine2","Head"],["LeftLeg","LeftFoot"],["RightLeg","RightFoot"]]:
+   var nearest:=Geometry3D.get_closest_points_between_segments(lens.global_position,point,hero.last_points[pair[0]],hero.last_points[pair[1]])
+   assert_gt(nearest[0].distance_to(nearest[1]),.22,"le corps de Kamé ne masque pas l'oratrice")
+func test_entering_the_take_stops_wind_run_and_allows_it_again_after_release():
+ var place:=await _place();var model:=place.player.model
+ model.rush(true);var before:=model.get_node_or_null("SouffleAlma") as CPUParticles3D
+ assert_not_null(before)
+ if before==null:return
+ assert_true(before.emitting)
+ var take:=_take(place);take.set_process(false);await wait_process_frames(2)
+ assert_false(model.has_node("SouffleAlma"),"pas de voile de course figé devant le dialogue")
+ take.settle();take.free();await wait_process_frames(2)
+ model.rush(true);var after:=model.get_node_or_null("SouffleAlma") as CPUParticles3D
+ assert_not_null(after)
+ if after!=null:assert_true(after.emitting,"la prochaine course garde son effet")
  await _end(place)

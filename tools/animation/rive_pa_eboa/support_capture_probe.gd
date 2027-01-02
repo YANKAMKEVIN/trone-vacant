@@ -1,6 +1,7 @@
 extends SkeletonModifier3D
 ## Atelier : points exacts de peau et de tissu du corps entier pour la chute de Pa Eboa.
 var model: Node3D
+var ground_mesh:TriangleMesh
 var place: Place
 var requested:=false
 var done:=false
@@ -63,7 +64,12 @@ func _process_modification_with_delta(_delta: float) -> void:
      current+=(skel.get_bone_global_pose(bone)*skin.get_bind_pose(bind)*source)*weights[slot]
     result.rest_error=maxf(float(result.rest_error),(skel.global_transform*original).distance_to(mesh.global_transform*vertices[v]))
     var local:=place.to_local(skel.global_transform*current)
-    var height:=local.y-place.layout.ground_y(local.x,local.z)
+    var floor_y:=place.layout.ground_y(local.x,local.z)
+    if ground_mesh!=null:
+     var world:=skel.global_transform*current
+     var hit:=ground_mesh.intersect_segment(world+Vector3.UP*4.,world-Vector3.UP*4.)
+     if not hit.is_empty():floor_y=place.to_local(hit.position).y
+    var height:=local.y-floor_y
     result.minimum=minf(float(result.minimum),height)
     result.group_minima[group]=minf(float(result.group_minima.get(group,INF)),height)
     if (group.contains("Foot") or group.contains("Toe")) and height>=-.003 and height<=.012:

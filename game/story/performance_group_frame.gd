@@ -1,12 +1,14 @@
 extends RefCounted
 ## Option d'entrée : recentrer puis élargir pour les vrais visages présents, sans déplacer les corps.
-## Les plans sans `inclure` restent identiques. L'axe écrit est conservé.
+## Sans `inclure` ni `axe_relation`, le cadre écrit reste identique.
 static func prepare(place:Place,spec:Dictionary) -> void:
  for shot:Dictionary in spec.get("plans",[]):
+  preload("res://game/story/performance_relation_axis.gd").prepare(place,shot)
   if not shot.has("inclure"):continue
   var framed:=_fit(place,shot,shot.de,shot.regard,float(shot.get("champ",43.)))
   shot.de=framed.de;shot.regard=framed.vise
  for insert:Dictionary in spec.get("inserts",{}).values():
+  preload("res://game/story/performance_relation_axis.gd").prepare(place,insert,true)
   if not insert.has("inclure") or not insert.has("de"):continue
   var framed:=_fit(place,insert,insert.de,insert.point,float(insert.get("champ",43.)))
   insert.de=framed.de;insert.regard_camera=framed.vise
